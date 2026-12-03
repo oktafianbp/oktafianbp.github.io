@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oktafian Bayu Prakosa, S.T. | Electrical, Power &amp; Industrial Automation Engineer</title>
+  <meta name="description" content="Interactive engineering monograph and live SCADA/PLC/20 kV grid simulators of Oktafian Bayu Prakosa, S.T. (IABEE Electrical Engineering UII, ETS TOEFL ITP 590 Silver, PT INKA &amp; PT PLN experience).">
+  <link rel="canonical" href="https://oktafianbp.github.io/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <meta property="og:title" content="Oktafian Bayu Prakosa, S.T. | Electrical, Power &amp; Industrial Automation Engineer">
+  <meta property="og:description" content="Explore 5 live browser simulators (15 kW Motor SCADA Digital Twin, 20 kV PDKB Reliability, Siemens S7-1200 PLC, SHA-256 Governance, Naive Bayes Soil) and CI-verified engineering repos.">
+  <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://oktafianbp.github.io/">
+  <meta property="og:type" content="profile">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Oktafian Bayu Prakosa, S.T. | Engineering Monograph &amp; Live Labs">
+  <meta name="twitter:description" content="IABEE Electrical Engineering Graduate (GPA 3.20/4.00, ETS TOEFL ITP 590 Silver). Experience across PT INKA, PT PLN 20 kV PDKB, PLC/SCADA &amp; IIoT.">
+  <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
+
+  <link rel="stylesheet" href="styles/monograph.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Oktafian Bayu Prakosa, S.T.",
+    "jobTitle": "Electrical, Power & Industrial Automation Engineer",
+    "url": "https://oktafianbp.github.io/",
+    "email": "mailto:ooktafian77@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Madiun",
+      "addressRegion": "East Java",
+      "addressCountry": "ID"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universitas Islam Indonesia"
+    },
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "degree",
+        "name": "Bachelor of Engineering (S.T.) in Electrical Engineering (BAN-PT Unggul & IABEE Accredited)"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "certificate",
+        "name": "Official ETS TOEFL ITP Level 1 Score 590 (CEFR B2 Silver, Listening 63 C1, Cert. No. 1507638)"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "certificate",
+        "name": "UKK Industry Competency Certificate - Network Technician & MikroTik Routing (No. SRK/479)"
+      }
+    ],
+    "knowsAbout": [
+      "3-Phase Motor Protection (IEC 60947-4-1)",
+      "20 kV Power Distribution & PDKB Live-Line Maintenance",
+      "Siemens SIMATIC S7-1200 PLC & TIA Portal",
+      "Beckhoff TwinCAT 3",
+      "Modbus RTU RS485 & Web SCADA HMI",
+      "Off-Grid Solar PV & LiFePO4 Sizing",
+      "ESP32 Dual-Core FreeRTOS & IIoT",
+      "Laravel 11 & OWASP Top 10 Engineering"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/oktafianbp",
+      "https://github.com/oktafianbp",
+      "https://doi.org/10.66031/jupamu.v1i3.297",
+      "https://dspace.uii.ac.id/handle/123456789/58423"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="#top" aria-label="Oktafian Bayu Prakosa home">
+        <span class="brand-stamp" aria-hidden="true">OBP</span>
+        <span>Oktafian Bayu Prakosa, S.T.</span>
+      </a>
+      <nav aria-label="Primary portfolio sections">
+        <ul class="nav-links">
+          <li><a href="#simulators">Interactive Lab</a></li>
+          <li><a href="#work">Engineering Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#credentials">Credentials &amp; TOEFL</a></li>
+          <li><a href="#dossier">CV &amp; Dossier</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: ASYMMETRIC 34/66 SWISS MONOGRAPH COVER -->
+    <section id="top" class="hero-section" aria-label="Candidate monograph summary">
+      <div class="container hero-grid">
+        <aside class="hero-rail" aria-label="Key verified metrics and contact">
+          <p class="rail-eyebrow">Engineering Monograph · Edition 2026</p>
+
+          <div class="rail-metric">
+            <div class="rail-metric-value">15 kW / &lt;10 ms</div>
+            <div class="rail-metric-label">3-phase compressor protection panel &amp; dual-core Web SCADA HMI at PT INKA EDC</div>
+          </div>
+
+          <div class="rail-metric">
+            <div class="rail-metric-value">18,143.197 kWh</div>
+            <div class="rail-metric-label">Preserved across 347 live-line PDKB jobs (908,834 customers) in PT PLN 20 kV study</div>
+          </div>
+
+          <div class="rail-metric">
+            <div class="rail-metric-value">394 Tests</div>
+            <div class="rail-metric-label">Co-architected 6-division cost governance platform (6,255 assertions, 85% ETag cut)</div>
+          </div>
+
+          <div class="rail-metric">
+            <div class="rail-metric-value">TOEFL ITP 590</div>
+            <div class="rail-metric-label">Official ETS Silver (Listening 63 C1, Structure 63, Reading 51, Cert. 1507638)</div>
+          </div>
+
+          <div class="rail-contact">
+            <div><strong>Location:</strong> Madiun, East Java, Indonesia</div>
+            <div><strong>Availability:</strong> Immediate · Open to Global Relocation</div>
+            <div><a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a></div>
+            <div><a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">linkedin.com/in/oktafianbp</a></div>
+            <div><a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">github.com/oktafianbp</a></div>
+          </div>
+        </aside>
+
+        <div class="hero-main">
+          <h1>Oktafian Bayu Prakosa, S.T.</h1>
+          <p class="hero-subtitle">Electrical, Power &amp; Industrial Automation Engineer | IIoT &amp; Enterprise Software</p>
+          <p class="hero-lead">
+            Electrical Engineering graduate from Universitas Islam Indonesia (<strong>BAN-PT Unggul &amp; IABEE Internationally Accredited</strong>, <strong>144 SKS</strong>, <strong>GPA 3.20/4.00</strong>). Field-tested across live <strong>20 kV utility distribution</strong>, <strong>IEC 60947 3-phase motor protection</strong>, <strong>Siemens S7-1200 &amp; Beckhoff TwinCAT 3 PLC/SCADA</strong>, <strong>off-grid solar PV</strong>, and CI-verified industrial software.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#simulators">Run Live Simulators</a>
+            <a class="btn btn-dark" href="#dossier">Download Official CVs</a>
+            <a class="btn" href="assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">View ETS TOEFL 590 Cert.</a>
+          </div>
+
+          <div class="table-scroll">
+            <table class="index-table" aria-label="Verified engineering projects index">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Engineering Work</th>
+                  <th>Organization / Verification</th>
+                  <th>Primary Repository &amp; Proof</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="index-num">01</td>
+                  <td><a href="#work-motor">15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA</a></td>
+                  <td>PT INKA (Persero) EDC</td>
+                  <td><a href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada" target="_blank" rel="noopener noreferrer">GitHub + CI</a></td>
+                </tr>
+                <tr>
+                  <td class="index-num">02</td>
+                  <td><a href="#work-power">20 kV Distribution &amp; PDKB Live-Line Reliability</a></td>
+                  <td>PT PLN UP3 Surakarta (Signed KP)</td>
+                  <td><a href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub + IEEE 1366</a></td>
+                </tr>
+                <tr>
+                  <td class="index-num">03</td>
+                  <td><a href="#work-plc">Siemens S7-1200 Milk-Filling Line &amp; 10 Modules</a></td>
+                  <td>UII Automation Lab (S7-PLCSIM)</td>
+                  <td><a href="https://youtu.be/XCzKxR5flfQ" target="_blank" rel="noopener noreferrer">TIA Video</a> · <a href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite" target="_blank" rel="noopener noreferrer">SCL/CI</a></td>
+                </tr>
+                <tr>
+                  <td class="index-num">04</td>
+                  <td><a href="#work-cost">6-Division Manufacturing Cost Governance (NDA-Safe)</a></td>
+                  <td>PT INKA (Persero) EDC</td>
+                  <td><a href="https://github.com/oktafianbp/enterprise-manufacturing-cost-governance" target="_blank" rel="noopener noreferrer">Clean-Room PHP + CI</a></td>
+                </tr>
+                <tr>
+                  <td class="index-num">05</td>
+                  <td><a href="#work-solar">600W Off-Grid Solar PV &amp; IoT Street Lighting</a></td>
+                  <td>JUPAMU Vol. 1 No. 3 (May 2026)</td>
+                  <td><a href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer">DOI 10.66031</a></td>
+                </tr>
+                <tr>
+                  <td class="index-num">06</td>
+                  <td><a href="#work-paddy">Solar 4G LTE/NB-IoT Paddy Telemetry &amp; Naive Bayes</a></td>
+                  <td>UII Thesis (Grade A)</td>
+                  <td><a href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer">UII DSpace</a> · <a href="https://github.com/oktafianbp/solar-iot-paddy-field-telemetry" target="_blank" rel="noopener noreferrer">Repo</a></td>
+                </tr>
+                <tr>
+                  <td class="index-num">07</td>
+                  <td><a href="#work-forest-fire">ESP32 3-Stage Forest Fire Early Warning Hardware</a></td>
+                  <td>UII Disaster Mitigation Lab</td>
+                  <td><a href="https://github.com/oktafianbp/esp32-forest-fire-early-warning" target="_blank" rel="noopener noreferrer">Hardware + CI</a></td>
+                </tr>
+                <tr>
+                  <td class="index-num">08</td>
+                  <td><a href="#work-embedded">Hydroponic Web Telemetry &amp; Dual-MCU Smart Parking</a></td>
+                  <td>UII Embedded Labs</td>
+                  <td><a href="https://youtu.be/wnlTxblHokY" target="_blank" rel="noopener noreferrer">Demo Video</a> · <a href="https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry" target="_blank" rel="noopener noreferrer">Hardened PHP</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE ENGINEERING WORKBENCH (5 CLIENT-SIDE DIGITAL TWIN LABS) -->
+    <section id="simulators" class="band-white" aria-label="Interactive engineering workbench">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive Engineering Workbench</h2>
+          <span class="section-kicker">5 Client-Side Simulators Grounded in Actual Firmware &amp; Field Data</span>
+        </div>
+
+        <div class="sim-tabs" role="tablist" aria-label="Engineering simulator tabs">
+          <button type="button" class="btn" role="tab" data-sim-tab="sim-motor-scada" aria-selected="true" aria-pressed="true">01 Motor SCADA &amp; Modbus</button>
+          <button type="button" class="btn" role="tab" data-sim-tab="sim-power-pdkb" aria-selected="false" aria-pressed="false">02 20 kV PDKB &amp; Solar</button>
+          <button type="button" class="btn" role="tab" data-sim-tab="sim-plc-s7" aria-selected="false" aria-pressed="false">03 S7-1200 PLC Interlocks</button>
+          <button type="button" class="btn" role="tab" data-sim-tab="sim-cost-governance" aria-selected="false" aria-pressed="false">04 SHA-256 &amp; Incoterms (Dummy)</button>
+          <button type="button" class="btn" role="tab" data-sim-tab="sim-naive-bayes" aria-selected="false" aria-pressed="false">05 Naive Bayes Soil</button>
+        </div>
+
+        <!-- LAB 1: MOTOR PROTECTION & MODBUS -->
+        <div id="sim-motor-scada" class="sim-panel" role="tabpanel" data-sim-panel>
+          <h3>Lab 01: 15 kW 3-Phase Motor Protection &amp; Schneider PM2230 Modbus Decoder (<code>PROD_PM2230_V19</code>)</h3>
+          <p>Test how the Core 1 loop separates normal 180 A DOL startup inrush (<code>7.0 s</code> debounce) from sustained faults that latch into ESP32 NVS Flash.</p>
+          <div class="sim-grid">
+            <div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="motor-v">Line-to-Line Voltage (Reg 3020, limit 342-399 V)</label><span id="motor-v-val" class="mono">380.0 VAC</span></div>
+                <input id="motor-v" type="range" min="310" max="425" step="0.5" value="380">
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="motor-i">Phase Current (Reg 3000, trip &gt;= 29.49 A)</label><span id="motor-i-val" class="mono">25.64 A</span></div>
+                <input id="motor-i" type="range" min="10" max="45" step="0.1" value="25.64">
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="motor-p">Active Power (Reg 3060, trip &gt;= 16.50 kW)</label><span id="motor-p-val" class="mono">14.80 kW</span></div>
+                <input id="motor-p" type="range" min="6" max="19" step="0.1" value="14.8">
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="motor-t">Stator PT100 Temperature (trip &gt;= 100.0 C)</label><span id="motor-t-val" class="mono">58.0 C</span></div>
+                <input id="motor-t" type="range" min="35" max="115" step="0.5" value="58">
+              </div>
+
+              <div class="preset-row">
+                <button type="button" class="btn" id="motor-preset-normal">Normal 25.64 A</button>
+                <button type="button" class="btn" id="motor-preset-inrush">Simulate 180 A DOL Inrush (4.5 s)</button>
+                <button type="button" class="btn btn-primary" id="motor-preset-overcurrent">Sustained 31.5 A Fault (&gt;7 s)</button>
+                <button type="button" class="btn btn-dark" id="motor-reset-nvs">Reset NVS Fault Latch</button>
+              </div>
+            </div>
+
+            <div class="status-readout">
+              <div id="motor-status-banner" class="status-banner status-ok" role="status" aria-live="polite">STATE: NORMAL</div>
+              <div class="kv-grid">
+                <div class="kv-box"><div class="kv-key">Fuji SC-N2 K1</div><div id="motor-contactor-val" class="kv-val">CLOSED</div></div>
+                <div class="kv-box"><div class="kv-key">Debounce Window</div><div id="motor-debounce-val" class="kv-val">Idle (0.0 s)</div></div>
+                <div class="kv-box"><div class="kv-key">NVS Flash Latch</div><div id="motor-nvs-val" class="kv-val">CLEAR</div></div>
+              </div>
+              <div style="margin-top: 14px; border-top: 1px solid var(--rule-hairline); padding-top: 12px;">
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                  <label>Word Order:
+                    <select id="motor-word-order">
+                      <option value="ABCD">ABCD (Schneider Std)</option>
+                      <option value="CDAB">CDAB (Word Swap)</option>
+                    </select>
+                  </label>
+                  <label>PDU Base Offset:
+                    <select id="motor-pdu-offset">
+                      <option value="-1">-1 (0-based 3019)</option>
+                      <option value="0">0 (1-based 3020)</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="kv-key">Live Modbus RTU Request Frame (Slave 1, FC 0x03 + CRC16):</div>
+                <div id="motor-modbus-req" class="mono" style="margin-bottom:6px; word-break:break-all;">01 03 0B CB 00 02</div>
+                <div class="kv-key">Decoded Float32 Words for V_RS:</div>
+                <div id="motor-modbus-words" class="mono">0x43BE 0x0000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 2: 20 KV PDKB & SOLAR PV -->
+        <div id="sim-power-pdkb" class="sim-panel" role="tabpanel" data-sim-panel hidden>
+          <h3>Lab 02: PT PLN 20 kV PDKB Reliability Ledger &amp; 600W Solar PV CAPEX Explorer</h3>
+          <div class="sim-grid">
+            <div>
+              <div class="control-group">
+                <label for="pdkb-month-select"><strong>Select Official 2024 UP3 Surakarta Reporting Period:</strong></label>
+                <select id="pdkb-month-select" style="width:100%; min-height:44px; margin-top:6px; padding:8px;">
+                  <option value="total">6-Month Signed Summary (347 PDKB Points, 18,143.197 kWh)</option>
+                  <option value="jun">June 2024 Peak (908,834 Customers, Rp 6,121,996.48)</option>
+                  <option value="may">May 2024 (905,879 Customers, 4,004.384 kWh)</option>
+                  <option value="apr">April 2024 (903,743 Customers, 4,659.513 kWh)</option>
+                  <option value="mar">March 2024 (900,703 Customers, 1,354.424 kWh)</option>
+                  <option value="feb">February 2024 (56 Outages Avoided, 2,797.180 kWh)</option>
+                  <option value="jan">January 2024 (SAIDI 25.00 vs 13.74 min/cust)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="pdkb-current">20 kV Feeder Current I (PF 0.85)</label><span id="pdkb-current-val" class="mono">93 A</span></div>
+                <input id="pdkb-current" type="range" min="90" max="96" step="1" value="93">
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="pdkb-hours">Live-Line Intervention Duration t</label><span id="pdkb-hours-val" class="mono">2.0 hr</span></div>
+                <input id="pdkb-hours" type="range" min="0.5" max="6" step="0.5" value="2.0">
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="solar-poles">600W Solar PV Poles (JUPAMU 100 Wp/pole)</label><span id="solar-poles-val" class="mono">6 poles (600 Wp)</span></div>
+                <input id="solar-poles" type="range" min="1" max="20" step="1" value="6">
+              </div>
+            </div>
+
+            <div class="status-readout">
+              <div class="kv-grid">
+                <div class="kv-box"><div class="kv-key">Customers Served</div><div id="pdkb-customers-out" class="kv-val">908,834</div></div>
+                <div class="kv-box"><div class="kv-key">SAIDI Impact</div><div id="pdkb-saidi-out" class="kv-val">&gt;55% SAIDI cut</div></div>
+                <div class="kv-box"><div class="kv-key">SAIFI Impact</div><div id="pdkb-saifi-out" class="kv-val">68% SAIFI cut</div></div>
+                <div class="kv-box"><div class="kv-key">Energy Preserved</div><div id="pdkb-kwh-out" class="kv-val">18,143.197 kWh</div></div>
+                <div class="kv-box"><div class="kv-key">Revenue Preserved</div><div id="pdkb-rp-out" class="kv-val">Rp 20,566,420.53</div></div>
+                <div class="kv-box"><div class="kv-key">E_safe = sqrt(3)*20kV*I*0.85*t</div><div id="pdkb-esafe-out" class="kv-val">5476.75 kWh</div></div>
+              </div>
+              <div style="margin-top: 12px; border-top: 1px solid var(--rule-hairline); padding-top: 10px;">
+                <div class="kv-key">JUPAMU Solar CAPEX vs. Conventional Grid-Wired Extension:</div>
+                <div id="solar-capex-out" class="kv-val">Rp 1,518,000 vs Rp 12,216,000</div>
+                <div id="solar-saved-out" class="mono" style="color:var(--accent-copper); font-weight:700;">Rp 10,698,000 (87.6% cut)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 3: SIEMENS S7-1200 PLC -->
+        <div id="sim-plc-s7" class="sim-panel" role="tabpanel" data-sim-panel hidden>
+          <h3>Lab 03: Siemens SIMATIC S7-1200 (CPU 1214) Bottle-Filling Sequence &amp; Safety Interlocks</h3>
+          <div class="sim-grid">
+            <div>
+              <div class="preset-row">
+                <button type="button" class="btn btn-primary" id="plc-btn-start">Pulse Start (%I0.0)</button>
+                <button type="button" class="btn" id="plc-btn-bottle">Trigger Photoelectric (%I0.2)</button>
+                <button type="button" class="btn btn-dark" id="plc-btn-estop">Drop Stop / E-Stop (%I0.1 NC)</button>
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="plc-temp">Milk Tank Temperature (Heater Q0.4 &lt; 63.0 C)</label><span id="plc-temp-val" class="mono">65.0 C</span></div>
+                <input id="plc-temp" type="range" min="45" max="80" step="0.5" value="65">
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="plc-level">Tank Volume (Refill Q0.6 + Alarm Q0.5 &lt; 50 L)</label><span id="plc-level-val" class="mono">100 L</span></div>
+                <input id="plc-level" type="range" min="15" max="120" step="1" value="100">
+              </div>
+            </div>
+
+            <div class="status-readout">
+              <div id="plc-status-banner" class="status-banner status-warn" role="status" aria-live="polite">STANDBY</div>
+              <div class="kv-grid">
+                <div class="kv-box"><div class="kv-key">%Q0.0 Conveyor</div><div id="plc-q00" class="kv-val">OFF (0)</div></div>
+                <div class="kv-box"><div class="kv-key">%Q0.1 Fill Valve</div><div id="plc-q01" class="kv-val">OFF (0)</div></div>
+                <div class="kv-box"><div class="kv-key">%Q0.4 Heater</div><div id="plc-q04" class="kv-val">OFF</div></div>
+                <div class="kv-box"><div class="kv-key">%Q0.6 Refill</div><div id="plc-q06" class="kv-val">OFF</div></div>
+                <div class="kv-box"><div class="kv-key">%Q0.5 Alarm</div><div id="plc-q05" class="kv-val">OFF</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 4: NDA-SAFE COST GOVERNANCE -->
+        <div id="sim-cost-governance" class="sim-panel" role="tabpanel" data-sim-panel hidden>
+          <h3>Lab 04: [DUMMY EXAMPLE] Multi-Division RBAC, Incoterms Ladder &amp; Live SHA-256 Chain</h3>
+          <p><strong>Confidentiality Notice:</strong> Strictly clean-room dummy integers (zero corporate figures or proprietary code). Click <em>Simulate DB Tamper</em> to watch browser <code>crypto.subtle.digest('SHA-256')</code> catch modified history.</p>
+          <div class="sim-grid">
+            <div>
+              <div style="display:grid; gap:12px;">
+                <label><strong>Active User Persona (ISO 37001 SoD):</strong>
+                  <select id="cost-role" style="width:100%; min-height:44px; padding:8px;">
+                    <option value="engineering">Engineering Division (BOM Owner)</option>
+                    <option value="logistics">Logistics Division (Incoterms Owner)</option>
+                    <option value="finance">Finance Division (Risk Policy)</option>
+                    <option value="executive">Executive Approval Committee</option>
+                  </select>
+                </label>
+                <label><strong>Workflow Lock State:</strong>
+                  <select id="cost-state" style="width:100%; min-height:44px; padding:8px;">
+                    <option value="DRAFT">DRAFT (Division Edits Permitted)</option>
+                    <option value="UNDER_REVIEW">UNDER_REVIEW (HTTP 422 Lock)</option>
+                    <option value="APPROVED">APPROVED (Immutable Hash Seal)</option>
+                  </select>
+                </label>
+                <div class="control-group">
+                  <div class="control-label-row"><label for="cost-units">Dummy Order Quantity (Multi-Unit BOM Scaling)</label><span id="cost-units-val" class="mono">10 dummy units</span></div>
+                  <input id="cost-units" type="range" min="1" max="50" step="1" value="10">
+                </div>
+                <div class="preset-row">
+                  <button type="button" class="btn btn-primary" id="cost-btn-tamper">Simulate DB Tamper</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="status-readout">
+              <div id="cost-audit-banner" class="status-banner status-ok" role="status" aria-live="polite">SHA-256 AUDIT CHAIN VERIFIED</div>
+              <div class="kv-box" style="margin-bottom:10px;"><div class="kv-key">Division Write Access Check</div><div id="cost-rbac-out" class="kv-val" style="font-size:0.94rem;">HTTP 200 OK</div></div>
+              <div class="kv-box"><div class="kv-key">Monotonic Dummy Incoterms 2020 Ladder (Integer Minor Units)</div><div id="cost-ladder-out" class="kv-val" style="font-size:0.94rem;">EXW -&gt; FOB -&gt; DDP</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 5: GAUSSIAN NAIVE BAYES -->
+        <div id="sim-naive-bayes" class="sim-panel" role="tabpanel" data-sim-panel hidden>
+          <h3>Lab 05: On-Device Gaussian Naive Bayes Soil Fertility Classifier (<code>paddy_field_monitor.ino</code>)</h3>
+          <div class="sim-grid">
+            <div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="nb-r">TCS3200 Red Frequency (R)</label><span id="nb-r-val" class="mono">224.1</span></div>
+                <input id="nb-r" type="range" min="10" max="320" step="0.1" value="224.1">
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="nb-g">TCS3200 Green Frequency (G)</label><span id="nb-g-val" class="mono">234.6</span></div>
+                <input id="nb-g" type="range" min="10" max="320" step="0.1" value="234.6">
+              </div>
+              <div class="control-group">
+                <div class="control-label-row"><label for="nb-b">TCS3200 Blue Frequency (B)</label><span id="nb-b-val" class="mono">240.0</span></div>
+                <input id="nb-b" type="range" min="10" max="320" step="0.1" value="240.0">
+              </div>
+              <div class="preset-row">
+                <button type="button" class="btn btn-primary" id="nb-preset-subur">Field Test 1 (224.1, 234.6, 240.0)</button>
+                <button type="button" class="btn btn-dark" id="nb-preset-kurang">Field Test 2 (28.3, 42.1, 41.1)</button>
+              </div>
+            </div>
+
+            <div class="status-readout">
+              <div id="nb-status-banner" class="status-banner status-ok" role="status" aria-live="polite">PREDICTED SOIL CLASS</div>
+              <div class="kv-grid">
+                <div class="kv-box"><div class="kv-key">log P(Subur | RGB)</div><div id="nb-log-subur" class="kv-val">-166.95</div></div>
+                <div class="kv-box"><div class="kv-key">log P(Kurang | RGB)</div><div id="nb-log-kurang" class="kv-val">-266.07</div></div>
+              </div>
+              <p style="font-size:0.86rem; color:var(--ink-secondary); margin:12px 0 0;">Uses exact calibrated Gaussian means and standard deviations embedded in Arduino Uno thesis firmware (93.34% moisture accuracy, n=50).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FILTERABLE ENGINEERING WORKS (RHYTHM 3 VARIED LAYOUTS) -->
+    <section id="work" class="band-paper" aria-label="Selected engineering works">
+      <div class="container">
+        <div class="section-head">
+          <h2>Selected Engineering Works</h2>
+          <span class="section-kicker" id="filter-status-text">Showing 8 of 8 verified engineering works.</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by hiring discipline">
+          <button type="button" class="btn" data-filter-btn="all" aria-pressed="true">All Disciplines (8)</button>
+          <button type="button" class="btn" data-filter-btn="power" aria-pressed="false">Electrical &amp; Power (4)</button>
+          <button type="button" class="btn" data-filter-btn="automation" aria-pressed="false">PLC &amp; Automation (5)</button>
+          <button type="button" class="btn" data-filter-btn="software" aria-pressed="false">Industrial Software &amp; IIoT (5)</button>
+        </div>
+
+        <!-- 01 MOTOR PROTECTION (Schematic + Ledger Split) -->
+        <article id="work-motor" class="work-item" data-work-cats="power automation software">
+          <div class="chapter-header">
+            <div class="chapter-num">01</div>
+            <div>
+              <h3 class="chapter-title">3-Phase 15 kW Compressor Motor Protection &amp; Dual-Core Web SCADA</h3>
+              <div class="chapter-meta">PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present · IEC 60947-4-1 / IEC 62053-21 / IEC 60751</div>
+            </div>
+          </div>
+          <div class="split-wide">
+            <div>
+              <p>Designed and bench-validated a dual-core protection controller separating deterministic field tripping (Core 1: 500 ms Modbus RTU RS485 + SPI 3-wire PT100) from asynchronous HMI telemetry (Core 0: &lt;10 ms Localhost Web SCADA + SoftAP fallback + 2 s ThingsBoard MQTT).</p>
+              <div class="table-scroll">
+                <table class="ledger">
+                  <thead><tr><th>Parameter / Hardware</th><th>Verified Specification</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Nominal &amp; Trip</strong></td><td><code>25.64 A</code> nominal; trips at <code>&gt;= 29.49 A</code>, <code>&lt; 342 / &gt; 399 VAC</code>, <code>&gt;= 16.50 kW</code>, <code>&gt;= 100.0 C</code></td></tr>
+                    <tr><td><strong>Inrush &amp; Switchgear</strong></td><td><code>7.0 s</code> DOL debounce, three <code>300/5 A</code> CTs (180 A inrush safety), <code>50 A Fuji SC-N2</code> (+35% AC-3 margin)</td></tr>
+                    <tr><td><strong>EMC &amp; Fault Latch</strong></td><td><code>EL817</code> 5 kV optocouplers, LV right duct / 220 VAC left duct split, ESP32 NVS Flash fault latch</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="link-row">
+                <a class="btn btn-primary" href="#sim-motor-scada">Open SCADA Digital Twin</a>
+                <a class="btn" href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada" target="_blank" rel="noopener noreferrer">GitHub Repo + CI Tests</a>
+              </div>
+            </div>
+            <div class="gallery-3">
+              <figure class="plate">
+                <img src="assets/media/motor_shield.jpg" width="142" height="205" style="max-height:205px; width:auto; margin:0 auto;" loading="lazy" alt="ESP32 expansion board header layout for panel integration">
+                <figcaption>ESP32 expansion board</figcaption>
+              </figure>
+              <figure class="plate">
+                <img src="assets/media/motor_rs485.jpg" width="269" height="665" style="max-height:205px; width:auto; margin:0 auto;" loading="lazy" alt="MAX485 RS485 and MAX31865 PT100 panel wiring">
+                <figcaption>RS485 &amp; PT100 sensing</figcaption>
+              </figure>
+              <figure class="plate">
+                <img src="assets/media/motor_optocoupler.jpg" width="269" height="205" style="max-height:205px; width:auto; margin:0 auto;" loading="lazy" alt="EL817 5 kV optocoupler relay stage driving contactor">
+                <figcaption>EL817 5 kV relay driver</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 PT PLN 20 KV PDKB (Data Journalism Spread) -->
+        <article id="work-power" class="work-item" data-work-cats="power">
+          <div class="chapter-header">
+            <div class="chapter-num">02</div>
+            <div>
+              <h3 class="chapter-title">20 kV Distribution Network Operations &amp; PDKB Live-Line Reliability Study</h3>
+              <div class="chapter-meta">PT PLN (Persero) UP3 Surakarta, ULP Kartasura · Oct 2024 - Nov 2024 · Signed KP Report</div>
+            </div>
+          </div>
+          <p>Assisted utility field engineers inspecting energized 20 kV transformers, MV cables, PMT circuit breakers, LBS/DS switches, and protection relays under K3 supervision (zero safety incidents, zero outages during PEPARNAS national standby). Quantified <strong>347 PDKB live-line jobs</strong> across <strong>895,550 - 908,834 customers</strong>, proving <strong>&gt;55% SAIDI</strong> and <strong>68% SAIFI</strong> reductions that preserved <strong>18,143.197 kWh</strong> (<strong>Rp 20,566,420.53</strong>).</p>
+          <div class="table-scroll">
+            <table class="ledger">
+              <thead><tr><th>Month (2024)</th><th>Customers</th><th>SAIDI (Without vs. With PDKB)</th><th>SAIFI (Without vs. With)</th><th>Energy Preserved</th><th>Revenue Preserved</th></tr></thead>
+              <tbody>
+                <tr><td>January</td><td>895,550</td><td>25.00 vs. <strong>13.74 min</strong></td><td>1.44 vs. <strong>0.55x</strong></td><td>0.000 kWh</td><td>Rp 0 (Switching/Jumper)</td></tr>
+                <tr><td>February</td><td>895,550</td><td>Avoided on 56 points</td><td>1.44 vs. <strong>0.44x</strong></td><td>2,797.180 kWh</td><td>Rp 3,152,422</td></tr>
+                <tr><td>March</td><td>900,703</td><td>25.00 vs. <strong>11.82 min</strong></td><td>1.47 vs. <strong>0.47x</strong></td><td>1,354.424 kWh</td><td>Rp 1,527,790</td></tr>
+                <tr><td>April</td><td>903,743</td><td>14.75 vs. <strong>5.99 min</strong></td><td>1.41 vs. <strong>0.41x</strong></td><td>4,659.513 kWh</td><td>Rp 5,251,271</td></tr>
+                <tr><td>May</td><td>905,879</td><td>20.00 vs. <strong>9.06 min</strong></td><td>1.45 vs. <strong>0.45x</strong></td><td>4,004.384 kWh</td><td>Rp 4,512,941</td></tr>
+                <tr><td>June (Peak)</td><td>908,834</td><td>14.00 vs. <strong>5.36 min</strong></td><td>1.38 vs. <strong>0.38x</strong></td><td><strong>5,417.696 kWh</strong></td><td><strong>Rp 6,121,996.48</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="link-row">
+            <a class="btn btn-primary" href="#sim-power-pdkb">Explore 20 kV &amp; Solar Calculator</a>
+            <a class="btn" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub Power &amp; IEEE 1366 Repo</a>
+          </div>
+        </article>
+
+        <!-- 03 SIEMENS S7-1200 PLC -->
+        <article id="work-plc" class="work-item" data-work-cats="automation power">
+          <div class="chapter-header">
+            <div class="chapter-num">03</div>
+            <div>
+              <h3 class="chapter-title">Siemens SIMATIC S7-1200 PLC Automation Suite &amp; TwinCAT 3</h3>
+              <div class="chapter-meta">IEC 61131-3 LAD / FBD / SCL · TIA Portal S7-PLCSIM &amp; Beckhoff TwinCAT 3</div>
+            </div>
+          </div>
+          <div class="split-reversed">
+            <div class="table-scroll">
+              <table class="ledger">
+                <thead><tr><th>Control Stage / Block</th><th>Verified Addressing &amp; Logic</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Bottle Indexing</strong></td><td>Photoelectric <code>%I0.2</code> stops conveyor <code>%Q0.0</code> for 5 s fill dwell</td></tr>
+                  <tr><td><strong>Filling Solenoid</strong></td><td><code>%Q0.1</code> opens strictly when conveyor <code>%Q0.0</code> is OFF</td></tr>
+                  <tr><td><strong>Heating &amp; Refill</strong></td><td>Heater <code>%Q0.4</code> (&lt;63.0 C), Refill <code>%Q0.6</code> &amp; Alarm <code>%Q0.5</code> (&lt;50 L)</td></tr>
+                  <tr><td><strong>Practicum Suite</strong></td><td>10 LAD/FBD modules (Star-Delta, Flow 5 L dosing, 5-bay CTUD, Analog 0..27648)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <p>Authored and verified deterministic industrial control sequences in Siemens TIA Portal S7-PLCSIM alongside IEC 61131-3 SCL mirrors (<code>FB_MilkFillingLine.scl</code>, <code>FC_AnalogScaling.scl</code>), plus practical competency on Beckhoff TwinCAT 3 (TwinSAFE and Scope View).</p>
+              <div class="link-row">
+                <a class="btn btn-primary" href="#sim-plc-s7">Run PLC Sequence Stepper</a>
+                <a class="btn" href="https://youtu.be/XCzKxR5flfQ" target="_blank" rel="noopener noreferrer">Watch TIA Portal Demo (YouTube)</a>
+                <a class="btn" href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite" target="_blank" rel="noopener noreferrer">GitHub PLC Suite + CI</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 NDA-SAFE COST GOVERNANCE -->
+        <article id="work-cost" class="work-item" data-work-cats="software automation">
+          <div class="chapter-header">
+            <div class="chapter-num">04</div>
+            <div>
+              <h3 class="chapter-title">Enterprise Multi-Division Manufacturing Cost &amp; Approval Governance</h3>
+              <div class="chapter-meta">PT INKA EDC Internship · Clean-Room Architecture Notice: All Public Code Uses Strictly Dummy Placeholders</div>
+            </div>
+          </div>
+          <div class="split-wide">
+            <div>
+              <p>Co-architected a centralized Laravel 11 + MySQL 8.0 platform isolating six functional departments with ISO 37001 Segregation of Duties (22 user personas), Zero-Trust IAM, OWASP Top 10 API defenses, GitLab CI/CD + Ansible/Nginx deployment, <strong>HTTP 304 ETag caching (-85% payload)</strong>, and <strong>394 automated tests (&gt;6,255 assertions, 100% pass)</strong>. No proprietary pricing sheets or corporate internals are published anywhere.</p>
+              <div class="link-row">
+                <a class="btn btn-primary" href="#sim-cost-governance">Try Dummy SHA-256 &amp; Incoterms Lab</a>
+                <a class="btn" href="https://github.com/oktafianbp/enterprise-manufacturing-cost-governance" target="_blank" rel="noopener noreferrer">Clean-Room PHP 8.3 Repo + CI</a>
+              </div>
+            </div>
+            <figure class="plate">
+              <img src="assets/media/p2_portal_concept.jpg" width="1088" height="771" loading="lazy" alt="Conceptual 6-division portal navigation boundary diagram without confidential numbers">
+              <figcaption>Conceptual 6-division workspace boundary (zero confidential tender figures displayed).</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 05 600W SOLAR PV STREET LIGHTING -->
+        <article id="work-solar" class="work-item" data-work-cats="power">
+          <div class="chapter-header">
+            <div class="chapter-num">05</div>
+            <div>
+              <h3 class="chapter-title">600W Off-Grid Solar PV &amp; IoT Public Street Lighting (Published JUPAMU 2026)</h3>
+              <div class="chapter-meta">Project Coordinator (5-Member Team) · Gunung Kidul · Peer-Reviewed DOI 10.66031/jupamu.v1i3.297</div>
+            </div>
+          </div>
+          <div class="gallery-2" style="margin-bottom:14px;">
+            <figure class="plate">
+              <img src="assets/media/solar_map.jpg" width="713" height="477" loading="lazy" alt="Geospatial site map of 6 commissioned 600W solar street light poles">
+              <figcaption>Geospatial pole layout across RTH Cingkrang stage, garden, and parking zones.</figcaption>
+            </figure>
+            <figure class="plate">
+              <img src="assets/media/solar_pole.jpg" width="672" height="896" style="max-height:320px; width:auto; margin:0 auto;" loading="lazy" alt="Commissioned 600W off-grid LiFePO4 solar street light pole with field team">
+              <figcaption>Commissioned off-grid LiFePO4 pole (100 Wp PV, 128-LED luminaire, 11-12 hr/night).</figcaption>
+            </figure>
+          </div>
+          <p>Commissioned six 100 Wp off-grid LiFePO4 solar street lights at <strong>Rp 253,000/unit</strong> vs. <strong>Rp 2,036,000/unit</strong> conventional grid wiring (<strong>87.6% capital cost reduction</strong>, 20-36 hr reserve). Published in JUPAMU Vol. 1 No. 3 (May 2026).</p>
+          <div class="link-row">
+            <a class="btn btn-primary" href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer">Read Published Paper (DOI)</a>
+            <a class="btn" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">Solar Sizing Code + CI</a>
+          </div>
+        </article>
+
+        <!-- 06 THESIS SOLAR 4G LTE PADDY -->
+        <article id="work-paddy" class="work-item" data-work-cats="power automation software">
+          <div class="chapter-header">
+            <div class="chapter-num">06</div>
+            <div>
+              <h3 class="chapter-title">Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry &amp; On-Device Naive Bayes</h3>
+              <div class="chapter-meta">Undergraduate Thesis (Final Grade A) · Universitas Islam Indonesia · Defended Jul 2025</div>
+            </div>
+          </div>
+          <div class="gallery-3" style="margin-bottom:14px;">
+            <figure class="plate">
+              <img src="assets/media/paddy_wiring.jpg" width="718" height="899" style="max-height:260px; width:auto; margin:0 auto;" loading="lazy" alt="Full solar battery SIM7000E and sensor wiring schematic">
+              <figcaption>Wiring schematic (PV, SCC, SIM7000E, TCS3200, FC-28)</figcaption>
+            </figure>
+            <figure class="plate">
+              <img src="assets/media/paddy_3d_cad.jpg" width="775" height="689" style="max-height:260px; width:auto; margin:0 auto;" loading="lazy" alt="Blender 3D structural enclosure and 2.2 m pole CAD model">
+              <figcaption>3D enclosure CAD &amp; 2.2 m pole structural model</figcaption>
+            </figure>
+            <figure class="plate">
+              <img src="assets/media/paddy_field.jpg" width="911" height="1094" style="max-height:260px; width:auto; margin:0 auto;" loading="lazy" alt="Field deployed solar LTE telemetry pole in paddy field">
+              <figcaption>Deployed off-grid pole (21.41 V PV peak, 93.34% accuracy)</figcaption>
+            </figure>
+          </div>
+          <p>Achieved <strong>93.34% field moisture accuracy</strong> (<code>n = 50</code>) and zero budget variance (Rp 2,302,000) running an on-device Gaussian Naive Bayes soil classifier over <code>SIM7000E</code> cellular telemetry.</p>
+          <div class="link-row">
+            <a class="btn btn-primary" href="#sim-naive-bayes">Test Naive Bayes Classifier</a>
+            <a class="btn" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer">UII DSpace Thesis</a>
+            <a class="btn" href="https://github.com/oktafianbp/solar-iot-paddy-field-telemetry" target="_blank" rel="noopener noreferrer">GitHub Thesis Repo + CI</a>
+          </div>
+        </article>
+
+        <!-- 07 FOREST FIRE EWS -->
+        <article id="work-forest-fire" class="work-item" data-work-cats="automation software">
+          <div class="chapter-header">
+            <div class="chapter-num">07</div>
+            <div>
+              <h3 class="chapter-title">Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Prototype</h3>
+              <div class="chapter-meta">Dec 2024 · Standalone Perfboard Hardware + 3-Stage Fusion Alarm</div>
+            </div>
+          </div>
+          <div class="gallery-2" style="margin-bottom:12px;">
+            <figure class="plate">
+              <img src="assets/media/fire_schematic.jpg" width="972" height="730" style="max-height:280px; width:auto; margin:0 auto;" loading="lazy" alt="ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic">
+              <figcaption>Multi-sensor circuit schematic (GPIO 34 IR, GPIO 32 MQ-135, GPIO 13 DHT11)</figcaption>
+            </figure>
+            <figure class="plate">
+              <img src="assets/media/fire_hardware.jpg" width="619" height="1100" style="max-height:280px; width:auto; margin:0 auto;" loading="lazy" alt="Assembled ESP32 forest fire early warning perfboard enclosure">
+              <figcaption>Commissioned perfboard prototype with 128x64 OLED &amp; escalating alarms</figcaption>
+            </figure>
+          </div>
+          <p>Eliminates single-sensor false triggers by correlating optical IR flame (<code>&lt; 2000</code>), MQ-135 smoke/gas (<code>&gt; 1800</code>), and DHT11 temperature (<code>&gt;= 30.0 C</code>) across 3 severity levels with continuous siren lockout on Stage 3.</p>
+          <div class="link-row">
+            <a class="btn" href="https://github.com/oktafianbp/esp32-forest-fire-early-warning" target="_blank" rel="noopener noreferrer">GitHub Fire EWS + CI</a>
+          </div>
+        </article>
+
+        <!-- 08 SUPPORTING EMBEDDED COMPENDIUM -->
+        <article id="work-embedded" class="work-item" data-work-cats="automation software">
+          <div class="chapter-header">
+            <div class="chapter-num">08</div>
+            <div>
+              <h3 class="chapter-title">Hydroponic Ultrasonic Telemetry &amp; Dual-Controller Smart Parking</h3>
+              <div class="chapter-meta">UII Electronic &amp; Embedded Systems Labs · 2024 - 2025</div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="ledger">
+              <thead><tr><th>Project</th><th>Hardware &amp; Protocol Stack</th><th>Verified Baseline &amp; Repository</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Hydroponic Reservoir Monitor</strong></td>
+                  <td>ESP32 + DHT22 + HC-SR04 -> Security-hardened PHP/MySQL portal</td>
+                  <td><code>&lt;= 20 cm</code> alert interlock · <a href="https://youtu.be/wnlTxblHokY" target="_blank" rel="noopener noreferrer">Demo Video</a> · <a href="https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry" target="_blank" rel="noopener noreferrer">GitHub + PHP CI</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Smart Parking Safety Monitor</strong></td>
+                  <td>Arduino Uno + ESP8266 UART gateway + TCRT5000, LDR, SW-420, DHT22</td>
+                  <td>IR 1000 vs 550, LDR 418 vs 863, thermal alert &gt;= 32 C · <a href="https://github.com/oktafianbp/iot-smart-parking-safety-telemetry" target="_blank" rel="noopener noreferrer">GitHub + CI</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INDUSTRIAL EXPERIENCE & ACADEMIC CREDENTIALS -->
+    <section id="experience" class="band-white" aria-label="Industrial experience">
+      <div class="container">
+        <div class="section-head">
+          <h2>Industrial Experience</h2>
+          <span class="section-kicker">Railway Manufacturing &amp; 20 kV Utility Operations</span>
+        </div>
+
+        <div class="split-wide">
+          <div>
+            <h3>PT Industri Kereta Api (Persero) · Engineering Development Center (EDC)</h3>
+            <p class="chapter-meta">MagangHub Engineering Program · Madiun, Indonesia · Aug 2026 - Present</p>
+            <ul>
+              <li>Designed and bench-validated a 3-phase 15 kW compressor motor protection and Dual-Core Web SCADA panel (Schneider PM2230 RS485, 300/5 A CTs, PT100 RTD, 50 A Fuji contactor, <code>&lt;10 ms</code> HMI).</li>
+              <li>Co-architected a clean-room multi-division cost-estimation and tiered sign-off platform (Laravel 11, PHP 8.3, MySQL 8.0, OWASP Top 10, GitLab CI/CD, 394 automated tests, 85% ETag payload cut).</li>
+            </ul>
+          </div>
+          <div>
+            <h3>PT PLN (Persero) UP3 Surakarta · ULP Kartasura</h3>
+            <p class="chapter-meta">Electrical Distribution Engineer Intern · Oct 2024 - Nov 2024</p>
+            <ul>
+              <li>Assisted energized 20 kV switchgear inspections (transformers, MV cables, PMT breakers, LBS/DS switches, protection relays) under strict K3 safety protocols (zero incidents, zero PEPARNAS outages).</li>
+              <li>Analyzed <strong>347 PDKB live-line jobs</strong> across <strong>908,834 customers</strong>, verifying <strong>18,143.197 kWh</strong> and <strong>Rp 20,566,420.53</strong> preserved over 6 months.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials" class="band-stone" aria-label="Academic and English credentials">
+      <div class="container">
+        <div class="section-head">
+          <h2>Education, ETS TOEFL ITP 590 &amp; Technical Standards</h2>
+          <span class="section-kicker">IABEE International Accreditation + Global English Readiness</span>
+        </div>
+
+        <div class="split-wide">
+          <div>
+            <h3>Bachelor of Electrical Engineering (S.T.) · GPA 3.20 / 4.00</h3>
+            <p class="chapter-meta">Universitas Islam Indonesia · 144 SKS · Graduated Oct 2025 · Accredited Unggul BAN-PT &amp; International IABEE</p>
+            <p>Top verified transcript courses: <strong>Smart Grid Systems (A)</strong>, <strong>Cellular Communication Systems (A)</strong>, <strong>Capita Selecta Telecommunications (A)</strong>, <strong>Microprocessors (A)</strong>, <strong>Thesis Solar 4G LTE/NB-IoT (A)</strong>, <strong>PLC &amp; SCADA (A/B)</strong>, <strong>Renewable Energy (A/B)</strong>, <strong>Biomedical Systems (A/B)</strong>, and <strong>Power System Protection (B+)</strong>.</p>
+            <p><strong>Vocational Background:</strong> SMK Telkom Malang (Computer Networking &amp; Engineering, Final Average 89.94/100) + <strong>UKK Industry Competency Certificate</strong> (PT BEON Intermedia x MikroTik VLAN &amp; Routing, No. SRK/479).</p>
+          </div>
+          <div class="status-readout">
+            <h3 style="margin-top:0;">Official ETS TOEFL ITP® 590 (CEFR B2 Silver)</h3>
+            <p style="font-size:0.92rem; margin-bottom:10px;">CILACS UII · Test Date: 07 Oct 2025 (1st Attempt) · Silver Certificate No. <code>1507638</code></p>
+            <div class="kv-grid">
+              <div class="kv-box"><div class="kv-key">Listening (CEFR C1)</div><div class="kv-val">63 / 68</div></div>
+              <div class="kv-box"><div class="kv-key">Structure (Top B2)</div><div class="kv-val">63 / 68</div></div>
+              <div class="kv-box"><div class="kv-key">Reading (CEFR B1)</div><div class="kv-val">51 / 67</div></div>
+            </div>
+            <div class="link-row">
+              <a class="btn btn-primary" href="assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">Download Public ETS Certificate (PDF)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CAREER DOSSIER DOWNLOADS -->
+    <section id="dossier" class="band-white" aria-label="Download official CVs and technical monograph">
+      <div class="container">
+        <div class="section-head">
+          <h2>Official Career Dossier &amp; Recruiter Contact</h2>
+          <span class="section-kicker">ATS-Verified PDFs (Synchronized via Google Drive)</span>
+        </div>
+
+        <p>Select the tailored 1-page ATS resume matching your engineering opening or inspect the complete 8-page technical monograph:</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV Track A: Electrical, Power &amp; PLC/SCADA (PDF)</a>
+          <a class="btn btn-dark" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Master Hybrid Engineering CV (PDF)</a>
+          <a class="btn" href="https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV Track B: Industrial Software &amp; IIoT (PDF)</a>
+          <a class="btn" href="https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing" target="_blank" rel="noopener noreferrer">8-Page Engineering Monograph (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px;">
+      <div><strong>Oktafian Bayu Prakosa, S.T.</strong> · Swiss Technical Print Edition · Hosted on GitHub Pages</div>
+      <div>
+        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a> ·
+        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/simulators.js"></script>
+</body>
+</html>
