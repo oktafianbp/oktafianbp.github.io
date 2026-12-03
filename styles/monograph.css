@@ -1,24 +1,45 @@
-/* Oktafian Bayu Prakosa Engineering Monograph Stylesheet
- * Palette tokens strictly anchored to DESIGN.md (WCAG AA checked):
- * Paper: #FAF8F5 | White: #FFFFFF | Stone: #F3EFE6
- * Ink: #18181B | Secondary Ink: #52525B | Hairline: #D4D4D8 | Accent: #9A3412
+/* Oktafian Bayu Prakosa Engineering Monograph & SCADA Telemetry Studio v2
+ * Palette tokens strictly WCAG 2.2 AA verified across all light & dark pairings:
+ * Editorial Light: #FAF8F5 | #FFFFFF | #F3EFE6 | Ink #0F172A | Slate #475569 | Copper #9A3412 | Teal #0F766E
+ * SCADA Dark: #0B1120 | #0F172A | #1E293B | Ink #F8FAFC | Muted #CBD5E1 | Sky #38BDF8 | Emerald #34D399 | Amber #FBBF24 | Crimson #F87171
  */
 
 :root {
   --bg-paper: #FAF8F5;
   --bg-white: #FFFFFF;
   --bg-stone: #F3EFE6;
-  --ink-primary: #18181B;
-  --ink-secondary: #52525B;
-  --rule-hairline: #D4D4D8;
-  --rule-strong: #18181B;
+  --bg-scada-deep: #0B1120;
+  --bg-scada-panel: #0F172A;
+  --bg-scada-card: #1E293B;
+
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --scada-ink: #F8FAFC;
+  --scada-muted: #CBD5E1;
+
+  --rule-hairline: #CBD5E1;
+  --rule-strong: #0F172A;
+  --scada-rule: #334155;
+
   --accent-copper: #9A3412;
   --accent-copper-hover: #7C2D12;
-  --status-safe: #166534;
-  --status-warn: #9A3412;
-  --font-serif: Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: Consolas, "Courier New", monospace;
+  --accent-teal: #0F766E;
+  --accent-teal-hover: #115E59;
+
+  --scada-sky: #38BDF8;
+  --scada-emerald: #34D399;
+  --scada-amber: #FBBF24;
+  --scada-copper-hi: #FB923C;
+  --scada-crimson: #F87171;
+
+  --status-ok-bg: #ECFDF5;
+  --status-ok-fg: #065F46;
+  --status-warn-bg: #FFFBEB;
+  --status-warn-fg: #92400E;
+
+  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
 }
 
 *, *::before, *::after {
@@ -31,15 +52,18 @@ html {
   color: var(--ink-primary);
 }
 
+section[id], article[id], div[data-sim-panel] {
+  scroll-margin-top: 80px;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--ink-primary);
   background-color: var(--bg-paper);
   font-variant-numeric: tabular-nums;
-  overflow-x: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -49,6 +73,7 @@ body {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -56,8 +81,8 @@ body {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--ink-primary);
-  color: var(--bg-white);
+  background: var(--bg-scada-panel);
+  color: var(--scada-ink);
   padding: 12px 18px;
   z-index: 1000;
   font-weight: 700;
@@ -78,16 +103,29 @@ a:hover {
   color: var(--accent-copper-hover);
 }
 
+.band-dark a:not(.btn) {
+  color: var(--scada-sky);
+}
+
+.band-dark a:not(.btn):hover {
+  color: var(--scada-amber);
+}
+
 button, input, select {
   font: inherit;
 }
 
-button, .btn, [role="tab"], input[type="range"] {
+button, .btn, [role="tab"], input[type="range"], .zoomable {
   cursor: pointer;
 }
 
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .topo-node:focus-visible {
   outline: 3px solid var(--accent-copper);
+  outline-offset: 2px;
+}
+
+.band-dark a:focus-visible, .band-dark button:focus-visible, .band-dark input:focus-visible, .band-dark select:focus-visible, .band-dark .topo-node:focus-visible {
+  outline: 3px solid var(--scada-sky);
   outline-offset: 2px;
 }
 
@@ -98,35 +136,44 @@ code, pre, .mono {
 
 code {
   background: var(--bg-stone);
+  color: var(--ink-primary);
   padding: 2px 6px;
   border-radius: 3px;
 }
 
-img {
+.band-dark code {
+  background: var(--bg-scada-card);
+  color: var(--scada-amber);
+  border: 1px solid var(--scada-rule);
+}
+
+img, svg {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-svg {
-  max-width: 100%;
-  height: auto;
-}
-
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 22px;
 }
 
-/* Header Navigation */
+/* Header Navigation (sticky on desktop/tablet; non-sticky on small mobile viewports) */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: static;
   z-index: 100;
-  background: var(--bg-paper);
+  background: rgba(250, 248, 245, 0.96);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--rule-hairline);
+}
+
+@media (min-width: 760px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
 }
 
 .nav-inner {
@@ -134,8 +181,8 @@ svg {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 64px;
+  gap: 10px 18px;
+  min-height: 66px;
   padding: 8px 0;
 }
 
@@ -147,7 +194,7 @@ svg {
   color: var(--ink-primary);
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.125rem;
+  font-size: 1.08rem;
 }
 
 .brand-stamp {
@@ -158,16 +205,17 @@ svg {
   border: 2px solid var(--accent-copper);
   background: var(--bg-stone);
   color: var(--accent-copper);
-  font-family: var(--font-serif);
+  font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
 }
 
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -177,11 +225,11 @@ svg {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 8px 12px;
+  padding: 8px 11px;
   text-decoration: none;
   color: var(--ink-primary);
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   border-radius: 4px;
 }
 
@@ -190,137 +238,45 @@ svg {
   color: var(--accent-copper);
 }
 
-/* Asymmetric 34/66 Monograph Hero */
-.hero-section {
-  border-bottom: 1.5px solid var(--rule-strong);
-  background: var(--bg-paper);
+.nav-notion-link {
+  border: 1.5px solid var(--accent-teal);
+  color: var(--accent-teal) !important;
+  background: var(--bg-white);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0;
+.nav-notion-link:hover {
+  background: var(--accent-teal) !important;
+  color: var(--bg-white) !important;
 }
 
-@media (min-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 350px 1fr;
-  }
-}
-
-.hero-rail {
-  background: var(--bg-stone);
-  padding: 28px 24px;
-  border-bottom: 1px solid var(--rule-hairline);
-}
-
-@media (min-width: 900px) {
-  .hero-rail {
-    border-bottom: none;
-    border-right: 1px solid var(--rule-hairline);
-    padding: 36px 28px;
-  }
-}
-
-.rail-eyebrow {
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: var(--accent-copper);
-  font-size: 0.95rem;
-  margin: 0 0 18px;
-}
-
-.rail-metric {
-  border-top: 1px solid var(--rule-hairline);
-  padding: 14px 0;
-}
-
-.rail-metric-value {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-  line-height: 1.2;
-}
-
-.rail-metric-label {
-  font-size: 0.88rem;
-  color: var(--ink-secondary);
-  margin-top: 3px;
-}
-
-.rail-contact {
-  border-top: 1.5px solid var(--rule-strong);
-  padding-top: 16px;
-  margin-top: 10px;
-  font-size: 0.9rem;
-  display: grid;
-  gap: 6px;
-}
-
-.hero-main {
-  padding: 28px 24px;
-}
-
-@media (min-width: 900px) {
-  .hero-main {
-    padding: 38px 36px;
-  }
-}
-
-.hero-main h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.8vw, 2.85rem);
-  line-height: 1.15;
-  margin: 0 0 10px;
-  color: var(--ink-primary);
-}
-
-.hero-subtitle {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--accent-copper);
-  margin: 0 0 16px;
-}
-
-.hero-lead {
-  font-size: 1.03rem;
-  color: var(--ink-primary);
-  max-width: 68ch;
-  margin: 0 0 22px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
+/* Distinct Component Button Hierarchy (Zero Uniform Slop) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 10px 18px;
+  padding: 10px 17px;
   border-radius: 4px;
-  font-weight: 700;
-  font-size: 0.94rem;
+  font-weight: 600;
+  font-size: 0.92rem;
   text-decoration: none;
   border: 1.5px solid var(--ink-primary);
   background: var(--bg-white);
   color: var(--ink-primary);
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .btn:hover {
   background: var(--bg-stone);
   color: var(--ink-primary);
+  transform: translateY(-1px);
 }
 
 .btn-primary {
   background: var(--accent-copper);
   border-color: var(--accent-copper);
   color: var(--bg-white);
+  font-weight: 700;
 }
 
 .btn-primary:hover {
@@ -329,68 +285,312 @@ svg {
   color: var(--bg-white);
 }
 
-.btn-dark {
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
+.btn-teal {
+  background: var(--accent-teal);
+  border-color: var(--accent-teal);
   color: var(--bg-white);
+  font-weight: 700;
+}
+
+.btn-teal:hover {
+  background: var(--accent-teal-hover);
+  border-color: var(--accent-teal-hover);
+  color: var(--bg-white);
+}
+
+.btn-dark {
+  background: var(--bg-scada-panel);
+  border-color: var(--bg-scada-panel);
+  color: var(--bg-white);
+  font-weight: 700;
 }
 
 .btn-dark:hover {
-  background: #27272A;
+  background: var(--bg-scada-card);
   color: var(--bg-white);
 }
 
-.btn[aria-pressed="true"] {
-  background: var(--ink-primary);
-  color: var(--bg-white);
-  border-color: var(--ink-primary);
+.btn-scada-sky {
+  background: var(--scada-sky);
+  border-color: var(--scada-sky);
+  color: var(--bg-scada-deep);
+  font-weight: 700;
 }
 
-.index-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.93rem;
+.btn-scada-sky:hover {
+  background: #7DD3FC;
+  border-color: #7DD3FC;
+  color: var(--bg-scada-deep);
 }
 
-.index-table th {
-  text-align: left;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-secondary);
+.btn-scada-amber {
+  background: var(--scada-amber);
+  border-color: var(--scada-amber);
+  color: var(--bg-scada-deep);
+  font-weight: 700;
+}
+
+.btn-scada-amber:hover {
+  background: #FCD34D;
+  border-color: #FCD34D;
+  color: var(--bg-scada-deep);
+}
+
+.btn-scada-ghost {
+  background: var(--bg-scada-card);
+  border-color: var(--scada-rule);
+  color: var(--scada-ink);
+}
+
+.btn-scada-ghost:hover {
+  background: #283548;
+  border-color: var(--scada-sky);
+  color: var(--scada-ink);
+}
+
+/* Band 1: Asymmetric Executive Hero + Interactive Engineering Topology */
+.hero-section {
+  background: var(--bg-paper);
   border-bottom: 1.5px solid var(--rule-strong);
-  padding: 8px 10px 8px 0;
+  padding: 40px 0 46px;
 }
 
-.index-table td {
-  border-bottom: 1px solid var(--rule-hairline);
-  padding: 9px 10px 9px 0;
-  vertical-align: top;
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: stretch;
 }
 
-.index-num {
+@media (min-width: 960px) {
+  .hero-split {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 32px;
+  }
+}
+
+.hero-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-teal);
+  margin: 0 0 10px;
+}
+
+.hero-main h1 {
   font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.12;
+  margin: 0 0 10px;
+  color: var(--ink-primary);
+}
+
+.hero-subtitle {
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--accent-copper);
-  width: 38px;
+  margin: 0 0 14px;
 }
 
-/* Interactive Engineering Workbench */
+.hero-lead {
+  font-size: 1rem;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+  margin: 0 0 20px;
+}
+
+.hero-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+@media (min-width: 580px) {
+  .hero-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kpi-tile {
+  background: var(--bg-white);
+  border: 1px solid var(--rule-hairline);
+  border-top: 3px solid var(--accent-copper);
+  padding: 12px;
+}
+
+.kpi-tile-teal {
+  border-top-color: var(--accent-teal);
+}
+
+.kpi-tile-dark {
+  border-top-color: var(--ink-primary);
+}
+
+.kpi-val {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.kpi-cap {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.hero-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-hairline);
+}
+
+/* Interactive Dark Topology Console in Hero */
+.hero-console {
+  min-width: 0;
+  background: var(--bg-scada-panel);
+  border: 1.5px solid var(--scada-rule);
+  border-radius: 6px;
+  padding: 18px;
+  color: var(--scada-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.console-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--scada-rule);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.console-title {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--scada-sky);
+  letter-spacing: 0.04em;
+}
+
+.console-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--scada-emerald);
+  border: 1px solid var(--scada-emerald);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.topo-flow-line {
+  stroke-dasharray: 6 6;
+  animation: scadaFlow 2.8s linear infinite;
+}
+
+@keyframes scadaFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.topo-node rect {
+  transition: stroke 0.15s ease, fill 0.15s ease;
+}
+
+.topo-node:hover rect {
+  stroke: var(--scada-amber);
+  fill: #263549;
+}
+
+.console-caption {
+  font-size: 0.82rem;
+  color: var(--scada-muted);
+  margin: 10px 0 0;
+  border-top: 1px solid var(--scada-rule);
+  padding-top: 10px;
+}
+
+/* Band 2: Dark Proof & Verification Strip */
+.proof-strip {
+  background: var(--bg-scada-deep);
+  color: var(--scada-ink);
+  border-bottom: 1px solid var(--scada-rule);
+  padding: 16px 0;
+}
+
+.proof-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px 18px;
+  font-size: 0.86rem;
+}
+
+.proof-item {
+  border-left: 2px solid var(--scada-sky);
+  padding-left: 10px;
+}
+
+.proof-item strong {
+  display: block;
+  color: var(--scada-ink);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.proof-item span {
+  color: var(--scada-muted);
+}
+
+/* Section Wrappers */
 .band-white {
   background: var(--bg-white);
   border-bottom: 1px solid var(--rule-hairline);
-  padding: 48px 0;
+  padding: 52px 0;
 }
 
 .band-paper {
   background: var(--bg-paper);
   border-bottom: 1px solid var(--rule-hairline);
-  padding: 48px 0;
+  padding: 52px 0;
 }
 
 .band-stone {
   background: var(--bg-stone);
   border-bottom: 1px solid var(--rule-hairline);
-  padding: 48px 0;
+  padding: 52px 0;
+}
+
+.band-dark {
+  background: var(--bg-scada-deep);
+  color: var(--scada-ink);
+  border-bottom: 1px solid var(--scada-rule);
+  padding: 52px 0;
 }
 
 .section-head {
@@ -404,36 +604,89 @@ svg {
   margin-bottom: 24px;
 }
 
+.band-dark .section-head {
+  border-bottom-color: var(--scada-rule);
+}
+
 .section-head h2 {
   font-family: var(--font-serif);
-  font-size: 1.65rem;
+  font-size: 1.7rem;
   margin: 0;
   color: var(--ink-primary);
 }
 
+.band-dark .section-head h2 {
+  color: var(--scada-ink);
+}
+
 .section-kicker {
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   color: var(--accent-copper);
   font-weight: 700;
 }
 
+.band-dark .section-kicker {
+  color: var(--scada-sky);
+}
+
+/* Band 3: Dark SCADA Control-Room Workbench (#simulators) */
 .sim-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+  gap: 6px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--scada-rule);
+  padding-bottom: 12px;
+}
+
+.sim-tab-btn {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--scada-rule);
+  border-bottom: 3px solid transparent;
+  background: var(--bg-scada-panel);
+  color: var(--scada-muted);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 600;
+  border-radius: 4px 4px 0 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sim-tab-btn:hover {
+  background: var(--bg-scada-card);
+  color: var(--scada-ink);
+}
+
+.sim-tab-btn[aria-selected="true"] {
+  background: var(--bg-scada-card);
+  color: var(--scada-sky);
+  border-color: var(--scada-rule);
+  border-bottom-color: var(--scada-sky);
 }
 
 .sim-panel {
-  border: 1px solid var(--rule-hairline);
-  background: var(--bg-paper);
+  border: 1px solid var(--scada-rule);
+  background: var(--bg-scada-panel);
   padding: 22px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .sim-panel[hidden] {
   display: none;
+}
+
+.sim-panel h3 {
+  font-family: var(--font-serif);
+  margin: 0 0 8px;
+  color: var(--scada-ink);
+  font-size: 1.32rem;
+}
+
+.sim-panel > p {
+  color: var(--scada-muted);
+  margin: 0 0 18px;
 }
 
 .sim-grid {
@@ -442,10 +695,14 @@ svg {
   gap: 22px;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 880px) {
   .sim-grid {
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 0.95fr 1.05fr;
   }
+}
+
+.sim-controls-col, .sim-visual-col {
+  min-width: 0;
 }
 
 .control-group {
@@ -456,15 +713,26 @@ svg {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
+  color: var(--scada-ink);
   margin-bottom: 4px;
 }
 
 .control-group input[type="range"] {
   width: 100%;
   min-height: 36px;
-  accent-color: var(--accent-copper);
+  accent-color: var(--scada-sky);
+}
+
+.scada-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: var(--bg-scada-card);
+  color: var(--scada-ink);
+  border: 1px solid var(--scada-rule);
+  border-radius: 4px;
 }
 
 .preset-row {
@@ -474,65 +742,121 @@ svg {
   margin: 14px 0;
 }
 
-.status-readout {
-  border: 1.5px solid var(--rule-strong);
-  background: var(--bg-white);
+.status-readout-dark {
+  border: 1px solid var(--scada-rule);
+  background: var(--bg-scada-card);
   padding: 16px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .status-banner {
   padding: 10px 14px;
   font-weight: 700;
-  border-radius: 3px;
+  border-radius: 4px;
   margin-bottom: 14px;
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
-.status-ok {
-  background: var(--bg-stone);
-  color: var(--status-safe);
-  border-left: 4px solid var(--status-safe);
+.band-dark .status-ok {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--scada-emerald);
+  border-left: 4px solid var(--scada-emerald);
 }
 
-.status-fault {
-  background: #FEF2F2;
-  color: #991B1B;
-  border-left: 4px solid #991B1B;
+.band-dark .status-warn {
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--scada-amber);
+  border-left: 4px solid var(--scada-amber);
 }
 
-.status-warn {
-  background: #FFF7ED;
-  color: var(--accent-copper);
-  border-left: 4px solid var(--accent-copper);
+.band-dark .status-fault {
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--scada-crimson);
+  border-left: 4px solid var(--scada-crimson);
+}
+
+.svg-instrument-box {
+  background: var(--bg-scada-deep);
+  border: 1px solid var(--scada-rule);
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 14px;
 }
 
 .kv-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
   gap: 10px;
 }
 
-.kv-box {
-  border: 1px solid var(--rule-hairline);
-  background: var(--bg-paper);
+.band-dark .kv-box {
+  border: 1px solid var(--scada-rule);
+  background: var(--bg-scada-panel);
   padding: 10px 12px;
+  border-radius: 4px;
 }
 
-.kv-key {
-  font-size: 0.8rem;
-  color: var(--ink-secondary);
+.band-dark .kv-key {
+  font-size: 0.78rem;
+  color: var(--scada-muted);
 }
 
-.kv-val {
+.band-dark .kv-val {
   font-family: var(--font-mono);
-  font-size: 1.08rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--scada-ink);
+  word-break: break-word;
 }
 
-/* Filter Bar & RHYTHM 3 Work Sections */
+.modbus-box {
+  margin-top: 12px;
+  border-top: 1px solid var(--scada-rule);
+  padding-top: 12px;
+}
+
+.nb-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid var(--scada-rule);
+  background: var(--bg-scada-panel);
+  border-radius: 4px;
+}
+
+.nb-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  border: 1px solid var(--scada-ink);
+  flex-shrink: 0;
+}
+
+/* Band 4: Competency Radar & Standards Matrix */
+.radar-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .radar-split {
+    grid-template-columns: 0.82fr 1.18fr;
+  }
+}
+
+.radar-frame {
+  background: var(--bg-paper);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 6px;
+  padding: 18px;
+}
+
+/* Band 5: Filter Bar & RHYTHM 3 Editorial Engineering Works */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -540,8 +864,31 @@ svg {
   margin-bottom: 26px;
 }
 
+.filter-tab-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--rule-hairline);
+  border-radius: 999px;
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-tab-btn:hover {
+  border-color: var(--accent-copper);
+  color: var(--accent-copper);
+}
+
+.filter-tab-btn[aria-pressed="true"] {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--bg-white);
+}
+
 .work-item {
-  padding: 28px 0;
+  padding: 32px 0;
   border-top: 1px solid var(--rule-hairline);
 }
 
@@ -554,12 +901,12 @@ svg {
   grid-template-columns: 56px 1fr;
   gap: 14px;
   align-items: start;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .chapter-num {
   font-family: var(--font-serif);
-  font-size: 2.15rem;
+  font-size: 2.25rem;
   font-weight: 700;
   color: var(--accent-copper);
   line-height: 1;
@@ -567,13 +914,13 @@ svg {
 
 .chapter-title {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.48rem;
   margin: 0 0 4px;
   color: var(--ink-primary);
 }
 
 .chapter-meta {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--ink-secondary);
 }
 
@@ -584,9 +931,9 @@ svg {
   align-items: start;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 880px) {
   .split-wide {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.08fr 0.92fr;
   }
 }
 
@@ -597,16 +944,21 @@ svg {
   align-items: start;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 880px) {
   .split-reversed {
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 0.92fr 1.08fr;
   }
+}
+
+.split-wide > *, .split-reversed > *, .gallery-2 > *, .gallery-3 > * {
+  min-width: 0;
 }
 
 .gallery-3 {
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px;
+  margin-top: 14px;
 }
 
 @media (min-width: 720px) {
@@ -619,6 +971,7 @@ svg {
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
+  margin-top: 14px;
 }
 
 @media (min-width: 720px) {
@@ -627,27 +980,70 @@ svg {
   }
 }
 
-.plate {
+.plate, .diagram-frame {
+  margin: 0;
   border: 1px solid var(--rule-hairline);
   background: var(--bg-white);
   padding: 10px;
+  border-radius: 4px;
+  transition: transform 0.16s ease, border-color 0.16s ease;
 }
 
-.plate figcaption {
-  font-size: 0.84rem;
+.plate:hover, .diagram-frame:hover {
+  border-color: var(--accent-copper);
+  transform: translateY(-2px);
+}
+
+.plate-media-wrap {
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-paper);
+  border-radius: 2px;
+  padding: 4px;
+}
+
+.plate-media-wrap img {
+  max-height: 198px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.diagram-frame img {
+  width: 100%;
+  height: auto;
+  background: #FFFFFF;
+}
+
+.plate figcaption, .diagram-frame figcaption {
+  font-size: 0.83rem;
   color: var(--ink-secondary);
   margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.zoom-cue {
+  color: var(--accent-copper);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .table-scroll {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
 }
 
 table.ledger {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   margin: 12px 0;
   background: var(--bg-white);
 }
@@ -658,6 +1054,7 @@ table.ledger th {
   border-bottom: 1.5px solid var(--rule-strong);
   color: var(--ink-primary);
   font-weight: 700;
+  background: var(--bg-stone);
 }
 
 table.ledger td {
@@ -673,10 +1070,188 @@ table.ledger td {
   margin-top: 14px;
 }
 
+/* Band 6: Experience Timeline */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .timeline-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.timeline-card {
+  border: 1px solid var(--rule-hairline);
+  border-left: 4px solid var(--accent-copper);
+  background: var(--bg-paper);
+  padding: 20px 22px;
+  border-radius: 4px;
+}
+
+.timeline-card-teal {
+  border-left-color: var(--accent-teal);
+}
+
+.timeline-card h3 {
+  font-family: var(--font-serif);
+  margin: 0 0 4px;
+  font-size: 1.24rem;
+}
+
+.timeline-card ul {
+  padding-left: 20px;
+  margin: 12px 0 0;
+}
+
+.timeline-card li {
+  margin-bottom: 8px;
+}
+
+/* Band 7: TOEFL Score Bars & Transcript Pills */
+.grade-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.grade-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--bg-white);
+  border: 1px solid var(--rule-hairline);
+  padding: 4px 10px;
+  border-radius: 4px;
+  color: var(--ink-primary);
+}
+
+.grade-tag strong {
+  color: var(--accent-copper);
+  font-family: var(--font-mono);
+}
+
+.toefl-bar-group {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.toefl-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-family: var(--font-mono);
+  color: var(--scada-ink);
+  margin-bottom: 4px;
+}
+
+.toefl-track {
+  height: 10px;
+  background: var(--bg-scada-deep);
+  border-radius: 999px;
+  border: 1px solid var(--scada-rule);
+}
+
+.toefl-fill-emerald {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--scada-emerald);
+}
+
+.toefl-fill-sky {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--scada-sky);
+}
+
+.toefl-fill-amber {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--scada-amber);
+}
+
+/* Band 8: Dual-Portfolio Hub */
+.dossier-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .dossier-split {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.dossier-card {
+  background: var(--bg-scada-panel);
+  border: 1px solid var(--scada-rule);
+  border-radius: 6px;
+  padding: 22px;
+}
+
+.dossier-card h3 {
+  font-family: var(--font-serif);
+  margin: 0 0 8px;
+  color: var(--scada-ink);
+}
+
+.dossier-card p {
+  color: var(--scada-muted);
+  margin: 0 0 16px;
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(11, 17, 32, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-modal[hidden] {
+  display: none;
+}
+
+.lightbox-inner {
+  max-width: 980px;
+  width: 100%;
+  background: var(--bg-white);
+  border-radius: 6px;
+  padding: 16px;
+  color: var(--ink-primary);
+}
+
+.lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.lightbox-img {
+  max-height: 75vh;
+  width: auto;
+  margin: 0 auto;
+}
+
 /* Footer */
 .site-footer {
-  background: var(--bg-paper);
-  padding: 32px 0 44px;
+  background: var(--bg-scada-panel);
+  border-top: 1px solid var(--scada-rule);
+  padding: 28px 0 40px;
   font-size: 0.9rem;
-  color: var(--ink-secondary);
+  color: var(--scada-muted);
+}
+
+.site-footer a {
+  color: var(--scada-sky);
 }
