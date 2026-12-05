@@ -5,12 +5,13 @@
     return document.getElementById(id);
   }
 
-  /* ======================== AUDIENCE FILTERING ======================== */
+  /* ======================== AUDIENCE FILTERING (TOP PILLS + RIGHT COLLECTIONS) ======================== */
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-filter-btn]"));
+  var collectionFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-collection-filter]"));
   var workItems = Array.prototype.slice.call(document.querySelectorAll("[data-work-cats]"));
   var filterStatusEl = byId("filter-status-text");
 
-  function applyAudienceFilter(cat) {
+  function applyAudienceFilter(cat, scrollToWorks) {
     var visibleCount = 0;
     workItems.forEach(function (el) {
       var cats = (el.getAttribute("data-work-cats") || "").split(/\s+/);
@@ -22,14 +23,37 @@
       var active = btn.getAttribute("data-filter-btn") === cat;
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    collectionFilterButtons.forEach(function (btn) {
+      var active = btn.getAttribute("data-collection-filter") === cat;
+      btn.setAttribute("aria-current", active ? "true" : "false");
+    });
     if (filterStatusEl) {
       filterStatusEl.textContent = "Showing " + visibleCount + " of " + workItems.length + " verified engineering works.";
+    }
+    if (scrollToWorks && byId("work")) {
+      byId("work").scrollIntoView({ behavior: "smooth" });
     }
   }
 
   filterButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      applyAudienceFilter(btn.getAttribute("data-filter-btn") || "all");
+      applyAudienceFilter(btn.getAttribute("data-filter-btn") || "all", false);
+    });
+  });
+
+  collectionFilterButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyAudienceFilter(btn.getAttribute("data-collection-filter") || "all", true);
+    });
+  });
+
+  /* ======================== DOCK ACTIVE INDICATOR ======================== */
+  var dockLinks = Array.prototype.slice.call(document.querySelectorAll(".dock-link[href^='#']"));
+  dockLinks.forEach(function (lnk) {
+    lnk.addEventListener("click", function () {
+      dockLinks.forEach(function (item) {
+        item.setAttribute("data-active", item === lnk ? "true" : "false");
+      });
     });
   });
 
@@ -62,7 +86,7 @@
   window.addEventListener("hashchange", syncTabFromHash);
   syncTabFromHash();
 
-  /* Interactive Hero Topology Links */
+  /* Interactive Topology Nodes & Quick-Jump Controls */
   Array.prototype.slice.call(document.querySelectorAll("[data-jump-target]")).forEach(function (node) {
     function go() {
       var target = node.getAttribute("data-jump-target");
@@ -76,12 +100,14 @@
       }
     }
     node.addEventListener("click", go);
-    node.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        go();
-      }
-    });
+    if (node.tagName !== "BUTTON" && node.tagName !== "A") {
+      node.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          go();
+        }
+      });
+    }
   });
 
   /* ======================== LIGHTBOX DIAGRAM & PHOTO INSPECTOR ======================== */
@@ -95,7 +121,7 @@
     if (!lbModal || !lbImg) return;
     lastFocusedBeforeLb = document.activeElement;
     lbImg.src = src;
-    lbImg.alt = alt || "Engineering diagram";
+    lbImg.alt = alt || "Engineering schematic";
     if (lbTitle) lbTitle.textContent = alt || "Technical Plate";
     lbModal.hidden = false;
     if (lbClose) lbClose.focus();
@@ -110,19 +136,10 @@
     }
   }
 
-  Array.prototype.slice.call(document.querySelectorAll(".zoomable")).forEach(function (fig) {
-    fig.setAttribute("tabindex", "0");
-    fig.setAttribute("role", "button");
-    function triggerZoom() {
-      var img = fig.querySelector("img");
+  Array.prototype.slice.call(document.querySelectorAll(".zoom-trigger")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var img = btn.querySelector("img");
       if (img) openLightbox(img.src, img.alt);
-    }
-    fig.addEventListener("click", triggerZoom);
-    fig.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        triggerZoom();
-      }
     });
   });
 
