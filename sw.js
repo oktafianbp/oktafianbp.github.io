@@ -1,5 +1,5 @@
-/* Offline-first Service Worker for Oktafian Bayu Prakosa Engineering Workspace */
-const CACHE_NAME = "obp-workspace-v7-0-0";
+/* Network-first HTML/code + offline fallback Service Worker for Oktafian Bayu Prakosa Engineering Workspace */
+const CACHE_NAME = "obp-workspace-v7-1-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -34,6 +34,11 @@ const CORE_ASSETS = [
   "./assets/diagrams/dual_controller_architecture.svg"
 ];
 
+function isNetworkFirstPath(pathname, req) {
+  if (req.mode === "navigate") return true;
+  return /\.(?:html|css|js|json|xml|webmanifest)$/i.test(pathname) || pathname === "/" || pathname.endsWith("/");
+}
+
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME).then(function (cache) {
@@ -61,16 +66,21 @@ self.addEventListener("fetch", function (event) {
   var url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith("/data/repos_snapshot.json") || url.pathname.endsWith("/feed.xml")) {
+  if (isNetworkFirstPath(url.pathname, event.request)) {
     event.respondWith(
       fetch(event.request).then(function (resp) {
-        if (resp && resp.ok) {
+        if (resp && resp.ok && resp.type === "basic") {
           var clone = resp.clone();
           caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, clone); });
         }
         return resp;
       }).catch(function () {
-        return caches.match(event.request);
+        return caches.match(event.request).then(function (cached) {
+          if (cached) return cached;
+          if (event.request.mode === "navigate") {
+            return caches.match("./index.html");
+          }
+        });
       })
     );
     return;
@@ -86,10 +96,6 @@ self.addEventListener("fetch", function (event) {
         }
         return resp;
       });
-    }).catch(function () {
-      if (event.request.mode === "navigate") {
-        return caches.match("./index.html");
-      }
     })
   );
 });

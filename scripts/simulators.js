@@ -33,7 +33,7 @@
     try {
       if (document.execCommand("copy")) showToast(successMsg);
       else showToast("Copy failed; press Ctrl+C manually.");
-    } catch (e) {
+    } catch (_e) {
       showToast("Copy unavailable in this browser.");
     }
     document.body.removeChild(ta);
@@ -48,17 +48,6 @@
       return;
     }
     fallbackCopy(text, successMsg);
-  }
-
-  function transitionDom(fn) {
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced && typeof document.startViewTransition === "function") {
-      try {
-        document.startViewTransition(fn);
-        return;
-      } catch (e) {}
-    }
-    fn();
   }
 
   function pluralWork(n) {
@@ -80,7 +69,7 @@
     if (modeBtnEng) modeBtnEng.setAttribute("aria-pressed", safeMode === "eng" ? "true" : "false");
     if (modeBtnHr) modeBtnHr.setAttribute("aria-pressed", safeMode === "hr" ? "true" : "false");
     if (hrBriefPanel) hrBriefPanel.hidden = safeMode !== "hr";
-    try { localStorage.setItem("obp-visitor-mode", safeMode); } catch (e) {}
+    try { localStorage.setItem("obp-visitor-mode", safeMode); } catch (_e) {}
     if (syncUrl && window.history && typeof window.history.replaceState === "function") {
       var u = new URL(window.location.href);
       if (safeMode === "eng") u.searchParams.delete("mode");
@@ -111,7 +100,7 @@
       themeBtn.setAttribute("aria-label", isDark ? "Switch to light workspace theme" : "Switch to dark control room theme");
     }
     if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
-    try { localStorage.setItem("obp-theme", isDark ? "dark" : "light"); } catch (e) {}
+    try { localStorage.setItem("obp-theme", isDark ? "dark" : "light"); } catch (_e) {}
     if (announce) showToast(isDark ? "Control Room Dark theme active." : "Daylight Workspace theme active.");
   }
   applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
@@ -130,11 +119,11 @@
     shellEl.setAttribute("data-dock-expanded", expanded ? "true" : "false");
     dockToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
     dockToggle.setAttribute("aria-label", expanded ? "Collapse navigation rail" : "Expand navigation rail");
-    try { localStorage.setItem("obp-dock", expanded ? "1" : "0"); } catch (e) {}
+    try { localStorage.setItem("obp-dock", expanded ? "1" : "0"); } catch (_e) {}
   }
   try {
     if (localStorage.getItem("obp-dock") === "1") setDockExpanded(true);
-  } catch (e) {}
+  } catch (_e) {}
   if (dockToggle) {
     dockToggle.addEventListener("click", function () {
       var cur = shellEl && shellEl.getAttribute("data-dock-expanded") === "true";
@@ -1174,7 +1163,7 @@
     return "0000fallback0000";
   }
 
-  function renderCostSvgChain(h1, h2Expected, h2Check, valid, exw, fob, cif, ddp) {
+  function renderCostSvgChain(h1, _h2Expected, h2Check, valid, exw, fob, cif, ddp) {
     var svg = byId("cost-svg-chain");
     if (!svg) return;
     var b2Color = valid ? "#34D399" : "#F87171";
@@ -1265,7 +1254,7 @@
   function gaussLogProb(x, mean, std) {
     var s = Math.max(1.0, std);
     var variance = s * s;
-    var exp = -Math.pow(x - mean, 2) / (2.0 * variance);
+    var exp = -((x - mean) ** 2) / (2.0 * variance);
     return exp - Math.log(Math.sqrt(2.0 * Math.PI * variance));
   }
 
@@ -1403,12 +1392,12 @@
     var initMi = params.get("mi");
     if (initMi && motorI) {
       var parsedI = parseFloat(initMi);
-      if (!isNaN(parsedI) && parsedI >= 10 && parsedI <= 45) {
+      if (!Number.isNaN(parsedI) && parsedI >= 10 && parsedI <= 45) {
         motorI.value = String(parsedI);
         renderMotorState();
       }
     }
-  } catch (e) {}
+  } catch (_e) {}
 
   // Live GitHub repository telemetry table backed by rate-limit-safe build snapshot.
   var telPill = byId("telemetry-status-pill");
@@ -1419,7 +1408,7 @@
   function formatRepoDate(iso) {
     if (!iso) return "n/a";
     var d = new Date(iso);
-    if (isNaN(d.getTime())) return iso.slice(0, 10);
+    if (Number.isNaN(d.getTime())) return iso.slice(0, 10);
     var diffDays = (Date.now() - d.getTime()) / 86400000;
     if (diffDays >= 0 && diffDays < 1) return "Today";
     if (diffDays >= 1 && diffDays <= 7) {
@@ -1523,7 +1512,7 @@
         showToast("Showing recent GitHub API response (< 10 min old).");
         return;
       }
-    } catch (e) {}
+    } catch (_e) {}
     telPill.setAttribute("data-state", "loading");
     telPill.textContent = "Loading live metadata from api.github.com/users/oktafianbp/repos...";
     fetch("https://api.github.com/users/oktafianbp/repos?per_page=50&sort=pushed", {
@@ -1552,7 +1541,7 @@
           })
         };
         merged.summary = Object.assign({}, merged.summary, { public_repos: merged.repos.length });
-        try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: merged })); } catch (e) {}
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: merged })); } catch (_e) {}
         renderTelemetryRows(merged, "LIVE SYNCED · " + merged.repos.length + " public repos (" + new Date().toISOString().slice(11, 16) + " UTC)", "ok");
         showToast("Live GitHub repository metadata refreshed.");
       })
@@ -1716,7 +1705,7 @@
       langToggle.setAttribute("aria-label", next === "id" ? "ID / EN - Ubah bahasa antarmuka" : "EN / ID - Switch interface language");
     }
     if (langLabel) langLabel.textContent = next === "id" ? "ID / EN" : "EN / ID";
-    try { localStorage.setItem("obp-lang", next); } catch (e) {}
+    try { localStorage.setItem("obp-lang", next); } catch (_e) {}
     if (announce) showToast(next === "id" ? "Bahasa antarmuka disetel ke Indonesia." : "Interface language set to English.");
   }
 
@@ -1730,12 +1719,20 @@
     if (qpLang === "id" || (!qpLang && localStorage.getItem("obp-lang") === "id")) {
       applyLanguage("id", false);
     }
-  } catch (e) {}
+  } catch (_e) {}
 
-  // Offline-first PWA Service Worker registration over HTTP(S).
+  // Network-first PWA Service Worker registration with auto-upgrade over HTTP(S).
   if ("serviceWorker" in navigator && window.location && window.location.protocol.indexOf("http") === 0) {
+    var hadController = Boolean(navigator.serviceWorker.controller);
+    var swReloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadController && !swReloaded) {
+        swReloaded = true;
+        window.location.reload();
+      }
+    });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(function () {});
     });
   }
 })();
