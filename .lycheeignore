@@ -1,0 +1,9 @@
+# Ignore anti-bot / auth-walled origins cleanly in automated CI link checks (per anti-bot policy)
+https://www\.linkedin\.com/.*
+https://drive\.google\.com/.*
+https://youtu\.be/.*
+https://dspace\.uii\.ac\.id/.*
+https://doi\.org/.*
+# Avoid pre-deploy race on newly added static endpoints checked locally by ci_gate.py
+https://oktafianbp\.github\.io/(data/(adrs|tokens)\.json|feed\.xml|llms\.txt)
+

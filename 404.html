@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Route Not Found | Oktafian Bayu Prakosa, S.T.</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <script src="/scripts/theme-boot.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+    }
+    main {
+      max-width: 640px;
+      width: 100%;
+      background: var(--bg-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    }
+    .code-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--tint-rose);
+      color: var(--accent-rose-dark);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+    p {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .routes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    a.route-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    a.route-btn:hover,
+    a.route-btn:focus-visible {
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+      outline: 2px solid var(--accent-emerald);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="code-tag">HTTP 404 · TELEMETRY ROUTE NOT FOUND</span>
+    <h1>Endpoint outside active workspace map</h1>
+    <p>The requested URL does not match a published path on <code>oktafianbp.github.io</code>. Jump directly to one of the verified engineering routes below:</p>
+    <div class="routes">
+      <a class="route-btn" href="https://oktafianbp.github.io/"><span>Main Engineering Workspace</span><span>Home</span></a>
+      <a class="route-btn" href="https://oktafianbp.github.io/?track=power"><span>Track A: Power &amp; PLC</span><span>?track=power</span></a>
+      <a class="route-btn" href="https://oktafianbp.github.io/?track=systems"><span>Track B: IIoT &amp; Software</span><span>?track=systems</span></a>
+      <a class="route-btn" href="https://oktafianbp.github.io/#simulators"><span>5 Interactive SCADA Labs</span><span>#simulators</span></a>
+      <a class="route-btn" href="https://oktafianbp.github.io/cover-letter-studio/"><span>Apply Studio Offline PWA</span><span>App</span></a>
+      <a class="route-btn" href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><span>GitLab DevSecOps Profile</span><span>GitLab</span></a>
+    </div>
+  </main>
+</body>
+</html>

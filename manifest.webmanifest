@@ -1,0 +1,31 @@
+{
+  "name": "Oktafian Bayu Prakosa, S.T. - Engineering Workspace & SCADA Lab",
+  "short_name": "OBP Workspace",
+  "description": "Industrial electrical power, Siemens S7-1200 PLC/SCADA telemetry workspace, 5 offline digital twin simulators, MADR ADRs, and CI-verified engineering dossier.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F7F5",
+  "theme_color": "#0A2420",
+  "categories": ["engineering", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

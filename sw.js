@@ -1,0 +1,88 @@
+/* Offline-first Service Worker for Oktafian Bayu Prakosa Engineering Workspace */
+const CACHE_NAME = "obp-workspace-v5-1-0";
+const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./404.html",
+  "./manifest.webmanifest",
+  "./styles/tokens.css",
+  "./styles/monograph.css",
+  "./scripts/theme-boot.js",
+  "./scripts/simulators.js",
+  "./data/repos_snapshot.json",
+  "./data/tokens.json",
+  "./data/adrs.json",
+  "./data/i18n_id.json",
+  "./assets/favicon.svg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/diagrams/architecture_dualcore_emc.svg",
+  "./assets/diagrams/inrush_debounce_curve.svg",
+  "./assets/diagrams/saidi_comparison_2024.svg",
+  "./assets/diagrams/milk_filling_timing_diagram.svg",
+  "./assets/diagrams/3stage_escalation_matrix.svg",
+  "./assets/diagrams/conceptual_cost_flow_dummy.svg",
+  "./assets/diagrams/sha256_audit_lock_dummy.svg",
+  "./assets/diagrams/system_architecture.svg",
+  "./assets/diagrams/dual_controller_architecture.svg"
+];
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(CORE_ASSETS);
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(
+        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
+      );
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener("fetch", function (event) {
+  if (event.request.method !== "GET") return;
+  var url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.endsWith("/data/repos_snapshot.json") || url.pathname.endsWith("/feed.xml")) {
+    event.respondWith(
+      fetch(event.request).then(function (resp) {
+        if (resp && resp.ok) {
+          var clone = resp.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, clone); });
+        }
+        return resp;
+      }).catch(function () {
+        return caches.match(event.request);
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then(function (cached) {
+      if (cached) return cached;
+      return fetch(event.request).then(function (resp) {
+        if (resp && resp.ok && resp.type === "basic") {
+          var copy = resp.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
+        }
+        return resp;
+      });
+    }).catch(function () {
+      if (event.request.mode === "navigate") {
+        return caches.match("./index.html");
+      }
+    })
+  );
+});

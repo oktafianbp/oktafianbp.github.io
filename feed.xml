@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Oktafian Bayu Prakosa Engineering &amp; CI Telemetry Feed</title>
+  <link href="https://oktafianbp.github.io/feed.xml" rel="self"/>
+  <link href="https://oktafianbp.github.io/"/>
+  <updated>2026-12-06T00:26:39Z</updated>
+  <id>https://oktafianbp.github.io/</id>
+  <author><name>Oktafian Bayu Prakosa, S.T.</name></author>
+  <entry>
+    <title>oktafianbp (Profile Integrity &amp; Hygiene CI: success)</title>
+    <link href="https://github.com/oktafianbp/oktafianbp"/>
+    <id>https://github.com/oktafianbp/oktafianbp#2026-12-06T00:25:31Z</id>
+    <updated>2026-12-06T00:25:31Z</updated>
+    <summary>Electrical &amp; Industrial Automation Engineer | Power Systems, PLC/SCADA &amp; Enterprise Software.</summary>
+  </entry>
+  <entry>
+    <title>oktafianbp.github.io (pages build and deployment: success)</title>
+    <link href="https://github.com/oktafianbp/oktafianbp.github.io"/>
+    <id>https://github.com/oktafianbp/oktafianbp.github.io#2026-12-05T23:26:09Z</id>
+    <updated>2026-12-05T23:26:09Z</updated>
+    <summary>Interactive Electrical, Power &amp; Industrial Automation Engineering Monograph + 5 Live Browser Simulators (Oktafian Bayu Prakosa, S.T.)</summary>
+  </entry>
+  <entry>
+    <title>cover-letter-studio (pages build and deployment: success)</title>
+    <link href="https://github.com/oktafianbp/cover-letter-studio"/>
+    <id>https://github.com/oktafianbp/cover-letter-studio#2026-12-05T20:15:29Z</id>
+    <updated>2026-12-05T20:15:29Z</updated>
+    <summary>Zero-quota mobile-first engineering cover letter studio (offline PWA, 1-page A4 PDF &amp; client-side .docx export).</summary>
+  </entry>
+  <entry>
+    <title>iot-smart-parking-safety-telemetry (Smart Parking Telemetry CI: success)</title>
+    <link href="https://github.com/oktafianbp/iot-smart-parking-safety-telemetry"/>
+    <id>https://github.com/oktafianbp/iot-smart-parking-safety-telemetry#2026-12-03T08:05:44Z</id>
+    <updated>2026-12-03T08:05:44Z</updated>
+    <summary>Dual-controller Arduino Uno and ESP8266 bay occupancy and thermal safety monitor with TCRT5000 IR sensing, LDR dark-zone lighting, SW-420 impact, and mobile alerts.</summary>
+  </entry>
+  <entry>
+    <title>esp32-hydroponic-reservoir-telemetry (Hydroponic PHP Security &amp; Firmware CI: success)</title>
+    <link href="https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry"/>
+    <id>https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry#2026-12-03T08:05:39Z</id>
+    <updated>2026-12-03T08:05:39Z</updated>
+    <summary>Real-time hydroponic climate and ultrasonic reservoir depth telemetry system using ESP32, DHT22, HC-SR04, hardware low-water interlocks, and an authenticated PHP/MySQL portal.</summary>
+  </entry>
+  <entry>
+    <title>esp32-forest-fire-early-warning (Multi-Sensor Fusion Alarm CI: success)</title>
+    <link href="https://github.com/oktafianbp/esp32-forest-fire-early-warning"/>
+    <id>https://github.com/oktafianbp/esp32-forest-fire-early-warning#2026-12-03T08:05:34Z</id>
+    <updated>2026-12-03T08:05:34Z</updated>
+    <summary>Standalone ESP32 multi-sensor fire early warning hardware fusing IR flame, DHT11 thermal, and MQ-135 gas sensing with SSD1306 OLED telemetry and 3-stage alarm interlocks.</summary>
+  </entry>
+  <entry>
+    <title>solar-iot-paddy-field-telemetry (Solar IoT Thesis &amp; Naive Bayes CI: success)</title>
+    <link href="https://github.com/oktafianbp/solar-iot-paddy-field-telemetry"/>
+    <id>https://github.com/oktafianbp/solar-iot-paddy-field-telemetry#2026-12-03T08:05:26Z</id>
+    <updated>2026-12-03T08:05:26Z</updated>
+    <summary>Off-grid solar-powered 4G LTE/NB-IoT field telemetry pole with SIM7000E, TCS3200, FC-28, and on-device Gaussian Naive Bayes soil classification (93.34% field accuracy).</summary>
+  </entry>
+  <entry>
+    <title>siemens-s7-1200-plc-automation-suite (PLC Safety Interlock Verification CI: success)</title>
+    <link href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite"/>
+    <id>https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite#2026-12-03T08:05:20Z</id>
+    <updated>2026-12-03T08:05:20Z</updated>
+    <summary>Siemens SIMATIC S7-1200 PLC industrial automation suite in TIA Portal (LAD and FBD) featuring an automated bottle-filling line and 10 industrial control modules.</summary>
+  </entry>
+  <entry>
+    <title>enterprise-manufacturing-cost-governance (Reference Architecture Verification: success)</title>
+    <link href="https://github.com/oktafianbp/enterprise-manufacturing-cost-governance"/>
+    <id>https://github.com/oktafianbp/enterprise-manufacturing-cost-governance#2026-12-03T08:01:52Z</id>
+    <updated>2026-12-03T08:01:52Z</updated>
+    <summary>Clean-room reference architecture for multi-division manufacturing cost estimation, Segregation-of-Duties RBAC, Incoterms 2020 cascades, and SHA-256 hash-chained audit logs.</summary>
+  </entry>
+  <entry>
+    <title>power-grid-pdkb-and-solar-pv-engineering (Power Grid &amp; Solar PV Verification CI: success)</title>
+    <link href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"/>
+    <id>https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering#2026-12-03T08:01:48Z</id>
+    <updated>2026-12-03T08:01:48Z</updated>
+    <summary>PT PLN 20 kV PDKB live-line IEEE 1366 SAIDI/SAIFI study and JUPAMU 2026 peer-reviewed 600W off-grid LiFePO4 solar PV street lighting engineering suite.</summary>
+  </entry>
+  <entry>
+    <title>industrial-3phase-motor-protection-scada (Protection &amp; Modbus Verification CI: success)</title>
+    <link href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada"/>
+    <id>https://github.com/oktafianbp/industrial-3phase-motor-protection-scada#2026-12-03T08:01:45Z</id>
+    <updated>2026-12-03T08:01:45Z</updated>
+    <summary>Industrial 3-phase 15 kW motor protection and dual-core FreeRTOS Web SCADA controller using ESP32, Schneider PM2230 (Modbus RS485), 300/5A CTs, and 3-wire PT100.</summary>
+  </entry>
+</feed>

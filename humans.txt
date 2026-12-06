@@ -1,0 +1,13 @@
+/* TEAM */
+Author & Engineer: Oktafian Bayu Prakosa, S.T.
+Education: Universitas Islam Indonesia (BAN-PT Unggul & IABEE, Washington Accord)
+Location: Madiun, East Java, Indonesia
+Contact: ooktafian77@gmail.com
+GitHub: https://github.com/oktafianbp
+GitLab: https://gitlab.com/oktafianbp
+
+/* SITE */
+Architecture: Zero-framework static HTML5, CSS3 (oklch, @container, @starting-style, scroll()), vanilla ES5/ES6 JS
+Design Tokens: W3C Design Tokens 2025.10 (data/tokens.json), WCAG 2.2 AA & APCA Lc verified
+Typography: Source Serif 4, Plus Jakarta Sans, IBM Plex Mono (tabular-nums)
+Standards Referenced: IEC 60617, IEC 60947-4-1, IEC 61131-3, ISA-101, ISA-18.2, IEEE 1366, Sparkplug B, MADR v4

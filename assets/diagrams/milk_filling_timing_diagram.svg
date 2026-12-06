@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="Siemens S7-1200 Milk Filling Line PLC Sequence Timing Diagram">
+  <rect width="820" height="225" fill="#FAF8F5" rx="6"/>
+  <text x="18" y="24" font-family="Georgia, Cambria, serif" font-size="13.5" font-weight="700" fill="#18181B">Siemens SIMATIC S7-1200 (CPU 1214) Bottle-Filling Sequence &amp; Safety Interlocks</text>
+
+  <text x="18" y="54" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#18181B">%I0.2 Photoelectric</text>
+  <polyline points="175,58 265,58 265,40 295,40 295,58 780,58" fill="none" stroke="#18181B" stroke-width="2"/>
+
+  <text x="18" y="88" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#18181B">%Q0.0 Conveyor</text>
+  <polyline points="175,74 265,74 265,92 520,92 520,74 630,74 630,92 780,92" fill="none" stroke="#18181B" stroke-width="2"/>
+
+  <text x="18" y="122" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#9A3412">%Q0.1 Fill Valve</text>
+  <polyline points="175,126 265,126 265,106 520,106 520,126 780,126" fill="none" stroke="#9A3412" stroke-width="2.2"/>
+  <text x="328" y="120" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#9A3412">TON Dwell = 5.0 s</text>
+
+  <text x="18" y="156" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#52525B">%Q0.4 Heater (&lt;63 C)</text>
+  <polyline points="175,142 560,142 560,160 630,160 630,160 780,160" fill="none" stroke="#52525B" stroke-width="1.8"/>
+
+  <text x="18" y="190" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#9A3412">%I0.1 Stop/E-Stop NC</text>
+  <polyline points="175,176 630,176 630,194 780,194" fill="none" stroke="#9A3412" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="640" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9A3412">Safe Drop (All Q=0, Alarm=1)</text>
+</svg>
