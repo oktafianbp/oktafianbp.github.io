@@ -1,6 +1,6 @@
-# Content Signals Policy (search & RAG citations allowed; model training disallowed)
+# Content Signals Policy (enforced via HTTP header on Cloudflare Edge; RFC 9309 strict here)
+# Content-Signal: search=yes, ai-input=yes, ai-train=no
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://oktafianbp.github.io/sitemap.xml

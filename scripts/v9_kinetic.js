@@ -264,29 +264,40 @@
   }
 
   if (busSvg && !prefersReduced()) {
-    loadScript("scripts/vendor/anime.iife.min.js").then(function () {
-      var api = window.anime;
-      if (!api || typeof api.animate !== "function") return;
-      var pkts = [
-        { id: "#pkt-01", x1: 112, x2: 186, delay: 0 },
-        { id: "#pkt-02", x1: 288, x2: 362, delay: 380 },
-        { id: "#pkt-03", x1: 464, x2: 538, delay: 760 },
-      ];
-      pkts.forEach(function (cfg) {
-        var node = busSvg.querySelector(cfg.id);
-        if (!node) return;
-        var a = api.animate(node, {
-          cx: [cfg.x1, cfg.x2],
-          opacity: [0.2, 1, 0.2],
-          duration: 1450,
-          delay: cfg.delay,
-          loop: true,
-          ease: "inOutQuad",
+    var bootHeroAnime = function () {
+      loadScript("scripts/vendor/anime.iife.min.js").then(function () {
+        var api = window.anime;
+        if (!api || typeof api.animate !== "function") return;
+        var pkts = [
+          { id: "#pkt-01", x1: 112, x2: 186, delay: 0 },
+          { id: "#pkt-02", x1: 288, x2: 362, delay: 380 },
+          { id: "#pkt-03", x1: 464, x2: 538, delay: 760 },
+        ];
+        pkts.forEach(function (cfg) {
+          var node = busSvg.querySelector(cfg.id);
+          if (!node) return;
+          var a = api.animate(node, {
+            cx: [cfg.x1, cfg.x2],
+            opacity: [0.2, 1, 0.2],
+            duration: 1450,
+            delay: cfg.delay,
+            loop: true,
+            ease: "inOutQuad",
+          });
+          if (busPaused || busMode === "estop") a.pause();
+          animePulses.push(a);
         });
-        if (busPaused || busMode === "estop") a.pause();
-        animePulses.push(a);
-      });
-    }).catch(function () {});
+      }).catch(function () {});
+    };
+    var scheduleHeroAnime = function () {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(bootHeroAnime, { timeout: 2200 });
+      } else {
+        window.setTimeout(bootHeroAnime, 1200);
+      }
+    };
+    if (document.readyState === "complete") scheduleHeroAnime();
+    else window.addEventListener("load", scheduleHeroAnime, { once: true });
   }
 
   // ---------------------------------------------------------------------------
