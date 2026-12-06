@@ -137,7 +137,13 @@
   <div class="workspace-shell" id="workspace-shell" data-dock-expanded="false">
     <aside class="app-dock" aria-label="Workspace navigation dock">
       <div class="dock-head">
-        <a class="dock-brand" href="#top" title="Top Overview" aria-label="OBP Home Overview">OBP</a>
+        <a class="dock-brand" href="#top" title="Top Overview" aria-label="OBP Home Overview">
+          <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true" fill="none">
+            <rect x="2" y="2" width="36" height="36" rx="8" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
+            <path d="M8 22h5l2.5-7 3.5 11 3-6h3.5l2-4 4.5 6" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <text x="20" y="12.5" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8.2" font-weight="700" letter-spacing="1">OBP</text>
+          </svg>
+        </a>
         <button type="button" class="dock-toggle-btn" id="dock-toggle" aria-expanded="false" aria-controls="dock-nav-list" aria-label="Expand navigation rail" title="Expand or collapse sidebar">
           <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><path d="M9 6l6 6-6 6"/></svg>
         </button>
@@ -163,6 +169,10 @@
         <a class="dock-link" href="#standards" data-active="false" aria-label="Standards Radar" title="Standards and Radar">
           <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><polygon points="12,3 20.5,7.8 20.5,16.2 12,21 3.5,16.2 3.5,7.8"/><polygon points="12,7.5 16.2,10 16.2,14.4 12,16.8 7.8,14.4 7.8,10"/></svg>
           <span>Radar</span>
+        </a>
+        <a class="dock-link dock-link-desktop" href="#about" data-active="false" aria-label="About Me and STAR Leadership" title="About Me & STAR Leadership">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg>
+          <span>About</span>
         </a>
         <a class="dock-link" href="#credentials" data-active="false" aria-label="IABEE and TOEFL" title="Degree and TOEFL 590">
           <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="9" r="5"/><path d="M9 13.5V21l3-2 3 2v-7.5"/></svg>
@@ -228,32 +238,60 @@
       <section id="top" class="dash-card hero-card" aria-label="Candidate executive dashboard overview">
         <div class="hero-grid">
           <div>
+            <div class="visitor-mode-bar" role="group" aria-label="Switch portfolio visitor brief depth">
+              <span class="visitor-mode-label" data-i18n="hero.mode_label">View Mode:</span>
+              <button type="button" class="visitor-mode-btn" id="mode-btn-eng" data-visitor-mode="eng" aria-pressed="true" data-i18n="hero.mode_eng">Engineer / SCADA</button>
+              <button type="button" class="visitor-mode-btn" id="mode-btn-hr" data-visitor-mode="hr" aria-pressed="false" data-i18n="hero.mode_hr">HR / 10-Sec Brief</button>
+            </div>
             <h1>Oktafian Bayu Prakosa, S.T.</h1>
             <p class="hero-role" data-i18n="hero.role">Electrical, Power &amp; Industrial Automation Engineer | IIoT &amp; Enterprise Software</p>
-            <div class="recruiter-strip" aria-label="Quick recruiter verification summary">
-              <span class="recruiter-chip">IABEE (Washington Accord)</span>
-              <span class="recruiter-chip">GPA 3.20 / 4.00</span>
-              <span class="recruiter-chip">TOEFL ITP 590 · CEFR B2 (L: C1)</span>
-              <span class="recruiter-chip" id="hero-ci-chip">8/8 Eng CI Verified</span>
+            <div id="hr-brief-panel" class="hr-brief-panel" hidden>
+              <p class="hr-brief-lead" data-i18n="hero.hr_brief">
+                IABEE-accredited Electrical Engineer (Universitas Islam Indonesia, ETS TOEFL ITP 590) uniting 20 kV utility reliability, industrial PLC/SCADA automation, and CI-verified enterprise software. Proven at PT PLN (18,143.197 kWh saved, zero K3 incidents) and PT INKA EDC (15 kW motor SCADA, 394 backend tests).
+              </p>
+              <div class="hr-outcome-grid" aria-label="Key career metrics">
+                <div class="hr-tile"><strong>18,143 kWh</strong><span>347 PT PLN 20 kV jobs (&gt;55% SAIDI cut)</span></div>
+                <div class="hr-tile"><strong>394 Tests</strong><span>6,255 CI assertions, 85% ETag payload cut</span></div>
+                <div class="hr-tile"><strong>Sub-10 ms</strong><span>15 kW motor SCADA &amp; S7-1200 PLC logic</span></div>
+                <div class="hr-tile"><strong>TOEFL 590</strong><span>IABEE Washington Accord &amp; CEFR C1 Listening</span></div>
+              </div>
+              <ul class="hr-track-summary">
+                <li><strong>Track A (Power &amp; Automation):</strong> 20 kV distribution safety, IEC 60947 protection, Siemens S7-1200/TwinCAT 3 PLC, and 600 Wp solar PV.</li>
+                <li><strong>Track B (IIoT &amp; Software):</strong> Clean-room Laravel 11 / PHP 8.3 governance APIs, dual-core ESP32 telemetry, and 4G LTE edge ML.</li>
+                <li><strong>Track C (Tech Risk &amp; ESG):</strong> Automated regression gates, tamper-evident audit chains, OT-IT segmentation, and Scope-2 accounting.</li>
+              </ul>
+              <div class="action-cluster" style="margin-bottom:0;">
+                <a class="btn btn-emerald" href="#dossier" data-i18n="hero.cta_cvs">Download 2-Page ATS CV</a>
+                <a class="btn btn-cobalt" id="hr-demo-cta" href="#simulators">Launch Interactive Demo</a>
+                <a class="btn" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta_notion">Open Notion Dossier</a>
+              </div>
             </div>
-            <p class="hero-summary" id="hero-track-note">
-              B.Eng. Electrical Engineering graduate from Universitas Islam Indonesia (<strong>BAN-PT Unggul &amp; IABEE, Washington Accord</strong>, <strong>144 SKS</strong>). Builds live <strong>20 kV distribution reliability studies</strong>, <strong>IEC 60947 motor protection panels</strong>, <strong>Siemens S7-1200 &amp; TwinCAT 3 PLC/SCADA</strong>, <strong>solar PV systems</strong>, and CI-verified industrial software.
-            </p>
-            <div class="track-lens-bar" role="group" aria-label="Select recruiter role track lens">
-              <span class="track-lens-label" data-i18n="hero.track_label">Role Lens:</span>
-              <button type="button" class="track-btn" data-track-lens="all" aria-pressed="true">Master Hybrid</button>
-              <button type="button" class="track-btn" data-track-lens="power" aria-pressed="false">Track A: Power &amp; PLC</button>
-              <button type="button" class="track-btn" data-track-lens="systems" aria-pressed="false">Track B: IIoT &amp; Fullstack</button>
-              <button type="button" class="track-btn" data-track-lens="advisory" aria-pressed="false">Track C: Big 4 &amp; Risk</button>
-              <button type="button" class="glossary-btn" id="adr-open-btn" aria-haspopup="dialog" aria-controls="adr-dialog">ADR Decisions (6)</button>
-              <button type="button" class="glossary-btn" popovertarget="iec-glossary">IEC/SI Glossary</button>
-            </div>
-            <div class="action-cluster">
-              <a class="btn btn-emerald" id="hero-primary-cv" href="#simulators" data-i18n="hero.cta_labs">Launch SCADA Labs</a>
-              <a class="btn btn-cobalt" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta_notion">Open Notion Dossier</a>
-              <a class="btn btn-dock" id="hero-track-cv-link" href="#dossier" data-i18n="hero.cta_cvs">Download 2-Page CVs</a>
-              <a class="btn" href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio PWA</a>
-              <a class="btn" href="assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta_toefl">TOEFL 590 Cert.</a>
+            <div class="eng-hero-details">
+              <div class="recruiter-strip" aria-label="Quick recruiter verification summary">
+                <span class="recruiter-chip">IABEE (Washington Accord)</span>
+                <span class="recruiter-chip">GPA 3.20 / 4.00</span>
+                <span class="recruiter-chip">TOEFL ITP 590 · CEFR B2 (L: C1)</span>
+                <span class="recruiter-chip" id="hero-ci-chip">8/8 Eng CI Verified</span>
+              </div>
+              <p class="hero-summary" id="hero-track-note">
+                B.Eng. Electrical Engineering graduate from Universitas Islam Indonesia (<strong>BAN-PT Unggul &amp; IABEE, Washington Accord</strong>, <strong>144 SKS</strong>). Builds live <strong>20 kV distribution reliability studies</strong>, <strong>IEC 60947 motor protection panels</strong>, <strong>Siemens S7-1200 &amp; TwinCAT 3 PLC/SCADA</strong>, <strong>solar PV systems</strong>, and CI-verified industrial software.
+              </p>
+              <div class="track-lens-bar" role="group" aria-label="Select recruiter role track lens">
+                <span class="track-lens-label" data-i18n="hero.track_label">Role Lens:</span>
+                <button type="button" class="track-btn" data-track-lens="all" aria-pressed="true">Master Hybrid</button>
+                <button type="button" class="track-btn" data-track-lens="power" aria-pressed="false">Track A: Power &amp; PLC</button>
+                <button type="button" class="track-btn" data-track-lens="systems" aria-pressed="false">Track B: IIoT &amp; Fullstack</button>
+                <button type="button" class="track-btn" data-track-lens="advisory" aria-pressed="false">Track C: Big 4 &amp; Risk</button>
+                <button type="button" class="glossary-btn" id="adr-open-btn" aria-haspopup="dialog" aria-controls="adr-dialog">ADR Decisions (6)</button>
+                <button type="button" class="glossary-btn" popovertarget="iec-glossary">IEC/SI Glossary</button>
+              </div>
+              <div class="action-cluster">
+                <a class="btn btn-emerald" id="hero-primary-cv" href="#simulators" data-i18n="hero.cta_labs">Launch SCADA Labs</a>
+                <a class="btn btn-cobalt" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta_notion">Open Notion Dossier</a>
+                <a class="btn btn-dock" id="hero-track-cv-link" href="#dossier" data-i18n="hero.cta_cvs">Download 2-Page CVs</a>
+                <a class="btn" href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio PWA</a>
+                <a class="btn" href="assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer" data-i18n="hero.cta_toefl">TOEFL 590 Cert.</a>
+              </div>
             </div>
             <div class="hero-meta-strip">
               <span><strong>Base:</strong> Madiun, East Java, ID</span>
@@ -261,13 +299,14 @@
                 <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
                 <button type="button" class="copy-inline-btn" id="copy-email-btn" aria-label="Copy email address ooktafian77@gmail.com">Copy</button>
               </span>
+              <span><a href="#about">About &amp; STAR Story</a></span>
               <span><a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a></span>
               <span><a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a></span>
               <span><a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
             </div>
           </div>
 
-          <div class="topo-console console-dark">
+          <div class="topo-console console-dark eng-hero-console">
             <div class="topo-head">
               <span class="topo-tag">IEC/OT-IT TOPOLOGY · CLICK NODE</span>
               <div class="topo-head-actions">
@@ -430,7 +469,7 @@
             </div>
             <details class="work-details">
               <summary>Hardware Specs, Trip Curve SVG &amp; 3 Panel Photos</summary>
-              <div class="table-scroll">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Motor protection trip envelope and hardware specifications">
                 <table class="ledger">
                   <thead><tr><th>Parameter</th><th>Verified Spec</th></tr></thead>
                   <tbody>
@@ -485,7 +524,7 @@
             <p>Zero-incident live 20 kV switchgear inspection &amp; PEPARNAS standby; analyzed <strong>347 PDKB jobs</strong> across <strong>908,834 customers</strong> (<strong>&gt;55% SAIDI</strong>, <strong>68% SAIFI</strong> cut, <strong>18,143.197 kWh</strong> / <strong>Rp 20,566,420.53</strong> saved).</p>
             <details class="work-details">
               <summary>Inspect 6-Month Official SAIDI/SAIFI Ledger</summary>
-              <div class="table-scroll">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="PT PLN UP3 Surakarta 6-month SAIDI and energy saved ledger">
                 <table class="ledger">
                   <thead><tr><th>Month (2024)</th><th>Customers</th><th>SAIDI (No vs PDKB)</th><th>Energy Saved</th></tr></thead>
                   <tbody>
@@ -527,8 +566,8 @@
             <div class="work-org">TIA Portal S7-PLCSIM · Beckhoff TwinCAT 3 · 10 Modules</div>
             <p>Deterministic bottle indexing (<code>%I0.2</code>), mutual-exclusion conveyor/valve interlocks (<code>%Q0.0</code>/<code>%Q0.1</code>), heater <code>%Q0.4</code>, tank refill <code>%Q0.6</code>, plus Star-Delta &amp; Analog scaling SCL mirrors.</p>
             <details class="work-details">
-              <summary>View PLC Addressing &amp; Practicum Coverage</summary>
-              <div class="table-scroll">
+              <summary>View PLC Addressing, Colab Scan-Cycle Plot &amp; Practicum Coverage</summary>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Siemens S7-1200 PLC addressing and interlock logic table">
                 <table class="ledger">
                   <thead><tr><th>Stage</th><th>Address &amp; Interlock Logic</th></tr></thead>
                   <tbody>
@@ -537,9 +576,16 @@
                   </tbody>
                 </table>
               </div>
+              <div class="extra-plates-grid" style="margin-top:8px;">
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/colab_06_plc_scan_cycle_timing.svg" width="802" height="309" alt="Google Colab IEC 61131-3 scan cycle timing trace and mutual exclusion interlock verification">
+                  <span class="zoom-caption-row"><span>Colab PLC Scan-Cycle Trace</span><span class="zoom-badge">SVG</span></span>
+                </button>
+              </div>
             </details>
             <div class="card-actions">
               <a class="btn btn-cobalt" href="#sim-plc-s7" data-jump-target="sim-plc-s7">Open Lab 03</a>
+              <a class="btn" href="https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb" target="_blank" rel="noopener noreferrer">Launch Colab Lab</a>
               <a class="btn" href="https://youtu.be/XCzKxR5flfQ" target="_blank" rel="noopener noreferrer">TIA Video</a>
               <a class="btn" href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite" target="_blank" rel="noopener noreferrer">GitHub + CI</a>
             </div>
@@ -669,7 +715,7 @@
             <div class="work-org">UII Hardware Prototyping · Dec 2024</div>
             <p>Correlates optical IR flame (<code>&lt; 2000</code>), MQ-135 smoke/gas (<code>&gt; 1800</code>), and DHT11 temperature (<code>&gt;= 30.0 C</code>) across 3 escalating alarm states to eliminate single-sensor false alerts.</p>
             <details class="work-details">
-              <summary>Inspect Pin Schematic &amp; Assembled Perfboard Hardware</summary>
+              <summary>Inspect Pin Schematic, Hardware &amp; Colab ROC Optimization</summary>
               <div class="extra-plates-grid">
                 <button type="button" class="zoom-trigger">
                   <img decoding="async" src="assets/media/fire_schematic.webp" width="972" height="730" loading="lazy" alt="ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic">
@@ -679,9 +725,14 @@
                   <img decoding="async" src="assets/media/fire_hardware.webp" width="619" height="1100" loading="lazy" alt="Assembled ESP32 forest fire early warning perfboard enclosure">
                   <span class="zoom-caption-row"><span>Perfboard Unit</span><span class="zoom-badge">Zoom</span></span>
                 </button>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/colab_05_fire_fusion_roc.svg" width="800" height="302" alt="Google Colab multi-sensor IR flame MQ-135 smoke DHT11 ROC threshold curve">
+                  <span class="zoom-caption-row"><span>Colab ROC Fusion Curve</span><span class="zoom-badge">SVG</span></span>
+                </button>
               </div>
             </details>
             <div class="card-actions">
+              <a class="btn" href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer">Launch Colab Lab</a>
               <a class="btn" href="https://github.com/oktafianbp/esp32-forest-fire-early-warning" target="_blank" rel="noopener noreferrer">GitHub + Python CI</a>
             </div>
           </article>
@@ -708,7 +759,7 @@
                   <span class="zoom-caption-row"><span>Parking Dual-MCU SVG</span><span class="zoom-badge">Zoom</span></span>
                 </button>
               </div>
-              <div class="table-scroll" style="margin-top:8px;">
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Hydroponic and dual-controller smart parking calibrated sensor thresholds" style="margin-top:8px;">
                 <table class="ledger">
                   <thead><tr><th>Sensor / Threshold</th><th>Calibrated Baseline</th></tr></thead>
                   <tbody>
@@ -738,9 +789,19 @@
             </div>
             <h3>Apply Studio Offline PWA &amp; 21+ ATS JSON Radar</h3>
             <div class="work-org">Personal Tooling Suite · Live on GitHub Pages · Zero Server Quota</div>
-            <p>Browser-native PWA pairing scheduled <code>ats_radar.py</code> public ATS feeds with client-side 1-page PDF (<code>pdf-lib</code>), OpenXML DOCX generation, Safari HITL autofill, and 2-way Google Sheets CRM sync.</p>
+            <p>Browser-native PWA pairing scheduled <code>ats_radar.py</code> public ATS feeds with client-side 1-page PDF (<code>pdf-lib</code>), OpenXML DOCX generation, Chrome MV3 copilot autofill, and 2-way Google Sheets CRM sync.</p>
+            <details class="work-details">
+              <summary>Inspect Colab OKLCH &amp; APCA Contrast Matrix SVG</summary>
+              <div class="extra-plates-grid">
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/colab_07_oklch_apca_matrix.svg" width="791" height="302" alt="Google Colab OKLCH perceptual color contrast matrix and APCA Lc compliance chart">
+                  <span class="zoom-caption-row"><span>Colab OKLCH &amp; APCA Matrix</span><span class="zoom-badge">SVG</span></span>
+                </button>
+              </div>
+            </details>
             <div class="card-actions">
               <a class="btn btn-emerald" href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Open Live PWA</a>
+              <a class="btn" href="https://colab.research.google.com/github/oktafianbp/cover-letter-studio/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb" target="_blank" rel="noopener noreferrer">Launch Colab Lab</a>
               <a class="btn" href="https://github.com/oktafianbp/cover-letter-studio" target="_blank" rel="noopener noreferrer">GitHub Repo + CI</a>
             </div>
           </article>
@@ -1082,7 +1143,7 @@
             </svg>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Engineering standards and industrial software toolchain matrix">
             <table class="ledger" aria-label="Engineering standards and industrial software toolchain">
               <thead>
                 <tr><th>Domain</th><th>Standards &amp; Methods</th><th>Verified Stack &amp; Protocols</th></tr>
@@ -1121,6 +1182,59 @@
               <li>Assisted energized 20 kV switchgear inspections (transformers, MV cables, PMT breakers, LBS/DS, protection relays) under strict K3 supervision (zero incidents, zero PEPARNAS outages).</li>
               <li>Analyzed <strong>347 PDKB live-line jobs</strong> across <strong>908,834 customers</strong> in a signed report, proving <strong>18,143.197 kWh</strong> and <strong>Rp 20,566,420.53</strong> preserved over 6 months.</li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="dash-card" aria-label="About Me, Leadership and Engineering Story">
+        <div class="section-header">
+          <h2 data-i18n="about.heading">About Me, Leadership &amp; Engineering Story</h2>
+          <span class="section-sub">STAR Field Execution · Zero-Incident K3 · Peer-Reviewed Community Impact</span>
+        </div>
+        <div class="about-grid">
+          <aside class="iec-crest-card console-dark" aria-label="Crafted OBP Engineering Emblem and Identity Facts">
+            <svg class="iec-crest-svg" viewBox="0 0 260 156" width="260" height="156" role="img" aria-label="Geometric IEC circuit breaker and 3-phase sinusoid emblem with OBP monogram">
+              <rect x="4" y="4" width="252" height="148" rx="14" fill="#0A2420" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5"/>
+              <path d="M22 44h36l10-18M76 44h28" stroke="#38BDF8" stroke-width="2" stroke-linecap="square"/>
+              <circle cx="58" cy="44" r="3" fill="#34D399"/>
+              <circle cx="76" cy="44" r="3" fill="#34D399"/>
+              <rect x="116" y="24" width="122" height="40" rx="8" fill="#0F2D27" stroke="#34D399" stroke-opacity="0.6"/>
+              <text x="177" y="49" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="16" font-weight="700" letter-spacing="3">OBP · S.T.</text>
+              <path d="M22 104c14-24 28-24 42 0s28 24 42 0 28-24 42 0 28 24 42 0 28-24 48 0" fill="none" stroke="#34D399" stroke-width="2" stroke-opacity="0.85"/>
+              <text x="22" y="136" fill="#CBD5E1" font-family="monospace" font-size="10">IEC 60947 · IEEE 1366 · IABEE</text>
+            </svg>
+            <div class="iec-crest-meta">
+              <p><strong>Oktafian Bayu Prakosa, S.T.</strong></p>
+              <p>Yogyakarta &amp; Madiun, Indonesia · Open to Global &amp; Site Relocation</p>
+              <div class="grade-pills" style="margin:8px 0 0;">
+                <span class="grade-tag">UII Sep 2021 - Oct 2025</span>
+                <span class="grade-tag">SMK Telkom 2018 - 2021</span>
+                <span class="grade-tag">JUPAMU DOI 10.66031</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="about-narrative">
+            <p class="prose-lead" data-i18n="about.lead">
+              Trained across both high-voltage field substations and full-stack software teams, I focus on turning ambiguous field problems into measurable, fault-tolerant engineering systems backed by test suites and signed field data.
+            </p>
+            <div class="star-grid">
+              <article class="star-card">
+                <div class="star-tag">STAR 01 · COMMUNITY ENERGY LEADERSHIP</div>
+                <h3>5-Member Solar Microgrid Team (KKN Gunung Kidul, 2024)</h3>
+                <p><strong>Action &amp; Result:</strong> Led a 5-student team auditing local electrical loads in Padukuhan Munggur, sizing a 600 Wp solar PV + LiFePO4 battery system, commissioning hardware with villagers, and publishing outcomes in peer-reviewed journal <em>JUPAMU</em> (DOI <code>10.66031/jupamu.v1i3.297</code>).</p>
+              </article>
+              <article class="star-card">
+                <div class="star-tag">STAR 02 · UTILITY K3 DISCIPLINE</div>
+                <h3>20 kV Grid &amp; PEPARNAS National Standby (PT PLN, Oct - Nov 2024)</h3>
+                <p><strong>Action &amp; Result:</strong> Supported energized 20 kV transformer, PMT, LBS, and relay checks with zero safety incidents and zero outages during national event standby, while quantifying 347 PDKB jobs (18,143.197 kWh / Rp 20.57M saved).</p>
+              </article>
+              <article class="star-card">
+                <div class="star-tag">STAR 03 · OT-IT CROSS-FUNCTIONAL BRIDGE</div>
+                <h3>Motor SCADA &amp; Enterprise Governance (PT INKA EDC)</h3>
+                <p><strong>Action &amp; Result:</strong> Bridged shop-floor electrical protection (15 kW motor panel, PM2230 Modbus, EL817 optocoupler isolation) with clean-room Laravel 11 governance (394 tests, 6,255 assertions, 85% ETag payload cut, zero confidential leaks).</p>
+              </article>
+            </div>
           </div>
         </div>
       </section>

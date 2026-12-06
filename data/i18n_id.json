@@ -1,4 +1,8 @@
 {
+  "hero.mode_label": "Mode Tampilan:",
+  "hero.mode_eng": "Insinyur / SCADA",
+  "hero.mode_hr": "HRD / Ringkas 10-Detik",
+  "hero.hr_brief": "Lulusan S1 Teknik Elektro terakreditasi IABEE (UII, ETS TOEFL ITP 590) yang menyatukan keandalan jaringan 20 kV, otomasi PLC/SCADA industri, dan perangkat lunak perusahaan teruji CI. Terbukti di PT PLN (18.143,197 kWh terselamatkan, nol insiden K3) dan PT INKA EDC (SCADA motor 15 kW, 394 tes otomatis).",
   "hero.role": "Insinyur Teknik Elektro, Sistem Tenaga & Otomasi Industri | IIoT & Perangkat Lunak Perusahaan",
   "hero.track_label": "Lensa Peran:",
   "hero.cta_labs": "Buka Laboratorium SCADA",
@@ -12,6 +16,8 @@
   "telemetry.sub": "Sinkron otomatis via snapshot GitHub Actions (aman dari batas kuota API)",
   "standards.heading": "Standar Rekayasa & Radar Kompetensi 6-Sumbu",
   "experience.heading": "Pengalaman Industri",
+  "about.heading": "Profil Pribadi, Kepemimpinan & Cerita Rekayasa",
+  "about.lead": "Terlatih di gardu distribusi tegangan menengah maupun tim rekayasa perangkat lunak, saya berfokus mengubah tantangan lapangan menjadi sistem yang terukur, aman, dan tervalidasi uji otomatis maupun data lapangan bertanda tangan.",
   "credentials.heading": "Akreditasi Akademik & ETS TOEFL ITP 590",
   "dossier.heading": "Pusat Portofolio Ganda & Dokumen ATS 2 Halaman Resmi"
 }

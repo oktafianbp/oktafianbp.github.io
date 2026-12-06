@@ -203,6 +203,25 @@ def main():
         if not (ROOT / req_file).exists():
             errors.append(f"Missing required platform/governance file: {req_file}")
 
+    table_scroll_divs = re.findall(r'<div\s+class="table-scroll"[^>]*>', visible, re.I)
+    if len(table_scroll_divs) < 6:
+        errors.append(f"Expected >= 6 .table-scroll wrappers, found {len(table_scroll_divs)}.")
+    for ts_tag in table_scroll_divs:
+        if 'tabindex="0"' not in ts_tag or 'role="region"' not in ts_tag or "aria-label=" not in ts_tag:
+            errors.append(f".table-scroll missing keyboard/region accessibility attributes: {ts_tag[:90]}")
+
+    for req_id in ("about", "hr-brief-panel", "mode-btn-eng", "mode-btn-hr"):
+        if req_id not in id_set:
+            errors.append(f"Missing v7.0 section/control id={req_id!r}.")
+
+    for colab_svg in (
+        "assets/diagrams/colab_05_fire_fusion_roc.svg",
+        "assets/diagrams/colab_06_plc_scan_cycle_timing.svg",
+        "assets/diagrams/colab_07_oklch_apca_matrix.svg",
+    ):
+        if colab_svg not in visible or not (ROOT / colab_svg).exists():
+            errors.append(f"Missing v7.0 Colab diagram reference or file: {colab_svg}")
+
     if errors:
         print(f"CI GATE FAILED ({len(errors)} issue(s)):")
         for e in errors:

@@ -1,5 +1,5 @@
 /* Offline-first Service Worker for Oktafian Bayu Prakosa Engineering Workspace */
-const CACHE_NAME = "obp-workspace-v6-0-0";
+const CACHE_NAME = "obp-workspace-v7-0-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -14,6 +14,12 @@ const CORE_ASSETS = [
   "./data/tokens.json",
   "./data/adrs.json",
   "./data/i18n_id.json",
+  "./data/pdkb_metrics.json",
+  "./data/motor_trip_envelope.json",
+  "./data/plc_timing_trace.json",
+  "./assets/diagrams/colab_05_fire_fusion_roc.svg",
+  "./assets/diagrams/colab_06_plc_scan_cycle_timing.svg",
+  "./assets/diagrams/colab_07_oklch_apca_matrix.svg",
   "./assets/favicon.svg",
   "./assets/icon-192.png",
   "./assets/icon-512.png",

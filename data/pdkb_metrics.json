@@ -1,0 +1,62 @@
+{
+  "official_signed_pdkb_kwh": 18143.197,
+  "official_revenue_idr": 20566420.53,
+  "pdkb_jobs_total": 347,
+  "customers_peak": 908834,
+  "feeder_current_range_a": "90 - 96 A",
+  "esg_tco2e_avoided": 15.78,
+  "pv_600wp_annual_yield_kwh": 1161.8,
+  "capex_reduction_pct": 87.6,
+  "lcoe_median_idr_kwh": 272.8,
+  "lcoe_p95_idr_kwh": 313.0,
+  "monthly_ledger": [
+    {
+      "month": "Jan 2024",
+      "saidi_without": 25.0,
+      "saidi_with": 13.74,
+      "saifi_without": 1.44,
+      "saifi_with": 0.55,
+      "kwh_preserved": 0.0
+    },
+    {
+      "month": "Feb 2024",
+      "saidi_without": null,
+      "saidi_with": 14.0,
+      "saifi_without": 1.44,
+      "saifi_with": 0.44,
+      "kwh_preserved": 2797.18
+    },
+    {
+      "month": "Mar 2024",
+      "saidi_without": 25.0,
+      "saidi_with": 11.82,
+      "saifi_without": 1.47,
+      "saifi_with": 0.47,
+      "kwh_preserved": 1354.424
+    },
+    {
+      "month": "Apr 2024",
+      "saidi_without": 14.75,
+      "saidi_with": 5.99,
+      "saifi_without": 1.41,
+      "saifi_with": 0.41,
+      "kwh_preserved": 4659.513
+    },
+    {
+      "month": "May 2024",
+      "saidi_without": 20.0,
+      "saidi_with": 9.06,
+      "saifi_without": 1.45,
+      "saifi_with": 0.45,
+      "kwh_preserved": 4004.384
+    },
+    {
+      "month": "Jun 2024",
+      "saidi_without": 14.0,
+      "saidi_with": 5.36,
+      "saifi_without": 1.38,
+      "saifi_with": 0.38,
+      "kwh_preserved": 5417.696
+    }
+  ]
+}

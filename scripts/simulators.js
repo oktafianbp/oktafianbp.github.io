@@ -68,6 +68,38 @@
     return n === 1 ? "work" : "works";
   }
 
+  // Dual-Visitor Mode (Engineer/SCADA vs HR 10-Sec Brief) synced with ?mode=hr|eng.
+  var modeBtnEng = byId("mode-btn-eng");
+  var modeBtnHr = byId("mode-btn-hr");
+  var hrBriefPanel = byId("hr-brief-panel");
+  var hrDemoCta = byId("hr-demo-cta");
+
+  function applyVisitorMode(mode, syncUrl, announce) {
+    var safeMode = mode === "hr" ? "hr" : "eng";
+    document.documentElement.dataset.visitorMode = safeMode;
+    if (modeBtnEng) modeBtnEng.setAttribute("aria-pressed", safeMode === "eng" ? "true" : "false");
+    if (modeBtnHr) modeBtnHr.setAttribute("aria-pressed", safeMode === "hr" ? "true" : "false");
+    if (hrBriefPanel) hrBriefPanel.hidden = safeMode !== "hr";
+    try { localStorage.setItem("obp-visitor-mode", safeMode); } catch (e) {}
+    if (syncUrl && window.history && typeof window.history.replaceState === "function") {
+      var u = new URL(window.location.href);
+      if (safeMode === "eng") u.searchParams.delete("mode");
+      else u.searchParams.set("mode", "hr");
+      window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+    if (announce) {
+      showToast(safeMode === "hr" ? "HR 10-Second Executive Brief active." : "Full Engineer & SCADA Workspace active.");
+    }
+  }
+
+  if (modeBtnEng) modeBtnEng.addEventListener("click", function () { applyVisitorMode("eng", true, true); });
+  if (modeBtnHr) modeBtnHr.addEventListener("click", function () { applyVisitorMode("hr", true, true); });
+  if (hrDemoCta) {
+    hrDemoCta.addEventListener("click", function () {
+      applyVisitorMode("eng", true, false);
+    });
+  }
+
   // Dual-theme synchronization (Daylight Workspace / Control Room Dark).
   var themeBtn = byId("theme-toggle");
   var themeLabel = byId("theme-toggle-label");
@@ -453,6 +485,8 @@
   var COMMANDS = [
     { label: "Overview & System Topology", meta: "Section", keys: "top home hero", run: function () { byId("top").scrollIntoView({ behavior: "smooth" }); } },
     { label: "Engineering Case Studies (9 Works)", meta: "Section", keys: "projects cards portfolio", run: function () { byId("work").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "About Me & STAR Engineering Leadership", meta: "Section", keys: "about star story kkn pln inka", run: function () { if (byId("about")) byId("about").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Switch View Mode: HR 10-Sec Brief / Engineer SCADA", meta: "View Mode", keys: "hr recruiter executive mode scada", run: function () { applyVisitorMode(document.documentElement.dataset.visitorMode === "hr" ? "eng" : "hr", true, true); } },
     { label: "View MADR v4 Architecture Decisions (6)", meta: "Modal", keys: "adr architecture decision trade-off", run: function () { openAdrModal(); } },
     { label: "Lab 01: 15 kW Motor Protection SCADA", meta: "Digital Twin", keys: "pm2230 modbus inrush trip sparkplug", run: function () { activateSimTab("sim-motor-scada", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
     { label: "Lab 02: PT PLN 20 kV PDKB & Solar PV", meta: "Digital Twin", keys: "saidi saifi jupamu grid", run: function () { activateSimTab("sim-power-pdkb", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
@@ -1353,9 +1387,13 @@
     });
   }
 
-  // Hydrate URL parameters (?track= and ?lab=).
+  // Hydrate URL parameters (?track=, ?mode=, and ?lab=).
   try {
     var params = new URLSearchParams(window.location.search);
+    var initMode = params.get("mode");
+    if (initMode === "hr" || initMode === "eng") applyVisitorMode(initMode, false, false);
+    else if (localStorage.getItem("obp-visitor-mode") === "hr") applyVisitorMode("hr", false, false);
+    else applyVisitorMode("eng", false, false);
     var initTrack = params.get("track");
     if (initTrack && TRACK_META[initTrack]) applyTrackLens(initTrack, false);
     var initLab = params.get("lab");
@@ -1532,6 +1570,21 @@
 
   if (telRefresh) telRefresh.addEventListener("click", refreshLiveApi);
   loadSnapshot();
+
+  // Verify Colab JSON baseline mirrors over HTTP(S) without blocking offline file:// preview.
+  if (window.location && window.location.protocol.indexOf("http") === 0) {
+    Promise.all([
+      fetch("data/pdkb_metrics.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch("data/motor_trip_envelope.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch("data/plc_timing_trace.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    ]).then(function (arr) {
+      var loaded = arr.filter(Boolean).length;
+      var chip = byId("hero-ci-chip");
+      if (chip && loaded === 3 && chip.textContent.indexOf("Colab") === -1) {
+        chip.title = "Colab JSON mirrors verified (PDKB, Motor CT, PLC Trace)";
+      }
+    }).catch(function () {});
+  }
 
   // Purdue L0-L3 / C4 architecture layer switcher.
   var purdueBtns = Array.prototype.slice.call(document.querySelectorAll("[data-purdue-layer]"));

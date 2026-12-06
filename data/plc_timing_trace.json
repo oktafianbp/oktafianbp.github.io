@@ -1,0 +1,366 @@
+{
+  "fuzz_cycles": 10000,
+  "safety_violations": 0,
+  "trace_sample": [
+    {
+      "t_s": 0.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 0.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 1.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 1.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 2.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 2.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 3.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 3.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 4.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 4.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 5.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 5.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 6.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 6.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 7.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 7.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 8.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 0,
+      "q0_1_valve": 1,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 8.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 9.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 9.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 10.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 1,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 10.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 11.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 1
+    },
+    {
+      "t_s": 11.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 1
+    },
+    {
+      "t_s": 12.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 1
+    },
+    {
+      "t_s": 12.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 1
+    },
+    {
+      "t_s": 13.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 1
+    },
+    {
+      "t_s": 13.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 1
+    },
+    {
+      "t_s": 14.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 1,
+      "q0_6_refill": 1
+    },
+    {
+      "t_s": 14.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 15.0,
+      "i0_1_estop": 0,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 15.5,
+      "i0_1_estop": 0,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 16.0,
+      "i0_1_estop": 0,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 0,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 16.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 17.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 17.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 18.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 18.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 19.0,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    },
+    {
+      "t_s": 19.5,
+      "i0_1_estop": 1,
+      "i0_2_sensor": 0,
+      "q0_0_conv": 1,
+      "q0_1_valve": 0,
+      "q0_4_heat": 0,
+      "q0_6_refill": 0
+    }
+  ]
+}
