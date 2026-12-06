@@ -1,5 +1,5 @@
 /* Network-first HTML/code + offline fallback Service Worker for Oktafian Bayu Prakosa Engineering Workspace */
-const CACHE_NAME = "obp-workspace-v7-1-0";
+const CACHE_NAME = "obp-workspace-v7-2-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",

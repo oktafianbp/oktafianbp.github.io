@@ -1721,6 +1721,211 @@
     }
   } catch (_e) {}
 
+  // 60-Second Recruiter Fit Matcher & 1-Click Hiring-Manager Brief Generator (v7.2).
+  var FIT_PROFILES = {
+    power: {
+      badge: "Track A · Power, 20 kV Utility & Solar PV",
+      summary: "Proven energized 20 kV switchgear fieldwork at PT PLN UP3 Surakarta (347 live-line PDKB jobs, zero K3 incidents) plus published 600 Wp off-grid solar PV engineering.",
+      proofs: [
+        "PT PLN UP3 Surakarta (20 kV PDKB): 18,143.197 kWh & Rp 20,566,420.53 preserved (>55% SAIDI, 68% SAIFI drop) across 908,834 customers.",
+        "15 kW Motor Protection Panel (IEC 60947-4-1): Schneider PM2230 RS485, 300/5 A CTs, 7.0 s DOL ride-through, sub-10 ms Web SCADA.",
+        "Published Solar PV Microgrid (JUPAMU DOI 10.66031/jupamu.v1i3.297): 87.6% CAPEX cut (Rp 253k vs Rp 2.04M/pole) leading a 5-member team."
+      ],
+      kws: ["IEEE 1366", "IEC 60947-4-1", "20 kV Switchgear", "Solar PV / LCOE", "Washington Accord", "TOEFL 590 (C1)"],
+      cvLabel: "Download Track A CV (Electrical & Power PDF)",
+      cvUrl: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
+      labId: "sim-power-pdkb",
+      labLabel: "Open Lab 02: 20 kV PDKB & Solar",
+      briefEn: "Candidate: Oktafian Bayu Prakosa, S.T. (B.Eng. Electrical Engineering, UII - IABEE Washington Accord, ETS TOEFL ITP 590 / Listening C1).\nTarget Fit: Power Distribution, Utility Reliability & MEP Engineering.\nProof 1: PT PLN UP3 Surakarta 20 kV PDKB study (347 jobs, 908,834 customers, >55% SAIDI cut, 18,143.197 kWh / Rp 20.57M saved, zero K3 incidents).\nProof 2: 15 kW 3-phase compressor motor protection panel at PT INKA EDC (IEC 60947-4-1, PM2230 RS485, 7.0 s DOL debounce).\nProof 3: Peer-reviewed 600 Wp off-grid Solar PV deployment (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297).\nInteractive Portfolio & CV: https://oktafianbp.github.io/?track=power | https://oktafianbp-portfolio.pages.dev/",
+      briefId: "Kandidat: Oktafian Bayu Prakosa, S.T. (S1 Teknik Elektro UII - Akreditasi Unggul & IABEE Washington Accord, TOEFL ITP 590 / Listening C1).\nKecocokan Peran: Power Distribution, Utility 20 kV & Electrical/MEP Engineer.\nBukti 1: Studi PDKB 20 kV PT PLN UP3 Surakarta (347 pekerjaan, 908.834 pelanggan, SAIDI turun >55%, 18.143,197 kWh / Rp 20,57 jt terselamatkan, nol insiden K3).\nBukti 2: Panel proteksi motor kompresor 15 kW di PT INKA EDC (IEC 60947-4-1, Schneider PM2230 RS485, debounce DOL 7,0 detik).\nBukti 3: Publikasi jurnal JUPAMU 600 Wp PLTS off-grid (hemat CAPEX 87,6%, memimpin tim 5 orang).\nPortofolio Interaktif & CV: https://oktafianbp.github.io/?track=power | https://oktafianbp-portfolio.pages.dev/"
+    },
+    plc: {
+      badge: "Track A · Industrial Automation, PLC & SCADA",
+      summary: "Deterministic industrial control uniting IEC 60947 motor protection panels, Siemens S7-1200 / TwinCAT 3 safety interlocks, Modbus RTU RS485, and sub-10 ms Web SCADA HMI.",
+      proofs: [
+        "15 kW Motor SCADA Panel (PT INKA EDC): Dual-core ESP32 FreeRTOS isolating 500 ms Modbus/PT100 protection from sub-10 ms Web HMI & MQTT.",
+        "Siemens SIMATIC S7-1200 & TwinCAT 3 Suite: Automated milk-filling conveyor/valve mutual exclusion (%Q0.0/%Q0.1), NC E-Stop, plus 10 LAD/FBD/SCL modules.",
+        "Colab PLC Scan-Cycle Fuzzer (NB 06): 10,000-step invariant verifier confirming zero conveyor-valve overlap across deterministic 10 ms scan cycles."
+      ],
+      kws: ["Siemens S7-1200", "TwinCAT 3", "Modbus RTU RS485", "ISA-101 / ISA-18.2", "IEC 61131-3", "FreeRTOS"],
+      cvLabel: "Download Track A CV (PLC & SCADA PDF)",
+      cvUrl: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
+      labId: "sim-motor-scada",
+      labLabel: "Open Lab 01: 15 kW Motor SCADA",
+      briefEn: "Candidate: Oktafian Bayu Prakosa, S.T. (B.Eng. Electrical Engineering, IABEE Washington Accord, ETS TOEFL ITP 590 / C1 Listening).\nTarget Fit: Industrial Automation, PLC/SCADA & Commissioning Engineer.\nProof 1: Commissioned 15 kW compressor motor protection & Dual-Core Web SCADA panel at PT INKA EDC (PM2230 RS485, PT100, 50 A Fuji SC-N2, sub-10 ms HMI).\nProof 2: Siemens S7-1200 (TIA Portal LAD/FBD/SCL) & Beckhoff TwinCAT 3 bottle-filling interlock suite + 10 verified control modules.\nProof 3: Live interactive SCADA & PLC digital twins + executable Colab scan-cycle fuzzer (zero overlap).\nInteractive Portfolio & CV: https://oktafianbp.github.io/?track=power | https://oktafianbp-portfolio.pages.dev/",
+      briefId: "Kandidat: Oktafian Bayu Prakosa, S.T. (S1 Teknik Elektro IABEE Washington Accord, TOEFL ITP 590 / C1 Listening).\nKecocokan Peran: Industrial Automation, PLC/SCADA & Commissioning Engineer.\nBukti 1: Panel proteksi motor 15 kW & Web SCADA Dual-Core di PT INKA EDC (PM2230 RS485, PT100, kontaktor Fuji 50 A, HMI <10 ms).\nBukti 2: Suite otomasi Siemens S7-1200 (TIA Portal LAD/FBD/SCL) & Beckhoff TwinCAT 3 dengan interlock E-Stop NC + 10 modul kontrol.\nBukti 3: Simulator SCADA/PLC interaktif di browser + verifikator scan-cycle Colab (0 overlap).\nPortofolio Interaktif & CV: https://oktafianbp.github.io/?track=power | https://oktafianbp-portfolio.pages.dev/"
+    },
+    iiot: {
+      badge: "Track B · Industrial IIoT, Embedded Firmware & Edge AI",
+      summary: "End-to-end embedded telemetry from C/C++ FreeRTOS firmware and calibrated hardware sensors to 4G LTE/MQTT edge ML inference and C99 header compilation.",
+      proofs: [
+        "UII Grade A Thesis (Solar 4G LTE + Naive Bayes): 93.34% field moisture accuracy (n = 50), SIM7000E LTE uplink, zero budget variance, DSpace archived.",
+        "ESP32 Dual-Core Motor SCADA & Fire Fusion EWS: 5 kV EL817 isolation, PT100 Butterworth filter, and 3-sensor ROC fusion cutting false alarms (AUC 0.9988).",
+        "Hardened IIoT Full-Stack Labs: ESP32 hydroponic telemetry (prepared SQL/PDO + OpenAPI 3.1) and dual-MCU Arduino+ESP8266 parking safety node."
+      ],
+      kws: ["ESP32 FreeRTOS", "C / C++ MISRA", "MQTT / Sparkplug B", "SIM7000E 4G LTE", "Edge TinyML / C99", "Python SciPy"],
+      cvLabel: "Download Track B CV (IIoT & Systems PDF)",
+      cvUrl: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
+      labId: "sim-naive-bayes",
+      labLabel: "Open Lab 05: Edge Naive Bayes",
+      briefEn: "Candidate: Oktafian Bayu Prakosa, S.T. (B.Eng. Electrical Engineering, IABEE Washington Accord, ETS TOEFL ITP 590 / C1 Listening).\nTarget Fit: Industrial IIoT, Embedded Systems & Edge AI Engineer.\nProof 1: Grade A Thesis building off-grid Solar 4G LTE paddy telemetry with on-device Gaussian Naive Bayes (93.34% accuracy, n=50, C99 TinyML export).\nProof 2: Dual-Core ESP32 FreeRTOS 15 kW motor SCADA (RS485 Modbus RTU, PT100 RTD, sub-10 ms WebSocket HMI) at PT INKA EDC.\nProof 3: 3-sensor ESP32 Fire Fusion prototype (IR Flame + MQ-135 + DHT11, ROC-AUC 0.9988) + hardened PHP/MySQL hydroponic API.\nInteractive Portfolio & CV: https://oktafianbp.github.io/?track=systems | https://oktafianbp-portfolio.pages.dev/",
+      briefId: "Kandidat: Oktafian Bayu Prakosa, S.T. (S1 Teknik Elektro IABEE Washington Accord, TOEFL ITP 590 / C1 Listening).\nKecocokan Peran: Industrial IIoT, Embedded Firmware & Edge AI Engineer.\nBukti 1: Skripsi Nilai A sistem telemetri 4G LTE tenaga surya + klasifikasi Gaussian Naive Bayes on-device (akurasi 93,34%, n=50, ekspor C99).\nBukti 2: Dual-Core ESP32 FreeRTOS SCADA motor 15 kW (Modbus RTU RS485, PT100, HMI <10 ms) di PT INKA EDC.\nBukti 3: Prototipe fusi 3-sensor kebakaran ESP32 (ROC-AUC 0,9988) + API telemetri hidroponik terproteksi prepared SQL.\nPortofolio Interaktif & CV: https://oktafianbp.github.io/?track=systems | https://oktafianbp-portfolio.pages.dev/"
+    },
+    backend: {
+      badge: "Track B · Enterprise Backend, Security & DevSecOps",
+      summary: "Production-tested Laravel 11 / PHP 8.3 & MySQL 8.0 architecture with 394 automated tests, OWASP Top 10 defenses, zero-bot SHA-pinned CI/CD, and offline PWA engineering.",
+      proofs: [
+        "6-Division Cost Governance [DUMMY EXAMPLE]: 394 automated tests (>6,255 assertions, 100% pass), 85% HTTP 304 ETag payload cut, Zero-Trust IAM & SHA-256 chain.",
+        "DevSecOps Dual-Forge Ecosystem: 11 GitHub repos + 8 GitLab CI mirrors, 100% 40-char SHA pinning, CycloneDX 1.5 SBOM (169 components), 0 OSV/gitleaks findings.",
+        "Apply Studio Offline PWA & Chrome MV3: Zero-backend pdf-lib + DOCX builder, 21+ ATS JSON radar, 2-way Google Sheets CRM with CWE-1236 sanitization."
+      ],
+      kws: ["Laravel 11 / PHP 8.3", "MySQL 8.0 / Raw SQL", "394 PHPUnit Tests", "OWASP Top 10", "OpenAPI 3.1", "GitLab / GitHub CI"],
+      cvLabel: "Download Track B CV (Software & Systems PDF)",
+      cvUrl: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
+      labId: "sim-cost-governance",
+      labLabel: "Open Lab 04: SHA-256 & RBAC [Dummy]",
+      briefEn: "Candidate: Oktafian Bayu Prakosa, S.T. (B.Eng. Electrical Engineering, IABEE Washington Accord, ETS TOEFL ITP 590 / C1 Listening).\nTarget Fit: Backend Engineer (Laravel/PHP/Python/SQL) & DevSecOps.\nProof 1: Co-architected 6-division enterprise cost-governance platform at PT INKA EDC (Laravel 11, MySQL 8.0, 394 automated tests / >6,255 assertions, 85% ETag cut, ISO 37001 SoD & SHA-256 audit chain).\nProof 2: 11 CI-verified GitHub repos + 8 GitLab Dual-Forge mirrors with 40-char immutable SHA pinning, OpenAPI 3.1, CycloneDX 1.5 SBOM, and zero gitleaks/OSV findings.\nProof 3: Offline-first Apply Studio PWA (100/100/100/100 Lighthouse portfolio) & Chrome MV3 copilot.\nInteractive Portfolio & CV: https://oktafianbp.github.io/?track=systems | https://oktafianbp-portfolio.pages.dev/",
+      briefId: "Kandidat: Oktafian Bayu Prakosa, S.T. (S1 Teknik Elektro IABEE Washington Accord, TOEFL ITP 590 / C1 Listening).\nKecocokan Peran: Backend Engineer (Laravel/PHP/Python/SQL) & DevSecOps.\nBukti 1: Co-arsitek sistem estimasi biaya & tata kelola 6 divisi di PT INKA EDC (Laravel 11, MySQL 8.0, 394 tes otomatis / >6.255 assertion, hemat payload ETag 85%, rantai audit SHA-256).\nBukti 2: 11 repo GitHub CI hijau + 8 mirror GitLab dengan 40-char SHA pinning, OpenAPI 3.1, CycloneDX 1.5 SBOM, dan 0 temuan gitleaks/OSV.\nBukti 3: Apply Studio Offline PWA & portofolio skor Lighthouse 100/100/100/100.\nPortofolio Interaktif & CV: https://oktafianbp.github.io/?track=systems | https://oktafianbp-portfolio.pages.dev/"
+    },
+    big4: {
+      badge: "Track C · Big 4 Tech Risk, OT Cyber & Energy ESG Advisory",
+      summary: "Rare IT/OT convergence uniting ISO 37001 Segregation of Duties, SHA-256 forensic audit chains, 100k-trial FX Monte Carlo VaR, and quantified Scope-2 grid energy ESG.",
+      proofs: [
+        "Forensic Governance & Controls [DUMMY]: 22-persona ISO 37001 SoD, HTTP 422 revision locks, SHA-256 tamper-evident log, and 100k-trial FX VaR Colab Lab (NB 04).",
+        "Energy Transition & Scope-2 ESG: 18,143.197 kWh PDKB energy preserved (~15.78 tCO2e JAMALI grid avoided) + 87.6% off-grid solar CAPEX cut (JUPAMU 2026).",
+        "OT-IT Segmentation & Assurance: Purdue L0-L3 isolation, 394 regression tests, CycloneDX 1.5 SBOM, and ETS TOEFL ITP 590 (Listening C1) for executive client briefings."
+      ],
+      kws: ["ISO 37001 SoD", "SHA-256 Forensic Chain", "FX Monte Carlo VaR", "Scope-2 Energy ESG", "OT-IT Purdue L0-L3", "TOEFL 590 (C1)"],
+      cvLabel: "Download Master Hybrid CV (2p PDF)",
+      cvUrl: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
+      labId: "sim-cost-governance",
+      labLabel: "Open Lab 04: Tamper-Evident Audit",
+      briefEn: "Candidate: Oktafian Bayu Prakosa, S.T. (B.Eng. Electrical Engineering, IABEE Washington Accord, ETS TOEFL ITP 590 / C1 Listening).\nTarget Fit: Big 4 Technology Risk, OT/Industry 4.0 & Energy ESG Advisory.\nProof 1: Built ISO 37001 Segregation of Duties (22 personas), SHA-256 tamper-evident approval chain, 394 automated control tests, and 100k-trial FX VaR Colab lab.\nProof 2: Quantified 20 kV utility reliability & Scope-2 ESG impact at PT PLN (347 PDKB jobs, 18,143.197 kWh / Rp 20.57M preserved) + published 87.6% off-grid solar savings.\nProof 3: Rare hands-on OT-IT bridge (IEC 60947 SCADA + OWASP Top 10 / CycloneDX SBOM) with C1 Listening executive English.\nInteractive Portfolio & CV: https://oktafianbp.github.io/?mode=hr | https://oktafianbp-portfolio.pages.dev/",
+      briefId: "Kandidat: Oktafian Bayu Prakosa, S.T. (S1 Teknik Elektro IABEE Washington Accord, TOEFL ITP 590 / C1 Listening).\nKecocokan Peran: Big 4 Technology Risk, OT/Industry 4.0 & Energy ESG Advisory.\nBukti 1: Merancang kontrol ISO 37001 SoD (22 persona), rantai audit SHA-256 anti-manipulasi, 394 uji regresi otomatis, dan lab Colab Monte Carlo FX VaR 100 ribu simulasi.\nBukti 2: Mengkuantifikasi keandalan jaringan 20 kV & ESG Scope-2 di PT PLN (347 PDKB, 18.143,197 kWh / Rp 20,57 jt terselamatkan) + publikasi hemat CAPEX surya 87,6%.\nBukti 3: Profil langka penggabungan OT/SCADA & IT Governance/DevSecOps dengan kemampuan bahasa Inggris TOEFL 590 (Listening C1).\nPortofolio Interaktif & CV: https://oktafianbp.github.io/?mode=hr | https://oktafianbp-portfolio.pages.dev/"
+    }
+  };
+
+  var FIT_KEYWORDS = [
+    { role: "power", terms: ["20 kv", "pln", "pdkb", "saidi", "saifi", "power", "grid", "solar", "pv", "mep", "electrical", "substation", "switchgear", "etap", "transformer", "k3", "puil", "energy", "listrik"] },
+    { role: "plc", terms: ["plc", "scada", "hmi", "siemens", "s7-1200", "tia portal", "twincat", "modbus", "rs485", "automation", "motor", "contactor", "iec 60947", "iec 61131", "commissioning", "otomasi", "control"] },
+    { role: "iiot", terms: ["iot", "iiot", "esp32", "arduino", "freertos", "firmware", "embedded", "mqtt", "sparkplug", "lte", "sensor", "pt100", "tinyml", "naive bayes", "c++", "microcontroller"] },
+    { role: "backend", terms: ["laravel", "php", "mysql", "sql", "backend", "fullstack", "full-stack", "api", "rest", "openapi", "owasp", "ci/cd", "gitlab", "github", "docker", "devops", "devsecops", "software", "pwa"] },
+    { role: "big4", terms: ["big 4", "deloitte", "pwc", "ey", "kpmg", "risk", "audit", "governance", "iso 37001", "esg", "carbon", "advisory", "consulting", "forensic", "compliance", "var", "monte carlo", "mt", "management trainee"] }
+  ];
+
+  var activeFitKey = "power";
+  var fitRoleBtns = Array.prototype.slice.call(document.querySelectorAll("[data-fit-role]"));
+  var fitJdInput = byId("fit-jd-input");
+  var fitJdClear = byId("fit-jd-clear");
+
+  function renderFitProfile(roleKey, matchedTerms) {
+    var key = FIT_PROFILES[roleKey] ? roleKey : "power";
+    activeFitKey = key;
+    var prof = FIT_PROFILES[key];
+    fitRoleBtns.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-fit-role") === key ? "true" : "false");
+    });
+    var badgeEl = byId("fit-track-badge");
+    var countEl = byId("fit-match-count");
+    var sumEl = byId("fit-summary-line");
+    var listEl = byId("fit-proof-list");
+    var kwsEl = byId("fit-kw-chips");
+    var cvBtn = byId("fit-cv-btn");
+    var labBtn = byId("fit-lab-btn");
+    if (badgeEl) badgeEl.textContent = prof.badge;
+    if (countEl) {
+      countEl.textContent = matchedTerms && matchedTerms.length
+        ? matchedTerms.length + " JD keyword" + (matchedTerms.length === 1 ? "" : "s") + " matched"
+        : "3 Verified Proof Points Ready";
+    }
+    if (sumEl) sumEl.textContent = prof.summary;
+    if (listEl) {
+      listEl.innerHTML = "";
+      prof.proofs.forEach(function (item) {
+        var li = document.createElement("li");
+        var splitIdx = item.indexOf(":");
+        if (splitIdx > 0) {
+          var st = document.createElement("strong");
+          st.textContent = item.slice(0, splitIdx + 1);
+          li.appendChild(st);
+          li.appendChild(document.createTextNode(item.slice(splitIdx + 1)));
+        } else {
+          li.textContent = item;
+        }
+        listEl.appendChild(li);
+      });
+    }
+    if (kwsEl) {
+      kwsEl.innerHTML = "";
+      var displayTags = (matchedTerms && matchedTerms.length ? matchedTerms.slice(0, 4).map(function (t) { return "Match: " + t; }) : []).concat(prof.kws).slice(0, 7);
+      displayTags.forEach(function (kw) {
+        var sp = document.createElement("span");
+        sp.className = "grade-tag";
+        sp.textContent = kw;
+        kwsEl.appendChild(sp);
+      });
+    }
+    if (cvBtn) {
+      cvBtn.href = prof.cvUrl;
+      cvBtn.textContent = prof.cvLabel;
+    }
+    if (labBtn) {
+      labBtn.href = "#" + prof.labId;
+      labBtn.setAttribute("data-jump-target", prof.labId);
+      labBtn.textContent = prof.labLabel;
+    }
+  }
+
+  fitRoleBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (fitJdInput) fitJdInput.value = "";
+      renderFitProfile(btn.getAttribute("data-fit-role"), []);
+    });
+  });
+
+  if (fitJdInput) {
+    fitJdInput.addEventListener("input", function () {
+      var q = fitJdInput.value.trim().toLowerCase();
+      if (!q) {
+        renderFitProfile(activeFitKey, []);
+        return;
+      }
+      var bestRole = activeFitKey;
+      var bestHits = [];
+      FIT_KEYWORDS.forEach(function (entry) {
+        var hits = entry.terms.filter(function (term) { return q.indexOf(term) !== -1; });
+        if (hits.length > bestHits.length) {
+          bestHits = hits;
+          bestRole = entry.role;
+        }
+      });
+      renderFitProfile(bestRole, bestHits);
+    });
+  }
+
+  if (fitJdClear) {
+    fitJdClear.addEventListener("click", function () {
+      if (fitJdInput) {
+        fitJdInput.value = "";
+        fitJdInput.focus();
+      }
+      renderFitProfile(activeFitKey, []);
+    });
+  }
+
+  var fitCopyEn = byId("fit-copy-en");
+  var fitCopyId = byId("fit-copy-id");
+  if (fitCopyEn) {
+    fitCopyEn.addEventListener("click", function () {
+      copyText(FIT_PROFILES[activeFitKey].briefEn, "Copied English hiring-manager brief to clipboard.");
+    });
+  }
+  if (fitCopyId) {
+    fitCopyId.addEventListener("click", function () {
+      copyText(FIT_PROFILES[activeFitKey].briefId, "Ringkasan kandidat Bahasa Indonesia berhasil disalin.");
+    });
+  }
+
   // Network-first PWA Service Worker registration with auto-upgrade over HTTP(S).
   if ("serviceWorker" in navigator && window.location && window.location.protocol.indexOf("http") === 0) {
     var hadController = Boolean(navigator.serviceWorker.controller);

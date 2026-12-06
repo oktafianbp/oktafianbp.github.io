@@ -244,6 +244,7 @@
               <button type="button" class="visitor-mode-btn" id="mode-btn-hr" data-visitor-mode="hr" aria-pressed="false" data-i18n="hero.mode_hr">HR / 10-Sec Brief</button>
             </div>
             <h1>Oktafian Bayu Prakosa, S.T.</h1>
+            <p class="hero-human-tagline" data-i18n="hero.tagline">Bridging industrial power &amp; SCADA hardware with verified enterprise software.</p>
             <p class="hero-role" data-i18n="hero.role">Electrical, Power &amp; Industrial Automation Engineer | IIoT &amp; Enterprise Software</p>
             <div id="hr-brief-panel" class="hr-brief-panel" hidden>
               <p class="hr-brief-lead" data-i18n="hero.hr_brief">
@@ -412,6 +413,58 @@
         </div>
       </section>
 
+      <section id="recruiter-fit" class="dash-card fit-matcher-card" aria-label="60-second recruiter role fit matcher and interview brief generator">
+        <div class="section-header" style="margin-bottom:12px;">
+          <h2 data-i18n="fit.heading">60-Second Recruiter Fit Matcher &amp; Interview Brief</h2>
+          <span class="section-sub" data-i18n="fit.sub">Client-Side Instant Mapping · Zero Tracking · 1-Click Brief</span>
+        </div>
+        <div class="fit-controls">
+          <div class="fit-archetype-row" role="group" aria-label="Select target hiring role archetype">
+            <button type="button" class="pill-btn fit-role-btn" data-fit-role="power" aria-pressed="true">Power &amp; 20 kV Utility</button>
+            <button type="button" class="pill-btn fit-role-btn" data-fit-role="plc" aria-pressed="false">PLC / SCADA &amp; Automation</button>
+            <button type="button" class="pill-btn fit-role-btn" data-fit-role="iiot" aria-pressed="false">Industrial IIoT &amp; Edge AI</button>
+            <button type="button" class="pill-btn fit-role-btn" data-fit-role="backend" aria-pressed="false">Backend &amp; DevSecOps</button>
+            <button type="button" class="pill-btn fit-role-btn" data-fit-role="big4" aria-pressed="false">Big 4 Tech Risk &amp; ESG</button>
+          </div>
+          <div class="fit-jd-row">
+            <label for="fit-jd-input" class="sr-only">Paste job description keywords to match verified engineering proof</label>
+            <input id="fit-jd-input" class="fit-jd-input" type="search" placeholder="Optional: paste 2-3 lines of your JD (e.g. Siemens S7-1200, 20 kV, Laravel, OWASP, Solar ESG)..." autocomplete="off">
+            <button type="button" class="util-btn" id="fit-jd-clear">Clear</button>
+          </div>
+        </div>
+        <div class="fit-result-grid">
+          <div class="fit-evidence-box">
+            <div class="fit-badge-row">
+              <span class="fit-track-badge" id="fit-track-badge">Track A · Power &amp; Utility Reliability</span>
+              <span class="fit-match-count" id="fit-match-count">3 Verified Proof Points Ready</span>
+            </div>
+            <p class="fit-summary-line" id="fit-summary-line">Proven energized 20 kV switchgear fieldwork at PT PLN UP3 Surakarta (347 live-line PDKB jobs, zero K3 incidents) plus published 600 Wp off-grid solar PV engineering.</p>
+            <ul class="fit-proof-list" id="fit-proof-list">
+              <li><strong>PT PLN UP3 Surakarta (20 kV PDKB):</strong> 18,143.197 kWh &amp; Rp 20,566,420.53 preserved (&gt;55% SAIDI, 68% SAIFI drop) across 908,834 customers.</li>
+              <li><strong>15 kW Motor Protection Panel (IEC 60947-4-1):</strong> Schneider PM2230 RS485, 300/5 A CTs, 7.0 s DOL ride-through, sub-10 ms Web SCADA.</li>
+              <li><strong>Published Solar PV Microgrid (JUPAMU DOI):</strong> 87.6% capital cost reduction (Rp 253k vs Rp 2.04M/pole) leading a 5-member field team.</li>
+            </ul>
+            <div class="fit-kw-chips" id="fit-kw-chips" aria-label="Matched engineering standards and skills">
+              <span class="grade-tag">IEEE 1366</span>
+              <span class="grade-tag">IEC 60947-4-1</span>
+              <span class="grade-tag">20 kV Switchgear</span>
+              <span class="grade-tag">Washington Accord</span>
+              <span class="grade-tag">TOEFL 590 (C1)</span>
+            </div>
+          </div>
+          <div class="fit-action-box">
+            <div class="fit-action-head">Recommended Dossier &amp; Instant Share</div>
+            <p class="fit-action-note" id="fit-cv-note">Best-fit 2-page ATS resume automatically selected for this track:</p>
+            <div class="fit-action-stack">
+              <a class="btn btn-emerald" id="fit-cv-btn" href="https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download Track A CV (2p PDF)</a>
+              <a class="btn btn-cobalt" id="fit-lab-btn" href="#sim-power-pdkb" data-jump-target="sim-power-pdkb">Open Matching Live Lab</a>
+              <button type="button" class="btn" id="fit-copy-en">Copy Hiring Brief (EN)</button>
+              <button type="button" class="btn" id="fit-copy-id">Copy Ringkasan HRD (ID)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="work" aria-label="Selected engineering case studies">
         <div class="section-header" style="margin-bottom:14px;">
           <h2 data-i18n="work.heading">Engineering Case Studies &amp; Schematics</h2>
@@ -449,6 +502,22 @@
           </div>
         </div>
 
+        <div class="colab-cloud-strip" aria-label="7 interactive zero-install Google Colab engineering notebooks">
+          <div class="colab-strip-head">
+            <strong data-i18n="colab.strip_label">7 Executable Google Colab Cloud Labs (Interactive #@param · Zero Install)</strong>
+            <span class="section-sub">Reproduces JSON, C++ Headers &amp; 300 DPI SVGs</span>
+          </div>
+          <div class="colab-strip-links">
+            <a class="colab-chip-link" href="https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" target="_blank" rel="noopener noreferrer">NB 01 · 20 kV PDKB &amp; Solar</a>
+            <a class="colab-chip-link" href="https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb" target="_blank" rel="noopener noreferrer">NB 02 · 15 kW DOL &amp; PT100</a>
+            <a class="colab-chip-link" href="https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb" target="_blank" rel="noopener noreferrer">NB 03 · Edge TinyML C99</a>
+            <a class="colab-chip-link" href="https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" target="_blank" rel="noopener noreferrer">NB 04 · Big 4 FX VaR [Dummy]</a>
+            <a class="colab-chip-link" href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer">NB 05 · Fire Fusion ROC</a>
+            <a class="colab-chip-link" href="https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb" target="_blank" rel="noopener noreferrer">NB 06 · S7-1200 PLC Fuzzer</a>
+            <a class="colab-chip-link" href="https://colab.research.google.com/github/oktafianbp/cover-letter-studio/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb" target="_blank" rel="noopener noreferrer">NB 07 · OKLCH/APCA &amp; AppSec</a>
+          </div>
+        </div>
+
         <div id="work-empty-state" class="empty-state-box" hidden>
           <p>No engineering works match the active filter combination.</p>
           <button type="button" class="btn btn-emerald" id="work-reset-filter">Reset to All 9 Works</button>
@@ -470,7 +539,7 @@
               <div style="display:flex; flex-direction:column; gap:10px;">
                 <h3>3-Phase 15 kW Compressor Motor Protection &amp; Dual-Core Web SCADA</h3>
                 <div class="work-org">PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present</div>
-                <p><strong>Problem &amp; Fix:</strong> 180 A DOL startup peaks caused false trips on naïve relays. Core 1 isolates 500 ms Modbus RTU RS485 + PT100 5-parameter auto-trip (<code>&gt;= 29.49 A</code>, <code>7.0 s</code> DOL debounce, NVS latch) from sub-10 ms Core 0 Web SCADA &amp; MQTT.</p>
+                <p><strong>Problem &amp; Fix:</strong> 180 A DOL startup peaks caused false trips on naive relays. Core 1 isolates 500 ms Modbus RTU RS485 + PT100 5-parameter auto-trip (<code>&#8805; 29.49 A</code>, <code>7.0 s</code> DOL debounce, NVS latch) from sub-10 ms Core 0 Web SCADA &amp; MQTT.</p>
                 <p style="font-size:0.84rem; color:var(--ink-muted); margin:0;"><strong>Trade-off (ADR):</strong> Chose dual-core FreeRTOS pinning + EL817 5 kV opto-isolation over single-loop polling so Wi-Fi/HTTP stalls can never delay contactor protection.</p>
               </div>
             </div>
@@ -480,7 +549,7 @@
                 <table class="ledger">
                   <thead><tr><th>Parameter</th><th>Verified Spec</th></tr></thead>
                   <tbody>
-                    <tr><td>Nominal / Trip</td><td><code>25.64 A</code>; trip <code>&gt;= 29.49 A</code>, <code>&lt; 342 / &gt; 399 V</code>, <code>&gt;= 16.50 kW</code>, <code>&gt;= 100 C</code></td></tr>
+                    <tr><td>Nominal / Trip</td><td><code>25.64 A</code>; trip <code>&#8805; 29.49 A</code>, <code>&lt; 342 / &gt; 399 V</code>, <code>&#8805; 16.50 kW</code>, <code>&#8805; 100 &deg;C</code></td></tr>
                     <tr><td>Switchgear / EMC</td><td><code>300/5 A</code> CTs (180 A DOL), <code>50 A Fuji SC-N2</code>, <code>EL817</code> 5 kV opto</td></tr>
                   </tbody>
                 </table>
@@ -579,7 +648,7 @@
                   <thead><tr><th>Stage</th><th>Address &amp; Interlock Logic</th></tr></thead>
                   <tbody>
                     <tr><td>Indexing &amp; Fill</td><td><code>%I0.2</code> halts conveyor <code>%Q0.0</code>; <code>%Q0.1</code> opens 5 s only when <code>%Q0.0=0</code></td></tr>
-                    <tr><td>Thermal &amp; Level</td><td><code>%Q0.4</code> (&lt;63 C), <code>%Q0.6</code> &amp; alarm <code>%Q0.5</code> (&lt;50 L), NC E-Stop <code>%I0.1</code></td></tr>
+                    <tr><td>Thermal &amp; Level</td><td><code>%Q0.4</code> (&lt; 63 &deg;C), <code>%Q0.6</code> &amp; alarm <code>%Q0.5</code> (&lt; 50 L), NC E-Stop <code>%I0.1</code></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -598,20 +667,25 @@
             </div>
           </article>
 
-          <article id="work-cost" class="work-card" data-work-cats="software automation advisory">
-            <div class="work-stage stage-rose">
-              <div class="work-stage-top">
-                <span class="stage-tag-rose">04 · ENTERPRISE GOVERNANCE [DUMMY]</span>
-                <span class="kpi-pill-emerald">394 Tests</span>
+          <article id="work-cost" class="work-card work-card-featured work-card-reversed" data-work-cats="software automation advisory">
+            <div class="work-featured-split">
+              <div class="work-stage stage-rose">
+                <div class="work-stage-top">
+                  <span class="stage-tag-rose">04 · SPOTLIGHT · ENTERPRISE GOVERNANCE [DUMMY]</span>
+                  <span class="kpi-pill-emerald">394 Tests</span>
+                </div>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" src="assets/media/p2_portal_concept.webp" width="1088" height="771" loading="lazy" alt="Conceptual 6-division portal navigation boundary diagram without confidential numbers">
+                  <span class="zoom-caption-row"><span>Conceptual 6-Div Boundary (NDA Safe)</span><span class="zoom-badge">Inspect</span></span>
+                </button>
               </div>
-              <button type="button" class="zoom-trigger">
-                <img decoding="async" src="assets/media/p2_portal_concept.webp" width="1088" height="771" loading="lazy" alt="Conceptual 6-division portal navigation boundary diagram without confidential numbers">
-                <span class="zoom-caption-row"><span>Conceptual 6-Div Boundary (NDA Safe)</span><span class="zoom-badge">Inspect</span></span>
-              </button>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <h3>Multi-Division Cost Estimation &amp; Governance Architecture</h3>
+                <div class="work-org">PT INKA EDC · Sanitized Clean-Room Reference Only</div>
+                <p><strong>Problem &amp; Fix:</strong> Manual cross-division tender spreadsheets drifted across 6 departments. Co-architected Laravel 11 + MySQL 8.0 enforcing ISO 37001 SoD (22 personas), Zero-Trust IAM, OWASP Top 10, GitLab CI/CD, <strong>HTTP 304 ETag (-85% payload)</strong>, and <strong>394 tests (&gt;6,255 assertions)</strong>.</p>
+                <p style="font-size:0.84rem; color:var(--ink-muted); margin:0;"><strong>Trade-off (ADR):</strong> Used integer minor-unit arithmetic + SHA-256 hash-chained approval seals + HTTP 422 upstream locks over floating-point spreadsheets to eliminate rounding drift and post-sign-off tampering.</p>
+              </div>
             </div>
-            <h3>Multi-Division Cost Estimation &amp; Governance Architecture</h3>
-            <div class="work-org">PT INKA EDC · Sanitized Clean-Room Reference Only</div>
-            <p>Co-architected Laravel 11 + MySQL 8.0 system enforcing ISO 37001 SoD (22 personas), Zero-Trust IAM, OWASP Top 10, GitLab CI/CD, <strong>HTTP 304 ETag (-85% payload)</strong>, and <strong>394 tests (&gt;6,255 assertions)</strong>.</p>
             <details class="work-details">
               <summary>Inspect Clean-Room [DUMMY EXAMPLE] Architecture Diagrams</summary>
               <div class="extra-plates-grid">
@@ -720,7 +794,7 @@
             </div>
             <h3>Autonomous ESP32 Forest Fire Early Warning Prototype</h3>
             <div class="work-org">UII Hardware Prototyping · Dec 2024</div>
-            <p>Correlates optical IR flame (<code>&lt; 2000</code>), MQ-135 smoke/gas (<code>&gt; 1800</code>), and DHT11 temperature (<code>&gt;= 30.0 C</code>) across 3 escalating alarm states to eliminate single-sensor false alerts.</p>
+            <p>Correlates optical IR flame (<code>&lt; 2000</code>), MQ-135 smoke/gas (<code>&gt; 1800</code>), and DHT11 temperature (<code>&#8805; 30.0 &deg;C</code>) across 3 escalating alarm states to eliminate single-sensor false alerts.</p>
             <details class="work-details">
               <summary>Inspect Pin Schematic, Hardware &amp; Colab ROC Optimization</summary>
               <div class="extra-plates-grid">
@@ -757,7 +831,7 @@
             </div>
             <h3>Hydroponic Telemetry &amp; Dual-Controller Smart Parking</h3>
             <div class="work-org">UII Embedded Systems Labs · 2024 - 2025</div>
-            <p>Prepared-SQL + env-var hardened PHP/MySQL hydroponic monitor (<code>&lt;= 20 cm</code> reservoir alert) paired with an Arduino Uno + ESP8266 UART dual-MCU parking bay &amp; thermal warning node.</p>
+            <p>Prepared-SQL + env-var hardened PHP/MySQL hydroponic monitor (<code>&#8804; 20 cm</code> reservoir alert) paired with an Arduino Uno + ESP8266 UART dual-MCU parking bay &amp; thermal warning node.</p>
             <details class="work-details">
               <summary>Inspect Dual-Controller Parking SVG &amp; Calibrated Thresholds</summary>
               <div class="extra-plates-grid">
@@ -770,8 +844,8 @@
                 <table class="ledger">
                   <thead><tr><th>Sensor / Threshold</th><th>Calibrated Baseline</th></tr></thead>
                   <tbody>
-                    <tr><td>HC-SR04 Level / TCRT5000</td><td>Reservoir alert <code>&lt;= 20 cm</code> · IR 1000 free vs 550 occupied</td></tr>
-                    <tr><td>LDR / DHT22 Thermal</td><td>LDR 418 vs 863 dark auto-LED · Fan thermal alert <code>&gt;= 32 C</code></td></tr>
+                    <tr><td>HC-SR04 Level / TCRT5000</td><td>Reservoir alert <code>&#8804; 20 cm</code> · IR 1000 free vs 550 occupied</td></tr>
+                    <tr><td>LDR / DHT22 Thermal</td><td>LDR 418 vs 863 dark auto-LED · Fan thermal alert <code>&#8805; 32 &deg;C</code></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1197,6 +1271,11 @@
         <div class="section-header">
           <h2 data-i18n="about.heading">About Me, Leadership &amp; Engineering Story</h2>
           <span class="section-sub">STAR Field Execution · Zero-Incident K3 · Peer-Reviewed Community Impact</span>
+        </div>
+        <div class="global-mobility-bar" aria-label="International hiring and mobility readiness">
+          <div class="mobility-item"><strong>Washington Accord Mobility</strong><span>IABEE Accredited Degree · Recognized Across 20+ Countries</span></div>
+          <div class="mobility-item"><strong>English Technical Fluency</strong><span>ETS TOEFL ITP 590 Silver · Listening 63/68 (CEFR C1)</span></div>
+          <div class="mobility-item"><strong>Deployment Readiness</strong><span>Immediate Availability · Nationwide, Offshore &amp; Global Relocation</span></div>
         </div>
         <div class="about-grid">
           <aside class="iec-crest-card console-dark" aria-label="Crafted OBP Engineering Emblem and Identity Facts">
