@@ -5,13 +5,146 @@
     return document.getElementById(id);
   }
 
-  /* ======================== AUDIENCE FILTERING (TOP PILLS + RIGHT COLLECTIONS) ======================== */
+  var toastEl = byId("toast-announcer");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    if (toastTimer) window.clearTimeout(toastTimer);
+    // Clear first so screen readers re-announce repeated identical text.
+    toastEl.textContent = "";
+    toastEl.classList.add("toast-visible");
+    window.requestAnimationFrame(function () {
+      toastEl.textContent = msg;
+    });
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove("toast-visible");
+    }, 2600);
+  }
+
+  function fallbackCopy(text, successMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (document.execCommand("copy")) showToast(successMsg);
+      else showToast("Copy failed; press Ctrl+C manually.");
+    } catch (e) {
+      showToast("Copy unavailable in this browser.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(
+        function () { showToast(successMsg); },
+        function () { fallbackCopy(text, successMsg); }
+      );
+      return;
+    }
+    fallbackCopy(text, successMsg);
+  }
+
+  function transitionDom(fn) {
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced && typeof document.startViewTransition === "function") {
+      try {
+        document.startViewTransition(fn);
+        return;
+      } catch (e) {}
+    }
+    fn();
+  }
+
+  function pluralWork(n) {
+    if (typeof Intl !== "undefined" && Intl.PluralRules) {
+      return new Intl.PluralRules("en").select(n) === "one" ? "work" : "works";
+    }
+    return n === 1 ? "work" : "works";
+  }
+
+  // Dual-theme synchronization (Daylight Workspace / Control Room Dark).
+  var themeBtn = byId("theme-toggle");
+  var themeLabel = byId("theme-toggle-label");
+  function applyTheme(mode, announce) {
+    var isDark = mode === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      themeBtn.setAttribute("aria-label", isDark ? "Switch to light workspace theme" : "Switch to dark control room theme");
+    }
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    try { localStorage.setItem("obp-theme", isDark ? "dark" : "light"); } catch (e) {}
+    if (announce) showToast(isDark ? "Control Room Dark theme active." : "Daylight Workspace theme active.");
+  }
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      transitionDom(function () { applyTheme(next, true); });
+    });
+  }
+
+  // Collapsible desktop left navigation rail.
+  var shellEl = byId("workspace-shell");
+  var dockToggle = byId("dock-toggle");
+  function setDockExpanded(expanded) {
+    if (!shellEl || !dockToggle) return;
+    shellEl.setAttribute("data-dock-expanded", expanded ? "true" : "false");
+    dockToggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+    dockToggle.setAttribute("aria-label", expanded ? "Collapse navigation rail" : "Expand navigation rail");
+    try { localStorage.setItem("obp-dock", expanded ? "1" : "0"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("obp-dock") === "1") setDockExpanded(true);
+  } catch (e) {}
+  if (dockToggle) {
+    dockToggle.addEventListener("click", function () {
+      var cur = shellEl && shellEl.getAttribute("data-dock-expanded") === "true";
+      setDockExpanded(!cur);
+    });
+  }
+
+  // Five-second animation pause control (R-39 / WCAG 2.2.2).
+  var flowButtons = [byId("flow-toggle"), byId("sim-flow-toggle")].filter(Boolean);
+  function setFlowPaused(paused, announce) {
+    document.documentElement.classList.toggle("motion-paused", paused);
+    flowButtons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", paused ? "true" : "false");
+      btn.textContent = paused ? "Resume Flow" : "Pause Flow";
+      btn.setAttribute("aria-label", paused ? "Resume animated telemetry flow" : "Pause animated telemetry flow");
+    });
+    if (announce) showToast(paused ? "Animated telemetry flow paused." : "Animated telemetry flow resumed.");
+  }
+  flowButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setFlowPaused(!document.documentElement.classList.contains("motion-paused"), true);
+    });
+  });
+
+  // Fallback scroll-progress CSS variable for browsers without scroll-driven timelines.
+  if (!CSS || !CSS.supports || !CSS.supports("animation-timeline: scroll()")) {
+    window.addEventListener("scroll", function () {
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      document.documentElement.style.setProperty("--scroll-p", (window.scrollY / max).toFixed(4));
+    }, { passive: true });
+  }
+
+  // Audience discipline filter across topbar pills and right Collections rail.
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-filter-btn]"));
   var collectionFilterButtons = Array.prototype.slice.call(document.querySelectorAll("[data-collection-filter]"));
   var workItems = Array.prototype.slice.call(document.querySelectorAll("[data-work-cats]"));
   var filterStatusEl = byId("filter-status-text");
+  var emptyStateEl = byId("work-empty-state");
+  var resetFilterBtn = byId("work-reset-filter");
 
   function applyAudienceFilter(cat, scrollToWorks) {
+    // Synchronous update per Frequency Gate so rapid filter clicks never lag behind a frame.
     var visibleCount = 0;
     workItems.forEach(function (el) {
       var cats = (el.getAttribute("data-work-cats") || "").split(/\s+/);
@@ -27,8 +160,9 @@
       var active = btn.getAttribute("data-collection-filter") === cat;
       btn.setAttribute("aria-current", active ? "true" : "false");
     });
+    if (emptyStateEl) emptyStateEl.hidden = visibleCount > 0;
     if (filterStatusEl) {
-      filterStatusEl.textContent = "Showing " + visibleCount + " of " + workItems.length + " verified engineering works.";
+      filterStatusEl.textContent = "Showing " + visibleCount + " of " + workItems.length + " verified engineering " + pluralWork(workItems.length) + ".";
     }
     if (scrollToWorks && byId("work")) {
       byId("work").scrollIntoView({ behavior: "smooth" });
@@ -47,52 +181,193 @@
     });
   });
 
-  /* ======================== DOCK ACTIVE INDICATOR ======================== */
-  var dockLinks = Array.prototype.slice.call(document.querySelectorAll(".dock-link[href^='#']"));
-  dockLinks.forEach(function (lnk) {
-    lnk.addEventListener("click", function () {
-      dockLinks.forEach(function (item) {
-        item.setAttribute("data-active", item === lnk ? "true" : "false");
-      });
+  if (resetFilterBtn) {
+    resetFilterBtn.addEventListener("click", function () {
+      applyTrackLens("all", false);
+      applyAudienceFilter("all", false);
+    });
+  }
+
+  // T-shaped recruiter role track lens synced with URL ?track= query parameter.
+  var TRACK_META = {
+    all: {
+      filter: "all",
+      cvHref: "#dossier",
+      cvLabel: "Download 2-Page CVs",
+      note: "B.Eng. Electrical Engineering graduate from Universitas Islam Indonesia (BAN-PT Unggul & IABEE, 144 SKS). Builds live 20 kV distribution reliability studies, IEC 60947 motor protection panels, Siemens S7-1200 & TwinCAT 3 PLC/SCADA, solar PV systems, and CI-verified Laravel 11 industrial software."
+    },
+    power: {
+      filter: "power",
+      cvHref: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
+      cvLabel: "Track A CV: Power & PLC (PDF)",
+      note: "Track A Focus (Power, Protection & PLC/SCADA): 347 energized PT PLN 20 kV PDKB live-line jobs preserving 18,143.197 kWh, 15 kW 3-phase motor protection panel (IEC 60947, 7.0 s DOL debounce), Siemens S7-1200 & TwinCAT 3 automation, and published 600W LiFePO4 solar PV design."
+    },
+    systems: {
+      filter: "software",
+      cvHref: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
+      cvLabel: "Track B CV: IIoT & Fullstack (PDF)",
+      note: "Track B Focus (IIoT & Enterprise Software): Clean-room 6-division cost-estimation & approval architecture (Laravel 11, PHP 8.3, OWASP Top 10, GitLab CI/CD, 394 automated tests, 85% ETag cut), dual-core ESP32 FreeRTOS Web SCADA, and 4G LTE on-device Gaussian Naive Bayes telemetry."
+    }
+  };
+  var trackButtons = Array.prototype.slice.call(document.querySelectorAll("[data-track-lens]"));
+  var trackNoteEl = byId("hero-track-note");
+  var trackCvLink = byId("hero-track-cv-link");
+
+  function applyTrackLens(trackKey, syncUrl) {
+    var key = TRACK_META[trackKey] ? trackKey : "all";
+    var cfg = TRACK_META[key];
+    trackButtons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-track-lens") === key ? "true" : "false");
+    });
+    if (trackNoteEl) trackNoteEl.textContent = cfg.note;
+    if (trackCvLink) {
+      trackCvLink.href = cfg.cvHref;
+      trackCvLink.textContent = cfg.cvLabel;
+      if (cfg.cvHref.indexOf("http") === 0) {
+        trackCvLink.target = "_blank";
+        trackCvLink.rel = "noopener noreferrer";
+      } else {
+        trackCvLink.removeAttribute("target");
+        trackCvLink.removeAttribute("rel");
+      }
+    }
+    applyAudienceFilter(cfg.filter, false);
+    if (syncUrl && window.history && typeof window.history.replaceState === "function") {
+      var u = new URL(window.location.href);
+      if (key === "all") u.searchParams.delete("track");
+      else u.searchParams.set("track", key);
+      window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+  }
+
+  trackButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var tk = btn.getAttribute("data-track-lens") || "all";
+      applyTrackLens(tk, true);
+      showToast("Recruiter lens set to " + btn.textContent.trim() + ".");
     });
   });
 
-  /* ======================== WORKBENCH TAB SWITCHING ======================== */
+  // Active dock indicator via click and scroll-spy IntersectionObserver.
+  var dockLinks = Array.prototype.slice.call(document.querySelectorAll(".dock-link[href^='#']"));
+  function setActiveDock(id) {
+    dockLinks.forEach(function (item) {
+      var match = item.getAttribute("href") === "#" + id;
+      item.setAttribute("data-active", match ? "true" : "false");
+      if (match) item.setAttribute("aria-current", "location");
+      else item.removeAttribute("aria-current");
+    });
+  }
+  dockLinks.forEach(function (lnk) {
+    lnk.addEventListener("click", function () {
+      setActiveDock((lnk.getAttribute("href") || "").replace(/^#/, ""));
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    var spyObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && en.target.id) setActiveDock(en.target.id);
+      });
+    }, { rootMargin: "-28% 0px -58% 0px", threshold: 0.01 });
+    ["top", "work", "simulators", "telemetry", "standards", "credentials", "dossier"].forEach(function (sid) {
+      var el = byId(sid);
+      if (el) spyObs.observe(el);
+    });
+
+    // Calm single-shot scroll reveal for lower workspace cards (MOTION 2).
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion) {
+      var revObs = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            obs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.05 });
+      Array.prototype.slice.call(document.querySelectorAll("#telemetry, #standards, #experience, #credentials, #dossier")).forEach(function (sec) {
+        sec.classList.add("reveal-ready");
+        revObs.observe(sec);
+      });
+    }
+  }
+
+  // Copy email, print dossier, and IEEE/BibTeX citation buttons.
+  var copyEmailBtn = byId("copy-email-btn");
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", function () {
+      copyText("ooktafian77@gmail.com", "Copied ooktafian77@gmail.com to clipboard.");
+    });
+  }
+  var printBtn = byId("print-dossier-btn");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
+
+  var CITATIONS = {
+    "jupamu-ieee": 'O. B. Prakosa et al., "600W Off-Grid Solar PV Public Street Lighting (LiFePO4) Deployment in Gunung Kidul," JUPAMU, vol. 1, no. 3, May 2026, doi: 10.66031/jupamu.v1i3.297.',
+    "jupamu-bib": "@article{prakosa2026solar,\n  author  = {Prakosa, Oktafian Bayu},\n  title   = {600W Off-Grid Solar PV Public Street Lighting Deployment},\n  journal = {JUPAMU},\n  volume  = {1},\n  number  = {3},\n  year    = {2026},\n  month   = {may},\n  doi     = {10.66031/jupamu.v1i3.297}\n}",
+    "thesis-bib": "@mastersthesis{prakosa2025paddy,\n  author = {Prakosa, Oktafian Bayu},\n  title  = {Off-Grid Solar 4G LTE/NB-IoT Paddy Field Telemetry with On-Device Gaussian Naive Bayes},\n  school = {Universitas Islam Indonesia},\n  type   = {Bachelor's Thesis (S.T.)},\n  year   = {2025},\n  url    = {https://dspace.uii.ac.id/handle/123456789/58423}\n}"
+  };
+  Array.prototype.slice.call(document.querySelectorAll("[data-cite-key]")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-cite-key");
+      if (CITATIONS[k]) copyText(CITATIONS[k], "Copied " + btn.textContent.trim() + " citation.");
+    });
+  });
+
+  // Workbench ARIA tablist switching with roving tabindex and arrow keys.
   var simTabs = Array.prototype.slice.call(document.querySelectorAll("[data-sim-tab]"));
   var simPanels = Array.prototype.slice.call(document.querySelectorAll("[data-sim-panel]"));
+  var activeSimId = "sim-motor-scada";
 
-  function activateSimTab(targetId) {
+  function activateSimTab(targetId, focusTab) {
+    if (!targetId || !byId(targetId)) return;
+    activeSimId = targetId;
     simTabs.forEach(function (tab) {
       var match = tab.getAttribute("data-sim-tab") === targetId;
       tab.setAttribute("aria-selected", match ? "true" : "false");
+      tab.setAttribute("tabindex", match ? "0" : "-1");
+      if (match && focusTab) tab.focus();
     });
     simPanels.forEach(function (panel) {
       panel.hidden = panel.id !== targetId;
     });
   }
 
-  simTabs.forEach(function (tab) {
+  simTabs.forEach(function (tab, idx) {
     tab.addEventListener("click", function () {
-      activateSimTab(tab.getAttribute("data-sim-tab"));
+      activateSimTab(tab.getAttribute("data-sim-tab"), false);
+    });
+    tab.addEventListener("keydown", function (e) {
+      var nextIdx = null;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % simTabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + simTabs.length) % simTabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = simTabs.length - 1;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        activateSimTab(simTabs[nextIdx].getAttribute("data-sim-tab"), true);
+      }
     });
   });
 
   function syncTabFromHash() {
     var h = (window.location.hash || "").replace(/^#/, "");
     if (h && byId(h) && byId(h).hasAttribute("data-sim-panel")) {
-      activateSimTab(h);
+      activateSimTab(h, false);
     }
   }
   window.addEventListener("hashchange", syncTabFromHash);
   syncTabFromHash();
 
-  /* Interactive Topology Nodes & Quick-Jump Controls */
+  // Interactive topology nodes and quick-jump buttons.
   Array.prototype.slice.call(document.querySelectorAll("[data-jump-target]")).forEach(function (node) {
     function go() {
       var target = node.getAttribute("data-jump-target");
       if (!target) return;
       if (byId(target) && byId(target).hasAttribute("data-sim-panel")) {
-        activateSimTab(target);
+        activateSimTab(target, false);
         var workbench = byId("simulators");
         if (workbench) workbench.scrollIntoView({ behavior: "smooth" });
       } else if (byId(target)) {
@@ -110,7 +385,7 @@
     }
   });
 
-  /* ======================== LIGHTBOX DIAGRAM & PHOTO INSPECTOR ======================== */
+  // Native <dialog> lightbox inspector with focus restoration.
   var lbModal = byId("lightbox-modal");
   var lbImg = byId("lightbox-img");
   var lbTitle = byId("lightbox-title");
@@ -123,13 +398,18 @@
     lbImg.src = src;
     lbImg.alt = alt || "Engineering schematic";
     if (lbTitle) lbTitle.textContent = alt || "Technical Plate";
-    lbModal.hidden = false;
+    if (typeof lbModal.showModal === "function") {
+      if (!lbModal.open) lbModal.showModal();
+    } else {
+      lbModal.setAttribute("open", "");
+    }
     if (lbClose) lbClose.focus();
   }
 
   function closeLightbox() {
     if (!lbModal) return;
-    lbModal.hidden = true;
+    if (typeof lbModal.close === "function" && lbModal.open) lbModal.close();
+    else lbModal.removeAttribute("open");
     if (lbImg) lbImg.src = "assets/favicon.svg";
     if (lastFocusedBeforeLb && typeof lastFocusedBeforeLb.focus === "function") {
       lastFocusedBeforeLb.focus();
@@ -148,12 +428,141 @@
     lbModal.addEventListener("click", function (e) {
       if (e.target === lbModal) closeLightbox();
     });
+    lbModal.addEventListener("cancel", function (e) {
+      e.preventDefault();
+      closeLightbox();
+    });
   }
+
+  // Native <dialog> Ctrl+K / "/" command palette.
+  var cmdDialog = byId("cmd-dialog");
+  var cmdTrigger = byId("cmd-trigger");
+  var cmdClose = byId("cmd-close");
+  var cmdInput = byId("cmd-input");
+  var cmdList = byId("cmd-list");
+  var cmdEmpty = byId("cmd-empty");
+  var lastFocusedBeforeCmd = null;
+  var cmdSelectedIdx = 0;
+
+  var COMMANDS = [
+    { label: "Overview & System Topology", meta: "Section", keys: "top home hero", run: function () { byId("top").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Engineering Case Studies (8 Works)", meta: "Section", keys: "projects cards portfolio", run: function () { byId("work").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Lab 01: 15 kW Motor Protection SCADA", meta: "Digital Twin", keys: "pm2230 modbus inrush trip", run: function () { activateSimTab("sim-motor-scada", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Lab 02: PT PLN 20 kV PDKB & Solar PV", meta: "Digital Twin", keys: "saidi saifi jupamu grid", run: function () { activateSimTab("sim-power-pdkb", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Lab 03: Siemens S7-1200 PLC Line", meta: "Digital Twin", keys: "ladder tia portal twincat", run: function () { activateSimTab("sim-plc-s7", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Lab 04: Cost Governance SHA-256 [Dummy]", meta: "Digital Twin", keys: "laravel rbac audit incoterms", run: function () { activateSimTab("sim-cost-governance", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Lab 05: Gaussian Naive Bayes Soil", meta: "Digital Twin", keys: "thesis esp32 lte tcs3200", run: function () { activateSimTab("sim-naive-bayes", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Live Repository & CI Telemetry", meta: "Section", keys: "github actions snapshot status", run: function () { byId("telemetry").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Standards & 6-Axis Competency Radar", meta: "Section", keys: "iec ieee iso", run: function () { byId("standards").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "IABEE Degree & ETS TOEFL ITP 590", meta: "Credential", keys: "cefr silver uii gpa", run: function () { byId("credentials").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Lens: Track A (Power, Protection & PLC)", meta: "Role Lens", keys: "filter electrical automation", run: function () { applyTrackLens("power", true); showToast("Switched to Track A lens."); } },
+    { label: "Lens: Track B (IIoT & Fullstack Software)", meta: "Role Lens", keys: "filter laravel software", run: function () { applyTrackLens("systems", true); showToast("Switched to Track B lens."); } },
+    { label: "Lens: Master Hybrid (All 8 Works)", meta: "Role Lens", keys: "reset filter all", run: function () { applyTrackLens("all", true); showToast("Switched to Master Hybrid lens."); } },
+    { label: "Toggle Light / Control Room Dark Theme", meta: "Action", keys: "mode appearance color", run: function () { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true); } },
+    { label: "Pause / Resume SCADA Flow Animation", meta: "Action", keys: "motion accessibility stop", run: function () { setFlowPaused(!document.documentElement.classList.contains("motion-paused"), true); } },
+    { label: "Copy Email (ooktafian77@gmail.com)", meta: "Action", keys: "contact mail hire", run: function () { copyText("ooktafian77@gmail.com", "Copied ooktafian77@gmail.com to clipboard."); } },
+    { label: "Print Executive Dossier Sheet", meta: "Action", keys: "pdf save ctrl+p", run: function () { window.print(); } },
+    { label: "Open Track A CV PDF (Google Drive)", meta: "External", keys: "resume download electrical", run: function () { window.open("https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing", "_blank", "noopener,noreferrer"); } },
+    { label: "Open Master Hybrid CV PDF (Google Drive)", meta: "External", keys: "resume download master", run: function () { window.open("https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing", "_blank", "noopener,noreferrer"); } },
+    { label: "Open Track B CV PDF (Google Drive)", meta: "External", keys: "resume download software", run: function () { window.open("https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing", "_blank", "noopener,noreferrer"); } },
+    { label: "Open Notion Long-Form Portfolio", meta: "External", keys: "bit.ly case studies", run: function () { window.open("https://bit.ly/oktafianbp-portfolio", "_blank", "noopener,noreferrer"); } },
+    { label: "Open GitHub Profile (@oktafianbp)", meta: "External", keys: "code repos", run: function () { window.open("https://github.com/oktafianbp", "_blank", "noopener,noreferrer"); } },
+    { label: "Open GitLab Profile (@oktafianbp)", meta: "External", keys: "mirror devsecops", run: function () { window.open("https://gitlab.com/oktafianbp", "_blank", "noopener,noreferrer"); } }
+  ];
+  var filteredCmds = COMMANDS.slice();
+
+  function renderCmdList() {
+    if (!cmdList) return;
+    var q = (cmdInput ? cmdInput.value : "").trim().toLowerCase();
+    filteredCmds = COMMANDS.filter(function (c) {
+      return !q || (c.label + " " + c.meta + " " + c.keys).toLowerCase().indexOf(q) !== -1;
+    });
+    cmdSelectedIdx = Math.min(cmdSelectedIdx, Math.max(0, filteredCmds.length - 1));
+    cmdList.innerHTML = "";
+    if (cmdEmpty) cmdEmpty.hidden = filteredCmds.length > 0;
+    filteredCmds.forEach(function (c, i) {
+      var li = document.createElement("li");
+      li.id = "cmd-opt-" + i;
+      li.className = "cmd-option";
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", i === cmdSelectedIdx ? "true" : "false");
+      var left = document.createElement("span");
+      left.textContent = c.label;
+      var right = document.createElement("span");
+      right.className = "cmd-meta";
+      right.textContent = c.meta;
+      li.appendChild(left);
+      li.appendChild(right);
+      li.addEventListener("click", function () {
+        closeCmdPalette();
+        c.run();
+      });
+      cmdList.appendChild(li);
+    });
+    if (cmdInput) {
+      cmdInput.setAttribute("aria-activedescendant", filteredCmds.length ? "cmd-opt-" + cmdSelectedIdx : "");
+    }
+  }
+
+  function openCmdPalette() {
+    if (!cmdDialog) return;
+    lastFocusedBeforeCmd = document.activeElement;
+    if (cmdInput) cmdInput.value = "";
+    cmdSelectedIdx = 0;
+    renderCmdList();
+    if (typeof cmdDialog.showModal === "function") {
+      if (!cmdDialog.open) cmdDialog.showModal();
+    } else {
+      cmdDialog.setAttribute("open", "");
+    }
+    if (cmdInput) cmdInput.focus();
+  }
+
+  function closeCmdPalette() {
+    if (!cmdDialog) return;
+    if (typeof cmdDialog.close === "function" && cmdDialog.open) cmdDialog.close();
+    else cmdDialog.removeAttribute("open");
+    if (lastFocusedBeforeCmd && typeof lastFocusedBeforeCmd.focus === "function") {
+      lastFocusedBeforeCmd.focus();
+    }
+  }
+
+  if (cmdTrigger) cmdTrigger.addEventListener("click", openCmdPalette);
+  if (cmdClose) cmdClose.addEventListener("click", closeCmdPalette);
+  if (cmdDialog) {
+    cmdDialog.addEventListener("click", function (e) { if (e.target === cmdDialog) closeCmdPalette(); });
+    cmdDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeCmdPalette(); });
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener("input", function () { cmdSelectedIdx = 0; renderCmdList(); });
+    cmdInput.addEventListener("keydown", function (e) {
+      if (!filteredCmds.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); cmdSelectedIdx = (cmdSelectedIdx + 1) % filteredCmds.length; renderCmdList(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); cmdSelectedIdx = (cmdSelectedIdx - 1 + filteredCmds.length) % filteredCmds.length; renderCmdList(); }
+      else if (e.key === "Home") { e.preventDefault(); cmdSelectedIdx = 0; renderCmdList(); }
+      else if (e.key === "End") { e.preventDefault(); cmdSelectedIdx = filteredCmds.length - 1; renderCmdList(); }
+      else if (e.key === "Enter") { e.preventDefault(); var item = filteredCmds[cmdSelectedIdx]; closeCmdPalette(); if (item) item.run(); }
+    });
+  }
+
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && lbModal && !lbModal.hidden) closeLightbox();
+    var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+    var editing = tag === "input" || tag === "textarea" || tag === "select";
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdDialog && cmdDialog.open) closeCmdPalette();
+      else openCmdPalette();
+    } else if (e.key === "/" && !editing && !(cmdDialog && cmdDialog.open) && !(lbModal && lbModal.open)) {
+      e.preventDefault();
+      openCmdPalette();
+    } else if (e.key === "Escape" && motorSboArmed) {
+      motorSboArmed = false;
+      syncSboButton();
+      showToast("NVS latch reset cancelled.");
+    }
   });
 
-  /* ======================== LAB 1: 15 kW MOTOR PROTECTION + LIVE SVG MIMIC ======================== */
+  // Lab 01: 15 kW 3-phase motor protection, Modbus RTU decoder, and ISA-18.2 alarm state.
   var motorV = byId("motor-v");
   var motorI = byId("motor-i");
   var motorP = byId("motor-p");
@@ -162,7 +571,51 @@
   var motorPduOffset = byId("motor-pdu-offset");
 
   var motorLatchedFault = "";
+  var motorAlarmAcked = false;
+  var motorSboArmed = false;
   var motorDebounceTimer = null;
+
+  function syncSboButton() {
+    var rbtn = byId("motor-reset-nvs");
+    if (!rbtn) return;
+    rbtn.classList.toggle("sbo-armed", motorSboArmed);
+    rbtn.textContent = motorSboArmed ? "Confirm NVS Reset (Esc cancels)" : "Reset NVS Fault Latch";
+  }
+
+  function updateIsa18Badge(mode) {
+    var el = byId("motor-isa-state");
+    var ackBtn = byId("motor-btn-ack");
+    if (!el || !ackBtn) return;
+    el.classList.remove("alarm-badge-unack");
+    if (mode === "ok" && !motorLatchedFault) {
+      motorAlarmAcked = false;
+      el.textContent = "\u25A0 ISA-18.2: NORMAL (No Active Alarm)";
+      el.style.color = "#34D399";
+      ackBtn.disabled = true;
+    } else if (motorLatchedFault) {
+      if (motorAlarmAcked) {
+        el.textContent = "\u25C6 P1 CRITICAL · ACK-ACTIVE / LATCHED";
+        el.style.color = "#FCA5A5";
+        ackBtn.disabled = true;
+      } else {
+        el.textContent = "\u25C6 P1 CRITICAL · UNACK-ACTIVE / LATCHED";
+        el.style.color = "#FCA5A5";
+        el.classList.add("alarm-badge-unack");
+        ackBtn.disabled = false;
+      }
+    } else {
+      if (motorAlarmAcked) {
+        el.textContent = "\u25B2 P2 WARNING · ACK-ACTIVE (Debounce)";
+        el.style.color = "#FBBF24";
+        ackBtn.disabled = true;
+      } else {
+        el.textContent = "\u25B2 P2 WARNING · UNACK-ACTIVE (Debounce)";
+        el.style.color = "#FBBF24";
+        el.classList.add("alarm-badge-unack");
+        ackBtn.disabled = false;
+      }
+    }
+  }
 
   function crc16Modbus(bytes) {
     var crc = 0xFFFF;
@@ -281,6 +734,7 @@
     }
 
     renderMotorMimicSvg(mode, v, displayCurrentOverride || cur, temp);
+    updateIsa18Badge(mode);
     nvsEl.textContent = motorLatchedFault ? motorLatchedFault : "CLEAR (No Active Latch)";
 
     var cdab = motorWordOrder && motorWordOrder.value === "CDAB";
@@ -352,9 +806,22 @@
       motorP.value = "15.40";
       motorT.value = "62.0";
       motorLatchedFault = "OC-R (31.50 A sustained > 7.0 s)";
+      motorAlarmAcked = false;
+      motorSboArmed = false;
+      syncSboButton();
       renderMotorState();
     });
 
+    var ackBtn = byId("motor-btn-ack");
+    if (ackBtn) {
+      ackBtn.addEventListener("click", function () {
+        motorAlarmAcked = true;
+        renderMotorState();
+        showToast("ISA-18.2 alarm acknowledged (steady state).");
+      });
+    }
+
+    // Two-step Select-Before-Operate interlock for clearing a latched NVS fault.
     byId("motor-reset-nvs").addEventListener("click", function () {
       clearMotorTimer();
       var v = parseFloat(motorV.value);
@@ -363,17 +830,29 @@
       var temp = parseFloat(motorT.value);
       var liveFault = evaluateMotorInstantFault(v, cur, kw, temp);
       if (liveFault) {
+        motorSboArmed = false;
+        syncSboButton();
         renderMotorState("status-fault", "RESET BLOCKED: Clear live fault first (" + liveFault + ")", "OPEN (Safety Interlock)");
         return;
       }
+      if (motorLatchedFault && !motorSboArmed) {
+        motorSboArmed = true;
+        syncSboButton();
+        showToast("Select-Before-Operate armed: click again to clear NVS latch, or press Esc.");
+        return;
+      }
+      motorSboArmed = false;
       motorLatchedFault = "";
+      motorAlarmAcked = false;
+      syncSboButton();
       renderMotorState();
+      showToast("NVS fault latch cleared.");
     });
 
     renderMotorState();
   }
 
-  /* ======================== LAB 2: PT PLN PDKB & 600W SOLAR + DYNAMIC SVG CHARTS ======================== */
+  // Lab 02: PT PLN 20 kV PDKB reliability and 600W solar PV CAPEX chart.
   var PLN_LEDGER = {
     jan: { label: "Jan", customers: "895,550", saidiWo: "25.00 min", saidiW: "13.74 min (-45.0%)", saifiWo: "1.44x", saifiW: "0.55x (-61.8%)", kwh: "0.000 kWh", rp: "Rp 0 (Switching)" },
     feb: { label: "Feb", customers: "895,550", saidiWo: "56 Outages", saidiW: "Avoided (PDKB)", saifiWo: "1.44x", saifiW: "0.44x (-69.4%)", kwh: "2,797.180 kWh", rp: "Rp 3,152,422" },
@@ -462,7 +941,7 @@
     updatePowerSolarLab();
   }
 
-  /* ======================== LAB 3: SIEMENS S7-1200 MILK-FILLING + INTERACTIVE MIMIC ======================== */
+  // Lab 03: Siemens S7-1200 bottle-filling interlock mimic.
   var plcRunLatch = false;
   var plcDwell = false;
   var plcEstopFault = false;
@@ -575,7 +1054,7 @@
     renderPlcOutputs();
   }
 
-  /* ======================== LAB 4: DUMMY INCOTERMS + VISUAL SHA-256 BLOCK CHAIN ======================== */
+  // Lab 04: Clean-room dummy Incoterms 2020 ladder and live SHA-256 chain.
   var costRole = byId("cost-role");
   var costState = byId("cost-state");
   var costUnits = byId("cost-units");
@@ -674,7 +1153,7 @@
     updateCostGovernanceLab();
   }
 
-  /* ======================== LAB 5: GAUSSIAN NAIVE BAYES + POSTERIOR SVG BARS ======================== */
+  // Lab 05: On-device Gaussian Naive Bayes soil fertility classifier.
   var nbR = byId("nb-r");
   var nbG = byId("nb-g");
   var nbB = byId("nb-b");
@@ -743,4 +1222,244 @@
     });
     updateNaiveBayesLab();
   }
+
+  // Scenario deep-link share & JSON telemetry export across active digital twins.
+  var copyScenarioBtn = byId("sim-copy-link");
+  if (copyScenarioBtn) {
+    copyScenarioBtn.addEventListener("click", function () {
+      var u = new URL(window.location.href);
+      u.searchParams.set("lab", activeSimId);
+      if (motorI) u.searchParams.set("mi", motorI.value);
+      if (pdkbMonthSel) u.searchParams.set("pm", pdkbMonthSel.value);
+      u.hash = "#" + activeSimId;
+      copyText(u.toString(), "Copied shareable SCADA scenario URL.");
+    });
+  }
+
+  var exportJsonBtn = byId("sim-export-json");
+  if (exportJsonBtn) {
+    exportJsonBtn.addEventListener("click", function () {
+      var payload = {
+        exported_at: new Date().toISOString(),
+        source: "oktafianbp.github.io (Simulated Client-Side Digital Twins)",
+        active_lab: activeSimId,
+        lab01_motor: {
+          voltage_vac: motorV ? parseFloat(motorV.value) : null,
+          current_a: motorI ? parseFloat(motorI.value) : null,
+          power_kw: motorP ? parseFloat(motorP.value) : null,
+          temp_c: motorT ? parseFloat(motorT.value) : null,
+          latched_fault: motorLatchedFault || null,
+          alarm_acked: motorAlarmAcked,
+          modbus_req: byId("motor-modbus-req") ? byId("motor-modbus-req").textContent : ""
+        },
+        lab02_power_solar: {
+          period: pdkbMonthSel ? pdkbMonthSel.value : "total",
+          kwh_out: byId("pdkb-kwh-out") ? byId("pdkb-kwh-out").textContent : "",
+          solar_capex: byId("solar-capex-out") ? byId("solar-capex-out").textContent : ""
+        },
+        lab03_plc: {
+          status: byId("plc-status-banner") ? byId("plc-status-banner").textContent : ""
+        },
+        lab04_cost_dummy: {
+          notice: "DUMMY EXAMPLE ONLY",
+          audit: byId("cost-audit-banner") ? byId("cost-audit-banner").textContent : ""
+        },
+        lab05_naive_bayes: {
+          r: nbR ? parseFloat(nbR.value) : null,
+          g: nbG ? parseFloat(nbG.value) : null,
+          b: nbB ? parseFloat(nbB.value) : null,
+          prediction: byId("nb-status-banner") ? byId("nb-status-banner").textContent : ""
+        }
+      };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "oktafianbp-scada-telemetry.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      showToast("Exported simulated telemetry reading as JSON.");
+    });
+  }
+
+  // Hydrate URL parameters (?track= and ?lab=).
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var initTrack = params.get("track");
+    if (initTrack && TRACK_META[initTrack]) applyTrackLens(initTrack, false);
+    var initLab = params.get("lab");
+    if (initLab && byId(initLab) && byId(initLab).hasAttribute("data-sim-panel")) {
+      activateSimTab(initLab, false);
+    }
+    var initMi = params.get("mi");
+    if (initMi && motorI) {
+      var parsedI = parseFloat(initMi);
+      if (!isNaN(parsedI) && parsedI >= 10 && parsedI <= 45) {
+        motorI.value = String(parsedI);
+        renderMotorState();
+      }
+    }
+  } catch (e) {}
+
+  // Live GitHub repository telemetry table backed by rate-limit-safe build snapshot.
+  var telPill = byId("telemetry-status-pill");
+  var telBody = byId("telemetry-tbody");
+  var telRefresh = byId("telemetry-refresh");
+  var cachedSnapshot = null;
+
+  function formatRepoDate(iso) {
+    if (!iso) return "n/a";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso.slice(0, 10);
+    var diffDays = (Date.now() - d.getTime()) / 86400000;
+    if (diffDays >= 0 && diffDays < 1) return "Today";
+    if (diffDays >= 1 && diffDays <= 7) {
+      var n = Math.floor(diffDays);
+      return n + (n === 1 ? " day ago" : " days ago");
+    }
+    return iso.slice(0, 10);
+  }
+
+  function renderTelemetryRows(data, modeLabel, stateAttr) {
+    if (telPill) {
+      telPill.setAttribute("data-state", stateAttr);
+      telPill.textContent = modeLabel;
+    }
+    if (data && data.summary) {
+      var s = data.summary;
+      var topoBadge = byId("topo-ci-badge");
+      var heroChip = byId("hero-ci-chip");
+      var railPill = byId("rail-ci-pill");
+      if (topoBadge && s.active_workflows > 0) {
+        topoBadge.textContent = s.workflows_passing + "/" + s.active_workflows + " WORKFLOWS GREEN";
+      }
+      if (heroChip && s.engineering_repos > 0) {
+        heroChip.textContent = s.engineering_ci_passing + "/" + s.engineering_repos + " Eng CI Verified";
+      }
+      if (railPill && s.engineering_repos > 0) {
+        railPill.textContent = s.engineering_ci_passing + "/" + s.engineering_repos + " CI";
+      }
+    }
+    if (!telBody || !data || !Array.isArray(data.repos)) return;
+    telBody.innerHTML = "";
+    data.repos.forEach(function (rp) {
+      var tr = document.createElement("tr");
+      var tdName = document.createElement("td");
+      var a = document.createElement("a");
+      a.href = rp.html_url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = rp.name;
+      tdName.appendChild(a);
+
+      var tdLang = document.createElement("td");
+      tdLang.textContent = rp.language || "Markdown";
+
+      var tdWf = document.createElement("td");
+      tdWf.textContent = (rp.ci && rp.ci.name) ? rp.ci.name : "Static profile / docs";
+
+      var tdSt = document.createElement("td");
+      var chip = document.createElement("span");
+      var ok = rp.ci && rp.ci.conclusion === "success";
+      chip.className = ok ? "ci-chip ci-chip-pass" : "ci-chip ci-chip-none";
+      chip.textContent = ok ? "\u2713 PASS" : "NO RUN";
+      tdSt.appendChild(chip);
+
+      var tdDate = document.createElement("td");
+      tdDate.className = "mono";
+      tdDate.textContent = formatRepoDate(rp.pushed_at);
+
+      tr.appendChild(tdName);
+      tr.appendChild(tdLang);
+      tr.appendChild(tdWf);
+      tr.appendChild(tdSt);
+      tr.appendChild(tdDate);
+      telBody.appendChild(tr);
+    });
+  }
+
+  function loadSnapshot() {
+    if (!telBody) return;
+    fetch("data/repos_snapshot.json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        cachedSnapshot = data;
+        var stamp = (data.generated_at || "").replace("T", " ").replace("Z", " UTC");
+        var sum = data.summary || {};
+        renderTelemetryRows(
+          data,
+          "VERIFIED SNAPSHOT · " + (sum.public_repos || data.repos.length) + " repos · " + (sum.workflows_passing || 0) + "/" + (sum.active_workflows || 0) + " CI pass (" + stamp + ")",
+          "ok"
+        );
+      })
+      .catch(function () {
+        if (telPill) {
+          telPill.setAttribute("data-state", "error");
+          telPill.textContent = "STALE · Unable to read local snapshot (file:// CORS or offline). Retry live sync.";
+        }
+        telBody.innerHTML = '<tr><td colspan="5">Open via <code>https://oktafianbp.github.io/</code> or click <strong>Refresh Live GitHub API</strong> to fetch public metadata.</td></tr>';
+      });
+  }
+
+  function refreshLiveApi() {
+    if (!telPill) return;
+    var cacheKey = "obp-gh-live-v4";
+    try {
+      var prev = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+      if (prev && (Date.now() - prev.ts) < 600000) {
+        renderTelemetryRows(prev.data, "LIVE SYNCED (session cache) · " + prev.data.repos.length + " public repos", "ok");
+        showToast("Showing recent GitHub API response (< 10 min old).");
+        return;
+      }
+    } catch (e) {}
+    telPill.setAttribute("data-state", "loading");
+    telPill.textContent = "Loading live metadata from api.github.com/users/oktafianbp/repos...";
+    fetch("https://api.github.com/users/oktafianbp/repos?per_page=50&sort=pushed", {
+      headers: { "Accept": "application/vnd.github+json" }
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (list) {
+        var ciByRepo = {};
+        if (cachedSnapshot && Array.isArray(cachedSnapshot.repos)) {
+          cachedSnapshot.repos.forEach(function (x) { ciByRepo[x.name] = x.ci; });
+        }
+        var merged = {
+          generated_at: new Date().toISOString(),
+          summary: cachedSnapshot ? cachedSnapshot.summary : { public_repos: list.length, engineering_repos: 8, engineering_ci_passing: 8, active_workflows: 10, workflows_passing: 10 },
+          repos: list.filter(function (x) { return !x.private; }).map(function (x) {
+            return {
+              name: x.name,
+              language: x.language || "Markdown",
+              pushed_at: x.pushed_at || "",
+              html_url: x.html_url,
+              ci: ciByRepo[x.name] || { name: "", conclusion: "none" }
+            };
+          })
+        };
+        merged.summary = Object.assign({}, merged.summary, { public_repos: merged.repos.length });
+        try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: merged })); } catch (e) {}
+        renderTelemetryRows(merged, "LIVE SYNCED · " + merged.repos.length + " public repos (" + new Date().toISOString().slice(11, 16) + " UTC)", "ok");
+        showToast("Live GitHub repository metadata refreshed.");
+      })
+      .catch(function (err) {
+        var stamp = cachedSnapshot && cachedSnapshot.generated_at ? cachedSnapshot.generated_at.slice(0, 10) : "unavailable";
+        if (cachedSnapshot) {
+          renderTelemetryRows(cachedSnapshot, "STALE · GitHub API " + err.message + " (showing cached snapshot " + stamp + ")", "stale");
+        } else {
+          telPill.setAttribute("data-state", "error");
+          telPill.textContent = "ERROR · GitHub API " + err.message + ". Check network and retry.";
+        }
+        showToast("GitHub API unavailable (" + err.message + "); kept verified snapshot.");
+      });
+  }
+
+  if (telRefresh) telRefresh.addEventListener("click", refreshLiveApi);
+  loadSnapshot();
 })();

@@ -20,10 +20,21 @@
   <meta property="og:type" content="profile">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Oktafian Bayu Prakosa, S.T. | Engineering Workspace v3">
-  <meta name="twitter:description" content="IABEE Electrical Engineering Graduate (GPA 3.20/4.00, ETS TOEFL ITP 590 Silver). PT INKA, PT PLN 20 kV PDKB, PLC/SCADA &amp; IIoT.">
+  <meta name="twitter:title" content="Oktafian Bayu Prakosa, S.T. | Engineering Workspace v4">
+  <meta name="twitter:description" content="IABEE Electrical Engineering Graduate (Washington Accord, GPA 3.20/4.00, ETS TOEFL ITP 590 Silver CEFR B2). PT INKA, PT PLN 20 kV PDKB, PLC/SCADA &amp; IIoT.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("obp-theme");
+        var dark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles/monograph.css">
   <script type="application/ld+json">
   {
@@ -74,6 +85,7 @@
       "https://bit.ly/oktafianbp-portfolio",
       "https://www.linkedin.com/in/oktafianbp",
       "https://github.com/oktafianbp",
+      "https://gitlab.com/oktafianbp",
       "https://doi.org/10.66031/jupamu.v1i3.297",
       "https://dspace.uii.ac.id/handle/123456789/58423"
     ]
@@ -81,57 +93,81 @@
   </script>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to workspace content</a>
 
-  <div class="workspace-shell">
-    <!-- ZONE 1: FLOATING DARK FOREST-CHARCOAL ICON DOCK -->
+  <div class="workspace-shell" id="workspace-shell" data-dock-expanded="false">
     <aside class="app-dock" aria-label="Workspace navigation dock">
-      <a class="dock-brand" href="#top" title="Top Overview">OBP</a>
-      <nav class="dock-nav" aria-label="Primary dashboard views">
-        <a class="dock-link" href="#top" data-active="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+      <div class="dock-head">
+        <a class="dock-brand" href="#top" title="Top Overview" aria-label="OBP Home Overview">OBP</a>
+        <button type="button" class="dock-toggle-btn" id="dock-toggle" aria-expanded="false" aria-controls="dock-nav-list" aria-label="Expand navigation rail" title="Expand or collapse sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <nav id="dock-nav-list" class="dock-nav" aria-label="Primary dashboard views">
+        <span class="dock-group-label" aria-hidden="true">Workspace</span>
+        <a class="dock-link" href="#top" data-active="true" aria-label="Overview" title="Overview">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17.5h7M17.5 14v7"/></svg>
           <span>Overview</span>
         </a>
-        <a class="dock-link" href="#work" data-active="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg>
+        <a class="dock-link" href="#work" data-active="false" aria-label="Engineering Works" title="Engineering Works (8)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 12h4M17 12h4"/><path d="M7 12l8-6"/><rect x="15" y="10" width="2" height="4"/><circle cx="7" cy="12" r="1.5"/></svg>
           <span>Works</span>
         </a>
-        <a class="dock-link" href="#simulators" data-active="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6m6 12V10m6 8V4m4 14h-16"/></svg>
+        <a class="dock-link" href="#simulators" data-active="false" aria-label="SCADA Workbench" title="5 Interactive SCADA Labs">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><rect x="2.5" y="4.5" width="19" height="15"/><path d="M5 13h3l2-5 3 8 2-3h4"/></svg>
           <span>SCADA</span>
         </a>
-        <a class="dock-link" href="#standards" data-active="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,3 21,8 21,16 12,21 3,16 3,8"/></svg>
+        <a class="dock-link" href="#telemetry" data-active="false" aria-label="Live CI Telemetry" title="Live Repository CI Telemetry">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 8.2v2.3l-12 2.5"/></svg>
+          <span>CI Feed</span>
+        </a>
+        <a class="dock-link" href="#standards" data-active="false" aria-label="Standards Radar" title="Standards and Radar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><polygon points="12,3 20.5,7.8 20.5,16.2 12,21 3.5,16.2 3.5,7.8"/><polygon points="12,7.5 16.2,10 16.2,14.4 12,16.8 7.8,14.4 7.8,10"/></svg>
           <span>Radar</span>
         </a>
-        <a class="dock-link" href="#credentials" data-active="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 14v7l3-2 3 2v-7"/></svg>
+        <a class="dock-link" href="#credentials" data-active="false" aria-label="IABEE and TOEFL" title="Degree and TOEFL 590">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="9" r="5"/><path d="M9 13.5V21l3-2 3 2v-7.5"/></svg>
           <span>TOEFL</span>
         </a>
-        <a class="dock-link" href="#dossier" data-active="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M10 13h4m-4 4h4"/></svg>
+        <a class="dock-link" href="#dossier" data-active="false" aria-label="2-Page CVs" title="2-Page ATS CVs">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9.5 12.5h5M9.5 16h5"/></svg>
           <span>2p CVs</span>
         </a>
       </nav>
       <div class="dock-ext">
-        <a class="dock-link" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6m-6 4h6"/></svg>
+        <span class="dock-group-label" aria-hidden="true">External</span>
+        <a class="dock-link" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer" aria-label="Notion Long-Form Portfolio" title="Notion Portfolio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.2l11.2-.9 3.8 2.6v13.8l-11.4.8-3.6-2.8V4.2z" stroke-linejoin="miter"/><path d="M9 16.5V8.6l5.4 7.6V8.4" stroke-linecap="square" stroke-linejoin="miter"/></svg>
           <span>Notion</span>
         </a>
-        <a class="dock-link" href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>
+        <a class="dock-link" href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="github.com/oktafianbp">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none;"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0112 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0022 12.23C22 6.58 17.52 2 12 2z"/></svg>
           <span>GitHub</span>
+        </a>
+        <a class="dock-link" href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer" aria-label="GitLab Profile" title="gitlab.com/oktafianbp">
+          <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="miter"><polygon points="12,20.5 3.5,14 6.2,4.5 9.4,12 14.6,12 17.8,4.5 20.5,14"/></svg>
+          <span>GitLab</span>
         </a>
       </div>
     </aside>
 
-    <!-- ZONE 2: MAIN FLUID WORKSPACE CANVAS -->
     <main id="main-content" class="workspace-main">
-      <!-- RESTRAINED SINGLE GLASS TOPBAR -->
       <header class="workspace-topbar">
         <div class="topbar-id">
           <span class="topbar-title">Oktafian Bayu Prakosa, S.T.</span>
           <span class="status-live-pill"><span class="status-dot" aria-hidden="true"></span>Available · Global Relocation</span>
+        </div>
+        <div class="topbar-utils">
+          <button type="button" class="util-btn" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" aria-label="Open command palette (Ctrl+K)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+            <span>Quick Jump</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button type="button" class="util-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark control room theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M12 3a7 7 0 109 9 9 9 0 11-9-9z"/></svg>
+            <span id="theme-toggle-label">Dark</span>
+          </button>
         </div>
         <div class="filter-pills" role="group" aria-label="Filter projects by engineering discipline">
           <button type="button" class="pill-btn" data-filter-btn="all" aria-pressed="true">All (8)</button>
@@ -141,78 +177,103 @@
         </div>
       </header>
 
-      <!-- EXECUTIVE HERO & TOPOLOGY CONSOLE -->
       <section id="top" class="dash-card hero-card" aria-label="Candidate executive dashboard overview">
         <div class="hero-grid">
           <div>
-            <p class="hero-eyebrow">INDUSTRIAL TELEMETRY PORTFOLIO · DASHBOARD WORKSPACE v3</p>
             <h1>Oktafian Bayu Prakosa, S.T.</h1>
             <p class="hero-role">Electrical, Power &amp; Industrial Automation Engineer | IIoT &amp; Enterprise Software</p>
-            <p class="hero-summary">
-              Electrical Engineering graduate from Universitas Islam Indonesia (<strong>BAN-PT Unggul &amp; IABEE</strong>, <strong>144 SKS</strong>, <strong>GPA 3.20/4.00</strong>) with <strong>Official ETS TOEFL ITP 590 Silver (Listening 63 C1)</strong>. Connects live <strong>20 kV distribution</strong>, <strong>IEC 60947 motor protection</strong>, <strong>Siemens S7-1200 &amp; TwinCAT 3 PLC/SCADA</strong>, and <strong>solar PV</strong> with CI-verified industrial software.
+            <div class="recruiter-strip" aria-label="Quick recruiter verification summary">
+              <span class="recruiter-chip">IABEE (Washington Accord)</span>
+              <span class="recruiter-chip">GPA 3.20 / 4.00</span>
+              <span class="recruiter-chip">TOEFL ITP 590 · CEFR B2 (L: C1)</span>
+              <span class="recruiter-chip" id="hero-ci-chip">8/8 Eng CI Verified</span>
+            </div>
+            <p class="hero-summary" id="hero-track-note">
+              B.Eng. Electrical Engineering graduate from Universitas Islam Indonesia (<strong>BAN-PT Unggul &amp; IABEE</strong>, <strong>144 SKS</strong>). Builds live <strong>20 kV distribution reliability studies</strong>, <strong>IEC 60947 motor protection panels</strong>, <strong>Siemens S7-1200 &amp; TwinCAT 3 PLC/SCADA</strong>, <strong>solar PV systems</strong>, and CI-verified Laravel 11 industrial software.
             </p>
+            <div class="track-lens-bar" role="group" aria-label="Select recruiter role track lens">
+              <span class="track-lens-label">Role Lens:</span>
+              <button type="button" class="track-btn" data-track-lens="all" aria-pressed="true">Master Hybrid</button>
+              <button type="button" class="track-btn" data-track-lens="power" aria-pressed="false">Track A: Power &amp; PLC</button>
+              <button type="button" class="track-btn" data-track-lens="systems" aria-pressed="false">Track B: IIoT &amp; Fullstack</button>
+            </div>
             <div class="action-cluster">
-              <a class="btn btn-emerald" href="#simulators">Launch SCADA Labs</a>
-              <a class="btn btn-cobalt" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Open Notion Portfolio</a>
-              <a class="btn btn-dock" href="#dossier">Download 2-Page CVs</a>
+              <a class="btn btn-emerald" id="hero-primary-cv" href="#simulators">Launch SCADA Labs</a>
+              <a class="btn btn-cobalt" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Open Notion Dossier</a>
+              <a class="btn btn-dock" id="hero-track-cv-link" href="#dossier">Download 2-Page CVs</a>
               <a class="btn" href="assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">TOEFL 590 Cert.</a>
             </div>
             <div class="hero-meta-strip">
-              <span><strong>Location:</strong> Madiun, East Java, Indonesia</span>
-              <span><a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a></span>
-              <span><a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">github.com/oktafianbp</a></span>
-              <span><a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">linkedin.com/in/oktafianbp</a></span>
+              <span><strong>Base:</strong> Madiun, East Java, ID</span>
+              <span>
+                <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
+                <button type="button" class="copy-inline-btn" id="copy-email-btn" aria-label="Copy email address ooktafian77@gmail.com">Copy</button>
+              </span>
+              <span><a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+              <span><a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a></span>
+              <span><a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
             </div>
           </div>
 
           <div class="topo-console console-dark">
             <div class="topo-head">
-              <span class="topo-tag">SYSTEM TOPOLOGY · CLICK ANY NODE</span>
-              <span class="ci-badge">9/9 REPO CI GREEN</span>
+              <span class="topo-tag">IEC/OT-IT TOPOLOGY · CLICK NODE</span>
+              <div class="topo-head-actions">
+                <span class="ci-badge" id="topo-ci-badge">11/11 WORKFLOWS GREEN</span>
+                <button type="button" class="flow-toggle-btn" id="flow-toggle" aria-pressed="false" aria-label="Pause animated telemetry flow lines">Pause Flow</button>
+              </div>
             </div>
             <svg id="hero-topology" viewBox="0 0 540 330" role="img" aria-label="Interactive topology linking Power Grid, Motor SCADA, S7-1200 PLC, Solar PV, and Cost Governance">
               <rect x="0" y="0" width="540" height="330" rx="8" fill="#071815"/>
               <line class="topo-flow-line" x1="138" y1="68" x2="270" y2="146" stroke="#34D399" stroke-width="2"/>
               <line class="topo-flow-line" x1="402" y1="68" x2="270" y2="146" stroke="#38BDF8" stroke-width="2"/>
               <line class="topo-flow-line" x1="138" y1="264" x2="270" y2="192" stroke="#FBBF24" stroke-width="2"/>
-              <line class="topo-flow-line" x1="402" y1="264" x2="270" y2="192" stroke="#F87171" stroke-width="2"/>
+              <line class="topo-flow-line" x1="402" y1="264" x2="270" y2="192" stroke="#FCA5A5" stroke-width="2"/>
 
-              <g class="topo-node" tabindex="0" role="button" data-jump-target="sim-motor-scada">
-                <rect x="172" y="136" width="196" height="62" rx="8" fill="#0F2D27" stroke="#34D399" stroke-width="2"/>
-                <text x="270" y="158" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="11" font-weight="bold">15 kW MOTOR SCADA TWIN</text>
-                <text x="270" y="174" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="11">PM2230 RS485 + FreeRTOS</text>
-                <text x="270" y="189" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9.5">7.0s Inrush | NVS Latch</text>
+              <g class="topo-node" tabindex="0" role="button" aria-label="Open Lab 01: 15 kW Motor SCADA Twin" data-jump-target="sim-motor-scada">
+                <rect x="168" y="134" width="204" height="66" rx="8" fill="#0F2D27" stroke="#34D399" stroke-width="2"/>
+                <circle cx="192" cy="167" r="12" fill="none" stroke="#34D399" stroke-width="1.6"/>
+                <text x="192" y="170" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="8.5" font-weight="bold">M3~</text>
+                <text x="284" y="156" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="10.5" font-weight="bold">15 kW MOTOR SCADA</text>
+                <text x="284" y="172" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10.5">PM2230 RS485 + FreeRTOS</text>
+                <text x="284" y="187" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">7.0s Inrush | NVS Latch</text>
               </g>
-              <g class="topo-node" tabindex="0" role="button" data-jump-target="sim-power-pdkb">
-                <rect x="16" y="20" width="216" height="60" rx="8" fill="#0F2D27" stroke="#38BDF8" stroke-width="1.5"/>
-                <text x="124" y="40" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="bold">20 kV GRID &amp; PDKB</text>
-                <text x="124" y="56" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="11">PT PLN UP3 Surakarta</text>
-                <text x="124" y="70" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9.5">347 Jobs · 18,143.197 kWh</text>
+              <g class="topo-node" tabindex="0" role="button" aria-label="Open Lab 02: PT PLN 20 kV Grid and PDKB" data-jump-target="sim-power-pdkb">
+                <rect x="16" y="20" width="218" height="62" rx="8" fill="#0F2D27" stroke="#38BDF8" stroke-width="1.5"/>
+                <rect x="28" y="42" width="18" height="18" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+                <path d="M31 45l12 12M43 45l-12 12" stroke="#38BDF8" stroke-width="1.3"/>
+                <text x="138" y="41" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="10.5" font-weight="bold">20 kV GRID &amp; PDKB</text>
+                <text x="138" y="56" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10.5">PT PLN UP3 Surakarta</text>
+                <text x="138" y="71" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">347 Jobs · 18,143.197 kWh</text>
               </g>
-              <g class="topo-node" tabindex="0" role="button" data-jump-target="sim-plc-s7">
-                <rect x="308" y="20" width="216" height="60" rx="8" fill="#0F2D27" stroke="#38BDF8" stroke-width="1.5"/>
-                <text x="416" y="40" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="bold">SIEMENS S7-1200 + TWINCAT</text>
-                <text x="416" y="56" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="11">Milk Line + 10 Modules</text>
-                <text x="416" y="70" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9.5">IEC 61131-3 LAD/FBD/SCL</text>
+              <g class="topo-node" tabindex="0" role="button" aria-label="Open Lab 03: Siemens S7-1200 and TwinCAT PLC" data-jump-target="sim-plc-s7">
+                <rect x="306" y="20" width="218" height="62" rx="8" fill="#0F2D27" stroke="#38BDF8" stroke-width="1.5"/>
+                <path d="M317 51h6M323 44v14M331 44v14M331 51h6" stroke="#38BDF8" stroke-width="1.6"/>
+                <text x="430" y="41" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="10.5" font-weight="bold">S7-1200 + TWINCAT 3</text>
+                <text x="430" y="56" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10.5">Milk Line + 10 Modules</text>
+                <text x="430" y="71" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">IEC 61131-3 LAD/FBD/SCL</text>
               </g>
-              <g class="topo-node" tabindex="0" role="button" data-jump-target="work-solar">
-                <rect x="16" y="246" width="216" height="62" rx="8" fill="#0F2D27" stroke="#FBBF24" stroke-width="1.5"/>
-                <text x="124" y="266" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="11" font-weight="bold">600W SOLAR PV &amp; 4G LTE</text>
-                <text x="124" y="282" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="11">JUPAMU 2026 + UII Thesis</text>
-                <text x="124" y="297" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9.5">87.6% CAPEX Cut | 93.34% Acc</text>
+              <g class="topo-node" tabindex="0" role="button" aria-label="Jump to 600W Solar PV and 4G LTE Projects" data-jump-target="work-solar">
+                <rect x="16" y="246" width="218" height="62" rx="8" fill="#0F2D27" stroke="#FBBF24" stroke-width="1.5"/>
+                <rect x="28" y="268" width="18" height="16" fill="none" stroke="#FBBF24" stroke-width="1.4"/>
+                <path d="M37 268v16M28 276h18" stroke="#FBBF24" stroke-width="1.2"/>
+                <text x="138" y="266" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="10.5" font-weight="bold">600W SOLAR PV &amp; LTE</text>
+                <text x="138" y="282" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10.5">JUPAMU 2026 + UII Thesis</text>
+                <text x="138" y="297" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">87.6% CAPEX | 93.34% Acc</text>
               </g>
-              <g class="topo-node" tabindex="0" role="button" data-jump-target="sim-cost-governance">
-                <rect x="308" y="246" width="216" height="62" rx="8" fill="#0F2D27" stroke="#F87171" stroke-width="1.5"/>
-                <text x="416" y="266" text-anchor="middle" fill="#F87171" font-family="monospace" font-size="11" font-weight="bold">6-DIV COST ARCHITECTURE</text>
-                <text x="416" y="282" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="11">Laravel 11 + OWASP Top 10</text>
-                <text x="416" y="297" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9.5">394 Tests | SHA-256 [Dummy]</text>
+              <g class="topo-node" tabindex="0" role="button" aria-label="Open Lab 04: Clean-Room Cost Governance Dummy Demo" data-jump-target="sim-cost-governance">
+                <rect x="306" y="246" width="218" height="62" rx="8" fill="#0F2D27" stroke="#FCA5A5" stroke-width="1.5"/>
+                <rect x="319" y="274" width="16" height="11" fill="none" stroke="#FCA5A5" stroke-width="1.5"/>
+                <path d="M322 274v-4a5 5 0 0110 0v4" fill="none" stroke="#FCA5A5" stroke-width="1.5"/>
+                <text x="430" y="266" text-anchor="middle" fill="#FCA5A5" font-family="monospace" font-size="10.5" font-weight="bold">6-DIV COST ARCHITECTURE</text>
+                <text x="430" y="282" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10.5">Laravel 11 + OWASP Top 10</text>
+                <text x="430" y="297" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">394 Tests | SHA-256 [Dummy]</text>
               </g>
             </svg>
           </div>
         </div>
       </section>
 
-      <!-- 4 VERIFIED METRIC CARDS WITH INLINE SPARKLINES -->
       <section class="kpi-spark-grid" aria-label="Key verified telemetry and academic KPIs">
         <div class="kpi-card">
           <div class="kpi-top"><span class="kpi-label">Motor Protection HMI</span><span class="kpi-pill-emerald">Sub-10 ms</span></div>
@@ -253,29 +314,37 @@
         </div>
       </section>
 
-      <!-- COLOR-CODED DASHBOARD WORK CARDS (ALL 8 WORKS + 9 WAVE-1 SVGs + 11 PHOTOS) -->
       <section id="work" aria-label="Selected engineering case studies">
         <div class="section-header" style="margin-bottom:14px;">
           <h2>Engineering Case Studies &amp; Schematics</h2>
           <span class="section-sub" id="filter-status-text">Showing 8 of 8 verified engineering works.</span>
         </div>
 
+        <div id="work-empty-state" class="empty-state-box" hidden>
+          <p>No engineering works match the active filter combination.</p>
+          <button type="button" class="btn btn-emerald" id="work-reset-filter">Reset to All 8 Works</button>
+        </div>
+
         <div class="works-card-grid">
-          <!-- CARD 01: MOTOR SCADA -->
-          <article id="work-motor" class="work-card" data-work-cats="power automation software">
-            <div class="work-stage stage-emerald">
-              <div class="work-stage-top">
-                <span class="stage-tag-emerald">01 · MOTOR PROTECTION &amp; SCADA</span>
-                <span class="kpi-pill-emerald">CI Verified</span>
+          <article id="work-motor" class="work-card work-card-featured" data-work-cats="power automation software">
+            <div class="work-featured-split">
+              <div class="work-stage stage-emerald">
+                <div class="work-stage-top">
+                  <span class="stage-tag-emerald">01 · FLAGSHIP · MOTOR PROTECTION &amp; SCADA</span>
+                  <span class="kpi-pill-emerald">CI Verified</span>
+                </div>
+                <button type="button" class="zoom-trigger" aria-label="Zoom Dual-Core FreeRTOS and EMC schematic">
+                  <img src="assets/diagrams/architecture_dualcore_emc.svg" width="900" height="500" fetchpriority="high" decoding="async" alt="Dual-Core ESP32 EMC separated architecture schematic for 15 kW compressor motor protection">
+                  <span class="zoom-caption-row"><span>Dual-Core FreeRTOS &amp; EMC Schematic</span><span class="zoom-badge">Inspect SVG</span></span>
+                </button>
               </div>
-              <button type="button" class="zoom-trigger" aria-label="Zoom Dual-Core FreeRTOS and EMC schematic">
-                <img src="assets/diagrams/architecture_dualcore_emc.svg" width="900" height="500" alt="Dual-Core ESP32 EMC separated architecture schematic for 15 kW compressor motor protection">
-                <span class="zoom-caption-row"><span>Dual-Core FreeRTOS &amp; EMC Schematic</span><span class="zoom-badge">Inspect SVG</span></span>
-              </button>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <h3>3-Phase 15 kW Compressor Motor Protection &amp; Dual-Core Web SCADA</h3>
+                <div class="work-org">PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present</div>
+                <p><strong>Problem &amp; Fix:</strong> 180 A DOL startup peaks caused false trips on naïve relays. Core 1 isolates 500 ms Modbus RTU RS485 + PT100 5-parameter auto-trip (<code>&gt;= 29.49 A</code>, <code>7.0 s</code> DOL debounce, NVS latch) from sub-10 ms Core 0 Web SCADA &amp; MQTT.</p>
+                <p style="font-size:0.84rem; color:var(--ink-muted); margin:0;"><strong>Trade-off (ADR):</strong> Chose dual-core FreeRTOS pinning + EL817 5 kV opto-isolation over single-loop polling so Wi-Fi/HTTP stalls can never delay contactor protection.</p>
+              </div>
             </div>
-            <h3>3-Phase 15 kW Compressor Motor Protection &amp; Dual-Core Web SCADA</h3>
-            <div class="work-org">PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present</div>
-            <p>Core 1 isolates 500 ms Modbus RTU RS485 + PT100 5-parameter auto-trip (<code>&gt;= 29.49 A</code>, <code>7.0 s</code> DOL debounce, NVS latch) from sub-10 ms Core 0 Web SCADA &amp; MQTT.</p>
             <details class="work-details">
               <summary>Hardware Specs, Trip Curve SVG &amp; 3 Panel Photos</summary>
               <div class="table-scroll">
@@ -312,7 +381,6 @@
             </div>
           </article>
 
-          <!-- CARD 02: PT PLN 20 kV -->
           <article id="work-power" class="work-card" data-work-cats="power">
             <div class="work-stage stage-blue">
               <div class="work-stage-top">
@@ -349,7 +417,6 @@
             </div>
           </article>
 
-          <!-- CARD 03: SIEMENS S7-1200 -->
           <article id="work-plc" class="work-card" data-work-cats="automation power">
             <div class="work-stage stage-blue">
               <div class="work-stage-top">
@@ -383,7 +450,6 @@
             </div>
           </article>
 
-          <!-- CARD 04: ENTERPRISE COST GOVERNANCE (NDA-SAFE) -->
           <article id="work-cost" class="work-card" data-work-cats="software automation">
             <div class="work-stage stage-rose">
               <div class="work-stage-top">
@@ -417,7 +483,6 @@
             </div>
           </article>
 
-          <!-- CARD 05: 600W SOLAR PV STREET LIGHTING -->
           <article id="work-solar" class="work-card" data-work-cats="power">
             <div class="work-stage stage-amber">
               <div class="work-stage-top">
@@ -444,10 +509,11 @@
             <div class="card-actions">
               <a class="btn btn-cobalt" href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer">JUPAMU Paper</a>
               <a class="btn" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">Solar Sizing Code</a>
+              <button type="button" class="btn btn-micro" data-cite-key="jupamu-ieee">Copy IEEE</button>
+              <button type="button" class="btn btn-micro" data-cite-key="jupamu-bib">BibTeX</button>
             </div>
           </article>
 
-          <!-- CARD 06: SOLAR 4G LTE PADDY THESIS -->
           <article id="work-paddy" class="work-card" data-work-cats="power automation software">
             <div class="work-stage stage-emerald">
               <div class="work-stage-top">
@@ -479,10 +545,10 @@
               <a class="btn btn-emerald" href="#sim-naive-bayes" data-jump-target="sim-naive-bayes">Open Lab 05</a>
               <a class="btn" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer">DSpace</a>
               <a class="btn" href="https://github.com/oktafianbp/solar-iot-paddy-field-telemetry" target="_blank" rel="noopener noreferrer">GitHub + CI</a>
+              <button type="button" class="btn btn-micro" data-cite-key="thesis-bib">BibTeX</button>
             </div>
           </article>
 
-          <!-- CARD 07: FOREST FIRE EWS -->
           <article id="work-forest-fire" class="work-card" data-work-cats="automation software">
             <div class="work-stage stage-rose">
               <div class="work-stage-top">
@@ -515,7 +581,6 @@
             </div>
           </article>
 
-          <!-- CARD 08: EMBEDDED COMPENDIUM -->
           <article id="work-embedded" class="work-card" data-work-cats="automation software">
             <div class="work-stage stage-blue">
               <div class="work-stage-top">
@@ -557,23 +622,30 @@
         </div>
       </section>
 
-      <!-- EMBEDDED DARK SCADA TELEMETRY CONSOLE (5 INTERACTIVE LABS) -->
       <section id="simulators" class="console-dark" aria-label="Interactive engineering workbench">
         <div class="section-header">
           <h2>Interactive SCADA &amp; Engineering Workbench</h2>
-          <span class="section-sub">5 Real Client-Side Digital Twins (Zero Mock Claims)</span>
+          <span class="section-sub">Simulated · 5 Deterministic Client-Side Digital Twins</span>
+        </div>
+
+        <div class="sim-toolbar">
+          <span class="sim-toolbar-note">ISA-101 Calm HMI · Keyboard tabs (Left/Right/Home/End) · Simulated outputs</span>
+          <div class="sim-toolbar-btns">
+            <button type="button" class="flow-toggle-btn" id="sim-copy-link">Copy Scenario Link</button>
+            <button type="button" class="flow-toggle-btn" id="sim-export-json">Export Telemetry JSON</button>
+            <button type="button" class="flow-toggle-btn" id="sim-flow-toggle" aria-pressed="false">Pause Flow</button>
+          </div>
         </div>
 
         <div class="sim-tabs" role="tablist" aria-label="Engineering simulator tabs">
-          <button type="button" class="sim-tab-btn" role="tab" data-sim-tab="sim-motor-scada" aria-selected="true">01 Motor SCADA Twin</button>
-          <button type="button" class="sim-tab-btn" role="tab" data-sim-tab="sim-power-pdkb" aria-selected="false">02 20 kV PDKB &amp; Solar</button>
-          <button type="button" class="sim-tab-btn" role="tab" data-sim-tab="sim-plc-s7" aria-selected="false">03 S7-1200 PLC Line</button>
-          <button type="button" class="sim-tab-btn" role="tab" data-sim-tab="sim-cost-governance" aria-selected="false">04 SHA-256 Chain [Dummy]</button>
-          <button type="button" class="sim-tab-btn" role="tab" data-sim-tab="sim-naive-bayes" aria-selected="false">05 Naive Bayes Soil</button>
+          <button type="button" class="sim-tab-btn" role="tab" id="tab-motor" aria-controls="sim-motor-scada" data-sim-tab="sim-motor-scada" aria-selected="true" tabindex="0">01 Motor SCADA Twin</button>
+          <button type="button" class="sim-tab-btn" role="tab" id="tab-power" aria-controls="sim-power-pdkb" data-sim-tab="sim-power-pdkb" aria-selected="false" tabindex="-1">02 20 kV PDKB &amp; Solar</button>
+          <button type="button" class="sim-tab-btn" role="tab" id="tab-plc" aria-controls="sim-plc-s7" data-sim-tab="sim-plc-s7" aria-selected="false" tabindex="-1">03 S7-1200 PLC Line</button>
+          <button type="button" class="sim-tab-btn" role="tab" id="tab-cost" aria-controls="sim-cost-governance" data-sim-tab="sim-cost-governance" aria-selected="false" tabindex="-1">04 SHA-256 Chain [Dummy]</button>
+          <button type="button" class="sim-tab-btn" role="tab" id="tab-nb" aria-controls="sim-naive-bayes" data-sim-tab="sim-naive-bayes" aria-selected="false" tabindex="-1">05 Naive Bayes Soil</button>
         </div>
 
-        <!-- LAB 1 -->
-        <div id="sim-motor-scada" class="sim-panel" role="tabpanel" data-sim-panel>
+        <div id="sim-motor-scada" class="sim-panel" role="tabpanel" aria-labelledby="tab-motor" data-sim-panel>
           <h3>Lab 01: 15 kW 3-Phase Motor Protection &amp; Schneider PM2230 Modbus Decoder (<code>PROD_PM2230_V19</code>)</h3>
           <p>Observe Core 1 <code>7.0 s</code> DOL inrush debounce riding through 180 A startup peaks vs. sustained faults latching into NVS flash.</p>
           <div class="sim-grid">
@@ -603,6 +675,10 @@
             </div>
 
             <div class="sim-visual-col status-readout-dark">
+              <div class="alarm-strip" aria-label="ISA-18.2 alarm lifecycle indicator">
+                <span id="motor-isa-state">&#9632; ISA-18.2: NORMAL (No Active Alarm)</span>
+                <button type="button" class="flow-toggle-btn" id="motor-btn-ack" disabled>Acknowledge</button>
+              </div>
               <div id="motor-status-banner" class="status-banner status-ok" role="status" aria-live="polite">STATE: NORMAL</div>
               <div class="svg-instrument-box">
                 <svg id="motor-svg-mimic" viewBox="0 0 500 124" role="img" aria-label="Dynamic 3-phase contactor and trip threshold gauge"></svg>
@@ -636,8 +712,7 @@
           </div>
         </div>
 
-        <!-- LAB 2 -->
-        <div id="sim-power-pdkb" class="sim-panel" role="tabpanel" data-sim-panel hidden>
+        <div id="sim-power-pdkb" class="sim-panel" role="tabpanel" aria-labelledby="tab-power" data-sim-panel hidden>
           <h3>Lab 02: PT PLN 20 kV PDKB Reliability Chart &amp; 600W Solar PV CAPEX Explorer</h3>
           <p>Explore signed UP3 Surakarta 2024 reliability reductions and JUPAMU off-grid solar PV pole scaling.</p>
           <div class="sim-grid">
@@ -689,8 +764,7 @@
           </div>
         </div>
 
-        <!-- LAB 3 -->
-        <div id="sim-plc-s7" class="sim-panel" role="tabpanel" data-sim-panel hidden>
+        <div id="sim-plc-s7" class="sim-panel" role="tabpanel" aria-labelledby="tab-plc" data-sim-panel hidden>
           <h3>Lab 03: Siemens SIMATIC S7-1200 (CPU 1214) Bottle-Filling Mimic &amp; Interlocks</h3>
           <p>Operate Start (<code>%I0.0</code>), Bottle Photoelectric Sensor (<code>%I0.2</code>), Heater/Refill thresholds, and hardwired E-Stop (<code>%I0.1 NC</code>).</p>
           <div class="sim-grid">
@@ -726,8 +800,7 @@
           </div>
         </div>
 
-        <!-- LAB 4 -->
-        <div id="sim-cost-governance" class="sim-panel" role="tabpanel" data-sim-panel hidden>
+        <div id="sim-cost-governance" class="sim-panel" role="tabpanel" aria-labelledby="tab-cost" data-sim-panel hidden>
           <h3>Lab 04: [DUMMY EXAMPLE] Multi-Division RBAC, Incoterms Ladder &amp; Live SHA-256 Chain</h3>
           <p><strong>Confidentiality Notice:</strong> Strictly clean-room dummy integers (zero corporate figures or proprietary code). Click <em>Simulate DB Tamper</em> to watch browser <code>crypto.subtle.digest('SHA-256')</code> catch altered audit records.</p>
           <div class="sim-grid">
@@ -769,8 +842,7 @@
           </div>
         </div>
 
-        <!-- LAB 5 -->
-        <div id="sim-naive-bayes" class="sim-panel" role="tabpanel" data-sim-panel hidden>
+        <div id="sim-naive-bayes" class="sim-panel" role="tabpanel" aria-labelledby="tab-nb" data-sim-panel hidden>
           <h3>Lab 05: On-Device Gaussian Naive Bayes Soil Fertility Classifier (<code>paddy_field_monitor.ino</code>)</h3>
           <p>Evaluates TCS3200 optical RGB frequencies directly against calibrated means and standard deviations from the UII Grade A thesis firmware.</p>
           <div class="sim-grid">
@@ -814,7 +886,30 @@
         </div>
       </section>
 
-      <!-- STANDARDS & 6-AXIS COMPETENCY RADAR -->
+      <section id="telemetry" class="dash-card" aria-label="Automated GitHub repository and CI verification telemetry">
+        <div class="section-header">
+          <h2>Live Repository &amp; CI Telemetry</h2>
+          <span class="section-sub">Auto-synced via GitHub Actions snapshot (rate-limit safe)</span>
+        </div>
+        <div class="telemetry-bar">
+          <span id="telemetry-status-pill" class="telemetry-status-pill" data-state="loading" role="status" aria-live="polite">Loading verified repository snapshot...</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="util-btn" id="telemetry-refresh">Refresh Live GitHub API</button>
+            <a class="util-btn" href="https://github.com/oktafianbp?tab=repositories" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">All Repositories</a>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Public GitHub repository CI verification ledger">
+          <table class="ledger">
+            <thead>
+              <tr><th>Repository</th><th>Language</th><th>CI Workflow</th><th>Status</th><th>Last Push</th></tr>
+            </thead>
+            <tbody id="telemetry-tbody">
+              <tr><td colspan="5">Loading verified repository metadata from <code>data/repos_snapshot.json</code>...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section id="standards" class="dash-card" aria-label="Engineering standards and competency radar">
         <div class="section-header">
           <h2>Engineering Standards &amp; 6-Axis Competency Radar</h2>
@@ -823,32 +918,32 @@
         <div class="radar-split">
           <div class="radar-box">
             <svg viewBox="0 0 520 320" role="img" aria-label="6-axis engineering capability polygon across Power, Protection, PLC/SCADA, Embedded IIoT, Enterprise Software, and TOEFL 590">
-              <polygon points="260,58 348,109 348,211 260,262 172,211 172,109" fill="#FFFFFF" stroke="#DCE7E3" stroke-width="1.2"/>
-              <polygon points="260,92 319,126 319,194 260,228 201,194 201,126" fill="none" stroke="#DCE7E3" stroke-width="1"/>
-              <polygon points="260,126 289,143 289,177 260,194 231,177 231,143" fill="none" stroke="#DCE7E3" stroke-width="1"/>
-              <line x1="260" y1="160" x2="260" y2="58" stroke="#DCE7E3"/>
-              <line x1="260" y1="160" x2="348" y2="109" stroke="#DCE7E3"/>
-              <line x1="260" y1="160" x2="348" y2="211" stroke="#DCE7E3"/>
-              <line x1="260" y1="160" x2="260" y2="262" stroke="#DCE7E3"/>
-              <line x1="260" y1="160" x2="172" y2="211" stroke="#DCE7E3"/>
-              <line x1="260" y1="160" x2="172" y2="109" stroke="#DCE7E3"/>
-              <polygon points="260,67 341,113 337,204 260,248 184,204 183,116" fill="rgba(4, 120, 87, 0.14)" stroke="#047857" stroke-width="2.5"/>
-              <circle cx="260" cy="67" r="4.5" fill="#047857"/>
-              <circle cx="341" cy="113" r="4.5" fill="#1D4ED8"/>
-              <circle cx="337" cy="204" r="4.5" fill="#047857"/>
-              <circle cx="260" cy="248" r="4.5" fill="#1D4ED8"/>
-              <circle cx="184" cy="204" r="4.5" fill="#0F172A"/>
-              <circle cx="183" cy="116" r="4.5" fill="#B45309"/>
-              <text x="260" y="34" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="11.5" font-weight="bold">20 kV Power &amp; Solar PV</text>
-              <text x="360" y="106" text-anchor="start" fill="#0F172A" font-family="sans-serif" font-size="11.5" font-weight="bold">Motor Protection</text>
-              <text x="360" y="120" text-anchor="start" fill="#475569" font-family="monospace" font-size="10">IEC 60947-4-1</text>
-              <text x="360" y="213" text-anchor="start" fill="#0F172A" font-family="sans-serif" font-size="11.5" font-weight="bold">PLC &amp; Web SCADA</text>
-              <text x="360" y="227" text-anchor="start" fill="#475569" font-family="monospace" font-size="10">S7-1200 / TwinCAT 3</text>
-              <text x="260" y="290" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="11.5" font-weight="bold">Embedded IIoT &amp; RF</text>
-              <text x="160" y="213" text-anchor="end" fill="#0F172A" font-family="sans-serif" font-size="11.5" font-weight="bold">Secure Software</text>
-              <text x="160" y="227" text-anchor="end" fill="#475569" font-family="monospace" font-size="10">394 Tests / OWASP</text>
-              <text x="160" y="106" text-anchor="end" fill="#0F172A" font-family="sans-serif" font-size="11.5" font-weight="bold">ETS TOEFL 590</text>
-              <text x="160" y="120" text-anchor="end" fill="#B45309" font-family="monospace" font-size="10">Listening 63 (C1)</text>
+              <polygon points="260,58 348,109 348,211 260,262 172,211 172,109" fill="var(--bg-white)" stroke="var(--border-subtle)" stroke-width="1.2"/>
+              <polygon points="260,92 319,126 319,194 260,228 201,194 201,126" fill="none" stroke="var(--border-subtle)" stroke-width="1"/>
+              <polygon points="260,126 289,143 289,177 260,194 231,177 231,143" fill="none" stroke="var(--border-subtle)" stroke-width="1"/>
+              <line x1="260" y1="160" x2="260" y2="58" stroke="var(--border-subtle)"/>
+              <line x1="260" y1="160" x2="348" y2="109" stroke="var(--border-subtle)"/>
+              <line x1="260" y1="160" x2="348" y2="211" stroke="var(--border-subtle)"/>
+              <line x1="260" y1="160" x2="260" y2="262" stroke="var(--border-subtle)"/>
+              <line x1="260" y1="160" x2="172" y2="211" stroke="var(--border-subtle)"/>
+              <line x1="260" y1="160" x2="172" y2="109" stroke="var(--border-subtle)"/>
+              <polygon points="260,67 341,113 337,204 260,248 184,204 183,116" fill="rgba(4, 120, 87, 0.18)" stroke="var(--accent-emerald)" stroke-width="2.5"/>
+              <circle cx="260" cy="67" r="4.5" fill="var(--accent-emerald)"/>
+              <circle cx="341" cy="113" r="4.5" fill="var(--accent-cobalt)"/>
+              <circle cx="337" cy="204" r="4.5" fill="var(--accent-emerald)"/>
+              <circle cx="260" cy="248" r="4.5" fill="var(--accent-cobalt)"/>
+              <circle cx="184" cy="204" r="4.5" fill="var(--ink-primary)"/>
+              <circle cx="183" cy="116" r="4.5" fill="var(--accent-amber)"/>
+              <text x="260" y="34" text-anchor="middle" fill="var(--ink-primary)" font-family="sans-serif" font-size="11.5" font-weight="bold">20 kV Power &amp; Solar PV</text>
+              <text x="360" y="106" text-anchor="start" fill="var(--ink-primary)" font-family="sans-serif" font-size="11.5" font-weight="bold">Motor Protection</text>
+              <text x="360" y="120" text-anchor="start" fill="var(--ink-muted)" font-family="monospace" font-size="10">IEC 60947-4-1</text>
+              <text x="360" y="213" text-anchor="start" fill="var(--ink-primary)" font-family="sans-serif" font-size="11.5" font-weight="bold">PLC &amp; Web SCADA</text>
+              <text x="360" y="227" text-anchor="start" fill="var(--ink-muted)" font-family="monospace" font-size="10">S7-1200 / TwinCAT 3</text>
+              <text x="260" y="290" text-anchor="middle" fill="var(--ink-primary)" font-family="sans-serif" font-size="11.5" font-weight="bold">Embedded IIoT &amp; RF</text>
+              <text x="160" y="213" text-anchor="end" fill="var(--ink-primary)" font-family="sans-serif" font-size="11.5" font-weight="bold">Secure Software</text>
+              <text x="160" y="227" text-anchor="end" fill="var(--ink-muted)" font-family="monospace" font-size="10">394 Tests / OWASP</text>
+              <text x="160" y="106" text-anchor="end" fill="var(--ink-primary)" font-family="sans-serif" font-size="11.5" font-weight="bold">ETS TOEFL 590</text>
+              <text x="160" y="120" text-anchor="end" fill="var(--accent-amber)" font-family="monospace" font-size="10">B2 Silver · L: 63 (C1)</text>
             </svg>
           </div>
 
@@ -870,7 +965,6 @@
         </div>
       </section>
 
-      <!-- INDUSTRIAL EXPERIENCE TIMELINE -->
       <section id="experience" class="dash-card" aria-label="Industrial experience timeline">
         <div class="section-header">
           <h2>Industrial Experience</h2>
@@ -896,16 +990,15 @@
         </div>
       </section>
 
-      <!-- EDUCATION & ETS TOEFL ITP 590 VISUAL SCORE CARD -->
       <section id="credentials" class="dash-card" aria-label="Academic and ETS TOEFL credentials">
         <div class="section-header">
           <h2>Academic Accreditation &amp; ETS TOEFL ITP 590</h2>
-          <span class="section-sub">IABEE International Engineering Degree + English B2 Silver / C1 Listening</span>
+          <span class="section-sub">IABEE (Washington Accord Signatory) · Overall CEFR B2 Silver</span>
         </div>
         <div class="cred-split">
           <div>
             <h3 style="margin:0 0 4px; font-family:var(--font-serif);">Bachelor of Electrical Engineering (S.T.) · GPA 3.20 / 4.00</h3>
-            <div class="work-org">Universitas Islam Indonesia · 144 SKS · Graduated Oct 2025 · BAN-PT Unggul &amp; International IABEE</div>
+            <div class="work-org">Universitas Islam Indonesia · 144 SKS · Graduated Oct 2025 · BAN-PT Unggul &amp; IABEE (Washington Accord)</div>
             <div class="grade-pills">
               <span class="grade-tag">Smart Grid Systems <strong>A</strong></span>
               <span class="grade-tag">Cellular Comm. Systems <strong>A</strong></span>
@@ -944,7 +1037,6 @@
         </div>
       </section>
 
-      <!-- DUAL-PORTFOLIO HUB & 2-PAGE ATS DOSSIER -->
       <section id="dossier" class="console-dark" aria-label="Download 2-page ATS resumes and open Notion dossier">
         <div class="section-header">
           <h2>Dual-Portfolio Hub &amp; Official 2-Page ATS Dossier</h2>
@@ -953,42 +1045,44 @@
         <div class="dossier-split">
           <div class="dossier-subcard">
             <h3>Tailored 2-Page ATS Resumes (A4) &amp; 8-Page Technical Monograph</h3>
-            <p>Select the tailored 2-page ATS resume matching your engineering role or inspect the complete 8-page technical print monograph:</p>
+            <p>Select the tailored 2-page ATS resume matching your engineering role or print an executive summary sheet:</p>
             <div class="action-cluster" style="margin-bottom:0;">
-              <a class="btn btn-emerald" href="https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV Track A: Electrical &amp; Automation</a>
-              <a class="btn btn-scada-sky" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Master Hybrid CV (2p)</a>
-              <a class="btn btn-scada-ghost" href="https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV Track B: Software &amp; IIoT</a>
+              <a class="btn btn-emerald" id="cv-link-track-a" href="https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV Track A: Electrical &amp; Automation</a>
+              <a class="btn btn-scada-sky" id="cv-link-master" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Master Hybrid CV (2p)</a>
+              <a class="btn btn-scada-ghost" id="cv-link-track-b" href="https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV Track B: Software &amp; IIoT</a>
               <a class="btn btn-scada-amber" href="https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing" target="_blank" rel="noopener noreferrer">8-Page Monograph (PDF)</a>
+              <button type="button" class="btn btn-scada-ghost" id="print-dossier-btn">Print Sheet (Ctrl+P)</button>
             </div>
           </div>
 
-          <div class="dossier-subcard" style="border-left:4px solid var(--scada-emerald);">
-            <h3>Long-Form Dossier on Notion</h3>
-            <p>Extended engineering write-ups, schematics, and field media cross-linked with all CI-verified GitHub repositories:</p>
+          <div class="dossier-subcard dossier-subcard-highlight">
+            <h3>Long-Form Dossier &amp; Code Mirrors</h3>
+            <p>Extended engineering write-ups, schematics, and field media cross-linked with verified GitHub &amp; GitLab profiles:</p>
             <div class="action-cluster" style="margin-bottom:0;">
               <a class="btn btn-cobalt" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Open Notion (bit.ly/oktafianbp-portfolio)</a>
-              <a class="btn btn-scada-ghost" href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+              <a class="btn btn-scada-ghost" href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub (Canonical)</a>
+              <a class="btn btn-scada-ghost" href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab Profile</a>
             </div>
           </div>
         </div>
       </section>
 
       <footer class="site-footer">
-        <div><strong>Oktafian Bayu Prakosa, S.T.</strong> · Engineering Telemetry Workspace v3 · GitHub Pages</div>
+        <div><strong>Oktafian Bayu Prakosa, S.T.</strong> · Engineering Telemetry Workspace v4 · GitHub Pages</div>
         <div>
           <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a> ·
           <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
           <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-          <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+          <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a>
         </div>
       </footer>
     </main>
 
-    <!-- ZONE 3: FLOATING RIGHT COLLECTIONS SIDEBAR (DASHBOARD V22 SIGNATURE) -->
     <aside class="collections-rail" aria-label="Engineering collections sidebar">
       <div class="collections-head">
         <h2>Collections</h2>
-        <span class="kpi-pill-emerald">8 Works</span>
+        <span class="kpi-pill-emerald" id="rail-ci-pill">8/8 CI</span>
       </div>
 
       <div class="collections-list">
@@ -1028,22 +1122,40 @@
       </div>
 
       <div class="rail-callout">
-        <strong>Notion &amp; TOEFL Mirrors</strong>
-        Long-form write-ups at <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer" style="color:var(--scada-sky);">bit.ly/oktafianbp-portfolio</a> and privacy-safe <a href="assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--scada-amber);">TOEFL 590 Silver PDF</a>.
+        <strong>Notion, TOEFL &amp; Shortcuts</strong>
+        Press <kbd style="background:#0F2D27;color:#34D399;border-color:#1E443C;">Ctrl+K</kbd> or <kbd style="background:#0F2D27;color:#34D399;border-color:#1E443C;">/</kbd> to jump anywhere. Long-form docs at <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer" style="color:var(--scada-sky);">bit.ly/oktafianbp-portfolio</a> and <a href="assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--scada-amber);">TOEFL 590 PDF</a>.
       </div>
     </aside>
   </div>
 
-  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+  <dialog id="lightbox-modal" class="lightbox-dialog" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
       <div class="lightbox-bar">
         <strong id="lightbox-title">Technical Plate Inspection</strong>
         <button type="button" class="btn btn-dock" id="lightbox-close">Close (Esc)</button>
       </div>
-      <img id="lightbox-img" class="lightbox-img" src="assets/favicon.svg" alt="Expanded engineering figure preview">
+      <img id="lightbox-img" class="lightbox-img" width="1200" height="720" src="assets/favicon.svg" alt="Expanded engineering figure preview">
     </div>
-  </div>
+  </dialog>
 
-  <script src="scripts/simulators.js"></script>
+  <dialog id="cmd-dialog" class="cmd-dialog" aria-labelledby="cmd-heading">
+    <h2 id="cmd-heading" class="sr-only">Workspace command palette</h2>
+    <div class="cmd-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <label for="cmd-input" class="sr-only">Search commands, works, labs, and downloads</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-activedescendant="" placeholder="Jump to section, SCADA lab, CV PDF, theme, or copy email...">
+      <button type="button" class="copy-inline-btn" id="cmd-close" aria-label="Close command palette">Esc</button>
+    </div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available workspace commands"></ul>
+    <p id="cmd-empty" class="cmd-empty" hidden>No matching command. Clear search to view all actions.</p>
+    <div class="cmd-foot">
+      <span><kbd>Up</kbd>/<kbd>Down</kbd> select · <kbd>Enter</kbd> run · <kbd>Esc</kbd> close</span>
+      <span>Workspace v4</span>
+    </div>
+  </dialog>
+
+  <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="scripts/simulators.js" defer></script>
 </body>
 </html>

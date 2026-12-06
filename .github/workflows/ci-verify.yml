@@ -1,0 +1,54 @@
+name: Portfolio Quality Gate & Telemetry Sync
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Refresh repo CI telemetry every Monday 01:00 UTC (08:00 WIB) to avoid client API rate limits.
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh GitHub repository snapshot
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_snapshot.py
+
+      - name: Validate JavaScript syntax
+        run: node --check scripts/simulators.js
+
+      - name: Run HTML, asset, accessibility, and privacy gate
+        run: python scripts/ci_gate.py
+
+      - name: Commit updated repository snapshot if changed
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/repos_snapshot.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(telemetry): auto-refresh repos_snapshot.json"
+            git push
+          fi
