@@ -86,7 +86,7 @@
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      transitionDom(function () { applyTheme(next, true); });
+      applyTheme(next, true);
     });
   }
 
@@ -312,7 +312,7 @@
   Array.prototype.slice.call(document.querySelectorAll("[data-cite-key]")).forEach(function (btn) {
     btn.addEventListener("click", function () {
       var k = btn.getAttribute("data-cite-key");
-      if (CITATIONS[k]) copyText(CITATIONS[k], "Copied " + btn.textContent.trim() + " citation.");
+      if (CITATIONS[k]) copyText(CITATIONS[k], "Copied " + btn.textContent.trim().replace(/^Copy\s+/i, "") + " citation.");
     });
   });
 
