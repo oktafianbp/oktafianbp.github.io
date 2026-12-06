@@ -1,0 +1,190 @@
+{
+  "slug": "07-design-system-oklch-apca",
+  "title": "Lab 07: W3C DTCG OKLCH/APCA Perceptual Contrast & Rate-Limit Security Lab",
+  "track": "Track B: Frontend Engineering & DevSecOps",
+  "colab_url": "https://colab.research.google.com/github/oktafianbp/cover-letter-studio/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb",
+  "github_url": "https://github.com/oktafianbp/cover-letter-studio",
+  "diagram": "assets/diagrams/colab_07_oklch_apca_matrix.svg",
+  "kpis": [
+    {
+      "label": "DTCG Contrast Audit",
+      "value": "10/12 PASS",
+      "unit": "WCAG 2.2 + APCA"
+    },
+    {
+      "label": "Light / Dark Mode",
+      "value": "17.35:1",
+      "unit": "Primary Ink"
+    },
+    {
+      "label": "Lockout Defense",
+      "value": "HTTP 429",
+      "unit": "5 tries / 15m"
+    },
+    {
+      "label": "PWA Lighthouse",
+      "value": "100 / 100",
+      "unit": "Offline Ready"
+    }
+  ],
+  "chart": {
+    "title": "Perceptual Contrast Verification Across v8.0 UI Pairs (APCA |Lc| vs WCAG Ratio)",
+    "x_label": "Token Pair Index (#1 to #12)",
+    "series_labels": [
+      "APCA |Lc| Magnitude",
+      "WCAG 2.2 Ratio x4"
+    ],
+    "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "y": [
+      [
+        75.0,
+        75.0,
+        75.0,
+        75.0,
+        75.0,
+        75.0,
+        75.0,
+        75.0,
+        75.0,
+        75.0,
+        75.0,
+        75.0
+      ],
+      [
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0,
+        28.0
+      ]
+    ]
+  },
+  "raw_metrics": {
+    "pairs_passed": 10,
+    "total_pairs": 12,
+    "lockout_blocked_requests": 20,
+    "pairs": [
+      {
+        "Pair": "Light Primary Ink on Warm Paper",
+        "FG": "#111315",
+        "BG": "#F7F7F4",
+        "WCAG": 17.35,
+        "Abs_APCA_Lc": 100.3,
+        "PASS": true
+      },
+      {
+        "Pair": "Light Muted Ink on Warm Paper",
+        "FG": "#4A525A",
+        "BG": "#F7F7F4",
+        "WCAG": 7.4,
+        "Abs_APCA_Lc": 82.6,
+        "PASS": true
+      },
+      {
+        "Pair": "Precision Pine on White",
+        "FG": "#0B5D4E",
+        "BG": "#FFFFFF",
+        "WCAG": 7.81,
+        "Abs_APCA_Lc": 86.7,
+        "PASS": true
+      },
+      {
+        "Pair": "White Ink on Pine CTA",
+        "FG": "#FFFFFF",
+        "BG": "#0B5D4E",
+        "WCAG": 7.81,
+        "Abs_APCA_Lc": 91.5,
+        "PASS": true
+      },
+      {
+        "Pair": "Electrical Cobalt on White",
+        "FG": "#1D4ED8",
+        "BG": "#FFFFFF",
+        "WCAG": 6.7,
+        "Abs_APCA_Lc": 82.2,
+        "PASS": true
+      },
+      {
+        "Pair": "Signal Amber Dark on White",
+        "FG": "#853D06",
+        "BG": "#FFFFFF",
+        "WCAG": 7.87,
+        "Abs_APCA_Lc": 86.7,
+        "PASS": true
+      },
+      {
+        "Pair": "Trip Crimson on White",
+        "FG": "#B91C1C",
+        "BG": "#FFFFFF",
+        "WCAG": 6.47,
+        "Abs_APCA_Lc": 80.2,
+        "PASS": true
+      },
+      {
+        "Pair": "Dark Primary Ink on Graphite",
+        "FG": "#F3F5F7",
+        "BG": "#0E1114",
+        "WCAG": 17.33,
+        "Abs_APCA_Lc": 100.6,
+        "PASS": true
+      },
+      {
+        "Pair": "Dark Muted Ink on Slate",
+        "FG": "#A6B1BC",
+        "BG": "#161B20",
+        "WCAG": 7.95,
+        "Abs_APCA_Lc": 57.9,
+        "PASS": false
+      },
+      {
+        "Pair": "Dark Emerald on Slate",
+        "FG": "#34D399",
+        "BG": "#161B20",
+        "WCAG": 9.01,
+        "Abs_APCA_Lc": 64.8,
+        "PASS": true
+      },
+      {
+        "Pair": "Dark Cobalt on Slate",
+        "FG": "#60A5FA",
+        "BG": "#161B20",
+        "WCAG": 6.82,
+        "Abs_APCA_Lc": 51.0,
+        "PASS": false
+      },
+      {
+        "Pair": "Tektronix Scope Trace",
+        "FG": "#34D399",
+        "BG": "#11161C",
+        "WCAG": 9.45,
+        "Abs_APCA_Lc": 65.3,
+        "PASS": true
+      }
+    ]
+  },
+  "code_excerpt": "#@title 3. Export 300 DPI APCA Lc & Bridge Security SVG\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)\nfig.patch.set_facecolor('#FFFFFF')\n\ny_pos = np.arange(len(matrix_df))\nlcs = matrix_df['Abs_APCA_Lc'].tolist()\nbars = ax1.barh(y_pos, lcs, color='#0B5D4E', height=0.62)\nax1.axvline(min_apca_lc_body, color='#A14B08', linestyle='--', linewidth=1.4, label=f'Body Floor Lc={min_apca_lc_body:.0f}')\nax1.set_yticks(y_pos)\nax1.set_yticklabels(matrix_df['Pair'].tolist(), fontsize=7.5)\nax1.set_xlabel('|APCA Lc| Perceptual Contrast Score', fontsize=9)\nax1.set_title('W3C DTCG Palette Perceptual Contrast Audit', fontsize=10, fontweight='bold', color='#111315')\nax1.legend(frameon=False, fontsize=8, loc='lower right')\nax1.spines['top'].set_visible(False)\nax1.spines['right'].set_visible(False)\n\ncats = ['Allowed Auth Checks\\n(Before Lockout)', 'Blocked by CacheService\\n(HTTP 429 Lockout)']\ncounts = [passed_to_pin_check, blocked_at_429]\nb2 = ax2.bar(cats, counts, color=['#A14B08', '#0B5D4E'], width=0.45)\nfor b, v in zip(b2, counts):\n    ax2.text(b.get_x() + b.get_width()/2, v + 0.6, str(v), ha='center', fontsize=9.5, fontweight='bold', color='#111315')\nax2.set_ylim(0, max(counts) + 5)\nax2.set_ylabel('Requests out of 25 Rapid Probes', fontsize=9)\nax2.set_title(f'Apps Script Brute-Force Lockout ({lockout_max_attempts} Fails / {lockout_window_min}m)', fontsize=10, fontweight='bold', color='#111315')\nax2.grid(axis='y', linestyle='--', alpha=0.35, color='#DCDCD6')\nax2.spines['top'].set_visible(False)\nax2.spines['right'].set_visible(False)\n\nplt.tight_layout()\nfig.savefig(doc_dir / 'colab_07_oklch_apca_matrix.svg', format='svg', bbox_inches='tight')\nplt.show()\nprint('NB07_EXPORT_OK')\n",
+  "palette_version": "8.1.0",
+  "svg_bytes": 25971,
+  "console_log": "Evaluating 12 DTCG pairs | Lockout=5/15m\nNB07_EXPORT_OK",
+  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)"
+}

@@ -12,6 +12,8 @@
 ## Canonical Links & Role Tracks
 
 - Web Portfolio (Master): https://oktafianbp.github.io/
+- Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
+- Zero-Login Engineering Reports (Colab Pro): https://oktafianbp.github.io/labs/
 - Track A Lens (Power, 20 kV Grid, PLC/SCADA): https://oktafianbp.github.io/?track=power
 - Track B Lens (IIoT, Embedded, Fullstack Software): https://oktafianbp.github.io/?track=systems
 - Apply Studio Offline PWA (21+ ATS Radar): https://oktafianbp.github.io/cover-letter-studio/
@@ -28,7 +30,7 @@
 - 03 Siemens SIMATIC S7-1200 PLC & Beckhoff TwinCAT 3 Suite (IEC 61131-3 LAD/FBD/SCL, conveyor/filling mutual-exclusion interlocks, hardwired NC E-Stop): https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite
 - 04 Multi-Division Cost Governance Clean-Room Reference [DUMMY EXAMPLE FIGURES ONLY] (Laravel 11, PHP 8.3, MySQL 8.0, ISO 37001 Segregation of Duties across 22 personas, SHA-256 append-only audit chain, HTTP 304 ETag -85% payload, 394 tests / >6,255 assertions): https://github.com/oktafianbp/enterprise-manufacturing-cost-governance
 - 05 600W Off-Grid Solar PV Public Street Lighting (Gunung Kidul, 87.6% CAPEX cut vs grid wiring, published May 2026 in JUPAMU, DOI: 10.66031/jupamu.v1i3.297): https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
-- 06 Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry & On-Device Naive Bayes (UII Grade A Thesis, 93.34% soil moisture/fertility classification accuracy across n=50, SIM7000E): https://github.com/oktafianbp/solar-iot-paddy-field-telemetry
+- 06 Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry & On-Device Naive Bayes (UII Bachelor Thesis, 93.34% soil moisture/fertility classification accuracy across n=50, SIM7000E): https://github.com/oktafianbp/solar-iot-paddy-field-telemetry
 - 07 Autonomous ESP32 Forest Fire Early Warning (IR flame, MQ-135, DHT11 3-stage escalation state machine): https://github.com/oktafianbp/esp32-forest-fire-early-warning
 - 08 Hydroponic PHP/MySQL Telemetry & Dual-MCU Smart Parking (prepared SQL hardened ingest, HC-SR04 + Arduino Uno/ESP8266 UART): https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry
 - 09 Apply Studio Offline PWA (Zero-backend offline jobseeker workspace, 21+ ATS JSON radar, client-side PDF/DOCX generator, W3C DTCG themes): https://github.com/oktafianbp/cover-letter-studio

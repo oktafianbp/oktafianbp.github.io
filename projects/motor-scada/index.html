@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="theme-color" content="#F7F7F4">
+  <title>15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA | Oktafian Bayu Prakosa, S.T.</title>
+  <meta name="description" content="Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.">
+  <link rel="canonical" href="https://oktafianbp.github.io/projects/motor-scada/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles/fonts.css">
+
+  <meta property="og:title" content="15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA | Oktafian Bayu Prakosa, S.T.">
+  <meta property="og:description" content="Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.">
+  <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://oktafianbp.github.io/projects/motor-scada/">
+  <meta property="og:type" content="article">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA | Oktafian Bayu Prakosa, S.T.">
+  <meta name="twitter:description" content="Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.">
+  <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
+
+  <script src="../../scripts/theme-boot.js"></script>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  
+  <link rel="stylesheet" href="../../styles/monograph.css">
+  
+</head>
+<body data-root="../../">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="../../index.html">
+        <span class="brand-monogram" aria-hidden="true">OBP</span>
+        <span class="brand-name">Oktafian B. Prakosa</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
+        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs</a>
+        <a href="../../index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
+        <a href="../../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN / ID</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" title="Open Quick Jump fuzzy search (Ctrl+K)">
+          <span data-i18n="nav.jump">Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+        <a class="btn btn-primary btn-sm hdr-desktop-only" href="../../index.html#dossier" data-i18n="nav.cv">Resume PDF</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span id="mobile-nav-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
+      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Zero-Login Colab Reports (7)</a>
+      <a href="../../index.html#simulators" class="mobile-nav-link" data-close-drawer>SCADA Instrumentation Workbench</a>
+      <a href="../../index.html#about" class="mobile-nav-link" data-close-drawer>Experience, Leadership &amp; Coursework</a>
+      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
+    </div>
+    <div class="mobile-drawer-utils">
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+    </div>
+  </nav>
+
+  <noscript>
+    <div class="noscript-banner">
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, Colab static reports, and 2-page CV downloads remain accessible below. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+    </div>
+  </noscript>
+
+  <main id="main-content" class="page-frame">
+    
+<article class="case-article" aria-label="15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="../../index.html#work">Work</a>
+    <span aria-hidden="true">/</span>
+    <span>15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA</span>
+  </nav>
+
+  <header class="case-hero">
+    <p class="eyebrow">01 · INDUSTRIAL AUTOMATION &amp; EMBEDDED</p>
+    <h1>15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA</h1>
+    <p class="hero-lead">Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.</p>
+
+    <div class="case-meta-strip">
+      <div class="meta-cell"><span class="meta-label">Organization</span><strong>PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present</strong></div>
+      <div class="meta-cell"><span class="meta-label">Primary Stack</span><strong>ESP32 FreeRTOS · Modbus RTU · IEC 60947-4-1 · Fuji SC-N2</strong></div>
+      <div class="meta-cell"><span class="meta-label">Verified Outcomes</span><strong>&lt; 10 ms SCADA · 180 A DOL Debounce · 300/5 A CT + NVS Latch</strong></div>
+    </div>
+
+    <div class="case-cta-bar">
+      <a class="btn btn-primary btn-sm" href="../../labs/02-iec60947-motor-inrush-ct/">Inspect Colab Report</a>
+      <a class="btn btn-outline btn-sm" href="../../index.html#sim-motor-scada">Test in Live Workbench</a>
+      <a class="text-link" href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>1. Problem Context &amp; Physical / System Constraints</h2>
+    <p>Industrial air compressors rated at 15 kW (25.64 A nominal line current) draw up to 180 A during Direct-On-Line startup transients. Naive overcurrent thresholds or single-loop microcontrollers stalled during Wi-Fi HTTP traffic, creating nuisance trips or delayed shutdowns.</p>
+    <ul class="case-list">
+      <li>Hold deterministic &lt;= 500 ms current and voltage fault scanning while browsers stream live telemetry.</li><li>Ride through 180 A DOL inrush for 7.0 s without masking thermal shutdown at &gt;= 29.49 A sustained overload.</li><li>Maintain galvanic isolation between 380 VAC contactor coils and low-voltage telemetry rails.</li>
+    </ul>
+  </section>
+
+  
+  <section class="case-section">
+    <h2>2. Commissioned Hardware &amp; Field Evidence</h2>
+    <div class="case-gallery-grid">
+      
+      <figure class="media-plate">
+        <div class="media-plate-imgbox">
+          <img src="../../assets/media/motor_rs485.webp" width="269" height="665" fetchpriority="high" decoding="async" alt="MAX485 RS485 and MAX31865 PT100 panel wiring harness">
+        </div>
+        <figcaption>RS-485 &amp; MAX31865 PT100 panel wiring harness</figcaption>
+      </figure>
+      
+      <figure class="media-plate">
+        <div class="media-plate-imgbox">
+          <img src="../../assets/media/motor_shield.webp" width="142" height="205" loading="lazy" decoding="async" alt="ESP32 expansion board header layout for panel integration">
+        </div>
+        <figcaption>ESP32 panel expansion board &amp; terminal headers</figcaption>
+      </figure>
+      
+      <figure class="media-plate">
+        <div class="media-plate-imgbox">
+          <img src="../../assets/media/motor_optocoupler.webp" width="269" height="205" loading="lazy" decoding="async" alt="EL817 5 kV optocoupler relay stage driving contactor">
+        </div>
+        <figcaption>EL817 5 kV optocoupler contactor drive stage</figcaption>
+      </figure>
+      
+    </div>
+  </section>
+  
+
+  <section class="case-section">
+    <h2>3. System Architecture, Trade-Offs &amp; What Broke</h2>
+    <div class="adr-duo-grid">
+      <div class="adr-card-editorial">
+        <span class="item-kicker">ARCHITECTURE DECISION (ADR)</span>
+        <p>Pinned Schneider PM2230 RS-485 polling (Float32 ABCD decode), MAX31865 PT100 filtering, 7.0 s inrush debouncing, and NVS persistent fault latching strictly to FreeRTOS Core 1, passing frames via mutex-guarded queues to Core 0 WebSocket HMI tasks.</p>
+      </div>
+      <div class="adr-card-editorial">
+        <span class="item-kicker">ENGINEERING LESSONS · WHAT BROKE</span>
+        <p>Early single-core prototypes suffered 200-800 ms TCP blocking stalls during concurrent WebSocket refreshes, plus transient PT100 ADC spikes. Isolating networking to Core 0 and adding a 3.0 s anti-glitch filter stage eliminated false alarms cleanly.</p>
+      </div>
+    </div>
+
+    <div class="equation-bar">
+      <span class="item-kicker">CORE ENGINEERING RELATIONSHIP</span>
+      <code>P_3ph = sqrt(3) x V_LL x I_L x cos(phi) = 1.732 x 380 V x 25.64 A x 0.88 = 14.85 kW (IEC Trip &gt;= 29.49 A = 1.15 x I_n)</code>
+    </div>
+
+    <div class="code-panel">
+      <div class="code-panel-head">
+        <span>C++ (FreeRTOS Dual-Core Task Pinning)</span>
+        <span>Verified excerpt from repository</span>
+      </div>
+      <pre class="code-pre"><code><span class="tok-kw">void</span> core1_protection_task(<span class="tok-kw">void</span> *pv) {
+  <span class="tok-kw">const</span> TickType_t period = pdMS_TO_TICKS(<span class="tok-num">500</span>);
+  TickType_t last_wake = xTaskGetTickCount();
+  <span class="tok-kw">for</span> (;;) {
+    pm2230_frame_t frame = read_rs485_modbus(SLAVE_ID, REG_V_RS, WORD_ABCD);
+    <span class="tok-kw">bool</span> inrush_window = (ms_since_start() &lt; 7000UL);
+    <span class="tok-kw">bool</span> overcurrent = (frame.i_avg &gt;= <span class="tok-num">29</span>.49f) &amp;&amp; !inrush_window;
+    <span class="tok-kw">if</span> (overcurrent || frame.v_ll &lt; <span class="tok-num">342</span>.0f || frame.temp_c &gt;= <span class="tok-num">100</span>.0f) {
+      latch_nvs_fault(frame);
+      digitalWrite(PIN_OPTO_CONTACTOR, LOW); <span class="tok-cmt">// Open Fuji SC-N2 coil safely</span>
+    }
+    xQueueOverwrite(telemetry_q, &amp;frame);
+    vTaskDelayUntil(&amp;last_wake, period);
+  }
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2>4. Interactive Schematic &amp; Colab Plots (Pan / Zoom)</h2>
+    <div class="diagrams-stack">
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">Dual-Core FreeRTOS &amp; EMC Opto-Isolation Architecture</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-1">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-1">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-1">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-1" data-panzoom-target>
+            <img src="../../assets/diagrams/architecture_dualcore_emc.svg" width="860" height="230" loading="lazy" decoding="async" alt="Dual-Core ESP32 EMC separated architecture schematic">
+          </div>
+        </div>
+      </div>
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">180 A DOL Inrush Envelope vs 7.0 s Debounce Window</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-2">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-2">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-2">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-2" data-panzoom-target>
+            <img src="../../assets/diagrams/inrush_debounce_curve.svg" width="860" height="250" loading="lazy" decoding="async" alt="180 A DOL inrush vs 7.0 second debounce ride-through curve">
+          </div>
+        </div>
+      </div>
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">Colab Verification: CT 300/5 A vs 50/5 A Saturation Plot</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-3">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-3">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-3">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-3" data-panzoom-target>
+            <img src="../../assets/diagrams/colab_02_motor_ct_coordination.svg" width="800" height="302" loading="lazy" decoding="async" alt="Colab verification chart comparing 300/5 A and 50/5 A CT curves">
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2>5. Verified Outcomes</h2>
+    <ul class="case-list">
+      <li>Validated sub-10 ms Core 0 WebSocket updates alongside 500 ms Core 1 Modbus RTU polling.</li><li>Verified 5-parameter auto-trip envelope: current &gt;= 29.49 A, voltage &lt; 342 V or &gt; 399 V, power &gt;= 16.50 kW, stator PT100 &gt;= 100.0 °C.</li><li>Retained latched fault causes in NVS flash across power cycles until two-step Select-Before-Operate reset.</li>
+    </ul>
+    <div class="case-bottom-nav">
+      <a class="btn btn-outline" href="../../index.html#work">&lt;- Back to All Flagship Works</a>
+      <a class="btn btn-primary" href="../pln-20kv-pdkb-solar/">Next Case Study -&gt;</a>
+    </div>
+  </section>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
+        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
+        <div class="footer-standards mono">ISO 24495-1 · BIPM SI · W3C DTCG v8.1 · WCAG 2.2 AA / APCA Verified</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../labs/">Labs</a> ·
+        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
+        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
+        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
+        <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../data/tokens.json">tokens.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-labelledby="cmd-heading">
+    <h2 id="cmd-heading" class="sr-only">Workspace Quick Jump Fuzzy Search</h2>
+    <div class="cmd-head">
+      <label for="cmd-input" class="sr-only">Fuzzy search case studies, interactive labs, simulators, and CV tracks</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
+      <button type="button" class="hdr-btn" id="cmd-close" aria-label="Close quick jump dialog">Esc</button>
+    </div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available quick jump targets"></ul>
+    <p id="cmd-empty" class="cmd-empty" hidden>No matching command found.</p>
+    <div class="cmd-foot">
+      <span><kbd>Up</kbd>/<kbd>Down</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
+      <span>Powered by Fuse.js (Offline)</span>
+    </div>
+  </dialog>
+
+  <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
+    <div class="modal-bar">
+      <h2 id="adr-heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <button type="button" class="hdr-btn" id="adr-close">Close (Esc)</button>
+    </div>
+    <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
+  </dialog>
+
+  <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../scripts/vendor/fuse.basic.min.js" defer></script>
+  <script src="../../scripts/main.js" defer></script>
+  
+<script src="../../scripts/vendor/panzoom.min.js" defer></script>
+<script src="../../scripts/simulators.js" defer></script>
+
+</body>
+</html>

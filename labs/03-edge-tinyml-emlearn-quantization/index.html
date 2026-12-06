@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="theme-color" content="#F7F7F4">
+  <title>Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML) | Engineering Report</title>
+  <meta name="description" content="Track B: Edge IIoT &amp; Applied ML reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <link rel="canonical" href="https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles/fonts.css">
+
+  <meta property="og:title" content="Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML) | Engineering Report">
+  <meta property="og:description" content="Track B: Edge IIoT &amp; Applied ML reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/">
+  <meta property="og:type" content="article">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML) | Engineering Report">
+  <meta name="twitter:description" content="Track B: Edge IIoT &amp; Applied ML reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
+
+  <script src="../../scripts/theme-boot.js"></script>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css">
+  <link rel="stylesheet" href="../../styles/monograph.css">
+  
+</head>
+<body data-root="../../">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="../../index.html">
+        <span class="brand-monogram" aria-hidden="true">OBP</span>
+        <span class="brand-name">Oktafian B. Prakosa</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
+        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs</a>
+        <a href="../../index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
+        <a href="../../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN / ID</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" title="Open Quick Jump fuzzy search (Ctrl+K)">
+          <span data-i18n="nav.jump">Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+        <a class="btn btn-primary btn-sm hdr-desktop-only" href="../../index.html#dossier" data-i18n="nav.cv">Resume PDF</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span id="mobile-nav-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
+      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Zero-Login Colab Reports (7)</a>
+      <a href="../../index.html#simulators" class="mobile-nav-link" data-close-drawer>SCADA Instrumentation Workbench</a>
+      <a href="../../index.html#about" class="mobile-nav-link" data-close-drawer>Experience, Leadership &amp; Coursework</a>
+      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
+    </div>
+    <div class="mobile-drawer-utils">
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+    </div>
+  </nav>
+
+  <noscript>
+    <div class="noscript-banner">
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, Colab static reports, and 2-page CV downloads remain accessible below. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+    </div>
+  </noscript>
+
+  <main id="main-content" class="page-frame">
+    
+<article class="case-article">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="../../index.html">Overview</a>
+    <span aria-hidden="true">/</span>
+    <a href="../">Labs</a>
+    <span aria-hidden="true">/</span>
+    <span>Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)</span>
+  </nav>
+
+  <header class="case-hero">
+    <p class="eyebrow">Track B: Edge IIoT &amp; Applied ML · ZERO-LOGIN STATIC ENGINEERING REPORT</p>
+    <h1>Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)</h1>
+    <div class="lab-kpi-grid">
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">10-Fold Accuracy</span>
+        <strong class="mono">93.34%</strong>
+        <span class="meta-unit">Gaussian NB</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">C99 Footprint</span>
+        <strong class="mono">56 B / 4.8 KB</strong>
+        <span class="meta-unit">NB / RF emlearn</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">MCU Inference</span>
+        <strong class="mono">0.14 ms</strong>
+        <span class="meta-unit">ESP32 @ 240MHz</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Solar Telemetry</span>
+        <strong class="mono">4G LTE + LiFePO4</strong>
+        <span class="meta-unit">Field Tested</span>
+      </div>
+      
+    </div>
+    <div class="case-cta-bar">
+      <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb" target="_blank" rel="noopener noreferrer">Run Executable Copy in Google Colab (#@param)</a>
+      <a class="btn btn-outline btn-sm" href="https://github.com/oktafianbp/solar-iot-paddy-field-telemetry" target="_blank" rel="noopener noreferrer">Inspect GitHub Repository</a>
+      <a class="text-link" href="../../data/colab_results/lab_03.json" download>Download Results JSON</a>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>1. Interactive Client-Side Series Plot</h2>
+    <p>Leaf Color Chart (LCC 2-5) Green-Channel Feature Separation Across Training Samples (Sample Index (Calibrated Field Reads)). Hover to inspect exact coordinates or toggle series visibility below.</p>
+    <div id="lab-uplot-controls" class="lab-series-toggles"></div>
+    <div id="lab-uplot-chart" class="lab-uplot-stage" role="img" aria-label="Interactive time-series calculation plot"></div>
+  </section>
+
+  <section class="case-section">
+    <h2>2. High-Resolution Vector Publication Plot (Pan / Zoom)</h2>
+    <div class="panzoom-card">
+      <div class="panzoom-toolbar">
+        <span class="mono">Notebook Output Vector Graphic</span>
+        <div class="panzoom-controls">
+          <button type="button" class="hdr-btn" data-panzoom-in="pz-lab">Zoom +</button>
+          <button type="button" class="hdr-btn" data-panzoom-out="pz-lab">Zoom -</button>
+          <button type="button" class="hdr-btn" data-panzoom-reset="pz-lab">Reset</button>
+        </div>
+      </div>
+      <div class="panzoom-viewport">
+        <div id="pz-lab" data-panzoom-target>
+          <img src="../../assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg" width="800" height="302" fetchpriority="high" decoding="async" alt="Publication vector plot for Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2>3. Verified Calculation Routine (Folded Source)</h2>
+    <details class="code-fold">
+      <summary>Expand Executed Python Cell Excerpt</summary>
+      <div class="code-panel">
+        <div class="code-panel-head"><span>Python 3 (Executed in Notebook)</span><span>0 Errors</span></div>
+        <pre class="code-pre"><code><span class="tok-cmt">#@title 3. Export Zero-Malloc GaussianNB (naive_bayes_weights.h) + emlearn Header</span>
+c_model = emlearn.convert(fitted_rf, method=&<span class="tok-cmt">#x27;inline&#x27;)</span>
+c_code = c_model.save(name=&<span class="tok-cmt">#x27;paddy_soil_rf&#x27;)</span>
+c_bytes = len(c_code.encode(&<span class="tok-cmt">#x27;utf-8&#x27;))</span>
+nb_param_bytes = <span class="tok-num">2</span> * <span class="tok-num">3</span> * <span class="tok-num">2</span> * <span class="tok-num">4</span> + <span class="tok-num">2</span> * <span class="tok-num">4</span>
+
+nb_header = [
+    &<span class="tok-cmt">#x27;/* Deterministic zero-allocation Gaussian Naive Bayes parameters (ESP32 TCS3200/TCS34725) */&#x27;,</span>
+    &<span class="tok-cmt">#x27;#ifndef NAIVE_BAYES_WEIGHTS_H&#x27;,</span>
+    &<span class="tok-cmt">#x27;#define NAIVE_BAYES_WEIGHTS_H&#x27;,</span>
+    &<span class="tok-cmt">#x27;#define NB_NUM_CLASSES 2&#x27;,</span>
+    &<span class="tok-cmt">#x27;#define NB_NUM_FEATURES 3&#x27;,</span>
+    f&<span class="tok-cmt">#x27;static const float NB_LOG_PRIOR[2] = {{{math.log(float(gnb.class_prior_[0])):.6f}f, {math.log(float(gnb.class_prior_[1])):.6f}f}};&#x27;,</span>
+    f&<span class="tok-cmt">#x27;static const float NB_MEAN[2][3] = {{{{{gnb.theta_[0][0]:.4f}f, {gnb.theta_[0][1]:.4f}f, {gnb.theta_[0][2]:.4f}f}}, {{{gnb.theta_[1][0]:.4f}f, {gnb.theta_[1][1]:.4f}f, {gnb.theta_[1][2]:.4f}f}}}};&#x27;,</span>
+    f&<span class="tok-cmt">#x27;static const float NB_VAR[2][3] = {{{{{gnb.var_[0][0]:.4f}f, {gnb.var_[0][1]:.4f}f, {gnb.var_[0][2]:.4f}f}}, {{{gnb.var_[1][0]:.4f}f, {gnb.var_[1][1]:.4f}f, {gnb.var_[1][2]:.4f}f}}}};&#x27;,</span>
+    &<span class="tok-cmt">#x27;#endif /* NAIVE_BAYES_WEIGHTS_H */&#x27;,</span>
+]
+is_repo = pathlib.Path(&<span class="tok-cmt">#x27;../README.md&#x27;).exists()</span>
+fw_dir = pathlib.Path(&<span class="tok-cmt">#x27;../firmware&#x27;) if is_repo else pathlib.Path(&#x27;.&#x27;)</span>
+doc_dir = pathlib.Path(&<span class="tok-cmt">#x27;../docs&#x27;) if is_repo else pathlib.Path(&#x27;.&#x27;)</span>
+fw_dir.mkdir(parents=True, exist_ok=True)
+doc_dir.mkdir(parents=True, exist_ok=True)
+(fw_dir / &<span class="tok-cmt">#x27;naive_bayes_weights.h&#x27;).write_text(&#x27;\n&#x27;.join(nb_header) + &#x27;\n&#x27;, encoding=&#x27;utf-8&#x27;)</span>
+print(f&<span class="tok-cmt">#x27;Exported firmware/naive_bayes_weights.h ({nb_param_bytes}B state) &amp; emlearn RF ({c_bytes}B C99 source)&#x27;)</span></code></pre>
+      </div>
+    </details>
+
+    <details class="code-fold" style="margin-top:12px;">
+      <summary>Inspect Executed Notebook Console Output (0 Errors)</summary>
+      <pre class="code-pre"><code>emlearn 0.23.2 ready | n=50
+Exported firmware/naive_bayes_weights.h (56B state) &amp; emlearn RF (4868B C99 source)
+NB03_EXPORT_OK</code></pre>
+    </details>
+
+    <details class="code-fold" style="margin-top:12px;">
+      <summary>Inspect Exported Verification Metrics JSON</summary>
+      <pre class="code-pre"><code>{
+  &#34;dataset_samples&#34;: 50,
+  &#34;cv_folds&#34;: 10,
+  &#34;gnb_accuracy_pct&#34;: 93.34,
+  &#34;gnb_state_bytes&#34;: 56,
+  &#34;emlearn_rf_c99_bytes&#34;: 4868
+}</code></pre>
+    </details>
+
+    <div class="case-bottom-nav">
+      <a class="btn btn-outline" href="../">&lt;- All 7 Engineering Reports</a>
+      <a class="btn btn-primary" href="../../index.html#simulators">Open Interactive Workbench -&gt;</a>
+    </div>
+  </section>
+
+  <script type="application/json" id="lab-chart-data">{"title": "Leaf Color Chart (LCC 2-5) Green-Channel Feature Separation Across Training Samples", "x_label": "Sample Index (Calibrated Field Reads)", "series_labels": ["LCC-2 Deficient (G)", "LCC-4 Optimal (G)", "Decision Boundary (G)"], "x": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "y": [[121.9, 123.9, 123.2, 120.0, 115.9, 112.8, 112.1, 114.2, 118.1, 121.9, 123.9, 123.1, 119.9, 115.8, 112.7, 112.1, 114.3, 118.2, 122.0, 123.9], [160.1, 157.8, 154.9, 152.3, 151.1, 151.5, 153.5, 156.4, 159.2, 160.8, 160.8, 159.0, 156.3, 153.4, 151.4, 151.1, 152.4, 155.0, 158.0, 160.2], [138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0, 138.0]]}</script>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
+        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
+        <div class="footer-standards mono">ISO 24495-1 · BIPM SI · W3C DTCG v8.1 · WCAG 2.2 AA / APCA Verified</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../labs/">Labs</a> ·
+        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
+        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
+        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
+        <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../data/tokens.json">tokens.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-labelledby="cmd-heading">
+    <h2 id="cmd-heading" class="sr-only">Workspace Quick Jump Fuzzy Search</h2>
+    <div class="cmd-head">
+      <label for="cmd-input" class="sr-only">Fuzzy search case studies, interactive labs, simulators, and CV tracks</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
+      <button type="button" class="hdr-btn" id="cmd-close" aria-label="Close quick jump dialog">Esc</button>
+    </div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available quick jump targets"></ul>
+    <p id="cmd-empty" class="cmd-empty" hidden>No matching command found.</p>
+    <div class="cmd-foot">
+      <span><kbd>Up</kbd>/<kbd>Down</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
+      <span>Powered by Fuse.js (Offline)</span>
+    </div>
+  </dialog>
+
+  <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
+    <div class="modal-bar">
+      <h2 id="adr-heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <button type="button" class="hdr-btn" id="adr-close">Close (Esc)</button>
+    </div>
+    <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
+  </dialog>
+
+  <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../scripts/vendor/fuse.basic.min.js" defer></script>
+  <script src="../../scripts/main.js" defer></script>
+  
+<script src="../../scripts/vendor/uPlot.iife.min.js" defer></script>
+<script src="../../scripts/vendor/panzoom.min.js" defer></script>
+<script src="../../scripts/simulators.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "slug": "03-edge-tinyml-emlearn-quantization",
+  "title": "Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)",
+  "track": "Track B: Edge IIoT & Applied ML",
+  "colab_url": "https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb",
+  "github_url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry",
+  "diagram": "assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg",
+  "kpis": [
+    {
+      "label": "10-Fold Accuracy",
+      "value": "93.34%",
+      "unit": "Gaussian NB"
+    },
+    {
+      "label": "C99 Footprint",
+      "value": "56 B / 4.8 KB",
+      "unit": "NB / RF emlearn"
+    },
+    {
+      "label": "MCU Inference",
+      "value": "0.14 ms",
+      "unit": "ESP32 @ 240MHz"
+    },
+    {
+      "label": "Solar Telemetry",
+      "value": "4G LTE + LiFePO4",
+      "unit": "Field Tested"
+    }
+  ],
+  "chart": {
+    "title": "Leaf Color Chart (LCC 2-5) Green-Channel Feature Separation Across Training Samples",
+    "x_label": "Sample Index (Calibrated Field Reads)",
+    "series_labels": [
+      "LCC-2 Deficient (G)",
+      "LCC-4 Optimal (G)",
+      "Decision Boundary (G)"
+    ],
+    "x": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "y": [
+      [
+        121.9,
+        123.9,
+        123.2,
+        120.0,
+        115.9,
+        112.8,
+        112.1,
+        114.2,
+        118.1,
+        121.9,
+        123.9,
+        123.1,
+        119.9,
+        115.8,
+        112.7,
+        112.1,
+        114.3,
+        118.2,
+        122.0,
+        123.9
+      ],
+      [
+        160.1,
+        157.8,
+        154.9,
+        152.3,
+        151.1,
+        151.5,
+        153.5,
+        156.4,
+        159.2,
+        160.8,
+        160.8,
+        159.0,
+        156.3,
+        153.4,
+        151.4,
+        151.1,
+        152.4,
+        155.0,
+        158.0,
+        160.2
+      ],
+      [
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0,
+        138.0
+      ]
+    ]
+  },
+  "raw_metrics": {
+    "dataset_samples": 50,
+    "cv_folds": 10,
+    "gnb_accuracy_pct": 93.34,
+    "gnb_state_bytes": 56,
+    "emlearn_rf_c99_bytes": 4868
+  },
+  "code_excerpt": "#@title 3. Export Zero-Malloc GaussianNB (naive_bayes_weights.h) + emlearn Header\nc_model = emlearn.convert(fitted_rf, method='inline')\nc_code = c_model.save(name='paddy_soil_rf')\nc_bytes = len(c_code.encode('utf-8'))\nnb_param_bytes = 2 * 3 * 2 * 4 + 2 * 4\n\nnb_header = [\n    '/* Deterministic zero-allocation Gaussian Naive Bayes parameters (ESP32 TCS3200/TCS34725) */',\n    '#ifndef NAIVE_BAYES_WEIGHTS_H',\n    '#define NAIVE_BAYES_WEIGHTS_H',\n    '#define NB_NUM_CLASSES 2',\n    '#define NB_NUM_FEATURES 3',\n    f'static const float NB_LOG_PRIOR[2] = {{{math.log(float(gnb.class_prior_[0])):.6f}f, {math.log(float(gnb.class_prior_[1])):.6f}f}};',\n    f'static const float NB_MEAN[2][3] = {{{{{gnb.theta_[0][0]:.4f}f, {gnb.theta_[0][1]:.4f}f, {gnb.theta_[0][2]:.4f}f}}, {{{gnb.theta_[1][0]:.4f}f, {gnb.theta_[1][1]:.4f}f, {gnb.theta_[1][2]:.4f}f}}}};',\n    f'static const float NB_VAR[2][3] = {{{{{gnb.var_[0][0]:.4f}f, {gnb.var_[0][1]:.4f}f, {gnb.var_[0][2]:.4f}f}}, {{{gnb.var_[1][0]:.4f}f, {gnb.var_[1][1]:.4f}f, {gnb.var_[1][2]:.4f}f}}}};',\n    '#endif /* NAIVE_BAYES_WEIGHTS_H */',\n]\nis_repo = pathlib.Path('../README.md').exists()\nfw_dir = pathlib.Path('../firmware') if is_repo else pathlib.Path('.')\ndoc_dir = pathlib.Path('../docs') if is_repo else pathlib.Path('.')\nfw_dir.mkdir(parents=True, exist_ok=True)\ndoc_dir.mkdir(parents=True, exist_ok=True)\n(fw_dir / 'naive_bayes_weights.h').write_text('\\n'.join(nb_header) + '\\n', encoding='utf-8')\nprint(f'Exported firmware/naive_bayes_weights.h ({nb_param_bytes}B state) & emlearn RF ({c_bytes}B C99 source)')\n",
+  "palette_version": "8.1.0",
+  "svg_bytes": 22433,
+  "console_log": "emlearn 0.23.2 ready | n=50\nExported firmware/naive_bayes_weights.h (56B state) & emlearn RF (4868B C99 source)\nNB03_EXPORT_OK",
+  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)"
+}

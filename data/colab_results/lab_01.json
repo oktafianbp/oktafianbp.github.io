@@ -1,0 +1,212 @@
+{
+  "slug": "01-pln-20kv-pdkb-solar-lcoe",
+  "title": "Lab 01: 20 kV Distribution Power Flow, IEEE 1366 PDKB & 600 Wp Solar PV LCOE",
+  "track": "Track A: Power & Utility Engineering",
+  "colab_url": "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb",
+  "github_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
+  "diagram": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
+  "kpis": [
+    {
+      "label": "Live-Line Jobs",
+      "value": "347",
+      "unit": "PDKB Ops"
+    },
+    {
+      "label": "Energy Saved",
+      "value": "18,143.2",
+      "unit": "kWh"
+    },
+    {
+      "label": "Revenue Protected",
+      "value": "Rp 20.57M",
+      "unit": "PLN Tariff"
+    },
+    {
+      "label": "SAIDI / SAIFI Cut",
+      "value": ">55% / 68%",
+      "unit": "IEEE 1366"
+    }
+  ],
+  "chart": {
+    "title": "600 Wp Off-Grid Solar PV Hourly Dispatch vs Battery SOC (%)",
+    "x_label": "Hour of Day (00-23 WIB)",
+    "series_labels": [
+      "Solar Yield (W)",
+      "Load Draw (W)",
+      "LiFePO4 SOC (%)"
+    ],
+    "x": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "y": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        140.0,
+        270.0,
+        382.0,
+        468.0,
+        522.0,
+        540.0,
+        522.0,
+        468.0,
+        382.0,
+        270.0,
+        140.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        150.0,
+        138.0,
+        128.0,
+        122.0,
+        120.0,
+        122.0,
+        128.0,
+        138.0,
+        150.0,
+        164.0,
+        180.0,
+        196.0,
+        210.0,
+        222.0,
+        232.0,
+        238.0,
+        240.0,
+        238.0,
+        232.0,
+        222.0,
+        210.0,
+        196.0,
+        180.0,
+        164.0
+      ],
+      [
+        65.2,
+        62.7,
+        60.3,
+        58.0,
+        55.8,
+        53.6,
+        51.2,
+        51.2,
+        53.5,
+        57.5,
+        62.8,
+        68.9,
+        75.0,
+        80.5,
+        84.9,
+        87.5,
+        88.1,
+        86.3,
+        82.0,
+        77.9,
+        74.0,
+        70.4,
+        67.0,
+        64.0
+      ]
+    ]
+  },
+  "raw_metrics": {
+    "official_signed_pdkb_kwh": 18143.197,
+    "official_revenue_idr": 20566420.53,
+    "pdkb_jobs_total": 347,
+    "customers_peak": 908834,
+    "feeder_current_range_a": "90 - 96 A",
+    "esg_tco2e_avoided": 15.78,
+    "pv_600wp_annual_yield_kwh": 1161.8,
+    "capex_reduction_pct": 87.6,
+    "lcoe_median_idr_kwh": 272.8,
+    "lcoe_p95_idr_kwh": 313.0,
+    "monthly_ledger": [
+      {
+        "month": "Jan 2024",
+        "saidi_without": 25.0,
+        "saidi_with": 13.74,
+        "saifi_without": 1.44,
+        "saifi_with": 0.55,
+        "kwh_preserved": 0.0
+      },
+      {
+        "month": "Feb 2024",
+        "saidi_without": null,
+        "saidi_with": 14.0,
+        "saifi_without": 1.44,
+        "saifi_with": 0.44,
+        "kwh_preserved": 2797.18
+      },
+      {
+        "month": "Mar 2024",
+        "saidi_without": 25.0,
+        "saidi_with": 11.82,
+        "saifi_without": 1.47,
+        "saifi_with": 0.47,
+        "kwh_preserved": 1354.424
+      },
+      {
+        "month": "Apr 2024",
+        "saidi_without": 14.75,
+        "saidi_with": 5.99,
+        "saifi_without": 1.41,
+        "saifi_with": 0.41,
+        "kwh_preserved": 4659.513
+      },
+      {
+        "month": "May 2024",
+        "saidi_without": 20.0,
+        "saidi_with": 9.06,
+        "saifi_without": 1.45,
+        "saifi_with": 0.45,
+        "kwh_preserved": 4004.384
+      },
+      {
+        "month": "Jun 2024",
+        "saidi_without": 14.0,
+        "saidi_with": 5.36,
+        "saifi_without": 1.38,
+        "saifi_with": 0.38,
+        "kwh_preserved": 5417.696
+      }
+    ]
+  },
+  "code_excerpt": "#@title 3. IEEE 1366 PDKB Audit, ESG Scope-2 & pvlib 25k LCOE Export\npdkb_months = ['Jan 2024', 'Feb 2024', 'Mar 2024', 'Apr 2024', 'May 2024', 'Jun 2024']\nsaidi_without = [25.00, None, 25.00, 14.75, 20.00, 14.00]\nsaidi_with = [13.74, 14.00, 11.82, 5.99, 9.06, 5.36]\nsaifi_without = [1.44, 1.44, 1.47, 1.41, 1.45, 1.38]\nsaifi_with = [0.55, 0.44, 0.47, 0.41, 0.45, 0.38]\nenergy_kwh = [0.000, 2797.180, 1354.424, 4659.513, 4004.384, 5417.696]\nofficial_signed_total_kwh = 18143.197\nofficial_revenue_idr = 20566420.53\npdkb_points_total = 347\ncustomers_peak = 908834\nesg_tco2e = round((official_signed_total_kwh / 1000.0) * emission_factor_tco2_per_mwh, 2)\n\nloc = pvlib.location.Location(latitude=-8.148, longitude=110.606, tz='Asia/Jakarta', altitude=120, name='Tepus Gunung Kidul')\ntimes = pd.date_range('2024-06-21', periods=24 * 365, freq='h', tz=loc.tz)\ncs = loc.get_clearsky(times)\nsolpos = loc.get_solarposition(times)\npoa = pvlib.irradiance.get_total_irradiance(\n    surface_tilt=15.0, surface_azimuth=0.0,\n    solar_zenith=solpos['apparent_zenith'], solar_azimuth=solpos['azimuth'],\n    dni=cs['dni'], ghi=cs['ghi'], dhi=cs['dhi']\n)\npr = 0.78\nannual_yield_kwh = float((poa['poa_global'] / 1000.0).sum() * 0.600 * pr)\nsolar_capex_unit = 253000.0\ngrid_capex_unit = 2036000.0\ncapex_reduction_pct = (1.0 - solar_capex_unit / grid_capex_unit) * 100.0\n\nrng = np.random.default_rng(42)\nyears = np.arange(1, 16)\nirr_factor = rng.normal(1.0, 0.06, size=(mc_trials, 1))\ndeg_rate = rng.normal(pv_degradation_pct / 100.0, 0.001, size=(mc_trials, 1))\ndisc_rate = rng.normal(0.08, 0.01, size=(mc_trials, 1))\nannual_e = annual_yield_kwh * irr_factor * ((1.0 - deg_rate) ** years)\npv_energy = (annual_e / ((1.0 + disc_rate) ** years)).sum(axis=1)\ncapex_6_units = solar_capex_unit * 6.0 * rng.uniform(0.95, 1.08, size=mc_trials)\nopex_pv = ((120000.0 * rng.uniform(0.9, 1.2, size=(mc_trials, 1))) / ((1.0 + disc_rate) ** years)).sum(axis=1)\nlcoe_samples_idr = (capex_6_units + opex_pv) / pv_energy\nmed_lcoe = round",
+  "palette_version": "8.1.0",
+  "svg_bytes": 41811,
+  "console_log": "pandapower 3.5.6 | pvlib 0.16.1 | load=4.2 MW | trials=25,000\nnumba cannot be imported and numba functions are disabled.\nProbably the execution is slow.\nPlease install numba to gain a massive speedup.\n(or if you prefer slow execution, set the flag numba=False to avoid this warning!)\nsite-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n  power_station_unit = trafo_df.power_station_unit.fillna(False).values.astype(bool)\nsite-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_optio",
+  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)"
+}

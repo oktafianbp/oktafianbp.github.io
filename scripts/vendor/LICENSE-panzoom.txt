@@ -1,0 +1,22 @@
+MIT License - Panzoom 4.6.0
+Copyright Timmy Willison and other contributors
+https://github.com/timmywil/panzoom
+
+Metadata:
+{
+  "name": "@panzoom/panzoom",
+  "version": "4.6.0",
+  "description": "Pan and zoom elements anywhere using native transformations",
+  "main": "dist/panzoom.js",
+  "module": "dist/panzoom.es.js",
+  "source": "src/panzoom",
+  "types": "dist/src/panzoom.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "npm run clean && rollup --config && npm run minify",
+    "clean": "rm -rf dist/",
+    "demo": "webpack --mode production",
+    "docs": "typedoc --plugin typedoc-plugin-markdown --hideBreadcrumbs --out docs --readme none src/panzoom.ts src/types.ts && node tasks/docs.js",
+    "format": "eslint . --fix && prettier --write \"**/*.tsx\" \"**/*.ts\" \"**/*.js\" \"**/*.json\" \"**/*.md\"",
+    "lint": "concurrently --raw \"eslint .\" \"npm run prettier\" \"npm run typescript\"",
+    "minify":

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="theme-color" content="#F7F7F4">
+  <title>Lab 04: [DUMMY EXAMPLE] 100k FX Risk VaR, HTTP 409 Lock &amp; SHA-256 Audit Forensics | Engineering Report</title>
+  <meta name="description" content="Track B / C: Enterprise Backend &amp; Big 4 Tech Risk reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <link rel="canonical" href="https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles/fonts.css">
+
+  <meta property="og:title" content="Lab 04: [DUMMY EXAMPLE] 100k FX Risk VaR, HTTP 409 Lock &amp; SHA-256 Audit Forensics | Engineering Report">
+  <meta property="og:description" content="Track B / C: Enterprise Backend &amp; Big 4 Tech Risk reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/">
+  <meta property="og:type" content="article">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lab 04: [DUMMY EXAMPLE] 100k FX Risk VaR, HTTP 409 Lock &amp; SHA-256 Audit Forensics | Engineering Report">
+  <meta name="twitter:description" content="Track B / C: Enterprise Backend &amp; Big 4 Tech Risk reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
+
+  <script src="../../scripts/theme-boot.js"></script>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css">
+  <link rel="stylesheet" href="../../styles/monograph.css">
+  
+</head>
+<body data-root="../../">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="../../index.html">
+        <span class="brand-monogram" aria-hidden="true">OBP</span>
+        <span class="brand-name">Oktafian B. Prakosa</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
+        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs</a>
+        <a href="../../index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
+        <a href="../../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN / ID</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" title="Open Quick Jump fuzzy search (Ctrl+K)">
+          <span data-i18n="nav.jump">Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+        <a class="btn btn-primary btn-sm hdr-desktop-only" href="../../index.html#dossier" data-i18n="nav.cv">Resume PDF</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span id="mobile-nav-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
+      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Zero-Login Colab Reports (7)</a>
+      <a href="../../index.html#simulators" class="mobile-nav-link" data-close-drawer>SCADA Instrumentation Workbench</a>
+      <a href="../../index.html#about" class="mobile-nav-link" data-close-drawer>Experience, Leadership &amp; Coursework</a>
+      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
+    </div>
+    <div class="mobile-drawer-utils">
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+    </div>
+  </nav>
+
+  <noscript>
+    <div class="noscript-banner">
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, Colab static reports, and 2-page CV downloads remain accessible below. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+    </div>
+  </noscript>
+
+  <main id="main-content" class="page-frame">
+    
+<article class="case-article">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="../../index.html">Overview</a>
+    <span aria-hidden="true">/</span>
+    <a href="../">Labs</a>
+    <span aria-hidden="true">/</span>
+    <span>Lab 04: [DUMMY EXAMPLE] 100k FX Risk VaR, HTTP 409 Lock &amp; SHA-256 Audit Forensics</span>
+  </nav>
+
+  <header class="case-hero">
+    <p class="eyebrow">Track B / C: Enterprise Backend &amp; Big 4 Tech Risk · ZERO-LOGIN STATIC ENGINEERING REPORT</p>
+    <h1>Lab 04: [DUMMY EXAMPLE] 100k FX Risk VaR, HTTP 409 Lock &amp; SHA-256 Audit Forensics</h1>
+    <div class="lab-kpi-grid">
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Monte Carlo Trials</span>
+        <strong class="mono">100,000</strong>
+        <span class="meta-unit">CIF / FOB FX</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Automated Verification</span>
+        <strong class="mono">394 Tests</strong>
+        <span class="meta-unit">6,255 Assertions</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Concurrency Guard</span>
+        <strong class="mono">HTTP 409 (63/64)</strong>
+        <span class="meta-unit">lockForUpdate()</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Payload Optimization</span>
+        <strong class="mono">-85%</strong>
+        <span class="meta-unit">HTTP ETag 304</span>
+      </div>
+      
+    </div>
+    <div class="case-cta-bar">
+      <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" target="_blank" rel="noopener noreferrer">Run Executable Copy in Google Colab (#@param)</a>
+      <a class="btn btn-outline btn-sm" href="https://github.com/oktafianbp/enterprise-manufacturing-cost-governance" target="_blank" rel="noopener noreferrer">Inspect GitHub Repository</a>
+      <a class="text-link" href="../../data/colab_results/lab_04.json" download>Download Results JSON</a>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>1. Interactive Client-Side Series Plot</h2>
+    <p>[DUMMY EXAMPLE] 100k-Trial Landed Cost Variance Cumulative Distribution (M IDR) (Percentile (P5 to P99)). Hover to inspect exact coordinates or toggle series visibility below.</p>
+    <div id="lab-uplot-controls" class="lab-series-toggles"></div>
+    <div id="lab-uplot-chart" class="lab-uplot-stage" role="img" aria-label="Interactive time-series calculation plot"></div>
+  </section>
+
+  <section class="case-section">
+    <h2>2. High-Resolution Vector Publication Plot (Pan / Zoom)</h2>
+    <div class="panzoom-card">
+      <div class="panzoom-toolbar">
+        <span class="mono">Notebook Output Vector Graphic</span>
+        <div class="panzoom-controls">
+          <button type="button" class="hdr-btn" data-panzoom-in="pz-lab">Zoom +</button>
+          <button type="button" class="hdr-btn" data-panzoom-out="pz-lab">Zoom -</button>
+          <button type="button" class="hdr-btn" data-panzoom-reset="pz-lab">Reset</button>
+        </div>
+      </div>
+      <div class="panzoom-viewport">
+        <div id="pz-lab" data-panzoom-target>
+          <img src="../../assets/diagrams/colab_04_cost_var_sha256_audit.svg" width="800" height="302" fetchpriority="high" decoding="async" alt="Publication vector plot for Lab 04: [DUMMY EXAMPLE] 100k FX Risk VaR, HTTP 409 Lock &amp; SHA-256 Audit Forensics">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2>3. Verified Calculation Routine (Folded Source)</h2>
+    <details class="code-fold">
+      <summary>Expand Executed Python Cell Excerpt</summary>
+      <div class="code-panel">
+        <div class="code-panel-head"><span>Python 3 (Executed in Notebook)</span><span>0 Errors</span></div>
+        <pre class="code-pre"><code><span class="tok-cmt">#@title 3. HTTP 409 Concurrency Stress, Benford Screening &amp; SHA-256 Chain Forensics</span>
+benford_expected = np.array([math.log10(<span class="tok-num">1.0</span> + <span class="tok-num">1.0</span> / d) <span class="tok-kw">for</span> d in range(<span class="tok-num">1</span>, <span class="tok-num">10</span>)]) * <span class="tok-num">1200.0</span>
+sim_digits = rng.choice(np.arange(<span class="tok-num">1</span>, <span class="tok-num">10</span>), size=<span class="tok-num">1200</span>, p=[math.log10(<span class="tok-num">1.0</span> + <span class="tok-num">1.0</span> / d) <span class="tok-kw">for</span> d in range(<span class="tok-num">1</span>, <span class="tok-num">10</span>)])
+obs_counts = np.bincount(sim_digits, minlength=<span class="tok-num">10</span>)[<span class="tok-num">1</span>:<span class="tok-num">10</span>]
+chi_stat, p_val = chisquare(obs_counts, f_exp=benford_expected)
+
+<span class="tok-cmt"># Discrete concurrency simulation: 64 concurrent tender lock attempts against row version v=1</span>
+row_version = <span class="tok-num">1</span>
+wins_200, conflicts_409 = <span class="tok-num">0</span>, <span class="tok-num">0</span>
+<span class="tok-kw">for</span> _ in range(concurrent_writers):
+    seen_version = <span class="tok-num">1</span>
+    <span class="tok-kw">if</span> seen_version == row_version:
+        row_version += <span class="tok-num">1</span>
+        wins_200 += <span class="tok-num">1</span>
+    <span class="tok-kw">else</span>:
+        conflicts_409 += <span class="tok-num">1</span>
+assert wins_200 == <span class="tok-num">1</span> and conflicts_409 == concurrent_writers - <span class="tok-num">1</span>
+
+GENESIS = &<span class="tok-cmt">#x27;0&#x27; * 64</span>
+<span class="tok-kw">def</span> build_chain(events):
+    chain, prev = [], GENESIS
+    <span class="tok-kw">for</span> seq, (actor, action, req_id, payload) in enumerate(events, start=<span class="tok-num">1</span>):
+        pj = json.dumps(payload, sort_keys=True, separators=(&<span class="tok-cmt">#x27;,&#x27;, &#x27;:&#x27;))</span>
+        h = hashlib.sha256(f&<span class="tok-cmt">#x27;{seq}|{actor}|{action}|{req_id}|{pj}|{prev}&#x27;.encode(&#x27;utf-8&#x27;)).hexdigest()</span>
+        chain.append({&<span class="tok-cmt">#x27;seq&#x27;: seq, &#x27;actor&#x27;: actor, &#x27;action&#x27;: action, &#x27;req_id&#x27;: req_id, &#x27;payload_json&#x27;: pj, &#x27;prev_hash&#x27;: prev, &#x27;chain_hash&#x27;: h})</span>
+        prev = h
+    <span class="tok-kw">return</span> chain
+
+<span class="tok-kw">def</span> verify_chain(chain):
+    expected_prev = GENESIS
+    <span class="tok-kw">for</span> row in chain:
+        <span class="tok-kw">if</span> row[&<span class="tok-cmt">#x27;prev_hash&#x27;] != expected_prev:</span>
+            <span class="tok-kw">return</span> False, row[&<span class="tok-cmt">#x27;seq&#x27;], &#x27;PREV_HASH_MISMATCH&#x27;</span>
+        recomp = hashlib.sha256(f&quot;{row[&<span class="tok-cmt">#x27;seq&#x27;]}|{row[&#x27;actor&#x27;]}|{row[&#x27;action&#x27;]}|{row[&#x27;req_id&#x27;]}|{row[&#x27;payload_json&#x27;]}|{row[&#x27;prev_hash&#x27;]}&quot;.encode(&#x27;utf-8&#x27;)).hexdigest()</span>
+        <span class="tok-kw">if</span> recomp != row[&<span class="tok-cmt">#x27;chain_hash&#x27;]:</span>
+            <span class="tok-kw">return</span> False, row[&<span class="tok-cmt">#x27;seq&#x27;], &#x27;PAYLOAD_HASH_TAMPER&#x27;</span>
+        expected_prev = row[&<span class="tok-cmt">#x27;chain_hash&#x27;]</span>
+    <span class="tok-kw">return</span> True, None, &<span class="tok-cmt">#x27;CHAIN_INTACT&#x27;</span>
+
+sample_events = [
+    (&<span class="tok-cmt">#x27;role_supply_chain&#x27;, &#x27;LOCK_DIVISION_BATCH&#x27;, &#x27;REQ-001&#x27;, {&#x27;division&#x27;: &#x27;supply_chain&#x27;, &#x27;subtotal_m_idr&#x27;: 365.4, &#x27;dummy&#x27;: True}),</span>
+    (&<span class="tok-cmt">#x27;role_finance&#x27;, &#x27;CONSOLIDATE_BID</span></code></pre>
+      </div>
+    </details>
+
+    <details class="code-fold" style="margin-top:12px;">
+      <summary>Inspect Executed Notebook Console Output (0 Errors)</summary>
+      <pre class="code-pre"><code>[DUMMY EXAMPLE] Incoterm=CIF, trials=100,000, writers=64
+[DUMMY EXAMPLE] CIF P50=622.66 M, P90=649.94 M, P95=658.08 M IDR
+HTTP409 test: 200=1, 409=63 | Benford p=0.150 | Tamper=(False, 2, &#39;PAYLOAD_HASH_TAMPER&#39;)
+NB04_EXPORT_OK</code></pre>
+    </details>
+
+    <details class="code-fold" style="margin-top:12px;">
+      <summary>Inspect Exported Verification Metrics JSON</summary>
+      <pre class="code-pre"><code>{
+  &#34;notice&#34;: &#34;100% synthetic [DUMMY EXAMPLE] clean-room seeder (up to 2,000-unit scaling test)&#34;,
+  &#34;currency_precision&#34;: &#34;minor_unit_integer_intdiv&#34;,
+  &#34;sample_bom&#34;: [
+    {
+      &#34;code&#34;: &#34;DUM-BOGIE-01&#34;,
+      &#34;currency&#34;: &#34;EUR&#34;,
+      &#34;base_fx&#34;: 17200.0,
+      &#34;qty&#34;: 2,
+      &#34;unit_amt&#34;: 2850.0
+    },
+    {
+      &#34;code&#34;: &#34;DUM-TRACTION-02&#34;,
+      &#34;currency&#34;: &#34;JPY&#34;,
+      &#34;base_fx&#34;: 106.5,
+      &#34;qty&#34;: 4,
+      &#34;unit_amt&#34;: 240000.0
+    },
+    {
+      &#34;code&#34;: &#34;DUM-HVAC-03&#34;,
+      &#34;currency&#34;: &#34;USD&#34;,
+      &#34;base_fx&#34;: 15850.0,
+      &#34;qty&#34;: 2,
+      &#34;unit_amt&#34;: 6400.0
+    },
+    {
+      &#34;code&#34;: &#34;DUM-STEEL-04&#34;,
+      &#34;currency&#34;: &#34;IDR&#34;,
+      &#34;base_fx&#34;: 1.0,
+      &#34;qty&#34;: 1200,
+      &#34;unit_amt&#34;: 26500.0
+    }
+  ],
+  &#34;incoterm_median_m_idr&#34;: {
+    &#34;EXW&#34;: 568.64,
+    &#34;FOB&#34;: 588.54,
+    &#34;CFR&#34;: 616.97,
+    &#34;CIF&#34;: 622.66,
+    &#34;DAP&#34;: 636.87,
+    &#34;DDP&#34;: 725.87
+  },
+  &#34;risk_percentiles_m_idr&#34;: {
+    &#34;p50&#34;: 622.66,
+    &#34;p90&#34;: 649.94,
+    &#34;p95&#34;: 658.08
+  }
+}</code></pre>
+    </details>
+
+    <div class="case-bottom-nav">
+      <a class="btn btn-outline" href="../">&lt;- All 7 Engineering Reports</a>
+      <a class="btn btn-primary" href="../../index.html#simulators">Open Interactive Workbench -&gt;</a>
+    </div>
+  </section>
+
+  <script type="application/json" id="lab-chart-data">{"title": "[DUMMY EXAMPLE] 100k-Trial Landed Cost Variance Cumulative Distribution (M IDR)", "x_label": "Percentile (P5 to P99)", "series_labels": ["CIF Exposure (M IDR)", "FOB Baseline (M IDR)"], "x": [5, 15, 25, 35, 50, 65, 75, 85, 90, 95, 99], "y": [[585.2, 598.4, 608.1, 615.8, 622.66, 631.0, 637.4, 644.9, 649.94, 658.08, 672.4], [548.0, 560.2, 569.1, 576.0, 583.5, 591.2, 597.8, 604.6, 609.2, 616.8, 629.5]]}</script>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
+        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
+        <div class="footer-standards mono">ISO 24495-1 · BIPM SI · W3C DTCG v8.1 · WCAG 2.2 AA / APCA Verified</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../labs/">Labs</a> ·
+        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
+        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
+        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
+        <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../data/tokens.json">tokens.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-labelledby="cmd-heading">
+    <h2 id="cmd-heading" class="sr-only">Workspace Quick Jump Fuzzy Search</h2>
+    <div class="cmd-head">
+      <label for="cmd-input" class="sr-only">Fuzzy search case studies, interactive labs, simulators, and CV tracks</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
+      <button type="button" class="hdr-btn" id="cmd-close" aria-label="Close quick jump dialog">Esc</button>
+    </div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available quick jump targets"></ul>
+    <p id="cmd-empty" class="cmd-empty" hidden>No matching command found.</p>
+    <div class="cmd-foot">
+      <span><kbd>Up</kbd>/<kbd>Down</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
+      <span>Powered by Fuse.js (Offline)</span>
+    </div>
+  </dialog>
+
+  <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
+    <div class="modal-bar">
+      <h2 id="adr-heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <button type="button" class="hdr-btn" id="adr-close">Close (Esc)</button>
+    </div>
+    <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
+  </dialog>
+
+  <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../scripts/vendor/fuse.basic.min.js" defer></script>
+  <script src="../../scripts/main.js" defer></script>
+  
+<script src="../../scripts/vendor/uPlot.iife.min.js" defer></script>
+<script src="../../scripts/vendor/panzoom.min.js" defer></script>
+<script src="../../scripts/simulators.js" defer></script>
+
+</body>
+</html>

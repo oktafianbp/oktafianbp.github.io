@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="theme-color" content="#F7F7F4">
+  <title>Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT | Oktafian Bayu Prakosa, S.T.</title>
+  <meta name="description" content="Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 &amp; Beckhoff TwinCAT 3) with zero safety violations over 10,000 fuzzer scans, paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor fire escalation nodes.">
+  <link rel="canonical" href="https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles/fonts.css">
+
+  <meta property="og:title" content="Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT | Oktafian Bayu Prakosa, S.T.">
+  <meta property="og:description" content="Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 &amp; Beckhoff TwinCAT 3) with zero safety violations over 10,000 fuzzer scans, paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor fire escalation nodes.">
+  <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/">
+  <meta property="og:type" content="article">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT | Oktafian Bayu Prakosa, S.T.">
+  <meta name="twitter:description" content="Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 &amp; Beckhoff TwinCAT 3) with zero safety violations over 10,000 fuzzer scans, paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor fire escalation nodes.">
+  <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
+
+  <script src="../../scripts/theme-boot.js"></script>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  
+  <link rel="stylesheet" href="../../styles/monograph.css">
+  
+</head>
+<body data-root="../../">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="../../index.html">
+        <span class="brand-monogram" aria-hidden="true">OBP</span>
+        <span class="brand-name">Oktafian B. Prakosa</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
+        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs</a>
+        <a href="../../index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
+        <a href="../../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN / ID</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" title="Open Quick Jump fuzzy search (Ctrl+K)">
+          <span data-i18n="nav.jump">Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+        <a class="btn btn-primary btn-sm hdr-desktop-only" href="../../index.html#dossier" data-i18n="nav.cv">Resume PDF</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span id="mobile-nav-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
+      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Zero-Login Colab Reports (7)</a>
+      <a href="../../index.html#simulators" class="mobile-nav-link" data-close-drawer>SCADA Instrumentation Workbench</a>
+      <a href="../../index.html#about" class="mobile-nav-link" data-close-drawer>Experience, Leadership &amp; Coursework</a>
+      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
+    </div>
+    <div class="mobile-drawer-utils">
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+    </div>
+  </nav>
+
+  <noscript>
+    <div class="noscript-banner">
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, Colab static reports, and 2-page CV downloads remain accessible below. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+    </div>
+  </noscript>
+
+  <main id="main-content" class="page-frame">
+    
+<article class="case-article" aria-label="Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="../../index.html#work">Work</a>
+    <span aria-hidden="true">/</span>
+    <span>Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT</span>
+  </nav>
+
+  <header class="case-hero">
+    <p class="eyebrow">04 · PLC AUTOMATION &amp; EDGE IIOT SUITE</p>
+    <h1>Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT</h1>
+    <p class="hero-lead">Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 &amp; Beckhoff TwinCAT 3) with zero safety violations over 10,000 fuzzer scans, paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor fire escalation nodes.</p>
+
+    <div class="case-meta-strip">
+      <div class="meta-cell"><span class="meta-label">Organization</span><strong>UII Automation &amp; Embedded Systems Labs · 2024 - 2025</strong></div>
+      <div class="meta-cell"><span class="meta-label">Primary Stack</span><strong>Siemens S7-1200 / TwinCAT 3 · LAD / FBD / SCL · SIM7000E 4G LTE · emlearn TinyML</strong></div>
+      <div class="meta-cell"><span class="meta-label">Verified Outcomes</span><strong>10 IEC 61131-3 Modules · 93.34% Soil Edge ML · 0 Fuzzer Violations</strong></div>
+    </div>
+
+    <div class="case-cta-bar">
+      <a class="btn btn-primary btn-sm" href="../../labs/06-plc-s7-1200-scan-interlock/">Inspect Colab Report</a>
+      <a class="btn btn-outline btn-sm" href="../../index.html#sim-plc-s7">Test in Live Workbench</a>
+      <a class="text-link" href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>1. Problem Context &amp; Physical / System Constraints</h2>
+    <p>Automated bottling lines require strict conveyor-vs-valve mutual exclusion gated by hardwired NC Emergency Stops, while remote agricultural and forestry IIoT nodes must infer states locally on strict solar battery budgets during cellular dropouts.</p>
+    <ul class="case-list">
+      <li>Guarantee conveyor %Q0.0 never advances while filling solenoid %Q0.1 is energized, with hardwired NC E-Stop %I0.1 override.</li><li>Execute optical soil fertility inference inside MCU memory (&lt; 5 KB) under an 18 Wh daily solar battery budget.</li><li>Suppress single-sensor false fire alerts caused by ambient dust or transient humidity spikes.</li>
+    </ul>
+  </section>
+
+  
+  <section class="case-section">
+    <h2>2. Commissioned Hardware &amp; Field Evidence</h2>
+    <div class="case-gallery-grid">
+      
+      <figure class="media-plate">
+        <div class="media-plate-imgbox">
+          <img src="../../assets/media/paddy_field.webp" width="911" height="1094" fetchpriority="high" decoding="async" alt="Field deployed solar LTE telemetry pole in paddy field">
+        </div>
+        <figcaption>Solar 4G LTE paddy field station deployed for UII thesis validation</figcaption>
+      </figure>
+      
+      <figure class="media-plate">
+        <div class="media-plate-imgbox">
+          <img src="../../assets/media/paddy_wiring.webp" width="718" height="899" loading="lazy" decoding="async" alt="Full solar battery SIM7000E and sensor wiring schematic">
+        </div>
+        <figcaption>Solar LiFePO4 MPPT, SIM7000E &amp; soil/RGB wiring schematic</figcaption>
+      </figure>
+      
+      <figure class="media-plate">
+        <div class="media-plate-imgbox">
+          <img src="../../assets/media/paddy_3d_cad.webp" width="775" height="689" loading="lazy" decoding="async" alt="Blender 3D structural enclosure and 2.2 m pole CAD model">
+        </div>
+        <figcaption>Weatherproof 2.2 m pole &amp; IP-enclosure 3D CAD assembly</figcaption>
+      </figure>
+      
+      <figure class="media-plate">
+        <div class="media-plate-imgbox">
+          <img src="../../assets/media/fire_hardware.webp" width="619" height="1100" loading="lazy" decoding="async" alt="Assembled ESP32 forest fire early warning perfboard enclosure">
+        </div>
+        <figcaption>Assembled ESP32 multi-sensor fire node (DHT11 + MQ-135 + IR)</figcaption>
+      </figure>
+      
+      <figure class="media-plate">
+        <div class="media-plate-imgbox">
+          <img src="../../assets/media/fire_schematic.webp" width="972" height="730" loading="lazy" decoding="async" alt="ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic">
+        </div>
+        <figcaption>Multi-sensor ESP32 pin allocation &amp; OLED telemetry schematic</figcaption>
+      </figure>
+      
+    </div>
+  </section>
+  
+
+  <section class="case-section">
+    <h2>3. System Architecture, Trade-Offs &amp; What Broke</h2>
+    <div class="adr-duo-grid">
+      <div class="adr-card-editorial">
+        <span class="item-kicker">ARCHITECTURE DECISION (ADR)</span>
+        <p>Coded rung-0 NC E-Stop interlocks in Siemens S7-1200 LAD/SCL + TwinCAT 3 ST tested across 10,000 invariant fuzzer cycles, alongside compiled Gaussian Naive Bayes weights (56 B SRAM) and 3-sensor ROC fusion.</p>
+      </div>
+      <div class="adr-card-editorial">
+        <span class="item-kicker">ENGINEERING LESSONS · WHAT BROKE</span>
+        <p>Streaming raw optical waveforms over SIM7000E drained small LiFePO4 batteries rapidly during rural weak-signal retries. Compiling Naive Bayes weights directly into a zero-malloc C99 header cut active cellular TX duration dramatically while keeping offline classification alive.</p>
+      </div>
+    </div>
+
+    <div class="equation-bar">
+      <span class="item-kicker">CORE ENGINEERING RELATIONSHIP</span>
+      <code>P(Class | R,G,B) ~ P(Class) * prod_c N(x_c ; mu_c, sigma_c^2) | %Q0.1_Fill := %I0.2_Bottle AND NOT %Q0.0_Conv AND %I0.1_NC_EStop</code>
+    </div>
+
+    <div class="code-panel">
+      <div class="code-panel-head">
+        <span>IEC 61131-3 SCL (Mutual Exclusion Interlock)</span>
+        <span>Verified excerpt from repository</span>
+      </div>
+      <pre class="code-pre"><code><span class="tok-cmt">// Network 1: Hardwired NC E-Stop &amp; Mutual Exclusion Safety Interlock</span>
+<span class="tok-kw">IF</span> <span class="tok-kw">NOT</span> <span class="tok-cmt">#I0_1_NC_EStop THEN</span>
+  <span class="tok-cmt">#Q0_0_Conveyor := FALSE;</span>
+  <span class="tok-cmt">#Q0_1_FillValve := FALSE;</span>
+  <span class="tok-cmt">#Q0_5_Alarm := TRUE;</span>
+ELSE
+  <span class="tok-cmt">#FillTimer(IN := #I0_2_BottleAtStation AND NOT #Q0_0_Conveyor, PT := T#5S);</span>
+  <span class="tok-cmt">#Q0_1_FillValve := #FillTimer.IN AND NOT #FillTimer.Q;</span>
+  <span class="tok-cmt">#Q0_0_Conveyor := #RunLatch AND NOT #Q0_1_FillValve;</span>
+<span class="tok-kw">END_IF</span>;</code></pre>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2>4. Interactive Schematic &amp; Colab Plots (Pan / Zoom)</h2>
+    <div class="diagrams-stack">
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">S7-1200 Conveyor vs Fill Valve Mutual-Exclusion Timing</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-1">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-1">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-1">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-1" data-panzoom-target>
+            <img src="../../assets/diagrams/milk_filling_timing_diagram.svg" width="820" height="225" loading="lazy" decoding="async" alt="Siemens S7-1200 milk-filling timing diagram">
+          </div>
+        </div>
+      </div>
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">Colab Verification: 10k-Scan Safety Fuzzer Trace</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-2">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-2">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-2">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-2" data-panzoom-target>
+            <img src="../../assets/diagrams/colab_06_plc_scan_cycle_timing.svg" width="802" height="309" loading="lazy" decoding="async" alt="Colab scan cycle timing trace and interlock plot">
+          </div>
+        </div>
+      </div>
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">Colab Edge ML: Gaussian NB (56 B) vs emlearn RF C99</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-3">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-3">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-3">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-3" data-panzoom-target>
+            <img src="../../assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg" width="751" height="302" loading="lazy" decoding="async" alt="Colab benchmark comparing Gaussian NB vs emlearn TinyML">
+          </div>
+        </div>
+      </div>
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">3-Stage IR Flame + MQ-135 + DHT11 Escalation State Machine</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-4">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-4">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-4">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-4" data-panzoom-target>
+            <img src="../../assets/diagrams/3stage_escalation_matrix.svg" width="820" height="190" loading="lazy" decoding="async" alt="3-stage escalation alarm state machine">
+          </div>
+        </div>
+      </div>
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">Colab Verification: 50k-Frame Fire Fusion ROC Curve</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-5">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-5">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-5">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-5" data-panzoom-target>
+            <img src="../../assets/diagrams/colab_05_fire_fusion_roc.svg" width="800" height="302" loading="lazy" decoding="async" alt="Colab multi-sensor fire fusion ROC plot">
+          </div>
+        </div>
+      </div>
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">Hardened PHP/MySQL Hydroponic Telemetry Architecture</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-6">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-6">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-6">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-6" data-panzoom-target>
+            <img src="../../assets/diagrams/system_architecture.svg" width="800" height="180" loading="lazy" decoding="async" alt="ESP32 hydroponic hardened PHP/MySQL architecture">
+          </div>
+        </div>
+      </div>
+      
+      <div class="panzoom-card">
+        <div class="panzoom-toolbar">
+          <span class="mono">Arduino Uno + ESP8266 UART Dual-MCU Smart Parking Node</span>
+          <div class="panzoom-controls">
+            <button type="button" class="hdr-btn" data-panzoom-in="pz-7">Zoom +</button>
+            <button type="button" class="hdr-btn" data-panzoom-out="pz-7">Zoom -</button>
+            <button type="button" class="hdr-btn" data-panzoom-reset="pz-7">Reset</button>
+          </div>
+        </div>
+        <div class="panzoom-viewport">
+          <div id="pz-7" data-panzoom-target>
+            <img src="../../assets/diagrams/dual_controller_architecture.svg" width="800" height="180" loading="lazy" decoding="async" alt="Dual-controller Arduino Uno and ESP8266 UART parking architecture">
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2>5. Verified Outcomes</h2>
+    <ul class="case-list">
+      <li>Completed 10,000-cycle PLC safety property fuzzing with 0 mutual-exclusion or E-Stop violations.</li><li>Defended UII Solar 4G LTE Bachelor Thesis (DSpace 58423) at 93.34% field moisture accuracy and zero hardware budget variance (Rp 2,302,000).</li><li>Delivered 3-sensor ESP32 fire early warning unit (DHT11 + MQ-135 + IR flame) at 97.8% fusion sensitivity.</li>
+    </ul>
+    <div class="case-bottom-nav">
+      <a class="btn btn-outline" href="../../index.html#work">&lt;- Back to All Flagship Works</a>
+      <a class="btn btn-primary" href="../motor-scada/">Next Case Study -&gt;</a>
+    </div>
+  </section>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
+        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
+        <div class="footer-standards mono">ISO 24495-1 · BIPM SI · W3C DTCG v8.1 · WCAG 2.2 AA / APCA Verified</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../labs/">Labs</a> ·
+        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
+        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
+        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
+        <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../data/tokens.json">tokens.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-labelledby="cmd-heading">
+    <h2 id="cmd-heading" class="sr-only">Workspace Quick Jump Fuzzy Search</h2>
+    <div class="cmd-head">
+      <label for="cmd-input" class="sr-only">Fuzzy search case studies, interactive labs, simulators, and CV tracks</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
+      <button type="button" class="hdr-btn" id="cmd-close" aria-label="Close quick jump dialog">Esc</button>
+    </div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available quick jump targets"></ul>
+    <p id="cmd-empty" class="cmd-empty" hidden>No matching command found.</p>
+    <div class="cmd-foot">
+      <span><kbd>Up</kbd>/<kbd>Down</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
+      <span>Powered by Fuse.js (Offline)</span>
+    </div>
+  </dialog>
+
+  <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
+    <div class="modal-bar">
+      <h2 id="adr-heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <button type="button" class="hdr-btn" id="adr-close">Close (Esc)</button>
+    </div>
+    <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
+  </dialog>
+
+  <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../scripts/vendor/fuse.basic.min.js" defer></script>
+  <script src="../../scripts/main.js" defer></script>
+  
+<script src="../../scripts/vendor/panzoom.min.js" defer></script>
+<script src="../../scripts/simulators.js" defer></script>
+
+</body>
+</html>

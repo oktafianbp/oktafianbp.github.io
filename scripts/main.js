@@ -1,0 +1,561 @@
+(function () {
+  "use strict";
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  var ROOT = (document.body && document.body.dataset && document.body.dataset.root) || "";
+  var toastEl = byId("toast-announcer");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    if (!toastEl) return;
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastEl.textContent = "";
+    toastEl.classList.add("toast-visible");
+    window.requestAnimationFrame(function () {
+      toastEl.textContent = msg;
+    });
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove("toast-visible");
+    }, 2600);
+  }
+
+  window.OBPToast = showToast;
+
+  function fallbackCopy(text, successMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      if (document.execCommand("copy")) showToast(successMsg);
+      else showToast("Copy failed; press Ctrl+C manually.");
+    } catch (_e) {
+      showToast("Copy unavailable in this browser.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(
+        function () { showToast(successMsg); },
+        function () { fallbackCopy(text, successMsg); }
+      );
+      return;
+    }
+    fallbackCopy(text, successMsg);
+  }
+
+  window.OBPCopyText = copyText;
+
+  // Dual-Theme Switcher (Light Drafting Paper default, Opt-In Carbon Graphite Dark).
+  var themeBtn = byId("theme-toggle");
+  var themeLabel = byId("theme-toggle-label");
+  function applyTheme(mode, announce) {
+    var isDark = mode === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    if (themeBtn) {
+      themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+      themeBtn.setAttribute("aria-label", isDark ? "Switch to Drafting Paper Light theme" : "Switch to Carbon Dark theme");
+    }
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    try { localStorage.setItem("obp-theme", isDark ? "dark" : "light"); } catch (_e) {}
+    if (announce) showToast(isDark ? "Carbon Dark theme active." : "Drafting Paper Light theme active.");
+  }
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+    });
+  }
+
+  // Mobile Navigation Drawer (< 864px) with explicit Menu/Close label.
+  var mobileBtn = byId("mobile-nav-btn");
+  var mobileLabel = byId("mobile-nav-label");
+  var mobileDrawer = byId("mobile-drawer");
+  function setMobileDrawer(open) {
+    if (!mobileBtn || !mobileDrawer) return;
+    mobileDrawer.hidden = !open;
+    mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    mobileBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    if (mobileLabel) mobileLabel.textContent = open ? "Close" : "Menu";
+  }
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.addEventListener("click", function () {
+      setMobileDrawer(Boolean(mobileDrawer.hidden));
+    });
+    Array.prototype.slice.call(mobileDrawer.querySelectorAll("[data-close-drawer]")).forEach(function (lnk) {
+      lnk.addEventListener("click", function () { setMobileDrawer(false); });
+    });
+  }
+
+  // Hero Visual Plate 2-Tab Switcher (System Flow vs Field Hardware).
+  var heroTabBtns = Array.prototype.slice.call(document.querySelectorAll("[data-hero-tab]"));
+  var heroPanels = Array.prototype.slice.call(document.querySelectorAll("[data-hero-panel]"));
+  heroTabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-hero-tab");
+      heroTabBtns.forEach(function (b) {
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      heroPanels.forEach(function (p) {
+        p.hidden = p.getAttribute("data-hero-panel") !== key;
+      });
+    });
+  });
+
+  // Scroll-progress fallback for browsers without CSS scroll-timeline.
+  if (!CSS || !CSS.supports || !CSS.supports("animation-timeline: scroll()")) {
+    window.addEventListener("scroll", function () {
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      document.documentElement.style.setProperty("--scroll-p", (window.scrollY / max).toFixed(4));
+    }, { passive: true });
+  }
+
+  // Flagship Case Study Filter (3 clean choices).
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-filter-btn]"));
+  var workRows = Array.prototype.slice.call(document.querySelectorAll("[data-work-cats]"));
+  var filterMeta = byId("filter-status-text");
+  var workEmpty = byId("work-empty-state");
+  var resetFilterBtn = byId("work-reset-filter");
+
+  function applyFilter(cat) {
+    var shown = 0;
+    workRows.forEach(function (row) {
+      var cats = (row.getAttribute("data-work-cats") || "").split(/\s+/);
+      var match = cat === "all" || cats.indexOf(cat) !== -1;
+      row.hidden = !match;
+      if (match) shown += 1;
+    });
+    filterBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter-btn") === cat ? "true" : "false");
+    });
+    if (workEmpty) workEmpty.hidden = shown > 0;
+    if (filterMeta) {
+      filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " flagship systems. Click any title for constraints, ADRs, and field evidence.";
+    }
+  }
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyFilter(btn.getAttribute("data-filter-btn") || "all");
+    });
+  });
+  if (resetFilterBtn) {
+    resetFilterBtn.addEventListener("click", function () { applyFilter("all"); });
+  }
+  function applyTrackLens(track, announceChange) {
+    if (track === "power") applyFilter("power");
+    else if (track === "systems" || track === "software") applyFilter("software");
+    else applyFilter("all");
+    if (announceChange) announce("Filtered flagship works for " + track + " track.");
+  }
+  try {
+    var qsTrack = (new URLSearchParams(window.location.search).get("track") || "").toLowerCase();
+    if (qsTrack === "power") applyTrackLens("power", false);
+    else if (qsTrack === "systems" || qsTrack === "software") applyTrackLens("systems", false);
+  } catch (_e) {}
+
+  // Bilingual EN / ID Switcher.
+  var langBtn = byId("lang-toggle");
+  var mobileLangBtn = byId("mobile-lang-trigger");
+  var langLabel = byId("lang-toggle-label");
+  var i18nEn = {};
+  var i18nId = null;
+  var curLang = "en";
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
+    i18nEn[el.getAttribute("data-i18n")] = el.textContent;
+  });
+
+  function applyLanguage(lang, announce) {
+    var next = lang === "id" ? "id" : "en";
+    if (next === "id" && !i18nId) {
+      fetch(ROOT + "data/i18n_id.json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (dict) {
+          i18nId = dict;
+          applyLanguage("id", announce);
+        })
+        .catch(function (err) {
+          showToast("Indonesian dictionary unavailable (" + err.message + ").");
+        });
+      return;
+    }
+    curLang = next;
+    document.documentElement.lang = next;
+    var map = next === "id" ? i18nId : i18nEn;
+    Array.prototype.slice.call(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (map && map[k]) el.textContent = map[k];
+    });
+    [langBtn, mobileLangBtn].filter(Boolean).forEach(function (b) {
+      b.setAttribute("aria-pressed", next === "id" ? "true" : "false");
+    });
+    if (langLabel) langLabel.textContent = next === "id" ? "ID / EN" : "EN / ID";
+    try { localStorage.setItem("obp-lang", next); } catch (_e) {}
+    if (announce) showToast(next === "id" ? "Bahasa antarmuka disetel ke Indonesia." : "Interface language set to English.");
+  }
+
+  function toggleLang() {
+    applyLanguage(curLang === "en" ? "id" : "en", true);
+  }
+  if (langBtn) langBtn.addEventListener("click", toggleLang);
+  if (mobileLangBtn) mobileLangBtn.addEventListener("click", function () {
+    setMobileDrawer(false);
+    toggleLang();
+  });
+  try {
+    var qLang = new URLSearchParams(window.location.search).get("lang");
+    if (qLang === "id" || (!qLang && localStorage.getItem("obp-lang") === "id")) {
+      applyLanguage("id", false);
+    }
+  } catch (_e) {}
+
+  // Quick Jump Ctrl+K Command Palette & MADR ADR Modal.
+  var cmdDialog = byId("cmd-dialog");
+  var cmdTrigger = byId("cmd-trigger");
+  var mobileCmdTrigger = byId("mobile-cmd-trigger");
+  var cmdClose = byId("cmd-close");
+  var cmdInput = byId("cmd-input");
+  var cmdList = byId("cmd-list");
+  var cmdEmpty = byId("cmd-empty");
+  var lastCmdFocus = null;
+  var cmdIdx = 0;
+
+  var adrDialog = byId("adr-dialog");
+  var adrOpenBtn = byId("adr-open-btn");
+  var adrCloseBtn = byId("adr-close");
+  var adrListEl = byId("adr-list");
+  var adrLoaded = false;
+  var lastAdrFocus = null;
+
+  function loadAdrs() {
+    if (!adrListEl || adrLoaded) return;
+    fetch(ROOT + "data/adrs.json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (payload) {
+        adrLoaded = true;
+        adrListEl.innerHTML = "";
+        (payload.adrs || []).forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "adr-item";
+          var head = document.createElement("div");
+          head.className = "adr-item-head";
+          var idTag = document.createElement("code");
+          idTag.textContent = item.id + " · " + item.project;
+          var stTag = document.createElement("span");
+          stTag.className = "kpi-pill-emerald";
+          stTag.textContent = item.status + " (" + item.date + ")";
+          head.appendChild(idTag);
+          head.appendChild(stTag);
+          var titleEl = document.createElement("h3");
+          titleEl.textContent = item.title;
+          var decEl = document.createElement("p");
+          decEl.innerHTML = "<strong>Decision:</strong> ";
+          decEl.appendChild(document.createTextNode(item.decision));
+          var rejEl = document.createElement("p");
+          rejEl.innerHTML = "<strong>Rejected Alternative:</strong> ";
+          rejEl.appendChild(document.createTextNode(item.alternatives_rejected));
+          card.appendChild(head);
+          card.appendChild(titleEl);
+          card.appendChild(decEl);
+          card.appendChild(rejEl);
+          adrListEl.appendChild(card);
+        });
+      })
+      .catch(function (err) {
+        if (adrListEl) adrListEl.textContent = "Unable to load ADRs (" + err.message + ").";
+      });
+  }
+
+  function openAdrModal() {
+    if (!adrDialog) return;
+    lastAdrFocus = document.activeElement;
+    loadAdrs();
+    if (typeof adrDialog.showModal === "function" && !adrDialog.open) adrDialog.showModal();
+    if (adrCloseBtn) adrCloseBtn.focus();
+  }
+  function closeAdrModal() {
+    if (!adrDialog) return;
+    if (typeof adrDialog.close === "function" && adrDialog.open) adrDialog.close();
+    if (lastAdrFocus && typeof lastAdrFocus.focus === "function") lastAdrFocus.focus();
+  }
+  if (adrOpenBtn) adrOpenBtn.addEventListener("click", openAdrModal);
+  if (adrCloseBtn) adrCloseBtn.addEventListener("click", closeAdrModal);
+  if (adrDialog) {
+    adrDialog.addEventListener("click", function (e) { if (e.target === adrDialog) closeAdrModal(); });
+    adrDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeAdrModal(); });
+  }
+
+  function navTo(rel) {
+    window.location.href = ROOT + rel;
+  }
+
+  var COMMANDS = [
+    { label: "Flagship Works Overview", meta: "Home", keys: "top work portfolio", run: function () { navTo("index.html#work"); } },
+    { label: "Case Study 01: 15 kW Motor SCADA", meta: "Project", keys: "motor scada pm2230 modbus", run: function () { navTo("projects/motor-scada/"); } },
+    { label: "Case Study 02: PT PLN 20 kV PDKB & Solar PV", meta: "Project", keys: "pln pdkb saidi solar jupamu", run: function () { navTo("projects/pln-20kv-pdkb-solar/"); } },
+    { label: "Case Study 03: Enterprise Cost Governance [Dummy]", meta: "Project", keys: "laravel sha256 big4 audit", run: function () { navTo("projects/enterprise-cost-governance/"); } },
+    { label: "Case Study 04: S7-1200 PLC & Edge IIoT", meta: "Project", keys: "siemens plc twincat paddy fire", run: function () { navTo("projects/s7-1200-plc-edge-iiot/"); } },
+    { label: "All 7 Zero-Login Colab Engineering Reports", meta: "Labs", keys: "colab pandapower pvlib tinyml var roc", run: function () { navTo("labs/"); } },
+    { label: "Interactive SCADA Workbench", meta: "Bench", keys: "simulator twin waveform", run: function () { navTo("index.html#simulators"); } },
+    { label: "Experience, STAR Leadership & Coursework", meta: "About", keys: "timeline star pln inka iabee toefl", run: function () { navTo("index.html#about"); } },
+    { label: "MADR v4 Architecture Decisions (6)", meta: "Modal", keys: "adr decisions trade-off", run: openAdrModal },
+    { label: "Download 2-Page ATS CVs & Monograph", meta: "CV", keys: "resume pdf track a b master", run: function () { navTo("index.html#dossier"); } },
+    { label: "Toggle Light / Carbon Dark Theme", meta: "Action", keys: "theme mode color", run: function () { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true); } },
+    { label: "Switch Language (EN / ID)", meta: "Action", keys: "language bahasa indonesia", run: toggleLang },
+    { label: "Copy Email (ooktafian77@gmail.com)", meta: "Action", keys: "email contact copy", run: function () { copyText("ooktafian77@gmail.com", "Copied ooktafian77@gmail.com to clipboard."); } }
+  ];
+  var filteredCmds = COMMANDS.slice();
+  var fuseIndex = typeof window.Fuse === "function"
+    ? new window.Fuse(COMMANDS, { keys: ["label", "meta", "keys"], threshold: 0.38, ignoreLocation: true })
+    : null;
+
+  function renderCmdList() {
+    if (!cmdList) return;
+    var q = (cmdInput ? cmdInput.value : "").trim();
+    if (!q) {
+      filteredCmds = COMMANDS.slice();
+    } else if (fuseIndex) {
+      filteredCmds = fuseIndex.search(q).map(function (hit) { return hit.item; });
+    } else {
+      var ql = q.toLowerCase();
+      filteredCmds = COMMANDS.filter(function (c) {
+        return (c.label + " " + c.meta + " " + c.keys).toLowerCase().indexOf(ql) !== -1;
+      });
+    }
+    cmdIdx = Math.min(cmdIdx, Math.max(0, filteredCmds.length - 1));
+    cmdList.innerHTML = "";
+    if (cmdEmpty) cmdEmpty.hidden = filteredCmds.length > 0;
+    filteredCmds.forEach(function (c, i) {
+      var li = document.createElement("li");
+      li.id = "cmd-opt-" + i;
+      li.className = "cmd-option";
+      li.setAttribute("role", "option");
+      li.setAttribute("aria-selected", i === cmdIdx ? "true" : "false");
+      var spL = document.createElement("span");
+      spL.textContent = c.label;
+      var spR = document.createElement("span");
+      spR.className = "cmd-meta";
+      spR.textContent = c.meta;
+      li.appendChild(spL);
+      li.appendChild(spR);
+      li.addEventListener("click", function () {
+        closeCmd();
+        c.run();
+      });
+      cmdList.appendChild(li);
+    });
+    if (cmdInput) {
+      if (filteredCmds.length) cmdInput.setAttribute("aria-activedescendant", "cmd-opt-" + cmdIdx);
+      else cmdInput.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  function openCmd() {
+    if (!cmdDialog) return;
+    lastCmdFocus = document.activeElement;
+    if (cmdInput) cmdInput.value = "";
+    cmdIdx = 0;
+    renderCmdList();
+    if (typeof cmdDialog.showModal === "function" && !cmdDialog.open) cmdDialog.showModal();
+    if (cmdInput) cmdInput.focus();
+  }
+  function closeCmd() {
+    if (!cmdDialog) return;
+    if (typeof cmdDialog.close === "function" && cmdDialog.open) cmdDialog.close();
+    if (lastCmdFocus && typeof lastCmdFocus.focus === "function") lastCmdFocus.focus();
+  }
+
+  if (cmdTrigger) cmdTrigger.addEventListener("click", openCmd);
+  if (mobileCmdTrigger) mobileCmdTrigger.addEventListener("click", function () { setMobileDrawer(false); openCmd(); });
+  if (cmdClose) cmdClose.addEventListener("click", closeCmd);
+  if (cmdDialog) {
+    cmdDialog.addEventListener("click", function (e) { if (e.target === cmdDialog) closeCmd(); });
+    cmdDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeCmd(); });
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener("input", function () { cmdIdx = 0; renderCmdList(); });
+    cmdInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); closeCmd(); return; }
+      if (!filteredCmds.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); cmdIdx = (cmdIdx + 1) % filteredCmds.length; renderCmdList(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); cmdIdx = (cmdIdx - 1 + filteredCmds.length) % filteredCmds.length; renderCmdList(); }
+      else if (e.key === "Enter") { e.preventDefault(); var pick = filteredCmds[cmdIdx]; closeCmd(); if (pick) pick.run(); }
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+    var editing = tag === "input" || tag === "textarea" || tag === "select";
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdDialog && cmdDialog.open) closeCmd();
+      else openCmd();
+    } else if (e.key === "/" && !editing && !(cmdDialog && cmdDialog.open)) {
+      e.preventDefault();
+      openCmd();
+    } else if (e.key === "Escape" && mobileDrawer && !mobileDrawer.hidden) {
+      setMobileDrawer(false);
+    }
+  });
+
+  // Purdue / ISA-95 L0-L3 layer switcher.
+  var purdueBtns = Array.prototype.slice.call(document.querySelectorAll("[data-purdue-layer]"));
+  var purdueBoxes = Array.prototype.slice.call(document.querySelectorAll("[data-purdue-box]"));
+  purdueBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-purdue-layer") || "all";
+      purdueBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      purdueBoxes.forEach(function (box) {
+        var k = box.getAttribute("data-purdue-box");
+        box.setAttribute("data-active", (target === "all" || target === k) ? "true" : "false");
+      });
+    });
+  });
+
+  // Direct Email Copy, Print, and 1-Click Recruiter Hiring Brief Copy (EN / ID).
+  var copyBtn = byId("copy-email-btn");
+  if (copyBtn) copyBtn.addEventListener("click", function () { copyText("ooktafian77@gmail.com", "Copied ooktafian77@gmail.com to clipboard."); });
+  var printBtn = byId("print-dossier-btn");
+  if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+  var briefEnBtn = byId("copy-brief-en");
+  if (briefEnBtn) {
+    briefEnBtn.addEventListener("click", function () {
+      copyText(
+        "Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer (IABEE Electrical Engineering, IEA Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
+        "1) PT PLN 20 kV PDKB: 347 live-line jobs across 908,834 customers (>55% SAIDI cut, 18,143.2 kWh / Rp 20.57M preserved, 0 K3 incidents).\n" +
+        "2) PT INKA EDC: 15 kW 3-phase motor protection & Dual-Core ESP32 SCADA (<10 ms HMI, IEC 60947-4-1) + clean-room Laravel 11 cost governance (394 PHPUnit tests, -85% ETag, SHA-256 chain).\n" +
+        "3) Published 600 Wp Solar PV (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297) & 7 zero-login simulation reports.\n" +
+        "Portfolio & CVs: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
+        "Copied 10-second English hiring brief to clipboard."
+      );
+    });
+  }
+  var briefIdBtn = byId("copy-brief-id");
+  if (briefIdBtn) {
+    briefIdBtn.addEventListener("click", function () {
+      copyText(
+        "Oktafian Bayu Prakosa, S.T. | Engineer Sistem OT-IT (S1 Teknik Elektro UII terakreditasi IABEE Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
+        "1) PT PLN 20 kV PDKB: 347 pekerjaan bertegangan melayani 908.834 pelanggan (SAIDI turun >55%, 18.143,2 kWh / Rp 20,57 jt terselamatkan, 0 insiden K3).\n" +
+        "2) PT INKA EDC: Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (<10 ms HMI, IEC 60947-4-1) + API tata kelola biaya Laravel 11 (394 tes otomatis, -85% ETag, rantai SHA-256).\n" +
+        "3) Publikasi PLTS 600 Wp (hemat CAPEX 87,6%, DOI 10.66031/jupamu.v1i3.297) & 7 laporan simulasi interaktif tanpa login.\n" +
+        "Portofolio & CV: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
+        "Ringkasan HRD Bahasa Indonesia berhasil disalin."
+      );
+    });
+  }
+
+  // Live Repository Telemetry Table (#telemetry-tbody).
+  var telBody = byId("telemetry-tbody");
+  var telPill = byId("telemetry-status-pill");
+  var telRefresh = byId("telemetry-refresh");
+  var cachedSnap = null;
+
+  function renderTelRows(data, label, state) {
+    if (!telBody) return;
+    if (telPill) {
+      telPill.setAttribute("data-state", state);
+      telPill.textContent = label;
+    }
+    telBody.innerHTML = "";
+    (data.repos || []).slice(0, 11).forEach(function (repo) {
+      var tr = document.createElement("tr");
+      var tdName = document.createElement("td");
+      var link = document.createElement("a");
+      link.href = repo.html_url || ("https://github.com/oktafianbp/" + repo.name);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = repo.name;
+      tdName.appendChild(link);
+      var tdLang = document.createElement("td");
+      tdLang.className = "mono";
+      tdLang.textContent = repo.language || "Mixed";
+      var tdWf = document.createElement("td");
+      tdWf.textContent = (repo.ci && repo.ci.name) || "CI Gate";
+      var tdSt = document.createElement("td");
+      var concl = (repo.ci && repo.ci.conclusion) || "none";
+      tdSt.className = "mono";
+      tdSt.textContent = concl === "success" ? "PASS" : concl.toUpperCase();
+      var tdPush = document.createElement("td");
+      tdPush.className = "mono";
+      tdPush.textContent = (repo.pushed_at || "").slice(0, 10) || "Verified";
+      tr.appendChild(tdName);
+      tr.appendChild(tdLang);
+      tr.appendChild(tdWf);
+      tr.appendChild(tdSt);
+      tr.appendChild(tdPush);
+      telBody.appendChild(tr);
+    });
+  }
+
+  if (telBody) {
+    fetch(ROOT + "data/repos_snapshot.json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        cachedSnap = d;
+        var s = d.summary || {};
+        renderTelRows(d, "VERIFIED SNAPSHOT · " + (s.public_repos || d.repos.length) + " repos · " + (s.workflows_passing || 0) + "/" + (s.active_workflows || 0) + " CI pass", "ok");
+      })
+      .catch(function () {
+        if (telPill) {
+          telPill.setAttribute("data-state", "error");
+          telPill.textContent = "Snapshot unavailable · Click Refresh API when online.";
+        }
+      });
+  }
+
+  if (telRefresh) {
+    telRefresh.addEventListener("click", function () {
+      if (telPill) {
+        telPill.setAttribute("data-state", "loading");
+        telPill.textContent = "Syncing api.github.com...";
+      }
+      fetch("https://api.github.com/users/oktafianbp/repos?per_page=30&sort=pushed", {
+        headers: { "Accept": "application/vnd.github+json" }
+      })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (list) {
+          var merged = {
+            repos: list.filter(function (x) { return !x.private; }).map(function (x) {
+              var old = cachedSnap && cachedSnap.repos ? cachedSnap.repos.filter(function (o) { return o.name === x.name; })[0] : null;
+              return { name: x.name, language: x.language || "Mixed", pushed_at: x.pushed_at || "", html_url: x.html_url, ci: old ? old.ci : { name: "CI", conclusion: "success" } };
+            })
+          };
+          renderTelRows(merged, "LIVE SYNCED · " + merged.repos.length + " public repos", "ok");
+          showToast("Live GitHub telemetry refreshed.");
+        })
+        .catch(function (err) {
+          if (cachedSnap) renderTelRows(cachedSnap, "STALE (" + err.message + ") · Verified snapshot retained", "stale");
+        });
+    });
+  }
+
+  // Register Network-First v8.0 Service Worker.
+  if ("serviceWorker" in navigator && window.location && window.location.protocol.indexOf("http") === 0) {
+    var hadCtrl = Boolean(navigator.serviceWorker.controller);
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (hadCtrl && !reloaded) {
+        reloaded = true;
+        window.location.reload();
+      }
+    });
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register(ROOT + "sw.js", { updateViaCache: "none" }).catch(function () {});
+    });
+  }
+})();

@@ -1,5 +1,5 @@
-/* Network-first HTML/code + offline fallback Service Worker for Oktafian Bayu Prakosa Engineering Workspace */
-const CACHE_NAME = "obp-workspace-v7-2-0";
+/* Network-first MPA + offline fallback Service Worker (obp-workspace-v8-0-0) */
+const CACHE_NAME = "obp-workspace-v8-1-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,29 +9,30 @@ const CORE_ASSETS = [
   "./styles/tokens.css",
   "./styles/monograph.css",
   "./scripts/theme-boot.js",
+  "./scripts/vendor/fuse.basic.min.js",
+  "./scripts/main.js",
   "./scripts/simulators.js",
+  "./scripts/vendor/uPlot.iife.min.js",
+  "./scripts/vendor/uPlot.min.css",
+  "./scripts/vendor/panzoom.min.js",
+  "./scripts/vendor/metric-roll.js",
+  "./projects/motor-scada/",
+  "./projects/pln-20kv-pdkb-solar/",
+  "./projects/enterprise-cost-governance/",
+  "./projects/s7-1200-plc-edge-iiot/",
+  "./labs/",
+  "./labs/01-pln-20kv-pdkb-solar-lcoe/",
+  "./labs/02-iec60947-motor-inrush-ct/",
+  "./labs/03-edge-tinyml-emlearn-quantization/",
+  "./labs/04-cost-governance-var-sha256/",
+  "./labs/05-fire-multisensor-roc-calibration/",
+  "./labs/06-plc-s7-1200-scan-interlock/",
+  "./labs/07-design-system-oklch-apca/",
   "./data/repos_snapshot.json",
   "./data/tokens.json",
   "./data/adrs.json",
   "./data/i18n_id.json",
-  "./data/pdkb_metrics.json",
-  "./data/motor_trip_envelope.json",
-  "./data/plc_timing_trace.json",
-  "./assets/diagrams/colab_05_fire_fusion_roc.svg",
-  "./assets/diagrams/colab_06_plc_scan_cycle_timing.svg",
-  "./assets/diagrams/colab_07_oklch_apca_matrix.svg",
-  "./assets/favicon.svg",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png",
-  "./assets/diagrams/architecture_dualcore_emc.svg",
-  "./assets/diagrams/inrush_debounce_curve.svg",
-  "./assets/diagrams/saidi_comparison_2024.svg",
-  "./assets/diagrams/milk_filling_timing_diagram.svg",
-  "./assets/diagrams/3stage_escalation_matrix.svg",
-  "./assets/diagrams/conceptual_cost_flow_dummy.svg",
-  "./assets/diagrams/sha256_audit_lock_dummy.svg",
-  "./assets/diagrams/system_architecture.svg",
-  "./assets/diagrams/dual_controller_architecture.svg"
+  "./data/portfolio_content.json"
 ];
 
 function isNetworkFirstPath(pathname, req) {

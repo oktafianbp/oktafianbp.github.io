@@ -1,0 +1,131 @@
+{
+  "slug": "04-cost-governance-var-sha256",
+  "title": "Lab 04: [DUMMY EXAMPLE] 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics",
+  "track": "Track B / C: Enterprise Backend & Big 4 Tech Risk",
+  "colab_url": "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb",
+  "github_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
+  "diagram": "assets/diagrams/colab_04_cost_var_sha256_audit.svg",
+  "kpis": [
+    {
+      "label": "Monte Carlo Trials",
+      "value": "100,000",
+      "unit": "CIF / FOB FX"
+    },
+    {
+      "label": "Automated Verification",
+      "value": "394 Tests",
+      "unit": "6,255 Assertions"
+    },
+    {
+      "label": "Concurrency Guard",
+      "value": "HTTP 409 (63/64)",
+      "unit": "lockForUpdate()"
+    },
+    {
+      "label": "Payload Optimization",
+      "value": "-85%",
+      "unit": "HTTP ETag 304"
+    }
+  ],
+  "chart": {
+    "title": "[DUMMY EXAMPLE] 100k-Trial Landed Cost Variance Cumulative Distribution (M IDR)",
+    "x_label": "Percentile (P5 to P99)",
+    "series_labels": [
+      "CIF Exposure (M IDR)",
+      "FOB Baseline (M IDR)"
+    ],
+    "x": [
+      5,
+      15,
+      25,
+      35,
+      50,
+      65,
+      75,
+      85,
+      90,
+      95,
+      99
+    ],
+    "y": [
+      [
+        585.2,
+        598.4,
+        608.1,
+        615.8,
+        622.66,
+        631.0,
+        637.4,
+        644.9,
+        649.94,
+        658.08,
+        672.4
+      ],
+      [
+        548.0,
+        560.2,
+        569.1,
+        576.0,
+        583.5,
+        591.2,
+        597.8,
+        604.6,
+        609.2,
+        616.8,
+        629.5
+      ]
+    ]
+  },
+  "raw_metrics": {
+    "notice": "100% synthetic [DUMMY EXAMPLE] clean-room seeder (up to 2,000-unit scaling test)",
+    "currency_precision": "minor_unit_integer_intdiv",
+    "sample_bom": [
+      {
+        "code": "DUM-BOGIE-01",
+        "currency": "EUR",
+        "base_fx": 17200.0,
+        "qty": 2,
+        "unit_amt": 2850.0
+      },
+      {
+        "code": "DUM-TRACTION-02",
+        "currency": "JPY",
+        "base_fx": 106.5,
+        "qty": 4,
+        "unit_amt": 240000.0
+      },
+      {
+        "code": "DUM-HVAC-03",
+        "currency": "USD",
+        "base_fx": 15850.0,
+        "qty": 2,
+        "unit_amt": 6400.0
+      },
+      {
+        "code": "DUM-STEEL-04",
+        "currency": "IDR",
+        "base_fx": 1.0,
+        "qty": 1200,
+        "unit_amt": 26500.0
+      }
+    ],
+    "incoterm_median_m_idr": {
+      "EXW": 568.64,
+      "FOB": 588.54,
+      "CFR": 616.97,
+      "CIF": 622.66,
+      "DAP": 636.87,
+      "DDP": 725.87
+    },
+    "risk_percentiles_m_idr": {
+      "p50": 622.66,
+      "p90": 649.94,
+      "p95": 658.08
+    }
+  },
+  "code_excerpt": "#@title 3. HTTP 409 Concurrency Stress, Benford Screening & SHA-256 Chain Forensics\nbenford_expected = np.array([math.log10(1.0 + 1.0 / d) for d in range(1, 10)]) * 1200.0\nsim_digits = rng.choice(np.arange(1, 10), size=1200, p=[math.log10(1.0 + 1.0 / d) for d in range(1, 10)])\nobs_counts = np.bincount(sim_digits, minlength=10)[1:10]\nchi_stat, p_val = chisquare(obs_counts, f_exp=benford_expected)\n\n# Discrete concurrency simulation: 64 concurrent tender lock attempts against row version v=1\nrow_version = 1\nwins_200, conflicts_409 = 0, 0\nfor _ in range(concurrent_writers):\n    seen_version = 1\n    if seen_version == row_version:\n        row_version += 1\n        wins_200 += 1\n    else:\n        conflicts_409 += 1\nassert wins_200 == 1 and conflicts_409 == concurrent_writers - 1\n\nGENESIS = '0' * 64\ndef build_chain(events):\n    chain, prev = [], GENESIS\n    for seq, (actor, action, req_id, payload) in enumerate(events, start=1):\n        pj = json.dumps(payload, sort_keys=True, separators=(',', ':'))\n        h = hashlib.sha256(f'{seq}|{actor}|{action}|{req_id}|{pj}|{prev}'.encode('utf-8')).hexdigest()\n        chain.append({'seq': seq, 'actor': actor, 'action': action, 'req_id': req_id, 'payload_json': pj, 'prev_hash': prev, 'chain_hash': h})\n        prev = h\n    return chain\n\ndef verify_chain(chain):\n    expected_prev = GENESIS\n    for row in chain:\n        if row['prev_hash'] != expected_prev:\n            return False, row['seq'], 'PREV_HASH_MISMATCH'\n        recomp = hashlib.sha256(f\"{row['seq']}|{row['actor']}|{row['action']}|{row['req_id']}|{row['payload_json']}|{row['prev_hash']}\".encode('utf-8')).hexdigest()\n        if recomp != row['chain_hash']:\n            return False, row['seq'], 'PAYLOAD_HASH_TAMPER'\n        expected_prev = row['chain_hash']\n    return True, None, 'CHAIN_INTACT'\n\nsample_events = [\n    ('role_supply_chain', 'LOCK_DIVISION_BATCH', 'REQ-001', {'division': 'supply_chain', 'subtotal_m_idr': 365.4, 'dummy': True}),\n    ('role_finance', 'CONSOLIDATE_BID",
+  "palette_version": "8.1.0",
+  "svg_bytes": 45943,
+  "console_log": "[DUMMY EXAMPLE] Incoterm=CIF, trials=100,000, writers=64\n[DUMMY EXAMPLE] CIF P50=622.66 M, P90=649.94 M, P95=658.08 M IDR\nHTTP409 test: 200=1, 409=63 | Benford p=0.150 | Tamper=(False, 2, 'PAYLOAD_HASH_TAMPER')\nNB04_EXPORT_OK",
+  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)"
+}

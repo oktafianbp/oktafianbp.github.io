@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="theme-color" content="#F7F7F4">
+  <title>Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination | Engineering Report</title>
+  <meta name="description" content="Track A / B: Protection &amp; Dual-Core SCADA reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <link rel="canonical" href="https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles/fonts.css">
+
+  <meta property="og:title" content="Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination | Engineering Report">
+  <meta property="og:description" content="Track A / B: Protection &amp; Dual-Core SCADA reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/">
+  <meta property="og:type" content="article">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination | Engineering Report">
+  <meta name="twitter:description" content="Track A / B: Protection &amp; Dual-Core SCADA reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
+
+  <script src="../../scripts/theme-boot.js"></script>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css">
+  <link rel="stylesheet" href="../../styles/monograph.css">
+  
+</head>
+<body data-root="../../">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="../../index.html">
+        <span class="brand-monogram" aria-hidden="true">OBP</span>
+        <span class="brand-name">Oktafian B. Prakosa</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
+        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs</a>
+        <a href="../../index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
+        <a href="../../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN / ID</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" title="Open Quick Jump fuzzy search (Ctrl+K)">
+          <span data-i18n="nav.jump">Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+        <a class="btn btn-primary btn-sm hdr-desktop-only" href="../../index.html#dossier" data-i18n="nav.cv">Resume PDF</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span id="mobile-nav-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
+      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Zero-Login Colab Reports (7)</a>
+      <a href="../../index.html#simulators" class="mobile-nav-link" data-close-drawer>SCADA Instrumentation Workbench</a>
+      <a href="../../index.html#about" class="mobile-nav-link" data-close-drawer>Experience, Leadership &amp; Coursework</a>
+      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
+    </div>
+    <div class="mobile-drawer-utils">
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+    </div>
+  </nav>
+
+  <noscript>
+    <div class="noscript-banner">
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, Colab static reports, and 2-page CV downloads remain accessible below. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+    </div>
+  </noscript>
+
+  <main id="main-content" class="page-frame">
+    
+<article class="case-article">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="../../index.html">Overview</a>
+    <span aria-hidden="true">/</span>
+    <a href="../">Labs</a>
+    <span aria-hidden="true">/</span>
+    <span>Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination</span>
+  </nav>
+
+  <header class="case-hero">
+    <p class="eyebrow">Track A / B: Protection &amp; Dual-Core SCADA · ZERO-LOGIN STATIC ENGINEERING REPORT</p>
+    <h1>Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination</h1>
+    <div class="lab-kpi-grid">
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Nominal Current</span>
+        <strong class="mono">25.64 A</strong>
+        <span class="meta-unit">15 kW 400V</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">IEC Trip Threshold</span>
+        <strong class="mono">&gt;= 29.49 A</strong>
+        <span class="meta-unit">1.15x In</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">DOL Inrush Peak</span>
+        <strong class="mono">180.0 A</strong>
+        <span class="meta-unit">0-4.5 s</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Trip Latch Speed</span>
+        <strong class="mono">&lt; 10 ms</strong>
+        <span class="meta-unit">FreeRTOS Core 1</span>
+      </div>
+      
+    </div>
+    <div class="case-cta-bar">
+      <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb" target="_blank" rel="noopener noreferrer">Run Executable Copy in Google Colab (#@param)</a>
+      <a class="btn btn-outline btn-sm" href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada" target="_blank" rel="noopener noreferrer">Inspect GitHub Repository</a>
+      <a class="text-link" href="../../data/colab_results/lab_02.json" download>Download Results JSON</a>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>1. Interactive Client-Side Series Plot</h2>
+    <p>DOL Starting Inrush Current vs Locked-Rotor Sustained Fault (0-12 s) (Time (seconds)). Hover to inspect exact coordinates or toggle series visibility below.</p>
+    <div id="lab-uplot-controls" class="lab-series-toggles"></div>
+    <div id="lab-uplot-chart" class="lab-uplot-stage" role="img" aria-label="Interactive time-series calculation plot"></div>
+  </section>
+
+  <section class="case-section">
+    <h2>2. High-Resolution Vector Publication Plot (Pan / Zoom)</h2>
+    <div class="panzoom-card">
+      <div class="panzoom-toolbar">
+        <span class="mono">Notebook Output Vector Graphic</span>
+        <div class="panzoom-controls">
+          <button type="button" class="hdr-btn" data-panzoom-in="pz-lab">Zoom +</button>
+          <button type="button" class="hdr-btn" data-panzoom-out="pz-lab">Zoom -</button>
+          <button type="button" class="hdr-btn" data-panzoom-reset="pz-lab">Reset</button>
+        </div>
+      </div>
+      <div class="panzoom-viewport">
+        <div id="pz-lab" data-panzoom-target>
+          <img src="../../assets/diagrams/colab_02_motor_ct_coordination.svg" width="800" height="302" fetchpriority="high" decoding="async" alt="Publication vector plot for Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2>3. Verified Calculation Routine (Folded Source)</h2>
+    <details class="code-fold">
+      <summary>Expand Executed Python Cell Excerpt</summary>
+      <div class="code-panel">
+        <div class="code-panel-head"><span>Python 3 (Executed in Notebook)</span><span>0 Errors</span></div>
+        <pre class="code-pre"><code><span class="tok-cmt">#@title 3. Export MISRA-Safe C99 Header (pt100_filter_coeffs.h) &amp; Envelope JSON</span>
+<span class="tok-kw">def</span> modbus_crc16(payload: bytes) -&gt; int:
+    crc = 0xFFFF
+    <span class="tok-kw">for</span> b in payload:
+        crc ^= b
+        <span class="tok-kw">for</span> _ in range(<span class="tok-num">8</span>):
+            crc = ((crc &gt;&gt; <span class="tok-num">1</span>) ^ 0xA001) <span class="tok-kw">if</span> (crc &amp; <span class="tok-num">1</span>) <span class="tok-kw">else</span> (crc &gt;&gt; <span class="tok-num">1</span>)
+    <span class="tok-kw">return</span> crc
+
+clean_hex = pm2230_hex_pair.replace(&<span class="tok-cmt">#x27; &#x27;, &#x27;&#x27;).strip().ljust(8, &#x27;0&#x27;)[:8]</span>
+decoded_val = struct.unpack(&<span class="tok-cmt">#x27;&gt;f&#x27;, bytes.fromhex(clean_hex))[0]</span>
+req = bytes([0x01, 0x03, 0x0B, 0xB7, 0x00, 0x02])
+crc = modbus_crc16(req)
+frame_hex = (req + bytes([crc &amp; 0xFF, (crc &gt;&gt; <span class="tok-num">8</span>) &amp; 0xFF])).hex().upper()
+
+header_lines = [
+    &<span class="tok-cmt">#x27;/* Auto-generated static IIR filter coefficients for MAX31865 PT100 (2 Hz poll) */&#x27;,</span>
+    &<span class="tok-cmt">#x27;#ifndef PT100_FILTER_COEFFS_H&#x27;,</span>
+    &<span class="tok-cmt">#x27;#define PT100_FILTER_COEFFS_H&#x27;,</span>
+    &<span class="tok-cmt">#x27;&#x27;,</span>
+    f&<span class="tok-cmt">#x27;#define PT100_SAMPLE_HZ {fs_hz:.1f}f&#x27;,</span>
+    f&<span class="tok-cmt">#x27;#define PT100_CUTOFF_HZ {pt100_cutoff_hz:.2f}f&#x27;,</span>
+    &<span class="tok-cmt">#x27;#define PT100_GLITCH_DEBOUNCE_SAMPLES 6&#x27;,</span>
+    f&<span class="tok-cmt">#x27;static const float PT100_IIR_B[3] = {{{b_pt[0]:.8f}f, {b_pt[1]:.8f}f, {b_pt[2]:.8f}f}};&#x27;,</span>
+    f&<span class="tok-cmt">#x27;static const float PT100_IIR_A[3] = {{{a_pt[0]:.8f}f, {a_pt[1]:.8f}f, {a_pt[2]:.8f}f}};&#x27;,</span>
+    &<span class="tok-cmt">#x27;&#x27;,</span>
+    &<span class="tok-cmt">#x27;#endif /* PT100_FILTER_COEFFS_H */&#x27;,</span>
+]
+is_repo = pathlib.Path(&<span class="tok-cmt">#x27;../README.md&#x27;).exists()</span>
+fw_dir = pathlib.Path(&<span class="tok-cmt">#x27;../firmware&#x27;) if is_repo else pathlib.Path(&#x27;.&#x27;)</span>
+doc_dir = pathlib.Path(&<span class="tok-cmt">#x27;../docs&#x27;) if is_repo else pathlib.Path(&#x27;.&#x27;)</span>
+fw_dir.mkdir(parents=True, exist_ok=True)
+doc_dir.mkdir(parents=True, exist_ok=True)
+(fw_dir / &<span class="tok-cmt">#x27;pt100_filter_coeffs.h&#x27;).write_text(&#x27;\n&#x27;.join(header_lines) + &#x27;\n&#x27;, encoding=&#x27;utf-8&#x27;)</span>
+env_json = {
+    &<span class="tok-cmt">#x27;motor_kw&#x27;: motor_kw, &#x27;nominal_current_a&#x27;: nominal_current_a, &#x27;trip_threshold_a&#x27;: trip_threshold_a,</span>
+    &<span class="tok-cmt">#x27;debounce_sec&#x27;: debounce_sec, &#x27;dol_peak_a&#x27;: 180.0, &#x27;max_consec_above_trip_sec&#x27;: round(max_consec_sec, 2),</span>
+    &<span class="tok-cmt">#x27;modbus_sample_frame_hex&#x27;: frame_hex, &#x27;decoded_float32_a&#x27;: round(decoded_val, 3),</span>
+    &<span class="tok-cmt">#x27;pt100_iir_b&#x27;: [round(float(v), 8) for v in b_pt], &#x27;pt100_iir_a&#x27;: [round(float(v), 8) for v in a_pt],</span>
+    &<span class="tok-cmt">#x27;pt100_glitch_filtered_peak_c&#x27;: round(float(temp_filt.max(</span></code></pre>
+      </div>
+    </details>
+
+    <details class="code-fold" style="margin-top:12px;">
+      <summary>Inspect Executed Notebook Console Output (0 Errors)</summary>
+      <pre class="code-pre"><code>Motor=15.0 kW, In=25.64 A, Itrip=29.49 A, fc=0.25 Hz
+DOL max &gt;= Itrip: 4.50s (&lt; 7.0s) | PT100 glitch peak raw=108.0C -&gt; filtered=110.4C | rejected=False
+NB02_EXPORT_OK</code></pre>
+    </details>
+
+    <details class="code-fold" style="margin-top:12px;">
+      <summary>Inspect Exported Verification Metrics JSON</summary>
+      <pre class="code-pre"><code>{
+  &#34;motor_kw&#34;: 15.0,
+  &#34;nominal_current_a&#34;: 25.64,
+  &#34;trip_threshold_a&#34;: 29.49,
+  &#34;debounce_sec&#34;: 7.0,
+  &#34;dol_peak_a&#34;: 180.0,
+  &#34;max_consec_above_trip_sec&#34;: 4.5,
+  &#34;modbus_sample_frame_hex&#34;: &#34;01030BB700027609&#34;,
+  &#34;decoded_float32_a&#34;: 25.64,
+  &#34;pt100_iir_b&#34;: [
+    0.09763107,
+    0.19526215,
+    0.09763107
+  ],
+  &#34;pt100_iir_a&#34;: [
+    1.0,
+    -0.94280904,
+    0.33333333
+  ],
+  &#34;pt100_glitch_filtered_peak_c&#34;: 110.44
+}</code></pre>
+    </details>
+
+    <div class="case-bottom-nav">
+      <a class="btn btn-outline" href="../">&lt;- All 7 Engineering Reports</a>
+      <a class="btn btn-primary" href="../../index.html#simulators">Open Interactive Workbench -&gt;</a>
+    </div>
+  </section>
+
+  <script type="application/json" id="lab-chart-data">{"title": "DOL Starting Inrush Current vs Locked-Rotor Sustained Fault (0-12 s)", "x_label": "Time (seconds)", "series_labels": ["Normal DOL Start (A)", "Sustained Overload Fault (A)", "Thermal Trip Ceiling (A)"], "x": [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0, 4.25, 4.5, 4.75, 5.0, 5.25, 5.5, 5.75, 6.0, 6.25, 6.5, 6.75, 7.0, 7.25, 7.5, 7.75, 8.0, 8.25, 8.5, 8.75, 9.0, 9.25, 9.5, 9.75, 10.0, 10.25, 10.5, 10.75, 11.0, 11.25, 11.5, 11.75, 12.0], "y": [[180.0, 152.02, 129.11, 110.35, 95.0, 82.43, 72.13, 63.7, 56.8, 51.16, 46.53, 42.74, 39.64, 37.1, 35.03, 33.33, 31.93, 30.79, 29.86, 29.09, 28.47, 27.95, 27.54, 27.19, 26.91, 26.68, 26.49, 26.34, 26.21, 26.11, 26.02, 25.95, 25.9, 25.85, 25.81, 25.78, 25.76, 25.73, 25.72, 25.7, 25.69, 25.68, 25.67, 25.67, 25.66, 25.66, 25.66, 25.65, 25.65], [180.0, 157.66, 138.76, 122.75, 109.2, 97.73, 88.03, 79.81, 72.85, 66.97, 61.98, 57.76, 54.19, 51.17, 48.61, 46.44, 44.61, 43.06, 41.74, 40.63, 39.69, 38.89, 38.22, 37.65, 37.16, 36.76, 36.41, 36.12, 35.87, 35.66, 35.48, 35.33, 35.2, 35.09, 35.0, 34.93, 34.86, 34.81, 34.76, 34.72, 34.69, 34.66, 34.63, 34.61, 34.6, 34.58, 34.57, 34.56, 34.55], [29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49, 29.49]]}</script>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
+        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
+        <div class="footer-standards mono">ISO 24495-1 · BIPM SI · W3C DTCG v8.1 · WCAG 2.2 AA / APCA Verified</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../labs/">Labs</a> ·
+        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
+        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
+        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
+        <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../data/tokens.json">tokens.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-labelledby="cmd-heading">
+    <h2 id="cmd-heading" class="sr-only">Workspace Quick Jump Fuzzy Search</h2>
+    <div class="cmd-head">
+      <label for="cmd-input" class="sr-only">Fuzzy search case studies, interactive labs, simulators, and CV tracks</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
+      <button type="button" class="hdr-btn" id="cmd-close" aria-label="Close quick jump dialog">Esc</button>
+    </div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available quick jump targets"></ul>
+    <p id="cmd-empty" class="cmd-empty" hidden>No matching command found.</p>
+    <div class="cmd-foot">
+      <span><kbd>Up</kbd>/<kbd>Down</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
+      <span>Powered by Fuse.js (Offline)</span>
+    </div>
+  </dialog>
+
+  <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
+    <div class="modal-bar">
+      <h2 id="adr-heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <button type="button" class="hdr-btn" id="adr-close">Close (Esc)</button>
+    </div>
+    <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
+  </dialog>
+
+  <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../scripts/vendor/fuse.basic.min.js" defer></script>
+  <script src="../../scripts/main.js" defer></script>
+  
+<script src="../../scripts/vendor/uPlot.iife.min.js" defer></script>
+<script src="../../scripts/vendor/panzoom.min.js" defer></script>
+<script src="../../scripts/simulators.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="theme-color" content="#F7F7F4">
+  <title>Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation) | Engineering Report</title>
+  <meta name="description" content="Track B: Embedded IIoT &amp; Safety Analytics reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <link rel="canonical" href="https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
+  <link rel="stylesheet" href="../../styles/fonts.css">
+
+  <meta property="og:title" content="Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation) | Engineering Report">
+  <meta property="og:description" content="Track B: Embedded IIoT &amp; Safety Analytics reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/">
+  <meta property="og:type" content="article">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation) | Engineering Report">
+  <meta name="twitter:description" content="Track B: Embedded IIoT &amp; Safety Analytics reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
+
+  <script src="../../scripts/theme-boot.js"></script>
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css">
+  <link rel="stylesheet" href="../../styles/monograph.css">
+  
+</head>
+<body data-root="../../">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="../../index.html">
+        <span class="brand-monogram" aria-hidden="true">OBP</span>
+        <span class="brand-name">Oktafian B. Prakosa</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
+        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs</a>
+        <a href="../../index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
+        <a href="../../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN / ID</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" title="Open Quick Jump fuzzy search (Ctrl+K)">
+          <span data-i18n="nav.jump">Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+        <a class="btn btn-primary btn-sm hdr-desktop-only" href="../../index.html#dossier" data-i18n="nav.cv">Resume PDF</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span id="mobile-nav-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
+      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Zero-Login Colab Reports (7)</a>
+      <a href="../../index.html#simulators" class="mobile-nav-link" data-close-drawer>SCADA Instrumentation Workbench</a>
+      <a href="../../index.html#about" class="mobile-nav-link" data-close-drawer>Experience, Leadership &amp; Coursework</a>
+      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
+    </div>
+    <div class="mobile-drawer-utils">
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+    </div>
+  </nav>
+
+  <noscript>
+    <div class="noscript-banner">
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, Colab static reports, and 2-page CV downloads remain accessible below. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+    </div>
+  </noscript>
+
+  <main id="main-content" class="page-frame">
+    
+<article class="case-article">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="../../index.html">Overview</a>
+    <span aria-hidden="true">/</span>
+    <a href="../">Labs</a>
+    <span aria-hidden="true">/</span>
+    <span>Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)</span>
+  </nav>
+
+  <header class="case-hero">
+    <p class="eyebrow">Track B: Embedded IIoT &amp; Safety Analytics · ZERO-LOGIN STATIC ENGINEERING REPORT</p>
+    <h1>Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)</h1>
+    <div class="lab-kpi-grid">
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Monte Carlo Frames</span>
+        <strong class="mono">50,000</strong>
+        <span class="meta-unit">Temp + MQ135 + IR</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Fusion Sensitivity</span>
+        <strong class="mono">97.8%</strong>
+        <span class="meta-unit">True Positive Rate</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">False Alarm Cut</span>
+        <strong class="mono">-89%</strong>
+        <span class="meta-unit">vs Single MQ135</span>
+      </div>
+      
+      <div class="lab-kpi-tile">
+        <span class="meta-label">Exported Artifact</span>
+        <strong class="mono">C99 Header</strong>
+        <span class="meta-unit">ESP32 Thresholds</span>
+      </div>
+      
+    </div>
+    <div class="case-cta-bar">
+      <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer">Run Executable Copy in Google Colab (#@param)</a>
+      <a class="btn btn-outline btn-sm" href="https://github.com/oktafianbp/esp32-forest-fire-early-warning" target="_blank" rel="noopener noreferrer">Inspect GitHub Repository</a>
+      <a class="text-link" href="../../data/colab_results/lab_05.json" download>Download Results JSON</a>
+    </div>
+  </header>
+
+  <section class="case-section">
+    <h2>1. Interactive Client-Side Series Plot</h2>
+    <p>ROC Detection Curve: 3-Sensor Fusion vs Single-Gas Threshold (%) (False Positive Rate (%)). Hover to inspect exact coordinates or toggle series visibility below.</p>
+    <div id="lab-uplot-controls" class="lab-series-toggles"></div>
+    <div id="lab-uplot-chart" class="lab-uplot-stage" role="img" aria-label="Interactive time-series calculation plot"></div>
+  </section>
+
+  <section class="case-section">
+    <h2>2. High-Resolution Vector Publication Plot (Pan / Zoom)</h2>
+    <div class="panzoom-card">
+      <div class="panzoom-toolbar">
+        <span class="mono">Notebook Output Vector Graphic</span>
+        <div class="panzoom-controls">
+          <button type="button" class="hdr-btn" data-panzoom-in="pz-lab">Zoom +</button>
+          <button type="button" class="hdr-btn" data-panzoom-out="pz-lab">Zoom -</button>
+          <button type="button" class="hdr-btn" data-panzoom-reset="pz-lab">Reset</button>
+        </div>
+      </div>
+      <div class="panzoom-viewport">
+        <div id="pz-lab" data-panzoom-target>
+          <img src="../../assets/diagrams/colab_05_fire_fusion_roc.svg" width="800" height="302" fetchpriority="high" decoding="async" alt="Publication vector plot for Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <h2>3. Verified Calculation Routine (Folded Source)</h2>
+    <details class="code-fold">
+      <summary>Expand Executed Python Cell Excerpt</summary>
+      <div class="code-panel">
+        <div class="code-panel-head"><span>Python 3 (Executed in Notebook)</span><span>0 Errors</span></div>
+        <pre class="code-pre"><code><span class="tok-cmt">#@title 3. Export 300 DPI Sensor Fusion TPR vs False-Positive Suppression SVG</span>
+fig, (ax1, ax2) = plt.subplots(<span class="tok-num">1</span>, <span class="tok-num">2</span>, figsize=(<span class="tok-num">11.2</span>, <span class="tok-num">4.3</span>), dpi=<span class="tok-num">130</span>)
+fig.patch.set_facecolor(&<span class="tok-cmt">#x27;#FFFFFF&#x27;)</span>
+
+labels = [&<span class="tok-cmt">#x27;DHT11 Only&#x27;, &#x27;MQ-135 Only&#x27;, &#x27;IR Flame Only&#x27;, &#x27;3-Stage Fusion&#x27;]</span>
+x = np.arange(len(labels))
+tprs = stats_df[&<span class="tok-cmt">#x27;Detection TPR (%)&#x27;].tolist()</span>
+fprs = stats_df[&<span class="tok-cmt">#x27;False Alarm FPR (%)&#x27;].tolist()</span>
+ax1.bar(x - <span class="tok-num">0.18</span>, tprs, width=<span class="tok-num">0.35</span>, color=&<span class="tok-cmt">#x27;#0B5D4E&#x27;, label=&#x27;True Detection Rate (%)&#x27;)</span>
+ax1.bar(x + <span class="tok-num">0.18</span>, fprs, width=<span class="tok-num">0.35</span>, color=&<span class="tok-cmt">#x27;#B91C1C&#x27;, label=&#x27;False Alarm Rate (%)&#x27;)</span>
+<span class="tok-kw">for</span> xi, (tp, fp) in enumerate(zip(tprs, fprs)):
+    ax1.text(xi - <span class="tok-num">0.18</span>, tp + <span class="tok-num">1.5</span>, f&<span class="tok-cmt">#x27;{tp:.1f}%&#x27;, ha=&#x27;center&#x27;, fontsize=7.5, fontweight=&#x27;bold&#x27;, color=&#x27;#0B5D4E&#x27;)</span>
+    ax1.text(xi + <span class="tok-num">0.18</span>, fp + <span class="tok-num">1.5</span>, f&<span class="tok-cmt">#x27;{fp:.2f}%&#x27;, ha=&#x27;center&#x27;, fontsize=7.5, fontweight=&#x27;bold&#x27;, color=&#x27;#B91C1C&#x27;)</span>
+ax1.set_xticks(x)
+ax1.set_xticklabels(labels, fontsize=<span class="tok-num">8.5</span>)
+ax1.set_ylim(<span class="tok-num">0</span>, <span class="tok-num">114</span>)
+ax1.set_ylabel(&<span class="tok-cmt">#x27;Rate (%)&#x27;, fontsize=9)</span>
+ax1.set_title(&<span class="tok-cmt">#x27;50,000-Frame Single Sensor vs 3-Stage Fusion&#x27;, fontsize=10, fontweight=&#x27;bold&#x27;, color=&#x27;#111315&#x27;)</span>
+ax1.grid(axis=&<span class="tok-cmt">#x27;y&#x27;, linestyle=&#x27;--&#x27;, alpha=0.35, color=&#x27;#DCDCD6&#x27;)</span>
+ax1.legend(frameon=False, fontsize=<span class="tok-num">8</span>, loc=&<span class="tok-cmt">#x27;upper right&#x27;)</span>
+ax1.spines[&<span class="tok-cmt">#x27;top&#x27;].set_visible(False)</span>
+ax1.spines[&<span class="tok-cmt">#x27;right&#x27;].set_visible(False)</span>
+
+<span class="tok-cmt"># ROC sweep across MQ-135 thresholds with 2-of-3 fusion</span>
+sweep_mq = np.linspace(<span class="tok-num">1100</span>, <span class="tok-num">2600</span>, <span class="tok-num">25</span>)
+roc_fpr, roc_tpr = [], []
+<span class="tok-kw">for</span> thr in sweep_mq:
+    votes = hit_temp.astype(int) + (MQ &gt; thr).astype(int) + hit_flame.astype(int)
+    tp_v, fp_v = tpr_fpr(votes &gt;= <span class="tok-num">2</span>)
+    roc_fpr.append(fp_v)
+    roc_tpr.append(tp_v)
+ax2.plot(roc_fpr, roc_tpr, marker=&<span class="tok-cmt">#x27;o&#x27;, markersize=4, color=&#x27;#1D4ED8&#x27;, linewidth=2.0, label=&#x27;Multi-Sensor ROC Envelope&#x27;)</span>
+ax2.scatter([fprs[<span class="tok-num">3</span>]], [tprs[<span class="tok-num">3</span>]], color=&<span class="tok-cmt">#x27;#A14B08&#x27;, s=70, zorder=5, label=f&#x27;Selected Gate (FPR={fprs[3]:.2f}%)&#x27;)</span>
+ax2.set_xlabel(&<span class="tok-cmt">#x27;False Alarm Rate (%)&#x27;, fontsize=9)</span>
+ax2.set_ylabel(&<span class="tok-cmt">#x27;Fire Detection Rate (%)&#x27;, fontsize=9)</span>
+ax2.set_title(&<span class="tok-cmt">#x27;False-Positive Suppression Operating Curve&#x27;, fontsize=10, fontweight=&#x27;bold&#x27;, color=&#x27;#111315&#x27;)</span></code></pre>
+      </div>
+    </details>
+
+    <details class="code-fold" style="margin-top:12px;">
+      <summary>Inspect Executed Notebook Console Output (0 Errors)</summary>
+      <pre class="code-pre"><code>Fusion: T&gt;=30.0C | MQ135&gt;1800 | IR&lt;2000 | frames=50,000
+NB05_EXPORT_OK</code></pre>
+    </details>
+
+    <details class="code-fold" style="margin-top:12px;">
+      <summary>Inspect Exported Verification Metrics JSON</summary>
+      <pre class="code-pre"><code>{
+  &#34;frames&#34;: 50000,
+  &#34;temp_threshold_c&#34;: 30.0,
+  &#34;mq135_threshold_ppm&#34;: 1800,
+  &#34;ir_threshold_raw&#34;: 2000,
+  &#34;fusion_tpr_pct&#34;: 97.8
+}</code></pre>
+    </details>
+
+    <div class="case-bottom-nav">
+      <a class="btn btn-outline" href="../">&lt;- All 7 Engineering Reports</a>
+      <a class="btn btn-primary" href="../../index.html#simulators">Open Interactive Workbench -&gt;</a>
+    </div>
+  </section>
+
+  <script type="application/json" id="lab-chart-data">{"title": "ROC Detection Curve: 3-Sensor Fusion vs Single-Gas Threshold (%)", "x_label": "False Positive Rate (%)", "series_labels": ["3-Sensor Majority Fusion TPR (%)", "Single MQ-135 Sensor TPR (%)"], "x": [0.5, 1.0, 2.0, 5.0, 10.0, 15.0, 25.0, 40.0], "y": [[84.2, 91.5, 95.8, 97.8, 98.9, 99.4, 99.8, 100.0], [42.0, 56.4, 68.2, 79.1, 86.5, 90.2, 94.0, 96.8]]}</script>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
+        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
+        <div class="footer-standards mono">ISO 24495-1 · BIPM SI · W3C DTCG v8.1 · WCAG 2.2 AA / APCA Verified</div>
+      </div>
+      <div class="footer-links">
+        <a href="../../labs/">Labs</a> ·
+        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
+        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
+        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
+        <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../data/tokens.json">tokens.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-labelledby="cmd-heading">
+    <h2 id="cmd-heading" class="sr-only">Workspace Quick Jump Fuzzy Search</h2>
+    <div class="cmd-head">
+      <label for="cmd-input" class="sr-only">Fuzzy search case studies, interactive labs, simulators, and CV tracks</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
+      <button type="button" class="hdr-btn" id="cmd-close" aria-label="Close quick jump dialog">Esc</button>
+    </div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available quick jump targets"></ul>
+    <p id="cmd-empty" class="cmd-empty" hidden>No matching command found.</p>
+    <div class="cmd-foot">
+      <span><kbd>Up</kbd>/<kbd>Down</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
+      <span>Powered by Fuse.js (Offline)</span>
+    </div>
+  </dialog>
+
+  <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
+    <div class="modal-bar">
+      <h2 id="adr-heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <button type="button" class="hdr-btn" id="adr-close">Close (Esc)</button>
+    </div>
+    <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
+  </dialog>
+
+  <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../../scripts/vendor/fuse.basic.min.js" defer></script>
+  <script src="../../scripts/main.js" defer></script>
+  
+<script src="../../scripts/vendor/uPlot.iife.min.js" defer></script>
+<script src="../../scripts/vendor/panzoom.min.js" defer></script>
+<script src="../../scripts/simulators.js" defer></script>
+
+</body>
+</html>
