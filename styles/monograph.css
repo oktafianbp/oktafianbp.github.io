@@ -1558,6 +1558,10 @@ h3 {
   border-radius: var(--r-stage);
 }
 
+.uplot-mount {
+  min-height: 210px;
+}
+
 .media-plate-imgbox {
   background: var(--bg-surface-alt);
   border-radius: 6px;
