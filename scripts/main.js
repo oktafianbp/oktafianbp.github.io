@@ -65,7 +65,7 @@
       themeBtn.setAttribute("aria-label", isDark ? "Switch to Drafting Paper Light theme" : "Switch to Carbon Dark theme");
     }
     if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
-    try { localStorage.setItem("obp-theme", isDark ? "dark" : "light"); } catch (_e) {}
+    try { localStorage.setItem("obp-theme-v9", isDark ? "dark" : "light"); } catch (_e) {}
     if (announce) showToast(isDark ? "Carbon Dark theme active." : "Drafting Paper Light theme active.");
   }
   applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
@@ -549,7 +549,7 @@
     });
   }
 
-  // Register Network-First v8.0 Service Worker.
+  // Register Network-First + SWR v9.0 Service Worker with immediate update check.
   if ("serviceWorker" in navigator && window.location && window.location.protocol.indexOf("http") === 0) {
     var hadCtrl = Boolean(navigator.serviceWorker.controller);
     var reloaded = false;
@@ -560,7 +560,9 @@
       }
     });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register(ROOT + "sw.js", { updateViaCache: "none" }).catch(function () {});
+      navigator.serviceWorker.register(ROOT + "sw.js", { updateViaCache: "none" })
+        .then(function (reg) { if (reg && typeof reg.update === "function") reg.update().catch(function () {}); })
+        .catch(function () {});
     });
   }
 })();

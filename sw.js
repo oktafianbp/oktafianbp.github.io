@@ -1,5 +1,5 @@
-/* Oktafian Bayu Prakosa Engineering Monograph Service Worker v9.0.0 - True Stale-While-Revalidate + Network-First HTML */
-const CACHE_NAME = "obp-workspace-v9-0-0";
+/* Oktafian Bayu Prakosa Engineering Monograph Service Worker v9.0.1 - True Stale-While-Revalidate + Network-First HTML */
+const CACHE_NAME = "obp-workspace-v9-0-1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -59,7 +59,7 @@ self.addEventListener("fetch", (event) => {
 
   if (req.mode === "navigate" || isNetworkFirstPath(url.pathname)) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

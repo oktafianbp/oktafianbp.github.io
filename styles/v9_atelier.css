@@ -1,5 +1,15 @@
 /* Oktafian Bayu Prakosa v9.0 "Atelier Automaton" - Kinetic Swiss-Industrial Layer */
 
+[hidden] {
+  display: none !important;
+}
+
+.lab-thumb img {
+  aspect-ratio: 800 / 302;
+  width: 100%;
+  height: auto;
+}
+
 @supports (interpolate-size: allow-keywords) {
   :root {
     interpolate-size: allow-keywords;

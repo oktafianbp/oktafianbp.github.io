@@ -223,17 +223,23 @@
   var busPaused = prefersReduced();
   var animePulses = [];
 
+  function renderBusReadout() {
+    if (!busStateEl) return;
+    var base = busMode === "auto"
+      ? "AUTO RUN · %Q0.0=1 · 25.64 A · < 10 ms"
+      : (busMode === "fault"
+        ? "FAULT 31.5 A · TRIP LATCH · K1 OPEN"
+        : "E-STOP NC (%I0.1=0) · ALL COILS DROPPED");
+    busStateEl.textContent = busPaused ? base + " · PAUSED" : base;
+  }
+
   function setBusMode(mode) {
     busMode = mode;
     if (busSvg) busSvg.setAttribute("data-bus-state", mode);
     busModeBtns.forEach(function (b) {
       b.setAttribute("aria-pressed", b.getAttribute("data-bus-mode") === mode ? "true" : "false");
     });
-    if (busStateEl) {
-      if (mode === "auto") busStateEl.textContent = "AUTO RUN · %Q0.0=1 · 25.64 A · < 10 ms";
-      else if (mode === "fault") busStateEl.textContent = "FAULT 31.5 A · TRIP LATCH · K1 OPEN";
-      else busStateEl.textContent = "E-STOP NC (%I0.1=0) · ALL COILS DROPPED";
-    }
+    renderBusReadout();
     animePulses.forEach(function (inst) {
       if (!inst) return;
       if (mode === "estop" || busPaused) { if (typeof inst.pause === "function") inst.pause(); }
@@ -254,6 +260,7 @@
       document.documentElement.classList.toggle("bus-paused", busPaused);
       busPauseBtn.setAttribute("aria-pressed", busPaused ? "true" : "false");
       busPauseBtn.textContent = busPaused ? "Resume" : "Pause";
+      renderBusReadout();
       animePulses.forEach(function (inst) {
         if (!inst) return;
         if (busPaused || busMode === "estop") { if (typeof inst.pause === "function") inst.pause(); }
