@@ -419,7 +419,7 @@
   Array.prototype.slice.call(document.querySelectorAll(".zoom-trigger")).forEach(function (btn) {
     btn.addEventListener("click", function () {
       var img = btn.querySelector("img");
-      if (img) openLightbox(img.src, img.alt);
+      if (img) openLightbox(img.currentSrc || img.src, img.alt);
     });
   });
 
@@ -446,8 +446,9 @@
 
   var COMMANDS = [
     { label: "Overview & System Topology", meta: "Section", keys: "top home hero", run: function () { byId("top").scrollIntoView({ behavior: "smooth" }); } },
-    { label: "Engineering Case Studies (8 Works)", meta: "Section", keys: "projects cards portfolio", run: function () { byId("work").scrollIntoView({ behavior: "smooth" }); } },
-    { label: "Lab 01: 15 kW Motor Protection SCADA", meta: "Digital Twin", keys: "pm2230 modbus inrush trip", run: function () { activateSimTab("sim-motor-scada", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Engineering Case Studies (9 Works)", meta: "Section", keys: "projects cards portfolio", run: function () { byId("work").scrollIntoView({ behavior: "smooth" }); } },
+    { label: "View MADR v4 Architecture Decisions (6)", meta: "Modal", keys: "adr architecture decision trade-off", run: function () { openAdrModal(); } },
+    { label: "Lab 01: 15 kW Motor Protection SCADA", meta: "Digital Twin", keys: "pm2230 modbus inrush trip sparkplug", run: function () { activateSimTab("sim-motor-scada", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
     { label: "Lab 02: PT PLN 20 kV PDKB & Solar PV", meta: "Digital Twin", keys: "saidi saifi jupamu grid", run: function () { activateSimTab("sim-power-pdkb", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
     { label: "Lab 03: Siemens S7-1200 PLC Line", meta: "Digital Twin", keys: "ladder tia portal twincat", run: function () { activateSimTab("sim-plc-s7", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
     { label: "Lab 04: Cost Governance SHA-256 [Dummy]", meta: "Digital Twin", keys: "laravel rbac audit incoterms", run: function () { activateSimTab("sim-cost-governance", false); byId("simulators").scrollIntoView({ behavior: "smooth" }); } },
@@ -457,11 +458,13 @@
     { label: "IABEE Degree & ETS TOEFL ITP 590", meta: "Credential", keys: "cefr silver uii gpa", run: function () { byId("credentials").scrollIntoView({ behavior: "smooth" }); } },
     { label: "Lens: Track A (Power, Protection & PLC)", meta: "Role Lens", keys: "filter electrical automation", run: function () { applyTrackLens("power", true); showToast("Switched to Track A lens."); } },
     { label: "Lens: Track B (IIoT & Fullstack Software)", meta: "Role Lens", keys: "filter laravel software", run: function () { applyTrackLens("systems", true); showToast("Switched to Track B lens."); } },
-    { label: "Lens: Master Hybrid (All 8 Works)", meta: "Role Lens", keys: "reset filter all", run: function () { applyTrackLens("all", true); showToast("Switched to Master Hybrid lens."); } },
+    { label: "Lens: Master Hybrid (All 9 Works)", meta: "Role Lens", keys: "reset filter all", run: function () { applyTrackLens("all", true); showToast("Switched to Master Hybrid lens."); } },
     { label: "Toggle Light / Control Room Dark Theme", meta: "Action", keys: "mode appearance color", run: function () { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true); } },
+    { label: "Toggle Language (English / Bahasa Indonesia)", meta: "Action", keys: "lang bilingual translate id en", run: function () { toggleLanguage(true); } },
     { label: "Pause / Resume SCADA Flow Animation", meta: "Action", keys: "motion accessibility stop", run: function () { setFlowPaused(!document.documentElement.classList.contains("motion-paused"), true); } },
     { label: "Copy Email (ooktafian77@gmail.com)", meta: "Action", keys: "contact mail hire", run: function () { copyText("ooktafian77@gmail.com", "Copied ooktafian77@gmail.com to clipboard."); } },
     { label: "Print Executive Dossier Sheet", meta: "Action", keys: "pdf save ctrl+p", run: function () { window.print(); } },
+    { label: "Open Apply Studio Offline PWA", meta: "External", keys: "cover letter radar pwa", run: function () { window.open("https://oktafianbp.github.io/cover-letter-studio/", "_blank", "noopener,noreferrer"); } },
     { label: "Open Track A CV PDF (Google Drive)", meta: "External", keys: "resume download electrical", run: function () { window.open("https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing", "_blank", "noopener,noreferrer"); } },
     { label: "Open Master Hybrid CV PDF (Google Drive)", meta: "External", keys: "resume download master", run: function () { window.open("https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing", "_blank", "noopener,noreferrer"); } },
     { label: "Open Track B CV PDF (Google Drive)", meta: "External", keys: "resume download software", run: function () { window.open("https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing", "_blank", "noopener,noreferrer"); } },
@@ -573,7 +576,25 @@
   var motorLatchedFault = "";
   var motorAlarmAcked = false;
   var motorSboArmed = false;
+  var motorCommLost = false;
   var motorDebounceTimer = null;
+
+  function renderMotorWaveformSvg(commLost, cdab, stateMode) {
+    var wf = byId("motor-waveform-svg");
+    if (!wf) return;
+    var rxColor = commLost ? "#FBBF24" : (stateMode === "fault" ? "#FCA5A5" : "#34D399");
+    var rxTrace = commLost
+      ? '<line x1="255" y1="60" x2="444" y2="60" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 3"/><text x="348" y="54" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="9">TIMEOUT (NDEATH STALE)</text>'
+      : '<polyline fill="none" stroke="' + rxColor + '" stroke-width="2" points="74,60 255,60 258,48 272,48 275,60 282,48 298,48 301,60 315,48 338,48 341,60 444,60"/><text x="350" y="54" text-anchor="middle" fill="' + rxColor + '" font-family="monospace" font-size="8.5">SLAVE 01 9B FRAME (' + (cdab ? 'CDAB' : 'ABCD') + ')</text>';
+
+    wf.innerHTML =
+      '<text x="8" y="13" fill="#CBD5E1" font-family="monospace" font-size="9">RS-485 HALF-DUPLEX TIMING (9600 8E1 · 3.5 CHAR SILENCE)</text>' +
+      '<text x="8" y="29" fill="#38BDF8" font-family="monospace" font-size="9">TX / DE</text>' +
+      '<polyline fill="none" stroke="#38BDF8" stroke-width="2" points="74,31 92,31 95,20 218,20 221,31 444,31"/>' +
+      '<text x="156" y="29" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="8">FC03 + CRC16</text>' +
+      '<text x="8" y="58" fill="' + rxColor + '" font-family="monospace" font-size="9">RX BUS</text>' +
+      rxTrace;
+  }
 
   function syncSboButton() {
     var rbtn = byId("motor-reset-nvs");
@@ -737,6 +758,23 @@
     updateIsa18Badge(mode);
     nvsEl.textContent = motorLatchedFault ? motorLatchedFault : "CLEAR (No Active Latch)";
 
+    var visualCol = byId("motor-visual-col");
+    var qBadge = byId("motor-quality-badge");
+    var ndeathBtn = byId("motor-btn-ndeath");
+    if (visualCol) visualCol.classList.toggle("sim-stale-mode", motorCommLost);
+    if (qBadge) {
+      qBadge.setAttribute("data-quality", motorCommLost ? "bad" : "good");
+      qBadge.textContent = motorCommLost ? "Sparkplug B: BAD_COMM_FAILURE (NDEATH)" : "Sparkplug B: GOOD (DBIRTH)";
+    }
+    if (ndeathBtn) {
+      ndeathBtn.setAttribute("aria-pressed", motorCommLost ? "true" : "false");
+      ndeathBtn.textContent = motorCommLost ? "Restore Broker (DBIRTH)" : "Inject Comm Loss (NDEATH)";
+    }
+    if (motorCommLost && banner) {
+      banner.className = "status-banner status-warn";
+      banner.textContent = "STALE QUALITY (BAD_COMM_FAILURE) | Broker NDEATH received; holding last valid ADC register (" + cur.toFixed(2) + " A)";
+    }
+
     var cdab = motorWordOrder && motorWordOrder.value === "CDAB";
     var offsetZeroBased = !motorPduOffset || motorPduOffset.value === "-1";
     var regAddr = offsetZeroBased ? 3019 : 3020;
@@ -745,8 +783,9 @@
     var reqHex = reqBytes.concat([crc & 0xFF, (crc >> 8) & 0xFF]).map(hex2).join(" ");
     var words = floatToWords(v, cdab);
 
-    byId("motor-modbus-req").textContent = reqHex + " (Reg 3020 @ offset " + (offsetZeroBased ? "-1" : "0") + ")";
-    byId("motor-modbus-words").textContent = "0x" + hex4(words[0]) + " 0x" + hex4(words[1]) + " (" + (cdab ? "CDAB" : "ABCD") + " -> " + v.toFixed(1) + " V)";
+    byId("motor-modbus-req").textContent = (motorCommLost ? "[NO ACK] " : "") + reqHex + " (Reg 3020 @ offset " + (offsetZeroBased ? "-1" : "0") + ")";
+    byId("motor-modbus-words").textContent = (motorCommLost ? "[STALE] " : "") + "0x" + hex4(words[0]) + " 0x" + hex4(words[1]) + " (" + (cdab ? "CDAB" : "ABCD") + " -> " + v.toFixed(1) + " V)";
+    renderMotorWaveformSvg(motorCommLost, cdab, mode);
   }
 
   function clearMotorTimer() {
@@ -818,6 +857,15 @@
         motorAlarmAcked = true;
         renderMotorState();
         showToast("ISA-18.2 alarm acknowledged (steady state).");
+      });
+    }
+
+    var ndeathBtnEl = byId("motor-btn-ndeath");
+    if (ndeathBtnEl) {
+      ndeathBtnEl.addEventListener("click", function () {
+        motorCommLost = !motorCommLost;
+        renderMotorState();
+        showToast(motorCommLost ? "Sparkplug B NDEATH injected (stale telemetry mode)." : "Sparkplug B DBIRTH restored (GOOD quality).");
       });
     }
 
@@ -1002,6 +1050,21 @@
     byId("plc-q05").textContent = q05 ? "ACTIVE" : "OFF";
 
     renderPlcMimicSvg(q00, q01, q04, q06, q05, temp, level);
+
+    var plcWf = byId("plc-waveform-svg");
+    if (plcWf) {
+      var eY = plcEstopFault ? 26 : 16;
+      var q0Y = q00 ? 36 : 46;
+      var q1Y = q01 ? 56 : 66;
+      plcWf.innerHTML =
+        '<text x="8" y="12" fill="#CBD5E1" font-family="monospace" font-size="9">IEC 61131-3 INTERLOCK LOGIC LEVELS</text>' +
+        '<text x="8" y="25" fill="#F8FAFC" font-family="monospace" font-size="8.5">%I0.1 NC</text>' +
+        '<polyline fill="none" stroke="' + (plcEstopFault ? '#FCA5A5' : '#34D399') + '" stroke-width="2" points="78,16 180,16 184,' + eY + ' 444,' + eY + '"/>' +
+        '<text x="8" y="45" fill="#34D399" font-family="monospace" font-size="8.5">%Q0.0 CONV</text>' +
+        '<polyline fill="none" stroke="#34D399" stroke-width="2" points="78,46 180,46 184,' + q0Y + ' 444,' + q0Y + '"/>' +
+        '<text x="8" y="65" fill="#38BDF8" font-family="monospace" font-size="8.5">%Q0.1 FILL</text>' +
+        '<polyline fill="none" stroke="#38BDF8" stroke-width="2" points="78,66 180,66 184,' + q1Y + ' 444,' + q1Y + '"/>';
+    }
 
     var banner = byId("plc-status-banner");
     if (plcEstopFault) {
@@ -1462,4 +1525,154 @@
 
   if (telRefresh) telRefresh.addEventListener("click", refreshLiveApi);
   loadSnapshot();
+
+  // Purdue L0-L3 / C4 architecture layer switcher.
+  var purdueBtns = Array.prototype.slice.call(document.querySelectorAll("[data-purdue-layer]"));
+  var purdueBoxes = Array.prototype.slice.call(document.querySelectorAll("[data-purdue-box]"));
+  purdueBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-purdue-layer") || "all";
+      purdueBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      purdueBoxes.forEach(function (box) {
+        var k = box.getAttribute("data-purdue-box");
+        box.setAttribute("data-active", (target === "all" || target === k) ? "true" : "false");
+      });
+    });
+  });
+
+  // MADR v4 Architecture Decision Records modal viewer.
+  var adrDialog = byId("adr-dialog");
+  var adrOpenBtn = byId("adr-open-btn");
+  var adrCloseBtn = byId("adr-close");
+  var adrListEl = byId("adr-list");
+  var lastFocusedBeforeAdr = null;
+  var adrLoaded = false;
+
+  function loadAdrs() {
+    if (!adrListEl || adrLoaded) return;
+    fetch("data/adrs.json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (payload) {
+        adrLoaded = true;
+        adrListEl.innerHTML = "";
+        (payload.adrs || []).forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "adr-item";
+          var head = document.createElement("div");
+          head.className = "adr-item-head";
+          var idTag = document.createElement("code");
+          idTag.textContent = item.id + " · " + item.project;
+          var stTag = document.createElement("span");
+          stTag.className = "kpi-pill-emerald";
+          stTag.textContent = item.status + " (" + item.date + ")";
+          head.appendChild(idTag);
+          head.appendChild(stTag);
+          var titleEl = document.createElement("h3");
+          titleEl.textContent = item.title;
+          var decEl = document.createElement("p");
+          decEl.innerHTML = "<strong>Decision:</strong> ";
+          decEl.appendChild(document.createTextNode(item.decision));
+          var rejEl = document.createElement("p");
+          rejEl.innerHTML = "<strong>Rejected Alternative:</strong> ";
+          rejEl.appendChild(document.createTextNode(item.alternatives_rejected));
+          card.appendChild(head);
+          card.appendChild(titleEl);
+          card.appendChild(decEl);
+          card.appendChild(rejEl);
+          adrListEl.appendChild(card);
+        });
+      })
+      .catch(function (err) {
+        if (adrListEl) adrListEl.textContent = "Unable to load data/adrs.json (" + err.message + "). Verify online or open via local server.";
+      });
+  }
+
+  function openAdrModal() {
+    if (!adrDialog) return;
+    lastFocusedBeforeAdr = document.activeElement;
+    loadAdrs();
+    if (typeof adrDialog.showModal === "function") {
+      if (!adrDialog.open) adrDialog.showModal();
+    } else {
+      adrDialog.setAttribute("open", "");
+    }
+    if (adrCloseBtn) adrCloseBtn.focus();
+  }
+
+  function closeAdrModal() {
+    if (!adrDialog) return;
+    if (typeof adrDialog.close === "function" && adrDialog.open) adrDialog.close();
+    else adrDialog.removeAttribute("open");
+    if (lastFocusedBeforeAdr && typeof lastFocusedBeforeAdr.focus === "function") lastFocusedBeforeAdr.focus();
+  }
+
+  if (adrOpenBtn) adrOpenBtn.addEventListener("click", openAdrModal);
+  if (adrCloseBtn) adrCloseBtn.addEventListener("click", closeAdrModal);
+  if (adrDialog) {
+    adrDialog.addEventListener("click", function (e) { if (e.target === adrDialog) closeAdrModal(); });
+    adrDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeAdrModal(); });
+  }
+
+  // Lazy bilingual EN/ID UI switcher (zero KB payload on default English load).
+  var langToggle = byId("lang-toggle");
+  var langLabel = byId("lang-toggle-label");
+  var i18nEnCache = {};
+  var i18nIdCache = null;
+  var currentLang = "en";
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
+    i18nEnCache[el.getAttribute("data-i18n")] = el.textContent;
+  });
+
+  function applyLanguage(lang, announce) {
+    var next = lang === "id" ? "id" : "en";
+    if (next === "id" && !i18nIdCache) {
+      fetch("data/i18n_id.json")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (dict) {
+          i18nIdCache = dict;
+          applyLanguage("id", announce);
+        })
+        .catch(function (err) {
+          showToast("Indonesian dictionary unavailable (" + err.message + ").");
+        });
+      return;
+    }
+    currentLang = next;
+    document.documentElement.lang = next;
+    var map = next === "id" ? i18nIdCache : i18nEnCache;
+    Array.prototype.slice.call(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (map && map[k]) el.textContent = map[k];
+    });
+    if (langToggle) langToggle.setAttribute("aria-pressed", next === "id" ? "true" : "false");
+    if (langLabel) langLabel.textContent = next === "id" ? "ID / EN" : "EN / ID";
+    try { localStorage.setItem("obp-lang", next); } catch (e) {}
+    if (announce) showToast(next === "id" ? "Bahasa antarmuka disetel ke Indonesia." : "Interface language set to English.");
+  }
+
+  function toggleLanguage(announce) {
+    applyLanguage(currentLang === "en" ? "id" : "en", announce);
+  }
+
+  if (langToggle) langToggle.addEventListener("click", function () { toggleLanguage(true); });
+  try {
+    var qpLang = new URLSearchParams(window.location.search).get("lang");
+    if (qpLang === "id" || (!qpLang && localStorage.getItem("obp-lang") === "id")) {
+      applyLanguage("id", false);
+    }
+  } catch (e) {}
+
+  // Offline-first PWA Service Worker registration over HTTP(S).
+  if ("serviceWorker" in navigator && window.location && window.location.protocol.indexOf("http") === 0) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
 })();

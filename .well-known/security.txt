@@ -1,0 +1,5 @@
+Contact: mailto:ooktafian77@gmail.com
+Expires: 2027-12-06T00:00:00Z
+Preferred-Languages: en, id
+Canonical: https://oktafianbp.github.io/.well-known/security.txt
+Policy: https://github.com/oktafianbp/oktafianbp.github.io/blob/main/SECURITY.md

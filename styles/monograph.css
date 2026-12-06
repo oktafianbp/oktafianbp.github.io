@@ -1,84 +1,13 @@
-/* Oktafian Bayu Prakosa Engineering Workspace v4 (Dual-Theme WCAG 2.2 AA + APCA verified). */
+/* Oktafian Bayu Prakosa Engineering Workspace v5.1 (DTCG oklch tokens loaded via styles/tokens.css). */
 
 :root {
-  --bg-canvas: #F2F7F5;
-  --bg-white: #FFFFFF;
-  --bg-topbar: rgba(255, 255, 255, 0.88);
-  --bg-dock: #0A2420;
-  --bg-console: #0F172A;
-  --bg-bezel: #1E293B;
-
-  --ink-primary: #0F172A;
-  --ink-muted: #475569;
-  --ink-light: #F8FAFC;
-  --ink-light-muted: #CBD5E1;
-
-  --border-subtle: #DCE7E3;
-  --border-strong: #64748B;
   --border-console: #334155;
-
-  --accent-emerald: #047857;
-  --accent-emerald-dark: #065F46;
-  --accent-cobalt: #1D4ED8;
-  --accent-cobalt-dark: #1E40AF;
-  --accent-amber: #B45309;
-  --accent-amber-dark: #92400E;
-  --accent-rose: #BE123C;
-  --accent-rose-dark: #9F1239;
-
-  --scada-emerald: #34D399;
-  --scada-sky: #38BDF8;
-  --scada-amber: #FBBF24;
-  --scada-crimson: #FCA5A5;
-
-  --tint-emerald: #ECFDF5;
-  --tint-blue: #EFF6FF;
-  --tint-amber: #FFFBEB;
-  --tint-rose: #FFF1F2;
-
-  --dock-w: 72px;
-  --r-card: 16px;
-  --card-pad: 16px;
-  --r-stage: 10px;
-  --ease-out-quart: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   --shadow-card: 0 0 0 1px rgba(15, 23, 42, 0.06), 0 4px 18px -4px rgba(10, 36, 32, 0.07);
-  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-serif: "Source Serif 4", Georgia, Cambria, serif;
-  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
 }
 
-/* Control Room Dark mode: 13/13 dark pairs verified WCAG 2.2 AA + APCA via contrast-batch.py. */
 [data-theme="dark"] {
-  --bg-canvas: #081216;
-  --bg-white: #0F1D22;
-  --bg-topbar: rgba(15, 29, 34, 0.90);
-  --bg-dock: #061714;
-  --bg-console: #0B1520;
-  --bg-bezel: #162635;
-
-  --ink-primary: #F8FAFC;
-  --ink-muted: #CBD5E1;
-
-  --border-subtle: #233B44;
-  --border-strong: #64748B;
   --border-console: #334155;
-
-  --accent-emerald: #34D399;
-  --accent-emerald-dark: #6EE7B7;
-  --accent-cobalt: #38BDF8;
-  --accent-cobalt-dark: #7DD3FC;
-  --accent-amber: #FBBF24;
-  --accent-amber-dark: #FCD34D;
-  --accent-rose: #FDA4AF;
-  --accent-rose-dark: #FECDD3;
-
-  --tint-emerald: #0B2620;
-  --tint-blue: #0E2138;
-  --tint-amber: #291F0B;
-  --tint-rose: #2B121B;
-
   --rim-light: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   --shadow-card: 0 0 0 1px rgba(148, 163, 184, 0.12), 0 8px 24px -6px rgba(0, 0, 0, 0.45);
 }
@@ -104,6 +33,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  scrollbar-gutter: stable;
   background: var(--bg-canvas);
   color: var(--ink-primary);
 }
@@ -2218,10 +2148,274 @@ dialog.cmd-dialog::backdrop {
   border-top: 3px solid var(--scada-emerald);
 }
 
+/* v5.1 Industrial Architecture: Purdue L0-L3, MADR ADR Modal, Sparkplug B Stale Overlay, Popover Glossary & High Contrast. */
+.purdue-panel {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-white);
+  box-shadow: var(--shadow-card), var(--rim-light);
+}
+
+.purdue-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.purdue-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.purdue-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: background var(--dur-hover) var(--ease-out-quart), border-color var(--dur-hover) var(--ease-out-quart);
+}
+
+.purdue-btn[aria-selected="true"] {
+  background: var(--bg-dock);
+  color: #FFFFFF;
+  border-color: var(--accent-emerald);
+}
+
+.purdue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.purdue-layer {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  transition: border-color var(--dur-hover) var(--ease-out-quart), background var(--dur-hover) var(--ease-out-quart);
+}
+
+.purdue-layer[data-active="true"] {
+  border-color: var(--accent-emerald);
+  background: var(--tint-emerald);
+}
+
+.purdue-layer h3 {
+  margin: 0 0 4px;
+  font-size: 0.86rem;
+  font-family: var(--font-mono);
+  color: var(--ink-primary);
+}
+
+.purdue-layer p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+dialog.adr-dialog {
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 0;
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+  max-width: min(820px, calc(100vw - 24px));
+  width: 100%;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 150ms var(--ease-out-quart), transform 150ms var(--ease-out-quart), overlay 150ms allow-discrete, display 150ms allow-discrete;
+}
+
+@starting-style {
+  dialog.adr-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+
+dialog.adr-dialog::backdrop {
+  background: rgba(6, 20, 18, 0.78);
+}
+
+.adr-list {
+  display: grid;
+  gap: 10px;
+  max-height: min(68dvh, 520px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.adr-item {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--bg-canvas);
+}
+
+.adr-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.adr-item h3 {
+  margin: 0 0 6px;
+  font-size: 0.96rem;
+  font-family: var(--font-serif);
+}
+
+.adr-item p {
+  margin: 0 0 4px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.quality-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--scada-emerald);
+  color: var(--scada-emerald);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.quality-badge[data-quality="bad"] {
+  border-style: dashed;
+  border-color: var(--scada-amber);
+  color: var(--scada-amber);
+  background: rgba(251, 191, 36, 0.14);
+}
+
+.sim-stale-mode .kv-val,
+.sim-stale-mode .svg-instrument-box {
+  outline: 2px dashed var(--scada-amber);
+  outline-offset: 2px;
+}
+
+.waveform-box {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #071815;
+  border: 1px solid var(--border-console);
+}
+
+.glossary-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+[popover].glossary-popover {
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 140ms var(--ease-out-quart), transform 140ms var(--ease-out-quart);
+}
+
+@starting-style {
+  [popover].glossary-popover:popover-open {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+[popover].glossary-popover::backdrop {
+  background: rgba(6, 20, 18, 0.5);
+}
+
+@supports (grid-template-rows: subgrid) {
+  .work-card {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    align-content: start;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .workspace-topbar {
+    background: var(--bg-white) !important;
+    backdrop-filter: none !important;
+    border-bottom: 2px solid var(--ink-primary);
+  }
+  .dash-card, .work-card, .kpi-card, .purdue-panel, .purdue-layer, .timeline-card {
+    border: 2px solid var(--ink-primary) !important;
+    box-shadow: none !important;
+  }
+  :root {
+    --ink-muted: #0F172A;
+    --border-subtle: #334155;
+  }
+  [data-theme="dark"] {
+    --ink-muted: #F8FAFC;
+    --border-subtle: #94A3B8;
+  }
+}
+
+@media (forced-colors: active) {
+  .workspace-topbar, .dash-card, .work-card, .kpi-card, .purdue-panel, .console-dark, .app-dock, .collections-rail {
+    background: Canvas !important;
+    color: CanvasText !important;
+    border: 1px solid CanvasText !important;
+  }
+  a { color: LinkText !important; }
+  button, .btn, .pill-btn, .track-btn, .util-btn {
+    background: ButtonFace !important;
+    color: ButtonText !important;
+    border: 1px solid ButtonText !important;
+  }
+  [aria-pressed="true"], [aria-selected="true"] {
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+}
+
+.noscript-banner {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--accent-amber);
+  background: var(--tint-amber);
+  color: var(--ink-primary);
+}
+
 /* Executive print stylesheet (Ctrl+P -> crisp A4 dossier). */
 @media print {
   .app-dock, .collections-rail, .workspace-topbar, .scroll-progress, .toast-region,
-  .sim-toolbar, .track-lens-bar, .copy-inline-btn, .flow-toggle-btn, dialog {
+  .sim-toolbar, .track-lens-bar, .copy-inline-btn, .flow-toggle-btn, .purdue-tabs, dialog, [popover] {
     display: none !important;
   }
   body, html, .dash-card, .work-card, .console-dark {

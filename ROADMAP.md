@@ -1,0 +1,13 @@
+# Roadmap
+
+## v5.1 (Current)
+- W3C DTCG `2025.10` token pipeline (`data/tokens.json`, `oklch()`, `color-mix()`)
+- WebP media optimization + multi-size PWA icons (`manifest.webmanifest`, `sw.js`, `404.html`)
+- Machine-readable `llms.txt`, Atom `feed.xml`, `.well-known/security.txt`, rich JSON-LD `@graph`
+- Purdue L0-L3 / C4 switcher, MADR v4 ADR modal viewer, Sparkplug B `NDEATH` stale overlay, pure-SVG Modbus/PLC waveform timing inspector, and lazy EN/ID switcher
+- Apply Studio PWA showcase integration + automated Lighthouse & `lychee` CI gates
+
+## Planned
+- Interactive Wokwi ESP32 public simulation links embedded directly alongside hardware plates
+- Automated Zenodo DOI citation synchronization for tagged engineering releases
+- Custom domain migration readiness (`CANONICAL_ORIGIN` single-variable switch)

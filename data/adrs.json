@@ -1,0 +1,71 @@
+{
+  "schema": "MADR-4.0.0",
+  "adrs": [
+    {
+      "id": "ADR-0001",
+      "project": "industrial-3phase-motor-protection-scada",
+      "title": "Dual-Core FreeRTOS Isolation Between Modbus Protection and Web SCADA",
+      "status": "Accepted",
+      "date": "2026-09-10",
+      "context": "180 A DOL startup peaks and sporadic Wi-Fi/HTTP client requests share one ESP32 SoC controlling a 15 kW compressor contactor (Fuji SC-N2) via EL817 5 kV opto-isolation.",
+      "decision": "Pin deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU polling, MAX31865 PT100 reads, 7.0 s DOL debounce, and NVS fault latching strictly to Core 1, while isolating WebSocket/HTTP HMI telemetry to Core 0 via mutex-guarded ring buffers.",
+      "alternatives_rejected": "Single-loop Arduino scheduler (vulnerable to 200-800 ms Wi-Fi TCP stalls causing false nuisance trips or delayed overcurrent shutdown).",
+      "consequences": "Protection scan deterministically meets 500 ms deadline even during concurrent WebSocket refreshes; slight RAM cost (+16 KB stack) is acceptable inside 520 KB SRAM."
+    },
+    {
+      "id": "ADR-0002",
+      "project": "enterprise-manufacturing-cost-governance",
+      "title": "SHA-256 Append-Only Hash Chain & Segregation of Duties for Cost Governance",
+      "status": "Accepted",
+      "date": "2026-10-02",
+      "context": "Multi-division manufacturing quotations involve distinct Engineering, Logistics, Finance, and Executive approvers requiring tamper-evident auditability under ISO 37001 controls.",
+      "decision": "Chain every state transition with SHA-256 over (prev_hash || canonical_payload || actor_role || utc_ts), enforce RBAC + division write locks (HTTP 422 on UNDER_REVIEW/APPROVED), and verify clean-room behavior via 394 automated tests.",
+      "alternatives_rejected": "Mutable updated_at columns alone (allows silent post-approval alteration without cryptographic proof).",
+      "consequences": "Any single-byte DB tampering invalidates downstream hashes immediately; public reference repository strictly substitutes synthetic [DUMMY EXAMPLE] integers."
+    },
+    {
+      "id": "ADR-0003",
+      "project": "siemens-s7-1200-plc-automation-suite",
+      "title": "Hardwired NC E-Stop Priority & Conveyor/Valve Mutual Exclusion in IEC 61131-3",
+      "status": "Accepted",
+      "date": "2025-11-18",
+      "context": "Automated milk-filling conveyors (%Q0.0) and fill solenoids (%Q0.1) risk spillage or mechanical hazard if energized concurrently or if software timers mask emergency stop.",
+      "decision": "Enforce hardwired NC E-Stop (%I0.1) gating in hardware and rung-0 interlocks, lock conveyor %Q0.0 OFF whenever fill valve %Q0.1 timer is active, and verify 10 LAD/FBD/SCL modules in S7-PLCSIM + pytest FSM harnesses.",
+      "alternatives_rejected": "NO push-button stop bit only (fails unsafe on wire break) or fixed open-loop belt timing without %I0.2 bottle indexing.",
+      "consequences": "Zero spill overlap states across tested fault injections; mirrors TwinCAT 3 Structured Text logic cleanly."
+    },
+    {
+      "id": "ADR-0004",
+      "project": "power-grid-pdkb-and-solar-pv-engineering",
+      "title": "IEEE 1366 SAIDI/SAIFI Attribution & 600W LiFePO4 Sizing for Rural Grids",
+      "status": "Accepted",
+      "date": "2026-05-15",
+      "context": "Medium-voltage 20 kV feeder maintenance traditionally forces planned blackouts across tens of thousands of customers, while grid extension to peripheral RTH streets carries steep pole-wiring CAPEX.",
+      "decision": "Quantify PDKB live-line impact over 347 verified jobs (18,143.197 kWh saved, >55% SAIDI cut) using feeder tariff/customer-weighted IEEE 1366 formulas, and deploy modular 100 Wp LiFePO4 off-grid poles achieving 87.6% CAPEX reduction (DOI: 10.66031/jupamu.v1i3.297).",
+      "alternatives_rejected": "Extending 220 VAC overhead lines into low-load green spaces (Rp 2,036,000 vs Rp 253,000/unit) or relying on lead-acid batteries with shallow cycle life.",
+      "consequences": "Reproducible Python IEEE 1366 & PV autonomy calculators published with deterministic CI regression tests."
+    },
+    {
+      "id": "ADR-0005",
+      "project": "solar-iot-paddy-field-telemetry",
+      "title": "On-Device Gaussian Naive Bayes Inference Under Solar NB-IoT Power Budget",
+      "status": "Accepted",
+      "date": "2025-07-22",
+      "context": "Remote paddy field telemetry over SIM7000E 4G LTE/NB-IoT experiences intermittent rural signal and strict 18 Wh solar daily energy budgets.",
+      "decision": "Execute integer/float Gaussian Naive Bayes soil fertility classification locally on MCU from TCS3200 RGB frequencies + FC-28 moisture (93.34% accuracy, n=50) before batching compact uplink frames.",
+      "alternatives_rejected": "Streaming high-rate raw optical/soil waveforms to cloud ML endpoints (excess cellular TX current draw and blind operation during dropouts).",
+      "consequences": "Node keeps local fertility state actionable offline while cutting SIM7000E active airtime significantly."
+    },
+    {
+      "id": "ADR-0006",
+      "project": "oktafianbp.github.io",
+      "title": "Build-Time GitHub Actions Telemetry Snapshot + Zero-Framework PWA Shell",
+      "status": "Accepted",
+      "date": "2026-12-06",
+      "context": "Client-side portfolio visits often fail GitHub REST API unauthenticated rate limits (60 req/hr) and break inside restricted factory/site networks.",
+      "decision": "Generate static data/repos_snapshot.json and feed.xml on scheduled GitHub Actions Monday 01:00 UTC runs, pair with a 3-zone DTCG oklch() UI shell + Service Worker cache, and maintain graceful STALE/LIVE error states.",
+      "alternatives_rejected": "Pure client-side live API fetching on page load (rate-limit 403) or heavy React/Next.js SPA bundles.",
+      "consequences": "Guaranteed instant first paint, zero external runtime failure points, and full offline interview readiness."
+    }
+  ]
+}

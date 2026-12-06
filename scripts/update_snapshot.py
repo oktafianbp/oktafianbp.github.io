@@ -1,5 +1,6 @@
-"""Refresh data/repos_snapshot.json from the public GitHub REST API (zero external deps)."""
+"""Refresh data/repos_snapshot.json and Atom feed.xml from public GitHub REST API."""
 import datetime
+import html
 import json
 import os
 import pathlib
@@ -11,6 +12,7 @@ OWNER = os.environ.get("GH_OWNER", "oktafianbp")
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "data" / "repos_snapshot.json"
+FEED_PATH = ROOT / "feed.xml"
 
 ENG_REPOS = {
     "industrial-3phase-motor-protection-scada",
@@ -27,7 +29,7 @@ ENG_REPOS = {
 def api_get(url):
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "oktafianbp-portfolio-snapshot/1.0",
+        "User-Agent": "oktafianbp-portfolio-snapshot/1.1",
     }
     if TOKEN:
         headers["Authorization"] = f"Bearer {TOKEN}"
@@ -36,7 +38,46 @@ def api_get(url):
         return json.loads(resp.read().decode("utf-8"))
 
 
+def write_atom_feed(payload: dict) -> None:
+    updated = payload.get("generated_at") or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    entries = []
+    for rp in payload.get("repos", [])[:15]:
+        name = html.escape(rp.get("name", ""))
+        url = html.escape(rp.get("html_url", ""))
+        desc = html.escape(rp.get("description") or "Engineering repository update")
+        pushed = html.escape(rp.get("pushed_at") or updated)
+        ci_info = rp.get("ci") or {}
+        ci_state = html.escape(f"{ci_info.get('name') or 'Workflow'}: {ci_info.get('conclusion') or 'none'}")
+        entries.append(
+            "  <entry>\n"
+            f"    <title>{name} ({ci_state})</title>\n"
+            f"    <link href=\"{url}\"/>\n"
+            f"    <id>{url}#{pushed}</id>\n"
+            f"    <updated>{pushed}</updated>\n"
+            f"    <summary>{desc}</summary>\n"
+            "  </entry>"
+        )
+    atom = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom">\n'
+        '  <title>Oktafian Bayu Prakosa Engineering &amp; CI Telemetry Feed</title>\n'
+        '  <link href="https://oktafianbp.github.io/feed.xml" rel="self"/>\n'
+        '  <link href="https://oktafianbp.github.io/"/>\n'
+        f'  <updated>{html.escape(updated)}</updated>\n'
+        '  <id>https://oktafianbp.github.io/</id>\n'
+        '  <author><name>Oktafian Bayu Prakosa, S.T.</name></author>\n'
+        + "\n".join(entries)
+        + "\n</feed>\n"
+    )
+    FEED_PATH.write_text(atom, encoding="utf-8")
+
+
 def main():
+    if "--feed-only" in sys.argv and OUT_PATH.exists():
+        write_atom_feed(json.loads(OUT_PATH.read_text(encoding="utf-8")))
+        print(f"Regenerated {FEED_PATH} from existing snapshot.")
+        return 0
+
     repos = api_get(f"https://api.github.com/users/{OWNER}/repos?per_page=100&sort=pushed")
     items = []
     for r in sorted(repos, key=lambda x: x.get("pushed_at") or "", reverse=True):
@@ -75,7 +116,7 @@ def main():
     passing_eng = [x for x in items if x["name"] in ENG_REPOS and x["ci"]["conclusion"] == "success"]
 
     new_payload = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "owner": OWNER,
         "source": "github_actions_snapshot",
@@ -89,16 +130,18 @@ def main():
         "repos": items,
     }
 
-    # Avoid noisy timestamp-only commits when repository state is unchanged.
     if OUT_PATH.exists():
         old = json.loads(OUT_PATH.read_text(encoding="utf-8"))
         if old.get("summary") == new_payload["summary"] and old.get("repos") == new_payload["repos"]:
+            if not FEED_PATH.exists():
+                write_atom_feed(old)
             print("No repository changes detected; keeping existing repos_snapshot.json.")
             return 0
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(new_payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated {OUT_PATH}: {new_payload['summary']}")
+    write_atom_feed(new_payload)
+    print(f"Updated {OUT_PATH} and {FEED_PATH}: {new_payload['summary']}")
     return 0
 
 

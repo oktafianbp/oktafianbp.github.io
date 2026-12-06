@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference this engineering portfolio or its client-side Modbus/IEEE-1366/IEC-61131-3 simulators, please cite:"
+title: "Oktafian Bayu Prakosa Engineering Telemetry Workspace & SCADA Portfolio"
+authors:
+  - family-names: Prakosa
+    given-names: Oktafian Bayu
+type: software
+url: "https://oktafianbp.github.io/"
+repository-code: "https://github.com/oktafianbp/oktafianbp.github.io"
+license: MIT
+version: "5.1.0"
+date-released: "2026-12-06"
+keywords:
+  - scada
+  - industrial-automation
+  - siemens-s7-1200
+  - modbus-rtu
+  - power-systems
+  - ieee-1366
+  - esp32
+  - design-tokens
