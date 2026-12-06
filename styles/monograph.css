@@ -33,9 +33,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-  scrollbar-gutter: stable;
+  scrollbar-width: none;
   background: var(--bg-canvas);
   color: var(--ink-primary);
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 h1, h2, h3 {

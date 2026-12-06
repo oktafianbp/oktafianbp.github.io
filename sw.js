@@ -1,10 +1,11 @@
 /* Offline-first Service Worker for Oktafian Bayu Prakosa Engineering Workspace */
-const CACHE_NAME = "obp-workspace-v5-1-0";
+const CACHE_NAME = "obp-workspace-v6-0-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./404.html",
   "./manifest.webmanifest",
+  "./styles/fonts.css",
   "./styles/tokens.css",
   "./styles/monograph.css",
   "./scripts/theme-boot.js",

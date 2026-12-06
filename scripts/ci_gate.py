@@ -129,7 +129,15 @@ def main():
                 errors.append(f"Missing local asset referenced in HTML: {clean}")
 
     # Enforce <= 300 KB byte budget and flag unreferenced orphan assets.
-    ref_corpus = html + "\n" + (ROOT / "manifest.webmanifest").read_text(encoding="utf-8") + "\n" + (ROOT / "scripts" / "simulators.js").read_text(encoding="utf-8")
+    ref_corpus = (
+        html
+        + "\n"
+        + (ROOT / "manifest.webmanifest").read_text(encoding="utf-8")
+        + "\n"
+        + (ROOT / "scripts" / "simulators.js").read_text(encoding="utf-8")
+        + "\n"
+        + ((ROOT / "styles" / "fonts.css").read_text(encoding="utf-8") if (ROOT / "styles" / "fonts.css").exists() else "")
+    )
     for asset_file in (ROOT / "assets").rglob("*"):
         if not asset_file.is_file():
             continue

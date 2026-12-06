@@ -117,7 +117,7 @@
     flowButtons.forEach(function (btn) {
       btn.setAttribute("aria-pressed", paused ? "true" : "false");
       btn.textContent = paused ? "Resume Flow" : "Pause Flow";
-      btn.setAttribute("aria-label", paused ? "Resume animated telemetry flow" : "Pause animated telemetry flow");
+      btn.setAttribute("aria-label", paused ? "Resume Flow - Resume animated telemetry" : "Pause Flow - Pause animated telemetry");
     });
     if (announce) showToast(paused ? "Animated telemetry flow paused." : "Animated telemetry flow resumed.");
   }
@@ -207,6 +207,12 @@
       cvHref: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
       cvLabel: "Track B CV: IIoT & Fullstack (PDF)",
       note: "Track B Focus (IIoT & Enterprise Software): Clean-room 6-division cost-estimation & approval architecture (Laravel 11, PHP 8.3, OWASP Top 10, GitLab CI/CD, 394 automated tests, 85% ETag cut), dual-core ESP32 FreeRTOS Web SCADA, and 4G LTE on-device Gaussian Naive Bayes telemetry."
+    },
+    advisory: {
+      filter: "advisory",
+      cvHref: "#dossier",
+      cvLabel: "Track C Brief & 2-Page CVs",
+      note: "Track C Focus (Big 4 Tech Risk, OT Resilience & Energy ESG): ISO 37001 / OWASP multi-division governance (394 tests, 6,255 assertions, SHA-256 tamper chain), IEC 60947 OT-IT SCADA isolation, 347 energized 20 kV PDKB jobs (18,143.197 kWh / Scope-2 ESG), and 4 reproducible Google Colab Monte Carlo / TinyML labs."
     }
   };
   var trackButtons = Array.prototype.slice.call(document.querySelectorAll("[data-track-lens]"));
@@ -458,6 +464,7 @@
     { label: "IABEE Degree & ETS TOEFL ITP 590", meta: "Credential", keys: "cefr silver uii gpa", run: function () { byId("credentials").scrollIntoView({ behavior: "smooth" }); } },
     { label: "Lens: Track A (Power, Protection & PLC)", meta: "Role Lens", keys: "filter electrical automation", run: function () { applyTrackLens("power", true); showToast("Switched to Track A lens."); } },
     { label: "Lens: Track B (IIoT & Fullstack Software)", meta: "Role Lens", keys: "filter laravel software", run: function () { applyTrackLens("systems", true); showToast("Switched to Track B lens."); } },
+    { label: "Lens: Track C (Big 4 Tech Risk & Energy ESG)", meta: "Role Lens", keys: "filter big4 advisory risk esg audit", run: function () { applyTrackLens("advisory", true); showToast("Switched to Track C Big 4 lens."); } },
     { label: "Lens: Master Hybrid (All 9 Works)", meta: "Role Lens", keys: "reset filter all", run: function () { applyTrackLens("all", true); showToast("Switched to Master Hybrid lens."); } },
     { label: "Toggle Light / Control Room Dark Theme", meta: "Action", keys: "mode appearance color", run: function () { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true); } },
     { label: "Toggle Language (English / Bahasa Indonesia)", meta: "Action", keys: "lang bilingual translate id en", run: function () { toggleLanguage(true); } },
@@ -1651,7 +1658,10 @@
       var k = el.getAttribute("data-i18n");
       if (map && map[k]) el.textContent = map[k];
     });
-    if (langToggle) langToggle.setAttribute("aria-pressed", next === "id" ? "true" : "false");
+    if (langToggle) {
+      langToggle.setAttribute("aria-pressed", next === "id" ? "true" : "false");
+      langToggle.setAttribute("aria-label", next === "id" ? "ID / EN - Ubah bahasa antarmuka" : "EN / ID - Switch interface language");
+    }
     if (langLabel) langLabel.textContent = next === "id" ? "ID / EN" : "EN / ID";
     try { localStorage.setItem("obp-lang", next); } catch (e) {}
     if (announce) showToast(next === "id" ? "Bahasa antarmuka disetel ke Indonesia." : "Interface language set to English.");

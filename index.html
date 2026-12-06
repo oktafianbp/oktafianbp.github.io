@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#0A2420">
   <title>Oktafian Bayu Prakosa, S.T. | Engineering Workspace &amp; SCADA Portfolio</title>
   <meta name="description" content="Industrial telemetry workspace, 5 interactive SCADA/PLC/20 kV labs, MADR v4 ADRs, Purdue L0-L3 topology, 11 CI-verified GitHub repos, Apply Studio PWA showcase, and Notion dossier of Oktafian Bayu Prakosa, S.T. (IABEE UII, ETS TOEFL ITP 590 Silver).">
@@ -15,9 +15,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="feed.xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
+  <link rel="stylesheet" href="styles/fonts.css">
 
   <meta property="og:title" content="Oktafian Bayu Prakosa, S.T. | Engineering Workspace &amp; SCADA Portfolio">
   <meta property="og:description" content="Explore 9 color-coded engineering works, MADR v4 ADRs, 5 interactive SCADA/PLC/20 kV simulators, Apply Studio PWA, and Notion dossier.">
@@ -156,7 +156,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><rect x="2.5" y="4.5" width="19" height="15"/><path d="M5 13h3l2-5 3 8 2-3h4"/></svg>
           <span>SCADA</span>
         </a>
-        <a class="dock-link" href="#telemetry" data-active="false" aria-label="Live CI Telemetry" title="Live Repository CI Telemetry">
+        <a class="dock-link" href="#telemetry" data-active="false" aria-label="CI Feed - Live Repository Telemetry" title="Live Repository CI Telemetry">
           <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8.2v7.6M18 8.2v2.3l-12 2.5"/></svg>
           <span>CI Feed</span>
         </a>
@@ -168,7 +168,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="9" r="5"/><path d="M9 13.5V21l3-2 3 2v-7.5"/></svg>
           <span>TOEFL</span>
         </a>
-        <a class="dock-link" href="#dossier" data-active="false" aria-label="2-Page CVs" title="2-Page ATS CVs">
+        <a class="dock-link" href="#dossier" data-active="false" aria-label="2p CVs - Download 2-Page ATS Resumes" title="2-Page ATS CVs">
           <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9.5 12.5h5M9.5 16h5"/></svg>
           <span>2p CVs</span>
         </a>
@@ -197,10 +197,10 @@
           <span class="status-live-pill"><span class="status-dot" aria-hidden="true"></span>Available · Global Relocation</span>
         </div>
         <div class="topbar-utils">
-          <button type="button" class="util-btn" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language between English and Indonesian">
+          <button type="button" class="util-btn" id="lang-toggle" aria-pressed="false" aria-label="EN / ID - Switch interface language">
             <span id="lang-toggle-label">EN / ID</span>
           </button>
-          <button type="button" class="util-btn" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" aria-label="Open command palette (Ctrl+K)">
+          <button type="button" class="util-btn" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" aria-label="Quick Jump Ctrl+K - Open command palette">
             <svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
             <span>Quick Jump</span>
             <kbd>Ctrl+K</kbd>
@@ -215,6 +215,7 @@
           <button type="button" class="pill-btn" data-filter-btn="power" aria-pressed="false">Power &amp; Grid (5)</button>
           <button type="button" class="pill-btn" data-filter-btn="automation" aria-pressed="false">PLC/SCADA (7)</button>
           <button type="button" class="pill-btn" data-filter-btn="software" aria-pressed="false">Software/IIoT (6)</button>
+          <button type="button" class="pill-btn" data-filter-btn="advisory" aria-pressed="false">Advisory / Risk (5)</button>
         </div>
       </header>
 
@@ -243,6 +244,7 @@
               <button type="button" class="track-btn" data-track-lens="all" aria-pressed="true">Master Hybrid</button>
               <button type="button" class="track-btn" data-track-lens="power" aria-pressed="false">Track A: Power &amp; PLC</button>
               <button type="button" class="track-btn" data-track-lens="systems" aria-pressed="false">Track B: IIoT &amp; Fullstack</button>
+              <button type="button" class="track-btn" data-track-lens="advisory" aria-pressed="false">Track C: Big 4 &amp; Risk</button>
               <button type="button" class="glossary-btn" id="adr-open-btn" aria-haspopup="dialog" aria-controls="adr-dialog">ADR Decisions (6)</button>
               <button type="button" class="glossary-btn" popovertarget="iec-glossary">IEC/SI Glossary</button>
             </div>
@@ -270,17 +272,17 @@
               <span class="topo-tag">IEC/OT-IT TOPOLOGY · CLICK NODE</span>
               <div class="topo-head-actions">
                 <span class="ci-badge" id="topo-ci-badge">11/11 WORKFLOWS GREEN</span>
-                <button type="button" class="flow-toggle-btn" id="flow-toggle" aria-pressed="false" aria-label="Pause animated telemetry flow lines">Pause Flow</button>
+                <button type="button" class="flow-toggle-btn" id="flow-toggle" aria-pressed="false" aria-label="Pause Flow - Pause animated telemetry lines">Pause Flow</button>
               </div>
             </div>
-            <svg id="hero-topology" viewBox="0 0 540 330" role="img" aria-label="Interactive topology linking Power Grid, Motor SCADA, S7-1200 PLC, Solar PV, and Cost Governance">
+            <svg id="hero-topology" viewBox="0 0 540 330" role="region" aria-label="Interactive topology linking Power Grid, Motor SCADA, S7-1200 PLC, Solar PV, and Cost Governance">
               <rect x="0" y="0" width="540" height="330" rx="8" fill="#071815"/>
               <line class="topo-flow-line" x1="138" y1="68" x2="270" y2="146" stroke="#34D399" stroke-width="2"/>
               <line class="topo-flow-line" x1="402" y1="68" x2="270" y2="146" stroke="#38BDF8" stroke-width="2"/>
               <line class="topo-flow-line" x1="138" y1="264" x2="270" y2="192" stroke="#FBBF24" stroke-width="2"/>
               <line class="topo-flow-line" x1="402" y1="264" x2="270" y2="192" stroke="#FCA5A5" stroke-width="2"/>
 
-              <g class="topo-node" tabindex="0" role="button" aria-label="Open Lab 01: 15 kW Motor SCADA Twin" data-jump-target="sim-motor-scada">
+              <g class="topo-node" tabindex="0" role="button" data-jump-target="sim-motor-scada">
                 <rect x="168" y="134" width="204" height="66" rx="8" fill="#0F2D27" stroke="#34D399" stroke-width="2"/>
                 <circle cx="192" cy="167" r="12" fill="none" stroke="#34D399" stroke-width="1.6"/>
                 <text x="192" y="170" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="8.5" font-weight="bold">M3~</text>
@@ -288,7 +290,7 @@
                 <text x="284" y="172" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10.5">PM2230 RS485 + FreeRTOS</text>
                 <text x="284" y="187" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">7.0s Inrush | NVS Latch</text>
               </g>
-              <g class="topo-node" tabindex="0" role="button" aria-label="Open Lab 02: PT PLN 20 kV Grid and PDKB" data-jump-target="sim-power-pdkb">
+              <g class="topo-node" tabindex="0" role="button" data-jump-target="sim-power-pdkb">
                 <rect x="16" y="20" width="218" height="62" rx="8" fill="#0F2D27" stroke="#38BDF8" stroke-width="1.5"/>
                 <rect x="28" y="42" width="18" height="18" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
                 <path d="M31 45l12 12M43 45l-12 12" stroke="#38BDF8" stroke-width="1.3"/>
@@ -296,14 +298,14 @@
                 <text x="138" y="56" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10.5">PT PLN UP3 Surakarta</text>
                 <text x="138" y="71" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">347 Jobs · 18,143.197 kWh</text>
               </g>
-              <g class="topo-node" tabindex="0" role="button" aria-label="Open Lab 03: Siemens S7-1200 and TwinCAT PLC" data-jump-target="sim-plc-s7">
+              <g class="topo-node" tabindex="0" role="button" data-jump-target="sim-plc-s7">
                 <rect x="306" y="20" width="218" height="62" rx="8" fill="#0F2D27" stroke="#38BDF8" stroke-width="1.5"/>
                 <path d="M317 51h6M323 44v14M331 44v14M331 51h6" stroke="#38BDF8" stroke-width="1.6"/>
                 <text x="430" y="41" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="10.5" font-weight="bold">S7-1200 + TWINCAT 3</text>
                 <text x="430" y="56" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10.5">Milk Line + 10 Modules</text>
                 <text x="430" y="71" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">IEC 61131-3 LAD/FBD/SCL</text>
               </g>
-              <g class="topo-node" tabindex="0" role="button" aria-label="Jump to 600W Solar PV and 4G LTE Projects" data-jump-target="work-solar">
+              <g class="topo-node" tabindex="0" role="button" data-jump-target="work-solar">
                 <rect x="16" y="246" width="218" height="62" rx="8" fill="#0F2D27" stroke="#FBBF24" stroke-width="1.5"/>
                 <rect x="28" y="268" width="18" height="16" fill="none" stroke="#FBBF24" stroke-width="1.4"/>
                 <path d="M37 268v16M28 276h18" stroke="#FBBF24" stroke-width="1.2"/>
@@ -311,7 +313,7 @@
                 <text x="138" y="282" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="10.5">JUPAMU 2026 + UII Thesis</text>
                 <text x="138" y="297" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="9">87.6% CAPEX | 93.34% Acc</text>
               </g>
-              <g class="topo-node" tabindex="0" role="button" aria-label="Open Lab 04: Clean-Room Cost Governance Dummy Demo" data-jump-target="sim-cost-governance">
+              <g class="topo-node" tabindex="0" role="button" data-jump-target="sim-cost-governance">
                 <rect x="306" y="246" width="218" height="62" rx="8" fill="#0F2D27" stroke="#FCA5A5" stroke-width="1.5"/>
                 <rect x="319" y="274" width="16" height="11" fill="none" stroke="#FCA5A5" stroke-width="1.5"/>
                 <path d="M322 274v-4a5 5 0 0110 0v4" fill="none" stroke="#FCA5A5" stroke-width="1.5"/>
@@ -407,14 +409,14 @@
         </div>
 
         <div class="works-card-grid">
-          <article id="work-motor" class="work-card work-card-featured" data-work-cats="power automation software">
+          <article id="work-motor" class="work-card work-card-featured" data-work-cats="power automation software advisory">
             <div class="work-featured-split">
               <div class="work-stage stage-emerald">
                 <div class="work-stage-top">
                   <span class="stage-tag-emerald">01 · FLAGSHIP · MOTOR PROTECTION &amp; SCADA</span>
                   <span class="kpi-pill-emerald">CI Verified</span>
                 </div>
-                <button type="button" class="zoom-trigger" aria-label="Zoom Dual-Core FreeRTOS and EMC schematic">
+                <button type="button" class="zoom-trigger">
                   <img src="assets/diagrams/architecture_dualcore_emc.svg" width="900" height="500" fetchpriority="high" decoding="async" alt="Dual-Core ESP32 EMC separated architecture schematic for 15 kW compressor motor protection">
                   <span class="zoom-caption-row"><span>Dual-Core FreeRTOS &amp; EMC Schematic</span><span class="zoom-badge">Inspect SVG</span></span>
                 </button>
@@ -438,47 +440,43 @@
                 </table>
               </div>
               <div class="extra-plates-grid">
-                <button type="button" class="zoom-trigger" aria-label="Zoom 180 A DOL inrush debounce curve">
-                  <img src="assets/diagrams/inrush_debounce_curve.svg" width="840" height="360" alt="180 A DOL inrush vs 7.0 second debounce ride-through curve">
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/inrush_debounce_curve.svg" width="840" height="360" alt="180 A DOL inrush vs 7.0 second debounce ride-through curve">
                   <span class="zoom-caption-row"><span>Inrush Curve</span><span class="zoom-badge">Zoom</span></span>
                 </button>
-                <button type="button" class="zoom-trigger" aria-label="Zoom ESP32 expansion board photo">
-                  <picture>
-                    <source srcset="assets/media/motor_shield.webp" type="image/webp">
-                    <img src="assets/media/motor_shield.jpg" width="142" height="205" loading="lazy" alt="ESP32 expansion board header layout for panel integration">
-                  </picture>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" src="assets/media/motor_shield.webp" width="142" height="205" loading="lazy" alt="ESP32 expansion board header layout for panel integration">
                   <span class="zoom-caption-row"><span>ESP32 Board</span><span class="zoom-badge">Zoom</span></span>
                 </button>
-                <button type="button" class="zoom-trigger" aria-label="Zoom RS485 PT100 panel wiring photo">
-                  <picture>
-                    <source srcset="assets/media/motor_rs485.webp" type="image/webp">
-                    <img src="assets/media/motor_rs485.jpg" width="269" height="665" loading="lazy" alt="MAX485 RS485 and MAX31865 PT100 panel wiring">
-                  </picture>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" src="assets/media/motor_rs485.webp" width="269" height="665" loading="lazy" alt="MAX485 RS485 and MAX31865 PT100 panel wiring">
                   <span class="zoom-caption-row"><span>RS485/PT100</span><span class="zoom-badge">Zoom</span></span>
                 </button>
-                <button type="button" class="zoom-trigger" aria-label="Zoom EL817 optocoupler relay stage photo">
-                  <picture>
-                    <source srcset="assets/media/motor_optocoupler.webp" type="image/webp">
-                    <img src="assets/media/motor_optocoupler.jpg" width="269" height="205" loading="lazy" alt="EL817 5 kV optocoupler relay stage driving contactor">
-                  </picture>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" src="assets/media/motor_optocoupler.webp" width="269" height="205" loading="lazy" alt="EL817 5 kV optocoupler relay stage driving contactor">
                   <span class="zoom-caption-row"><span>EL817 Relay</span><span class="zoom-badge">Zoom</span></span>
+                </button>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/colab_02_motor_ct_coordination.svg" width="840" height="360" alt="Google Colab simulation plot comparing 300/5 A vs 50/5 A CT saturation across 180 A DOL inrush">
+                  <span class="zoom-caption-row"><span>Colab CT &amp; Inrush Plot</span><span class="zoom-badge">SVG</span></span>
                 </button>
               </div>
             </details>
             <div class="card-actions">
               <a class="btn btn-emerald" href="#sim-motor-scada" data-jump-target="sim-motor-scada">Open Lab 01</a>
+              <a class="btn" href="https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb" target="_blank" rel="noopener noreferrer">Launch Colab Lab</a>
               <a class="btn" href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada" target="_blank" rel="noopener noreferrer">GitHub + CI</a>
             </div>
           </article>
 
-          <article id="work-power" class="work-card" data-work-cats="power">
+          <article id="work-power" class="work-card" data-work-cats="power advisory">
             <div class="work-stage stage-blue">
               <div class="work-stage-top">
                 <span class="stage-tag-blue">02 · 20 kV DISTRIBUTION &amp; PDKB</span>
                 <span class="kpi-pill-blue">Signed Report</span>
               </div>
-              <button type="button" class="zoom-trigger" aria-label="Zoom PT PLN 2024 SAIDI comparison SVG chart">
-                <img src="assets/diagrams/saidi_comparison_2024.svg" width="840" height="440" alt="PT PLN UP3 Surakarta 2024 SAIDI monthly comparison chart with and without PDKB live-line maintenance">
+              <button type="button" class="zoom-trigger">
+                <img decoding="async" loading="lazy" src="assets/diagrams/saidi_comparison_2024.svg" width="840" height="440" alt="PT PLN UP3 Surakarta 2024 SAIDI monthly comparison chart with and without PDKB live-line maintenance">
                 <span class="zoom-caption-row"><span>2024 UP3 Surakarta SAIDI Chart</span><span class="zoom-badge">Inspect SVG</span></span>
               </button>
             </div>
@@ -500,9 +498,16 @@
                   </tbody>
                 </table>
               </div>
+              <div class="extra-plates-grid" style="margin-top:8px;">
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg" width="840" height="360" alt="Google Colab pandapower IEEE 1366 PDKB SAIDI reduction and pvlib 10000-trial LCOE Monte Carlo plot">
+                  <span class="zoom-caption-row"><span>Colab PDKB &amp; pvlib LCOE</span><span class="zoom-badge">SVG</span></span>
+                </button>
+              </div>
             </details>
             <div class="card-actions">
               <a class="btn btn-cobalt" href="#sim-power-pdkb" data-jump-target="sim-power-pdkb">Open Lab 02</a>
+              <a class="btn" href="https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" target="_blank" rel="noopener noreferrer">Launch Colab Lab</a>
               <a class="btn" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub + IEEE 1366</a>
             </div>
           </article>
@@ -513,8 +518,8 @@
                 <span class="stage-tag-blue">03 · SIEMENS S7-1200 &amp; TWINCAT 3</span>
                 <span class="kpi-pill-blue">IEC 61131-3</span>
               </div>
-              <button type="button" class="zoom-trigger" aria-label="Zoom Siemens S7-1200 filling timing diagram">
-                <img src="assets/diagrams/milk_filling_timing_diagram.svg" width="840" height="380" alt="Siemens S7-1200 milk-filling conveyor and solenoid timing diagram with E-Stop interlock">
+              <button type="button" class="zoom-trigger">
+                <img decoding="async" loading="lazy" src="assets/diagrams/milk_filling_timing_diagram.svg" width="840" height="380" alt="Siemens S7-1200 milk-filling conveyor and solenoid timing diagram with E-Stop interlock">
                 <span class="zoom-caption-row"><span>S7-1200 Mutual-Exclusion Timing</span><span class="zoom-badge">Inspect SVG</span></span>
               </button>
             </div>
@@ -540,17 +545,14 @@
             </div>
           </article>
 
-          <article id="work-cost" class="work-card" data-work-cats="software automation">
+          <article id="work-cost" class="work-card" data-work-cats="software automation advisory">
             <div class="work-stage stage-rose">
               <div class="work-stage-top">
                 <span class="stage-tag-rose">04 · ENTERPRISE GOVERNANCE [DUMMY]</span>
                 <span class="kpi-pill-emerald">394 Tests</span>
               </div>
-              <button type="button" class="zoom-trigger" aria-label="Zoom Conceptual 6-Division Portal Boundary photo">
-                <picture>
-                  <source srcset="assets/media/p2_portal_concept.webp" type="image/webp">
-                  <img src="assets/media/p2_portal_concept.jpg" width="1088" height="771" loading="lazy" alt="Conceptual 6-division portal navigation boundary diagram without confidential numbers">
-                </picture>
+              <button type="button" class="zoom-trigger">
+                <img decoding="async" src="assets/media/p2_portal_concept.webp" width="1088" height="771" loading="lazy" alt="Conceptual 6-division portal navigation boundary diagram without confidential numbers">
                 <span class="zoom-caption-row"><span>Conceptual 6-Div Boundary (NDA Safe)</span><span class="zoom-badge">Inspect</span></span>
               </button>
             </div>
@@ -560,33 +562,35 @@
             <details class="work-details">
               <summary>Inspect Clean-Room [DUMMY EXAMPLE] Architecture Diagrams</summary>
               <div class="extra-plates-grid">
-                <button type="button" class="zoom-trigger" aria-label="Zoom dummy example multi-division cost flow diagram">
-                  <img src="assets/diagrams/conceptual_cost_flow_dummy.svg" width="840" height="360" alt="Clean-room dummy example multi-division cost approval flow">
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/conceptual_cost_flow_dummy.svg" width="840" height="360" alt="Clean-room dummy example multi-division cost approval flow">
                   <span class="zoom-caption-row"><span>[DUMMY] Flow SVG</span><span class="zoom-badge">Zoom</span></span>
                 </button>
-                <button type="button" class="zoom-trigger" aria-label="Zoom dummy example SHA-256 chain and HTTP 422 lock diagram">
-                  <img src="assets/diagrams/sha256_audit_lock_dummy.svg" width="840" height="360" alt="Clean-room dummy example SHA-256 hash chain and HTTP 422 upstream write lock">
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/sha256_audit_lock_dummy.svg" width="840" height="360" alt="Clean-room dummy example SHA-256 hash chain and HTTP 422 upstream write lock">
                   <span class="zoom-caption-row"><span>[DUMMY] SHA-256 SVG</span><span class="zoom-badge">Zoom</span></span>
+                </button>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/colab_04_cost_var_sha256_audit.svg" width="840" height="360" alt="Google Colab dummy 50000-trial FX shock VaR and Incoterms 2020 cost waterfall">
+                  <span class="zoom-caption-row"><span>[DUMMY] Colab FX VaR</span><span class="zoom-badge">SVG</span></span>
                 </button>
               </div>
             </details>
             <div class="card-actions">
               <a class="btn btn-dock" href="#sim-cost-governance" data-jump-target="sim-cost-governance">Open Lab 04</a>
+              <a class="btn" href="https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" target="_blank" rel="noopener noreferrer">Launch Colab Lab</a>
               <a class="btn" href="https://github.com/oktafianbp/enterprise-manufacturing-cost-governance" target="_blank" rel="noopener noreferrer">PHP 8.3 + CI</a>
             </div>
           </article>
 
-          <article id="work-solar" class="work-card" data-work-cats="power">
+          <article id="work-solar" class="work-card" data-work-cats="power advisory">
             <div class="work-stage stage-amber">
               <div class="work-stage-top">
                 <span class="stage-tag-amber">05 · SOLAR PV · JUPAMU 2026</span>
                 <span class="kpi-pill-amber">87.6% CAPEX Cut</span>
               </div>
-              <button type="button" class="zoom-trigger" aria-label="Zoom commissioned 600W off-grid LiFePO4 solar pole photo">
-                <picture>
-                  <source srcset="assets/media/solar_pole.webp" type="image/webp">
-                  <img src="assets/media/solar_pole.jpg" width="672" height="896" loading="lazy" alt="Commissioned 600W off-grid LiFePO4 solar street light pole with field team">
-                </picture>
+              <button type="button" class="zoom-trigger">
+                <img decoding="async" src="assets/media/solar_pole.webp" width="672" height="896" loading="lazy" alt="Commissioned 600W off-grid LiFePO4 solar street light pole with field team">
                 <span class="zoom-caption-row"><span>Commissioned 100 Wp LiFePO4 Pole</span><span class="zoom-badge">Inspect</span></span>
               </button>
             </div>
@@ -596,11 +600,8 @@
             <details class="work-details">
               <summary>View Geospatial RTH Pole Deployment Map</summary>
               <div class="extra-plates-grid">
-                <button type="button" class="zoom-trigger" aria-label="Zoom geospatial site map of 6 solar street lights">
-                  <picture>
-                    <source srcset="assets/media/solar_map.webp" type="image/webp">
-                    <img src="assets/media/solar_map.jpg" width="713" height="477" loading="lazy" alt="Geospatial site map of 6 commissioned 600W solar street light poles">
-                  </picture>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" src="assets/media/solar_map.webp" width="713" height="477" loading="lazy" alt="Geospatial site map of 6 commissioned 600W solar street light poles">
                   <span class="zoom-caption-row"><span>Geospatial Pole Map</span><span class="zoom-badge">Zoom</span></span>
                 </button>
               </div>
@@ -613,17 +614,14 @@
             </div>
           </article>
 
-          <article id="work-paddy" class="work-card" data-work-cats="power automation software">
+          <article id="work-paddy" class="work-card" data-work-cats="power automation software advisory">
             <div class="work-stage stage-emerald">
               <div class="work-stage-top">
                 <span class="stage-tag-emerald">06 · UII THESIS (GRADE A)</span>
                 <span class="kpi-pill-emerald">93.34% Acc</span>
               </div>
-              <button type="button" class="zoom-trigger" aria-label="Zoom field deployed solar LTE paddy telemetry pole photo">
-                <picture>
-                  <source srcset="assets/media/paddy_field.webp" type="image/webp">
-                  <img src="assets/media/paddy_field.jpg" width="911" height="1094" loading="lazy" alt="Field deployed solar LTE telemetry pole in paddy field">
-                </picture>
+              <button type="button" class="zoom-trigger">
+                <img decoding="async" src="assets/media/paddy_field.webp" width="911" height="1094" loading="lazy" alt="Field deployed solar LTE telemetry pole in paddy field">
                 <span class="zoom-caption-row"><span>Field Solar 4G LTE Pole (21.41 V PV)</span><span class="zoom-badge">Inspect</span></span>
               </button>
             </div>
@@ -633,24 +631,23 @@
             <details class="work-details">
               <summary>Inspect Solar Wiring Schematic &amp; 3D Enclosure CAD</summary>
               <div class="extra-plates-grid">
-                <button type="button" class="zoom-trigger" aria-label="Zoom paddy solar SIM7000E wiring schematic">
-                  <picture>
-                    <source srcset="assets/media/paddy_wiring.webp" type="image/webp">
-                    <img src="assets/media/paddy_wiring.jpg" width="718" height="899" loading="lazy" alt="Full solar battery SIM7000E and sensor wiring schematic">
-                  </picture>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" src="assets/media/paddy_wiring.webp" width="718" height="899" loading="lazy" alt="Full solar battery SIM7000E and sensor wiring schematic">
                   <span class="zoom-caption-row"><span>Wiring Schematic</span><span class="zoom-badge">Zoom</span></span>
                 </button>
-                <button type="button" class="zoom-trigger" aria-label="Zoom 3D enclosure CAD model">
-                  <picture>
-                    <source srcset="assets/media/paddy_3d_cad.webp" type="image/webp">
-                    <img src="assets/media/paddy_3d_cad.jpg" width="775" height="689" loading="lazy" alt="Blender 3D structural enclosure and 2.2 m pole CAD model">
-                  </picture>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" src="assets/media/paddy_3d_cad.webp" width="775" height="689" loading="lazy" alt="Blender 3D structural enclosure and 2.2 m pole CAD model">
                   <span class="zoom-caption-row"><span>3D CAD &amp; Pole</span><span class="zoom-badge">Zoom</span></span>
+                </button>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg" width="840" height="360" alt="Google Colab benchmark comparing Gaussian Naive Bayes vs Random Forest C99 TinyML emlearn accuracy">
+                  <span class="zoom-caption-row"><span>Colab Edge ML &amp; C99</span><span class="zoom-badge">SVG</span></span>
                 </button>
               </div>
             </details>
             <div class="card-actions">
               <a class="btn btn-emerald" href="#sim-naive-bayes" data-jump-target="sim-naive-bayes">Open Lab 05</a>
+              <a class="btn" href="https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb" target="_blank" rel="noopener noreferrer">Launch Colab Lab</a>
               <a class="btn" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer">DSpace</a>
               <a class="btn" href="https://github.com/oktafianbp/solar-iot-paddy-field-telemetry" target="_blank" rel="noopener noreferrer">GitHub + CI</a>
               <button type="button" class="btn btn-micro" data-cite-key="thesis-bib">BibTeX</button>
@@ -663,8 +660,8 @@
                 <span class="stage-tag-rose">07 · SENSOR FUSION SAFETY</span>
                 <span class="kpi-pill-emerald">CI Verified</span>
               </div>
-              <button type="button" class="zoom-trigger" aria-label="Zoom 3-stage escalation state matrix SVG">
-                <img src="assets/diagrams/3stage_escalation_matrix.svg" width="840" height="360" alt="3-stage IR flame MQ-135 gas and DHT11 temperature escalation state machine">
+              <button type="button" class="zoom-trigger">
+                <img decoding="async" loading="lazy" src="assets/diagrams/3stage_escalation_matrix.svg" width="840" height="360" alt="3-stage IR flame MQ-135 gas and DHT11 temperature escalation state machine">
                 <span class="zoom-caption-row"><span>3-Stage Fusion Alarm State Matrix</span><span class="zoom-badge">Inspect SVG</span></span>
               </button>
             </div>
@@ -674,18 +671,12 @@
             <details class="work-details">
               <summary>Inspect Pin Schematic &amp; Assembled Perfboard Hardware</summary>
               <div class="extra-plates-grid">
-                <button type="button" class="zoom-trigger" aria-label="Zoom forest fire ESP32 pin schematic">
-                  <picture>
-                    <source srcset="assets/media/fire_schematic.webp" type="image/webp">
-                    <img src="assets/media/fire_schematic.jpg" width="972" height="730" loading="lazy" alt="ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic">
-                  </picture>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" src="assets/media/fire_schematic.webp" width="972" height="730" loading="lazy" alt="ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic">
                   <span class="zoom-caption-row"><span>Pin Schematic</span><span class="zoom-badge">Zoom</span></span>
                 </button>
-                <button type="button" class="zoom-trigger" aria-label="Zoom assembled ESP32 perfboard OLED prototype">
-                  <picture>
-                    <source srcset="assets/media/fire_hardware.webp" type="image/webp">
-                    <img src="assets/media/fire_hardware.jpg" width="619" height="1100" loading="lazy" alt="Assembled ESP32 forest fire early warning perfboard enclosure">
-                  </picture>
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" src="assets/media/fire_hardware.webp" width="619" height="1100" loading="lazy" alt="Assembled ESP32 forest fire early warning perfboard enclosure">
                   <span class="zoom-caption-row"><span>Perfboard Unit</span><span class="zoom-badge">Zoom</span></span>
                 </button>
               </div>
@@ -701,8 +692,8 @@
                 <span class="stage-tag-blue">08 · EMBEDDED IIOT &amp; HARDENED PHP</span>
                 <span class="kpi-pill-emerald">PHP Security CI</span>
               </div>
-              <button type="button" class="zoom-trigger" aria-label="Zoom Hydroponic hardened PHP MySQL architecture SVG">
-                <img src="assets/diagrams/system_architecture.svg" width="840" height="360" alt="ESP32 hydroponic ultrasonic and hardened PHP MySQL telemetry architecture">
+              <button type="button" class="zoom-trigger">
+                <img decoding="async" loading="lazy" src="assets/diagrams/system_architecture.svg" width="840" height="360" alt="ESP32 hydroponic ultrasonic and hardened PHP MySQL telemetry architecture">
                 <span class="zoom-caption-row"><span>Hydroponic Hardened PHP/MySQL SVG</span><span class="zoom-badge">Inspect SVG</span></span>
               </button>
             </div>
@@ -712,8 +703,8 @@
             <details class="work-details">
               <summary>Inspect Dual-Controller Parking SVG &amp; Calibrated Thresholds</summary>
               <div class="extra-plates-grid">
-                <button type="button" class="zoom-trigger" aria-label="Zoom Arduino Uno and ESP8266 smart parking SVG">
-                  <img src="assets/diagrams/dual_controller_architecture.svg" width="840" height="360" alt="Arduino Uno and ESP8266 UART dual-controller smart parking safety architecture">
+                <button type="button" class="zoom-trigger">
+                  <img decoding="async" loading="lazy" src="assets/diagrams/dual_controller_architecture.svg" width="840" height="360" alt="Arduino Uno and ESP8266 UART dual-controller smart parking safety architecture">
                   <span class="zoom-caption-row"><span>Parking Dual-MCU SVG</span><span class="zoom-badge">Zoom</span></span>
                 </button>
               </div>
@@ -740,7 +731,7 @@
                 <span class="stage-tag-emerald">09 · OFFLINE-FIRST ENGINEERING PWA</span>
                 <span class="kpi-pill-emerald">Zero Backend</span>
               </div>
-              <button type="button" class="zoom-trigger" aria-label="Inspect Apply Studio Offline PWA Cover Card">
+              <button type="button" class="zoom-trigger">
                 <img src="assets/og-card.png" width="1200" height="630" loading="lazy" alt="Apply Studio Offline PWA architecture and workspace preview card">
                 <span class="zoom-caption-row"><span>Zero-Quota Career Automation PWA</span><span class="zoom-badge">Inspect</span></span>
               </button>
@@ -1242,6 +1233,9 @@
         </button>
         <button type="button" class="collection-item" data-collection-filter="software" aria-current="false">
           <span>Software &amp; Edge IIoT</span><span class="collection-badge">6</span>
+        </button>
+        <button type="button" class="collection-item" data-collection-filter="advisory" aria-current="false">
+          <span>Big 4 Tech Risk &amp; ESG</span><span class="collection-badge">5</span>
         </button>
       </div>
 
