@@ -10,6 +10,97 @@
   height: auto;
 }
 
+.spec-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.spec-action-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--accent-emerald);
+  background: var(--tint-emerald);
+  color: var(--accent-emerald-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.spec-action-btn:hover {
+  background: var(--accent-emerald);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .spec-action-btn {
+  background: rgba(11, 93, 78, 0.22);
+  color: #7EEAD4;
+  border-color: rgba(126, 234, 212, 0.4);
+}
+
+.spec-action-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: 4px 2px;
+}
+
+[data-theme="dark"] .spec-action-link {
+  color: #7EEAD4;
+}
+
+.bench-colab-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(243, 245, 247, 0.18);
+  display: grid;
+  gap: 8px;
+}
+
+.df-inspect-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.drawflow .drawflow-node.df-node-active {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+}
+
+.driver-popover.obp-driver-popover {
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 36px rgba(17, 19, 21, 0.22);
+}
+
+.driver-popover.obp-driver-popover .driver-popover-title {
+  color: var(--ink-primary);
+  font-family: var(--font-display);
+}
+
+.driver-popover.obp-driver-popover .driver-popover-description {
+  color: var(--ink-muted);
+}
+
+.driver-popover.obp-driver-popover .driver-popover-next-btn {
+  background: var(--accent-emerald);
+  color: #FFFFFF;
+  text-shadow: none;
+  border: 1px solid var(--accent-emerald-dark);
+}
+
 @supports (interpolate-size: allow-keywords) {
   :root {
     interpolate-size: allow-keywords;

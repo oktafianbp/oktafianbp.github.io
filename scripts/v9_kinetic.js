@@ -347,15 +347,16 @@
   var dfInspector = byId("drawflow-inspector");
   var dfEditor = null;
   var DF_META = {
-    1: { code: "L0 · FIELD PROCESS", title: "20 kV Grid, CTs, PT100 & Sensors", proto: "Analog 4-20 mA / PT100 3-Wire / 300:5 A CT", std: "IEC 60947-4-1, IEC 60751, PUIL 2020", proof: "347 PT PLN PDKB jobs (18,143.2 kWh saved) + 600 Wp LiFePO4 Solar PV", href: "projects/pln-20kv-pdkb-solar/" },
-    2: { code: "L1 · BASIC CONTROL", title: "Siemens S7-1200 & ESP32 Core 1", proto: "IEC 61131-3 LAD/FBD/SCL · 500 ms FreeRTOS Loop", std: "IEC 61131-3, Hardwired NC E-Stop (%I0.1)", proof: "10 PLC modules + 7.0 s DOL debounce + Fuji SC-N2 contactor latch", href: "projects/s7-1200-plc-edge-iiot/" },
-    3: { code: "L2 · AREA SUPERVISORY", title: "Modbus RS-485, Web SCADA & MQTT", proto: "EIA/TIA-485-A (FC 0x03) · WebSocket · Sparkplug B", std: "ANSI/ISA-101 (IEC 63303), ISA-18.2", proof: "< 10 ms Core 0 Web SCADA HMI + SIM7000E 4G LTE / NB-IoT uplink", href: "projects/motor-scada/" },
-    4: { code: "L3 · ENTERPRISE / MES", title: "6-Division Cost API & SHA-256 Chain", proto: "REST OpenAPI 3.1 · SSE · ETag · InnoDB", std: "OWASP Top 10:2025, ASVS 5.0, ISO 37001", proof: "394 tests (>6,255 assertions), -85% ETag cut [DUMMY EXAMPLE]", href: "projects/enterprise-cost-governance/" },
-    5: { code: "L4 · CLOUD & AI ANALYTICS", title: "9 Colab Pro Labs + Cloudflare Edge", proto: "Python NumPy/SciPy/pandapower · Pyodide WASM · Workers", std: "ISO 24495-1, JSON Resume v1.0, CycloneDX 1.6", proof: "9 zero-login reports + 2 live WASM labs + /api/edge-telemetry", href: "labs/" },
+    1: { code: "L0 · FIELD PROCESS", title: "20 kV Grid, CTs, PT100 & Sensors", proto: "Analog 4-20 mA / PT100 3-Wire / 300:5 A CT", std: "IEC 60947-4-1, IEC 60751, PUIL 2020", proof: "347 PT PLN PDKB jobs (18,143.2 kWh saved) + 600 Wp LiFePO4 Solar PV", href: "projects/pln-20kv-pdkb-solar/", colab: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" },
+    2: { code: "L1 · BASIC CONTROL", title: "Siemens S7-1200 & ESP32 Core 1", proto: "IEC 61131-3 LAD/FBD/SCL · 500 ms FreeRTOS Loop", std: "IEC 61131-3, Hardwired NC E-Stop (%I0.1)", proof: "10 PLC modules + 7.0 s DOL debounce + Fuji SC-N2 contactor latch", href: "projects/s7-1200-plc-edge-iiot/", colab: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb", wasm: "labs/06-plc-s7-1200-scan-interlock/wasm/" },
+    3: { code: "L2 · AREA SUPERVISORY", title: "Modbus RS-485, Web SCADA & MQTT", proto: "EIA/TIA-485-A (FC 0x03) · WebSocket · Sparkplug B", std: "ANSI/ISA-101 (IEC 63303), ISA-18.2", proof: "< 10 ms Core 0 Web SCADA HMI + SIM7000E 4G LTE / NB-IoT uplink", href: "projects/motor-scada/", colab: "https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb", wasm: "labs/02-iec60947-motor-inrush-ct/wasm/" },
+    4: { code: "L3 · ENTERPRISE / MES", title: "6-Division Cost API & SHA-256 Chain", proto: "REST OpenAPI 3.1 · SSE · ETag · InnoDB", std: "OWASP Top 10:2025, ASVS 5.0, ISO 37001", proof: "394 tests (>6,255 assertions), -85% ETag cut [DUMMY EXAMPLE]", href: "projects/enterprise-cost-governance/", colab: "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" },
+    5: { code: "L4 · CLOUD & AI ANALYTICS", title: "9 Colab Pro Labs + Cloudflare Edge", proto: "Python NumPy/SciPy/pandapower · Pyodide WASM · Workers", std: "ISO 24495-1, JSON Resume v1.0, CycloneDX 1.6", proof: "9 zero-login reports + 2 live WASM labs + /api/edge-telemetry", href: "labs/", colab: "https://drive.google.com/drive/folders/13OV6KaH694IMKn8PABqcTNGs_1F2qb9l" },
   };
 
   function renderDfInspect(id) {
-    var m = DF_META[id] || DF_META[2];
+    var numId = Number(id) || 2;
+    var m = DF_META[numId] || DF_META[2];
     if (!dfInspector) return;
     dfInspector.innerHTML = "";
     var k = document.createElement("span"); k.className = "item-kicker"; k.textContent = m.code;
@@ -363,11 +364,26 @@
     var p1 = document.createElement("p"); p1.innerHTML = "<strong>Protocol / Signal:</strong> "; p1.appendChild(document.createTextNode(m.proto));
     var p2 = document.createElement("p"); p2.innerHTML = "<strong>Standards:</strong> "; p2.appendChild(document.createTextNode(m.std));
     var p3 = document.createElement("p"); p3.innerHTML = "<strong>Verified Proof:</strong> "; p3.appendChild(document.createTextNode(m.proof));
+    var links = document.createElement("div"); links.className = "df-inspect-links";
     var a = document.createElement("a"); a.className = "text-link"; a.href = ROOT + m.href; a.textContent = "Inspect Full Evidence ->";
-    dfInspector.appendChild(k); dfInspector.appendChild(h); dfInspector.appendChild(p1); dfInspector.appendChild(p2); dfInspector.appendChild(p3); dfInspector.appendChild(a);
+    links.appendChild(a);
+    if (m.wasm) {
+      var aw = document.createElement("a"); aw.className = "text-link"; aw.href = ROOT + m.wasm; aw.textContent = "Run Python WASM ->";
+      links.appendChild(aw);
+    }
+    if (m.colab) {
+      var ac = document.createElement("a"); ac.className = "text-link"; ac.href = m.colab; ac.target = "_blank"; ac.rel = "noopener noreferrer"; ac.textContent = "Open in Google Colab ->";
+      links.appendChild(ac);
+    }
+    dfInspector.appendChild(k); dfInspector.appendChild(h); dfInspector.appendChild(p1); dfInspector.appendChild(p2); dfInspector.appendChild(p3); dfInspector.appendChild(links);
     Array.prototype.slice.call(document.querySelectorAll("[data-df-select]")).forEach(function (b) {
-      b.setAttribute("aria-pressed", Number(b.getAttribute("data-df-select")) === Number(id) ? "true" : "false");
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-df-select")) === numId ? "true" : "false");
     });
+    if (dfMount) {
+      Array.prototype.slice.call(dfMount.querySelectorAll(".drawflow-node")).forEach(function (nd) {
+        nd.classList.toggle("df-node-active", nd.id === "node-" + numId);
+      });
+    }
     logTrace("PURDUE_NODE", m.code + " -> " + m.title);
   }
 
@@ -403,20 +419,40 @@
         ed.zoom_refresh();
       }
       ed.on("nodeSelected", function (id) { renderDfInspect(Number(id)); });
+      dfMount.addEventListener("click", function (ev) {
+        var nd = ev.target && ev.target.closest ? ev.target.closest(".drawflow-node") : null;
+        if (nd && nd.id && nd.id.indexOf("node-") === 0) {
+          renderDfInspect(Number(nd.id.replace("node-", "")));
+        }
+      });
       dfEditor = ed;
+      renderDfInspect(2);
       logTrace("DRAWFLOW_OK", "5 OT-IT Purdue nodes mounted");
     }).catch(function () {});
   }
 
   Array.prototype.slice.call(document.querySelectorAll("[data-df-select]")).forEach(function (b) {
-    b.addEventListener("click", function () { renderDfInspect(Number(b.getAttribute("data-df-select"))); });
+    b.addEventListener("click", function () {
+      initDrawflow();
+      renderDfInspect(Number(b.getAttribute("data-df-select")));
+    });
+  });
+  var purdueLayerToDf = { l0: 1, l1: 2, l2: 3, l3: 4 };
+  Array.prototype.slice.call(document.querySelectorAll("[data-purdue-layer]")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lyr = b.getAttribute("data-purdue-layer");
+      if (dfWrap && !dfWrap.hidden && purdueLayerToDf[lyr]) {
+        initDrawflow();
+        renderDfInspect(purdueLayerToDf[lyr]);
+      }
+    });
   });
   var dfZoomIn = byId("df-zoom-in");
   var dfZoomOut = byId("df-zoom-out");
   var dfZoomReset = byId("df-zoom-reset");
-  if (dfZoomIn) dfZoomIn.addEventListener("click", function () { if (dfEditor) dfEditor.zoom_in(); });
-  if (dfZoomOut) dfZoomOut.addEventListener("click", function () { if (dfEditor) dfEditor.zoom_out(); });
-  if (dfZoomReset) dfZoomReset.addEventListener("click", function () { if (dfEditor) dfEditor.zoom_reset(); });
+  if (dfZoomIn) dfZoomIn.addEventListener("click", function () { initDrawflow(); if (dfEditor) dfEditor.zoom_in(); });
+  if (dfZoomOut) dfZoomOut.addEventListener("click", function () { initDrawflow(); if (dfEditor) dfEditor.zoom_out(); });
+  if (dfZoomReset) dfZoomReset.addEventListener("click", function () { initDrawflow(); if (dfEditor) dfEditor.zoom_reset(); });
 
   var dfToggleBtn = byId("purdue-view-sandbox");
   var dfCardsBtn = byId("purdue-view-cards");
@@ -488,6 +524,21 @@
       activeSkillCat = b.getAttribute("data-skill-cat") || "all";
       skillCatBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       filterSkills();
+    });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-spec-filter]")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var cat = btn.getAttribute("data-spec-filter") || "all";
+      activeSkillCat = cat;
+      skillCatBtns.forEach(function (x) {
+        x.setAttribute("aria-pressed", (x.getAttribute("data-skill-cat") || "") === cat ? "true" : "false");
+      });
+      var fold = document.querySelector(".skill-details-fold");
+      if (fold) fold.open = true;
+      filterSkills();
+      if (skillSearch) skillSearch.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "center" });
+      toast("Filtered verified skill ledger: " + cat.toUpperCase());
+      logTrace("SKILL_FILTER", "pillar=" + cat);
     });
   });
   if (skillSearch) skillSearch.addEventListener("input", filterSkills);

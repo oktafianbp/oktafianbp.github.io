@@ -288,6 +288,7 @@ def main() -> int:
     ref_corpus = "\n".join(ref_corpus_parts)
 
     asset_count = 0
+    external_social_assets = {"assets/notion_cover_v9.png"}
     for asset_file in (ROOT / "assets").rglob("*"):
         if not asset_file.is_file():
             continue
@@ -296,7 +297,7 @@ def main() -> int:
         sz = asset_file.stat().st_size
         if asset_file.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico") and sz > IMAGE_BUDGET_BYTES:
             errors.append(f"Asset exceeds 300 KB: {rel} ({sz} B)")
-        if rel not in ref_corpus and asset_file.name not in ref_corpus:
+        if rel not in external_social_assets and rel not in ref_corpus and asset_file.name not in ref_corpus:
             errors.append(f"Orphan asset: {rel}")
 
     if re.search(r"[a-z]:\\", tokens_css, re.I):

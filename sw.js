@@ -1,20 +1,20 @@
-/* Oktafian Bayu Prakosa Engineering Monograph Service Worker v9.0.1 - True Stale-While-Revalidate + Network-First HTML */
-const CACHE_NAME = "obp-workspace-v9-0-1";
+/* Oktafian Bayu Prakosa Engineering Monograph Service Worker v9.1.0 - Network-First HTML/CSS/JS + Validated SWR */
+const CACHE_NAME = "obp-workspace-v9-1-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./resume.json",
   "./llms.txt",
-  "./styles/fonts.css",
-  "./styles/tokens.css",
-  "./styles/monograph.css",
-  "./styles/v9_atelier.css",
-  "./scripts/theme-boot.js",
+  "./styles/fonts.css?v=9.1.0",
+  "./styles/tokens.css?v=9.1.0",
+  "./styles/monograph.css?v=9.1.0",
+  "./styles/v9_atelier.css?v=9.1.0",
+  "./scripts/theme-boot.js?v=9.1.0",
   "./scripts/vendor/fuse.basic.min.js",
   "./scripts/vendor/metric-roll.js",
-  "./scripts/main.js",
-  "./scripts/v9_kinetic.js",
+  "./scripts/main.js?v=9.1.0",
+  "./scripts/v9_kinetic.js?v=9.1.0",
   "./data/tokens.json",
   "./data/adrs.json",
   "./data/i18n_id.json",
@@ -30,15 +30,37 @@ function isNetworkFirstPath(pathname) {
   return (
     pathname.endsWith("/") ||
     pathname.endsWith(".html") ||
+    pathname.endsWith(".css") ||
+    pathname.endsWith(".js") ||
     pathname.endsWith("repos_snapshot.json") ||
     pathname.endsWith("resume.json") ||
     pathname.indexOf("/api/") !== -1
   );
 }
 
+function isValidMimeForPath(pathname, res) {
+  if (!res || !res.ok) return false;
+  const ct = (res.headers.get("content-type") || "").toLowerCase();
+  if (pathname.endsWith(".css") && ct.indexOf("text/css") === -1) return false;
+  if ((pathname.endsWith(".js") || pathname.endsWith(".mjs")) && ct.indexOf("javascript") === -1) return false;
+  return true;
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        CORE_ASSETS.map((asset) =>
+          fetch(new Request(asset, { cache: "reload" }))
+            .then((res) => {
+              const u = new URL(asset, self.location.href);
+              if (isValidMimeForPath(u.pathname, res)) return cache.put(asset, res.clone());
+              return null;
+            })
+            .catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -61,24 +83,24 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req, { cache: "no-cache" })
         .then((res) => {
-          if (res && res.ok) {
+          if (isValidMimeForPath(url.pathname, res)) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(req, copy));
           }
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")))
+        .catch(() => caches.match(req).then((hit) => hit || (req.mode === "navigate" ? caches.match("./index.html") : undefined)))
     );
     return;
   }
 
-  // True Stale-While-Revalidate for styles, scripts, fonts, JSON, SVGs, WebPs
+  // True Stale-While-Revalidate for fonts, JSON, SVGs, WebPs
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(req).then((cached) => {
         const networkFetch = fetch(req)
           .then((res) => {
-            if (res && res.ok) cache.put(req, res.clone());
+            if (isValidMimeForPath(url.pathname, res)) cache.put(req, res.clone());
             return res;
           })
           .catch(() => cached);

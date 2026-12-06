@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/fonts.css?v=9.1.0">
 
   <meta property="og:title" content="Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer (Power, PLC &amp; Software)">
   <meta property="og:description" content="OT-IT Systems Engineer (UII IABEE Washington Accord, ETS TOEFL ITP 590 C1 Listening). PT PLN 20 kV PDKB (18,143.2 kWh saved), 15 kW Motor SCADA, 9 Colab Labs + 2 WASM, and CI-verified enterprise software.">
@@ -34,11 +34,11 @@
   <meta name="twitter:description" content="OT-IT Systems Engineer (UII IABEE Washington Accord, ETS TOEFL ITP 590 C1 Listening). PT PLN 20 kV PDKB (18,143.2 kWh saved), 15 kW Motor SCADA, 9 Colab Labs + 2 WASM, and CI-verified enterprise software.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="scripts/theme-boot.js"></script>
-  <link rel="stylesheet" href="styles/tokens.css">
+  <script src="scripts/theme-boot.js?v=9.1.0"></script>
+  <link rel="stylesheet" href="styles/tokens.css?v=9.1.0">
   <link rel="stylesheet" href="scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
-  <link rel="stylesheet" href="styles/monograph.css">
-  <link rel="stylesheet" href="styles/v9_atelier.css">
+  <link rel="stylesheet" href="styles/monograph.css?v=9.1.0">
+  <link rel="stylesheet" href="styles/v9_atelier.css?v=9.1.0">
   
 <script type="application/ld+json">
 {
@@ -123,7 +123,7 @@
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
-        <a href="index.html#skills-matrix" class="nav-link">Skills</a>
+        <a href="index.html#skills-matrix" class="nav-link" data-i18n="nav.skills">Skills</a>
         <a href="labs/" class="nav-link" data-i18n="nav.labs">Labs (9)</a>
         <a href="index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
         <a href="index.html#about" class="nav-link" data-i18n="nav.about">About</a>
@@ -140,7 +140,7 @@
         <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
           <span id="theme-toggle-label">Dark</span>
         </button>
-        <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog">Hire / Contact</button>
+        <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog" data-i18n="nav.contact">Hire / Contact</button>
         <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <span id="mobile-nav-label">Menu</span>
@@ -176,11 +176,11 @@
 <section id="top" class="hero-band" aria-label="Executive positioning and flagship overview">
   <div class="visitor-mode-row" aria-label="Visitor reading mode and guided tour">
     <div class="mode-seg" role="group" aria-label="Choose reading perspective">
-      <button type="button" class="mode-seg-btn" data-visitor-mode="overview" aria-pressed="true">Overview</button>
-      <button type="button" class="mode-seg-btn" data-visitor-mode="hr" aria-pressed="false">Recruiter 10s</button>
-      <button type="button" class="mode-seg-btn" data-visitor-mode="eng" aria-pressed="false">Engineer Spec</button>
+      <button type="button" class="mode-seg-btn" data-visitor-mode="overview" aria-pressed="true" data-i18n="mode.overview">Overview</button>
+      <button type="button" class="mode-seg-btn" data-visitor-mode="hr" aria-pressed="false" data-i18n="mode.hr">Recruiter 10s</button>
+      <button type="button" class="mode-seg-btn" data-visitor-mode="eng" aria-pressed="false" data-i18n="mode.eng">Engineer Spec</button>
     </div>
-    <button type="button" class="tour-trigger-btn" id="start-tour-btn">Start 60s Tour</button>
+    <button type="button" class="tour-trigger-btn" id="start-tour-btn" data-i18n="mode.tour">Start 60s Tour</button>
   </div>
 
   <div class="hero-layout">
@@ -315,8 +315,8 @@
       <p class="purdue-note">Continuous ownership across physical protection and audited software, aligned with IEC 62443-3-2 and NIST SP 800-82 Rev. 3 segmentation principles.</p>
     </div>
     <div class="filter-group" role="tablist" aria-label="Switch Purdue view or highlight layer">
-      <button type="button" class="filter-pill" role="tab" id="purdue-view-cards" aria-selected="true">Cards</button>
-      <button type="button" class="filter-pill" role="tab" id="purdue-view-sandbox" aria-selected="false">Node Sandbox</button>
+      <button type="button" class="filter-pill" role="tab" id="purdue-view-cards" aria-selected="true" data-i18n="purdue.cards">Cards</button>
+      <button type="button" class="filter-pill" role="tab" id="purdue-view-sandbox" aria-selected="false" data-i18n="purdue.sandbox">Node Sandbox</button>
       <button type="button" class="filter-pill" role="tab" data-purdue-layer="all" aria-selected="true">All L0-L3</button>
       <button type="button" class="filter-pill" role="tab" data-purdue-layer="l0" aria-selected="false">L0</button>
       <button type="button" class="filter-pill" role="tab" data-purdue-layer="l1" aria-selected="false">L1</button>
@@ -630,11 +630,11 @@
   <div class="band-header">
     <div>
       <p class="section-index">02B / SPECIALIZATIONS &amp; COMPLETE COMPETENCY MATRIX</p>
-      <h2>Four Automation Pillars &amp; All Verified Skills</h2>
+      <h2 data-i18n="skills.heading">Four Automation Pillars &amp; All Verified Skills</h2>
     </div>
     <div class="filter-group" role="tablist" aria-label="Switch skill matrix display mode">
-      <button type="button" class="filter-pill" role="tab" data-skill-view="table" aria-selected="true">HR Scan Table</button>
-      <button type="button" class="filter-pill" role="tab" data-skill-view="layers" aria-selected="false">Purdue L0-L4</button>
+      <button type="button" class="filter-pill" role="tab" data-skill-view="table" aria-selected="true" data-i18n="skills.table">HR Scan Table</button>
+      <button type="button" class="filter-pill" role="tab" data-skill-view="layers" aria-selected="false" data-i18n="skills.purdue">Purdue L0-L4</button>
     </div>
   </div>
   <p class="section-sub-lead">Progressive 2-tier architecture: four headline specialization tracks above, followed by every verified skill grouped by Core, Applied, and Exposure levels with clickable project evidence counts (zero arbitrary percentage bars).</p>
@@ -649,6 +649,11 @@
       <div class="spec-tools-mini">
         <span>Siemens S7-1200</span><span>TIA Portal</span><span>TwinCAT 3</span><span>Modbus RTU</span><span>ISA-101 / IEC 63303</span>
       </div>
+      <div class="spec-card-actions">
+        <button type="button" class="spec-action-btn" data-spec-filter="ot">Filter Skills</button>
+        <a class="spec-action-link" href="projects/s7-1200-plc-edge-iiot/">Case Study</a>
+        <a class="spec-action-link" href="https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb" target="_blank" rel="noopener noreferrer">Colab Lab</a>
+      </div>
     </article>
     
     <article class="spec-pillar-card">
@@ -658,6 +663,11 @@
       <div class="spec-proof">347 PDKB jobs · 18,143.2 kWh saved · 87.6% solar CAPEX cut</div>
       <div class="spec-tools-mini">
         <span>20 kV PDKB</span><span>IEC 60947-4-1</span><span>PUIL 2020</span><span>IEEE 1366</span><span>ETAP / AutoCAD</span>
+      </div>
+      <div class="spec-card-actions">
+        <button type="button" class="spec-action-btn" data-spec-filter="ot">Filter Skills</button>
+        <a class="spec-action-link" href="projects/pln-20kv-pdkb-solar/">Case Study</a>
+        <a class="spec-action-link" href="https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" target="_blank" rel="noopener noreferrer">Colab Lab</a>
       </div>
     </article>
     
@@ -669,6 +679,11 @@
       <div class="spec-tools-mini">
         <span>ESP32 FreeRTOS</span><span>SIM7000E LTE</span><span>PT100 / MAX31865</span><span>MQTT / Sparkplug B</span><span>TinyML emlearn</span>
       </div>
+      <div class="spec-card-actions">
+        <button type="button" class="spec-action-btn" data-spec-filter="iiot">Filter Skills</button>
+        <a class="spec-action-link" href="projects/motor-scada/">Case Study</a>
+        <a class="spec-action-link" href="https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb" target="_blank" rel="noopener noreferrer">Colab Lab</a>
+      </div>
     </article>
     
     <article class="spec-pillar-card">
@@ -678,6 +693,11 @@
       <div class="spec-proof">394 tests (&gt;6,255 assertions) · -85% ETag · 11/11 CI green</div>
       <div class="spec-tools-mini">
         <span>Laravel 11 / PHP 8.3</span><span>MySQL 8.0</span><span>Python / SciPy</span><span>Docker &amp; CI/CD</span><span>Cloudflare Edge</span>
+      </div>
+      <div class="spec-card-actions">
+        <button type="button" class="spec-action-btn" data-spec-filter="software">Filter Skills</button>
+        <a class="spec-action-link" href="projects/enterprise-cost-governance/">Case Study</a>
+        <a class="spec-action-link" href="https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" target="_blank" rel="noopener noreferrer">Colab Lab</a>
       </div>
     </article>
     
@@ -865,6 +885,14 @@
             <button type="button" class="bench-btn bench-btn-rose" id="motor-preset-overcurrent">Sustained 31.5 A Fault</button>
             <button type="button" class="bench-btn bench-btn-sky" id="motor-reset-nvs">Reset NVS Fault Latch</button>
           </div>
+          <div class="bench-colab-bar">
+            <span class="kv-key">Verify in Python / Google Colab (NB #02):</span>
+            <div class="preset-row">
+              <a class="bench-btn bench-btn-sky" href="labs/02-iec60947-motor-inrush-ct/wasm/">Run Python WASM</a>
+              <a class="bench-btn" href="labs/02-iec60947-motor-inrush-ct/">Zero-Login Sweep Report</a>
+              <a class="bench-btn bench-btn-amber" href="https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb" target="_blank" rel="noopener noreferrer">Open in Google Colab</a>
+            </div>
+          </div>
         </div>
 
         <div id="motor-visual-col" class="sim-visual-col">
@@ -940,6 +968,13 @@
             <div class="control-label-row"><label for="solar-poles">600 Wp Solar PV Poles (100 Wp/pole)</label><span id="solar-poles-val" class="mono">6 poles (600 Wp)</span></div>
             <input id="solar-poles" type="range" min="1" max="20" step="1" value="6">
           </div>
+          <div class="bench-colab-bar">
+            <span class="kv-key">Verify 25k-Trial pandapower + pvlib (NB #01):</span>
+            <div class="preset-row">
+              <a class="bench-btn" href="labs/01-pln-20kv-pdkb-solar-lcoe/">Zero-Login Sweep Report</a>
+              <a class="bench-btn bench-btn-amber" href="https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" target="_blank" rel="noopener noreferrer">Open in Google Colab</a>
+            </div>
+          </div>
         </div>
 
         <div class="sim-visual-col">
@@ -980,6 +1015,14 @@
           <div class="control-group">
             <div class="control-label-row"><label for="plc-level">Tank Volume (Q0.6 + Alarm Q0.5 &lt; 50 L)</label><span id="plc-level-val" class="mono">100 L</span></div>
             <input id="plc-level" type="range" min="15" max="120" step="1" value="100">
+          </div>
+          <div class="bench-colab-bar">
+            <span class="kv-key">Verify IEC 61131-3 Scan Fuzzer (NB #06):</span>
+            <div class="preset-row">
+              <a class="bench-btn bench-btn-sky" href="labs/06-plc-s7-1200-scan-interlock/wasm/">Run Python WASM</a>
+              <a class="bench-btn" href="labs/06-plc-s7-1200-scan-interlock/">Zero-Login Sweep Report</a>
+              <a class="bench-btn bench-btn-amber" href="https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb" target="_blank" rel="noopener noreferrer">Open in Google Colab</a>
+            </div>
           </div>
         </div>
 
@@ -1031,6 +1074,13 @@
           <div class="preset-row">
             <button type="button" class="bench-btn bench-btn-rose" id="cost-btn-tamper">Simulate DB Tamper</button>
           </div>
+          <div class="bench-colab-bar">
+            <span class="kv-key">Verify 100k-Trial FX VaR &amp; Audit (NB #04):</span>
+            <div class="preset-row">
+              <a class="bench-btn" href="labs/04-cost-governance-var-sha256/">Zero-Login Sweep Report</a>
+              <a class="bench-btn bench-btn-amber" href="https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" target="_blank" rel="noopener noreferrer">Open in Google Colab</a>
+            </div>
+          </div>
         </div>
 
         <div class="sim-visual-col">
@@ -1065,6 +1115,13 @@
             <button type="button" class="bench-btn bench-btn-sky" id="nb-preset-subur">Field Test 1 (224.1, 234.6, 240.0)</button>
             <button type="button" class="bench-btn bench-btn-amber" id="nb-preset-kurang">Field Test 2 (28.3, 42.1, 41.1)</button>
           </div>
+          <div class="bench-colab-bar">
+            <span class="kv-key">Verify emlearn C99 TinyML Benchmark (NB #03):</span>
+            <div class="preset-row">
+              <a class="bench-btn" href="labs/03-edge-tinyml-emlearn-quantization/">Zero-Login Sweep Report</a>
+              <a class="bench-btn bench-btn-amber" href="https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb" target="_blank" rel="noopener noreferrer">Open in Google Colab</a>
+            </div>
+          </div>
         </div>
 
         <div class="sim-visual-col">
@@ -1095,7 +1152,7 @@
       <p class="section-index">04 / VERIFIED COMPUTATIONAL LAB REPORTS (ZERO LOGIN WALL)</p>
       <h2 data-i18n="labs.heading">Google Colab Pro Simulation Dossiers</h2>
     </div>
-    <a class="btn btn-outline btn-sm" href="labs/">View All 9 Reports</a>
+    <a class="btn btn-outline btn-sm" href="labs/" data-i18n="labs.all">View All 9 Reports</a>
   </div>
   <p class="section-sub-lead">Inspect pre-verified interactive charts, Tier-1 parameter sweep sliders, SHA-256 provenance metadata, and executed console logs without a Google login wall. Labs 02 &amp; 06 also ship opt-in live Pyodide Python WASM modules (marimo).</p>
   <div class="labs-grid">
@@ -1634,12 +1691,12 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="scripts/main.js" defer></script>
-  <script src="scripts/v9_kinetic.js" defer></script>
+  <script src="scripts/main.js?v=9.1.0" defer></script>
+  <script src="scripts/v9_kinetic.js?v=9.1.0" defer></script>
   
 <script src="scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="scripts/vendor/metric-roll.js" integrity="sha384-jZiaJIz+7S/uiMgWMvLpHc7cElbSJhLnQRDRATU/e2YTQYz0E3DmK7UVjH5UwXEv" defer></script>
-<script src="scripts/simulators.js" defer></script>
+<script src="scripts/simulators.js?v=9.1.0" defer></script>
 
 </body>
 </html>

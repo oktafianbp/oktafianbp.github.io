@@ -652,7 +652,9 @@
         "ISA-101 / IEC 63303"
       ],
       "jump": "projects/s7-1200-plc-edge-iiot/",
-      "cat": "ot"
+      "cat": "ot",
+      "colab_url": "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb",
+      "lab_href": "labs/06-plc-s7-1200-scan-interlock/wasm/"
     },
     {
       "code": "SPEC 02 · PRIMARY",
@@ -667,7 +669,9 @@
         "ETAP / AutoCAD"
       ],
       "jump": "projects/pln-20kv-pdkb-solar/",
-      "cat": "ot"
+      "cat": "ot",
+      "colab_url": "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb",
+      "lab_href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
     },
     {
       "code": "SPEC 03 · BRIDGE",
@@ -682,7 +686,9 @@
         "TinyML emlearn"
       ],
       "jump": "projects/motor-scada/",
-      "cat": "iiot"
+      "cat": "iiot",
+      "colab_url": "https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb",
+      "lab_href": "labs/02-iec60947-motor-inrush-ct/wasm/"
     },
     {
       "code": "SPEC 04 · SOFTWARE",
@@ -697,7 +703,9 @@
         "Cloudflare Edge"
       ],
       "jump": "projects/enterprise-cost-governance/",
-      "cat": "software"
+      "cat": "software",
+      "colab_url": "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb",
+      "lab_href": "labs/04-cost-governance-var-sha256/"
     }
   ],
   "skill_matrix": [
