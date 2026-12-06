@@ -1,0 +1,210 @@
+{
+  "slug": "08-hydroponic-reservoir-telemetry",
+  "title": "Lab 08: ESP32 Hydroponic Ultrasonic Interlock & DHT22 Telemetry",
+  "track": "Track B: Embedded IIoT & AppSec",
+  "colab_url": "https://colab.research.google.com/github/oktafianbp/esp32-hydroponic-reservoir-telemetry/blob/main/notebooks/08_hydroponic_ultrasonic_interlock_and_climate.ipynb",
+  "github_url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry",
+  "diagram": "assets/diagrams/colab_08_hydroponic_interlock.svg",
+  "palette_version": "9.0.0",
+  "kpis": [
+    {
+      "label": "Interlock Threshold",
+      "value": "20.0",
+      "unit": "cm Ullage"
+    },
+    {
+      "label": "Scan Period",
+      "value": "2.0",
+      "unit": "s Poll"
+    },
+    {
+      "label": "Temp-Drift Max",
+      "value": "0.47",
+      "unit": "cm Error"
+    },
+    {
+      "label": "SQLi/XSS Blocked",
+      "value": "100%",
+      "unit": "Prepared SQL"
+    }
+  ],
+  "chart": {
+    "title": "24-Hour HC-SR04 Ullage Distance (cm) vs. DHT22 Climate Telemetry",
+    "x_label": "Hour of Day (00-23 WIB)",
+    "series_labels": [
+      "Ullage Distance (cm)",
+      "Water Depth (cm)",
+      "DHT22 Temp (C)"
+    ],
+    "x": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "y": [
+      [
+        10.0,
+        10.43,
+        10.88,
+        11.38,
+        11.63,
+        12.01,
+        12.37,
+        12.71,
+        13.15,
+        13.84,
+        14.29,
+        14.99,
+        15.39,
+        15.96,
+        16.58,
+        17.24,
+        17.88,
+        18.49,
+        18.91,
+        19.28,
+        19.8,
+        20.2,
+        10.47,
+        10.75
+      ],
+      [
+        25.0,
+        24.57,
+        24.12,
+        23.62,
+        23.37,
+        22.99,
+        22.63,
+        22.29,
+        21.85,
+        21.16,
+        20.71,
+        20.01,
+        19.61,
+        19.04,
+        18.42,
+        17.76,
+        17.12,
+        16.51,
+        16.09,
+        15.72,
+        15.2,
+        14.8,
+        24.53,
+        24.25
+      ],
+      [
+        20.92,
+        20.1,
+        20.39,
+        20.6,
+        20.36,
+        21.28,
+        22.63,
+        23.68,
+        25.0,
+        26.03,
+        27.62,
+        28.59,
+        29.17,
+        29.92,
+        29.92,
+        29.42,
+        29.25,
+        28.15,
+        27.62,
+        26.23,
+        24.95,
+        23.59,
+        22.91,
+        21.57
+      ]
+    ]
+  },
+  "sweep": {
+    "param_label": "Low-Water Interlock Threshold (cm)",
+    "unit": "cm",
+    "min": 14,
+    "max": 26,
+    "step": 2,
+    "default": 20,
+    "points": [
+      {
+        "p": 14,
+        "k1": "3 trips/24h",
+        "k2": "21.0 cm min depth",
+        "note": "Tight reserve margin; frequent pump cycling."
+      },
+      {
+        "p": 16,
+        "k1": "2 trips/24h",
+        "k2": "19.0 cm min depth",
+        "note": "High safety buffer against dry-run cavitation."
+      },
+      {
+        "p": 18,
+        "k1": "1 trip/24h",
+        "k2": "17.0 cm min depth",
+        "note": "Balanced reserve for warm tropical daytime evaporation."
+      },
+      {
+        "p": 20,
+        "k1": "1 trip/24h",
+        "k2": "15.0 cm min depth",
+        "note": "Firmware baseline (HC-SR04 >= 20.0 cm refill alert)."
+      },
+      {
+        "p": 22,
+        "k1": "0 trips/24h",
+        "k2": "13.0 cm min depth",
+        "note": "Reduced cycling; lower submergence head margin."
+      },
+      {
+        "p": 24,
+        "k1": "0 trips/24h",
+        "k2": "11.0 cm min depth",
+        "note": "Monitor pump intake vortex risk."
+      },
+      {
+        "p": 26,
+        "k1": "0 trips/24h",
+        "k2": "9.0 cm min depth",
+        "note": "Minimum intake warning zone."
+      }
+    ]
+  },
+  "provenance": {
+    "runtime": "Python 3.13 / nbclient 0.11.0 (Colab-ready Form Mode)",
+    "seed": 42,
+    "sample_count": 43200,
+    "wall_seconds": 4.41,
+    "sha256_inputs": "484a1e98a740a185",
+    "verified_on": "2026-12-06",
+    "ccu_cost": "0 CCU (CPU verified)"
+  },
+  "summary": "Deterministic verification of the ESP32 HC-SR04 ultrasonic time-of-flight reservoir interlock (distance = duration * 0.034 / 2, >= 20.0 cm low-water alert), thermal speed-of-sound drift analysis via DHT22, and PHP/MySQLi FILTER_VALIDATE_FLOAT injection rejection.",
+  "code_excerpt": "# HC-SR04 Ultrasonic Time-of-Flight & Thermal Compensation\ndef hcsr04_distance_cm(echo_us: float, temp_c: float = 25.0) -> tuple[float, float]:\n    raw_cm = (echo_us * 0.034) / 2.0\n    c_air_cm_us = (331.3 + 0.606 * temp_c) / 10000.0\n    comp_cm = (echo_us * c_air_cm_us) / 2.0\n    return round(raw_cm, 2), round(comp_cm, 2)\n",
+  "console_log": "[NB08] 24h Ultrasonic Simulation Complete | seed=42 | scan=2.0s\n[NB08] Refill Interlock Trips (>= 20.0 cm): 1\n[NB08] Max HC-SR04 Temp-Drift Error (vs 0.034 cm/us): 0.475 cm\n[NB08] Peak Greenhouse Temp: 29.92 C | Min RH: 63.1%\n[NB08] Ingestion Sanitization: accepted=3 rejected=4 (100% SQLi/XSS blocked)\n[NB08] Saved colab_08_hydroponic_interlock.svg & colab_08_summary.json"
+}

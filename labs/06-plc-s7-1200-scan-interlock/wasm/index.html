@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/apple-touch-icon.png" />
+    <link rel="manifest" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/manifest.json" />
+
+    <style>body{--removed-body-scroll-bar-size:0px}</style>
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="0.26.1" hidden></marimo-version>
+    <marimo-user-config data-config="{&quot;display&quot;: {&quot;theme&quot;: &quot;light&quot;, &quot;code_editor_font_size&quot;: 14, &quot;cell_output&quot;: &quot;below&quot;, &quot;default_width&quot;: &quot;medium&quot;, &quot;dataframes&quot;: &quot;rich&quot;, &quot;default_table_page_size&quot;: 10, &quot;default_table_max_columns&quot;: 50, &quot;reference_highlighting&quot;: true, &quot;code_lens&quot;: true}, &quot;formatting&quot;: {&quot;line_length&quot;: 79, &quot;infer_types&quot;: &quot;off&quot;}, &quot;keymap&quot;: {&quot;preset&quot;: &quot;default&quot;, &quot;overrides&quot;: {}}, &quot;runtime&quot;: {&quot;auto_instantiate&quot;: false, &quot;auto_reload&quot;: &quot;off&quot;, &quot;reactive_tests&quot;: true, &quot;on_cell_change&quot;: &quot;autorun&quot;, &quot;watcher_on_save&quot;: &quot;lazy&quot;, &quot;output_max_bytes&quot;: 8000000, &quot;serve_cached_sessions_in_apps&quot;: false, &quot;std_stream_max_bytes&quot;: 1000000, &quot;pythonpath&quot;: [], &quot;default_sql_output&quot;: &quot;auto&quot;, &quot;default_auto_download&quot;: [], &quot;default_csv_encoding&quot;: &quot;utf-8&quot;, &quot;show_tracebacks&quot;: false, &quot;cache_cells&quot;: false, &quot;pin_modules&quot;: true}, &quot;save&quot;: {&quot;autosave&quot;: &quot;off&quot;, &quot;autosave_delay&quot;: 1000, &quot;format_on_save&quot;: false}, &quot;server&quot;: {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: null, &quot;proxy&quot;: null, &quot;base_url&quot;: &quot;&quot;, &quot;allow_origins&quot;: [], &quot;headless&quot;: false, &quot;watch&quot;: false, &quot;skew_protection&quot;: true, &quot;timeout&quot;: null, &quot;token_password&quot;: null, &quot;token_password_file&quot;: null, &quot;include_code&quot;: false, &quot;redirect_console_to_browser&quot;: false, &quot;skip_update_check&quot;: false, &quot;session_cookie_secure&quot;: false, &quot;session_cookie_partitioned&quot;: false, &quot;session_secret&quot;: null, &quot;browser&quot;: &quot;default&quot;, &quot;follow_symlink&quot;: false, &quot;disable_file_downloads&quot;: false}, &quot;package_management&quot;: {&quot;manager&quot;: &quot;pip&quot;}, &quot;language_servers&quot;: {&quot;pylsp&quot;: {&quot;enabled&quot;: false, &quot;enable_mypy&quot;: true, &quot;enable_ruff&quot;: true, &quot;enable_flake8&quot;: false, &quot;enable_pydocstyle&quot;: false, &quot;enable_pylint&quot;: false, &quot;enable_pyflakes&quot;: false}}, &quot;diagnostics&quot;: {&quot;sql_linter&quot;: true}, &quot;lint&quot;: {&quot;select&quot;: [], &quot;ignore&quot;: []}, &quot;experimental&quot;: {&quot;isolate_apps&quot;: false, &quot;debugger&quot;: false, &quot;line_timing&quot;: false, &quot;execution_type&quot;: &quot;relaxed&quot;}, &quot;snippets&quot;: {&quot;custom_paths&quot;: [], &quot;include_default_snippets&quot;: true}, &quot;datasources&quot;: {}, &quot;file_browser&quot;: null, &quot;sharing&quot;: null, &quot;venv&quot;: {&quot;path&quot;: null, &quot;writable&quot;: false}, &quot;cache&quot;: {&quot;verification&quot;: &quot;off&quot;, &quot;store&quot;: null, &quot;loader&quot;: &quot;lazy&quot;}, &quot;signing&quot;: {&quot;trusted_signers&quot;: {}, &quot;private_key_path&quot;: null}}" hidden></marimo-user-config>
+    <marimo-server-token data-token="unused" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>Lab 06 WASM: Siemens S7-1200 IEC 61131-3 PLC Interlock Verifier</title>
+    <script type="module" crossorigin src="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/index-BS9OPV3Q.js"></script>
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-CaKr0epQ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-dom-D1vpmnA3.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/compiler-runtime-9wvElW8N.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/isArrayLikeObject-DH7ctiDt.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/_baseSet-DAbS0RDv.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/objects-rLPlQ3X_.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-COAsv3dY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/jsx-runtime-lTuChwRC.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/fullscreen-1ZlO9MEQ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/now-CtjbmM3c.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cn-BKfX5HOQ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useEvent-9NY2PKGK.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/menu-items-VvkswZPD.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/urls-Bmkau2Zk.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/uuid-BTvr7n5Y.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/config-CGU8CBNi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/use-toast-B1oMBlNq.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/createLucideIcon-DrOsZ82w.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/check-DvDXCyTc.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/use-restore-focus-DoCpFgIj.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/circle-B6rWE--X.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/button-Cb9ETn9D.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/once-Cr6lHalz.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/numbers-DU2LW74J.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/input-3AN5uE3r.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/select-DIXNMrX4.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/toast-BDi22Oyo.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tooltip-BXqG7rap.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/paths-Dy0H32lC.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/database-zap-Doxb5Eic.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/alert-dialog-Cl_n5y-X.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/requests-DCYXw25u.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/write-secret-modal-DbbX27NB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/trash-2-D7BpN5uv.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/preload-helper-CRzLMJPS.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/purify.es-BXhPiKO5.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/errors-B5n99Weg.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cjs-B2XXOp2p.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-4gTaBdHM.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/marked.esm-Xy0JXi05.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-hs9TsZfv.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-CR_81mKA.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/capabilities-CVJpoLmI.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-nQN6MJFa.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-Dj1uoOq1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-DQOZjU_1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-DKeU3t07.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-BUO58MVG.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/stex-DunGacnT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/lru-wBHae9DZ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dist-DeVsmLP8.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useAsyncData-SP3ZJH4Y.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cells-DQqazDuD.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/_baseFlatten-Fcj9_CzB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/_flatRest-BUIHfcAF.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/hasIn-BaGBDzqj.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/config-DYGb7JVP.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/state-DnV5ei1o.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/reload-safe-BEuG5oPF.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/copy-DoSmp4Cr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/copy-sq6ZEctG.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/copy-icon-DoMz3N7F.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/ErrorBoundary-B4d5ET6l.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/chevron-right-DhBKN7P7.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dropdown-menu-DxPuXOJ6.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/lazy-mount-v0sYPRtT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/html-to-image-eqHUzR3C.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/download-DMkMBIOL.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/switch-K7d7X7IP.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tabs-DL05ehq-.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/table-C3OYYCDi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/chevron-left-Bt4RwxPa.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/eye-off-McXkW3zb.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/refresh-cw-BihnsYRY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tree-actions-N9nyBr7D.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/ellipsis-HzuwI-0E.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/external-link-BiPpzChy.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/package-Bh6oTnly.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/terminal-Bk8l_Y5Q.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/multi-map-Dyt-qqHB.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/datasource-B48drssO.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useRunCells-BbzXLP10.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/output-cell-ClpmVjE0.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/RenderHTML-CgQN1oIy.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/kbd-BY6yDCM9.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/error-entries-B8c__xW1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/alert-D4hrJkEE.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useInstallPackage-BHn_rPvU.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/create-keyed-selector-hook-C2X-OjEi.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/state-NsGt2qCV.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/MarimoErrorOutput-BOOX-GG1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/spinner-mSpDhQjr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/en-US-RujG-7Y2.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/isValid-DtFn3E_4.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/dates-DeaDa7cr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useDateFormatter-QOV9Rbxo.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/micromark-factory-space-DpF9uukC.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/chunk-7TTQLYRW-CMusWEwW.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/LazyAnyLanguageCodeMirror-Bo1mivJY.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/markdown-renderer-DV8igiCJ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/vega-loader.browser-rkCEl7-e.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/tooltip-BzaOYApT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-icons.esm-Bk00LeT5.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/extends-CvVTau-c.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/objectWithoutPropertiesLoose-Do6ywDBO.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useIframeCapabilities-B98MuskG.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/error-banner-DcRIX3wr.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useDeepCompareMemoize-Dzg7Lr5A.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/utils-DfElfBpz.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/formats-Up4h7KCc.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/table-BlqJUGTJ.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/react-resizable-panels.browser.esm-CBPhkuD1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/useStateForKey-C9MNFTF1.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/JsonOutput-gZZMoNRT.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/file-headphone-Dw3n4EW9.js">
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/semaphore-DDThflM1.js">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/markdown-renderer-DjIHoF9Z.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/JsonOutput-wjAPD6xX.css">
+    <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.26.1/dist/assets/index-rP4HkGp8.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "import marimo\n\n__generated_with = \"0.26.1\"\napp = marimo.App(\n    width=\"medium\",\n    app_title=\"Lab 06 WASM: Siemens S7-1200 IEC 61131-3 PLC Interlock Verifier\",\n)\n\n\n@app.cell\ndef _():\n    import marimo as mo\n\n    return (mo,)\n\n\n@app.cell\ndef _(mo):\n    mo.md(\"\"\"\n    # Lab 06 (Live Browser Python WASM): Siemens S7-1200 OB1 Scan \u0026 Mutual-Exclusion Interlocks\n    **Author:** Oktafian Bayu Prakosa, S.T. | [Back to Static Report](../) | [Home](../../../)\n\n    Pure-Python mirror of TIA Portal `CPU 1214 DC/DC/DC` bottle-filling line logic (`%I0.0` Start, `%I0.1` Hardwired NC E-Stop, `%I0.2` Photoelectric Bottle Index, `%Q0.0` Conveyor, `%Q0.1` Fill Solenoid, `%Q0.2` Heater `\u003C 63.0 C`, `%Q0.5` Alarm).\n    \"\"\")\n\n\n@app.cell\ndef _(mo):\n    start_pb = mo.ui.switch(value=True, label=\"%I0.0 Start Run Latch\")\n    estop_nc = mo.ui.switch(value=True, label=\"%I0.1 Hardwired NC E-Stop (True = Healthy)\")\n    bottle_idx = mo.ui.switch(value=False, label=\"%I0.2 Photoelectric Bottle Present\")\n    temp_c = mo.ui.slider(40.0, 75.0, step=0.5, value=58.5, label=\"Pasteurization Tank Temp (C)\")\n    level_l = mo.ui.slider(10.0, 120.0, step=5.0, value=85.0, label=\"Tank Level (L)\")\n    dwell_s = mo.ui.slider(1.0, 8.0, step=0.5, value=5.0, label=\"Fill Solenoid Dwell Timer (s)\")\n    mo.vstack([mo.hstack([start_pb, estop_nc, bottle_idx]), mo.hstack([temp_c, level_l, dwell_s])])\n    return bottle_idx, dwell_s, estop_nc, level_l, start_pb, temp_c\n\n\n@app.cell\ndef _(bottle_idx, dwell_s, estop_nc, level_l, mo, start_pb, temp_c):\n    safe = estop_nc.value and level_l.value \u003E= 50.0\n    run_ok = safe and start_pb.value\n    q01_fill = run_ok and bottle_idx.value\n    q00_conv = run_ok and (not q01_fill)\n    q02_heat = estop_nc.value and level_l.value \u003E= 50.0 and temp_c.value \u003C 63.0\n    q05_alarm = (not estop_nc.value) or (level_l.value \u003C 50.0)\n    mutex_ok = not (q00_conv and q01_fill)\n    cycle_s = round(2.5 + dwell_s.value, 1)\n    bpm = round(60.0 / cycle_s, 1) if run_ok else 0.0\n    mo.md(\n        f\"\"\"\n        ### OB1 Output Image Table\n        | PLC Tag | Coil / Function | State | Interlock Rule |\n        | :--- | :--- | :--- | :--- |\n        | **`%Q0.0`** | Conveyor Belt Motor | **{\"ON (1)\" if q00_conv else \"OFF (0)\"}** | Blocked whenever `%Q0.1` is energized |\n        | **`%Q0.1`** | Fill Solenoid Valve (`{dwell_s.value:.1f} s`) | **{\"ON (1)\" if q01_fill else \"OFF (0)\"}** | Active only on bottle index + healthy E-Stop + level \u003E= 50 L |\n        | **`%Q0.2`** | Tank Heater (`\u003C 63.0 C`) | **{\"ON (1)\" if q02_heat else \"OFF (0)\"}** | Closed-loop thermal cutoff at `63.0 C` |\n        | **`%Q0.5`** | Safety / Low-Level Alarm | **{\"ACTIVE (1)\" if q05_alarm else \"CLEAR (0)\"}** | Latches on `%I0.1 = 0` or tank `\u003C 50 L` |\n        | **Safety Invariant** | `NOT (%Q0.0 AND %Q0.1)` | **{\"PASS\" if mutex_ok else \"VIOLATION\"}** | Nominal throughput: `{bpm} bottles/min` |\n        \"\"\"\n    )\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.26.1%22%0Aapp%20%3D%20marimo.App(%0A%20%20%20%20width%3D%22medium%22%2C%0A%20%20%20%20app_title%3D%22Lab%2006%20WASM%3A%20Siemens%20S7-1200%20IEC%2061131-3%20PLC%20Interlock%20Verifier%22%2C%0A)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%0A%20%20%20%20return%20(mo%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(%22%22%22%0A%20%20%20%20%23%20Lab%2006%20(Live%20Browser%20Python%20WASM)%3A%20Siemens%20S7-1200%20OB1%20Scan%20%26%20Mutual-Exclusion%20Interlocks%0A%20%20%20%20**Author%3A**%20Oktafian%20Bayu%20Prakosa%2C%20S.T.%20%7C%20%5BBack%20to%20Static%20Report%5D(..%2F)%20%7C%20%5BHome%5D(..%2F..%2F..%2F)%0A%0A%20%20%20%20Pure-Python%20mirror%20of%20TIA%20Portal%20%60CPU%201214%20DC%2FDC%2FDC%60%20bottle-filling%20line%20logic%20(%60%25I0.0%60%20Start%2C%20%60%25I0.1%60%20Hardwired%20NC%20E-Stop%2C%20%60%25I0.2%60%20Photoelectric%20Bottle%20Index%2C%20%60%25Q0.0%60%20Conveyor%2C%20%60%25Q0.1%60%20Fill%20Solenoid%2C%20%60%25Q0.2%60%20Heater%20%60%3C%2063.0%20C%60%2C%20%60%25Q0.5%60%20Alarm).%0A%20%20%20%20%22%22%22)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20start_pb%20%3D%20mo.ui.switch(value%3DTrue%2C%20label%3D%22%25I0.0%20Start%20Run%20Latch%22)%0A%20%20%20%20estop_nc%20%3D%20mo.ui.switch(value%3DTrue%2C%20label%3D%22%25I0.1%20Hardwired%20NC%20E-Stop%20(True%20%3D%20Healthy)%22)%0A%20%20%20%20bottle_idx%20%3D%20mo.ui.switch(value%3DFalse%2C%20label%3D%22%25I0.2%20Photoelectric%20Bottle%20Present%22)%0A%20%20%20%20temp_c%20%3D%20mo.ui.slider(40.0%2C%2075.0%2C%20step%3D0.5%2C%20value%3D58.5%2C%20label%3D%22Pasteurization%20Tank%20Temp%20(C)%22)%0A%20%20%20%20level_l%20%3D%20mo.ui.slider(10.0%2C%20120.0%2C%20step%3D5.0%2C%20value%3D85.0%2C%20label%3D%22Tank%20Level%20(L)%22)%0A%20%20%20%20dwell_s%20%3D%20mo.ui.slider(1.0%2C%208.0%2C%20step%3D0.5%2C%20value%3D5.0%2C%20label%3D%22Fill%20Solenoid%20Dwell%20Timer%20(s)%22)%0A%20%20%20%20mo.vstack(%5Bmo.hstack(%5Bstart_pb%2C%20estop_nc%2C%20bottle_idx%5D)%2C%20mo.hstack(%5Btemp_c%2C%20level_l%2C%20dwell_s%5D)%5D)%0A%20%20%20%20return%20bottle_idx%2C%20dwell_s%2C%20estop_nc%2C%20level_l%2C%20start_pb%2C%20temp_c%0A%0A%0A%40app.cell%0Adef%20_(bottle_idx%2C%20dwell_s%2C%20estop_nc%2C%20level_l%2C%20mo%2C%20start_pb%2C%20temp_c)%3A%0A%20%20%20%20safe%20%3D%20estop_nc.value%20and%20level_l.value%20%3E%3D%2050.0%0A%20%20%20%20run_ok%20%3D%20safe%20and%20start_pb.value%0A%20%20%20%20q01_fill%20%3D%20run_ok%20and%20bottle_idx.value%0A%20%20%20%20q00_conv%20%3D%20run_ok%20and%20(not%20q01_fill)%0A%20%20%20%20q02_heat%20%3D%20estop_nc.value%20and%20level_l.value%20%3E%3D%2050.0%20and%20temp_c.value%20%3C%2063.0%0A%20%20%20%20q05_alarm%20%3D%20(not%20estop_nc.value)%20or%20(level_l.value%20%3C%2050.0)%0A%20%20%20%20mutex_ok%20%3D%20not%20(q00_conv%20and%20q01_fill)%0A%20%20%20%20cycle_s%20%3D%20round(2.5%20%2B%20dwell_s.value%2C%201)%0A%20%20%20%20bpm%20%3D%20round(60.0%20%2F%20cycle_s%2C%201)%20if%20run_ok%20else%200.0%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20f%22%22%22%0A%20%20%20%20%20%20%20%20%23%23%23%20OB1%20Output%20Image%20Table%0A%20%20%20%20%20%20%20%20%7C%20PLC%20Tag%20%7C%20Coil%20%2F%20Function%20%7C%20State%20%7C%20Interlock%20Rule%20%7C%0A%20%20%20%20%20%20%20%20%7C%20%3A---%20%7C%20%3A---%20%7C%20%3A---%20%7C%20%3A---%20%7C%0A%20%20%20%20%20%20%20%20%7C%20**%60%25Q0.0%60**%20%7C%20Conveyor%20Belt%20Motor%20%7C%20**%7B%22ON%20(1)%22%20if%20q00_conv%20else%20%22OFF%20(0)%22%7D**%20%7C%20Blocked%20whenever%20%60%25Q0.1%60%20is%20energized%20%7C%0A%20%20%20%20%20%20%20%20%7C%20**%60%25Q0.1%60**%20%7C%20Fill%20Solenoid%20Valve%20(%60%7Bdwell_s.value%3A.1f%7D%20s%60)%20%7C%20**%7B%22ON%20(1)%22%20if%20q01_fill%20else%20%22OFF%20(0)%22%7D**%20%7C%20Active%20only%20on%20bottle%20index%20%2B%20healthy%20E-Stop%20%2B%20level%20%3E%3D%2050%20L%20%7C%0A%20%20%20%20%20%20%20%20%7C%20**%60%25Q0.2%60**%20%7C%20Tank%20Heater%20(%60%3C%2063.0%20C%60)%20%7C%20**%7B%22ON%20(1)%22%20if%20q02_heat%20else%20%22OFF%20(0)%22%7D**%20%7C%20Closed-loop%20thermal%20cutoff%20at%20%6063.0%20C%60%20%7C%0A%20%20%20%20%20%20%20%20%7C%20**%60%25Q0.5%60**%20%7C%20Safety%20%2F%20Low-Level%20Alarm%20%7C%20**%7B%22ACTIVE%20(1)%22%20if%20q05_alarm%20else%20%22CLEAR%20(0)%22%7D**%20%7C%20Latches%20on%20%60%25I0.1%20%3D%200%60%20or%20tank%20%60%3C%2050%20L%60%20%7C%0A%20%20%20%20%20%20%20%20%7C%20**Safety%20Invariant**%20%7C%20%60NOT%20(%25Q0.0%20AND%20%25Q0.1)%60%20%7C%20**%7B%22PASS%22%20if%20mutex_ok%20else%20%22VIOLATION%22%7D**%20%7C%20Nominal%20throughput%3A%20%60%7Bbpm%7D%20bottles%2Fmin%60%20%7C%0A%20%20%20%20%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.26.1",
+            "serverToken": "unused",
+            "config": {"cache": {"loader": "lazy", "store": null, "verification": "off"}, "datasources": {}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "experimental": {"debugger": false, "execution_type": "relaxed", "isolate_apps": false, "line_timing": false}, "file_browser": null, "formatting": {"infer_types": "off", "line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "lint": {"ignore": [], "select": []}, "package_management": {"manager": "pip"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "cache_cells": false, "default_auto_download": [], "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "pin_modules": true, "pythonpath": [], "reactive_tests": true, "serve_cached_sessions_in_apps": false, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"allow_origins": [], "base_url": "", "browser": "default", "disable_file_downloads": false, "follow_symlink": false, "headless": false, "host": "127.0.0.1", "include_code": false, "port": null, "proxy": null, "redirect_console_to_browser": false, "session_cookie_partitioned": false, "session_cookie_secure": false, "session_secret": null, "skew_protection": true, "skip_update_check": false, "timeout": null, "token_password": null, "token_password_file": null, "watch": false}, "sharing": null, "signing": {"private_key_path": null, "trusted_signers": {}}, "snippets": {"custom_paths": [], "include_default_snippets": true}, "venv": {"path": null, "writable": false}},
+            "configOverrides": {},
+            "appConfig": {"app_title": "Lab 06 WASM: Siemens S7-1200 IEC 61131-3 PLC Interlock Verifier", "sql_output": "auto", "width": "medium"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+            "pairConfig": {"command": "uvx marimo@latest", "hostEnabled": false, "templates": {"notebook": "Notebook: {notebook} (use --notebook for execution)\n", "prompt": "Pair with me on this running marimo notebook.\n\nURL: {url}\n{notebook}{session}\nRun `{command} pair --help` first.\nUse `{command}` for all marimo commands.{authentication}", "session": "Session: {session}\n", "token": "\n\nFor explicit server authentication, set `export MARIMO_TOKEN={token}` in the shell that runs marimo.", "token_file": "\n\nFor explicit server authentication, pass `--token-file {token_file}`."}}
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

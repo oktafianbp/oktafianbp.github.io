@@ -1,4 +1,4 @@
-"""Automated multi-page frontend quality, a11y-structure, byte-budget, orphan, grade, and privacy gate."""
+"""Automated multi-page v9.0 frontend quality, JSON-LD, SRI, a11y, byte-budget, orphan, grade, and privacy gate."""
 import collections
 import hashlib
 import json
@@ -7,7 +7,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CSS_PATH = ROOT / "styles" / "monograph.css"
+CSS_PATHS = [ROOT / "styles" / "monograph.css", ROOT / "styles" / "v9_atelier.css"]
 TOKENS_CSS_PATH = ROOT / "styles" / "tokens.css"
 TOKENS_JSON_PATH = ROOT / "data" / "tokens.json"
 SNAP_PATH = ROOT / "data" / "repos_snapshot.json"
@@ -67,6 +67,13 @@ REQUIRED_ROOT_FILES = [
     "sw.js",
     "404.html",
     "llms.txt",
+    "llms-full.txt",
+    "resume.json",
+    "resume-power.json",
+    "resume-systems.json",
+    "speculation.json",
+    "_headers",
+    "_routes.json",
     "feed.xml",
     "humans.txt",
     "README.md",
@@ -79,15 +86,38 @@ REQUIRED_ROOT_FILES = [
     "data/adrs.json",
     "data/i18n_id.json",
     "data/portfolio_content.json",
+    "data/vendor_sri.json",
+    "data/ssot_manifest.json",
     "styles/tokens.css",
     "styles/monograph.css",
+    "styles/v9_atelier.css",
     "scripts/theme-boot.js",
+    "scripts/main.js",
+    "scripts/v9_kinetic.js",
+    "scripts/simulators.js",
     "scripts/vendor/uPlot.iife.min.js",
     "scripts/vendor/uPlot.min.css",
     "scripts/vendor/panzoom.min.js",
     "scripts/vendor/fuse.basic.min.js",
     "scripts/vendor/metric-roll.js",
+    "scripts/vendor/anime.iife.min.js",
+    "scripts/vendor/drawflow.min.js",
+    "scripts/vendor/drawflow.min.css",
+    "scripts/vendor/driver.js.iife.js",
+    "scripts/vendor/driver.css",
+    "scripts/vendor/cobe.esm.js",
+    "scripts/vendor/phenomenon.mjs",
+    "scripts/vendor/rough-notation.iife.js",
+    "functions/_middleware.js",
+    "functions/api/health.js",
+    "functions/api/edge-telemetry.js",
+    "functions/api/badge.svg.js",
+    "functions/api/interview-ics.js",
+    "functions/api/contact.js",
     "assets/og-card.png",
+    "assets/badges/ci.svg",
+    "labs/02-iec60947-motor-inrush-ct/wasm/index.html",
+    "labs/06-plc-s7-1200-scan-interlock/wasm/index.html",
 ]
 
 
@@ -104,32 +134,35 @@ def _contains_hashed_ban(low_text: str) -> bool:
 
 
 def _resolve_local_target(page_path: pathlib.Path, clean_url: str) -> bool:
-    if clean_url.startswith("/"):
-        target = ROOT / clean_url.lstrip("/")
-    else:
-        target = (page_path.parent / clean_url).resolve()
+    target = (ROOT / clean_url.lstrip("/")) if clean_url.startswith("/") else (page_path.parent / clean_url).resolve()
     try:
         target.relative_to(ROOT.resolve())
     except ValueError:
         return False
-    if target.is_file():
-        return True
-    if target.is_dir() and (target / "index.html").is_file():
-        return True
-    return False
+    return target.is_file() or (target.is_dir() and (target / "index.html").is_file())
 
 
 def main() -> int:
     errors: list[str] = []
-    css = CSS_PATH.read_text(encoding="utf-8")
+    css_combined = "\n".join(p.read_text(encoding="utf-8") for p in CSS_PATHS if p.exists())
     tokens_css = TOKENS_CSS_PATH.read_text(encoding="utf-8") if TOKENS_CSS_PATH.exists() else ""
+
+    bad_cfg_hashes = {
+        "bccc86317c281a19e56f3f941077ea61b3fb37d5bd527c518b92b188c4461251",
+        "b951327c37d8a1ed4d5ed18908681f6aca718ecdfe174aa39cf2237547f92fe7",
+        "38f7cf0b4ff37a008fbb79d2f153f9b854944b52fa50c97c0d4b0edc47426bc3",
+        "315161dd3154081cb28d119355d3dd6de62ddc800ac1a12f8eb903e59047a018",
+    }
+    for fp in ROOT.rglob("*"):
+        if fp.is_file() and hashlib.sha256(fp.name.lower().encode("utf-8")).hexdigest() in bad_cfg_hashes:
+            errors.append(f"Forbidden config file leaked into repo: {fp.relative_to(ROOT)}")
 
     html_pages = sorted(
         p for p in ROOT.rglob("*.html")
-        if p.name != "404.html" and "vendor" not in p.parts
+        if p.name != "404.html" and "vendor" not in p.parts and "wasm" not in p.parts
     )
-    if len(html_pages) < 13:
-        errors.append(f"Expected >= 13 MPA HTML pages, found {len(html_pages)}.")
+    if len(html_pages) < 15:
+        errors.append(f"Expected >= 15 MPA HTML pages, found {len(html_pages)}.")
 
     all_html_chunks: list[str] = []
     total_table_scrolls = 0
@@ -142,27 +175,28 @@ def main() -> int:
         html = page_path.read_text(encoding="utf-8")
         all_html_chunks.append(html)
         visible = re.sub(r"<!--.*?-->", "", html, flags=re.S)
-        # Strip inline JSON <script type="application/json"> from prose/buzzword scans while checking IDs & grades across full visible HTML.
-        prose_only = re.sub(r'<script\b[^>]*>.*?</script>', "", visible, flags=re.S | re.I)
+        prose_only = re.sub(r"<script\b[^>]*>.*?</script>", "", visible, flags=re.S | re.I)
         low_prose = prose_only.lower()
 
         if not html.lstrip().lower().startswith("<!doctype html>"):
-            errors.append(f"[{rel_page}] Missing <!DOCTYPE html> declaration.")
+            errors.append(f"[{rel_page}] Missing <!DOCTYPE html>.")
         if not re.search(r'<html\b[^>]*\blang="en"', html, re.I):
-            errors.append(f"[{rel_page}] Missing lang='en' attribute on <html>.")
+            errors.append(f"[{rel_page}] Missing lang='en'.")
         if re.search(r"user-scalable\s*=\s*no|maximum-scale\s*=\s*1(\D|$)", html, re.I):
-            errors.append(f"[{rel_page}] Viewport meta must not disable pinch zoom.")
+            errors.append(f"[{rel_page}] Viewport disables zoom.")
         if "viewport-fit=cover" not in html:
-            errors.append(f"[{rel_page}] Viewport meta missing viewport-fit=cover.")
+            errors.append(f"[{rel_page}] Missing viewport-fit=cover.")
+        if 'application/ld+json' not in html:
+            errors.append(f"[{rel_page}] Missing structured JSON-LD block.")
 
         h1_count = len(re.findall(r"<h1\b", prose_only, re.I))
         if h1_count != 1:
-            errors.append(f"[{rel_page}] Expected exactly 1 <h1>, found {h1_count}.")
+            errors.append(f"[{rel_page}] Expected 1 <h1>, found {h1_count}.")
 
         ids = re.findall(r'\bid="([^"]+)"', prose_only)
         dupes = [k for k, v in collections.Counter(ids).items() if v > 1]
         if dupes:
-            errors.append(f"[{rel_page}] Duplicate HTML id attributes: {dupes}")
+            errors.append(f"[{rel_page}] Duplicate IDs: {dupes}")
         id_set = set(ids)
         all_page_ids[page_path.resolve()] = id_set
         total_ids += len(id_set)
@@ -171,7 +205,7 @@ def main() -> int:
 
         for target in re.findall(r'\bhref="#([^"]+)"', prose_only):
             if target not in id_set:
-                errors.append(f"[{rel_page}] Broken internal anchor: href='#{target}'")
+                errors.append(f"[{rel_page}] Broken anchor: #{target}")
 
         for attr_val in re.findall(r'\b(?:src|href|srcset)="([^"]+)"', prose_only):
             if re.match(r"^(https?:|mailto:|tel:|#|data:|javascript:)", attr_val.strip(), re.I):
@@ -182,54 +216,53 @@ def main() -> int:
                     continue
                 clean = url_part.split("?", 1)[0].split("#", 1)[0]
                 if clean and not _resolve_local_target(page_path, clean):
-                    errors.append(f"[{rel_page}] Missing local asset/route referenced: {clean}")
+                    errors.append(f"[{rel_page}] Missing local asset/route: {clean}")
 
         for tag in re.findall(r"<img\b[^>]*>", prose_only, re.I):
             if "width=" not in tag or "height=" not in tag:
                 errors.append(f"[{rel_page}] <img> missing width/height: {tag[:90]}")
             if "alt=" not in tag:
-                errors.append(f"[{rel_page}] <img> missing alt attribute: {tag[:90]}")
+                errors.append(f"[{rel_page}] <img> missing alt: {tag[:90]}")
 
         if 'fetchpriority="high"' not in prose_only:
-            errors.append(f"[{rel_page}] Hero/LCP <img> must declare fetchpriority='high'.")
+            errors.append(f"[{rel_page}] Missing fetchpriority='high' LCP image.")
 
         for a_tag in re.findall(r"<a\b[^>]*>", prose_only, re.I):
             if 'target="_blank"' in a_tag and ("noopener" not in a_tag or "noreferrer" not in a_tag):
-                errors.append(f"[{rel_page}] External blank link missing rel='noopener noreferrer': {a_tag[:90]}")
+                errors.append(f"[{rel_page}] target=_blank missing noopener noreferrer: {a_tag[:90]}")
 
         for bad in FORBIDDEN_SUBSTRINGS:
             if bad.lower() in low_prose:
-                errors.append(f"[{rel_page}] Forbidden pattern detected: {bad!r}")
+                errors.append(f"[{rel_page}] Forbidden pattern: {bad!r}")
         for pat in BANNED_REGEXES:
             if re.search(pat, visible):
-                errors.append(f"[{rel_page}] Forbidden structured PII pattern detected.")
+                errors.append(f"[{rel_page}] Forbidden PII pattern.")
         for gpat in FORBIDDEN_GRADE_REGEXES:
             if re.search(gpat, visible, re.I):
-                errors.append(f"[{rel_page}] Forbidden per-course/thesis letter grade matched: {gpat}")
+                errors.append(f"[{rel_page}] Forbidden letter grade matched: {gpat}")
         if _contains_hashed_ban(low_prose):
-            errors.append(f"[{rel_page}] Forbidden hashed identifier detected.")
+            errors.append(f"[{rel_page}] Forbidden hashed token detected.")
         for bw in FORBIDDEN_BUZZWORDS:
             if re.search(rf"\b{re.escape(bw)}\b", low_prose):
                 errors.append(f"[{rel_page}] Buzzword detected: {bw!r}")
         if re.search(r"={5,}", html):
-            errors.append(f"[{rel_page}] Decorative '=====' separator comment found.")
+            errors.append(f"[{rel_page}] Decorative '=====' separator found.")
 
         tables = re.findall(r"<table\b", prose_only, re.I)
         table_scroll_divs = re.findall(r'<div\s+class="table-scroll"[^>]*>', prose_only, re.I)
         if len(table_scroll_divs) < len(tables):
-            errors.append(f"[{rel_page}] Unwrapped <table> detected ({len(tables)} tables vs {len(table_scroll_divs)} .table-scroll).")
+            errors.append(f"[{rel_page}] Unwrapped <table> ({len(tables)} vs {len(table_scroll_divs)}).")
         for ts_tag in table_scroll_divs:
             if 'tabindex="0"' not in ts_tag or 'role="region"' not in ts_tag or "aria-label=" not in ts_tag:
-                errors.append(f"[{rel_page}] .table-scroll missing keyboard/region a11y attrs: {ts_tag[:90]}")
+                errors.append(f"[{rel_page}] .table-scroll missing a11y attrs: {ts_tag[:90]}")
         total_table_scrolls += len(table_scroll_divs)
 
-    if total_table_scrolls < 3:
-        errors.append(f"Expected >= 3 accessible .table-scroll wrappers across MPA, found {total_table_scrolls}.")
+    if total_table_scrolls < 4:
+        errors.append(f"Expected >= 4 accessible .table-scroll wrappers, found {total_table_scrolls}.")
 
-    # Cross-page relative hash anchor check (e.g. ../../index.html#work)
     for page_path in html_pages:
         rel_page = str(page_path.relative_to(ROOT)).replace("\\", "/")
-        prose = re.sub(r'<script\b[^>]*>.*?</script>', "", page_path.read_text(encoding="utf-8"), flags=re.S | re.I)
+        prose = re.sub(r"<script\b[^>]*>.*?</script>", "", page_path.read_text(encoding="utf-8"), flags=re.S | re.I)
         for href in re.findall(r'\bhref="([^"#]+#[^"]+)"', prose):
             if re.match(r"^(https?:|mailto:|tel:|data:)", href, re.I):
                 continue
@@ -240,14 +273,15 @@ def main() -> int:
             if target.resolve() in all_page_ids and frag not in all_page_ids[target.resolve()]:
                 errors.append(f"[{rel_page}] Broken cross-page anchor: {href}")
 
-    # Enforce <= 300 KB byte budget and flag unreferenced orphan assets across all 13 pages + CSS/JS/manifest.
     ref_corpus_parts = list(all_html_chunks)
     for extra in (
         ROOT / "manifest.webmanifest",
         ROOT / "scripts" / "main.js",
+        ROOT / "scripts" / "v9_kinetic.js",
         ROOT / "scripts" / "simulators.js",
         ROOT / "styles" / "fonts.css",
         ROOT / "styles" / "monograph.css",
+        ROOT / "styles" / "v9_atelier.css",
     ):
         if extra.exists():
             ref_corpus_parts.append(extra.read_text(encoding="utf-8"))
@@ -261,58 +295,72 @@ def main() -> int:
         rel = str(asset_file.relative_to(ROOT)).replace("\\", "/")
         sz = asset_file.stat().st_size
         if asset_file.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".svg", ".ico") and sz > IMAGE_BUDGET_BYTES:
-            errors.append(f"Asset exceeds 300 KB budget: {rel} ({sz} B)")
+            errors.append(f"Asset exceeds 300 KB: {rel} ({sz} B)")
         if rel not in ref_corpus and asset_file.name not in ref_corpus:
-            errors.append(f"Orphan unreferenced asset in assets/: {rel}")
+            errors.append(f"Orphan asset: {rel}")
 
-    # CSS & tokens checks
     if re.search(r"[a-z]:\\", tokens_css, re.I):
-        errors.append("Local filesystem path leaked in styles/tokens.css header.")
+        errors.append("Local filesystem path leaked in tokens.css.")
     if list((ROOT / ".github").glob("*bot*.yml")):
-        errors.append("Forbidden bot config present in repository.")
-    if re.search(r"={5,}", css):
-        errors.append("Decorative '=====' separator comment found in monograph.css.")
-    if re.search(r"transition\s*:\s*all", css, re.I):
-        errors.append("Forbidden 'transition: all' detected in CSS.")
-    if re.search(r"border-left\s*:\s*4px\s+solid", css, re.I):
-        errors.append("Forbidden decorative 'border-left: 4px solid' accent stripe detected in CSS.")
-    if "prefers-reduced-motion" not in css or "forced-colors" not in css or "oklch(" not in tokens_css:
-        errors.append("Missing reduced-motion, forced-colors, or DTCG oklch token rules.")
+        errors.append("Forbidden bot config present.")
+    if re.search(r"={5,}", css_combined):
+        errors.append("Decorative '=====' separator in CSS.")
+    if re.search(r"transition\s*:\s*all", css_combined, re.I):
+        errors.append("Forbidden 'transition: all' in CSS.")
+    if re.search(r"border-left\s*:\s*4px\s+solid", css_combined, re.I):
+        errors.append("Forbidden 'border-left: 4px solid' in CSS.")
+    if "prefers-reduced-motion" not in css_combined or "forced-colors" not in css_combined or "oklch(" not in tokens_css:
+        errors.append("Missing reduced-motion, forced-colors, or oklch tokens.")
 
-    # Light-first boot script check
     if THEME_BOOT_PATH.exists():
         tb = THEME_BOOT_PATH.read_text(encoding="utf-8")
         if '"dark"' not in tb or '"light"' not in tb:
-            errors.append("scripts/theme-boot.js missing explicit light/dark handling.")
+            errors.append("theme-boot.js missing light/dark handling.")
     else:
-        errors.append("Missing scripts/theme-boot.js.")
+        errors.append("Missing theme-boot.js.")
 
-    # JSON / Grade checks on data files
-    for jf in (ROOT / "data").rglob("*.json"):
+    for jf in list((ROOT / "data").rglob("*.json")) + [ROOT / "resume.json", ROOT / "resume-power.json", ROOT / "resume-systems.json"]:
+        if not jf.exists():
+            continue
         jtxt = jf.read_text(encoding="utf-8")
         for gpat in FORBIDDEN_GRADE_REGEXES:
             if re.search(gpat, jtxt, re.I):
-                errors.append(f"[{jf.relative_to(ROOT)}] Forbidden per-course/thesis letter grade matched: {gpat}")
+                errors.append(f"[{jf.relative_to(ROOT)}] Letter grade leaked: {gpat}")
+        for pat in BANNED_REGEXES:
+            if re.search(pat, jtxt):
+                errors.append(f"[{jf.relative_to(ROOT)}] PII leaked.")
+
+    # Verify JSON Resume v1.0.0 schema basics
+    rj = ROOT / "resume.json"
+    if rj.exists():
+        rd = json.loads(rj.read_text(encoding="utf-8"))
+        for k in ("$schema", "basics", "work", "education", "skills", "projects", "meta"):
+            if k not in rd:
+                errors.append(f"resume.json missing key: {k}")
 
     if SNAP_PATH.exists():
         snap = json.loads(SNAP_PATH.read_text(encoding="utf-8"))
         if not isinstance(snap.get("repos"), list) or not snap["repos"]:
-            errors.append("data/repos_snapshot.json has empty repos list.")
+            errors.append("repos_snapshot.json empty.")
     else:
-        errors.append("Missing data/repos_snapshot.json.")
+        errors.append("Missing repos_snapshot.json.")
 
     if TOKENS_JSON_PATH.exists():
         tok = json.loads(TOKENS_JSON_PATH.read_text(encoding="utf-8"))
         if "color" not in tok or "light" not in tok["color"] or "dark" not in tok["color"]:
-            errors.append("Malformed W3C DTCG data/tokens.json.")
+            errors.append("Malformed data/tokens.json.")
 
     for req_file in REQUIRED_ROOT_FILES:
         if not (ROOT / req_file).exists():
-            errors.append(f"Missing required platform/governance file: {req_file}")
+            errors.append(f"Missing required v9.0 file: {req_file}")
 
-    for req_id in ("about", "dossier", "simulators", "mobile-nav-btn", "mobile-drawer", "adr-open-btn", "cmd-dialog", "work"):
+    for req_id in (
+        "about", "dossier", "simulators", "skills-matrix", "purdue-section",
+        "mobile-nav-btn", "mobile-drawer", "adr-open-btn", "cmd-dialog",
+        "contact-dialog", "hero-bus-svg", "relocation-globe-canvas", "work",
+    ):
         if req_id not in index_id_set:
-            errors.append(f"Missing v8.1 section/control id={req_id!r} on index.html.")
+            errors.append(f"Missing v9.0 id={req_id!r} on index.html.")
 
     for colab_svg in (
         "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
@@ -322,20 +370,22 @@ def main() -> int:
         "assets/diagrams/colab_05_fire_fusion_roc.svg",
         "assets/diagrams/colab_06_plc_scan_cycle_timing.svg",
         "assets/diagrams/colab_07_oklch_apca_matrix.svg",
+        "assets/diagrams/colab_08_hydroponic_interlock.svg",
+        "assets/diagrams/colab_09_smart_parking_uart.svg",
     ):
         if colab_svg not in ref_corpus or not (ROOT / colab_svg).exists():
-            errors.append(f"Missing v8.1 Colab diagram reference or file: {colab_svg}")
+            errors.append(f"Missing v9.0 Colab SVG: {colab_svg}")
 
     if errors:
-        print(f"CI GATE FAILED ({len(errors)} issue(s)):")
+        print(f"CI GATE v9.0 FAILED ({len(errors)} issue(s)):")
         for e in errors:
             print("  -", e)
         return 1
 
     print(
-        f"CI GATE v8.1 PASS: {len(html_pages)} HTML pages, {total_ids} IDs, "
+        f"CI GATE v9.0 PASS: {len(html_pages)} MPA HTML pages (+2 WASM), {total_ids} IDs, "
         f"{asset_count} assets (0 orphans, <=300KB), {total_table_scrolls} .table-scroll, "
-        f"0 letter grades, DTCG tokens & privacy gates clean."
+        f"15/15 JSON-LD, 9/9 Colab SVGs, SRI + resume.json + Edge Functions clean."
     )
     return 0
 

@@ -35,27 +35,76 @@
         "desc": "Extended technical dossier with switchgear calculations, ADRs, field photography, and signed outcomes.",
         "url": "https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing"
       }
-    }
+    },
+    "version": "9.0.0",
+    "resume_json_url": "resume.json",
+    "llms_full_url": "llms-full.txt"
   },
   "hero": {
     "kicker": "ELECTRICAL, IIOT & FULL-STACK SYSTEMS · INDONESIA / GLOBAL RELOCATION",
     "h1": "OT-IT Systems Engineer: Industrial Power Protection to Audited Enterprise Software.",
     "lead": "Oktafian Bayu Prakosa, S.T. bridges 20 kV utility reliability and IEC 60947 motor protection panels with CI-verified web software. Validated across PT PLN UP3 Surakarta (18,143.2 kWh preserved, zero K3 incidents) and PT INKA EDC (15 kW motor SCADA, 394 automated tests).",
-    "cta_primary": { "label": "Download ATS CV (PDF)", "href": "#dossier" },
-    "cta_secondary": { "label": "Explore Flagship Systems", "href": "#work" },
+    "cta_primary": {
+      "label": "Download ATS CV (PDF)",
+      "href": "#dossier"
+    },
+    "cta_secondary": {
+      "label": "Explore Flagship Systems",
+      "href": "#work"
+    },
     "proof_strip": "PT PLN 20 kV PDKB · PT INKA EDC · IABEE Washington Accord · ETS TOEFL ITP 590 (Listening C1)"
   },
   "kpi_strip": [
-    { "value": "18,143.2 kWh", "label": "Utility Energy Preserved", "sub": "347 PT PLN 20 kV PDKB jobs (>55% SAIDI cut)" },
-    { "value": "< 10 ms", "label": "SCADA Update Latency", "sub": "Dual-core ESP32 FreeRTOS 15 kW panel" },
-    { "value": "394 Tests", "label": "Enterprise CI Coverage", "sub": "6,255 assertions · -85% ETag payload" },
-    { "value": "87.6%", "label": "Solar PV CAPEX Cut", "sub": "600 Wp LiFePO4 · JUPAMU DOI 10.66031" }
+    {
+      "value": "18,143.2 kWh",
+      "label": "Utility Energy Preserved",
+      "sub": "347 PT PLN 20 kV PDKB jobs (>55% SAIDI cut)"
+    },
+    {
+      "value": "< 10 ms",
+      "label": "SCADA Update Latency",
+      "sub": "Dual-core ESP32 FreeRTOS 15 kW panel"
+    },
+    {
+      "value": "394 Tests",
+      "label": "Enterprise CI Coverage",
+      "sub": "6,255 assertions · -85% ETag payload"
+    },
+    {
+      "value": "87.6%",
+      "label": "Solar PV CAPEX Cut",
+      "sub": "600 Wp LiFePO4 · JUPAMU DOI 10.66031"
+    }
   ],
   "purdue_layers": [
-    { "key": "l0", "code": "L0 · FIELD", "title": "Physical Process & Grid", "desc": "20 kV PMT/LBS/DS switchgear, 300/5 A CTs, 3-wire PT100 RTD, TCS3200 optical & 100 Wp LiFePO4 solar poles.", "jump": "projects/pln-20kv-pdkb-solar/" },
-    { "key": "l1", "code": "L1 · CONTROL", "title": "Deterministic Protection & PLC", "desc": "ESP32 Core 1 (500 ms Modbus, 7.0 s DOL debounce, NVS latch), Siemens S7-1200 LAD/SCL, EL817 5 kV opto.", "jump": "projects/motor-scada/" },
-    { "key": "l2", "code": "L2 · SCADA", "title": "HMI & Cellular Telemetry", "desc": "Core 0 WebSocket HMI (< 10 ms), ISA-101/18.2 alarm tiers, Sparkplug B quality tags, SIM7000E 4G LTE.", "jump": "#simulators" },
-    { "key": "l3", "code": "L3 · ENTERPRISE", "title": "Governance APIs & DevSecOps", "desc": "Laravel 11 ISO 37001 SoD, SHA-256 audit chain (394 tests), offline PWA, SHA-pinned CI/CD & SBOM.", "jump": "projects/enterprise-cost-governance/" }
+    {
+      "key": "l0",
+      "code": "L0 · FIELD",
+      "title": "Physical Process & Grid",
+      "desc": "20 kV PMT/LBS/DS switchgear, 300/5 A CTs, 3-wire PT100 RTD, TCS3200 optical & 100 Wp LiFePO4 solar poles.",
+      "jump": "projects/pln-20kv-pdkb-solar/"
+    },
+    {
+      "key": "l1",
+      "code": "L1 · CONTROL",
+      "title": "Deterministic Protection & PLC",
+      "desc": "ESP32 Core 1 (500 ms Modbus, 7.0 s DOL debounce, NVS latch), Siemens S7-1200 LAD/SCL, EL817 5 kV opto.",
+      "jump": "projects/motor-scada/"
+    },
+    {
+      "key": "l2",
+      "code": "L2 · SCADA",
+      "title": "HMI & Cellular Telemetry",
+      "desc": "Core 0 WebSocket HMI (< 10 ms), ISA-101/18.2 alarm tiers, Sparkplug B quality tags, SIM7000E 4G LTE.",
+      "jump": "#simulators"
+    },
+    {
+      "key": "l3",
+      "code": "L3 · ENTERPRISE",
+      "title": "Governance APIs & DevSecOps",
+      "desc": "Laravel 11 ISO 37001 SoD, SHA-256 audit chain (394 tests), offline PWA, SHA-pinned CI/CD & SBOM.",
+      "jump": "projects/enterprise-cost-governance/"
+    }
   ],
   "flagships": [
     {
@@ -67,8 +116,17 @@
       "title": "15 kW 3-Phase Motor Protection & Dual-Core SCADA",
       "org": "PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present",
       "summary": "Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.",
-      "metrics": ["< 10 ms SCADA", "180 A DOL Debounce", "300/5 A CT + NVS Latch"],
-      "stack": ["ESP32 FreeRTOS", "Modbus RTU", "IEC 60947-4-1", "Fuji SC-N2"],
+      "metrics": [
+        "< 10 ms SCADA",
+        "180 A DOL Debounce",
+        "300/5 A CT + NVS Latch"
+      ],
+      "stack": [
+        "ESP32 FreeRTOS",
+        "Modbus RTU",
+        "IEC 60947-4-1",
+        "Fuji SC-N2"
+      ],
       "cover_img": "assets/media/motor_optocoupler.webp",
       "cover_w": 269,
       "cover_h": 205,
@@ -93,14 +151,50 @@
       "code_lang": "C++ (FreeRTOS Dual-Core Task Pinning)",
       "code_snippet": "void core1_protection_task(void *pv) {\n  const TickType_t period = pdMS_TO_TICKS(500);\n  TickType_t last_wake = xTaskGetTickCount();\n  for (;;) {\n    pm2230_frame_t frame = read_rs485_modbus(SLAVE_ID, REG_V_RS, WORD_ABCD);\n    bool inrush_window = (ms_since_start() < 7000UL);\n    bool overcurrent = (frame.i_avg >= 29.49f) && !inrush_window;\n    if (overcurrent || frame.v_ll < 342.0f || frame.temp_c >= 100.0f) {\n      latch_nvs_fault(frame);\n      digitalWrite(PIN_OPTO_CONTACTOR, LOW); // Open Fuji SC-N2 coil safely\n    }\n    xQueueOverwrite(telemetry_q, &frame);\n    vTaskDelayUntil(&last_wake, period);\n  }\n}",
       "gallery": [
-        { "src": "assets/media/motor_rs485.webp", "w": 269, "h": 665, "caption": "RS-485 & MAX31865 PT100 panel wiring harness", "alt": "MAX485 RS485 and MAX31865 PT100 panel wiring harness" },
-        { "src": "assets/media/motor_shield.webp", "w": 142, "h": 205, "caption": "ESP32 panel expansion board & terminal headers", "alt": "ESP32 expansion board header layout for panel integration" },
-        { "src": "assets/media/motor_optocoupler.webp", "w": 269, "h": 205, "caption": "EL817 5 kV optocoupler contactor drive stage", "alt": "EL817 5 kV optocoupler relay stage driving contactor" }
+        {
+          "src": "assets/media/motor_rs485.webp",
+          "w": 269,
+          "h": 665,
+          "caption": "RS-485 & MAX31865 PT100 panel wiring harness",
+          "alt": "MAX485 RS485 and MAX31865 PT100 panel wiring harness"
+        },
+        {
+          "src": "assets/media/motor_shield.webp",
+          "w": 142,
+          "h": 205,
+          "caption": "ESP32 panel expansion board & terminal headers",
+          "alt": "ESP32 expansion board header layout for panel integration"
+        },
+        {
+          "src": "assets/media/motor_optocoupler.webp",
+          "w": 269,
+          "h": 205,
+          "caption": "EL817 5 kV optocoupler contactor drive stage",
+          "alt": "EL817 5 kV optocoupler relay stage driving contactor"
+        }
       ],
       "diagrams": [
-        { "src": "assets/diagrams/architecture_dualcore_emc.svg", "w": 860, "h": 230, "caption": "Dual-Core FreeRTOS & EMC Opto-Isolation Architecture", "alt": "Dual-Core ESP32 EMC separated architecture schematic" },
-        { "src": "assets/diagrams/inrush_debounce_curve.svg", "w": 860, "h": 250, "caption": "180 A DOL Inrush Envelope vs 7.0 s Debounce Window", "alt": "180 A DOL inrush vs 7.0 second debounce ride-through curve" },
-        { "src": "assets/diagrams/colab_02_motor_ct_coordination.svg", "w": 800, "h": 302, "caption": "Colab Verification: CT 300/5 A vs 50/5 A Saturation Plot", "alt": "Colab verification chart comparing 300/5 A and 50/5 A CT curves" }
+        {
+          "src": "assets/diagrams/architecture_dualcore_emc.svg",
+          "w": 860,
+          "h": 230,
+          "caption": "Dual-Core FreeRTOS & EMC Opto-Isolation Architecture",
+          "alt": "Dual-Core ESP32 EMC separated architecture schematic"
+        },
+        {
+          "src": "assets/diagrams/inrush_debounce_curve.svg",
+          "w": 860,
+          "h": 250,
+          "caption": "180 A DOL Inrush Envelope vs 7.0 s Debounce Window",
+          "alt": "180 A DOL inrush vs 7.0 second debounce ride-through curve"
+        },
+        {
+          "src": "assets/diagrams/colab_02_motor_ct_coordination.svg",
+          "w": 800,
+          "h": 302,
+          "caption": "Colab Verification: CT 300/5 A vs 50/5 A Saturation Plot",
+          "alt": "Colab verification chart comparing 300/5 A and 50/5 A CT curves"
+        }
       ],
       "next_slug": "pln-20kv-pdkb-solar"
     },
@@ -113,8 +207,17 @@
       "title": "PT PLN 20 kV PDKB Reliability & 600 Wp Solar PV",
       "org": "PT PLN (Persero) UP3 Surakarta & KKN Gunung Kidul · 2024 - 2026",
       "summary": "Cut feeder SAIDI >55% and SAIFI 68% across 347 live-line 20 kV maintenance operations serving 908,834 customers (18,143.2 kWh preserved), alongside commissioning 6 off-grid 100 Wp LiFePO4 solar poles reducing unit CAPEX by 87.6%.",
-      "metrics": ["18,143.2 kWh Saved", "Rp 20.57M Protected", "87.6% Solar CAPEX Cut"],
-      "stack": ["IEEE 1366", "20 kV Switchgear", "pvlib / pandapower", "LiFePO4 PV"],
+      "metrics": [
+        "18,143.2 kWh Saved",
+        "Rp 20.57M Protected",
+        "87.6% Solar CAPEX Cut"
+      ],
+      "stack": [
+        "IEEE 1366",
+        "20 kV Switchgear",
+        "pvlib / pandapower",
+        "LiFePO4 PV"
+      ],
       "cover_img": "assets/media/solar_pole.webp",
       "cover_w": 559,
       "cover_h": 746,
@@ -139,12 +242,36 @@
       "code_lang": "Python (IEEE 1366 & 20 kV Feeder Reliability Calculator)",
       "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 3)\n\n# Verified 6-month UP3 Surakarta baseline: 347 jobs -> 18,143.197 kWh | Rp 20,566,420.53\nsolar_capex_cut_pct = ((2_036_000 - 253_000) / 2_036_000) * 100.0  # 87.6%",
       "gallery": [
-        { "src": "assets/media/solar_pole.webp", "w": 559, "h": 746, "caption": "Commissioned 100 Wp LiFePO4 off-grid pole in Padukuhan Munggur", "alt": "Commissioned 600 W off-grid LiFePO4 solar street light pole with field team" },
-        { "src": "assets/media/solar_map.webp", "w": 713, "h": 477, "caption": "Geospatial distribution of all 6 rural RTH lighting poles", "alt": "Geospatial site map of 6 commissioned 600 W solar street light poles" }
+        {
+          "src": "assets/media/solar_pole.webp",
+          "w": 559,
+          "h": 746,
+          "caption": "Commissioned 100 Wp LiFePO4 off-grid pole in Padukuhan Munggur",
+          "alt": "Commissioned 600 W off-grid LiFePO4 solar street light pole with field team"
+        },
+        {
+          "src": "assets/media/solar_map.webp",
+          "w": 713,
+          "h": 477,
+          "caption": "Geospatial distribution of all 6 rural RTH lighting poles",
+          "alt": "Geospatial site map of 6 commissioned 600 W solar street light poles"
+        }
       ],
       "diagrams": [
-        { "src": "assets/diagrams/saidi_comparison_2024.svg", "w": 820, "h": 230, "caption": "UP3 Surakarta 2024 Monthly SAIDI With vs Without PDKB", "alt": "PT PLN UP3 Surakarta 2024 SAIDI monthly comparison chart" },
-        { "src": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg", "w": 800, "h": 302, "caption": "Colab Verification: Pandapower IEEE 1366 & pvlib Solar LCOE", "alt": "Colab simulation plot of pandapower IEEE 1366 and pvlib LCOE" }
+        {
+          "src": "assets/diagrams/saidi_comparison_2024.svg",
+          "w": 820,
+          "h": 230,
+          "caption": "UP3 Surakarta 2024 Monthly SAIDI With vs Without PDKB",
+          "alt": "PT PLN UP3 Surakarta 2024 SAIDI monthly comparison chart"
+        },
+        {
+          "src": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
+          "w": 800,
+          "h": 302,
+          "caption": "Colab Verification: Pandapower IEEE 1366 & pvlib Solar LCOE",
+          "alt": "Colab simulation plot of pandapower IEEE 1366 and pvlib LCOE"
+        }
       ],
       "next_slug": "enterprise-cost-governance"
     },
@@ -157,8 +284,17 @@
       "title": "6-Division Enterprise Cost Governance API [DUMMY EXAMPLE]",
       "org": "PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data)",
       "summary": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.",
-      "metrics": ["394 PHPUnit Tests", "-85% ETag Payload", "SHA-256 + ISO 37001 SoD"],
-      "stack": ["Laravel 11 / PHP 8.3", "MySQL 8.0", "OWASP Top 10", "SHA-256 Chain"],
+      "metrics": [
+        "394 PHPUnit Tests",
+        "-85% ETag Payload",
+        "SHA-256 + ISO 37001 SoD"
+      ],
+      "stack": [
+        "Laravel 11 / PHP 8.3",
+        "MySQL 8.0",
+        "OWASP Top 10",
+        "SHA-256 Chain"
+      ],
       "cover_img": "assets/media/p2_portal_concept.webp",
       "cover_w": 1088,
       "cover_h": 771,
@@ -183,12 +319,36 @@
       "code_lang": "PHP 8.3 / Laravel (Pessimistic Lock & SHA-256 Seal)",
       "code_snippet": "DB::transaction(function () use ($quoteId, $actor) {\n    $quote = CostEstimate::whereKey($quoteId)->lockForUpdate()->firstOrFail();\n    abort_if($quote->status === 'APPROVED', 422, 'Immutable approved record.');\n    abort_if($actor->division !== $quote->active_division, 409, 'Division lock active.');\n    $prevHash = AuditLedger::latest('seq')->value('record_hash') ?? str_repeat('0', 64);\n    $seal = hash('sha256', $prevHash . '|' . $quote->total_minor_units . '|' . $actor->role);\n    AuditLedger::create(['quote_id' => $quote->id, 'prev_hash' => $prevHash, 'record_hash' => $seal]);\n});",
       "gallery": [
-        { "src": "assets/media/p2_portal_concept.webp", "w": 1088, "h": 771, "caption": "Clean-room 6-division cost estimation workflow concept ([DUMMY EXAMPLE])", "alt": "Conceptual 6-division portal navigation boundary diagram" }
+        {
+          "src": "assets/media/p2_portal_concept.webp",
+          "w": 1088,
+          "h": 771,
+          "caption": "Clean-room 6-division cost estimation workflow concept ([DUMMY EXAMPLE])",
+          "alt": "Conceptual 6-division portal navigation boundary diagram"
+        }
       ],
       "diagrams": [
-        { "src": "assets/diagrams/conceptual_cost_flow_dummy.svg", "w": 760, "h": 220, "caption": "[DUMMY] 6-Division Sequential Approval & RBAC State Machine", "alt": "Clean-room dummy example multi-division cost approval flow" },
-        { "src": "assets/diagrams/sha256_audit_lock_dummy.svg", "w": 760, "h": 220, "caption": "[DUMMY] SHA-256 Hash Chain & HTTP 422 Upstream Write Lock", "alt": "Clean-room dummy example SHA-256 hash chain and lock architecture" },
-        { "src": "assets/diagrams/colab_04_cost_var_sha256_audit.svg", "w": 800, "h": 302, "caption": "Colab Verification: 100k FX Risk VaR Monte Carlo [DUMMY]", "alt": "Colab simulation plot of 100k FX shock VaR and Incoterms waterfall" }
+        {
+          "src": "assets/diagrams/conceptual_cost_flow_dummy.svg",
+          "w": 760,
+          "h": 220,
+          "caption": "[DUMMY] 6-Division Sequential Approval & RBAC State Machine",
+          "alt": "Clean-room dummy example multi-division cost approval flow"
+        },
+        {
+          "src": "assets/diagrams/sha256_audit_lock_dummy.svg",
+          "w": 760,
+          "h": 220,
+          "caption": "[DUMMY] SHA-256 Hash Chain & HTTP 422 Upstream Write Lock",
+          "alt": "Clean-room dummy example SHA-256 hash chain and lock architecture"
+        },
+        {
+          "src": "assets/diagrams/colab_04_cost_var_sha256_audit.svg",
+          "w": 800,
+          "h": 302,
+          "caption": "Colab Verification: 100k FX Risk VaR Monte Carlo [DUMMY]",
+          "alt": "Colab simulation plot of 100k FX shock VaR and Incoterms waterfall"
+        }
       ],
       "next_slug": "s7-1200-plc-edge-iiot"
     },
@@ -201,8 +361,17 @@
       "title": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
       "org": "UII Automation & Embedded Systems Labs · 2024 - 2025",
       "summary": "Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations over 10,000 fuzzer scans, paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor fire escalation nodes.",
-      "metrics": ["10 IEC 61131-3 Modules", "93.34% Soil Edge ML", "0 Fuzzer Violations"],
-      "stack": ["Siemens S7-1200 / TwinCAT 3", "LAD / FBD / SCL", "SIM7000E 4G LTE", "emlearn TinyML"],
+      "metrics": [
+        "10 IEC 61131-3 Modules",
+        "93.34% Soil Edge ML",
+        "0 Fuzzer Violations"
+      ],
+      "stack": [
+        "Siemens S7-1200 / TwinCAT 3",
+        "LAD / FBD / SCL",
+        "SIM7000E 4G LTE",
+        "emlearn TinyML"
+      ],
       "cover_img": "assets/media/paddy_field.webp",
       "cover_w": 911,
       "cover_h": 1094,
@@ -227,20 +396,92 @@
       "code_lang": "IEC 61131-3 SCL (Mutual Exclusion Interlock)",
       "code_snippet": "// Network 1: Hardwired NC E-Stop & Mutual Exclusion Safety Interlock\nIF NOT #I0_1_NC_EStop THEN\n  #Q0_0_Conveyor := FALSE;\n  #Q0_1_FillValve := FALSE;\n  #Q0_5_Alarm := TRUE;\nELSE\n  #FillTimer(IN := #I0_2_BottleAtStation AND NOT #Q0_0_Conveyor, PT := T#5S);\n  #Q0_1_FillValve := #FillTimer.IN AND NOT #FillTimer.Q;\n  #Q0_0_Conveyor := #RunLatch AND NOT #Q0_1_FillValve;\nEND_IF;",
       "gallery": [
-        { "src": "assets/media/paddy_field.webp", "w": 911, "h": 1094, "caption": "Solar 4G LTE paddy field station deployed for UII thesis validation", "alt": "Field deployed solar LTE telemetry pole in paddy field" },
-        { "src": "assets/media/paddy_wiring.webp", "w": 718, "h": 899, "caption": "Solar LiFePO4 MPPT, SIM7000E & soil/RGB wiring schematic", "alt": "Full solar battery SIM7000E and sensor wiring schematic" },
-        { "src": "assets/media/paddy_3d_cad.webp", "w": 775, "h": 689, "caption": "Weatherproof 2.2 m pole & IP-enclosure 3D CAD assembly", "alt": "Blender 3D structural enclosure and 2.2 m pole CAD model" },
-        { "src": "assets/media/fire_hardware.webp", "w": 619, "h": 1100, "caption": "Assembled ESP32 multi-sensor fire node (DHT11 + MQ-135 + IR)", "alt": "Assembled ESP32 forest fire early warning perfboard enclosure" },
-        { "src": "assets/media/fire_schematic.webp", "w": 972, "h": 730, "caption": "Multi-sensor ESP32 pin allocation & OLED telemetry schematic", "alt": "ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic" }
+        {
+          "src": "assets/media/paddy_field.webp",
+          "w": 911,
+          "h": 1094,
+          "caption": "Solar 4G LTE paddy field station deployed for UII thesis validation",
+          "alt": "Field deployed solar LTE telemetry pole in paddy field"
+        },
+        {
+          "src": "assets/media/paddy_wiring.webp",
+          "w": 718,
+          "h": 899,
+          "caption": "Solar LiFePO4 MPPT, SIM7000E & soil/RGB wiring schematic",
+          "alt": "Full solar battery SIM7000E and sensor wiring schematic"
+        },
+        {
+          "src": "assets/media/paddy_3d_cad.webp",
+          "w": 775,
+          "h": 689,
+          "caption": "Weatherproof 2.2 m pole & IP-enclosure 3D CAD assembly",
+          "alt": "Blender 3D structural enclosure and 2.2 m pole CAD model"
+        },
+        {
+          "src": "assets/media/fire_hardware.webp",
+          "w": 619,
+          "h": 1100,
+          "caption": "Assembled ESP32 multi-sensor fire node (DHT11 + MQ-135 + IR)",
+          "alt": "Assembled ESP32 forest fire early warning perfboard enclosure"
+        },
+        {
+          "src": "assets/media/fire_schematic.webp",
+          "w": 972,
+          "h": 730,
+          "caption": "Multi-sensor ESP32 pin allocation & OLED telemetry schematic",
+          "alt": "ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic"
+        }
       ],
       "diagrams": [
-        { "src": "assets/diagrams/milk_filling_timing_diagram.svg", "w": 820, "h": 225, "caption": "S7-1200 Conveyor vs Fill Valve Mutual-Exclusion Timing", "alt": "Siemens S7-1200 milk-filling timing diagram" },
-        { "src": "assets/diagrams/colab_06_plc_scan_cycle_timing.svg", "w": 802, "h": 309, "caption": "Colab Verification: 10k-Scan Safety Fuzzer Trace", "alt": "Colab scan cycle timing trace and interlock plot" },
-        { "src": "assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg", "w": 751, "h": 302, "caption": "Colab Edge ML: Gaussian NB (56 B) vs emlearn RF C99", "alt": "Colab benchmark comparing Gaussian NB vs emlearn TinyML" },
-        { "src": "assets/diagrams/3stage_escalation_matrix.svg", "w": 820, "h": 190, "caption": "3-Stage IR Flame + MQ-135 + DHT11 Escalation State Machine", "alt": "3-stage escalation alarm state machine" },
-        { "src": "assets/diagrams/colab_05_fire_fusion_roc.svg", "w": 800, "h": 302, "caption": "Colab Verification: 50k-Frame Fire Fusion ROC Curve", "alt": "Colab multi-sensor fire fusion ROC plot" },
-        { "src": "assets/diagrams/system_architecture.svg", "w": 800, "h": 180, "caption": "Hardened PHP/MySQL Hydroponic Telemetry Architecture", "alt": "ESP32 hydroponic hardened PHP/MySQL architecture" },
-        { "src": "assets/diagrams/dual_controller_architecture.svg", "w": 800, "h": 180, "caption": "Arduino Uno + ESP8266 UART Dual-MCU Smart Parking Node", "alt": "Dual-controller Arduino Uno and ESP8266 UART parking architecture" }
+        {
+          "src": "assets/diagrams/milk_filling_timing_diagram.svg",
+          "w": 820,
+          "h": 225,
+          "caption": "S7-1200 Conveyor vs Fill Valve Mutual-Exclusion Timing",
+          "alt": "Siemens S7-1200 milk-filling timing diagram"
+        },
+        {
+          "src": "assets/diagrams/colab_06_plc_scan_cycle_timing.svg",
+          "w": 802,
+          "h": 309,
+          "caption": "Colab Verification: 10k-Scan Safety Fuzzer Trace",
+          "alt": "Colab scan cycle timing trace and interlock plot"
+        },
+        {
+          "src": "assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg",
+          "w": 751,
+          "h": 302,
+          "caption": "Colab Edge ML: Gaussian NB (56 B) vs emlearn RF C99",
+          "alt": "Colab benchmark comparing Gaussian NB vs emlearn TinyML"
+        },
+        {
+          "src": "assets/diagrams/3stage_escalation_matrix.svg",
+          "w": 820,
+          "h": 190,
+          "caption": "3-Stage IR Flame + MQ-135 + DHT11 Escalation State Machine",
+          "alt": "3-stage escalation alarm state machine"
+        },
+        {
+          "src": "assets/diagrams/colab_05_fire_fusion_roc.svg",
+          "w": 800,
+          "h": 302,
+          "caption": "Colab Verification: 50k-Frame Fire Fusion ROC Curve",
+          "alt": "Colab multi-sensor fire fusion ROC plot"
+        },
+        {
+          "src": "assets/diagrams/system_architecture.svg",
+          "w": 800,
+          "h": 180,
+          "caption": "Hardened PHP/MySQL Hydroponic Telemetry Architecture",
+          "alt": "ESP32 hydroponic hardened PHP/MySQL architecture"
+        },
+        {
+          "src": "assets/diagrams/dual_controller_architecture.svg",
+          "w": 800,
+          "h": 180,
+          "caption": "Arduino Uno + ESP8266 UART Dual-MCU Smart Parking Node",
+          "alt": "Dual-controller Arduino Uno and ESP8266 UART parking architecture"
+        }
       ],
       "next_slug": "motor-scada"
     }
@@ -274,13 +515,22 @@
       "repo_url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite"
     },
     {
-      "year": "2025",
-      "title": "ESP32 Hydroponic Telemetry & Dual-MCU Smart Parking",
-      "discipline": "Embedded / Hardened PHP",
-      "proof": "Prepared SQL + env-var hardening · YouTube demo · CI verified",
-      "case_url": "https://youtu.be/wnlTxblHokY",
-      "lab_url": "",
+      "year": "2024 - 2025",
+      "title": "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
+      "discipline": "IIoT / PHP AppSec",
+      "proof": "HC-SR04 <= 20.0 cm safety interlock, DHT22, prepared SQLi-safe MySQL portal",
+      "case_url": "projects/s7-1200-plc-edge-iiot/",
+      "lab_url": "labs/08-hydroponic-reservoir-telemetry/",
       "repo_url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry"
+    },
+    {
+      "year": "2024 - 2025",
+      "title": "Dual-Controller Smart Parking Occupancy & Thermal Safety",
+      "discipline": "Embedded Hardware",
+      "proof": "Arduino Uno + ESP8266 9600 bps UART multiplex (TCRT5000, LDR, DHT22, SW-420)",
+      "case_url": "projects/s7-1200-plc-edge-iiot/",
+      "lab_url": "labs/09-smart-parking-safety-telemetry/",
+      "repo_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry"
     },
     {
       "year": "2024",
@@ -293,12 +543,36 @@
     }
   ],
   "standards_matrix": [
-    { "domain": "Motor & Panel Protection", "standards": "IEC 60947-4-1, IEC 62053-21, IEC 60751, FMEA", "stack": "Schneider PM2220/2230, 300/5 A CT, Fuji SC-N2, PT100 + MAX31865, EL817" },
-    { "domain": "Power Grid & Solar PV", "standards": "IEEE 1366 (SAIDI/SAIFI), 20 kV K3 Live-Line", "stack": "PMT/LBS/DS switchgear, LiFePO4 sizing, pandapower, pvlib, ETAP, MATLAB" },
-    { "domain": "Industrial Automation", "standards": "IEC 61131-3 (LAD/FBD/SCL), ANSI/ISA-101 & ISA-18.2", "stack": "Siemens S7-1200 + TIA Portal S7-PLCSIM, Beckhoff TwinCAT 3, AutoCAD Electrical" },
-    { "domain": "IIoT & Edge ML", "standards": "FreeRTOS deterministic tasks, Sparkplug B quality tags", "stack": "ESP32, Arduino Uno, MAX485 RS-485 Modbus RTU, SIM7000E 4G LTE, emlearn C99" },
-    { "domain": "Enterprise Software & OT-IT", "standards": "Aligned with ISO 37001 SoD, OWASP Top 10, NIST SP 800-82", "stack": "Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, GitLab/GitHub CI, CycloneDX 1.5" },
-    { "domain": "Documentation & Comms", "standards": "ISO 24495-1 Plain Language, Diataxis, C4, MADR v4, BIPM SI", "stack": "English FEED/FAT/SAT coordination, MikroTik UKK (SRK/479)" }
+    {
+      "domain": "Motor & Panel Protection",
+      "standards": "IEC 60947-4-1, IEC 62053-21, IEC 60751, FMEA, PUIL 2020 (SNI 0225:2020)",
+      "stack": "Schneider PM2220/2230, 300/5 A CT, Fuji SC-N2, PT100 + MAX31865, EL817"
+    },
+    {
+      "domain": "Power Grid & Solar PV",
+      "standards": "IEEE 1366 (SAIDI/SAIFI), 20 kV K3 Live-Line, PUIL 2020 (SNI 0225:2020)",
+      "stack": "PMT/LBS/DS switchgear, LiFePO4 sizing, pandapower, pvlib, ETAP, MATLAB"
+    },
+    {
+      "domain": "Industrial Automation",
+      "standards": "IEC 61131-3 (LAD/FBD/SCL), ANSI/ISA-101 / IEC 63303 & ISA-18.2",
+      "stack": "Siemens S7-1200 + TIA Portal S7-PLCSIM, Beckhoff TwinCAT 3, AutoCAD Electrical"
+    },
+    {
+      "domain": "IIoT & Edge ML",
+      "standards": "FreeRTOS deterministic tasks, Sparkplug B quality tags",
+      "stack": "ESP32, Arduino Uno, MAX485 RS-485 Modbus RTU, SIM7000E 4G LTE, emlearn C99"
+    },
+    {
+      "domain": "Enterprise Software & OT-IT",
+      "standards": "Aligned with ISO 37001 SoD, OWASP Top 10:2025, ASVS 5.0, NIST SP 800-82",
+      "stack": "Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, GitLab/GitHub CI, CycloneDX 1.5"
+    },
+    {
+      "domain": "Documentation & Comms",
+      "standards": "ISO 24495-1 Plain Language, Diataxis, C4, MADR v4, BIPM SI",
+      "stack": "English FEED/FAT/SAT coordination, MikroTik UKK (SRK/479)"
+    }
   ],
   "about": {
     "timeline": [
@@ -363,5 +637,548 @@
         "body": "Aligned electromechanical protection teams and software governance stakeholders under strict NDA boundaries, delivering deterministic FreeRTOS firmware alongside 394-test PHPUnit pipelines."
       }
     ]
-  }
+  },
+  "specializations": [
+    {
+      "code": "SPEC 01 · PRIMARY",
+      "title": "Industrial Automation, PLC & SCADA",
+      "focus": "Deterministic sequence interlocks, safety stop priority, high-performance HMI design, and RS-485 fieldbus integration.",
+      "proof": "10 LAD/FBD/SCL modules · < 10 ms Web SCADA · 0 overlap states",
+      "tools": [
+        "Siemens S7-1200",
+        "TIA Portal",
+        "TwinCAT 3",
+        "Modbus RTU",
+        "ISA-101 / IEC 63303"
+      ],
+      "jump": "projects/s7-1200-plc-edge-iiot/",
+      "cat": "ot"
+    },
+    {
+      "code": "SPEC 02 · PRIMARY",
+      "title": "Power Distribution, Protection & Solar PV",
+      "focus": "Medium-voltage 20 kV live-line reliability modeling, AC-3 motor protection panels, and off-grid LiFePO4 solar deployment.",
+      "proof": "347 PDKB jobs · 18,143.2 kWh saved · 87.6% solar CAPEX cut",
+      "tools": [
+        "20 kV PDKB",
+        "IEC 60947-4-1",
+        "PUIL 2020",
+        "IEEE 1366",
+        "ETAP / AutoCAD"
+      ],
+      "jump": "projects/pln-20kv-pdkb-solar/",
+      "cat": "ot"
+    },
+    {
+      "code": "SPEC 03 · BRIDGE",
+      "title": "Embedded IIoT, Telemetry & Edge AI",
+      "focus": "Dual-core FreeRTOS isolation, cellular 4G LTE/NB-IoT field poles, sensor fusion, and quantized on-device classifiers.",
+      "proof": "93.34% field moisture accuracy (n = 50) · 5 kV opto isolation",
+      "tools": [
+        "ESP32 FreeRTOS",
+        "SIM7000E LTE",
+        "PT100 / MAX31865",
+        "MQTT / Sparkplug B",
+        "TinyML emlearn"
+      ],
+      "jump": "projects/motor-scada/",
+      "cat": "iiot"
+    },
+    {
+      "code": "SPEC 04 · SOFTWARE",
+      "title": "Enterprise Fullstack, DevSecOps & AI Ops",
+      "focus": "Clean-room audited APIs, SHA-256 tamper-evident workflows, Cloudflare Edge functions, Python simulation suites, and CI/CD gates.",
+      "proof": "394 tests (>6,255 assertions) · -85% ETag · 11/11 CI green",
+      "tools": [
+        "Laravel 11 / PHP 8.3",
+        "MySQL 8.0",
+        "Python / SciPy",
+        "Docker & CI/CD",
+        "Cloudflare Edge"
+      ],
+      "jump": "projects/enterprise-cost-governance/",
+      "cat": "software"
+    }
+  ],
+  "skill_matrix": [
+    {
+      "domain": "L0 / Field Power & Protection",
+      "layer": "L0",
+      "cat": "ot",
+      "core": [
+        {
+          "name": "IEC 60947-4-1 Motor Panels",
+          "count": 2,
+          "href": "projects/motor-scada/"
+        },
+        {
+          "name": "20 kV Distribution & PDKB",
+          "count": 2,
+          "href": "projects/pln-20kv-pdkb-solar/"
+        },
+        {
+          "name": "300/5 A CT & Schneider PM2230",
+          "count": 2,
+          "href": "labs/02-iec60947-motor-inrush-ct/"
+        },
+        {
+          "name": "3-Wire PT100 & MAX31865",
+          "count": 2,
+          "href": "projects/motor-scada/"
+        },
+        {
+          "name": "EL817 5 kV Opto-Isolation",
+          "count": 1,
+          "href": "projects/motor-scada/"
+        },
+        {
+          "name": "Off-Grid LiFePO4 Solar PV",
+          "count": 3,
+          "href": "projects/pln-20kv-pdkb-solar/"
+        }
+      ],
+      "applied": [
+        {
+          "name": "PUIL 2020 (SNI 0225:2020)",
+          "count": 2,
+          "href": "projects/motor-scada/"
+        },
+        {
+          "name": "K3 Live-Line Safety Audit",
+          "count": 1,
+          "href": "projects/pln-20kv-pdkb-solar/"
+        },
+        {
+          "name": "Fuji SC-N2 AC-3 Contactors",
+          "count": 1,
+          "href": "projects/motor-scada/"
+        },
+        {
+          "name": "PWM SCC & XL4015 Buck DC-DC",
+          "count": 2,
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
+        },
+        {
+          "name": "AutoCAD Electrical",
+          "count": 2,
+          "href": "projects/motor-scada/"
+        }
+      ],
+      "exposure": [
+        {
+          "name": "ETAP Load-Flow / Protection",
+          "count": 1,
+          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
+        },
+        {
+          "name": "LTspice & Proteus",
+          "count": 1,
+          "href": "projects/s7-1200-plc-edge-iiot/"
+        },
+        {
+          "name": "Blender 3D IP Enclosures",
+          "count": 1,
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
+        }
+      ]
+    },
+    {
+      "domain": "L1 / PLC & Embedded Control",
+      "layer": "L1",
+      "cat": "ot",
+      "core": [
+        {
+          "name": "Siemens SIMATIC S7-1200",
+          "count": 2,
+          "href": "projects/s7-1200-plc-edge-iiot/"
+        },
+        {
+          "name": "TIA Portal (LAD / FBD / SCL)",
+          "count": 2,
+          "href": "labs/06-plc-s7-1200-scan-interlock/"
+        },
+        {
+          "name": "IEC 61131-3 Safety Interlocks",
+          "count": 2,
+          "href": "labs/06-plc-s7-1200-scan-interlock/"
+        },
+        {
+          "name": "ESP32 Dual-Core FreeRTOS",
+          "count": 3,
+          "href": "projects/motor-scada/"
+        },
+        {
+          "name": "Arduino C/C++ Firmware",
+          "count": 3,
+          "href": "labs/09-smart-parking-safety-telemetry/"
+        }
+      ],
+      "applied": [
+        {
+          "name": "Beckhoff TwinCAT 3 (ST)",
+          "count": 1,
+          "href": "projects/s7-1200-plc-edge-iiot/"
+        },
+        {
+          "name": "S7-PLCSIM Validation",
+          "count": 1,
+          "href": "labs/06-plc-s7-1200-scan-interlock/"
+        },
+        {
+          "name": "NVS Flash Fault Latching",
+          "count": 1,
+          "href": "projects/motor-scada/"
+        },
+        {
+          "name": "HC-SR04 / TCRT5000 / DHT22",
+          "count": 3,
+          "href": "labs/08-hydroponic-reservoir-telemetry/"
+        },
+        {
+          "name": "MQ-135 / IR Flame / SSD1306",
+          "count": 2,
+          "href": "labs/05-fire-multisensor-roc-calibration/"
+        }
+      ],
+      "exposure": [
+        {
+          "name": "TwinSAFE & Scope View",
+          "count": 1,
+          "href": "projects/s7-1200-plc-edge-iiot/"
+        },
+        {
+          "name": "ESP8266 Dual-MCU UART",
+          "count": 1,
+          "href": "labs/09-smart-parking-safety-telemetry/"
+        },
+        {
+          "name": "PID Thermal & Level Loops",
+          "count": 2,
+          "href": "labs/08-hydroponic-reservoir-telemetry/"
+        }
+      ]
+    },
+    {
+      "domain": "L2 / Fieldbus, SCADA & IIoT",
+      "layer": "L2",
+      "cat": "iiot",
+      "core": [
+        {
+          "name": "Modbus RTU (EIA/TIA-485-A)",
+          "count": 2,
+          "href": "projects/motor-scada/"
+        },
+        {
+          "name": "WebSocket HMI (< 10 ms)",
+          "count": 2,
+          "href": "#sim-motor-scada"
+        },
+        {
+          "name": "ANSI/ISA-101 / IEC 63303 HMI",
+          "count": 2,
+          "href": "#simulators"
+        },
+        {
+          "name": "ANSI/ISA-18.2 Alarm Tiers",
+          "count": 2,
+          "href": "#sim-motor-scada"
+        },
+        {
+          "name": "SIM7000E 4G LTE / NB-IoT",
+          "count": 1,
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
+        }
+      ],
+      "applied": [
+        {
+          "name": "MQTT & Sparkplug B Tags",
+          "count": 2,
+          "href": "#sim-motor-scada"
+        },
+        {
+          "name": "MikroTik VLAN / Routing (UKK)",
+          "count": 1,
+          "href": "#about"
+        },
+        {
+          "name": "Wireshark Packet Diagnostics",
+          "count": 1,
+          "href": "#about"
+        },
+        {
+          "name": "Blynk Cloud & SMS Push",
+          "count": 2,
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
+        },
+        {
+          "name": "9600 bps UART Multiplexing",
+          "count": 1,
+          "href": "labs/09-smart-parking-safety-telemetry/"
+        }
+      ],
+      "exposure": [
+        {
+          "name": "IEC 62443-3-2 Segmentation",
+          "count": 1,
+          "href": "#purdue-section"
+        },
+        {
+          "name": "NIST SP 800-82 Rev. 3",
+          "count": 1,
+          "href": "#purdue-section"
+        },
+        {
+          "name": "OPC UA Concepts",
+          "count": 1,
+          "href": "#standards"
+        }
+      ]
+    },
+    {
+      "domain": "L3 / Enterprise Fullstack & AppSec",
+      "layer": "L3",
+      "cat": "software",
+      "core": [
+        {
+          "name": "Laravel 11 / PHP 8.3",
+          "count": 3,
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "name": "MySQL 8.0 (InnoDB / SQL)",
+          "count": 3,
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "name": "REST API (OpenAPI 3.1)",
+          "count": 3,
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "name": "HTML5 / Modern CSS / Vanilla JS",
+          "count": 5,
+          "href": "labs/07-design-system-oklch-apca/"
+        },
+        {
+          "name": "PHPUnit & Pytest (394+ Tests)",
+          "count": 4,
+          "href": "projects/enterprise-cost-governance/"
+        }
+      ],
+      "applied": [
+        {
+          "name": "OWASP Top 10:2025 / ASVS 5.0",
+          "count": 2,
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "name": "SHA-256 Append-Only Audit",
+          "count": 2,
+          "href": "labs/04-cost-governance-var-sha256/"
+        },
+        {
+          "name": "RBAC & SoD Write-Locks",
+          "count": 2,
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "name": "ETag Caching & SSE",
+          "count": 1,
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "name": "W3C DTCG OKLCH & WCAG 2.2 AA",
+          "count": 2,
+          "href": "labs/07-design-system-oklch-apca/"
+        },
+        {
+          "name": "PWA & Service Workers (SWR)",
+          "count": 2,
+          "href": "#dossier"
+        }
+      ],
+      "exposure": [
+        {
+          "name": "ISO 37001 Governance Controls",
+          "count": 1,
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "name": "RFC 7807 Problem JSON",
+          "count": 1,
+          "href": "#telemetry"
+        },
+        {
+          "name": "Google Apps Script / Chrome MV3",
+          "count": 2,
+          "href": "#work"
+        }
+      ]
+    },
+    {
+      "domain": "L4 / Edge Cloud, Data & AI Automation",
+      "layer": "L4",
+      "cat": "software",
+      "core": [
+        {
+          "name": "Python (NumPy / SciPy / Matplotlib)",
+          "count": 9,
+          "href": "labs/"
+        },
+        {
+          "name": "GitHub Actions CI/CD (SHA-Pinned)",
+          "count": 11,
+          "href": "#telemetry"
+        },
+        {
+          "name": "GitLab CI/CD & Dual-Forge",
+          "count": 8,
+          "href": "#telemetry"
+        },
+        {
+          "name": "Google Colab Pro Notebooks",
+          "count": 9,
+          "href": "labs/"
+        },
+        {
+          "name": "Gaussian Naive Bayes / TinyML",
+          "count": 2,
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
+        }
+      ],
+      "applied": [
+        {
+          "name": "pandapower & pvlib",
+          "count": 1,
+          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
+        },
+        {
+          "name": "emlearn C99 Quantization",
+          "count": 1,
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
+        },
+        {
+          "name": "Monte Carlo VaR (100k Trials)",
+          "count": 2,
+          "href": "labs/04-cost-governance-var-sha256/"
+        },
+        {
+          "name": "Cloudflare Pages Functions",
+          "count": 1,
+          "href": "#telemetry"
+        },
+        {
+          "name": "Playwright + axe-core QA",
+          "count": 2,
+          "href": "#telemetry"
+        },
+        {
+          "name": "Docker & Linux CLI",
+          "count": 2,
+          "href": "#standards"
+        },
+        {
+          "name": "marimo Pyodide WASM",
+          "count": 2,
+          "href": "labs/02-iec60947-motor-inrush-ct/wasm/"
+        }
+      ],
+      "exposure": [
+        {
+          "name": "BAAI/bge-m3 Semantic Matching",
+          "count": 1,
+          "href": "labs/"
+        },
+        {
+          "name": "MATLAB / Simulink",
+          "count": 1,
+          "href": "#standards"
+        },
+        {
+          "name": "CycloneDX 1.6 SBOM & Gitleaks",
+          "count": 2,
+          "href": "#telemetry"
+        },
+        {
+          "name": "Docs-as-Code (Jinja2 / PDF/A)",
+          "count": 2,
+          "href": "#dossier"
+        }
+      ]
+    }
+  ],
+  "globe_locations": [
+    {
+      "id": "madiun",
+      "label": "Madiun, ID (Base)",
+      "role": "PT INKA (Persero) EDC · 15 kW SCADA & Cost API",
+      "lat": -7.6298,
+      "lng": 111.5239,
+      "kind": "field",
+      "size": 0.09
+    },
+    {
+      "id": "solo",
+      "label": "Surakarta, ID",
+      "role": "PT PLN UP3 · 347 PDKB Jobs (20 kV)",
+      "lat": -7.5755,
+      "lng": 110.8243,
+      "kind": "field",
+      "size": 0.08
+    },
+    {
+      "id": "jogja",
+      "label": "Yogyakarta, ID",
+      "role": "UII IABEE B.Eng. · Solar IoT Thesis",
+      "lat": -7.6876,
+      "lng": 110.4143,
+      "kind": "field",
+      "size": 0.08
+    },
+    {
+      "id": "gk",
+      "label": "Gunung Kidul, ID",
+      "role": "600 Wp Solar PV Street Lighting (JUPAMU 2026)",
+      "lat": -7.9666,
+      "lng": 110.602,
+      "kind": "field",
+      "size": 0.07
+    },
+    {
+      "id": "sg",
+      "label": "Singapore / APAC",
+      "role": "Open to Relocation · OEM / Data Center / EPC",
+      "lat": 1.3521,
+      "lng": 103.8198,
+      "kind": "target",
+      "size": 0.06
+    },
+    {
+      "id": "tokyo",
+      "label": "Tokyo, JP",
+      "role": "Open to Relocation · Industrial Automation / Robotics",
+      "lat": 35.6762,
+      "lng": 139.6503,
+      "kind": "target",
+      "size": 0.06
+    },
+    {
+      "id": "eu",
+      "label": "Munich / EU",
+      "role": "Open to Relocation · Siemens / Grid / OT-IT",
+      "lat": 48.1351,
+      "lng": 11.582,
+      "kind": "target",
+      "size": 0.06
+    },
+    {
+      "id": "au",
+      "label": "Sydney / AU",
+      "role": "Open to Relocation · Renewables / Energy",
+      "lat": -33.8688,
+      "lng": 151.2093,
+      "kind": "target",
+      "size": 0.06
+    }
+  ]
 }

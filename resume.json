@@ -1,0 +1,286 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Oktafian Bayu Prakosa, S.T.",
+    "label": "OT-IT Systems Engineer (Electrical Power, PLC/SCADA & Enterprise Software)",
+    "email": "ooktafian77@gmail.com",
+    "url": "https://oktafianbp.github.io/",
+    "summary": "Oktafian Bayu Prakosa, S.T. bridges 20 kV utility reliability and IEC 60947 motor protection panels with CI-verified web software. Validated across PT PLN UP3 Surakarta (18,143.2 kWh preserved, zero K3 incidents) and PT INKA EDC (15 kW motor SCADA, 394 automated tests).",
+    "location": {
+      "city": "Madiun",
+      "region": "East Java",
+      "countryCode": "ID"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "oktafianbp",
+        "url": "https://github.com/oktafianbp"
+      },
+      {
+        "network": "GitLab",
+        "username": "oktafianbp",
+        "url": "https://gitlab.com/oktafianbp"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "oktafianbp",
+        "url": "https://www.linkedin.com/in/oktafianbp"
+      },
+      {
+        "network": "Notion",
+        "username": "oktafianbp",
+        "url": "https://bit.ly/oktafianbp-portfolio"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "PT Industri Kereta Api (Persero) - Engineering Development Center",
+      "position": "Electrical & Industrial Systems Engineer (Intern / Project Role)",
+      "startDate": "2026-08",
+      "summary": "Commissioned bench 15 kW 3-phase motor protection & Dual-Core ESP32 Web SCADA panel and co-architected a 6-division rolling stock cost-estimation & approval platform.",
+      "highlights": [
+        "15 kW 380 VAC motor protection controller (Schneider PM2230 RS-485, 300/5 A CT, PT100, < 10 ms Web SCADA, 29.49 A trip, 7.0 s DOL debounce).",
+        "Clean-room Laravel 11 / PHP 8.3 reference engine: 394 automated tests (>6,255 assertions, 100% pass), 85% ETag payload cut, SHA-256 append-only audit chain."
+      ]
+    },
+    {
+      "name": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura",
+      "position": "Power Distribution Field Engineer (Intern)",
+      "startDate": "2024-10",
+      "endDate": "2024-11",
+      "summary": "Assisted live 20 kV medium-voltage utility inspections and authored signed IEEE 1366 PDKB live-line reliability study across 908,834 customers.",
+      "highlights": [
+        "Evaluated 347 live-line PDKB maintenance jobs preserving 18,143.197 kWh (Rp 20,566,420.53), reducing monthly SAIDI > 55% and SAIFI by 68%.",
+        "Zero K3 incidents and zero customer outages during PEPARNAS national standby."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universitas Islam Indonesia",
+      "area": "Electrical Engineering (BAN-PT Unggul & IABEE Accredited, Full Signatory of the IEA Washington Accord)",
+      "studyType": "S.T. (B.Eng.)",
+      "startDate": "2021-09",
+      "endDate": "2025-07",
+      "score": "3.20 / 4.00",
+      "courses": [
+        "Power System Protection & Switchgear",
+        "Smart Grid Systems",
+        "Industrial PLC & SCADA Systems",
+        "Renewable Energy Systems",
+        "Microprocessors & Embedded IIoT",
+        "Power Electronics & Motor Drives"
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "name": "ETS TOEFL ITP Level 1 Score 590 (Silver, Overall CEFR B2; Listening 63/68 C1; Cert. No. 1507638)",
+      "date": "2025-10-07",
+      "issuer": "Educational Testing Service (ETS)",
+      "url": "https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf"
+    },
+    {
+      "name": "MikroTik Network Routing & VLAN Competency (UKK Certified)",
+      "issuer": "Vocational Competency Examination (UKK)"
+    }
+  ],
+  "publications": [
+    {
+      "name": "Off-Grid 600 Wp Solar PV Public Street Lighting Deployment (Gunung Kidul)",
+      "publisher": "JUPAMU Vol. 1 No. 3",
+      "releaseDate": "2026-05",
+      "url": "https://doi.org/10.66031/jupamu.v1i3.297",
+      "summary": "Led 5-member team deploying six 100 Wp (600 W total) off-grid LiFePO4 solar street lights achieving 87.6% capital cost savings vs grid extension."
+    }
+  ],
+  "skills": [
+    {
+      "name": "L0 / Field Power & Protection",
+      "level": "Core / Applied",
+      "keywords": [
+        "IEC 60947-4-1 Motor Panels",
+        "20 kV Distribution & PDKB",
+        "300/5 A CT & Schneider PM2230",
+        "3-Wire PT100 & MAX31865",
+        "EL817 5 kV Opto-Isolation",
+        "Off-Grid LiFePO4 Solar PV",
+        "PUIL 2020 (SNI 0225:2020)",
+        "K3 Live-Line Safety Audit",
+        "Fuji SC-N2 AC-3 Contactors",
+        "PWM SCC & XL4015 Buck DC-DC",
+        "AutoCAD Electrical"
+      ]
+    },
+    {
+      "name": "L1 / PLC & Embedded Control",
+      "level": "Core / Applied",
+      "keywords": [
+        "Siemens SIMATIC S7-1200",
+        "TIA Portal (LAD / FBD / SCL)",
+        "IEC 61131-3 Safety Interlocks",
+        "ESP32 Dual-Core FreeRTOS",
+        "Arduino C/C++ Firmware",
+        "Beckhoff TwinCAT 3 (ST)",
+        "S7-PLCSIM Validation",
+        "NVS Flash Fault Latching",
+        "HC-SR04 / TCRT5000 / DHT22",
+        "MQ-135 / IR Flame / SSD1306"
+      ]
+    },
+    {
+      "name": "L2 / Fieldbus, SCADA & IIoT",
+      "level": "Core / Applied",
+      "keywords": [
+        "Modbus RTU (EIA/TIA-485-A)",
+        "WebSocket HMI (< 10 ms)",
+        "ANSI/ISA-101 / IEC 63303 HMI",
+        "ANSI/ISA-18.2 Alarm Tiers",
+        "SIM7000E 4G LTE / NB-IoT",
+        "MQTT & Sparkplug B Tags",
+        "MikroTik VLAN / Routing (UKK)",
+        "Wireshark Packet Diagnostics",
+        "Blynk Cloud & SMS Push",
+        "9600 bps UART Multiplexing"
+      ]
+    },
+    {
+      "name": "L3 / Enterprise Fullstack & AppSec",
+      "level": "Core / Applied",
+      "keywords": [
+        "Laravel 11 / PHP 8.3",
+        "MySQL 8.0 (InnoDB / SQL)",
+        "REST API (OpenAPI 3.1)",
+        "HTML5 / Modern CSS / Vanilla JS",
+        "PHPUnit & Pytest (394+ Tests)",
+        "OWASP Top 10:2025 / ASVS 5.0",
+        "SHA-256 Append-Only Audit",
+        "RBAC & SoD Write-Locks",
+        "ETag Caching & SSE",
+        "W3C DTCG OKLCH & WCAG 2.2 AA",
+        "PWA & Service Workers (SWR)"
+      ]
+    },
+    {
+      "name": "L4 / Edge Cloud, Data & AI Automation",
+      "level": "Core / Applied",
+      "keywords": [
+        "Python (NumPy / SciPy / Matplotlib)",
+        "GitHub Actions CI/CD (SHA-Pinned)",
+        "GitLab CI/CD & Dual-Forge",
+        "Google Colab Pro Notebooks",
+        "Gaussian Naive Bayes / TinyML",
+        "pandapower & pvlib",
+        "emlearn C99 Quantization",
+        "Monte Carlo VaR (100k Trials)",
+        "Cloudflare Pages Functions",
+        "Playwright + axe-core QA",
+        "Docker & Linux CLI",
+        "marimo Pyodide WASM"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Indonesian",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "Professional working (ETS TOEFL ITP 590 Silver, CEFR B2, Listening 63/68 C1)"
+    }
+  ],
+  "projects": [
+    {
+      "name": "15 kW 3-Phase Motor Protection & Dual-Core SCADA",
+      "description": "Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.",
+      "highlights": [
+        "< 10 ms SCADA",
+        "180 A DOL Debounce",
+        "300/5 A CT + NVS Latch"
+      ],
+      "keywords": [
+        "ESP32 FreeRTOS",
+        "Modbus RTU",
+        "IEC 60947-4-1",
+        "Fuji SC-N2"
+      ],
+      "url": "https://oktafianbp.github.io/projects/motor-scada/",
+      "roles": [
+        "Author / Engineer"
+      ],
+      "entity": "PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present"
+    },
+    {
+      "name": "PT PLN 20 kV PDKB Reliability & 600 Wp Solar PV",
+      "description": "Cut feeder SAIDI >55% and SAIFI 68% across 347 live-line 20 kV maintenance operations serving 908,834 customers (18,143.2 kWh preserved), alongside commissioning 6 off-grid 100 Wp LiFePO4 solar poles reducing unit CAPEX by 87.6%.",
+      "highlights": [
+        "18,143.2 kWh Saved",
+        "Rp 20.57M Protected",
+        "87.6% Solar CAPEX Cut"
+      ],
+      "keywords": [
+        "IEEE 1366",
+        "20 kV Switchgear",
+        "pvlib / pandapower",
+        "LiFePO4 PV"
+      ],
+      "url": "https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/",
+      "roles": [
+        "Author / Engineer"
+      ],
+      "entity": "PT PLN (Persero) UP3 Surakarta & KKN Gunung Kidul · 2024 - 2026"
+    },
+    {
+      "name": "6-Division Enterprise Cost Governance API [DUMMY EXAMPLE]",
+      "description": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.",
+      "highlights": [
+        "394 PHPUnit Tests",
+        "-85% ETag Payload",
+        "SHA-256 + ISO 37001 SoD"
+      ],
+      "keywords": [
+        "Laravel 11 / PHP 8.3",
+        "MySQL 8.0",
+        "OWASP Top 10",
+        "SHA-256 Chain"
+      ],
+      "url": "https://oktafianbp.github.io/projects/enterprise-cost-governance/",
+      "roles": [
+        "Author / Engineer"
+      ],
+      "entity": "PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data)"
+    },
+    {
+      "name": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
+      "description": "Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations over 10,000 fuzzer scans, paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor fire escalation nodes.",
+      "highlights": [
+        "10 IEC 61131-3 Modules",
+        "93.34% Soil Edge ML",
+        "0 Fuzzer Violations"
+      ],
+      "keywords": [
+        "Siemens S7-1200 / TwinCAT 3",
+        "LAD / FBD / SCL",
+        "SIM7000E 4G LTE",
+        "emlearn TinyML"
+      ],
+      "url": "https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/",
+      "roles": [
+        "Author / Engineer"
+      ],
+      "entity": "UII Automation & Embedded Systems Labs · 2024 - 2025"
+    }
+  ],
+  "meta": {
+    "version": "9.0.0",
+    "track": "master",
+    "lastModified": "2026-12-06T00:00:00Z",
+    "manifestDigest": "a9aeb9c2514c",
+    "canonical": "https://oktafianbp.github.io/resume.json",
+    "publicColabLabs": 9,
+    "policy": "Zero individual course letter grades; zero private PII included."
+  }
+}

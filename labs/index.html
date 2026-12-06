@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
-  <title>Verified Colab Pro Simulation Reports | Oktafian Bayu Prakosa, S.T.</title>
-  <meta name="description" content="7 static zero-login interactive engineering reports verified across pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, and APCA contrast.">
+  <title>Verified Colab Pro Simulation Reports (9 Labs) | Oktafian Bayu Prakosa, S.T.</title>
+  <meta name="description" content="9 static zero-login interactive engineering reports (+ 2 live Pyodide WASM notebooks) verified across pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, HC-SR04/UART, and APCA contrast.">
   <link rel="canonical" href="https://oktafianbp.github.io/labs/">
+  <link rel="alternate" type="application/json" title="JSON Resume v1.0.0" href="../resume.json">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../feed.xml">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
   <link rel="stylesheet" href="../styles/fonts.css">
 
-  <meta property="og:title" content="Verified Colab Pro Simulation Reports | Oktafian Bayu Prakosa, S.T.">
-  <meta property="og:description" content="7 static zero-login interactive engineering reports verified across pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, and APCA contrast.">
+  <meta property="og:title" content="Verified Colab Pro Simulation Reports (9 Labs) | Oktafian Bayu Prakosa, S.T.">
+  <meta property="og:description" content="9 static zero-login interactive engineering reports (+ 2 live Pyodide WASM notebooks) verified across pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, HC-SR04/UART, and APCA contrast.">
   <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,19 +30,37 @@
   <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Verified Colab Pro Simulation Reports | Oktafian Bayu Prakosa, S.T.">
-  <meta name="twitter:description" content="7 static zero-login interactive engineering reports verified across pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, and APCA contrast.">
+  <meta name="twitter:title" content="Verified Colab Pro Simulation Reports (9 Labs) | Oktafian Bayu Prakosa, S.T.">
+  <meta name="twitter:description" content="9 static zero-login interactive engineering reports (+ 2 live Pyodide WASM notebooks) verified across pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, HC-SR04/UART, and APCA contrast.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
   <script src="../scripts/theme-boot.js"></script>
   <link rel="stylesheet" href="../styles/tokens.css">
   
   <link rel="stylesheet" href="../styles/monograph.css">
+  <link rel="stylesheet" href="../styles/v9_atelier.css">
   
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Verified Engineering Simulation Reports (9 Public Labs + 2 WASM)", "url": "https://oktafianbp.github.io/labs/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T."}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}]}]}</script>
+
 </head>
 <body data-root="../">
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="status-telemetry-bar" role="region" aria-label="Live availability and edge origin telemetry">
+    <div class="status-telemetry-inner">
+      <div class="status-telemetry-left">
+        <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
+        <span id="status-wib-clock">UTC+7 WIB</span>
+        <span id="status-edge-origin">REV 9.0 · STATIC</span>
+      </div>
+      <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="grid-toggle-btn" aria-pressed="false" title="Toggle CAD 12-column blueprint grid (key G)">GRID [G]</button>
+        <button type="button" class="status-mini-btn" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" title="Toggle read-only SCADA event trace (key S)">TRACE [S]</button>
+      <a class="status-mini-btn" href="../resume.json">resume.json</a>
+      </div>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -52,7 +71,8 @@
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
-        <a href="../labs/" class="nav-link" data-i18n="nav.labs">Labs</a>
+        <a href="../index.html#skills-matrix" class="nav-link">Skills</a>
+        <a href="../labs/" class="nav-link" data-i18n="nav.labs">Labs (9)</a>
         <a href="../index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
         <a href="../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
       </nav>
@@ -68,7 +88,7 @@
         <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
           <span id="theme-toggle-label">Dark</span>
         </button>
-        <a class="btn btn-primary btn-sm hdr-desktop-only" href="../index.html#dossier" data-i18n="nav.cv">Resume PDF</a>
+        <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog">Hire / Contact</button>
         <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <span id="mobile-nav-label">Menu</span>
@@ -80,7 +100,8 @@
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
     <div class="mobile-drawer-links">
       <a href="../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
-      <a href="../labs/" class="mobile-nav-link" data-close-drawer>Zero-Login Colab Reports (7)</a>
+      <a href="../index.html#skills-matrix" class="mobile-nav-link" data-close-drawer>All Verified Skills &amp; Specializations</a>
+      <a href="../labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
       <a href="../index.html#simulators" class="mobile-nav-link" data-close-drawer>SCADA Instrumentation Workbench</a>
       <a href="../index.html#about" class="mobile-nav-link" data-close-drawer>Experience, Leadership &amp; Coursework</a>
       <a href="../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
@@ -88,12 +109,13 @@
     <div class="mobile-drawer-utils">
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+      <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid">Contact / Gmail</button>
     </div>
   </nav>
 
   <noscript>
     <div class="noscript-banner">
-      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, Colab static reports, and 2-page CV downloads remain accessible below. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, 9 Colab static reports, JSON Resume, and 2-page CV downloads remain accessible. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://www.linkedin.com/in/oktafianbp">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../resume.json">resume.json</a> · <a href="../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
     </div>
   </noscript>
 
@@ -103,13 +125,13 @@
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
     <a href="../index.html">Overview</a>
     <span aria-hidden="true">/</span>
-    <span>Interactive Engineering Reports (7)</span>
+    <span>Interactive Engineering Reports (9 + 2 WASM)</span>
   </nav>
 
   <header class="case-hero">
-    <p class="eyebrow">GOOGLE COLAB PRO COMPUTATION · STATIC ZERO-LOGIN WEB REPORTS</p>
-    <h1>Verified Engineering Simulation Reports</h1>
-    <p class="hero-lead">Each computational study was executed deterministically on Python scientific stacks (pandapower, pvlib, emlearn, SciPy, PyTorch Monte Carlo, APCA Contrast) and published below as an instant-load interactive report with zero Google login wall. Technical reviewers may also launch an editable #@param copy directly in Google Colab.</p>
+    <p class="eyebrow">GOOGLE COLAB PRO + MARIMO WASM · STATIC ZERO-LOGIN WEB REPORTS</p>
+    <h1>Verified Engineering Simulation Reports (9 Public Labs)</h1>
+    <p class="hero-lead">Every engineering repository now pairs with a deterministically executed Python notebook (pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, HC-SR04 / UART verification, APCA Contrast) published with Tier-1 instant parameter sweep sliders, provenance SHA-256 stamps, zero login wall, plus 2 opt-in live browser Pyodide WASM notebooks (Labs 02 &amp; 06).</p>
   </header>
 
   <div class="labs-index-list">
@@ -131,8 +153,9 @@
         </div>
         <div class="item-actions">
           <a class="btn btn-primary btn-sm" href="01-pln-20kv-pdkb-solar-lcoe/">Inspect Web Report</a>
-          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" target="_blank" rel="noopener noreferrer">Open Executable Colab</a>
-          <a class="text-link" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+          
+          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" target="_blank" rel="noopener noreferrer">Open Colab</a>
+          <a class="text-link" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <div class="lab-thumb">
@@ -144,7 +167,7 @@
     
     <article class="lab-index-card">
       <div>
-        <span class="item-kicker">Track A / B: Protection &amp; Dual-Core SCADA</span>
+        <span class="item-kicker">Track A / B: Protection &amp; Dual-Core SCADA · + LIVE WASM</span>
         <h2><a href="02-iec60947-motor-inrush-ct/">Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination</a></h2>
         <div class="lab-kpi-line">
           
@@ -159,8 +182,9 @@
         </div>
         <div class="item-actions">
           <a class="btn btn-primary btn-sm" href="02-iec60947-motor-inrush-ct/">Inspect Web Report</a>
-          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb" target="_blank" rel="noopener noreferrer">Open Executable Colab</a>
-          <a class="text-link" href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+          <a class="btn btn-outline btn-sm wasm-badge-btn" href="02-iec60947-motor-inrush-ct/wasm/">Run Python WASM</a>
+          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb" target="_blank" rel="noopener noreferrer">Open Colab</a>
+          <a class="text-link" href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <div class="lab-thumb">
@@ -187,8 +211,9 @@
         </div>
         <div class="item-actions">
           <a class="btn btn-primary btn-sm" href="03-edge-tinyml-emlearn-quantization/">Inspect Web Report</a>
-          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb" target="_blank" rel="noopener noreferrer">Open Executable Colab</a>
-          <a class="text-link" href="https://github.com/oktafianbp/solar-iot-paddy-field-telemetry" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+          
+          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb" target="_blank" rel="noopener noreferrer">Open Colab</a>
+          <a class="text-link" href="https://github.com/oktafianbp/solar-iot-paddy-field-telemetry" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <div class="lab-thumb">
@@ -215,8 +240,9 @@
         </div>
         <div class="item-actions">
           <a class="btn btn-primary btn-sm" href="04-cost-governance-var-sha256/">Inspect Web Report</a>
-          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" target="_blank" rel="noopener noreferrer">Open Executable Colab</a>
-          <a class="text-link" href="https://github.com/oktafianbp/enterprise-manufacturing-cost-governance" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+          
+          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" target="_blank" rel="noopener noreferrer">Open Colab</a>
+          <a class="text-link" href="https://github.com/oktafianbp/enterprise-manufacturing-cost-governance" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <div class="lab-thumb">
@@ -243,8 +269,9 @@
         </div>
         <div class="item-actions">
           <a class="btn btn-primary btn-sm" href="05-fire-multisensor-roc-calibration/">Inspect Web Report</a>
-          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer">Open Executable Colab</a>
-          <a class="text-link" href="https://github.com/oktafianbp/esp32-forest-fire-early-warning" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+          
+          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer">Open Colab</a>
+          <a class="text-link" href="https://github.com/oktafianbp/esp32-forest-fire-early-warning" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <div class="lab-thumb">
@@ -256,7 +283,7 @@
     
     <article class="lab-index-card">
       <div>
-        <span class="item-kicker">Track A: Industrial PLC Automation</span>
+        <span class="item-kicker">Track A: Industrial PLC Automation · + LIVE WASM</span>
         <h2><a href="06-plc-s7-1200-scan-interlock/">Lab 06: Siemens S7-1200 IEC 61131-3 Scan Cycle &amp; 10,000-Step Safety Fuzzer</a></h2>
         <div class="lab-kpi-line">
           
@@ -271,8 +298,9 @@
         </div>
         <div class="item-actions">
           <a class="btn btn-primary btn-sm" href="06-plc-s7-1200-scan-interlock/">Inspect Web Report</a>
-          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb" target="_blank" rel="noopener noreferrer">Open Executable Colab</a>
-          <a class="text-link" href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+          <a class="btn btn-outline btn-sm wasm-badge-btn" href="06-plc-s7-1200-scan-interlock/wasm/">Run Python WASM</a>
+          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb" target="_blank" rel="noopener noreferrer">Open Colab</a>
+          <a class="text-link" href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <div class="lab-thumb">
@@ -299,13 +327,72 @@
         </div>
         <div class="item-actions">
           <a class="btn btn-primary btn-sm" href="07-design-system-oklch-apca/">Inspect Web Report</a>
-          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/cover-letter-studio/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb" target="_blank" rel="noopener noreferrer">Open Executable Colab</a>
-          <a class="text-link" href="https://github.com/oktafianbp/cover-letter-studio" target="_blank" rel="noopener noreferrer">GitHub Source</a>
+          
+          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/cover-letter-studio/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb" target="_blank" rel="noopener noreferrer">Open Colab</a>
+          <a class="text-link" href="https://github.com/oktafianbp/cover-letter-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <div class="lab-thumb">
         <a href="07-design-system-oklch-apca/">
           <img src="../assets/diagrams/colab_07_oklch_apca_matrix.svg" width="800" height="302" loading="lazy" decoding="async" alt="Static simulation plot for Lab 07: W3C DTCG OKLCH/APCA Perceptual Contrast &amp; Rate-Limit Security Lab">
+        </a>
+      </div>
+    </article>
+    
+    <article class="lab-index-card">
+      <div>
+        <span class="item-kicker">Track B: Embedded IIoT &amp; AppSec</span>
+        <h2><a href="08-hydroponic-reservoir-telemetry/">Lab 08: ESP32 Hydroponic Ultrasonic Interlock &amp; DHT22 Telemetry</a></h2>
+        <div class="lab-kpi-line">
+          
+          <span><strong>20.0</strong> Interlock Threshold (cm Ullage)</span>
+          
+          <span><strong>2.0</strong> Scan Period (s Poll)</span>
+          
+          <span><strong>0.47</strong> Temp-Drift Max (cm Error)</span>
+          
+          <span><strong>100%</strong> SQLi/XSS Blocked (Prepared SQL)</span>
+          
+        </div>
+        <div class="item-actions">
+          <a class="btn btn-primary btn-sm" href="08-hydroponic-reservoir-telemetry/">Inspect Web Report</a>
+          
+          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/esp32-hydroponic-reservoir-telemetry/blob/main/notebooks/08_hydroponic_ultrasonic_interlock_and_climate.ipynb" target="_blank" rel="noopener noreferrer">Open Colab</a>
+          <a class="text-link" href="https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="lab-thumb">
+        <a href="08-hydroponic-reservoir-telemetry/">
+          <img src="../assets/diagrams/colab_08_hydroponic_interlock.svg" width="800" height="302" loading="lazy" decoding="async" alt="Static simulation plot for Lab 08: ESP32 Hydroponic Ultrasonic Interlock &amp; DHT22 Telemetry">
+        </a>
+      </div>
+    </article>
+    
+    <article class="lab-index-card">
+      <div>
+        <span class="item-kicker">Track B: Embedded Hardware &amp; Telemetry</span>
+        <h2><a href="09-smart-parking-safety-telemetry/">Lab 09: Dual-MCU Smart Parking UART Multiplex &amp; Safety Baselines</a></h2>
+        <div class="lab-kpi-line">
+          
+          <span><strong>100.00%</strong> IR Bay Separation (10k Trials)</span>
+          
+          <span><strong>25.0</strong> UART Burst Latency (ms @ 9600)</span>
+          
+          <span><strong>14 h</strong> Auto-Light Duty (LDR &gt;= 600)</span>
+          
+          <span><strong>32.0</strong> Thermal Alert (deg C DHT22)</span>
+          
+        </div>
+        <div class="item-actions">
+          <a class="btn btn-primary btn-sm" href="09-smart-parking-safety-telemetry/">Inspect Web Report</a>
+          
+          <a class="btn btn-outline btn-sm" href="https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb" target="_blank" rel="noopener noreferrer">Open Colab</a>
+          <a class="text-link" href="https://github.com/oktafianbp/iot-smart-parking-safety-telemetry" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="lab-thumb">
+        <a href="09-smart-parking-safety-telemetry/">
+          <img src="../assets/diagrams/colab_09_smart_parking_uart.svg" width="800" height="302" loading="lazy" decoding="async" alt="Static simulation plot for Lab 09: Dual-MCU Smart Parking UART Multiplex &amp; Safety Baselines">
         </a>
       </div>
     </article>
@@ -320,16 +407,18 @@
       <div class="footer-left">
         <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
         <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
-        <div class="footer-standards mono">ISO 24495-1 · BIPM SI · W3C DTCG v8.1 · WCAG 2.2 AA / APCA Verified</div>
+        <div class="footer-standards mono">REV 9.0 · ISO 24495-1 · BIPM SI · PUIL 2020 · W3C DTCG 2025.10 · WCAG 2.2 AA / APCA · Press [G] Grid / [S] Trace</div>
       </div>
       <div class="footer-links">
-        <a href="../labs/">Labs</a> ·
+        <a href="../labs/">Labs (9)</a> ·
+        <a href="../resume.json">resume.json</a> ·
         <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
         <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
         <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
         <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
         <a href="../llms.txt">llms.txt</a> ·
+        <a href="../llms-full.txt">llms-full.txt</a> ·
         <a href="../data/tokens.json">tokens.json</a>
       </div>
     </div>
@@ -358,10 +447,68 @@
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
   </dialog>
 
+  <dialog id="contact-dialog" class="modal-dialog contact-dialog" aria-labelledby="contact-heading">
+    <div class="modal-bar">
+      <h2 id="contact-heading">Interview Packet &amp; Multi-Channel Contact</h2>
+      <button type="button" class="hdr-btn" id="contact-close">Close (Esc)</button>
+    </div>
+    <p class="item-org">Zero-friction outreach keeping a permanent copy in your Sent folder. Choose a role track to prefill Gmail, LinkedIn InMail, an RFC 5545 calendar invite, and the matching 2-page ATS PDF.</p>
+    <div class="contact-form-grid">
+      <div class="contact-field">
+        <label for="contact-track">Target Role Track</label>
+        <select id="contact-track">
+          <option value="hybrid">Master Hybrid: OT-IT Systems Engineer</option>
+          <option value="power">Track A: Electrical, Power Protection &amp; PLC/SCADA</option>
+          <option value="systems">Track B: IIoT, Embedded &amp; Enterprise Software</option>
+          <option value="risk">Advisory: Technology Risk, OT Governance &amp; Audit</option>
+        </select>
+      </div>
+      <div class="contact-field">
+        <label for="contact-company">Company / Organization (optional)</label>
+        <input id="contact-company" type="text" maxlength="100" placeholder="e.g. Siemens Energy, PT PLN, Schneider Electric">
+      </div>
+      <div class="contact-field">
+        <label for="contact-note">Brief Note or Location (optional)</label>
+        <textarea id="contact-note" maxlength="400" placeholder="e.g. Role location, hybrid/remote option, or preferred interview window"></textarea>
+      </div>
+    </div>
+    <div class="contact-actions-grid">
+      <a class="btn btn-primary btn-sm" id="contact-open-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ooktafian77@gmail.com" target="_blank" rel="noopener noreferrer">Open in Gmail Web</a>
+      <a class="btn btn-outline btn-sm" id="contact-open-mailto" href="mailto:ooktafian77@gmail.com">Default Mail App</a>
+      <button type="button" class="hdr-btn" id="contact-copy-email">Copy Email Address</button>
+      <button type="button" class="hdr-btn" id="contact-copy-inmail">Copy LinkedIn InMail</button>
+      <button type="button" class="hdr-btn" id="contact-dl-ics">Download Invite (.ics)</button>
+      <a class="hdr-btn" id="contact-open-pdf" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Matching ATS CV PDF</a>
+    </div>
+    <p class="coursework-note contact-direct-links">Direct links: <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion Portfolio</a> · <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../resume.json" target="_blank" rel="noopener noreferrer">JSON Resume v1.0</a></p>
+  </dialog>
+
+  <div id="cad-grid-overlay" class="cad-grid-overlay" aria-hidden="true" hidden>
+    <div class="cad-grid-cols">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div id="cad-grid-hud" class="cad-grid-hud">CAD GRID 12-COL</div>
+  </div>
+
+  <aside id="scada-trace-drawer" class="scada-trace-drawer" aria-label="Read-only SCADA session telemetry trace" hidden>
+    <div class="scada-trace-head">
+      <span>OBP-TRACE // READ-ONLY SESSION BUS (KEY: S)</span>
+      <button type="button" class="bus-btn" id="trace-close-btn">Close [Esc]</button>
+    </div>
+    <pre id="scada-trace-log" class="scada-trace-log"></pre>
+    <div class="scada-trace-cmd">
+      <label for="trace-cmd-input" class="sr-only">Trace quick command</label>
+      <span aria-hidden="true">&gt;</span>
+      <input id="trace-cmd-input" type="text" autocomplete="off" placeholder="Type help, status, stack, labs, pdf, contact, grid, resume, clear...">
+    </div>
+  </aside>
+
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="../scripts/vendor/fuse.basic.min.js" defer></script>
+  <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
   <script src="../scripts/main.js" defer></script>
+  <script src="../scripts/v9_kinetic.js" defer></script>
   
 </body>
 </html>

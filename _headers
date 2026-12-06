@@ -1,18 +1,89 @@
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex, follow
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests;
 
-/assets/*
+/
+  Speculation-Rules: "/speculation.json"
+  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css>; rel=preload; as=style, </styles/monograph.css>; rel=preload; as=style
+
+/index.html
+  Speculation-Rules: "/speculation.json"
+  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css>; rel=preload; as=style, </styles/monograph.css>; rel=preload; as=style
+
+/projects/*
+  Speculation-Rules: "/speculation.json"
+
+/labs/*
+  Speculation-Rules: "/speculation.json"
+
+/labs/02-iec60947-motor-inrush-ct/wasm/*
+  Content-Security-Policy: default-src 'self' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://pypi.org https://files.pythonhosted.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';
+
+/labs/06-plc-s7-1200-scan-interlock/wasm/*
+  Content-Security-Policy: default-src 'self' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://pypi.org https://files.pythonhosted.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';
+
+/speculation.json
+  Content-Type: application/speculationrules+json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/resume.json
+  Content-Type: application/json; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/resume-power.json
+  Content-Type: application/json; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/resume-systems.json
+  Content-Type: application/json; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/llms.txt
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/llms-full.txt
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/feed.xml
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/assets/og-card.png
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
+/assets/badges/*
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=900, stale-while-revalidate=3600
+
+/assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-/styles/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/scripts/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
 
-/scripts/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate

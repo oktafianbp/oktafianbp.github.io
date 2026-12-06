@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://oktafianbp.github.io/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://oktafianbp.github.io/projects/motor-scada/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://oktafianbp.github.io/projects/enterprise-cost-governance/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://oktafianbp.github.io/labs/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://oktafianbp.github.io/labs/07-design-system-oklch-apca/</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://oktafianbp.github.io/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
+  <url><loc>https://oktafianbp.github.io/projects/motor-scada/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://oktafianbp.github.io/projects/enterprise-cost-governance/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/wasm/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/wasm/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/07-design-system-oklch-apca/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/08-hydroponic-reservoir-telemetry/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://oktafianbp.github.io/labs/09-smart-parking-safety-telemetry/</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
 </urlset>

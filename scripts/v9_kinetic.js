@@ -1,0 +1,800 @@
+/* Oktafian Bayu Prakosa v9.0 "Atelier Automaton" - Kinetic Craft, Lazy Vendor Loader, Drawflow, cobe, driver.js, rough-notation, Contact Modal & G/S Easter Eggs */
+(function () {
+  "use strict";
+
+  var ROOT = (document.body && document.body.getAttribute("data-root")) || "";
+  var byId = function (id) { return document.getElementById(id); };
+  var prefersReduced = function () {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  };
+  var loadedAssets = {};
+
+  function loadScript(rel) {
+    var url = ROOT + rel;
+    if (loadedAssets[url]) return loadedAssets[url];
+    loadedAssets[url] = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = url;
+      s.defer = true;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error("Failed to load " + rel)); };
+      document.head.appendChild(s);
+    });
+    return loadedAssets[url];
+  }
+
+  function loadStyle(rel) {
+    var url = ROOT + rel;
+    if (loadedAssets[url]) return loadedAssets[url];
+    loadedAssets[url] = new Promise(function (resolve) {
+      var l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = url;
+      l.onload = resolve;
+      l.onerror = resolve;
+      document.head.appendChild(l);
+    });
+    return loadedAssets[url];
+  }
+
+  function transitionDom(fn) {
+    if (!prefersReduced() && typeof document.startViewTransition === "function") {
+      try { document.startViewTransition(fn); return; } catch (_e) {}
+    }
+    fn();
+  }
+
+  function toast(msg) {
+    var el = byId("toast-announcer");
+    if (!el) return;
+    el.textContent = "";
+    window.setTimeout(function () { el.textContent = msg; }, 20);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 1. Read-Only SCADA Telemetry Trace Logger (Easter Egg: press 'S')
+  // ---------------------------------------------------------------------------
+  var traceDrawer = byId("scada-trace-drawer");
+  var traceLogEl = byId("scada-trace-log");
+  var traceToggleBtn = byId("trace-toggle-btn");
+  var traceCloseBtn = byId("trace-close-btn");
+  var traceInput = byId("trace-cmd-input");
+  var traceEntries = [];
+
+  function logTrace(code, detail) {
+    var now = new Date();
+    var ts = now.toTimeString().slice(0, 8);
+    traceEntries.push("[" + ts + "] " + code + (detail ? "  " + detail : ""));
+    if (traceEntries.length > 48) traceEntries.shift();
+    if (traceLogEl) {
+      traceLogEl.textContent = traceEntries.join("\n");
+      traceLogEl.scrollTop = traceLogEl.scrollHeight;
+    }
+  }
+  logTrace("SYS_BOOT", "oktafianbp v9.0 Atelier Automaton ready");
+
+  function setTraceOpen(open) {
+    if (!traceDrawer) return;
+    traceDrawer.hidden = !open;
+    if (traceToggleBtn) traceToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      logTrace("TRACE_OPEN", "type 'help' for quick commands");
+      if (traceInput) traceInput.focus();
+    }
+  }
+  if (traceToggleBtn) traceToggleBtn.addEventListener("click", function () { setTraceOpen(traceDrawer.hidden); });
+  if (traceCloseBtn) traceCloseBtn.addEventListener("click", function () { setTraceOpen(false); });
+  if (traceInput) {
+    traceInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); setTraceOpen(false); return; }
+      if (e.key !== "Enter") return;
+      var raw = traceInput.value.trim().toLowerCase();
+      traceInput.value = "";
+      if (!raw) return;
+      logTrace("CLI>", raw);
+      if (raw === "help") logTrace("OUT", "commands: status | stack | labs | pdf | contact | grid | resume | clear");
+      else if (raw === "status") logTrace("OUT", "AVAILABLE · Madiun ID (UTC+7) · Open to Global Relocation · 11/11 CI PASS");
+      else if (raw === "stack") logTrace("OUT", "L0: 20kV/IEC60947 | L1: S7-1200/ESP32 | L2: Modbus/MQTT | L3: Laravel 11 | L4: Python/CF Edge");
+      else if (raw === "labs") { logTrace("OUT", "navigating -> labs/ (9 public + 2 WASM)"); window.location.href = ROOT + "labs/"; }
+      else if (raw === "resume") { logTrace("OUT", "opening -> resume.json (JSON Resume v1.0.0)"); window.open(ROOT + "resume.json", "_blank", "noopener,noreferrer"); }
+      else if (raw === "pdf") { setTraceOpen(false); var d = byId("dossier"); if (d) d.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth" }); }
+      else if (raw === "contact") { setTraceOpen(false); openContactModal("hybrid"); }
+      else if (raw === "grid") { toggleBlueprintGrid(); }
+      else if (raw === "clear") { traceEntries = []; if (traceLogEl) traceLogEl.textContent = ""; }
+      else logTrace("ERR", "unknown command '" + raw + "' (try 'help')");
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. CAD X-Ray Blueprint Grid Overlay (Easter Egg: press 'G')
+  // ---------------------------------------------------------------------------
+  var gridOverlay = byId("cad-grid-overlay");
+  var gridHud = byId("cad-grid-hud");
+  var gridBtn = byId("grid-toggle-btn");
+
+  function updateGridHud() {
+    if (!gridHud) return;
+    var theme = document.documentElement.dataset.theme || "light";
+    gridHud.textContent = "CAD GRID 12-COL · " + window.innerWidth + "x" + window.innerHeight + "px · THEME=" + theme.toUpperCase() + " · DTCG v9.0";
+  }
+
+  function toggleBlueprintGrid() {
+    var active = !document.documentElement.classList.contains("cad-grid-on");
+    document.documentElement.classList.toggle("cad-grid-on", active);
+    if (gridOverlay) gridOverlay.hidden = !active;
+    if (gridBtn) gridBtn.setAttribute("aria-pressed", active ? "true" : "false");
+    if (active) updateGridHud();
+    logTrace("CAD_GRID", active ? "ENABLED (12-col DTCG overlay)" : "DISABLED");
+    toast(active ? "CAD blueprint grid overlay enabled (press G to hide)." : "CAD blueprint grid hidden.");
+  }
+  if (gridBtn) gridBtn.addEventListener("click", toggleBlueprintGrid);
+  window.addEventListener("resize", function () {
+    if (document.documentElement.classList.contains("cad-grid-on")) updateGridHud();
+  }, { passive: true });
+
+  // ---------------------------------------------------------------------------
+  // 3. Hardware-Manual Live Edge Status Bar + WIB Clock
+  // ---------------------------------------------------------------------------
+  var wibClock = byId("status-wib-clock");
+  var edgeLabel = byId("status-edge-origin");
+
+  function tickWib() {
+    if (!wibClock) return;
+    try {
+      var fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+      wibClock.textContent = fmt.format(new Date()) + " WIB";
+    } catch (_e) {
+      wibClock.textContent = "UTC+7 WIB";
+    }
+  }
+  tickWib();
+  window.setInterval(tickWib, 30000);
+
+  if (edgeLabel) {
+    var host = (window.location && window.location.hostname) || "";
+    var isCf = host.indexOf(".pages.dev") !== -1;
+    if (isCf && typeof window.fetch === "function") {
+      var ctrl = typeof window.AbortController === "function" ? new window.AbortController() : null;
+      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 1800) : null;
+      fetch("/api/health", ctrl ? { signal: ctrl.signal } : {})
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (d) {
+          if (timer) window.clearTimeout(timer);
+          edgeLabel.textContent = "EDGE: CF " + (d.colo || "GLOBAL") + " · " + (d.tls || "TLSv1.3");
+          edgeLabel.setAttribute("data-edge", "cloudflare");
+          logTrace("EDGE_OK", "Cloudflare colo=" + (d.colo || "EDGE") + " http=" + (d.http || "H2"));
+        })
+        .catch(function () {
+          if (timer) window.clearTimeout(timer);
+          edgeLabel.textContent = "ORIGIN: CF PAGES · STATIC";
+        });
+    } else if (host === "oktafianbp.github.io") {
+      edgeLabel.textContent = "ORIGIN: GITHUB PAGES · STATIC";
+    } else {
+      edgeLabel.textContent = "ORIGIN: LOCAL PREVIEW · v9.0";
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. Dual-Mode Visitor Switch (Overview | Recruiter 10s | Engineer Spec + ?mode=hr)
+  // ---------------------------------------------------------------------------
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-visitor-mode]"));
+  var hrSummaryBand = byId("recruiter-brief-strip");
+
+  function applyVisitorMode(mode, announceChange) {
+    var valid = (mode === "hr" || mode === "eng") ? mode : "overview";
+    transitionDom(function () {
+      document.documentElement.setAttribute("data-visitor-mode", valid);
+      modeBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-visitor-mode") === valid ? "true" : "false");
+      });
+      if (hrSummaryBand) hrSummaryBand.hidden = (valid !== "hr");
+    });
+    logTrace("VIEW_MODE", "mode=" + valid);
+    if (announceChange) {
+      var labels = { overview: "Balanced overview mode.", hr: "Recruiter 10-second executive brief active.", eng: "Principal engineer specification mode active." };
+      toast(labels[valid]);
+    }
+  }
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      applyVisitorMode(b.getAttribute("data-visitor-mode") || "overview", true);
+    });
+  });
+  try {
+    var qMode = (new URLSearchParams(window.location.search).get("mode") || "").toLowerCase();
+    if (qMode === "hr") applyVisitorMode("hr", false);
+    else if (qMode === "eng" || qMode === "engineer") applyVisitorMode("eng", false);
+  } catch (_e) {}
+
+  // ---------------------------------------------------------------------------
+  // 5. Hero Live OT-IT Sequence Bus (anime.js v4 lazy packet choreography + E-STOP)
+  // ---------------------------------------------------------------------------
+  var busSvg = byId("hero-bus-svg");
+  var busStateEl = byId("hero-bus-state");
+  var busModeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-bus-mode]"));
+  var busPauseBtn = byId("hero-bus-pause");
+  var busMode = "auto";
+  var busPaused = prefersReduced();
+  var animePulses = [];
+
+  function setBusMode(mode) {
+    busMode = mode;
+    if (busSvg) busSvg.setAttribute("data-bus-state", mode);
+    busModeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-bus-mode") === mode ? "true" : "false");
+    });
+    if (busStateEl) {
+      if (mode === "auto") busStateEl.textContent = "AUTO RUN · %Q0.0=1 · 25.64 A · < 10 ms";
+      else if (mode === "fault") busStateEl.textContent = "FAULT 31.5 A · TRIP LATCH · K1 OPEN";
+      else busStateEl.textContent = "E-STOP NC (%I0.1=0) · ALL COILS DROPPED";
+    }
+    animePulses.forEach(function (inst) {
+      if (!inst) return;
+      if (mode === "estop" || busPaused) { if (typeof inst.pause === "function") inst.pause(); }
+      else { if (typeof inst.play === "function") inst.play(); }
+    });
+    logTrace("HERO_BUS", "state=" + mode.toUpperCase());
+  }
+
+  busModeBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setBusMode(b.getAttribute("data-bus-mode") || "auto"); });
+  });
+
+  if (busPauseBtn) {
+    busPauseBtn.setAttribute("aria-pressed", busPaused ? "true" : "false");
+    busPauseBtn.textContent = busPaused ? "Resume" : "Pause";
+    busPauseBtn.addEventListener("click", function () {
+      busPaused = !busPaused;
+      document.documentElement.classList.toggle("bus-paused", busPaused);
+      busPauseBtn.setAttribute("aria-pressed", busPaused ? "true" : "false");
+      busPauseBtn.textContent = busPaused ? "Resume" : "Pause";
+      animePulses.forEach(function (inst) {
+        if (!inst) return;
+        if (busPaused || busMode === "estop") { if (typeof inst.pause === "function") inst.pause(); }
+        else { if (typeof inst.play === "function") inst.play(); }
+      });
+      logTrace("HERO_BUS", busPaused ? "PAUSED" : "RESUMED");
+    });
+  }
+
+  if (busSvg && !prefersReduced()) {
+    loadScript("scripts/vendor/anime.iife.min.js").then(function () {
+      var api = window.anime;
+      if (!api || typeof api.animate !== "function") return;
+      var pkts = [
+        { id: "#pkt-01", x1: 112, x2: 186, delay: 0 },
+        { id: "#pkt-02", x1: 288, x2: 362, delay: 380 },
+        { id: "#pkt-03", x1: 464, x2: 538, delay: 760 },
+      ];
+      pkts.forEach(function (cfg) {
+        var node = busSvg.querySelector(cfg.id);
+        if (!node) return;
+        var a = api.animate(node, {
+          cx: [cfg.x1, cfg.x2],
+          opacity: [0.2, 1, 0.2],
+          duration: 1450,
+          delay: cfg.delay,
+          loop: true,
+          ease: "inOutQuad",
+        });
+        if (busPaused || busMode === "estop") a.pause();
+        animePulses.push(a);
+      });
+    }).catch(function () {});
+  }
+
+  // ---------------------------------------------------------------------------
+  // 6. Drafting Pen Highlights (rough-notation, once on viewport entry)
+  // ---------------------------------------------------------------------------
+  var roughTargets = Array.prototype.slice.call(document.querySelectorAll("[data-rough]"));
+  if (roughTargets.length && !prefersReduced() && "IntersectionObserver" in window) {
+    var roughBooted = false;
+    var roughIo = new IntersectionObserver(function (entries) {
+      if (roughBooted) return;
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      roughBooted = true;
+      roughIo.disconnect();
+      loadScript("scripts/vendor/rough-notation.iife.js").then(function () {
+        var rn = window.RoughNotation;
+        if (!rn || typeof rn.annotate !== "function") return;
+        var isDark = document.documentElement.dataset.theme === "dark";
+        var stroke = isDark ? "#34D399" : "#0B5D4E";
+        roughTargets.forEach(function (el, idx) {
+          var kind = el.getAttribute("data-rough") || "underline";
+          var ann = rn.annotate(el, {
+            type: kind,
+            color: stroke,
+            strokeWidth: 1.8,
+            padding: 2,
+            iterations: 1,
+            animationDuration: 520,
+          });
+          window.setTimeout(function () { ann.show(); }, idx * 140);
+        });
+      }).catch(function () {});
+    }, { threshold: 0.25 });
+    roughIo.observe(roughTargets[0]);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 7. Playable Drawflow Purdue L0-L4 Sandbox (lazy-loaded + WCAG 2.5.7 buttons)
+  // ---------------------------------------------------------------------------
+  var dfMount = byId("drawflow-canvas");
+  var dfInspector = byId("drawflow-inspector");
+  var dfEditor = null;
+  var DF_META = {
+    1: { code: "L0 · FIELD PROCESS", title: "20 kV Grid, CTs, PT100 & Sensors", proto: "Analog 4-20 mA / PT100 3-Wire / 300:5 A CT", std: "IEC 60947-4-1, IEC 60751, PUIL 2020", proof: "347 PT PLN PDKB jobs (18,143.2 kWh saved) + 600 Wp LiFePO4 Solar PV", href: "projects/pln-20kv-pdkb-solar/" },
+    2: { code: "L1 · BASIC CONTROL", title: "Siemens S7-1200 & ESP32 Core 1", proto: "IEC 61131-3 LAD/FBD/SCL · 500 ms FreeRTOS Loop", std: "IEC 61131-3, Hardwired NC E-Stop (%I0.1)", proof: "10 PLC modules + 7.0 s DOL debounce + Fuji SC-N2 contactor latch", href: "projects/s7-1200-plc-edge-iiot/" },
+    3: { code: "L2 · AREA SUPERVISORY", title: "Modbus RS-485, Web SCADA & MQTT", proto: "EIA/TIA-485-A (FC 0x03) · WebSocket · Sparkplug B", std: "ANSI/ISA-101 (IEC 63303), ISA-18.2", proof: "< 10 ms Core 0 Web SCADA HMI + SIM7000E 4G LTE / NB-IoT uplink", href: "projects/motor-scada/" },
+    4: { code: "L3 · ENTERPRISE / MES", title: "6-Division Cost API & SHA-256 Chain", proto: "REST OpenAPI 3.1 · SSE · ETag · InnoDB", std: "OWASP Top 10:2025, ASVS 5.0, ISO 37001", proof: "394 tests (>6,255 assertions), -85% ETag cut [DUMMY EXAMPLE]", href: "projects/enterprise-cost-governance/" },
+    5: { code: "L4 · CLOUD & AI ANALYTICS", title: "9 Colab Pro Labs + Cloudflare Edge", proto: "Python NumPy/SciPy/pandapower · Pyodide WASM · Workers", std: "ISO 24495-1, JSON Resume v1.0, CycloneDX 1.6", proof: "9 zero-login reports + 2 live WASM labs + /api/edge-telemetry", href: "labs/" },
+  };
+
+  function renderDfInspect(id) {
+    var m = DF_META[id] || DF_META[2];
+    if (!dfInspector) return;
+    dfInspector.innerHTML = "";
+    var k = document.createElement("span"); k.className = "item-kicker"; k.textContent = m.code;
+    var h = document.createElement("h4"); h.textContent = m.title;
+    var p1 = document.createElement("p"); p1.innerHTML = "<strong>Protocol / Signal:</strong> "; p1.appendChild(document.createTextNode(m.proto));
+    var p2 = document.createElement("p"); p2.innerHTML = "<strong>Standards:</strong> "; p2.appendChild(document.createTextNode(m.std));
+    var p3 = document.createElement("p"); p3.innerHTML = "<strong>Verified Proof:</strong> "; p3.appendChild(document.createTextNode(m.proof));
+    var a = document.createElement("a"); a.className = "text-link"; a.href = ROOT + m.href; a.textContent = "Inspect Full Evidence ->";
+    dfInspector.appendChild(k); dfInspector.appendChild(h); dfInspector.appendChild(p1); dfInspector.appendChild(p2); dfInspector.appendChild(p3); dfInspector.appendChild(a);
+    Array.prototype.slice.call(document.querySelectorAll("[data-df-select]")).forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-df-select")) === Number(id) ? "true" : "false");
+    });
+    logTrace("PURDUE_NODE", m.code + " -> " + m.title);
+  }
+
+  function initDrawflow() {
+    if (!dfMount || dfEditor) return;
+    Promise.all([
+      loadStyle("scripts/vendor/drawflow.min.css"),
+      loadScript("scripts/vendor/drawflow.min.js"),
+    ]).then(function () {
+      if (typeof window.Drawflow !== "function") return;
+      dfMount.innerHTML = "";
+      var ed = new window.Drawflow(dfMount);
+      ed.reroute = true;
+      ed.zoom_min = 0.55;
+      ed.zoom_max = 1.4;
+      ed.editor_mode = "edit";
+      ed.start();
+      var box = function (tag, name, sub) {
+        return '<div class="df-card"><span class="df-tag">' + tag + '</span><strong>' + name + '</strong><small>' + sub + '</small></div>';
+      };
+      ed.addNode("l0", 0, 1, 24, 96, "df-node-ot", {}, box("L0 · FIELD", "20 kV / Sensors", "CT · PT100 · PV"));
+      ed.addNode("l1", 1, 1, 224, 34, "df-node-ot", {}, box("L1 · CONTROL", "S7-1200 & ESP32", "LAD/SCL · FreeRTOS"));
+      ed.addNode("l2", 1, 1, 224, 170, "df-node-iiot", {}, box("L2 · SCADA", "Modbus & MQTT", "< 10 ms · LTE"));
+      ed.addNode("l3", 1, 1, 444, 96, "df-node-it", {}, box("L3 · ENTERPRISE", "Laravel 11 API", "SHA-256 · 394 tests"));
+      ed.addNode("l4", 1, 0, 646, 96, "df-node-cloud", {}, box("L4 · CLOUD/AI", "Colab + CF Edge", "9 Labs · 2 WASM"));
+      ed.addConnection(1, 2, "output_1", "input_1");
+      ed.addConnection(1, 3, "output_1", "input_1");
+      ed.addConnection(2, 3, "output_1", "input_1");
+      ed.addConnection(3, 4, "output_1", "input_1");
+      ed.addConnection(4, 5, "output_1", "input_1");
+      if (window.innerWidth < 760) {
+        ed.zoom = 0.62;
+        ed.zoom_refresh();
+      }
+      ed.on("nodeSelected", function (id) { renderDfInspect(Number(id)); });
+      dfEditor = ed;
+      logTrace("DRAWFLOW_OK", "5 OT-IT Purdue nodes mounted");
+    }).catch(function () {});
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-df-select]")).forEach(function (b) {
+    b.addEventListener("click", function () { renderDfInspect(Number(b.getAttribute("data-df-select"))); });
+  });
+  var dfZoomIn = byId("df-zoom-in");
+  var dfZoomOut = byId("df-zoom-out");
+  var dfZoomReset = byId("df-zoom-reset");
+  if (dfZoomIn) dfZoomIn.addEventListener("click", function () { if (dfEditor) dfEditor.zoom_in(); });
+  if (dfZoomOut) dfZoomOut.addEventListener("click", function () { if (dfEditor) dfEditor.zoom_out(); });
+  if (dfZoomReset) dfZoomReset.addEventListener("click", function () { if (dfEditor) dfEditor.zoom_reset(); });
+
+  var dfToggleBtn = byId("purdue-view-sandbox");
+  var dfCardsBtn = byId("purdue-view-cards");
+  var dfWrap = byId("purdue-sandbox-wrap");
+  var dfCardsGrid = byId("purdue-cards-grid");
+
+  if (dfToggleBtn && dfCardsBtn && dfWrap && dfCardsGrid) {
+    dfToggleBtn.addEventListener("click", function () {
+      dfWrap.hidden = false;
+      dfCardsGrid.hidden = true;
+      dfToggleBtn.setAttribute("aria-selected", "true");
+      dfCardsBtn.setAttribute("aria-selected", "false");
+      initDrawflow();
+    });
+    dfCardsBtn.addEventListener("click", function () {
+      dfWrap.hidden = true;
+      dfCardsGrid.hidden = false;
+      dfCardsBtn.setAttribute("aria-selected", "true");
+      dfToggleBtn.setAttribute("aria-selected", "false");
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8. 2-Tier All-Skills & Specialization Matrix (Table | Purdue + Filter + Search)
+  // ---------------------------------------------------------------------------
+  var skillViewBtns = Array.prototype.slice.call(document.querySelectorAll("[data-skill-view]"));
+  var skillTableWrap = byId("skill-view-table");
+  var skillLayerWrap = byId("skill-view-layers");
+  var skillCatBtns = Array.prototype.slice.call(document.querySelectorAll("[data-skill-cat]"));
+  var skillSearch = byId("skill-search-input");
+  var skillCountEl = byId("skill-match-count");
+  var activeSkillCat = "all";
+
+  skillViewBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-skill-view");
+      skillViewBtns.forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      if (skillTableWrap) skillTableWrap.hidden = (v !== "table");
+      if (skillLayerWrap) skillLayerWrap.hidden = (v !== "layers");
+      logTrace("SKILL_VIEW", v);
+    });
+  });
+
+  function filterSkills() {
+    var q = skillSearch ? skillSearch.value.trim().toLowerCase() : "";
+    var rows = Array.prototype.slice.call(document.querySelectorAll("[data-skill-domain-cat]"));
+    var chipMatches = 0;
+    rows.forEach(function (row) {
+      var rCat = row.getAttribute("data-skill-domain-cat") || "";
+      var catOk = activeSkillCat === "all" || rCat === activeSkillCat;
+      var chips = Array.prototype.slice.call(row.querySelectorAll(".skill-chip"));
+      var anyChip = false;
+      chips.forEach(function (ch) {
+        var txt = (ch.textContent || "").toLowerCase();
+        var hit = catOk && (!q || txt.indexOf(q) !== -1);
+        ch.classList.toggle("skill-chip-dim", !hit && q.length > 0);
+        if (hit) { anyChip = true; chipMatches += 1; }
+      });
+      row.hidden = !catOk || (q.length > 0 && !anyChip);
+    });
+    if (skillCountEl) {
+      skillCountEl.textContent = (q || activeSkillCat !== "all")
+        ? Math.ceil(chipMatches / 2) + " verified skills matched"
+        : "100% verified skills · linked to shipped project & lab evidence";
+    }
+  }
+  skillCatBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      activeSkillCat = b.getAttribute("data-skill-cat") || "all";
+      skillCatBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      filterSkills();
+    });
+  });
+  if (skillSearch) skillSearch.addEventListener("input", filterSkills);
+
+  // ---------------------------------------------------------------------------
+  // 9. Monochrome WebGL Dot-Globe (cobe 5 KB, lazy-loaded via IntersectionObserver)
+  // ---------------------------------------------------------------------------
+  var globeCanvas = byId("relocation-globe-canvas");
+  var globeMeta = byId("globe-active-meta");
+  var globeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-globe-lat]"));
+  var globeFocusPhi = (111.5239 - 90) * Math.PI / 180;
+  var globeFocusTheta = -7.6298 * Math.PI / 180;
+  var globeInstance = null;
+  var globeInView = false;
+
+  function selectGlobePin(btn) {
+    var lat = parseFloat(btn.getAttribute("data-globe-lat") || "-7.63");
+    var lng = parseFloat(btn.getAttribute("data-globe-lng") || "111.52");
+    globeFocusPhi = Math.PI - ((lng * Math.PI) / 180 - Math.PI / 2);
+    globeFocusTheta = (lat * Math.PI) / 180;
+    globeBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === btn ? "true" : "false"); });
+    if (globeMeta) {
+      globeMeta.textContent = (btn.getAttribute("data-globe-label") || "") + " - " + (btn.getAttribute("data-globe-role") || "");
+    }
+    logTrace("GLOBE_FOCUS", btn.getAttribute("data-globe-label") || "");
+  }
+  globeBtns.forEach(function (b) { b.addEventListener("click", function () { selectGlobePin(b); }); });
+
+  function mountCobeGlobe() {
+    if (!globeCanvas || globeInstance) return;
+    // Detect WebGL gently before instantiating so headless browsers without GPU never throw
+    var testGl = null;
+    try {
+      testGl = globeCanvas.getContext("webgl") || globeCanvas.getContext("experimental-webgl");
+    } catch (_e) {}
+    if (!testGl) {
+      globeCanvas.setAttribute("data-fallback", "true");
+      return;
+    }
+    var url = new URL(ROOT + "scripts/vendor/cobe.esm.js", window.location.href).href;
+    import(url).then(function (mod) {
+      var createGlobe = mod && mod.default;
+      if (typeof createGlobe !== "function") return;
+      var currentPhi = globeFocusPhi;
+      var currentTheta = globeFocusTheta;
+      var isDark = document.documentElement.dataset.theme === "dark";
+      var markers = globeBtns.map(function (b) {
+        return {
+          location: [parseFloat(b.getAttribute("data-globe-lat") || "0"), parseFloat(b.getAttribute("data-globe-lng") || "0")],
+          size: parseFloat(b.getAttribute("data-globe-size") || "0.06"),
+        };
+      });
+      var sz = Math.min(340, globeCanvas.parentElement ? globeCanvas.parentElement.clientWidth || 300 : 300);
+      globeInstance = createGlobe(globeCanvas, {
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        width: sz * 2,
+        height: sz * 2,
+        phi: currentPhi,
+        theta: currentTheta,
+        dark: isDark ? 1 : 0,
+        diffuse: 1.2,
+        mapSamples: 9000,
+        mapBrightness: isDark ? 5.2 : 6.0,
+        baseColor: isDark ? [0.14, 0.18, 0.22] : [0.94, 0.94, 0.92],
+        markerColor: isDark ? [0.20, 0.83, 0.60] : [0.04, 0.36, 0.31],
+        glowColor: isDark ? [0.09, 0.12, 0.15] : [0.89, 0.90, 0.88],
+        markers: markers,
+        onRender: function (state) {
+          if (!globeInView || document.visibilityState === "hidden") return;
+          if (!prefersReduced() && !document.documentElement.classList.contains("motion-paused")) {
+            globeFocusPhi += 0.0022;
+          }
+          currentPhi += (globeFocusPhi - currentPhi) * 0.08;
+          currentTheta += (globeFocusTheta - currentTheta) * 0.08;
+          state.phi = currentPhi;
+          state.theta = currentTheta;
+        },
+      });
+      logTrace("COBE_OK", "WebGL dot-globe ready (" + markers.length + " pins)");
+    }).catch(function () {});
+  }
+
+  if (globeCanvas && "IntersectionObserver" in window) {
+    var gIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        globeInView = entry.isIntersecting;
+        if (entry.isIntersecting) mountCobeGlobe();
+      });
+    }, { rootMargin: "160px" });
+    gIo.observe(globeCanvas);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 10. 60-Second Guided Recruiter Tour (driver.js, strictly opt-in on click)
+  // ---------------------------------------------------------------------------
+  var tourBtn = byId("start-tour-btn");
+  if (tourBtn) {
+    tourBtn.addEventListener("click", function () {
+      Promise.all([
+        loadStyle("scripts/vendor/driver.css"),
+        loadScript("scripts/vendor/driver.js.iife.js"),
+      ]).then(function () {
+        var drv = window.driver && window.driver.js && window.driver.js.driver;
+        if (typeof drv !== "function") {
+          toast("Tour ready: scroll through KPIs, Purdue L0-L4, Workbench, 9 Labs, and Dossier.");
+          return;
+        }
+        var instance = drv({
+          showProgress: true,
+          animate: !prefersReduced(),
+          popoverClass: "obp-driver-popover",
+          steps: [
+            { element: "#top", popover: { title: "1 / 5 · Live OT-IT Positioning", description: "Test the interactive AUTO / FAULT / E-STOP signal bus or switch Overview, Recruiter 10s, and Engineer Spec modes." } },
+            { element: "#purdue-section", popover: { title: "2 / 5 · Playable Purdue L0-L4", description: "Switch to Interactive Node Sandbox (Drawflow) to inspect exact protocols, standards, and field proof across L0 to L4." } },
+            { element: "#skills-matrix", popover: { title: "3 / 5 · Complete Verified Skills", description: "Browse 4 core Automation pillars plus 100% of verified skills linked directly to shipped evidence (zero fake % bars)." } },
+            { element: "#simulators", popover: { title: "4 / 5 · Live SCADA Workbench & 9 Colab Labs", description: "Run 5 client-side deterministic twins (uPlot 60fps) and 9 zero-login computational reports (incl. 2 live Pyodide WASM labs)." } },
+            { element: "#dossier", popover: { title: "5 / 5 · 1-Click ATS CVs & Contact Hub", description: "Download role-tailored 2-page PDFs or open the Inquiry Builder for Gmail Compose, LinkedIn InMail, and .ics calendar invites." } },
+          ],
+        });
+        logTrace("TOUR_START", "driver.js 5-step guided tour");
+        instance.drive();
+      }).catch(function () {});
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 11. Multi-Channel Inquiry & Interview Packet Modal (Gmail + mailto + .ics + InMail)
+  // ---------------------------------------------------------------------------
+  var contactDialog = byId("contact-dialog");
+  var contactClose = byId("contact-close");
+  var contactTrack = byId("contact-track");
+  var contactCompany = byId("contact-company");
+  var contactNote = byId("contact-note");
+  var contactGmailBtn = byId("contact-open-gmail");
+  var contactMailtoBtn = byId("contact-open-mailto");
+  var contactCopyEmail = byId("contact-copy-email");
+  var contactCopyInmail = byId("contact-copy-inmail");
+  var contactIcsBtn = byId("contact-dl-ics");
+  var contactPdfBtn = byId("contact-open-pdf");
+  var lastContactFocus = null;
+
+  var TRACK_INFO = {
+    hybrid: { label: "OT-IT Systems Engineer (Master Hybrid)", pdf: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" },
+    power: { label: "Electrical, Power Protection & PLC/SCADA (Track A)", pdf: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" },
+    systems: { label: "IIoT, Embedded & Enterprise Software (Track B)", pdf: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing" },
+    risk: { label: "Technology Risk, OT Governance & Advisory", pdf: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" },
+  };
+
+  function buildOutreachCopy() {
+    var tk = (contactTrack && contactTrack.value) || "hybrid";
+    var info = TRACK_INFO[tk] || TRACK_INFO.hybrid;
+    var comp = (contactCompany && contactCompany.value.trim()) || "our engineering team";
+    var extra = (contactNote && contactNote.value.trim()) || "";
+    var subject = "Interview Invitation: " + info.label + " - " + comp;
+    var body =
+      "Hello Oktafian,\n\n" +
+      "We reviewed your engineering portfolio (oktafianbp.github.io) and would like to discuss a " + info.label + " opportunity with " + comp + ".\n" +
+      (extra ? "\nNotes: " + extra + "\n" : "") +
+      "\nPlease share your available time slots (WIB / UTC+7) for an introductory call.\n\nBest regards,\n" + comp;
+    return { tk: tk, info: info, subject: subject, body: body };
+  }
+
+  function syncContactLinks() {
+    var c = buildOutreachCopy();
+    if (contactGmailBtn) {
+      contactGmailBtn.href =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent("ooktafian77@gmail.com") +
+        "&su=" + encodeURIComponent(c.subject) +
+        "&body=" + encodeURIComponent(c.body);
+    }
+    if (contactMailtoBtn) {
+      contactMailtoBtn.href =
+        "mailto:ooktafian77@gmail.com?subject=" + encodeURIComponent(c.subject) +
+        "&body=" + encodeURIComponent(c.body);
+    }
+    if (contactPdfBtn) contactPdfBtn.href = c.info.pdf;
+  }
+
+  function openContactModal(track) {
+    if (!contactDialog) return;
+    lastContactFocus = document.activeElement;
+    if (track && contactTrack && TRACK_INFO[track]) contactTrack.value = track;
+    syncContactLinks();
+    if (typeof contactDialog.showModal === "function" && !contactDialog.open) contactDialog.showModal();
+    if (contactTrack) contactTrack.focus();
+    logTrace("CONTACT_OPEN", "track=" + ((contactTrack && contactTrack.value) || "hybrid"));
+  }
+
+  function closeContactModal() {
+    if (!contactDialog) return;
+    if (typeof contactDialog.close === "function" && contactDialog.open) contactDialog.close();
+    if (lastContactFocus && typeof lastContactFocus.focus === "function") lastContactFocus.focus();
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-open-contact]")).forEach(function (b) {
+    b.addEventListener("click", function () { openContactModal(b.getAttribute("data-open-contact") || "hybrid"); });
+  });
+  if (contactClose) contactClose.addEventListener("click", closeContactModal);
+  if (contactDialog) {
+    contactDialog.addEventListener("click", function (e) { if (e.target === contactDialog) closeContactModal(); });
+    contactDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeContactModal(); });
+  }
+  [contactTrack, contactCompany, contactNote].forEach(function (el) {
+    if (el) el.addEventListener("input", syncContactLinks);
+    if (el) el.addEventListener("change", syncContactLinks);
+  });
+
+  function copyStr(txt, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast(msg); }).catch(function () { toast(msg); });
+    } else {
+      toast(msg);
+    }
+  }
+
+  if (contactCopyEmail) {
+    contactCopyEmail.addEventListener("click", function () {
+      copyStr("ooktafian77@gmail.com", "Copied ooktafian77@gmail.com to clipboard.");
+      logTrace("COPY_EMAIL", "ooktafian77@gmail.com");
+    });
+  }
+  if (contactCopyInmail) {
+    contactCopyInmail.addEventListener("click", function () {
+      var c = buildOutreachCopy();
+      copyStr(c.body, "Copied LinkedIn InMail / WhatsApp message draft.");
+      logTrace("COPY_INMAIL", "track=" + c.tk);
+    });
+  }
+  if (contactIcsBtn) {
+    contactIcsBtn.addEventListener("click", function () {
+      var c = buildOutreachCopy();
+      var dt = new Date(Date.now() + 2 * 24 * 3600 * 1000);
+      dt.setUTCHours(3, 0, 0, 0); // 10:00 WIB
+      var fmtStamp = function (d) { return d.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z"; };
+      var start = fmtStamp(dt);
+      var end = fmtStamp(new Date(dt.getTime() + 45 * 60 * 1000));
+      var now = fmtStamp(new Date());
+      var safeSubj = c.subject.replace(/[\r\n]+/g, " ").replace(/([,;\\])/g, "\\$1");
+      var ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Oktafian Bayu Prakosa//Portfolio v9.0//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        "UID:obp-" + start + "-" + c.tk + "@oktafianbp.github.io",
+        "DTSTAMP:" + now,
+        "DTSTART:" + start,
+        "DTEND:" + end,
+        "SUMMARY:" + safeSubj,
+        "DESCRIPTION:Candidate: Oktafian Bayu Prakosa\\, S.T. (ooktafian77@gmail.com)\\nPortfolio: https://oktafianbp.github.io/\\nJSON Resume: https://oktafianbp.github.io/resume.json",
+        "LOCATION:Online Video Call",
+        "STATUS:TENTATIVE",
+        "END:VEVENT",
+        "END:VCALENDAR",
+        "",
+      ].join("\r\n");
+      var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "interview-oktafian-" + c.tk + ".ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast("Downloaded RFC 5545 interview invite (.ics).");
+      logTrace("ICS_EXPORT", "interview-oktafian-" + c.tk + ".ics");
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 12. Tier-1 Parameter Sweep Interpolation Slider on /labs/*/
+  // ---------------------------------------------------------------------------
+  var sweepDataEl = byId("lab-sweep-data");
+  var sweepRange = byId("lab-sweep-range");
+  if (sweepDataEl && sweepRange) {
+    try {
+      var sweep = JSON.parse(sweepDataEl.textContent || "{}");
+      var pts = Array.isArray(sweep.points) ? sweep.points : [];
+      var valOut = byId("lab-sweep-val");
+      var k1Out = byId("lab-sweep-k1");
+      var k2Out = byId("lab-sweep-k2");
+      var noteOut = byId("lab-sweep-note");
+      var stepDec = byId("lab-sweep-dec");
+      var stepInc = byId("lab-sweep-inc");
+
+      function updateSweep() {
+        var v = parseFloat(sweepRange.value);
+        if (valOut) valOut.textContent = v + " " + (sweep.unit || "");
+        var best = pts[0];
+        var bestDist = Infinity;
+        pts.forEach(function (pt) {
+          var d = Math.abs(pt.p - v);
+          if (d < bestDist) { bestDist = d; best = pt; }
+        });
+        if (best) {
+          if (k1Out) k1Out.textContent = best.k1;
+          if (k2Out) k2Out.textContent = best.k2;
+          if (noteOut) noteOut.textContent = best.note;
+        }
+      }
+      sweepRange.addEventListener("input", updateSweep);
+      if (stepDec) stepDec.addEventListener("click", function () { sweepRange.stepDown(); updateSweep(); });
+      if (stepInc) stepInc.addEventListener("click", function () { sweepRange.stepUp(); updateSweep(); });
+      updateSweep();
+    } catch (_e) {}
+  }
+
+  // ---------------------------------------------------------------------------
+  // 13. Global Keyboard Shortcuts ('G' = CAD Grid, 'S' = SCADA Trace)
+  // ---------------------------------------------------------------------------
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = ((document.activeElement && document.activeElement.tagName) || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    var anyModal = document.querySelector("dialog[open]");
+    if (anyModal) return;
+    var k = (e.key || "").toLowerCase();
+    if (k === "g") {
+      e.preventDefault();
+      toggleBlueprintGrid();
+    } else if (k === "s" && traceDrawer) {
+      e.preventDefault();
+      setTraceOpen(traceDrawer.hidden);
+    }
+  });
+})();

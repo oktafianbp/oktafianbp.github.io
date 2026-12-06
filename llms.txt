@@ -1,43 +1,27 @@
-# Oktafian Bayu Prakosa, S.T. - Engineering Workspace & Portfolio
+# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer (v9.0)
 
-> Machine-readable career summary (llmstxt.org format) for automated engineering recruiters, technical screening tools, and citation assistants. Strictly factual and clean-room verified.
+> Canonical Web: https://oktafianbp.github.io/
+> Cloudflare Edge Mirror: https://oktafianbp-portfolio.pages.dev/ (live /api/health, /api/edge-telemetry, /api/badge.svg, /api/interview-ics)
+> JSON Resume v1.0.0: https://oktafianbp.github.io/resume.json
+> Full Dossier Markdown: https://oktafianbp.github.io/llms-full.txt
+> Email: ooktafian77@gmail.com | Location: Madiun & Yogyakarta, Indonesia | Status: Immediately Available, Open to Global Relocation
 
-- Name: Oktafian Bayu Prakosa, S.T.
-- Location: Madiun, East Java, Indonesia (open to relocation and remote APAC/Global roles)
-- Email: mailto:ooktafian77@gmail.com
-- Education: Bachelor of Engineering (S.T.) in Electrical Engineering, Universitas Islam Indonesia (BAN-PT Unggul & IABEE, Full Signatory of the Washington Accord; GPA 3.20/4.00; 144 SKS; Graduated Oct 2025)
-- Language Credential: Official ETS TOEFL ITP Level 1 Score 590 (Silver Certificate, Overall CEFR B2, Listening 63/68 C1 section sub-score, Cert. No. 1507638)
-- Networking Credential: UKK Industry Competency Certificate in Network Technician & MikroTik Routing (No. SRK/479)
+## Verified Academic & English Credentials
+- B.Eng. (S.T.) Electrical Engineering, Universitas Islam Indonesia (BAN-PT Unggul & IABEE Accredited, Full Signatory of the IEA Washington Accord, GPA 3.20 / 4.00). Individual course letter grades omitted by policy.
+- ETS TOEFL ITP Level 1: 590 (Silver, Cert. No. 1507638, 07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
+- Peer-Reviewed Publication: JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297 (600 Wp Solar PV, 87.6% CAPEX cut).
 
-## Canonical Links & Role Tracks
-
-- Web Portfolio (Master): https://oktafianbp.github.io/
+## Primary MPA Routes (15 HTML Pages + 2 Pyodide WASM Labs)
 - Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
-- Zero-Login Engineering Reports (Colab Pro): https://oktafianbp.github.io/labs/
-- Track A Lens (Power, 20 kV Grid, PLC/SCADA): https://oktafianbp.github.io/?track=power
-- Track B Lens (IIoT, Embedded, Fullstack Software): https://oktafianbp.github.io/?track=systems
-- Apply Studio Offline PWA (21+ ATS Radar): https://oktafianbp.github.io/cover-letter-studio/
-- GitHub Canonical Profile: https://github.com/oktafianbp
-- GitLab Profile: https://gitlab.com/oktafianbp
-- Notion Long-Form Portfolio: https://bit.ly/oktafianbp-portfolio
-- LinkedIn: https://www.linkedin.com/in/oktafianbp
-- Privacy-Safe ETS TOEFL Silver Certificate (PDF): https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf
+- Engineering Simulation Labs (9 Public + 2 WASM): https://oktafianbp.github.io/labs/
+- Apply Studio Offline PWA: https://oktafianbp.github.io/cover-letter-studio/
+- Public Notion Portfolio: https://bit.ly/oktafianbp-portfolio
+- GitHub (Canonical): https://github.com/oktafianbp | GitLab (Mirror): https://gitlab.com/oktafianbp | LinkedIn: https://www.linkedin.com/in/oktafianbp
 
-## Verified Public Engineering Works (Clean-Room Summary)
+## 2-Page ATS PDF Downloads (Google Drive)
+- Master Hybrid CV: https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing
+- Track A (Electrical, Power & PLC): https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing
+- Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
+- 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-- 01 Motor Protection & Dual-Core Web SCADA (15 kW 3-phase compressor, Inom 25.64 A, overcurrent trip >= 29.49 A, 7.0 s DOL inrush ride-through, Schneider PM2230 RS-485 Modbus RTU, PT100 + MAX31865, EL817 5 kV opto-isolation, NVS fault latch): https://github.com/oktafianbp/industrial-3phase-motor-protection-scada
-- 02 PT PLN (Persero) 20 kV Distribution & PDKB Live-Line Reliability Study (UP3 Surakarta / ULP Kartasura, 347 PDKB interventions, 908,834 customers, >55% SAIDI reduction, 68% SAIFI reduction, 18,143.197 kWh and Rp 20,566,420.53 preserved): https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
-- 03 Siemens SIMATIC S7-1200 PLC & Beckhoff TwinCAT 3 Suite (IEC 61131-3 LAD/FBD/SCL, conveyor/filling mutual-exclusion interlocks, hardwired NC E-Stop): https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite
-- 04 Multi-Division Cost Governance Clean-Room Reference [DUMMY EXAMPLE FIGURES ONLY] (Laravel 11, PHP 8.3, MySQL 8.0, ISO 37001 Segregation of Duties across 22 personas, SHA-256 append-only audit chain, HTTP 304 ETag -85% payload, 394 tests / >6,255 assertions): https://github.com/oktafianbp/enterprise-manufacturing-cost-governance
-- 05 600W Off-Grid Solar PV Public Street Lighting (Gunung Kidul, 87.6% CAPEX cut vs grid wiring, published May 2026 in JUPAMU, DOI: 10.66031/jupamu.v1i3.297): https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
-- 06 Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry & On-Device Naive Bayes (UII Bachelor Thesis, 93.34% soil moisture/fertility classification accuracy across n=50, SIM7000E): https://github.com/oktafianbp/solar-iot-paddy-field-telemetry
-- 07 Autonomous ESP32 Forest Fire Early Warning (IR flame, MQ-135, DHT11 3-stage escalation state machine): https://github.com/oktafianbp/esp32-forest-fire-early-warning
-- 08 Hydroponic PHP/MySQL Telemetry & Dual-MCU Smart Parking (prepared SQL hardened ingest, HC-SR04 + Arduino Uno/ESP8266 UART): https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry
-- 09 Apply Studio Offline PWA (Zero-backend offline jobseeker workspace, 21+ ATS JSON radar, client-side PDF/DOCX generator, W3C DTCG themes): https://github.com/oktafianbp/cover-letter-studio
-
-## Technical Data Feeds
-
-- W3C DTCG 2025.10 Design Tokens: https://oktafianbp.github.io/data/tokens.json
-- GitHub CI Snapshot Telemetry: https://oktafianbp.github.io/data/repos_snapshot.json
-- Architecture Decision Records (MADR v4): https://oktafianbp.github.io/data/adrs.json
-- Engineering Release Atom Feed: https://oktafianbp.github.io/feed.xml
+Manifest Digest (SHA-256): a9aeb9c2514c

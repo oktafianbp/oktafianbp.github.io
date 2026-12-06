@@ -1,4 +1,6 @@
+# Content Signals Policy (search & RAG citations allowed; model training disallowed)
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://oktafianbp.github.io/sitemap.xml

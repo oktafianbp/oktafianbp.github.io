@@ -1,0 +1,46 @@
+/**
+ * Shared Cloudflare Pages Functions middleware for /api/* routes.
+ * Adds RFC 7807 error handling, security headers, X-Request-Id, and Server-Timing.
+ */
+export async function onRequest(context) {
+  const start = Date.now();
+  const reqId = crypto.randomUUID();
+  const url = new URL(context.request.url);
+
+  try {
+    const response = await context.next();
+    const out = new Response(response.body, response);
+    const dur = Math.max(0, Date.now() - start);
+    out.headers.set("X-Request-Id", reqId);
+    out.headers.set("X-Content-Type-Options", "nosniff");
+    out.headers.set("X-Frame-Options", "DENY");
+    out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    out.headers.set("Server-Timing", `edge;dur=${dur};desc="Cloudflare Pages Function"`);
+    if (!out.headers.has("Cross-Origin-Resource-Policy")) {
+      out.headers.set("Cross-Origin-Resource-Policy", "same-origin");
+    }
+    return out;
+  } catch (_err) {
+    const dur = Math.max(0, Date.now() - start);
+    return new Response(
+      JSON.stringify({
+        type: "https://oktafianbp.github.io/problems/internal-error",
+        title: "Internal Edge Error",
+        status: 500,
+        detail: "The edge function could not complete this request.",
+        instance: url.pathname,
+        request_id: reqId,
+      }),
+      {
+        status: 500,
+        headers: {
+          "Content-Type": "application/problem+json; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Request-Id": reqId,
+          "X-Content-Type-Options": "nosniff",
+          "Server-Timing": `edge;dur=${dur}`,
+        },
+      }
+    );
+  }
+}

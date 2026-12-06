@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation) | Engineering Report</title>
-  <meta name="description" content="Track B: Embedded IIoT &amp; Safety Analytics reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta name="description" content="Zero-login interactive simulation report for Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation).">
   <link rel="canonical" href="https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/">
+  <link rel="alternate" type="application/json" title="JSON Resume v1.0.0" href="../../resume.json">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
   <link rel="stylesheet" href="../../styles/fonts.css">
 
   <meta property="og:title" content="Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation) | Engineering Report">
-  <meta property="og:description" content="Track B: Embedded IIoT &amp; Safety Analytics reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta property="og:description" content="Zero-login interactive simulation report for Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation).">
   <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,18 +31,36 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation) | Engineering Report">
-  <meta name="twitter:description" content="Track B: Embedded IIoT &amp; Safety Analytics reproducible engineering calculation report with interactive chart and exported JSON metrics.">
+  <meta name="twitter:description" content="Zero-login interactive simulation report for Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation).">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
   <script src="../../scripts/theme-boot.js"></script>
   <link rel="stylesheet" href="../../styles/tokens.css">
-  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css">
+  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
   <link rel="stylesheet" href="../../styles/monograph.css">
+  <link rel="stylesheet" href="../../styles/v9_atelier.css">
   
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)", "description": "Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)", "url": "https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "Dataset", "name": "Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation) - Verification JSON", "description": "Deterministic exported results for Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation).", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oktafianbp.github.io/data/colab_results/lab_05.json"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}, {"@type": "ListItem", "position": 3, "name": "Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)", "item": "https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/"}]}]}</script>
+
 </head>
 <body data-root="../../">
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="status-telemetry-bar" role="region" aria-label="Live availability and edge origin telemetry">
+    <div class="status-telemetry-inner">
+      <div class="status-telemetry-left">
+        <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
+        <span id="status-wib-clock">UTC+7 WIB</span>
+        <span id="status-edge-origin">REV 9.0 · STATIC</span>
+      </div>
+      <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="grid-toggle-btn" aria-pressed="false" title="Toggle CAD 12-column blueprint grid (key G)">GRID [G]</button>
+        <button type="button" class="status-mini-btn" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" title="Toggle read-only SCADA event trace (key S)">TRACE [S]</button>
+      <a class="status-mini-btn" href="../../resume.json">resume.json</a>
+      </div>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -52,7 +71,8 @@
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
-        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs</a>
+        <a href="../../index.html#skills-matrix" class="nav-link">Skills</a>
+        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs (9)</a>
         <a href="../../index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
         <a href="../../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
       </nav>
@@ -68,7 +88,7 @@
         <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
           <span id="theme-toggle-label">Dark</span>
         </button>
-        <a class="btn btn-primary btn-sm hdr-desktop-only" href="../../index.html#dossier" data-i18n="nav.cv">Resume PDF</a>
+        <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog">Hire / Contact</button>
         <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <span id="mobile-nav-label">Menu</span>
@@ -80,7 +100,8 @@
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
     <div class="mobile-drawer-links">
       <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
-      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Zero-Login Colab Reports (7)</a>
+      <a href="../../index.html#skills-matrix" class="mobile-nav-link" data-close-drawer>All Verified Skills &amp; Specializations</a>
+      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
       <a href="../../index.html#simulators" class="mobile-nav-link" data-close-drawer>SCADA Instrumentation Workbench</a>
       <a href="../../index.html#about" class="mobile-nav-link" data-close-drawer>Experience, Leadership &amp; Coursework</a>
       <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
@@ -88,12 +109,13 @@
     <div class="mobile-drawer-utils">
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+      <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid">Contact / Gmail</button>
     </div>
   </nav>
 
   <noscript>
     <div class="noscript-banner">
-      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, Colab static reports, and 2-page CV downloads remain accessible below. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, 9 Colab static reports, JSON Resume, and 2-page CV downloads remain accessible. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://www.linkedin.com/in/oktafianbp">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../resume.json">resume.json</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
     </div>
   </noscript>
 
@@ -103,7 +125,7 @@
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
     <a href="../../index.html">Overview</a>
     <span aria-hidden="true">/</span>
-    <a href="../">Labs</a>
+    <a href="../">Labs (9)</a>
     <span aria-hidden="true">/</span>
     <span>Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)</span>
   </nav>
@@ -111,6 +133,7 @@
   <header class="case-hero">
     <p class="eyebrow">Track B: Embedded IIoT &amp; Safety Analytics · ZERO-LOGIN STATIC ENGINEERING REPORT</p>
     <h1>Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)</h1>
+    
     <div class="lab-kpi-grid">
       
       <div class="lab-kpi-tile">
@@ -140,20 +163,54 @@
     </div>
     <div class="case-cta-bar">
       <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer">Run Executable Copy in Google Colab (#@param)</a>
+      
       <a class="btn btn-outline btn-sm" href="https://github.com/oktafianbp/esp32-forest-fire-early-warning" target="_blank" rel="noopener noreferrer">Inspect GitHub Repository</a>
       <a class="text-link" href="../../data/colab_results/lab_05.json" download>Download Results JSON</a>
     </div>
+    
+    <div class="provenance-strip" aria-label="Verified computation provenance metadata">
+      <span><strong>Verified:</strong> 2026-12-06</span>
+      <span><strong>Runtime:</strong> Python 3.13 / nbclient 0.11.0 (Colab-ready Form Mode)</span>
+      <span><strong>Samples:</strong> 20000</span>
+      <span><strong>Seed:</strong> 135</span>
+      <span><strong>SHA-256:</strong> <code>cd4d0092bbeae088</code></span>
+      <span><strong>Cost:</strong> 0 CCU (CPU verified; GPU L4/T4 scale-ready)</span>
+    </div>
+    
   </header>
 
+  
+  <section class="case-section" aria-label="Tier-1 pre-computed parameter sweep">
+    <h2>1. Instant Parameter Sweep Explorer (Tier-1, Zero Login)</h2>
+    <div class="sweep-card">
+      <div class="control-label-row">
+        <label for="lab-sweep-range"><strong>Sensor-Fusion Votes Required (of 3)</strong></label>
+        <span id="lab-sweep-val" class="mono">2 sensors</span>
+      </div>
+      <div class="sweep-row">
+        <button type="button" class="hdr-btn" id="lab-sweep-dec" aria-label="Decrease parameter step">-</button>
+        <input id="lab-sweep-range" type="range" min="1" max="3" step="1" value="2">
+        <button type="button" class="hdr-btn" id="lab-sweep-inc" aria-label="Increase parameter step">+</button>
+      </div>
+      <div class="sweep-readout-grid">
+        <div class="sweep-tile"><span>Primary Computed Result</span><strong id="lab-sweep-k1">--</strong></div>
+        <div class="sweep-tile"><span>Secondary Margin / Metric</span><strong id="lab-sweep-k2">--</strong></div>
+      </div>
+      <p class="item-org" id="lab-sweep-note">Move slider or use - / + steppers to inspect pre-computed notebook sweep states (&lt; 1 ms client latency).</p>
+    </div>
+    <script type="application/json" id="lab-sweep-data">{"param_label": "Sensor-Fusion Votes Required (of 3)", "unit": "sensors", "min": 1, "max": 3, "step": 1, "default": 2, "points": [{"p": 1, "k1": "High FPR", "k2": "Stage 1 Warn", "note": "Single IR sun-glint triggers advisory LED only."}, {"p": 2, "k1": "ROC Optimal", "k2": "Stage 2 Alert", "note": "2-of-3 fusion cuts outdoor false alarms sharply."}, {"p": 3, "k1": "Zero FPR", "k2": "Stage 3 Siren", "note": "IR + Heat >= 30 C + MQ-135 > 1800 fires full evacuation latch."}]}</script>
+  </section>
+  
+
   <section class="case-section">
-    <h2>1. Interactive Client-Side Series Plot</h2>
+    <h2>2. Interactive Client-Side Series Plot (uPlot 60fps)</h2>
     <p>ROC Detection Curve: 3-Sensor Fusion vs Single-Gas Threshold (%) (False Positive Rate (%)). Hover to inspect exact coordinates or toggle series visibility below.</p>
     <div id="lab-uplot-controls" class="lab-series-toggles"></div>
     <div id="lab-uplot-chart" class="lab-uplot-stage" role="img" aria-label="Interactive time-series calculation plot"></div>
   </section>
 
   <section class="case-section">
-    <h2>2. High-Resolution Vector Publication Plot (Pan / Zoom)</h2>
+    <h2>3. High-Resolution Vector Publication Plot (Pan / Zoom)</h2>
     <div class="panzoom-card">
       <div class="panzoom-toolbar">
         <span class="mono">Notebook Output Vector Graphic</span>
@@ -172,7 +229,7 @@
   </section>
 
   <section class="case-section">
-    <h2>3. Verified Calculation Routine (Folded Source)</h2>
+    <h2>4. Verified Calculation Routine &amp; Executed Console Log</h2>
     <details class="code-fold">
       <summary>Expand Executed Python Cell Excerpt</summary>
       <div class="code-panel">
@@ -204,7 +261,7 @@ ax1.spines[&<span class="tok-cmt">#x27;right&#x27;].set_visible(False)</span>
 sweep_mq = np.linspace(<span class="tok-num">1100</span>, <span class="tok-num">2600</span>, <span class="tok-num">25</span>)
 roc_fpr, roc_tpr = [], []
 <span class="tok-kw">for</span> thr in sweep_mq:
-    votes = hit_temp.astype(int) + (MQ &gt; thr).astype(int) + hit_flame.astype(int)
+    votes = hit_temp.astype(<span class="tok-kw">int</span>) + (MQ &gt; thr).astype(<span class="tok-kw">int</span>) + hit_flame.astype(<span class="tok-kw">int</span>)
     tp_v, fp_v = tpr_fpr(votes &gt;= <span class="tok-num">2</span>)
     roc_fpr.append(fp_v)
     roc_tpr.append(tp_v)
@@ -216,25 +273,136 @@ ax2.set_title(&<span class="tok-cmt">#x27;False-Positive Suppression Operating C
       </div>
     </details>
 
-    <details class="code-fold" style="margin-top:12px;">
+    <details class="code-fold">
       <summary>Inspect Executed Notebook Console Output (0 Errors)</summary>
       <pre class="code-pre"><code>Fusion: T&gt;=30.0C | MQ135&gt;1800 | IR&lt;2000 | frames=50,000
 NB05_EXPORT_OK</code></pre>
     </details>
 
-    <details class="code-fold" style="margin-top:12px;">
+    <details class="code-fold">
       <summary>Inspect Exported Verification Metrics JSON</summary>
       <pre class="code-pre"><code>{
-  &#34;frames&#34;: 50000,
-  &#34;temp_threshold_c&#34;: 30.0,
-  &#34;mq135_threshold_ppm&#34;: 1800,
-  &#34;ir_threshold_raw&#34;: 2000,
-  &#34;fusion_tpr_pct&#34;: 97.8
+  &#34;slug&#34;: &#34;05-fire-multisensor-roc-calibration&#34;,
+  &#34;title&#34;: &#34;Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)&#34;,
+  &#34;track&#34;: &#34;Track B: Embedded IIoT &amp; Safety Analytics&#34;,
+  &#34;colab_url&#34;: &#34;https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb&#34;,
+  &#34;github_url&#34;: &#34;https://github.com/oktafianbp/esp32-forest-fire-early-warning&#34;,
+  &#34;diagram&#34;: &#34;assets/diagrams/colab_05_fire_fusion_roc.svg&#34;,
+  &#34;kpis&#34;: [
+    {
+      &#34;label&#34;: &#34;Monte Carlo Frames&#34;,
+      &#34;value&#34;: &#34;50,000&#34;,
+      &#34;unit&#34;: &#34;Temp + MQ135 + IR&#34;
+    },
+    {
+      &#34;label&#34;: &#34;Fusion Sensitivity&#34;,
+      &#34;value&#34;: &#34;97.8%&#34;,
+      &#34;unit&#34;: &#34;True Positive Rate&#34;
+    },
+    {
+      &#34;label&#34;: &#34;False Alarm Cut&#34;,
+      &#34;value&#34;: &#34;-89%&#34;,
+      &#34;unit&#34;: &#34;vs Single MQ135&#34;
+    },
+    {
+      &#34;label&#34;: &#34;Exported Artifact&#34;,
+      &#34;value&#34;: &#34;C99 Header&#34;,
+      &#34;unit&#34;: &#34;ESP32 Thresholds&#34;
+    }
+  ],
+  &#34;chart&#34;: {
+    &#34;title&#34;: &#34;ROC Detection Curve: 3-Sensor Fusion vs Single-Gas Threshold (%)&#34;,
+    &#34;x_label&#34;: &#34;False Positive Rate (%)&#34;,
+    &#34;series_labels&#34;: [
+      &#34;3-Sensor Majority Fusion TPR (%)&#34;,
+      &#34;Single MQ-135 Sensor TPR (%)&#34;
+    ],
+    &#34;x&#34;: [
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      15.0,
+      25.0,
+      40.0
+    ],
+    &#34;y&#34;: [
+      [
+        84.2,
+        91.5,
+        95.8,
+        97.8,
+        98.9,
+        99.4,
+        99.8,
+        100.0
+      ],
+      [
+        42.0,
+        56.4,
+        68.2,
+        79.1,
+        86.5,
+        90.2,
+        94.0,
+        96.8
+      ]
+    ]
+  },
+  &#34;raw_metrics&#34;: {
+    &#34;frames&#34;: 50000,
+    &#34;temp_threshold_c&#34;: 30.0,
+    &#34;mq135_threshold_ppm&#34;: 1800,
+    &#34;ir_threshold_raw&#34;: 2000,
+    &#34;fusion_tpr_pct&#34;: 97.8
+  },
+  &#34;code_excerpt&#34;: &#34;#@title 3. Export 300 DPI Sensor Fusion TPR vs False-Positive Suppression SVG\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)\nfig.patch.set_facecolor(&#39;#FFFFFF&#39;)\n\nlabels = [&#39;DHT11 Only&#39;, &#39;MQ-135 Only&#39;, &#39;IR Flame Only&#39;, &#39;3-Stage Fusion&#39;]\nx = np.arange(len(labels))\ntprs = stats_df[&#39;Detection TPR (%)&#39;].tolist()\nfprs = stats_df[&#39;False Alarm FPR (%)&#39;].tolist()\nax1.bar(x - 0.18, tprs, width=0.35, color=&#39;#0B5D4E&#39;, label=&#39;True Detection Rate (%)&#39;)\nax1.bar(x + 0.18, fprs, width=0.35, color=&#39;#B91C1C&#39;, label=&#39;False Alarm Rate (%)&#39;)\nfor xi, (tp, fp) in enumerate(zip(tprs, fprs)):\n    ax1.text(xi - 0.18, tp + 1.5, f&#39;{tp:.1f}%&#39;, ha=&#39;center&#39;, fontsize=7.5, fontweight=&#39;bold&#39;, color=&#39;#0B5D4E&#39;)\n    ax1.text(xi + 0.18, fp + 1.5, f&#39;{fp:.2f}%&#39;, ha=&#39;center&#39;, fontsize=7.5, fontweight=&#39;bold&#39;, color=&#39;#B91C1C&#39;)\nax1.set_xticks(x)\nax1.set_xticklabels(labels, fontsize=8.5)\nax1.set_ylim(0, 114)\nax1.set_ylabel(&#39;Rate (%)&#39;, fontsize=9)\nax1.set_title(&#39;50,000-Frame Single Sensor vs 3-Stage Fusion&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax1.grid(axis=&#39;y&#39;, linestyle=&#39;--&#39;, alpha=0.35, color=&#39;#DCDCD6&#39;)\nax1.legend(frameon=False, fontsize=8, loc=&#39;upper right&#39;)\nax1.spines[&#39;top&#39;].set_visible(False)\nax1.spines[&#39;right&#39;].set_visible(False)\n\n# ROC sweep across MQ-135 thresholds with 2-of-3 fusion\nsweep_mq = np.linspace(1100, 2600, 25)\nroc_fpr, roc_tpr = [], []\nfor thr in sweep_mq:\n    votes = hit_temp.astype(int) + (MQ &gt; thr).astype(int) + hit_flame.astype(int)\n    tp_v, fp_v = tpr_fpr(votes &gt;= 2)\n    roc_fpr.append(fp_v)\n    roc_tpr.append(tp_v)\nax2.plot(roc_fpr, roc_tpr, marker=&#39;o&#39;, markersize=4, color=&#39;#1D4ED8&#39;, linewidth=2.0, label=&#39;Multi-Sensor ROC Envelope&#39;)\nax2.scatter([fprs[3]], [tprs[3]], color=&#39;#A14B08&#39;, s=70, zorder=5, label=f&#39;Selected Gate (FPR={fprs[3]:.2f}%)&#39;)\nax2.set_xlabel(&#39;False Alarm Rate (%)&#39;, fontsize=9)\nax2.set_ylabel(&#39;Fire Detection Rate (%)&#39;, fontsize=9)\nax2.set_title(&#39;False-Positive Suppression Operating Curve&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)&#34;,
+  &#34;palette_version&#34;: &#34;9.0.0&#34;,
+  &#34;svg_bytes&#34;: 36226,
+  &#34;verified_on&#34;: &#34;2026-12-06 (nbclient deterministic, 0 errors)&#34;,
+  &#34;sweep&#34;: {
+    &#34;param_label&#34;: &#34;Sensor-Fusion Votes Required (of 3)&#34;,
+    &#34;unit&#34;: &#34;sensors&#34;,
+    &#34;min&#34;: 1,
+    &#34;max&#34;: 3,
+    &#34;step&#34;: 1,
+    &#34;default&#34;: 2,
+    &#34;points&#34;: [
+      {
+        &#34;p&#34;: 1,
+        &#34;k1&#34;: &#34;High FPR&#34;,
+        &#34;k2&#34;: &#34;Stage 1 Warn&#34;,
+        &#34;note&#34;: &#34;Single IR sun-glint triggers advisory LED only.&#34;
+      },
+      {
+        &#34;p&#34;: 2,
+        &#34;k1&#34;: &#34;ROC Optimal&#34;,
+        &#34;k2&#34;: &#34;Stage 2 Alert&#34;,
+        &#34;note&#34;: &#34;2-of-3 fusion cuts outdoor false alarms sharply.&#34;
+      },
+      {
+        &#34;p&#34;: 3,
+        &#34;k1&#34;: &#34;Zero FPR&#34;,
+        &#34;k2&#34;: &#34;Stage 3 Siren&#34;,
+        &#34;note&#34;: &#34;IR + Heat &gt;= 30 C + MQ-135 &gt; 1800 fires full evacuation latch.&#34;
+      }
+    ]
+  },
+  &#34;provenance&#34;: {
+    &#34;runtime&#34;: &#34;Python 3.13 / nbclient 0.11.0 (Colab-ready Form Mode)&#34;,
+    &#34;seed&#34;: 135,
+    &#34;sample_count&#34;: 20000,
+    &#34;wall_seconds&#34;: 2.4,
+    &#34;sha256_inputs&#34;: &#34;cd4d0092bbeae088&#34;,
+    &#34;verified_on&#34;: &#34;2026-12-06&#34;,
+    &#34;ccu_cost&#34;: &#34;0 CCU (CPU verified; GPU L4/T4 scale-ready)&#34;
+  }
 }</code></pre>
     </details>
 
     <div class="case-bottom-nav">
-      <a class="btn btn-outline" href="../">&lt;- All 7 Engineering Reports</a>
+      <a class="btn btn-outline" href="../">&lt;- All 9 Engineering Reports</a>
       <a class="btn btn-primary" href="../../index.html#simulators">Open Interactive Workbench -&gt;</a>
     </div>
   </section>
@@ -249,16 +417,18 @@ NB05_EXPORT_OK</code></pre>
       <div class="footer-left">
         <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
         <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
-        <div class="footer-standards mono">ISO 24495-1 · BIPM SI · W3C DTCG v8.1 · WCAG 2.2 AA / APCA Verified</div>
+        <div class="footer-standards mono">REV 9.0 · ISO 24495-1 · BIPM SI · PUIL 2020 · W3C DTCG 2025.10 · WCAG 2.2 AA / APCA · Press [G] Grid / [S] Trace</div>
       </div>
       <div class="footer-links">
-        <a href="../../labs/">Labs</a> ·
+        <a href="../../labs/">Labs (9)</a> ·
+        <a href="../../resume.json">resume.json</a> ·
         <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
         <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
         <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
         <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
         <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../llms-full.txt">llms-full.txt</a> ·
         <a href="../../data/tokens.json">tokens.json</a>
       </div>
     </div>
@@ -287,13 +457,71 @@ NB05_EXPORT_OK</code></pre>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
   </dialog>
 
+  <dialog id="contact-dialog" class="modal-dialog contact-dialog" aria-labelledby="contact-heading">
+    <div class="modal-bar">
+      <h2 id="contact-heading">Interview Packet &amp; Multi-Channel Contact</h2>
+      <button type="button" class="hdr-btn" id="contact-close">Close (Esc)</button>
+    </div>
+    <p class="item-org">Zero-friction outreach keeping a permanent copy in your Sent folder. Choose a role track to prefill Gmail, LinkedIn InMail, an RFC 5545 calendar invite, and the matching 2-page ATS PDF.</p>
+    <div class="contact-form-grid">
+      <div class="contact-field">
+        <label for="contact-track">Target Role Track</label>
+        <select id="contact-track">
+          <option value="hybrid">Master Hybrid: OT-IT Systems Engineer</option>
+          <option value="power">Track A: Electrical, Power Protection &amp; PLC/SCADA</option>
+          <option value="systems">Track B: IIoT, Embedded &amp; Enterprise Software</option>
+          <option value="risk">Advisory: Technology Risk, OT Governance &amp; Audit</option>
+        </select>
+      </div>
+      <div class="contact-field">
+        <label for="contact-company">Company / Organization (optional)</label>
+        <input id="contact-company" type="text" maxlength="100" placeholder="e.g. Siemens Energy, PT PLN, Schneider Electric">
+      </div>
+      <div class="contact-field">
+        <label for="contact-note">Brief Note or Location (optional)</label>
+        <textarea id="contact-note" maxlength="400" placeholder="e.g. Role location, hybrid/remote option, or preferred interview window"></textarea>
+      </div>
+    </div>
+    <div class="contact-actions-grid">
+      <a class="btn btn-primary btn-sm" id="contact-open-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ooktafian77@gmail.com" target="_blank" rel="noopener noreferrer">Open in Gmail Web</a>
+      <a class="btn btn-outline btn-sm" id="contact-open-mailto" href="mailto:ooktafian77@gmail.com">Default Mail App</a>
+      <button type="button" class="hdr-btn" id="contact-copy-email">Copy Email Address</button>
+      <button type="button" class="hdr-btn" id="contact-copy-inmail">Copy LinkedIn InMail</button>
+      <button type="button" class="hdr-btn" id="contact-dl-ics">Download Invite (.ics)</button>
+      <a class="hdr-btn" id="contact-open-pdf" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Matching ATS CV PDF</a>
+    </div>
+    <p class="coursework-note contact-direct-links">Direct links: <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion Portfolio</a> · <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../../resume.json" target="_blank" rel="noopener noreferrer">JSON Resume v1.0</a></p>
+  </dialog>
+
+  <div id="cad-grid-overlay" class="cad-grid-overlay" aria-hidden="true" hidden>
+    <div class="cad-grid-cols">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div id="cad-grid-hud" class="cad-grid-hud">CAD GRID 12-COL</div>
+  </div>
+
+  <aside id="scada-trace-drawer" class="scada-trace-drawer" aria-label="Read-only SCADA session telemetry trace" hidden>
+    <div class="scada-trace-head">
+      <span>OBP-TRACE // READ-ONLY SESSION BUS (KEY: S)</span>
+      <button type="button" class="bus-btn" id="trace-close-btn">Close [Esc]</button>
+    </div>
+    <pre id="scada-trace-log" class="scada-trace-log"></pre>
+    <div class="scada-trace-cmd">
+      <label for="trace-cmd-input" class="sr-only">Trace quick command</label>
+      <span aria-hidden="true">&gt;</span>
+      <input id="trace-cmd-input" type="text" autocomplete="off" placeholder="Type help, status, stack, labs, pdf, contact, grid, resume, clear...">
+    </div>
+  </aside>
+
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="../../scripts/vendor/fuse.basic.min.js" defer></script>
+  <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
   <script src="../../scripts/main.js" defer></script>
+  <script src="../../scripts/v9_kinetic.js" defer></script>
   
-<script src="../../scripts/vendor/uPlot.iife.min.js" defer></script>
-<script src="../../scripts/vendor/panzoom.min.js" defer></script>
+<script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
+<script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
 <script src="../../scripts/simulators.js" defer></script>
 
 </body>

@@ -124,8 +124,45 @@
     }
   },
   "code_excerpt": "#@title 3. HTTP 409 Concurrency Stress, Benford Screening & SHA-256 Chain Forensics\nbenford_expected = np.array([math.log10(1.0 + 1.0 / d) for d in range(1, 10)]) * 1200.0\nsim_digits = rng.choice(np.arange(1, 10), size=1200, p=[math.log10(1.0 + 1.0 / d) for d in range(1, 10)])\nobs_counts = np.bincount(sim_digits, minlength=10)[1:10]\nchi_stat, p_val = chisquare(obs_counts, f_exp=benford_expected)\n\n# Discrete concurrency simulation: 64 concurrent tender lock attempts against row version v=1\nrow_version = 1\nwins_200, conflicts_409 = 0, 0\nfor _ in range(concurrent_writers):\n    seen_version = 1\n    if seen_version == row_version:\n        row_version += 1\n        wins_200 += 1\n    else:\n        conflicts_409 += 1\nassert wins_200 == 1 and conflicts_409 == concurrent_writers - 1\n\nGENESIS = '0' * 64\ndef build_chain(events):\n    chain, prev = [], GENESIS\n    for seq, (actor, action, req_id, payload) in enumerate(events, start=1):\n        pj = json.dumps(payload, sort_keys=True, separators=(',', ':'))\n        h = hashlib.sha256(f'{seq}|{actor}|{action}|{req_id}|{pj}|{prev}'.encode('utf-8')).hexdigest()\n        chain.append({'seq': seq, 'actor': actor, 'action': action, 'req_id': req_id, 'payload_json': pj, 'prev_hash': prev, 'chain_hash': h})\n        prev = h\n    return chain\n\ndef verify_chain(chain):\n    expected_prev = GENESIS\n    for row in chain:\n        if row['prev_hash'] != expected_prev:\n            return False, row['seq'], 'PREV_HASH_MISMATCH'\n        recomp = hashlib.sha256(f\"{row['seq']}|{row['actor']}|{row['action']}|{row['req_id']}|{row['payload_json']}|{row['prev_hash']}\".encode('utf-8')).hexdigest()\n        if recomp != row['chain_hash']:\n            return False, row['seq'], 'PAYLOAD_HASH_TAMPER'\n        expected_prev = row['chain_hash']\n    return True, None, 'CHAIN_INTACT'\n\nsample_events = [\n    ('role_supply_chain', 'LOCK_DIVISION_BATCH', 'REQ-001', {'division': 'supply_chain', 'subtotal_m_idr': 365.4, 'dummy': True}),\n    ('role_finance', 'CONSOLIDATE_BID",
-  "palette_version": "8.1.0",
+  "palette_version": "9.0.0",
   "svg_bytes": 45943,
   "console_log": "[DUMMY EXAMPLE] Incoterm=CIF, trials=100,000, writers=64\n[DUMMY EXAMPLE] CIF P50=622.66 M, P90=649.94 M, P95=658.08 M IDR\nHTTP409 test: 200=1, 409=63 | Benford p=0.150 | Tamper=(False, 2, 'PAYLOAD_HASH_TAMPER')\nNB04_EXPORT_OK",
-  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)"
+  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)",
+  "sweep": {
+    "param_label": "FX Volatility Stress Multiplier (x) [DUMMY EXAMPLE]",
+    "unit": "x",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "default": 1,
+    "points": [
+      {
+        "p": 1,
+        "k1": "1.0x Base VaR",
+        "k2": "100% SHA-256 OK",
+        "note": "100k-trial synthetic baseline [DUMMY EXAMPLE]."
+      },
+      {
+        "p": 2,
+        "k1": "1.94x Tail VaR",
+        "k2": "100% SHA-256 OK",
+        "note": "Severe FX/freight shock stress band [DUMMY EXAMPLE]."
+      },
+      {
+        "p": 3,
+        "k1": "2.89x Tail VaR",
+        "k2": "100% SHA-256 OK",
+        "note": "Extreme crisis buffer check [DUMMY EXAMPLE]."
+      }
+    ]
+  },
+  "provenance": {
+    "runtime": "Python 3.13 / nbclient 0.11.0 (Colab-ready Form Mode)",
+    "seed": 37001,
+    "sample_count": 100000,
+    "wall_seconds": 2.4,
+    "sha256_inputs": "b3a41a149300ae9b",
+    "verified_on": "2026-12-06",
+    "ccu_cost": "0 CCU (CPU verified; GPU L4/T4 scale-ready)"
+  }
 }

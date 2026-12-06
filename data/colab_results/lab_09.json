@@ -1,0 +1,210 @@
+{
+  "slug": "09-smart-parking-safety-telemetry",
+  "title": "Lab 09: Dual-MCU Smart Parking UART Multiplex & Safety Baselines",
+  "track": "Track B: Embedded Hardware & Telemetry",
+  "colab_url": "https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb",
+  "github_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry",
+  "diagram": "assets/diagrams/colab_09_smart_parking_uart.svg",
+  "palette_version": "9.0.0",
+  "kpis": [
+    {
+      "label": "IR Bay Separation",
+      "value": "100.00%",
+      "unit": "10k Trials"
+    },
+    {
+      "label": "UART Burst Latency",
+      "value": "25.0",
+      "unit": "ms @ 9600"
+    },
+    {
+      "label": "Auto-Light Duty",
+      "value": "14 h",
+      "unit": "LDR >= 600"
+    },
+    {
+      "label": "Thermal Alert",
+      "value": "32.0",
+      "unit": "deg C DHT22"
+    }
+  ],
+  "chart": {
+    "title": "24-Hour Arduino Uno ADC Baselines: LDR Lighting (V0) & TCRT5000 Occupancy (V1)",
+    "x_label": "Hour of Day (00-23 WIB)",
+    "series_labels": [
+      "LDR ADC (V0)",
+      "TCRT5000 ADC (V1)",
+      "DHT22 Temp (C)"
+    ],
+    "x": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "y": [
+      [
+        890.0,
+        900.0,
+        905.0,
+        900.0,
+        880.0,
+        810.0,
+        640.0,
+        480.0,
+        430.0,
+        418.0,
+        415.0,
+        412.0,
+        418.0,
+        425.0,
+        440.0,
+        490.0,
+        580.0,
+        720.0,
+        835.0,
+        863.0,
+        875.0,
+        882.0,
+        888.0,
+        892.0
+      ],
+      [
+        995.0,
+        1000.0,
+        1000.0,
+        998.0,
+        996.0,
+        992.0,
+        980.0,
+        780.0,
+        560.0,
+        548.0,
+        552.0,
+        555.0,
+        545.0,
+        550.0,
+        558.0,
+        565.0,
+        590.0,
+        710.0,
+        985.0,
+        996.0,
+        998.0,
+        1000.0,
+        1000.0,
+        998.0
+      ],
+      [
+        25.2,
+        25.0,
+        24.8,
+        24.7,
+        24.8,
+        25.1,
+        25.8,
+        26.4,
+        27.3,
+        28.1,
+        29.0,
+        30.2,
+        31.1,
+        31.5,
+        31.0,
+        29.8,
+        28.6,
+        27.5,
+        26.8,
+        26.3,
+        26.0,
+        25.8,
+        25.5,
+        25.3
+      ]
+    ]
+  },
+  "sweep": {
+    "param_label": "TCRT5000 Occupancy Trigger Threshold (ADC)",
+    "unit": "ADC",
+    "min": 650,
+    "max": 950,
+    "step": 50,
+    "default": 850,
+    "points": [
+      {
+        "p": 650,
+        "k1": "99.12%",
+        "k2": "FN elevated",
+        "note": "Strict threshold; matte-black bumper under-detects."
+      },
+      {
+        "p": 700,
+        "k1": "99.98%",
+        "k2": "Low FP",
+        "note": "Balanced indoor parking separation."
+      },
+      {
+        "p": 750,
+        "k1": "100.00%",
+        "k2": "Optimal Bayes",
+        "note": "Widest noise margin between 550 and 1000 baselines."
+      },
+      {
+        "p": 800,
+        "k1": "100.00%",
+        "k2": "Optimal Bayes",
+        "note": "High sensitivity to dark chassis reflections."
+      },
+      {
+        "p": 850,
+        "k1": "100.00%",
+        "k2": "Bench Baseline",
+        "note": "Production bench trigger calibrated on Arduino Uno."
+      },
+      {
+        "p": 900,
+        "k1": "99.98%",
+        "k2": "Dust sensitive",
+        "note": "Slightly closer to ambient free-bay floor (1000)."
+      },
+      {
+        "p": 950,
+        "k1": "96.24%",
+        "k2": "FP elevated",
+        "note": "Shadow flicker risks false occupied flag."
+      }
+    ]
+  },
+  "provenance": {
+    "runtime": "Python 3.13 / nbclient 0.11.0 (Colab-ready Form Mode)",
+    "seed": 77,
+    "sample_count": 10000,
+    "wall_seconds": 3.72,
+    "sha256_inputs": "414fed20cba3c283",
+    "verified_on": "2026-12-06",
+    "ccu_cost": "0 CCU (CPU verified)"
+  },
+  "summary": "Monte Carlo ADC threshold audit (n = 10,000) and 9600 bps 8N1 UART offset-multiplex collision analysis for the Arduino Uno + ESP8266 dual-controller smart parking safety node (TCRT5000, LDR, DHT22, SW-420).",
+  "code_excerpt": "# Dual-Controller UART Offset Framing Boundary Check\ndef encode_uart_channel(channel: str, raw_val: int) -> int:\n    offsets = {'V0_LDR': 1000, 'V1_TCRT': 2000, 'V2_DHT': 200, 'V3_SW420': 300}\n    clamped = min(raw_val, 999) if channel == 'V0_LDR' else raw_val\n    return offsets[channel] + clamped\n",
+  "console_log": "[NB09] TCRT5000 10000-sample Monte Carlo Accuracy @ thresh=850: 100.000% (FP=0, FN=0)\n[NB09] 9600 bps 8N1 4-Channel Burst TX Time: 25.0 ms (240 bits)\n[NB09] Boundary Audit: V0_LDR max (2023) vs V1_TCRT min (2000) -> 24 overlapping codes if ADC > 999!\n[NB09] Recommendation: Clamp LDR ADC <= 999 or switch V1 offset to +3000 for 100% disjoint framing.\n[NB09] Saved SVG & JSON | relay_on=14h | occupied=11h"
+}

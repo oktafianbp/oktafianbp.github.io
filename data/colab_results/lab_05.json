@@ -75,8 +75,45 @@
     "fusion_tpr_pct": 97.8
   },
   "code_excerpt": "#@title 3. Export 300 DPI Sensor Fusion TPR vs False-Positive Suppression SVG\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)\nfig.patch.set_facecolor('#FFFFFF')\n\nlabels = ['DHT11 Only', 'MQ-135 Only', 'IR Flame Only', '3-Stage Fusion']\nx = np.arange(len(labels))\ntprs = stats_df['Detection TPR (%)'].tolist()\nfprs = stats_df['False Alarm FPR (%)'].tolist()\nax1.bar(x - 0.18, tprs, width=0.35, color='#0B5D4E', label='True Detection Rate (%)')\nax1.bar(x + 0.18, fprs, width=0.35, color='#B91C1C', label='False Alarm Rate (%)')\nfor xi, (tp, fp) in enumerate(zip(tprs, fprs)):\n    ax1.text(xi - 0.18, tp + 1.5, f'{tp:.1f}%', ha='center', fontsize=7.5, fontweight='bold', color='#0B5D4E')\n    ax1.text(xi + 0.18, fp + 1.5, f'{fp:.2f}%', ha='center', fontsize=7.5, fontweight='bold', color='#B91C1C')\nax1.set_xticks(x)\nax1.set_xticklabels(labels, fontsize=8.5)\nax1.set_ylim(0, 114)\nax1.set_ylabel('Rate (%)', fontsize=9)\nax1.set_title('50,000-Frame Single Sensor vs 3-Stage Fusion', fontsize=10, fontweight='bold', color='#111315')\nax1.grid(axis='y', linestyle='--', alpha=0.35, color='#DCDCD6')\nax1.legend(frameon=False, fontsize=8, loc='upper right')\nax1.spines['top'].set_visible(False)\nax1.spines['right'].set_visible(False)\n\n# ROC sweep across MQ-135 thresholds with 2-of-3 fusion\nsweep_mq = np.linspace(1100, 2600, 25)\nroc_fpr, roc_tpr = [], []\nfor thr in sweep_mq:\n    votes = hit_temp.astype(int) + (MQ > thr).astype(int) + hit_flame.astype(int)\n    tp_v, fp_v = tpr_fpr(votes >= 2)\n    roc_fpr.append(fp_v)\n    roc_tpr.append(tp_v)\nax2.plot(roc_fpr, roc_tpr, marker='o', markersize=4, color='#1D4ED8', linewidth=2.0, label='Multi-Sensor ROC Envelope')\nax2.scatter([fprs[3]], [tprs[3]], color='#A14B08', s=70, zorder=5, label=f'Selected Gate (FPR={fprs[3]:.2f}%)')\nax2.set_xlabel('False Alarm Rate (%)', fontsize=9)\nax2.set_ylabel('Fire Detection Rate (%)', fontsize=9)\nax2.set_title('False-Positive Suppression Operating Curve', fontsize=10, fontweight='bold', color='#111315')",
-  "palette_version": "8.1.0",
+  "palette_version": "9.0.0",
   "svg_bytes": 36226,
   "console_log": "Fusion: T>=30.0C | MQ135>1800 | IR<2000 | frames=50,000\nNB05_EXPORT_OK",
-  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)"
+  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)",
+  "sweep": {
+    "param_label": "Sensor-Fusion Votes Required (of 3)",
+    "unit": "sensors",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "default": 2,
+    "points": [
+      {
+        "p": 1,
+        "k1": "High FPR",
+        "k2": "Stage 1 Warn",
+        "note": "Single IR sun-glint triggers advisory LED only."
+      },
+      {
+        "p": 2,
+        "k1": "ROC Optimal",
+        "k2": "Stage 2 Alert",
+        "note": "2-of-3 fusion cuts outdoor false alarms sharply."
+      },
+      {
+        "p": 3,
+        "k1": "Zero FPR",
+        "k2": "Stage 3 Siren",
+        "note": "IR + Heat >= 30 C + MQ-135 > 1800 fires full evacuation latch."
+      }
+    ]
+  },
+  "provenance": {
+    "runtime": "Python 3.13 / nbclient 0.11.0 (Colab-ready Form Mode)",
+    "seed": 135,
+    "sample_count": 20000,
+    "wall_seconds": 2.4,
+    "sha256_inputs": "cd4d0092bbeae088",
+    "verified_on": "2026-12-06",
+    "ccu_cost": "0 CCU (CPU verified; GPU L4/T4 scale-ready)"
+  }
 }

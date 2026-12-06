@@ -1,102 +1,89 @@
-/* Network-first MPA + offline fallback Service Worker (obp-workspace-v8-0-0) */
-const CACHE_NAME = "obp-workspace-v8-1-0";
+/* Oktafian Bayu Prakosa Engineering Monograph Service Worker v9.0.0 - True Stale-While-Revalidate + Network-First HTML */
+const CACHE_NAME = "obp-workspace-v9-0-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./404.html",
   "./manifest.webmanifest",
+  "./resume.json",
+  "./llms.txt",
   "./styles/fonts.css",
   "./styles/tokens.css",
   "./styles/monograph.css",
+  "./styles/v9_atelier.css",
   "./scripts/theme-boot.js",
   "./scripts/vendor/fuse.basic.min.js",
-  "./scripts/main.js",
-  "./scripts/simulators.js",
-  "./scripts/vendor/uPlot.iife.min.js",
-  "./scripts/vendor/uPlot.min.css",
-  "./scripts/vendor/panzoom.min.js",
   "./scripts/vendor/metric-roll.js",
+  "./scripts/main.js",
+  "./scripts/v9_kinetic.js",
+  "./data/tokens.json",
+  "./data/adrs.json",
+  "./data/i18n_id.json",
+  "./data/repos_snapshot.json",
   "./projects/motor-scada/",
   "./projects/pln-20kv-pdkb-solar/",
   "./projects/enterprise-cost-governance/",
   "./projects/s7-1200-plc-edge-iiot/",
-  "./labs/",
-  "./labs/01-pln-20kv-pdkb-solar-lcoe/",
-  "./labs/02-iec60947-motor-inrush-ct/",
-  "./labs/03-edge-tinyml-emlearn-quantization/",
-  "./labs/04-cost-governance-var-sha256/",
-  "./labs/05-fire-multisensor-roc-calibration/",
-  "./labs/06-plc-s7-1200-scan-interlock/",
-  "./labs/07-design-system-oklch-apca/",
-  "./data/repos_snapshot.json",
-  "./data/tokens.json",
-  "./data/adrs.json",
-  "./data/i18n_id.json",
-  "./data/portfolio_content.json"
+  "./labs/"
 ];
 
-function isNetworkFirstPath(pathname, req) {
-  if (req.mode === "navigate") return true;
-  return /\.(?:html|css|js|json|xml|webmanifest)$/i.test(pathname) || pathname === "/" || pathname.endsWith("/");
+function isNetworkFirstPath(pathname) {
+  return (
+    pathname.endsWith("/") ||
+    pathname.endsWith(".html") ||
+    pathname.endsWith("repos_snapshot.json") ||
+    pathname.endsWith("resume.json") ||
+    pathname.indexOf("/api/") !== -1
+  );
 }
 
-self.addEventListener("install", function (event) {
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.addAll(CORE_ASSETS);
-    }).then(function () {
-      return self.skipWaiting();
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener("activate", function (event) {
+self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(
-        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
-      );
-    }).then(function () {
-      return self.clients.claim();
-    })
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", function (event) {
-  if (event.request.method !== "GET") return;
-  var url = new URL(event.request.url);
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf("/wasm/") !== -1 || url.pathname.indexOf("/api/") !== -1) return;
 
-  if (isNetworkFirstPath(url.pathname, event.request)) {
+  if (req.mode === "navigate" || isNetworkFirstPath(url.pathname)) {
     event.respondWith(
-      fetch(event.request).then(function (resp) {
-        if (resp && resp.ok && resp.type === "basic") {
-          var clone = resp.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, clone); });
-        }
-        return resp;
-      }).catch(function () {
-        return caches.match(event.request).then(function (cached) {
-          if (cached) return cached;
-          if (event.request.mode === "navigate") {
-            return caches.match("./index.html");
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
           }
-        });
-      })
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")))
     );
     return;
   }
 
+  // True Stale-While-Revalidate for styles, scripts, fonts, JSON, SVGs, WebPs
   event.respondWith(
-    caches.match(event.request).then(function (cached) {
-      if (cached) return cached;
-      return fetch(event.request).then(function (resp) {
-        if (resp && resp.ok && resp.type === "basic") {
-          var copy = resp.clone();
-          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
-        }
-        return resp;
-      });
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.match(req).then((cached) => {
+        const networkFetch = fetch(req)
+          .then((res) => {
+            if (res && res.ok) cache.put(req, res.clone());
+            return res;
+          })
+          .catch(() => cached);
+        return cached || networkFetch;
+      })
+    )
   );
 });

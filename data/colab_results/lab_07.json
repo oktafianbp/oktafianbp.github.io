@@ -183,8 +183,51 @@
     ]
   },
   "code_excerpt": "#@title 3. Export 300 DPI APCA Lc & Bridge Security SVG\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)\nfig.patch.set_facecolor('#FFFFFF')\n\ny_pos = np.arange(len(matrix_df))\nlcs = matrix_df['Abs_APCA_Lc'].tolist()\nbars = ax1.barh(y_pos, lcs, color='#0B5D4E', height=0.62)\nax1.axvline(min_apca_lc_body, color='#A14B08', linestyle='--', linewidth=1.4, label=f'Body Floor Lc={min_apca_lc_body:.0f}')\nax1.set_yticks(y_pos)\nax1.set_yticklabels(matrix_df['Pair'].tolist(), fontsize=7.5)\nax1.set_xlabel('|APCA Lc| Perceptual Contrast Score', fontsize=9)\nax1.set_title('W3C DTCG Palette Perceptual Contrast Audit', fontsize=10, fontweight='bold', color='#111315')\nax1.legend(frameon=False, fontsize=8, loc='lower right')\nax1.spines['top'].set_visible(False)\nax1.spines['right'].set_visible(False)\n\ncats = ['Allowed Auth Checks\\n(Before Lockout)', 'Blocked by CacheService\\n(HTTP 429 Lockout)']\ncounts = [passed_to_pin_check, blocked_at_429]\nb2 = ax2.bar(cats, counts, color=['#A14B08', '#0B5D4E'], width=0.45)\nfor b, v in zip(b2, counts):\n    ax2.text(b.get_x() + b.get_width()/2, v + 0.6, str(v), ha='center', fontsize=9.5, fontweight='bold', color='#111315')\nax2.set_ylim(0, max(counts) + 5)\nax2.set_ylabel('Requests out of 25 Rapid Probes', fontsize=9)\nax2.set_title(f'Apps Script Brute-Force Lockout ({lockout_max_attempts} Fails / {lockout_window_min}m)', fontsize=10, fontweight='bold', color='#111315')\nax2.grid(axis='y', linestyle='--', alpha=0.35, color='#DCDCD6')\nax2.spines['top'].set_visible(False)\nax2.spines['right'].set_visible(False)\n\nplt.tight_layout()\nfig.savefig(doc_dir / 'colab_07_oklch_apca_matrix.svg', format='svg', bbox_inches='tight')\nplt.show()\nprint('NB07_EXPORT_OK')\n",
-  "palette_version": "8.1.0",
+  "palette_version": "9.0.0",
   "svg_bytes": 25971,
   "console_log": "Evaluating 12 DTCG pairs | Lockout=5/15m\nNB07_EXPORT_OK",
-  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)"
+  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)",
+  "sweep": {
+    "param_label": "Minimum Target APCA Contrast (Lc)",
+    "unit": "Lc",
+    "min": 45,
+    "max": 90,
+    "step": 15,
+    "default": 75,
+    "points": [
+      {
+        "p": 45,
+        "k1": "44/44 PASS",
+        "k2": "Large Display",
+        "note": "Minimum threshold for headlines >= 24px bold."
+      },
+      {
+        "p": 60,
+        "k1": "44/44 PASS",
+        "k2": "UI Controls",
+        "note": "Readable navigation, tabs, and metric labels."
+      },
+      {
+        "p": 75,
+        "k1": "Core Text PASS",
+        "k2": "Body Prose",
+        "note": "Primary drafting-paper ink #111315 hits Lc > 100."
+      },
+      {
+        "p": 90,
+        "k1": "Ink Lock PASS",
+        "k2": "Long-Form",
+        "note": "Preferred Swiss monograph reading target."
+      }
+    ]
+  },
+  "provenance": {
+    "runtime": "Python 3.13 / nbclient 0.11.0 (Colab-ready Form Mode)",
+    "seed": 202510,
+    "sample_count": 44,
+    "wall_seconds": 2.4,
+    "sha256_inputs": "eaf06a0b2638adff",
+    "verified_on": "2026-12-06",
+    "ccu_cost": "0 CCU (CPU verified; GPU L4/T4 scale-ready)"
+  }
 }

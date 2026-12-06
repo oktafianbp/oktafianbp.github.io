@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>6-Division Enterprise Cost Governance API [DUMMY EXAMPLE] | Oktafian Bayu Prakosa, S.T.</title>
   <meta name="description" content="Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (&gt;6,255 assertions) on a clean-room Laravel 11 &amp; MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.">
   <link rel="canonical" href="https://oktafianbp.github.io/projects/enterprise-cost-governance/">
+  <link rel="alternate" type="application/json" title="JSON Resume v1.0.0" href="../../resume.json">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
   <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="icon" href="../../assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
@@ -37,11 +38,30 @@
   <link rel="stylesheet" href="../../styles/tokens.css">
   
   <link rel="stylesheet" href="../../styles/monograph.css">
+  <link rel="stylesheet" href="../../styles/v9_atelier.css">
   
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareSourceCode", "name": "6-Division Enterprise Cost Governance API [DUMMY EXAMPLE]", "description": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.", "url": "https://oktafianbp.github.io/projects/enterprise-cost-governance/", "codeRepository": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance", "programmingLanguage": ["Laravel 11 / PHP 8.3", "MySQL 8.0", "OWASP Top 10", "SHA-256 Chain"], "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://oktafianbp.github.io/#work"}, {"@type": "ListItem", "position": 3, "name": "6-Division Enterprise Cost Governance API [DUMMY EXAMPLE]", "item": "https://oktafianbp.github.io/projects/enterprise-cost-governance/"}]}]}</script>
+
 </head>
 <body data-root="../../">
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="status-telemetry-bar" role="region" aria-label="Live availability and edge origin telemetry">
+    <div class="status-telemetry-inner">
+      <div class="status-telemetry-left">
+        <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
+        <span id="status-wib-clock">UTC+7 WIB</span>
+        <span id="status-edge-origin">REV 9.0 · STATIC</span>
+      </div>
+      <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="grid-toggle-btn" aria-pressed="false" title="Toggle CAD 12-column blueprint grid (key G)">GRID [G]</button>
+        <button type="button" class="status-mini-btn" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" title="Toggle read-only SCADA event trace (key S)">TRACE [S]</button>
+      <a class="status-mini-btn" href="../../resume.json">resume.json</a>
+      </div>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -52,7 +72,8 @@
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
-        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs</a>
+        <a href="../../index.html#skills-matrix" class="nav-link">Skills</a>
+        <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs (9)</a>
         <a href="../../index.html#simulators" class="nav-link" data-i18n="nav.workbench">Workbench</a>
         <a href="../../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
       </nav>
@@ -68,7 +89,7 @@
         <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
           <span id="theme-toggle-label">Dark</span>
         </button>
-        <a class="btn btn-primary btn-sm hdr-desktop-only" href="../../index.html#dossier" data-i18n="nav.cv">Resume PDF</a>
+        <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog">Hire / Contact</button>
         <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <span id="mobile-nav-label">Menu</span>
@@ -80,7 +101,8 @@
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
     <div class="mobile-drawer-links">
       <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
-      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Zero-Login Colab Reports (7)</a>
+      <a href="../../index.html#skills-matrix" class="mobile-nav-link" data-close-drawer>All Verified Skills &amp; Specializations</a>
+      <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
       <a href="../../index.html#simulators" class="mobile-nav-link" data-close-drawer>SCADA Instrumentation Workbench</a>
       <a href="../../index.html#about" class="mobile-nav-link" data-close-drawer>Experience, Leadership &amp; Coursework</a>
       <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
@@ -88,12 +110,13 @@
     <div class="mobile-drawer-utils">
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+      <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid">Contact / Gmail</button>
     </div>
   </nav>
 
   <noscript>
     <div class="noscript-banner">
-      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, Colab static reports, and 2-page CV downloads remain accessible below. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, 9 Colab static reports, JSON Resume, and 2-page CV downloads remain accessible. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://www.linkedin.com/in/oktafianbp">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../../resume.json">resume.json</a> · <a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
     </div>
   </noscript>
 
@@ -256,16 +279,18 @@
       <div class="footer-left">
         <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
         <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
-        <div class="footer-standards mono">ISO 24495-1 · BIPM SI · W3C DTCG v8.1 · WCAG 2.2 AA / APCA Verified</div>
+        <div class="footer-standards mono">REV 9.0 · ISO 24495-1 · BIPM SI · PUIL 2020 · W3C DTCG 2025.10 · WCAG 2.2 AA / APCA · Press [G] Grid / [S] Trace</div>
       </div>
       <div class="footer-links">
-        <a href="../../labs/">Labs</a> ·
+        <a href="../../labs/">Labs (9)</a> ·
+        <a href="../../resume.json">resume.json</a> ·
         <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> ·
         <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
         <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
         <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
         <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../llms-full.txt">llms-full.txt</a> ·
         <a href="../../data/tokens.json">tokens.json</a>
       </div>
     </div>
@@ -294,12 +319,70 @@
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
   </dialog>
 
+  <dialog id="contact-dialog" class="modal-dialog contact-dialog" aria-labelledby="contact-heading">
+    <div class="modal-bar">
+      <h2 id="contact-heading">Interview Packet &amp; Multi-Channel Contact</h2>
+      <button type="button" class="hdr-btn" id="contact-close">Close (Esc)</button>
+    </div>
+    <p class="item-org">Zero-friction outreach keeping a permanent copy in your Sent folder. Choose a role track to prefill Gmail, LinkedIn InMail, an RFC 5545 calendar invite, and the matching 2-page ATS PDF.</p>
+    <div class="contact-form-grid">
+      <div class="contact-field">
+        <label for="contact-track">Target Role Track</label>
+        <select id="contact-track">
+          <option value="hybrid">Master Hybrid: OT-IT Systems Engineer</option>
+          <option value="power">Track A: Electrical, Power Protection &amp; PLC/SCADA</option>
+          <option value="systems">Track B: IIoT, Embedded &amp; Enterprise Software</option>
+          <option value="risk">Advisory: Technology Risk, OT Governance &amp; Audit</option>
+        </select>
+      </div>
+      <div class="contact-field">
+        <label for="contact-company">Company / Organization (optional)</label>
+        <input id="contact-company" type="text" maxlength="100" placeholder="e.g. Siemens Energy, PT PLN, Schneider Electric">
+      </div>
+      <div class="contact-field">
+        <label for="contact-note">Brief Note or Location (optional)</label>
+        <textarea id="contact-note" maxlength="400" placeholder="e.g. Role location, hybrid/remote option, or preferred interview window"></textarea>
+      </div>
+    </div>
+    <div class="contact-actions-grid">
+      <a class="btn btn-primary btn-sm" id="contact-open-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ooktafian77@gmail.com" target="_blank" rel="noopener noreferrer">Open in Gmail Web</a>
+      <a class="btn btn-outline btn-sm" id="contact-open-mailto" href="mailto:ooktafian77@gmail.com">Default Mail App</a>
+      <button type="button" class="hdr-btn" id="contact-copy-email">Copy Email Address</button>
+      <button type="button" class="hdr-btn" id="contact-copy-inmail">Copy LinkedIn InMail</button>
+      <button type="button" class="hdr-btn" id="contact-dl-ics">Download Invite (.ics)</button>
+      <a class="hdr-btn" id="contact-open-pdf" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Matching ATS CV PDF</a>
+    </div>
+    <p class="coursework-note contact-direct-links">Direct links: <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion Portfolio</a> · <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../../resume.json" target="_blank" rel="noopener noreferrer">JSON Resume v1.0</a></p>
+  </dialog>
+
+  <div id="cad-grid-overlay" class="cad-grid-overlay" aria-hidden="true" hidden>
+    <div class="cad-grid-cols">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div id="cad-grid-hud" class="cad-grid-hud">CAD GRID 12-COL</div>
+  </div>
+
+  <aside id="scada-trace-drawer" class="scada-trace-drawer" aria-label="Read-only SCADA session telemetry trace" hidden>
+    <div class="scada-trace-head">
+      <span>OBP-TRACE // READ-ONLY SESSION BUS (KEY: S)</span>
+      <button type="button" class="bus-btn" id="trace-close-btn">Close [Esc]</button>
+    </div>
+    <pre id="scada-trace-log" class="scada-trace-log"></pre>
+    <div class="scada-trace-cmd">
+      <label for="trace-cmd-input" class="sr-only">Trace quick command</label>
+      <span aria-hidden="true">&gt;</span>
+      <input id="trace-cmd-input" type="text" autocomplete="off" placeholder="Type help, status, stack, labs, pdf, contact, grid, resume, clear...">
+    </div>
+  </aside>
+
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="../../scripts/vendor/fuse.basic.min.js" defer></script>
+  <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
   <script src="../../scripts/main.js" defer></script>
+  <script src="../../scripts/v9_kinetic.js" defer></script>
   
-<script src="../../scripts/vendor/panzoom.min.js" defer></script>
+<script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
 <script src="../../scripts/simulators.js" defer></script>
 
 </body>
