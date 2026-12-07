@@ -310,7 +310,13 @@
   }
 
   var COMMANDS = [
-    { label: "Instant Role-Fit & JD Evidence Matcher (0 API cost)", meta: "Auto", keys: "jd matcher recruiter fit track score cv", run: function () { navTo("index.html#role-matcher"); } },
+    { label: "Ask Oktafian's Verified Dossier Agent [?] (EN / ID)", meta: "Agent", keys: "ask bot q&a chat dossier question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
+    { label: "Open Live Interview Screen-Share Deck [P] (6 Slides)", meta: "Deck", keys: "deck slides presentation interview zoom p", run: function () { var b = byId("deck-open-btn") || document.querySelector("[data-open-deck]"); if (b) b.click(); } },
+    { label: "Verify 7 External Proof Anchors (DOI, DSpace, ETS, SBOM)", meta: "Verify", keys: "verify ledger proof doi dspace toefl sbom authenticity", run: function () { var b = byId("verify-open-btn") || document.querySelector("[data-open-verify]"); if (b) b.click(); } },
+    { label: "Copy AI Verification Prompt (LLM / ATS Evaluation)", meta: "AI", keys: "ai llm gemini copilot ats prompt llms.txt verify", run: function () { var b = byId("btn-copy-ai-prompt"); if (b) b.click(); } },
+    { label: "Download Contact vCard (.vcf)", meta: "Export", keys: "vcard vcf contact outlook save", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/vcard", "_blank", "noopener,noreferrer"); } },
+    { label: "Open First-Principles Engineering ROI Estimator", meta: "Bench", keys: "roi calculator estimator kwh capex etag", run: function () { var t = byId("tab-roi"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); } },
+    { label: "Instant Role-Fit & Value Showcase (Day-1 + 30-60-90)", meta: "Auto", keys: "jd matcher recruiter fit track score cv", run: function () { navTo("index.html#role-matcher"); } },
     { label: "Fundamentals-First Troubleshooting Log (4 Field Cases)", meta: "Proof", keys: "fundamentals troubleshooting debug emc rtos plc", run: function () { navTo("index.html#fundamentals"); } },
     { label: "Run Motor SCADA 5-Stage Auto-FAT Commissioning", meta: "Auto", keys: "motor scada auto fat sequence commissioning iec60947", run: function () { var t = document.querySelector("[data-sim-tab='sim-motor-scada']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("motor-btn-auto-fat"); if (b) b.click(); } },
     { label: "Start Siemens S7-1200 PLC Auto-Cycle Bottling Loop", meta: "Auto", keys: "plc s7-1200 auto cycle conveyor valve interlock", run: function () { var t = document.querySelector("[data-sim-tab='sim-plc-s7']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("plc-btn-autocycle"); if (b) b.click(); } },

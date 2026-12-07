@@ -1,0 +1,201 @@
+{
+  "version": "11.0.0",
+  "policy": "Zero hallucination, zero private PII, zero per-course letter grades. Every fact traces verbatim to CV, LinkedIn, PT INKA EDC, PT PLN UP3 Surakarta, UII Thesis, and JUPAMU DOI.",
+  "intents": [
+    {
+      "id": "ct_300_5a_inrush",
+      "keywords": ["ct", "300/5", "50/5", "inrush", "dol", "saturation", "saturasi", "arus", "start", "180", "25.64", "29.49", "debounce", "7.0"],
+      "q_en": "Why use 300/5 A CTs instead of 50/5 A on a 15 kW motor?",
+      "q_id": "Mengapa memakai CT 300/5 A bukan 50/5 A pada motor 15 kW?",
+      "a_en": "A 15 kW (380 VAC) compressor draws I_nom = 25.64 A steady state, but Direct-On-Line (DOL) startup pulls 6x-7x inrush (~180 A). A 50/5 A CT saturates magnetically during startup, distorting RMS sensing. Using 300/5 A Class 0.5 CTs (METSECT5MA030) keeps flux linear through startup while maintaining accurate metering, paired with a 7.0 s startup debounce before sustained trip at >= 29.49 A (115% I_nom).",
+      "a_id": "Kompresor 15 kW (380 VAC) berarus nominal I_nom = 25,64 A, namun saat start DOL menarik inrush 6x-7x (~180 A). CT 50/5 A mengalami saturasi magnetik sehingga pembacaan rusak. CT 300/5 A Class 0.5 (METSECT5MA030) menjaga fluks tetap linear saat start tanpa mengorbankan akurasi steady-state, dipadukan dengan jendela debounce 7,0 detik sebelum trip >= 29,49 A (115% I_nom).",
+      "citations": [
+        { "label": "Motor SCADA Case Study", "href": "projects/motor-scada/" },
+        { "label": "Run Motor WASM Lab", "href": "labs/02-iec60947-motor-inrush-ct/wasm/" },
+        { "label": "Open Colab NB #02", "href": "https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb", "ext": true }
+      ]
+    },
+    {
+      "id": "dual_core_emc",
+      "keywords": ["esp32", "dual core", "dual-core", "freertos", "emc", "optocoupler", "el817", "modbus", "rs485", "stall", "wifi", "emi", "pt100", "max31865", "fuji"],
+      "q_en": "How was Web SCADA latency kept < 10 ms without blocking protection?",
+      "q_id": "Bagaimana menjaga Web SCADA < 10 ms tanpa mengganggu proteksi?",
+      "a_en": "Single-loop Wi-Fi/HTTP stalls delayed Modbus polling by 200-800 ms. Oktafian pinned deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU (9600 8E1) + SPI MAX31865 PT100 protection and NVS flash fault latching strictly to ESP32 Core 1, isolating < 10 ms WebSocket HMI and ThingsBoard MQTT to Core 0, plus left/right 220 VAC vs 3.3 V/5 V duct separation and 5 kV EL817 optocouplers driving a 50 A Fuji SC-N2 contactor (+35% AC-3 margin).",
+      "a_id": "Loop tunggal Wi-Fi/HTTP sempat menunda polling Modbus 200-800 ms. Oktafian mengunci loop proteksi deterministik 500 ms Modbus RTU RS-485 (Schneider PM2230) + SPI PT100 dan NVS latch ke Core 1 ESP32, memisahkan WebSocket HMI < 10 ms + MQTT ke Core 0, serta memisahkan jalur kabel 220 VAC kiri vs 3,3 V/5 V kanan memakai optocoupler EL817 5 kV dan kontaktor Fuji SC-N2 50 A.",
+      "citations": [
+        { "label": "Motor SCADA Case Study", "href": "projects/motor-scada/" },
+        { "label": "Live Motor Twin", "href": "index.html#sim-motor-scada" }
+      ]
+    },
+    {
+      "id": "pln_pdkb_results",
+      "keywords": ["pln", "20 kv", "pdkb", "saidi", "saifi", "kwh", "18143", "18,143", "surakarta", "kartasura", "peparnas", "k3", "switchgear", "live line"],
+      "q_en": "What were the verified PT PLN 20 kV PDKB & PEPARNAS XVII results?",
+      "q_id": "Apa hasil terukur magang PT PLN 20 kV PDKB dan siaga PEPARNAS XVII?",
+      "a_en": "At PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Oct-Nov 2024), Oktafian assisted K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. In a management-approved report covering 347 PDKB live-line jobs across 895,550 to 908,834 customers, PDKB cut SAIDI >55% and SAIFI 68%, preserving 18,143.197 kWh and Rp 20,566,420.53 (isolating incomplete baseline rows honestly).",
+      "a_id": "Di PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Analisis laporan resmi atas 347 pekerjaan PDKB (908.834 pelanggan) membuktikan penurunan SAIDI >55% dan SAIFI 68%, menyelamatkan 18.143,197 kWh senilai Rp 20.566.420,53.",
+      "citations": [
+        { "label": "20 kV & Solar Case Study", "href": "projects/pln-20kv-pdkb-solar/" },
+        { "label": "Grid Lab 01", "href": "labs/01-pln-20kv-pdkb-solar-lcoe/" }
+      ]
+    },
+    {
+      "id": "jupamu_solar_pv",
+      "keywords": ["solar", "600 w", "600 wp", "jupamu", "doi", "lifepo4", "gunung kidul", "capex", "87.6", "kkn", "pju", "street light", "plts"],
+      "q_en": "Tell me about the JUPAMU 2026 peer-reviewed Solar PV publication.",
+      "q_id": "Bagaimana detail publikasi ilmiah PLTS 600 Wp di JUPAMU 2026?",
+      "a_en": "Oktafian led a 5-member multidisciplinary team in Gunung Kidul commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights with automatic LDR dusk-to-dawn control (11-12 hr/night, 20-36 hr reserve). Unit cost reached Rp 253,000 vs Rp 2,036,000 for grid extension (87.6% CAPEX savings), published in JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297.",
+      "a_id": "Oktafian memimpin tim 5 anggota di Gunung Kidul merancang dan mengoperasikan 6 titik PJU PLTS off-grid 100 Wp (total 600 Wp, baterai LiFePO4 cadangan 20-36 jam, kontrol LDR 11-12 jam/malam) dengan efisiensi CAPEX 87,6% (Rp 253.000 vs Rp 2.036.000 tarik jaringan), terbit di JUPAMU Vol. 1 No. 3 (Mei 2026), DOI 10.66031/jupamu.v1i3.297.",
+      "citations": [
+        { "label": "Verify DOI 10.66031", "href": "https://doi.org/10.66031/jupamu.v1i3.297", "ext": true },
+        { "label": "Solar LCOE Lab 01", "href": "labs/01-pln-20kv-pdkb-solar-lcoe/" }
+      ]
+    },
+    {
+      "id": "plc_s7_1200",
+      "keywords": ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "interlock", "e-stop", "bottle", "botol", "iec 61131"],
+      "q_en": "What is verified in the Siemens S7-1200 & Beckhoff TwinCAT 3 PLC work?",
+      "q_id": "Apa bukti pengalaman PLC Siemens S7-1200 dan TwinCAT 3?",
+      "a_en": "Oktafian programmed 10 industrial LAD/FBD/SCL modules in Siemens TIA Portal (CPU 1214 DC/DC/DC) plus Beckhoff TwinCAT 3 Structured Text. The flagship automated milk-filling line enforces hardwired Normally Closed E-Stop (%I0.1, fail-safe on wire break), mutual-exclusion interlocks between Conveyor (%Q0.0) and Fill Valve (%Q0.1) with 0 overlap states verified across 10,000 simulated scans, heater loop (%Q0.4 < 63 C), and low-level refill/alarm (%Q0.6/%Q0.5 < 50 L).",
+      "a_id": "Oktafian memprogram 10 modul LAD/FBD/SCL pada Siemens TIA Portal (CPU 1214) dan Beckhoff TwinCAT 3 Structured Text. Lini pengisian botol otomatisnya menerapkan E-Stop Normally Closed (%I0.1 fail-safe bila kabel putus), interlock mutual-exclusion Konveyor (%Q0.0) vs Katup Isi (%Q0.1) dengan 0 overlap di 10.000 scan, pemanas < 63 C, dan alarm level < 50 L.",
+      "citations": [
+        { "label": "PLC Case Study", "href": "projects/s7-1200-plc-edge-iiot/" },
+        { "label": "Run PLC WASM Lab", "href": "labs/06-plc-s7-1200-scan-interlock/wasm/" },
+        { "label": "TIA Demo Video", "href": "https://youtu.be/XCzKxR5flfQ", "ext": true }
+      ]
+    },
+    {
+      "id": "cost_governance_laravel",
+      "keywords": ["laravel", "php", "mysql", "394", "6255", "sha-256", "sha256", "iso 37001", "owasp", "etag", "cost", "biaya", "governance", "inka", "nda", "dummy", "gitlab", "enterprise"],
+      "q_en": "What software engineering & security depth is proved in the Laravel platform?",
+      "q_id": "Bagaimana pembuktian rekayasa perangkat lunak Laravel, keamanan, & 394 tes?",
+      "a_en": "At PT INKA EDC, Oktafian co-architected a 6-division rolling stock cost-estimation and tiered executive approval platform (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) supporting 2,000-unit BOMs, monotonic Incoterms 2020 stages, ISO 37001 Segregation of Duties (22 personas), fixed-precision integer arithmetic, HTTP 409 OCC, HTTP 422 upstream locks, append-only SHA-256 hash chains verified in O(1) memory, -85% HTTP 304 ETag payload savings, and 394 automated tests (>6,255 assertions). Public demos strictly use clean-room [DUMMY EXAMPLE] integers to respect NDA.",
+      "a_id": "Di PT INKA EDC, Oktafian turut merancang platform estimasi biaya manufaktur 6 divisi (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) dengan ISO 37001 Segregation of Duties (22 persona), aritmetika presisi tetap (tanpa drift float), kunci konkurensi HTTP 409/422, rantai audit SHA-256 O(1), penghematan payload -85% HTTP 304 ETag, dan 394 tes otomatis (>6.255 asersi). Demo publik memakai angka [DUMMY EXAMPLE] demi mematuhi NDA.",
+      "citations": [
+        { "label": "Cost Governance Case Study", "href": "projects/enterprise-cost-governance/" },
+        { "label": "Audit Lab 04", "href": "labs/04-cost-governance-var-sha256/" },
+        { "label": "Clean-Room GitHub Repo", "href": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance", "ext": true }
+      ]
+    },
+    {
+      "id": "uii_thesis_edge_ml",
+      "keywords": ["thesis", "skripsi", "paddy", "sawah", "93.34", "naive bayes", "sim7000e", "4g", "lte", "tcs3200", "2302000", "2.30m", "dspace", "emlearn", "tinyml", "56 b"],
+      "q_en": "How did the UII solar 4G LTE thesis achieve 93.34% on-device ML accuracy?",
+      "q_id": "Bagaimana detail skripsi IoT sawah 4G LTE tenaga surya & Naive Bayes 93,34%?",
+      "a_en": "Oktafian's defended UII undergraduate thesis deployed an off-grid 2.2 m solar telemetry pole (21.41 V solar open-loop regulated to 12.00 V via XL4015, ~2.8-day autonomy) combining SIM7000E 4G LTE/NB-IoT, FC-28 moisture, and TCS3200 optical RGB sensing. An on-device Gaussian Naive Bayes classifier (6 classes, 56 B SRAM weights) achieved 93.34% field accuracy (n = 50, mean error 6.66%) at an exact Rp 2,302,000 zero-variance BOM, archived openly in UII DSpace (handle 123456789/58423).",
+      "a_id": "Skripsi UII Oktafian membangun tiang telemetri sawah 2,2 m bertenaga surya penuh (21,41 V teregulasi 12,00 V via XL4015, otonomi ~2,8 hari) dengan SIM7000E 4G LTE, sensor kelembapan FC-28, dan TCS3200 RGB. Klasifikasi Gaussian Naive Bayes langsung di perangkat (56 B SRAM) mencapai akurasi lapangan 93,34% (n = 50) tepat sesuai anggaran Rp 2.302.000, tersimpan terbuka di UII DSpace.",
+      "citations": [
+        { "label": "UII DSpace Handle", "href": "https://dspace.uii.ac.id/handle/123456789/58423", "ext": true },
+        { "label": "TinyML Lab 03", "href": "labs/03-edge-tinyml-emlearn-quantization/" },
+        { "label": "Live Naive Bayes Twin", "href": "index.html#sim-naive-bayes" }
+      ]
+    },
+    {
+      "id": "iot_hardware_portfolio",
+      "keywords": ["fire", "kebakaran", "hydroponic", "hidroponik", "parking", "parkir", "hc-sr04", "dht11", "dht22", "mq-135", "esp8266", "uart", "97.8"],
+      "q_en": "What additional embedded IIoT hardware builds exist in the 11 repos?",
+      "q_id": "Apa saja proyek hardware IIoT lain di antara 11 repositori GitHub?",
+      "a_en": "Beyond the 15 kW SCADA and 4G LTE Thesis pole, Oktafian built 3 more documented hardware systems: (1) ESP32 3-Sensor Forest Fire Early Warning fusing IR Flame (< 2000), DHT11 (>= 30 C), and MQ-135 (> 1800) with OLED alerts and 97.8% sensitivity across 50k ROC frames (Lab 05); (2) ESP32 Hydroponic Telemetry with HC-SR04 (<= 20.0 cm) interlock and prepared-SQLi-safe PHP/MySQL portal (Lab 08 + YouTube demos); (3) Dual-MCU Arduino Uno + ESP8266 9600 bps UART Smart Parking safety monitor (Lab 09).",
+      "a_id": "Selain SCADA 15 kW dan Skripsi 4G LTE, terdapat 3 proyek hardware terdokumentasi lainnya: (1) Detektor Kebakaran Hutan ESP32 fusi 3 sensor (IR Flame, DHT11 >= 30 C, MQ-135, sensitivitas 97,8% pada 50 ribu frame ROC, Lab 05); (2) Hidroponik ESP32 + HC-SR04 <= 20 cm dengan portal PHP/MySQL anti-SQLi (Lab 08); (3) Smart Parking Dual-MCU Arduino Uno + ESP8266 UART 9600 bps (Lab 09).",
+      "citations": [
+        { "label": "All 11 Projects Catalog", "href": "index.html#all-projects" },
+        { "label": "All 9 Labs Hub", "href": "labs/" }
+      ]
+    },
+    {
+      "id": "education_iabee_smk",
+      "keywords": ["education", "pendidikan", "uii", "gpa", "ipk", "3.20", "iabee", "washington accord", "ban-pt", "smk", "telkom", "mikrotik", "ukk", "srk"],
+      "q_en": "What are Oktafian's academic degrees & international accreditations?",
+      "q_id": "Apa riwayat pendidikan, IPK, akreditasi IABEE, & sertifikasi kompetensi?",
+      "a_en": "Oktafian earned a B.Eng. (S.T.) in Electrical Engineering from Universitas Islam Indonesia (Sep 2021 - Oct 2025, GPA 3.20 / 4.00, 144 SKS). The program holds BAN-PT Unggul and IABEE international accreditation (Full Signatory of the IEA Washington Accord). Previously at SMK Telkom Malang (2018 - 2021, Computer & Network Engineering, avg 89.94/100), he earned a UKK Network Technician certification with PT BEON Intermedia x MikroTik (VLAN & Routing, No. SRK/479).",
+      "a_id": "Oktafian adalah Sarjana Teknik (S.T.) Teknik Elektro Universitas Islam Indonesia (Sep 2021 - Okt 2025, IPK 3,20 / 4,00, 144 SKS) dari program studi terakreditasi Unggul BAN-PT dan IABEE (Full Signatory Washington Accord). Sebelumnya di SMK Telkom Malang (2018-2021, TKJ, rata-rata 89,94/100), tersertifikasi UKK Teknisi Jaringan PT BEON Intermedia x MikroTik (SRK/479).",
+      "citations": [
+        { "label": "Education & Timeline", "href": "index.html#about" },
+        { "label": "JSON Resume v1.0", "href": "resume.json" }
+      ]
+    },
+    {
+      "id": "toefl_english",
+      "keywords": ["toefl", "english", "inggris", "590", "listening", "c1", "cefr", "b2", "1507638", "communication", "bahasa"],
+      "q_en": "What is his verified English proficiency for multinational teams?",
+      "q_id": "Berapa skor TOEFL dan kemampuan Bahasa Inggris untuk tim global?",
+      "a_en": "Oktafian holds an Official ETS TOEFL ITP Level 1 score of 590 (Silver Certificate No. 1507638, tested 07 Oct 2025): overall CEFR B2 (cut >= 543) with Listening 63/68 (CEFR C1), Structure & Written Expression 63/68, and Reading 51/67. The privacy-safe public certificate PDF is linked directly in the dossier.",
+      "a_id": "Oktafian memiliki sertifikat resmi ETS TOEFL ITP Level 1 skor 590 (Silver, No. 1507638, 07 Okt 2025): tingkat keseluruhan CEFR B2 (ambang >= 543), dengan kemampuan Listening 63/68 (setara CEFR C1), Structure 63/68, dan Reading 51/67. Salinan sertifikat publik bebas PII tersedia untuk verifikasi langsung.",
+      "citations": [
+        { "label": "Open TOEFL 590 PDF", "href": "assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" }
+      ]
+    },
+    {
+      "id": "availability_relocation",
+      "keywords": ["available", "relocation", "relokasi", "shift", "location", "lokasi", "madiun", "jakarta", "singapore", "remote", "kapan", "ready", "notice"],
+      "q_en": "When can he start, and is he open to shift work & relocation?",
+      "q_id": "Kapan bisa mulai bekerja, dan apakah siap sistem shift & relokasi?",
+      "a_en": "Based in Madiun, East Java, Indonesia, Oktafian is immediately available for full-time onboarding, accustomed to strict K3 field safety and shift standby duties (proven during PT PLN PEPARNAS XVII zero-outage standby), and open to nationwide relocation across Indonesia as well as APAC, Middle East, Europe, or remote international engineering roles.",
+      "a_id": "Berdomisili di Madiun, Jawa Timur, Oktafian siap bergabung segera untuk posisi penuh waktu, terbiasa disiplin K3 lapangan & piket standby (terbukti nol pemadaman di PT PLN saat siaga PEPARNAS XVII), serta bersedia relokasi di seluruh Indonesia maupun penempatan internasional / remote.",
+      "citations": [
+        { "label": "Field Relocation Globe", "href": "index.html#about" },
+        { "label": "Contact & Schedule", "href": "index.html#dossier" }
+      ]
+    },
+    {
+      "id": "ai_fundamentals_discipline",
+      "keywords": ["ai", "vibe", "vibecode", "fundamental", "troubleshooting", "automation", "testing", "sbom", "ci", "lighthouse", "playwright"],
+      "q_en": "How does Oktafian use AI & automation without 'vibe-coding'?",
+      "q_id": "Bagaimana Oktafian memakai AI & otomasi dengan kuat secara fundamental (bukan vibe code)?",
+      "a_en": "Oktafian treats AI as an accelerator only after verifying first-principles physics, IEC/IEEE equations, NC hardware safety logic, and SQL/ACID invariants. Every deliverable passes deterministic gates: 394 PHPUnit tests (>6,255 assertions), 28/28 Playwright + axe-core checks, Lighthouse CI (>= 98), 40-char SHA-pinned workflows (0 CVEs, CycloneDX 1.6 SBOM with 178 packages), and 9 public Google Colab + 2 Pyodide WASM verifications.",
+      "a_id": "Oktafian menggunakan AI sebagai akselerator setelah mengunci persamaan fisika/IEC/IEEE, logika keselamatan NC hardware, dan skema ACID terlebih dahulu. Setiap kode wajib lolos gerbang deterministik: 394 tes PHPUnit, 28/28 uji Playwright + axe-core, Lighthouse CI, CycloneDX 1.6 SBOM (0 CVE), serta 9 lab Google Colab (+2 WASM).",
+      "citations": [
+        { "label": "Fundamentals & Troubleshooting", "href": "index.html#fundamentals" },
+        { "label": "CI Telemetry & Edge APIs", "href": "index.html#telemetry" }
+      ]
+    },
+    {
+      "id": "big4_risk_governance",
+      "keywords": ["big 4", "deloitte", "pwc", "ey", "kpmg", "risk", "audit", "purdue", "iec 62443", "esg", "security", "cyber", "advisory"],
+      "q_en": "Why is Oktafian suited for Big 4 Technology Risk, OT Security, or ESG?",
+      "q_id": "Mengapa cocok untuk Big 4 Technology Risk, OT Security, atau ESG?",
+      "a_en": "He pairs hands-on Purdue L0-L2 OT safety (20 kV PT PLN live switchgear, 5 kV EL817 opto-isolation, hardwired NC PLC interlocks) with enterprise controls: ISO 37001 Segregation of Duties across 22 personas, OWASP Top 10:2025, append-only SHA-256 tamper detection verified by 394 tests, CycloneDX 1.6 SBOM governance, plus quantified Scope-2 reliability (18,143.2 kWh) and 87.6% off-grid Solar PV ESG economics.",
+      "a_id": "Ia memadukan penguasaan OT lapangan Purdue L0-L2 (20 kV PLN, opto-isolasi 5 kV, interlock PLC NC) dengan tata kelola TI: ISO 37001 Segregation of Duties 22 persona, OWASP Top 10:2025, audit SHA-256 anti-ubah (394 tes), CycloneDX 1.6 SBOM, serta kuantifikasi ESG kelistrikan 18.143,2 kWh dan efisiensi PLTS 87,6%.",
+      "citations": [
+        { "label": "Cost Governance Study", "href": "projects/enterprise-cost-governance/" },
+        { "label": "Verify 7 Proof Anchors", "href": "index.html#role-matcher" }
+      ]
+    },
+    {
+      "id": "datacenter_bms_controls",
+      "keywords": ["data center", "datacenter", "aws", "equinix", "bms", "epms", "facility", "critical", "ups", "chiller", "uptime"],
+      "q_en": "How does his experience map to Data Center Electrical / BMS Controls?",
+      "q_id": "Sejauh mana kecocokan untuk Data Center Electrical & BMS/Controls?",
+      "a_en": "Direct transfer across 4 pillars: (1) 20 kV utility switchgear & zero-outage PEPARNAS XVII standby discipline (0 K3 incidents); (2) 380 VAC 3-phase motor protection + Schneider PM2230 Modbus RS-485 metering & 300/5 A Class 0.5 CT sizing; (3) PT100 thermal telemetry & Sparkplug B stale-quality NDEATH fault detection so silent zeros never mask failures; (4) ETS TOEFL ITP 590 (Listening 63/68 C1) for global operations.",
+      "a_id": "Keahlian langsung relevan di 4 pilar: (1) switchgear 20 kV & siaga nol-padam PEPARNAS XVII (0 insiden K3); (2) panel proteksi motor 380 VAC + Schneider PM2230 Modbus RS-485 & CT 300/5 A; (3) telemetri suhu PT100 + deteksi kualitas basi Sparkplug B NDEATH; (4) TOEFL ITP 590 (Listening C1) siap shift operasional global.",
+      "citations": [
+        { "label": "Data Center Value Fit", "href": "index.html#role-matcher" },
+        { "label": "Motor SCADA Twin", "href": "index.html#sim-motor-scada" }
+      ]
+    },
+    {
+      "id": "automation_edge_ecosystem",
+      "keywords": ["edge", "cloudflare", "d1", "turnstile", "pwa", "extension", "chrome", "colab", "wasm", "api", "ics", "vcard"],
+      "q_en": "What full-stack automations power this portfolio & Career OS?",
+      "q_id": "Apa saja fitur otomasi modern yang berjalan di portofolio dan Career OS ini?",
+      "a_en": "The portfolio runs dual-origin on GitHub Pages + Cloudflare Pages with 9 live Serverless Edge Functions (/api/health, /api/edge-telemetry, /api/jd-match, /api/ask, /api/dossier, /api/interview-ics, /api/vcard, /api/badge.svg, /api/contact gated by Managed Turnstile + Cloudflare D1), 9 Colab notebooks (+2 in-browser Pyodide WASM apps), an offline Apply Studio PWA, Chrome MV3 HITL Co-Pilot v6.0, and a local CLI Career OS (zero blind auto-apply).",
+      "a_id": "Portofolio ini berjalan dual-origin (GitHub Pages + Cloudflare Pages) dengan 9 Edge API aktif (termasuk /api/jd-match, /api/ask, /api/vcard, /api/interview-ics, dan /api/contact D1 + Turnstile), 9 lab Colab (+2 Python WASM di browser), Apply Studio PWA offline, ekstensi Chrome MV3 Co-Pilot v6.0, dan Career OS CLI lokal.",
+      "citations": [
+        { "label": "Cloudflare Edge Panel", "href": "index.html#edge-automation-panel" },
+        { "label": "Live Edge Dossier JSON", "href": "https://oktafianbp-portfolio.pages.dev/api/dossier", "ext": true }
+      ]
+    },
+    {
+      "id": "cv_downloads_contact",
+      "keywords": ["cv", "resume", "pdf", "download", "unduh", "email", "contact", "kontak", "interview", "wawancara", "linkedin", "github", "gitlab", "notion"],
+      "q_en": "Which CV PDF should HR download and how to schedule an interview?",
+      "q_id": "CV PDF mana yang paling cocok diunduh HRD dan bagaimana menjadwalkan interview?",
+      "a_en": "Three role-tailored 2-page ATS PDFs are ready on Google Drive: Track A (Power, Protection & PLC/SCADA), Track B (IIoT & Industrial Software), and Master Hybrid (MNC & Big 4). You can email ooktafian77@gmail.com, open the prefilled Gmail/D1 Inbox dialog, download an instant .vcf contact card or .ics interview invite, or explore Notion & GitHub.",
+      "a_id": "Tersedia 3 varian CV ATS 2 halaman di Google Drive: Track A (Power, Proteksi & PLC), Track B (IIoT & Software), dan Master Hybrid. Anda dapat langsung membuka dialog Hire / Contact (Gmail atau Inbox D1 Turnstile), mengunduh kartu kontak .vcf, atau mengunduh undangan kalender .ics.",
+      "citations": [
+        { "label": "Download 2p ATS CVs", "href": "index.html#dossier" },
+        { "label": "Download vCard (.vcf)", "href": "https://oktafianbp-portfolio.pages.dev/api/vcard", "ext": true }
+      ]
+    }
+  ]
+}

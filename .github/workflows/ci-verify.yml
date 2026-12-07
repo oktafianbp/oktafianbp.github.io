@@ -43,6 +43,7 @@ jobs:
           node --check scripts/theme-boot.js
           node --check scripts/main.js
           node --check scripts/v9_kinetic.js
+          node --check scripts/v11_flagship.js
           node --check scripts/simulators.js
           node --check sw.js
           node --check --input-type=module < functions/_middleware.js
@@ -51,6 +52,8 @@ jobs:
           node --check --input-type=module < functions/api/badge.svg.js
           node --check --input-type=module < functions/api/interview-ics.js
           node --check --input-type=module < functions/api/jd-match.js
+          node --check --input-type=module < functions/api/ask.js
+          node --check --input-type=module < functions/api/vcard.js
           node --check --input-type=module < functions/api/dossier.js
           node --check --input-type=module < functions/api/contact.js
 

@@ -1,0 +1,717 @@
+(function () {
+  "use strict";
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  var ROOT = (document.body && document.body.dataset && document.body.dataset.root) || "";
+
+  function toast(msg) {
+    if (typeof window.OBPToast === "function") window.OBPToast(msg);
+  }
+
+  function copyStr(text, msg) {
+    if (typeof window.OBPCopyText === "function") window.OBPCopyText(text, msg);
+    else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }).catch(function () {});
+    }
+  }
+
+  function trace(code, detail) {
+    if (typeof window.OBPTraceLog === "function") window.OBPTraceLog(code, detail);
+  }
+
+  function prefersReduced() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  // Grounded Q&A Dossier Agent (#ask-dialog) backed 100% by data/dossier_qa.json.
+  var askDialog = byId("ask-dialog");
+  var askCloseBtn = byId("ask-close");
+  var askThread = byId("ask-thread");
+  var askForm = byId("ask-form");
+  var askInput = byId("ask-input");
+  var askKbPromise = null;
+  var askLastFocus = null;
+
+  function loadQaKb() {
+    if (askKbPromise) return askKbPromise;
+    askKbPromise = fetch(ROOT + "data/dossier_qa.json")
+      .then(function (r) { return r.ok ? r.json() : { intents: [] }; })
+      .catch(function () { return { intents: [] }; });
+    return askKbPromise;
+  }
+
+  function detectIndonesian(q) {
+    return /\b(apa|apakah|bagaimana|mengapa|kenapa|berapa|dimana|di mana|kapan|siapa|yang|untuk|dengan|dan|atau|skripsi|kelistrikan|perusahaan|siap|bisa|tidak|punya)\b/i.test(q || "");
+  }
+
+  function appendAskMessage(role, badgeText, bodyText, citations) {
+    if (!askThread) return;
+    var item = document.createElement("article");
+    item.className = "ask-msg ask-msg-" + role;
+    if (badgeText) {
+      var hd = document.createElement("div");
+      hd.className = "ask-msg-badge mono";
+      hd.textContent = badgeText;
+      item.appendChild(hd);
+    }
+    var p = document.createElement("p");
+    p.className = "ask-msg-text";
+    p.textContent = bodyText;
+    item.appendChild(p);
+    if (citations && citations.length) {
+      var row = document.createElement("div");
+      row.className = "ask-citations";
+      citations.forEach(function (c) {
+        var a = document.createElement("a");
+        a.className = "ask-cite-link";
+        a.href = c.ext ? c.href : (ROOT + String(c.href || "").replace(/^\/+/, ""));
+        a.textContent = c.label + " ->";
+        if (c.ext) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        } else if (a.href.indexOf("#") !== -1) {
+          a.addEventListener("click", function () { closeAskModal(); });
+        }
+        row.appendChild(a);
+      });
+      item.appendChild(row);
+    }
+    askThread.appendChild(item);
+    askThread.scrollTop = askThread.scrollHeight;
+  }
+
+  var STOP_ASK_RE = /^(?:what|when|where|which|who|whom|whose|why|how|does|have|has|had|with|from|this|that|they|their|about|could|would|should|into|only|more|oktafian|bayu|prakosa|apakah|bagaimana|mengapa|kenapa|berapa|kapan|dimana|siapa|bisa|dapat|untuk|dengan|yang|adalah|dari|pada|atau|tidak|saja|juga|dalam|tentang|punya|sudah)$/i;
+
+  function scoreQaIntent(low, tokens, intent) {
+    var sc = 0;
+    (intent.keywords || []).forEach(function (kw) {
+      if (low.indexOf(kw) !== -1) sc += kw.indexOf(" ") !== -1 ? 5 : 3;
+    });
+    var hay = (intent.q_en + " " + intent.q_id + " " + intent.a_en + " " + intent.a_id).toLowerCase();
+    tokens.forEach(function (t) {
+      if (t.length >= 4 && !STOP_ASK_RE.test(t) && hay.indexOf(t) !== -1) sc += 1;
+    });
+    return sc;
+  }
+
+  function runAskQuery(rawQ) {
+    var q = String(rawQ || "").trim();
+    if (!q || !askThread) return;
+    appendAskMessage("user", "YOU ASKED", q, null);
+    var isId = detectIndonesian(q);
+    var t0 = typeof performance !== "undefined" ? performance.now() : 0;
+
+    loadQaKb().then(function (kb) {
+      var intents = Array.isArray(kb.intents) ? kb.intents : [];
+      var low = q.toLowerCase();
+      var tokens = low.split(/[^a-z0-9./-]+/).filter(Boolean);
+      var best = null;
+      var bestScore = 0;
+      intents.forEach(function (it) {
+        var s = scoreQaIntent(low, tokens, it);
+        if (s > bestScore) { bestScore = s; best = it; }
+      });
+      var ms = t0 ? Math.max(0.2, performance.now() - t0).toFixed(1) : "1.0";
+
+      if (!best || bestScore < 3) {
+        var fallbackTxt = isId
+          ? "Topik tersebut berada di luar data terverifikasi (CV, PT PLN, PT INKA EDC, Skripsi UII, DOI JUPAMU). Agar tidak mengarang fakta, silakan hubungi ooktafian77@gmail.com langsung atau pilih pertanyaan teknis di atas."
+          : "That topic is outside Oktafian's verified CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records. Rather than guessing, please email ooktafian77@gmail.com directly or click one of the verified starter questions above.";
+        appendAskMessage(
+          "agent",
+          "GROUNDED GUARDRAIL · OUT OF RECORD · " + ms + " ms",
+          fallbackTxt,
+          [
+            { label: "Download 2p ATS CVs", href: "index.html#dossier" },
+            { label: "Verify 7 Proof Anchors", href: "index.html#role-matcher" }
+          ]
+        );
+        trace("ASK_GUARDRAIL", "no_match q=" + q.slice(0, 32));
+        return;
+      }
+
+      var ans = isId ? best.a_id : best.a_en;
+      appendAskMessage(
+        "agent",
+        "GROUNDED · 0% HALLUCINATION · " + ms + " ms",
+        ans,
+        best.citations || []
+      );
+      trace("ASK_MATCH", "intent=" + best.id + " score=" + bestScore);
+    });
+  }
+
+  function openAskModal() {
+    if (!askDialog) return;
+    askLastFocus = document.activeElement;
+    if (askThread && askThread.children.length === 0) {
+      appendAskMessage(
+        "agent",
+        "VERIFIED DOSSIER READY · 16 GROUNDED TOPICS",
+        "Ask any question in English or Bahasa Indonesia about Oktafian's PT PLN 20 kV PDKB work, PT INKA 15 kW Motor SCADA, Siemens S7-1200 PLC, Laravel 11 / SHA-256 governance, UII Solar 4G LTE thesis, TOEFL 590, or availability.",
+        [{ label: "All 11 GitHub Projects", href: "index.html#all-projects" }]
+      );
+    }
+    if (typeof askDialog.showModal === "function" && !askDialog.open) askDialog.showModal();
+    if (askInput) askInput.focus();
+  }
+
+  function closeAskModal() {
+    if (!askDialog) return;
+    if (typeof askDialog.close === "function" && askDialog.open) askDialog.close();
+    if (askLastFocus && typeof askLastFocus.focus === "function") askLastFocus.focus();
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-open-ask], #ask-dossier-btn, #mobile-ask-trigger")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var drawer = byId("mobile-drawer");
+      if (drawer && !drawer.hidden) {
+        var mbtn = byId("mobile-nav-btn");
+        if (mbtn) mbtn.click();
+      }
+      openAskModal();
+    });
+  });
+  if (askCloseBtn) askCloseBtn.addEventListener("click", closeAskModal);
+  if (askDialog) {
+    askDialog.addEventListener("click", function (e) { if (e.target === askDialog) closeAskModal(); });
+    askDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeAskModal(); });
+  }
+  if (askForm && askInput) {
+    askForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = askInput.value.trim();
+      if (!q) return;
+      askInput.value = "";
+      runAskQuery(q);
+    });
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-ask-q]")).forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      openAskModal();
+      runAskQuery(chip.getAttribute("data-ask-q") || chip.textContent);
+    });
+  });
+
+  // Structured 30-60-90 Day Engineering Ramp-Up Tabs inside 00B.
+  var RAMP_PLANS = {
+    power: {
+      headline: "Structured 90-Day Engineering Onboarding Blueprint (Power & 20 kV Protection)",
+      steps: [
+        { lead: "Days 1-30 (Audit & Safety):", body: "Master plant SLD/P&ID drawings, K3 lock-out/tag-out procedures, switchgear relay settings, and feeder load baselines." },
+        { lead: "Days 31-60 (Build & Verify):", body: "Execute PM/PDKB inspections, ETAP/pandapower coordination checks, and CT burden verification without unscheduled outages." },
+        { lead: "Days 61-90 (Commission & Scale):", body: "Deliver quantified SAIDI/SAIFI & energy-preservation reporting alongside handover-ready Diataxis maintenance runbooks." }
+      ]
+    },
+    automation: {
+      headline: "Structured 90-Day Engineering Onboarding Blueprint (PLC / SCADA & Controls)",
+      steps: [
+        { lead: "Days 1-30 (I/O & Interlocks):", body: "Audit PLC I/O tag tables, hardwired NC E-Stop safety paths, RS-485/Modbus register maps, and HMI alarm priorities." },
+        { lead: "Days 31-60 (Logic & FAT):", body: "Program deterministic LAD/FBD/SCL sequences, run mutual-exclusion interlock sweeps (0 overlaps), and isolate noisy power/signal wiring." },
+        { lead: "Days 61-90 (SAT & Operator Training):", body: "Complete Factory/Site Acceptance Tests, ISA-18.2 alarm rationalization, and clear troubleshooting runbooks for shift technicians." }
+      ]
+    },
+    datacenter: {
+      headline: "Structured 90-Day Engineering Onboarding Blueprint (Data Center Critical Infrastructure)",
+      steps: [
+        { lead: "Days 1-30 (Critical Flow & SOP):", body: "Learn redundant MV/LV power paths, BMS/EPMS Modbus points, chiller/compressor thermal envelopes, and escalation runbooks." },
+        { lead: "Days 31-60 (Telemetry & Drills):", body: "Validate stale-quality comms alarms, CT/PT100 sensor health, and incident shift-handover checklists under 100% K3 compliance." },
+        { lead: "Days 61-90 (Uptime Optimization):", body: "Contribute preventive capacity trend analysis and zero-downtime maintenance execution across 24/7 facility shifts." }
+      ]
+    },
+    software: {
+      headline: "Structured 90-Day Engineering Onboarding Blueprint (IIoT & Enterprise Full-Stack)",
+      steps: [
+        { lead: "Days 1-30 (Schema & Tests):", body: "Map API contracts, ACID boundaries, existing CI gates, and hardware-to-cloud telemetry queues before shipping feature code." },
+        { lead: "Days 31-60 (Harden & Optimize):", body: "Ship tested modules (PHPUnit/Playwright), enforce OWASP Top 10:2025 guards, and cut payload/latency via ETag or RTOS core pinning." },
+        { lead: "Days 61-90 (Observability & Release):", body: "Deliver SHA-pinned CI/CD reproducibility, CycloneDX SBOM compliance, and clean Diataxis architecture documentation." }
+      ]
+    },
+    risk: {
+      headline: "Structured 90-Day Engineering Onboarding Blueprint (OT Cyber, Risk & ESG Governance)",
+      steps: [
+        { lead: "Days 1-30 (Control Mapping):", body: "Baseline Purdue L0-L4 zone boundaries, ISO 37001 Segregation of Duties matrices, and utility ESG Scope-2 data pipelines." },
+        { lead: "Days 31-60 (Audit & Evidence):", body: "Verify cryptographic ledger integrity, HTTP 409/422 approval gates, and SBOM/CVE supply-chain compliance across teams." },
+        { lead: "Days 61-90 (Executive Reporting):", body: "Present defensible board-ready risk findings uniting physical OT constraints with measurable financial/compliance controls." }
+      ]
+    }
+  };
+
+  var valTabBtns = Array.prototype.slice.call(document.querySelectorAll("[data-val-tab]"));
+  var valPanels = Array.prototype.slice.call(document.querySelectorAll("[data-val-panel]"));
+  var rampHeadlineEl = byId("val-ramp-headline");
+  var rampListEl = byId("val-ramp-list");
+
+  function renderRampPlan(roleKey) {
+    var rp = RAMP_PLANS[roleKey] || RAMP_PLANS.power;
+    if (rampHeadlineEl) rampHeadlineEl.textContent = rp.headline;
+    if (rampListEl) {
+      rampListEl.innerHTML = "";
+      rp.steps.forEach(function (st) {
+        var li = document.createElement("li");
+        var b = document.createElement("strong");
+        b.textContent = st.lead + " ";
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(st.body));
+        rampListEl.appendChild(li);
+      });
+    }
+  }
+
+  valTabBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-val-tab");
+      valTabBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      valPanels.forEach(function (p) { p.hidden = p.getAttribute("data-val-panel") !== k; });
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-jd-preset]")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      renderRampPlan(btn.getAttribute("data-jd-preset") || "power");
+    });
+  });
+  renderRampPlan("power");
+
+  // 1-Click Recruiter Forward Actions (.vcf vCard fallback + Slack/WA Card + AI Verification Prompt).
+  var btnCopySlack = byId("btn-copy-slack");
+  if (btnCopySlack) {
+    btnCopySlack.addEventListener("click", function () {
+      var track = (byId("jd-out-track") && byId("jd-out-track").textContent) || "OT-IT SYSTEMS ENGINEER";
+      var head = (byId("val-headline") && byId("val-headline").textContent) || "";
+      var cvUrl = (byId("jd-out-cv") && byId("jd-out-cv").href) || "https://oktafianbp.github.io/#dossier";
+      var msg =
+        "*Candidate Recommendation: Oktafian Bayu Prakosa, S.T.*\n" +
+        "*Track:* " + track + "\n" +
+        "*Credentials:* B.Eng. UII (IABEE Washington Accord, GPA 3.20/4.00) | ETS TOEFL ITP 590 (Listening C1)\n" +
+        "*Fit Highlight:* " + head + "\n" +
+        "*2-Page CV PDF:* " + cvUrl + "\n" +
+        "*Interactive Proofs & 9 Colab Labs:* https://oktafianbp.github.io/\n" +
+        "*Direct Email:* ooktafian77@gmail.com";
+      copyStr(msg, "Copied formatted Slack / Teams / WhatsApp candidate card.");
+      trace("FORWARD_CARD", "Copied HR Slack/WA packet");
+    });
+  }
+
+  var btnAiPrompt = byId("btn-copy-ai-prompt");
+  if (btnAiPrompt) {
+    btnAiPrompt.addEventListener("click", function () {
+      var prompt =
+        "Evaluate candidate Oktafian Bayu Prakosa, S.T. objectively for our open engineering role using ONLY verified data from:\n" +
+        "1) https://oktafianbp.github.io/llms-full.txt\n" +
+        "2) https://oktafianbp.github.io/resume.json\n" +
+        "3) https://oktafianbp-portfolio.pages.dev/api/dossier\n" +
+        "List verified technical evidence (PT PLN 20 kV PDKB, PT INKA 15 kW Motor SCADA, Siemens S7-1200 PLC, Laravel 394-test governance, JUPAMU DOI, UII 4G LTE thesis), identify any gaps honestly, and suggest 3 technical interview questions.";
+      copyStr(prompt, "Copied AI Verification Prompt for AI Assistants / LLMs.");
+      trace("AI_PROMPT_COPY", "Copied external LLM verification prompt");
+    });
+  }
+
+  // Interactive Before vs After Fault & Impact Split-Slider (#compare-lab).
+  var COMPARE_SCENARIOS = {
+    motor: {
+      delta: "Modbus Latency: 200-800 ms stall -> < 10 ms deterministic Core 0/1",
+      before: {
+        tag: "BEFORE · NAIVE SINGLE-LOOP + 50/5 A CT",
+        title: "Stalled Protection & CT Saturation at 180 A DOL Startup",
+        stats: ["200-800 ms Wi-Fi stall", "50/5 A CT saturates @ 180 A", "220 VAC EMI garbles RS-485"],
+        svg: '<rect x="14" y="20" width="236" height="44" rx="6" fill="#450A0A" stroke="#F87171"/><text x="132" y="46" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="12">BLOCKING HTTP + MODBUS LOOP</text><polyline fill="none" stroke="#FCA5A5" stroke-width="2" points="16,96 72,96 86,74 102,112 120,76 142,108 184,96 246,96"/><text x="16" y="128" fill="#FECACA" font-family="monospace" font-size="11">180 A INRUSH -> CT CLIPPED + FALSE TRIP</text>'
+      },
+      after: {
+        tag: "AFTER · DUAL-CORE ESP32 + 300/5 A CLASS 0.5 + 5 kV EL817",
+        title: "Deterministic 500 ms Core 1 Safety & < 10 ms Core 0 Web SCADA",
+        stats: ["< 10 ms WebSocket HMI", "300/5 A linear through 180 A", "7.0 s Debounce + NVS Latch"],
+        svg: '<rect x="14" y="20" width="112" height="44" rx="6" fill="#064E3B" stroke="#34D399"/><text x="70" y="46" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="11">CORE 1: 500ms</text><rect x="138" y="20" width="112" height="44" rx="6" fill="#0B5D4E" stroke="#5EEAD4"/><text x="194" y="46" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11">CORE 0: &lt;10ms</text><polyline fill="none" stroke="#34D399" stroke-width="2.2" points="16,104 54,104 68,78 96,94 148,96 246,96"/><text x="16" y="128" fill="#5EEAD4" font-family="monospace" font-size="11">CLEAN 25.64 A STEADY · TRIP @ 29.49 A</text>'
+      }
+    },
+    pln: {
+      delta: "Reliability: SAIDI 14.00 -> 5.36 min/cust (>55% cut) · 18,143.2 kWh preserved",
+      before: {
+        tag: "BEFORE · SCHEDULED 20 kV FEEDER SHUTDOWN",
+        title: "Planned Blackouts Across Up to 908,834 Utility Customers",
+        stats: ["SAIDI: 14.00-25.00 min/cust", "SAIFI: 1.38-1.47x interruptions", "Zero revenue on disconnected load"],
+        svg: '<rect x="18" y="34" width="210" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="123" y="50" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIDI NO-PDKB: 14.00 min/cust</text><rect x="18" y="72" width="196" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="116" y="88" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIFI NO-PDKB: 1.38 interruptions</text><text x="18" y="124" fill="#FECACA" font-family="monospace" font-size="11">PLANNED DE-ENERGIZED BLACKOUT</text>'
+      },
+      after: {
+        tag: "AFTER · PT PLN 20 kV PDKB LIVE-LINE (347 JOBS, 0 K3 INCIDENTS)",
+        title: "Energized Maintenance Preserving 18,143.197 kWh (Rp 20.57M)",
+        stats: [">55% SAIDI cut (5.36 min)", "68% SAIFI cut (0.38x)", "0 outages during PEPARNAS XVII"],
+        svg: '<rect x="18" y="34" width="84" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="112" y="50" fill="#5EEAD4" font-family="monospace" font-size="11">PDKB: 5.36 min (-62%)</text><rect x="18" y="72" width="54" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="82" y="88" fill="#5EEAD4" font-family="monospace" font-size="11">SAIFI: 0.38 (-72%)</text><text x="18" y="124" fill="#5EEAD4" font-family="monospace" font-size="11">347 PDKB JOBS · ZERO K3 INCIDENTS</text>'
+      }
+    },
+    audit: {
+      delta: "Governance: Float drift -> 394 automated tests, SHA-256 chain & -85% ETag",
+      before: {
+        tag: "BEFORE · MANUAL SPREADSHEETS + IEEE-754 FLOAT",
+        title: "Silent Overwrites, Rounding Drift & Unverified Approval State",
+        stats: ["IEEE-754 multi-car rounding drift", "Mutable updated_at overwrites", "Full payload re-downloads"],
+        svg: '<rect x="16" y="32" width="224" height="32" rx="5" fill="#450A0A" stroke="#F87171"/><text x="128" y="52" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">UNHASHED ROW -> SILENT MUTATION</text><text x="16" y="92" fill="#FECACA" font-family="monospace" font-size="11">NO ISO 37001 SEGREGATION LOCK</text><text x="16" y="120" fill="#FECACA" font-family="monospace" font-size="11">0.0001 FLOAT DRIFT X 2,000 UNITS</text>'
+      },
+      after: {
+        tag: "AFTER · LARAVEL 11 ACID + SHA-256 CHAIN + HTTP 409/422",
+        title: "Immutable Cryptographic Audit Trail & 394 Passing Tests",
+        stats: ["O(1) SHA-256 tamper proof", "HTTP 409 OCC + HTTP 422 Lock", "-85% HTTP 304 ETag bandwidth"],
+        svg: '<rect x="16" y="32" width="66" height="32" rx="5" fill="#0B5D4E" stroke="#34D399"/><text x="49" y="52" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="10">GENESIS</text><line x1="82" y1="48" x2="100" y2="48" stroke="#34D399" stroke-width="2"/><rect x="100" y="32" width="66" height="32" rx="5" fill="#0B5D4E" stroke="#34D399"/><text x="133" y="52" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="10">SHA-256</text><line x1="166" y1="48" x2="184" y2="48" stroke="#34D399" stroke-width="2"/><rect x="184" y="32" width="66" height="32" rx="5" fill="#064E3B" stroke="#5EEAD4"/><text x="217" y="52" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="10">SEALED</text><text x="16" y="120" fill="#5EEAD4" font-family="monospace" font-size="11">394 PHPUNIT TESTS (&gt;6,255 ASSERTS)</text>'
+      }
+    }
+  };
+
+  var cmpStage = byId("compare-stage");
+  var cmpBefore = byId("compare-before-layer");
+  var cmpAfter = byId("compare-after-layer");
+  var cmpRange = byId("compare-range");
+  var cmpPct = byId("compare-pct-val");
+  var cmpDelta = byId("compare-delta-badge");
+  var cmpBtns = Array.prototype.slice.call(document.querySelectorAll("[data-cmp-case]"));
+
+  function renderCompareCard(layerEl, data, sideClass) {
+    if (!layerEl) return;
+    layerEl.innerHTML =
+      '<div class="cmp-card ' + sideClass + '">' +
+        '<span class="cmp-tag mono">' + data.tag + '</span>' +
+        '<h4>' + data.title + '</h4>' +
+        '<div class="cmp-stats mono">' + data.stats.map(function (s) { return "<span>" + s + "</span>"; }).join("") + '</div>' +
+        '<svg class="cmp-svg" viewBox="0 0 264 140" role="img" aria-label="' + data.title + '">' + data.svg + '</svg>' +
+      '</div>';
+  }
+
+  function loadCompareCase(key) {
+    var sc = COMPARE_SCENARIOS[key] || COMPARE_SCENARIOS.motor;
+    renderCompareCard(cmpBefore, sc.before, "cmp-before");
+    renderCompareCard(cmpAfter, sc.after, "cmp-after");
+    if (cmpDelta) cmpDelta.textContent = sc.delta;
+  }
+
+  function setCompareSplit(pct) {
+    var v = Math.max(5, Math.min(95, Number(pct) || 52));
+    if (cmpStage) cmpStage.style.setProperty("--split", v + "%");
+    if (cmpRange && Number(cmpRange.value) !== v) cmpRange.value = String(v);
+    if (cmpPct) cmpPct.textContent = v + "%";
+  }
+
+  if (cmpStage && cmpRange) {
+    cmpBtns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-cmp-case") || "motor";
+        cmpBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        loadCompareCase(k);
+        trace("COMPARE_CASE", "case=" + k);
+      });
+    });
+    cmpRange.addEventListener("input", function () { setCompareSplit(cmpRange.value); });
+    var dragging = false;
+    function updateDrag(clientX) {
+      var rect = cmpStage.getBoundingClientRect();
+      if (!rect.width) return;
+      var pct = Math.round(((clientX - rect.left) / rect.width) * 100);
+      setCompareSplit(pct);
+    }
+    cmpStage.addEventListener("pointerdown", function (e) { dragging = true; updateDrag(e.clientX); });
+    window.addEventListener("pointermove", function (e) { if (dragging) updateDrag(e.clientX); });
+    window.addEventListener("pointerup", function () { dragging = false; });
+    loadCompareCase("motor");
+    setCompareSplit(52);
+  }
+
+  // Interactive Engineering ROI Estimator (Workbench Tab 06 #sim-roi-estimator).
+  var roiJobs = byId("roi-pdkb-jobs");
+  var roiCur = byId("roi-feeder-a");
+  var roiPoles = byId("roi-solar-poles");
+  var roiReqs = byId("roi-etag-reqs");
+
+  function updateRoiEstimator() {
+    if (!roiJobs || !roiCur || !roiPoles || !roiReqs) return;
+    var jobs = parseInt(roiJobs.value, 10);
+    var cur = parseInt(roiCur.value, 10);
+    var poles = parseInt(roiPoles.value, 10);
+    var reqs = parseInt(roiReqs.value, 10);
+
+    byId("roi-pdkb-jobs-val").textContent = jobs + " jobs";
+    byId("roi-feeder-a-val").textContent = cur + " A";
+    byId("roi-solar-poles-val").textContent = poles + " poles";
+    byId("roi-etag-reqs-val").textContent = reqs.toLocaleString("en-US") + " reqs";
+
+    // Scaled against PT PLN 20 kV PDKB empirical ratio (~52.28 kWh/job at 93 A, ~1,133.56 IDR/kWh).
+    var kwh = Math.round((jobs * (cur / 93.0) * 52.285));
+    var idrSavedM = (kwh * 1133.56) / 1e6;
+    var solarSavedM = (poles * (2036000 - 253000)) / 1e6;
+    // Assume 10 KB average JSON response cut by 85% via HTTP 304 ETag.
+    var bwSavedMb = Math.round((reqs * 10 * 0.85) / 1024);
+
+    byId("roi-kwh-out").textContent = kwh.toLocaleString("en-US") + " kWh";
+    byId("roi-pln-rp-out").textContent = "Rp " + idrSavedM.toFixed(2) + "M";
+    byId("roi-solar-rp-out").textContent = "Rp " + solarSavedM.toFixed(2) + "M (87.6%)";
+    byId("roi-bw-out").textContent = bwSavedMb.toLocaleString("en-US") + " MB / mo (-85%)";
+  }
+
+  if (roiJobs) {
+    [roiJobs, roiCur, roiPoles, roiReqs].forEach(function (el) { el.addEventListener("input", updateRoiEstimator); });
+    var roiReset = byId("roi-preset-pln");
+    if (roiReset) {
+      roiReset.addEventListener("click", function () {
+        roiJobs.value = "347"; roiCur.value = "93"; roiPoles.value = "24"; roiReqs.value = "50000";
+        updateRoiEstimator();
+        toast("Reset ROI Estimator to documented PT PLN / JUPAMU / PT INKA baselines.");
+      });
+    }
+    var roiCopy = byId("roi-copy-summary");
+    if (roiCopy) {
+      roiCopy.addEventListener("click", function () {
+        var txt =
+          "Engineering ROI Estimate (Grounded in Oktafian's PT PLN / JUPAMU / PT INKA baselines):\n" +
+          "- 20 kV PDKB: " + byId("roi-kwh-out").textContent + " / " + byId("roi-pln-rp-out").textContent + " preserved\n" +
+          "- Off-Grid Solar PV: " + byId("roi-solar-rp-out").textContent + " CAPEX savings\n" +
+          "- API HTTP 304 ETag: " + byId("roi-bw-out").textContent + "\n" +
+          "Interactive Workbench: https://oktafianbp.github.io/#sim-roi-estimator";
+        copyStr(txt, "Copied ROI Estimate summary to clipboard.");
+      });
+    }
+    updateRoiEstimator();
+  }
+
+  // Live Interview Screen-Share Deck (#deck-dialog, 6 slides, key 'P').
+  var deckDialog = byId("deck-dialog");
+  var deckStage = byId("deck-stage");
+  var deckDots = byId("deck-dots");
+  var deckPrev = byId("deck-prev-btn");
+  var deckNext = byId("deck-next-btn");
+  var deckClose = byId("deck-close-btn");
+  var deckCounter = byId("deck-counter");
+  var deckLastFocus = null;
+  var deckIdx = 0;
+
+  var DECK_SLIDES = [
+    {
+      kicker: "SLIDE 01 · EXECUTIVE POSITIONING",
+      title: "Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer",
+      summary: "Bridges 20 kV utility reliability & IEC 60947 motor protection hardware with CI-verified Laravel 11 software governance.",
+      stats: [
+        "Universitas Islam Indonesia (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00)",
+        "ETS TOEFL ITP 590 Silver (Cert. No. 1507638 · Listening 63/68 CEFR C1)",
+        "11 Public CI-Verified GitHub Repos · 9 Colab Labs (+2 Python WASM) · Immediate Onboarding"
+      ],
+      jumpLabel: "Open 2-Page ATS CVs",
+      jumpId: "dossier"
+    },
+    {
+      kicker: "SLIDE 02 · PT INKA (PERSERO) EDC",
+      title: "15 kW 3-Phase Motor Protection & Dual-Core FreeRTOS Web SCADA",
+      summary: "Eliminated 200-800 ms Wi-Fi polling stalls and 180 A DOL CT saturation in factory air-compressor protection.",
+      stats: [
+        "Core 1: 500 ms Schneider PM2230 RS-485 Modbus RTU + SPI MAX31865 PT100 + NVS latch",
+        "Core 0: < 10 ms WebSocket SCADA HMI + SoftAP fallback + ThingsBoard MQTT",
+        "300/5 A Class 0.5 CTs (vs 50/5 A), 7.0 s DOL debounce (25.64 A -> >= 29.49 A trip), 5 kV EL817 optos"
+      ],
+      jumpLabel: "Jump to Live Auto-FAT Twin",
+      simTab: "sim-motor-scada",
+      simAction: "motor-btn-auto-fat"
+    },
+    {
+      kicker: "SLIDE 03 · PT PLN UP3 SURAKARTA & JUPAMU 2026",
+      title: "20 kV PDKB Utility Operations & 87.6% Off-Grid Solar PV Savings",
+      summary: "Executed live 20 kV switchgear inspections (0 K3 incidents) and published peer-reviewed solar street lighting.",
+      stats: [
+        "347 PT PLN PDKB jobs serving 908,834 customers: >55% SAIDI & 68% SAIFI reduction",
+        "18,143.197 kWh and Rp 20,566,420.53 preserved over 6 months (0 PEPARNAS XVII outages)",
+        "Led 5-member team commissioning 600 Wp LiFePO4 solar PV poles (87.6% CAPEX cut, DOI 10.66031)"
+      ],
+      jumpLabel: "Open 20 kV & Solar Explorer",
+      simTab: "sim-power-pdkb"
+    },
+    {
+      kicker: "SLIDE 04 · INDUSTRIAL PLC & SCADA AUTOMATION",
+      title: "Siemens SIMATIC S7-1200 (TIA Portal) & Beckhoff TwinCAT 3",
+      summary: "Fail-safe hardware NC Emergency Stop design and mutual-exclusion production sequencing.",
+      stats: [
+        "10 LAD/FBD/SCL modules on CPU 1214 DC/DC/DC + TwinCAT 3 Structured Text",
+        "Automated bottle-filling interlock (%Q0.0 Conveyor vs %Q0.1 5 s Fill Valve = 0 overlap states)",
+        "Verified across 10,000 simulated scan cycles + in-browser Pyodide WASM fuzzer"
+      ],
+      jumpLabel: "Jump to Live PLC Auto-Cycle",
+      simTab: "sim-plc-s7",
+      simAction: "plc-btn-autocycle"
+    },
+    {
+      kicker: "SLIDE 05 · ENTERPRISE GOVERNANCE & EDGE IIOT",
+      title: "6-Division Cost API (394 Tests) & 4G LTE Solar ML Thesis (93.34%)",
+      summary: "Clean-room ISO 37001 / SHA-256 financial governance alongside low-power embedded field ML.",
+      stats: [
+        "Laravel 11 / MySQL 8.0: ISO 37001 SoD (22 personas), HTTP 409/422, SHA-256 chain, -85% ETag",
+        "394 PHPUnit tests (>6,255 assertions, 100% pass) + 29 smoke checks [Dummy Public Demo]",
+        "UII Thesis: 2.2 m Solar 4G LTE + Gaussian Naive Bayes (93.34%, n=50, Rp 2.30M BOM) + Fire/Hydro/Parking"
+      ],
+      jumpLabel: "Inspect SHA-256 Tamper Twin",
+      simTab: "sim-cost-governance"
+    },
+    {
+      kicker: "SLIDE 06 · FIRST PRINCIPLES & NEXT STEPS",
+      title: "Why Hiring Oktafian Delivers Value From Day 1",
+      summary: "Disciplined engineer who masters physics, safety interlocks, and verification gates instead of blind vibe-coding.",
+      stats: [
+        "Dual-Origin Cloudflare Pages + 9 Edge APIs (D1 + Turnstile) + 40-char SHA CI + 0 CVEs",
+        "100% honest records backed by external DOI, DSpace, ETS TOEFL, and live CI proofs",
+        "Immediately available · Shift-ready · Indonesia Nationwide & Global Relocation"
+      ],
+      jumpLabel: "Open Contact / .ics / D1 Inbox",
+      openContact: true
+    }
+  ];
+
+  function renderDeckSlide(index) {
+    deckIdx = (index + DECK_SLIDES.length) % DECK_SLIDES.length;
+    var sl = DECK_SLIDES[deckIdx];
+    if (deckCounter) deckCounter.textContent = (deckIdx + 1) + " / " + DECK_SLIDES.length;
+    if (deckStage) {
+      deckStage.innerHTML = "";
+      var card = document.createElement("article");
+      card.className = "deck-slide-card";
+      var k = document.createElement("span"); k.className = "ask-badge mono"; k.textContent = sl.kicker;
+      var h = document.createElement("h3"); h.textContent = sl.title;
+      var p = document.createElement("p"); p.className = "deck-lead"; p.textContent = sl.summary;
+      var ul = document.createElement("ul"); ul.className = "deck-bullets";
+      sl.stats.forEach(function (st) {
+        var li = document.createElement("li"); li.textContent = st; ul.appendChild(li);
+      });
+      var foot = document.createElement("div"); foot.className = "deck-slide-actions";
+      var act = document.createElement("button");
+      act.type = "button";
+      act.className = "btn btn-primary btn-sm";
+      act.textContent = sl.jumpLabel + " ->";
+      act.addEventListener("click", function () {
+        closeDeckModal();
+        if (sl.openContact) {
+          var cbtn = document.querySelector("[data-open-contact]");
+          if (cbtn) cbtn.click();
+          return;
+        }
+        if (sl.simTab) {
+          var tb = document.querySelector('[data-sim-tab="' + sl.simTab + '"]');
+          if (tb) tb.click();
+          var bench = byId("simulators");
+          if (bench) bench.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth" });
+          if (sl.simAction) {
+            var ab = byId(sl.simAction);
+            if (ab) ab.click();
+          }
+          return;
+        }
+        if (sl.jumpId && byId(sl.jumpId)) {
+          byId(sl.jumpId).scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth" });
+        }
+      });
+      foot.appendChild(act);
+      card.appendChild(k); card.appendChild(h); card.appendChild(p); card.appendChild(ul); card.appendChild(foot);
+      deckStage.appendChild(card);
+    }
+    if (deckDots) {
+      Array.prototype.slice.call(deckDots.querySelectorAll("button")).forEach(function (d, i) {
+        d.setAttribute("aria-selected", i === deckIdx ? "true" : "false");
+      });
+    }
+  }
+
+  function openDeckModal() {
+    if (!deckDialog) return;
+    deckLastFocus = document.activeElement;
+    if (deckDots && deckDots.children.length === 0) {
+      DECK_SLIDES.forEach(function (_s, i) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.role = "tab";
+        dot.className = "deck-dot-btn mono";
+        dot.textContent = "0" + (i + 1);
+        dot.setAttribute("aria-label", "Go to slide " + (i + 1));
+        dot.addEventListener("click", function () { renderDeckSlide(i); });
+        deckDots.appendChild(dot);
+      });
+    }
+    renderDeckSlide(deckIdx);
+    if (typeof deckDialog.showModal === "function" && !deckDialog.open) deckDialog.showModal();
+    if (deckStage) deckStage.focus();
+    trace("DECK_OPEN", "slide=" + (deckIdx + 1));
+  }
+
+  function closeDeckModal() {
+    if (!deckDialog) return;
+    if (typeof deckDialog.close === "function" && deckDialog.open) deckDialog.close();
+    if (deckLastFocus && typeof deckLastFocus.focus === "function") deckLastFocus.focus();
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-open-deck], #deck-open-btn, #mobile-deck-trigger")).forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var drawer = byId("mobile-drawer");
+      if (drawer && !drawer.hidden) {
+        var mbtn = byId("mobile-nav-btn");
+        if (mbtn) mbtn.click();
+      }
+      openDeckModal();
+    });
+  });
+  if (deckPrev) deckPrev.addEventListener("click", function () { renderDeckSlide(deckIdx - 1); });
+  if (deckNext) deckNext.addEventListener("click", function () { renderDeckSlide(deckIdx + 1); });
+  if (deckClose) deckClose.addEventListener("click", closeDeckModal);
+  if (deckDialog) {
+    deckDialog.addEventListener("click", function (e) { if (e.target === deckDialog) closeDeckModal(); });
+    deckDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeDeckModal(); });
+    deckDialog.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); renderDeckSlide(deckIdx + 1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); renderDeckSlide(deckIdx - 1); }
+      else if (e.key >= "1" && e.key <= "6") { renderDeckSlide(parseInt(e.key, 10) - 1); }
+    });
+  }
+
+  // External Proof Authenticity Ledger Modal (#verify-dialog).
+  var verifyDialog = byId("verify-dialog");
+  var verifyClose = byId("verify-close-btn");
+  var verifyLastFocus = null;
+
+  function openVerifyModal() {
+    if (!verifyDialog) return;
+    verifyLastFocus = document.activeElement;
+    if (typeof verifyDialog.showModal === "function" && !verifyDialog.open) verifyDialog.showModal();
+    if (verifyClose) verifyClose.focus();
+    trace("VERIFY_LEDGER", "Opened 7 external proof anchors");
+  }
+  function closeVerifyModal() {
+    if (!verifyDialog) return;
+    if (typeof verifyDialog.close === "function" && verifyDialog.open) verifyDialog.close();
+    if (verifyLastFocus && typeof verifyLastFocus.focus === "function") verifyLastFocus.focus();
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-open-verify], #verify-open-btn")).forEach(function (b) {
+    b.addEventListener("click", openVerifyModal);
+  });
+  if (verifyClose) verifyClose.addEventListener("click", closeVerifyModal);
+  if (verifyDialog) {
+    verifyDialog.addEventListener("click", function (e) { if (e.target === verifyDialog) closeVerifyModal(); });
+    verifyDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeVerifyModal(); });
+  }
+
+  // Tactile 1px Pointer-Tracked Border Illumination on [data-spotlight] instrument panels.
+  if (!prefersReduced() && window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    Array.prototype.slice.call(document.querySelectorAll("[data-spotlight]")).forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+        card.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+      }, { passive: true });
+    });
+  }
+
+  // Global keyboard shortcuts ('?' opens Ask Dossier Bot, 'P' opens Interview Screen-Share Deck).
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = ((document.activeElement && document.activeElement.tagName) || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (document.querySelector("dialog[open]")) return;
+    if (e.key === "?") {
+      e.preventDefault();
+      openAskModal();
+    } else if ((e.key || "").toLowerCase() === "p") {
+      e.preventDefault();
+      openDeckModal();
+    }
+  });
+})();

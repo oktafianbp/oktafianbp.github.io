@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles/fonts.css?v=10.3.0">
+  <link rel="stylesheet" href="../../styles/fonts.css?v=11.0.0">
 
   <meta property="og:title" content="15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA | Oktafian Bayu Prakosa, S.T.">
   <meta property="og:description" content="Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.">
@@ -34,11 +34,11 @@
   <meta name="twitter:description" content="Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../../scripts/theme-boot.js?v=10.3.0"></script>
-  <link rel="stylesheet" href="../../styles/tokens.css?v=10.3.0">
+  <script src="../../scripts/theme-boot.js?v=11.0.0"></script>
+  <link rel="stylesheet" href="../../styles/tokens.css?v=11.0.0">
   
-  <link rel="stylesheet" href="../../styles/monograph.css?v=10.3.0">
-  <link rel="stylesheet" href="../../styles/v9_atelier.css?v=10.3.0">
+  <link rel="stylesheet" href="../../styles/monograph.css?v=11.0.0">
+  <link rel="stylesheet" href="../../styles/v9_atelier.css?v=11.0.0">
   
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareSourceCode", "name": "15 kW 3-Phase Motor Protection & Dual-Core SCADA", "description": "Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.", "url": "https://oktafianbp.github.io/projects/motor-scada/", "codeRepository": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada", "programmingLanguage": ["ESP32 FreeRTOS", "Modbus RTU", "IEC 60947-4-1", "Fuji SC-N2"], "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://oktafianbp.github.io/#work"}, {"@type": "ListItem", "position": 3, "name": "15 kW 3-Phase Motor Protection & Dual-Core SCADA", "item": "https://oktafianbp.github.io/projects/motor-scada/"}]}]}</script>
@@ -53,9 +53,11 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 10.0 · STATIC</span>
+        <span id="status-edge-origin">REV 11.0 · STATIC</span>
       </div>
       <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
+        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
         <button type="button" class="status-mini-btn" id="grid-toggle-btn" aria-pressed="false" title="Toggle CAD 12-column blueprint grid (key G)">GRID [G]</button>
         <button type="button" class="status-mini-btn" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" title="Toggle read-only SCADA event trace (key S)">TRACE [S]</button>
       <a class="status-mini-btn" href="../../resume.json">resume.json</a>
@@ -82,6 +84,10 @@
       <div class="header-actions">
         <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
           <span id="lang-toggle-label">EN / ID</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="ask-dossier-btn" aria-haspopup="dialog" aria-controls="ask-dialog" title="Ask verified dossier Q&A agent (key ?)">
+          <span data-i18n="nav.ask">Ask</span>
+          <kbd>?</kbd>
         </button>
         <button type="button" class="hdr-btn hdr-desktop-only" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" title="Open Quick Jump fuzzy search (Ctrl+K)">
           <span data-i18n="nav.jump">Search</span>
@@ -110,6 +116,8 @@
       <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
     </div>
     <div class="mobile-drawer-utils">
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-ask-trigger">Ask Dossier [?]</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-deck-trigger">Interview Deck [P]</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
       <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid">Contact / Gmail</button>
@@ -449,11 +457,97 @@
     </div>
   </aside>
 
+  <dialog id="ask-dialog" class="modal-dialog ask-dialog" aria-labelledby="ask-heading">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">GROUNDED DOSSIER AGENT · 0% HALLUCINATION · EN / ID</span>
+        <h2 id="ask-heading">Ask Oktafian's Verified Dossier</h2>
+      </div>
+      <button type="button" class="hdr-btn" id="ask-close">Close (Esc)</button>
+    </div>
+    <p class="item-org">Ask any HR, electrical, PLC/SCADA, or software engineering question below (English or Bahasa Indonesia). Every answer is grounded strictly in CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records with direct citation links.</p>
+    <div id="ask-quick-chips" class="ask-chips" role="group" aria-label="Popular hiring and technical questions">
+      <button type="button" class="ask-chip-btn" data-ask-q="Why use 300/5 A CTs instead of 50/5 A on a 15 kW motor?">Why 300/5 A CT vs 50/5 A?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What were the verified PT PLN 20 kV PDKB results?">PT PLN 20 kV PDKB impact?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What software engineering and SHA-256 security depth is in Laravel?">Laravel &amp; SHA-256 depth?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What is verified in Siemens S7-1200 PLC &amp; TwinCAT 3?">Siemens S7-1200 PLC proofs?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="Bagaimana detail skripsi IoT sawah 4G LTE &amp; Naive Bayes?">Skripsi 4G LTE &amp; Naive Bayes?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="Bagaimana Oktafian memakai AI tanpa vibe code?">How AI without vibe-coding?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?">Availability &amp; relocation?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What is his TOEFL 590 and IABEE accreditation?">TOEFL 590 &amp; IABEE status?</button>
+    </div>
+    <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
+    <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
+      <input id="ask-input" class="ask-input" type="text" maxlength="320" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
+      <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn">Ask Agent</button>
+    </form>
+  </dialog>
+
+  <dialog id="deck-dialog" class="modal-dialog deck-dialog" aria-labelledby="deck-heading">
+    <div class="deck-bar">
+      <div class="deck-title-wrap">
+        <span class="ask-badge mono">INTERVIEW SCREEN-SHARE DECK · KEY [P]</span>
+        <h2 id="deck-heading">Oktafian Bayu Prakosa, S.T. · Executive Walkthrough</h2>
+      </div>
+      <div class="deck-controls">
+        <span id="deck-counter" class="mono">1 / 6</span>
+        <button type="button" class="hdr-btn" id="deck-prev-btn" aria-label="Previous slide">Prev</button>
+        <button type="button" class="hdr-btn" id="deck-next-btn" aria-label="Next slide">Next</button>
+        <button type="button" class="hdr-btn" id="deck-close-btn">Close (Esc)</button>
+      </div>
+    </div>
+    <div id="deck-stage" class="deck-stage" data-spotlight tabindex="0" aria-live="polite"></div>
+    <div id="deck-dots" class="deck-dots" role="tablist" aria-label="Select walkthrough slide"></div>
+  </dialog>
+
+  <dialog id="verify-dialog" class="modal-dialog verify-dialog" aria-labelledby="verify-heading">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">THIRD-PARTY &amp; CRYPTOGRAPHIC AUTHENTICITY LEDGER</span>
+        <h2 id="verify-heading">Verify External Evidence Anchors (7 Proofs)</h2>
+      </div>
+      <button type="button" class="hdr-btn" id="verify-close-btn">Close (Esc)</button>
+    </div>
+    <p class="item-org">Every headline figure in this dossier links to an independently verifiable publisher DOI, university repository, ETS credential, or live automated CI/SBOM pipeline.</p>
+    <div class="verify-list">
+      <div class="verify-row">
+        <div><strong>01 · Peer-Reviewed Solar PV Publication (JUPAMU DOI)</strong><span>600 Wp off-grid LiFePO4 street lighting, 87.6% CAPEX cut, Vol. 1 No. 3 May 2026 · DOI: <code>10.66031/jupamu.v1i3.297</code></span></div>
+        <a class="btn btn-outline btn-sm" href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer">Verify DOI -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span>Solar 4G LTE + on-device Gaussian Naive Bayes soil classifier (93.34%, n=50, Rp 2,302,000) · Handle: <code>123456789/58423</code></span></div>
+        <a class="btn btn-outline btn-sm" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer">Verify DSpace -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>03 · Official ETS TOEFL ITP Score 590 (Silver, Listening C1)</strong><span>Cert. No. <code>1507638</code> · Tested 07 Oct 2025 · Listening 63/68 C1, Structure 63/68, Reading 51/67 (Public PII-safe PDF)</span></div>
+        <a class="btn btn-outline btn-sm" href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">Inspect PDF -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>04 · UKK Network Technician Competency (PT BEON x MikroTik)</strong><span>Enterprise VLAN &amp; routing competency credential · Reg. No. <code>SRK/479</code> (SMK Telkom Malang)</span></div>
+        <a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/1CcKF1Rx9FG0MWGyoltRwYh8qVrMhT_oG/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify Cert -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>05 · Signed PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span>347 PLN PDKB jobs (18,143.197 kWh saved, 0 K3) + INKA 15 kW Motor SCADA &amp; 394-test Cost API [Clean-Room]</span></div>
+        <a class="btn btn-outline btn-sm" href="../../projects/motor-scada/">Case Studies -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>06 · 11/11 GitHub Actions CI + CycloneDX 1.6 SBOM (178 Pkgs, 0 CVEs)</strong><span>40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, live Playwright + Lighthouse CI</span></div>
+        <a class="btn btn-outline btn-sm" href="../../index.html#telemetry">Inspect CI Table -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>07 · Dual-Origin Edge Telemetry &amp; Machine-Readable Dossier</strong><span>Live GitHub Pages + Cloudflare Pages D1/Turnstile + 9 Edge APIs + JSON Resume v1.0</span></div>
+        <a class="btn btn-outline btn-sm" href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">Inspect API -&gt;</a>
+      </div>
+    </div>
+  </dialog>
+
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../../scripts/main.js?v=10.3.0" defer></script>
-  <script src="../../scripts/v9_kinetic.js?v=10.3.0" defer></script>
+  <script src="../../scripts/main.js?v=11.0.0" defer></script>
+  <script src="../../scripts/v9_kinetic.js?v=11.0.0" defer></script>
+  <script src="../../scripts/v11_flagship.js?v=11.0.0" defer></script>
   
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
 <script src="../../scripts/simulators.js" defer></script>

@@ -6,7 +6,7 @@ export async function onRequestGet(context) {
   const payload = {
     status: "ok",
     service: "oktafianbp-portfolio-edge",
-    version: "10.1.0",
+    version: "11.0.0",
     origin: "cloudflare-pages",
     colo: cf.colo || "EDGE",
     country: cf.country || "XX",
@@ -18,6 +18,8 @@ export async function onRequestGet(context) {
       "/api/badge.svg",
       "/api/interview-ics",
       "/api/jd-match",
+      "/api/ask",
+      "/api/vcard",
       "/api/dossier",
       "/api/contact",
     ],

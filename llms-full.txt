@@ -1,7 +1,7 @@
-# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer (v10.3)
+# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer (v11.0)
 
 > Canonical Web: https://oktafianbp.github.io/
-> Cloudflare Edge Mirror: https://oktafianbp-portfolio.pages.dev/ (live /api/health, /api/edge-telemetry, /api/jd-match, /api/dossier, /api/badge.svg, /api/interview-ics, /api/contact D1+Turnstile)
+> Cloudflare Edge Mirror: https://oktafianbp-portfolio.pages.dev/ (live /api/health, /api/edge-telemetry, /api/jd-match, /api/ask, /api/vcard, /api/dossier, /api/badge.svg, /api/interview-ics, /api/contact D1+Turnstile)
 > JSON Resume v1.0.0: https://oktafianbp.github.io/resume.json
 > Full Dossier Markdown: https://oktafianbp.github.io/llms-full.txt
 > Email: ooktafian77@gmail.com | Location: Madiun & Yogyakarta, Indonesia | Status: Immediately Available, Open to Global Relocation
@@ -24,7 +24,7 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): 86d908e46cbd
+Manifest Digest (SHA-256): d4d3f6797636
 
 ---
 

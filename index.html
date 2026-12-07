@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  <link rel="stylesheet" href="styles/fonts.css?v=10.3.0">
+  <link rel="stylesheet" href="styles/fonts.css?v=11.0.0">
 
   <meta property="og:title" content="Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer (Power, PLC &amp; Software)">
   <meta property="og:description" content="OT-IT Systems Engineer (UII IABEE Washington Accord, ETS TOEFL ITP 590 C1 Listening). PT PLN 20 kV PDKB (18,143.2 kWh saved), 15 kW Motor SCADA, 9 Colab Labs + 2 WASM, and CI-verified enterprise software.">
@@ -34,11 +34,11 @@
   <meta name="twitter:description" content="OT-IT Systems Engineer (UII IABEE Washington Accord, ETS TOEFL ITP 590 C1 Listening). PT PLN 20 kV PDKB (18,143.2 kWh saved), 15 kW Motor SCADA, 9 Colab Labs + 2 WASM, and CI-verified enterprise software.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="scripts/theme-boot.js?v=10.3.0"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=10.3.0">
+  <script src="scripts/theme-boot.js?v=11.0.0"></script>
+  <link rel="stylesheet" href="styles/tokens.css?v=11.0.0">
   <link rel="stylesheet" href="scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
-  <link rel="stylesheet" href="styles/monograph.css?v=10.3.0">
-  <link rel="stylesheet" href="styles/v9_atelier.css?v=10.3.0">
+  <link rel="stylesheet" href="styles/monograph.css?v=11.0.0">
+  <link rel="stylesheet" href="styles/v9_atelier.css?v=11.0.0">
   
 <script type="application/ld+json">
 {
@@ -104,9 +104,11 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 10.0 · STATIC</span>
+        <span id="status-edge-origin">REV 11.0 · STATIC</span>
       </div>
       <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
+        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
         <button type="button" class="status-mini-btn" id="grid-toggle-btn" aria-pressed="false" title="Toggle CAD 12-column blueprint grid (key G)">GRID [G]</button>
         <button type="button" class="status-mini-btn" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" title="Toggle read-only SCADA event trace (key S)">TRACE [S]</button>
       <a class="status-mini-btn" href="resume.json">resume.json</a>
@@ -133,6 +135,10 @@
       <div class="header-actions">
         <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
           <span id="lang-toggle-label">EN / ID</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="ask-dossier-btn" aria-haspopup="dialog" aria-controls="ask-dialog" title="Ask verified dossier Q&A agent (key ?)">
+          <span data-i18n="nav.ask">Ask</span>
+          <kbd>?</kbd>
         </button>
         <button type="button" class="hdr-btn hdr-desktop-only" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" title="Open Quick Jump fuzzy search (Ctrl+K)">
           <span data-i18n="nav.jump">Search</span>
@@ -161,6 +167,8 @@
       <a href="index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
     </div>
     <div class="mobile-drawer-utils">
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-ask-trigger">Ask Dossier [?]</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-deck-trigger">Interview Deck [P]</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
       <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid">Contact / Gmail</button>
@@ -201,13 +209,15 @@
         <button type="button" class="hero-lens-pill" data-jd-preset="automation">PLC / SCADA</button>
         <button type="button" class="hero-lens-pill" data-jd-preset="software">IIoT &amp; Fullstack</button>
         <button type="button" class="hero-lens-pill" data-jd-preset="risk">Big 4 OT Risk</button>
+        <button type="button" class="hero-lens-pill hero-lens-accent" id="hero-ask-trigger" data-open-ask>Ask Dossier Bot [?]</button>
+        <button type="button" class="hero-lens-pill" data-open-deck>Interview Deck [P]</button>
       </div>
       <p class="proof-hairline" data-i18n="hero.proof_strip">PT PLN 20 kV PDKB · PT INKA EDC · IABEE Washington Accord · ETS TOEFL ITP 590 (Listening C1)</p>
     </div>
 
-    <aside class="hero-plate hero-plate-v10" aria-label="Flagship engineering visual plate">
+    <aside class="hero-plate hero-plate-v10" data-spotlight aria-label="Flagship engineering visual plate">
       <div class="plate-head">
-        <span class="plate-kicker">REV 10.0 · LIVE INSTRUMENT SPECIMEN PLATE</span>
+        <span class="plate-kicker">REV 11.0 · LIVE INSTRUMENT SPECIMEN PLATE</span>
         <div class="plate-tabs" role="tablist" aria-label="Switch hero plate view">
           <button type="button" role="tab" class="plate-tab-btn" id="hero-tab-arch" data-hero-tab="arch" aria-selected="true">System Flow</button>
           <button type="button" role="tab" class="plate-tab-btn" id="hero-tab-plate" data-hero-tab="photo" aria-selected="false">Field Photos</button>
@@ -338,24 +348,37 @@
       <div class="matcher-input-col">
         <div class="val-pitch-card" aria-live="polite">
           <div class="matcher-brief-head">
-            <span class="matcher-brief-kicker mono">DAY-1 ENGINEERING VALUE · VERIFIED TRACK RECORD</span>
+            <div class="val-tab-group" role="tablist" aria-label="Switch between Day-1 track record and 30-60-90 day onboarding roadmap">
+              <button type="button" class="val-tab-btn" role="tab" id="val-tab-impact" aria-selected="true" data-val-tab="impact">Day-1 Track Record</button>
+              <button type="button" class="val-tab-btn" role="tab" id="val-tab-ramp" aria-selected="false" data-val-tab="ramp">30-60-90 Day Ramp-Up</button>
+            </div>
             <span class="matcher-verdict-pill mono" id="jd-out-verdict">STRONG FIT · VERIFIED</span>
           </div>
-          <h3 id="val-headline" class="val-headline">Field-tested on live 20 kV utility feeders at PT PLN and 15 kW IEC 60947 motor panels at PT INKA EDC.</h3>
-          <ul id="val-bullets" class="val-bullets">
-            <li><strong>PT PLN (Persero) UP3 Surakarta:</strong> Zero-incident 20 kV switchgear inspections (PMT/LBS/DS) during PEPARNAS XVII standby; evaluated 347 PDKB live-line jobs preserving 18,143.197 kWh (Rp 20.57M) with &gt;55% SAIDI &amp; 68% SAIFI reduction.</li>
-            <li><strong>PT INKA (Persero) EDC:</strong> Built &amp; bench-validated 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs, 7.0 s DOL debounce, 50 A Fuji SC-N2 +35% AC-3 margin).</li>
-            <li><strong>Peer-Reviewed Renewable Lead:</strong> Directed 5-member team commissioning 600 Wp off-grid LiFePO4 solar street lighting cutting CAPEX by 87.6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297).</li>
-          </ul>
+          <div id="val-panel-impact" data-val-panel="impact">
+            <h3 id="val-headline" class="val-headline">Field-tested on live 20 kV utility feeders at PT PLN and 15 kW IEC 60947 motor panels at PT INKA EDC.</h3>
+            <ul id="val-bullets" class="val-bullets">
+              <li><strong>PT PLN (Persero) UP3 Surakarta:</strong> Zero-incident 20 kV switchgear inspections (PMT/LBS/DS) during PEPARNAS XVII standby; evaluated 347 PDKB live-line jobs preserving 18,143.197 kWh (Rp 20.57M) with &gt;55% SAIDI &amp; 68% SAIFI reduction.</li>
+              <li><strong>PT INKA (Persero) EDC:</strong> Built &amp; bench-validated 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs, 7.0 s DOL debounce, 50 A Fuji SC-N2 +35% AC-3 margin).</li>
+              <li><strong>Peer-Reviewed Renewable Lead:</strong> Directed 5-member team commissioning 600 Wp off-grid LiFePO4 solar street lighting cutting CAPEX by 87.6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297).</li>
+            </ul>
+          </div>
+          <div id="val-panel-ramp" data-val-panel="ramp" hidden>
+            <h3 id="val-ramp-headline" class="val-headline">Structured 90-Day Engineering Onboarding Blueprint (Power &amp; Protection)</h3>
+            <ul id="val-ramp-list" class="val-bullets">
+              <li><strong>Days 1-30 (Audit &amp; Safety):</strong> Master plant SLD/P&amp;ID diagrams, K3 lock-out/tag-out SOPs, protection relay settings, and feeder loading baselines.</li>
+              <li><strong>Days 31-60 (Build &amp; Verify):</strong> Execute preventive inspections, ETAP/pandapower coordination checks, and repeatable field test sheets without unscheduled downtime.</li>
+              <li><strong>Days 61-90 (Commission &amp; Scale):</strong> Deliver documented reliability KPIs (SAIDI/SAIFI tracking), SOP updates, and handover-ready Diataxis maintenance runbooks.</li>
+            </ul>
+          </div>
           <div class="val-exec-summary">
             <span class="matcher-brief-kicker mono">60-SECOND EXECUTIVE SUMMARY (READY TO SHARE WITH HIRING PANEL)</span>
             <p id="jd-out-intro-preview" class="matcher-intro-preview">I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I built and bench-validated a 15 kW 3-phase motor protection and Dual-Core FreeRTOS Web SCADA panel at PT INKA EDC, programmed Siemens S7-1200 and TwinCAT 3 PLC suites, and evaluated 347 PT PLN 20 kV live-line (PDKB) jobs preserving 18,143.197 kWh with zero K3 incidents.</p>
           </div>
           <div class="matcher-baseline-pills">
+            <button type="button" class="baseline-action-chip" data-open-verify>Verify 7 Proof Anchors -&gt;</button>
+            <button type="button" class="baseline-action-chip" data-open-ask>Ask Q&amp;A Bot [?]</button>
             <span>IABEE Washington Accord</span>
             <span>ETS TOEFL ITP 590 (C1 L)</span>
-            <span>11 Shipped GitHub Repos</span>
-            <span>Available Now · Relocation</span>
           </div>
         </div>
 
@@ -373,7 +396,7 @@
         </details>
       </div>
 
-      <div id="jd-matcher-output" class="matcher-output-col" aria-live="polite">
+      <div id="jd-matcher-output" class="matcher-output-col" data-spotlight aria-live="polite">
         <div class="matcher-track-bar">
           <span class="matcher-track-badge" id="jd-out-track">TRACK A · POWER, PROTECTION &amp; PLC/SCADA</span>
           <span class="mono matcher-count" id="jd-out-count">6 verified competencies matched</span>
@@ -383,6 +406,8 @@
         <div class="matcher-cta-row">
           <a class="btn btn-primary btn-sm" id="jd-out-cv" href="https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Track A CV (2p PDF)</a>
           <button type="button" class="hdr-btn" id="jd-out-copy-intro">Copy 60s HR Intro</button>
+          <button type="button" class="hdr-btn" id="btn-copy-slack">Copy Slack / WA Card</button>
+          <a class="hdr-btn" id="btn-dl-vcard" href="https://oktafianbp-portfolio.pages.dev/api/vcard" download="Oktafian_Bayu_Prakosa_ST.vcf">Save vCard (.vcf)</a>
           <a class="hdr-btn" id="jd-out-ics" href="https://oktafianbp-portfolio.pages.dev/api/interview-ics?track=power" target="_blank" rel="noopener noreferrer">Download .ics Invite</a>
           <button type="button" class="hdr-btn" id="jd-out-contact" data-open-contact="power">Open Pre-Filled Gmail</button>
         </div>
@@ -1025,6 +1050,30 @@
   </div>
   <p class="section-sub-lead">AI tools accelerate code delivery, but physical equipment, live 20 kV feeders, and financial audit ledgers fail when fundamentals are skipped. Every diagnostic below traces directly to my documented bench, field, and CI work.</p>
 
+  <div id="compare-lab" class="compare-lab" role="region" aria-label="Interactive Before vs After engineering problem-solving split slider">
+    <div class="compare-head">
+      <div>
+        <span class="item-kicker">INTERACTIVE COMPARISON · DRAG OR SLIDE LEFT / RIGHT</span>
+        <h3>Before vs. After Engineering Split-View</h3>
+      </div>
+      <div class="filter-group" role="group" aria-label="Choose before/after engineering scenario">
+        <button type="button" class="filter-pill" data-cmp-case="motor" aria-pressed="true">15 kW Motor SCADA</button>
+        <button type="button" class="filter-pill" data-cmp-case="pln" aria-pressed="false">PT PLN 20 kV PDKB</button>
+        <button type="button" class="filter-pill" data-cmp-case="audit" aria-pressed="false">SHA-256 Ledger</button>
+      </div>
+    </div>
+    <div id="compare-stage" class="compare-stage" style="--split: 52%">
+      <div id="compare-after-layer" class="compare-layer compare-layer-after"></div>
+      <div id="compare-before-layer" class="compare-layer compare-layer-before"></div>
+      <div class="compare-divider" aria-hidden="true"><span class="compare-handle mono">&lt;|&gt;</span></div>
+    </div>
+    <div class="compare-controls">
+      <label for="compare-range" class="mono compare-range-label">Slide Compare (5% to 95%): <strong id="compare-pct-val">52%</strong></label>
+      <input id="compare-range" type="range" min="5" max="95" value="52" aria-label="Slide left or right to compare Before trap vs After engineered fix">
+      <span id="compare-delta-badge" class="mono compare-delta-badge">Latency: 200-800 ms stall -&gt; &lt; 10 ms deterministic</span>
+    </div>
+  </div>
+
   <div class="diag-grid">
     <article class="diag-card" data-diag-item="ot">
       <div class="diag-head">
@@ -1131,7 +1180,7 @@
 
   <div class="spec-pillars-grid spec-bento-v10">
     
-    <article class="spec-pillar-card spec-bento-slot-1">
+    <article class="spec-pillar-card spec-bento-slot-1" data-spotlight>
       <div class="spec-bento-top">
         <span class="item-kicker">SPEC 01 · PRIMARY</span>
         
@@ -1370,6 +1419,7 @@
       <button type="button" class="sim-tab-btn" role="tab" id="tab-plc" aria-controls="sim-plc-s7" data-sim-tab="sim-plc-s7" aria-selected="false" tabindex="-1">03 S7-1200 PLC</button>
       <button type="button" class="sim-tab-btn" role="tab" id="tab-cost" aria-controls="sim-cost-governance" data-sim-tab="sim-cost-governance" aria-selected="false" tabindex="-1">04 SHA-256 Chain [Dummy]</button>
       <button type="button" class="sim-tab-btn" role="tab" id="tab-nb" aria-controls="sim-naive-bayes" data-sim-tab="sim-naive-bayes" aria-selected="false" tabindex="-1">05 Naive Bayes Soil</button>
+      <button type="button" class="sim-tab-btn" role="tab" id="tab-roi" aria-controls="sim-roi-estimator" data-sim-tab="sim-roi-estimator" aria-selected="false" tabindex="-1">06 ROI Estimator</button>
     </div>
 
     <div id="sim-motor-scada" class="sim-panel" role="tabpanel" aria-labelledby="tab-motor" data-sim-panel>
@@ -1661,6 +1711,46 @@
         </div>
       </div>
     </div>
+
+    <div id="sim-roi-estimator" class="sim-panel" role="tabpanel" aria-labelledby="tab-roi" data-sim-panel hidden>
+      <div class="sim-grid">
+        <div class="sim-controls-col">
+          <h3>First-Principles Engineering Impact &amp; ROI Estimator</h3>
+          <p class="sim-desc">Test Oktafian's verified PT PLN 20 kV PDKB, JUPAMU Solar PV, and PT INKA HTTP 304 ETag formulas against your own facility parameters.</p>
+          <div class="control-group">
+            <div class="control-label-row"><label for="roi-pdkb-jobs">Annual 20 kV PDKB Live-Line Jobs (baseline 347 jobs / 6 mo)</label><span id="roi-pdkb-jobs-val" class="mono">347 jobs</span></div>
+            <input id="roi-pdkb-jobs" type="range" min="20" max="600" step="10" value="347">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row"><label for="roi-feeder-a">Average 20 kV Feeder Current (PF 0.85, 2.0 hr avg outage)</label><span id="roi-feeder-a-val" class="mono">93 A</span></div>
+            <input id="roi-feeder-a" type="range" min="40" max="200" step="1" value="93">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row"><label for="roi-solar-poles">Off-Grid Solar PV Light Poles (Rp 253k vs Rp 2.036M grid/pole)</label><span id="roi-solar-poles-val" class="mono">24 poles</span></div>
+            <input id="roi-solar-poles" type="range" min="6" max="120" step="2" value="24">
+          </div>
+          <div class="control-group">
+            <div class="control-label-row"><label for="roi-etag-reqs">Monthly Enterprise API Requests (85% HTTP 304 ETag reduction)</label><span id="roi-etag-reqs-val" class="mono">50,000 reqs</span></div>
+            <input id="roi-etag-reqs" type="range" min="5000" max="250000" step="5000" value="50000">
+          </div>
+          <p class="coursework-note">Exploratory estimator derived directly from documented PT PLN UP3 Surakarta, JUPAMU 2026 DOI, and PT INKA EDC clean-room engineering baselines.</p>
+        </div>
+
+        <div class="sim-visual-col">
+          <div id="roi-banner" class="status-banner status-ok" role="status" aria-live="polite">ESTIMATED PLANT &amp; UTILITY IMPACT READY</div>
+          <div class="kv-grid">
+            <div class="kv-box"><div class="kv-key">Est. Energy Preserved</div><div id="roi-kwh-out" class="kv-val">18,143 kWh</div></div>
+            <div class="kv-box"><div class="kv-key">Est. Utility Value Saved</div><div id="roi-pln-rp-out" class="kv-val">Rp 20.57M</div></div>
+            <div class="kv-box"><div class="kv-key">Solar PV CAPEX Saved</div><div id="roi-solar-rp-out" class="kv-val">Rp 42.79M (87.6%)</div></div>
+            <div class="kv-box"><div class="kv-key">Intranet Bandwidth Saved</div><div id="roi-bw-out" class="kv-val">425 MB / mo (-85%)</div></div>
+          </div>
+          <div class="preset-row">
+            <button type="button" class="bench-btn bench-btn-sky" id="roi-preset-pln">Reset to Verified Baselines</button>
+            <button type="button" class="bench-btn bench-btn-amber" id="roi-copy-summary">Copy ROI Summary</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1856,11 +1946,11 @@
   <div id="edge-automation-panel" class="edge-api-panel" role="region" aria-label="Live serverless Cloudflare Edge automation endpoints">
     <div class="edge-api-head">
       <div>
-        <span class="item-kicker">AUTOMATED EDGE INFRASTRUCTURE · 7 CLOUDFLARE PAGES FUNCTIONS (RFC 7807)</span>
-        <h3>Live Serverless Recruiting &amp; Telemetry APIs</h3>
+        <span class="item-kicker">AUTOMATED EDGE INFRASTRUCTURE · 9 CLOUDFLARE PAGES FUNCTIONS (RFC 7807)</span>
+        <h3>Live Serverless Recruiting, Dossier Q&amp;A &amp; Telemetry APIs</h3>
       </div>
       <div class="edge-api-actions">
-        <span id="edge-probe-summary" class="telemetry-pill" data-state="ok" role="status" aria-live="polite">7 endpoints live · click Probe to measure ms</span>
+        <span id="edge-probe-summary" class="telemetry-pill" data-state="ok" role="status" aria-live="polite">9 endpoints live (+ D1 Turnstile Inbox)</span>
         <button type="button" class="btn btn-primary btn-sm" id="edge-probe-all-btn">Probe All Edge APIs</button>
       </div>
     </div>
@@ -1870,9 +1960,14 @@
         <span class="edge-api-desc">Zero-upstream Cloudflare colo &amp; TLS probe</span>
         <span class="edge-api-status mono" data-edge-status="/api/health">READY</span>
       </a>
+      <a class="edge-api-card" data-edge-endpoint="/api/ask?q=motor" href="https://oktafianbp-portfolio.pages.dev/api/ask?q=motor" target="_blank" rel="noopener noreferrer">
+        <span class="edge-api-path mono">GET/POST /api/ask</span>
+        <span class="edge-api-desc">Grounded Dossier Q&amp;A Agent API (0% hallucination)</span>
+        <span class="edge-api-status mono" data-edge-status="/api/ask?q=motor">READY</span>
+      </a>
       <a class="edge-api-card" data-edge-endpoint="/api/jd-match?preset=automation" href="https://oktafianbp-portfolio.pages.dev/api/jd-match?preset=automation" target="_blank" rel="noopener noreferrer">
         <span class="edge-api-path mono">GET/POST /api/jd-match</span>
-        <span class="edge-api-desc">Deterministic JD-to-Evidence API (0 hallucination)</span>
+        <span class="edge-api-desc">Deterministic JD-to-Evidence API (16 rules)</span>
         <span class="edge-api-status mono" data-edge-status="/api/jd-match?preset=automation">READY</span>
       </a>
       <a class="edge-api-card" data-edge-endpoint="/api/dossier" href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">
@@ -1890,11 +1985,29 @@
         <span class="edge-api-desc">RFC 5545 calendar invite generator (Track A/B/Risk)</span>
         <span class="edge-api-status mono" data-edge-status="/api/interview-ics?track=power">READY</span>
       </a>
+      <a class="edge-api-card" data-edge-endpoint="/api/vcard" href="https://oktafianbp-portfolio.pages.dev/api/vcard" target="_blank" rel="noopener noreferrer">
+        <span class="edge-api-path mono">GET /api/vcard</span>
+        <span class="edge-api-desc">Portable RFC 6350 contact card (.vcf)</span>
+        <span class="edge-api-status mono" data-edge-status="/api/vcard">READY</span>
+      </a>
       <a class="edge-api-card" data-edge-endpoint="/api/badge.svg?metric=edge" href="https://oktafianbp-portfolio.pages.dev/api/badge.svg?metric=edge" target="_blank" rel="noopener noreferrer">
         <span class="edge-api-path mono">GET /api/badge.svg</span>
         <span class="edge-api-desc">Live embeddable SVG badges for GitHub &amp; Notion</span>
         <span class="edge-api-status mono" data-edge-status="/api/badge.svg?metric=edge">READY</span>
       </a>
+    </div>
+
+    <div id="ai-verify-bar" class="ai-verify-bar" role="region" aria-label="Verify candidate objectively with external AI tools">
+      <div>
+        <span class="item-kicker">AI-AGENT &amp; LLM READINESS · VERIFY ME WITH YOUR OWN AI</span>
+        <p class="ai-verify-note">Hiring teams using enterprise LLMs or ATS evaluation assistants can copy our machine-readable audit prompt below to verify Oktafian's <code>llms.txt</code>, <code>resume.json</code>, and <code>/api/dossier</code> objectively against any job description.</p>
+      </div>
+      <div class="ai-verify-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-copy-ai-prompt">Copy AI Verification Prompt</button>
+        <a class="hdr-btn" href="llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+        <a class="hdr-btn" href="llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a>
+        <button type="button" class="hdr-btn" data-open-verify>7 External Proofs</button>
+      </div>
     </div>
   </div>
 
@@ -2105,7 +2218,9 @@
         <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer" class="hdr-btn">LinkedIn</a>
         <a href="mailto:ooktafian77@gmail.com" class="mono">ooktafian77@gmail.com</a>
         <button type="button" class="hdr-btn" id="copy-email-btn">Copy Email</button>
-        <button type="button" class="hdr-btn" id="print-dossier-btn">Print Sheet</button>
+        <a class="hdr-btn" href="https://oktafianbp-portfolio.pages.dev/api/vcard" download="Oktafian_Bayu_Prakosa_ST.vcf">Save vCard (.vcf)</a>
+        <button type="button" class="hdr-btn" data-open-deck>Interview Deck [P]</button>
+        <button type="button" class="hdr-btn" id="print-dossier-btn">Print 1p Brief</button>
       </div>
     </div>
 
@@ -2151,7 +2266,7 @@
   
 <nav id="section-spy-rail" class="section-spy-rail" aria-label="Quick section progress navigation">
   <a href="#top" class="spy-dot" data-spy-target="top" aria-label="00 Hero overview" title="00 Hero"><span>00</span></a>
-  <a href="#role-matcher" class="spy-dot" data-spy-target="role-matcher" aria-label="JD Role-Fit Matcher" title="JD Match"><span>JD</span></a>
+  <a href="#role-matcher" class="spy-dot" data-spy-target="role-matcher" aria-label="JD Role-Fit Value" title="Value & Fit"><span>JD</span></a>
   <a href="#work" class="spy-dot" data-spy-target="work" aria-label="01 Flagship Systems" title="01 Work"><span>01</span></a>
   <a href="#fundamentals" class="spy-dot" data-spy-target="fundamentals" aria-label="1B Fundamentals and Troubleshooting" title="1B Proof"><span>1B</span></a>
   <a href="#skills-matrix" class="spy-dot" data-spy-target="skills-matrix" aria-label="02 Automation Bento and Skills" title="02 Skills"><span>02</span></a>
@@ -2312,15 +2427,101 @@
     </div>
   </aside>
 
+  <dialog id="ask-dialog" class="modal-dialog ask-dialog" aria-labelledby="ask-heading">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">GROUNDED DOSSIER AGENT · 0% HALLUCINATION · EN / ID</span>
+        <h2 id="ask-heading">Ask Oktafian's Verified Dossier</h2>
+      </div>
+      <button type="button" class="hdr-btn" id="ask-close">Close (Esc)</button>
+    </div>
+    <p class="item-org">Ask any HR, electrical, PLC/SCADA, or software engineering question below (English or Bahasa Indonesia). Every answer is grounded strictly in CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records with direct citation links.</p>
+    <div id="ask-quick-chips" class="ask-chips" role="group" aria-label="Popular hiring and technical questions">
+      <button type="button" class="ask-chip-btn" data-ask-q="Why use 300/5 A CTs instead of 50/5 A on a 15 kW motor?">Why 300/5 A CT vs 50/5 A?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What were the verified PT PLN 20 kV PDKB results?">PT PLN 20 kV PDKB impact?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What software engineering and SHA-256 security depth is in Laravel?">Laravel &amp; SHA-256 depth?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What is verified in Siemens S7-1200 PLC &amp; TwinCAT 3?">Siemens S7-1200 PLC proofs?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="Bagaimana detail skripsi IoT sawah 4G LTE &amp; Naive Bayes?">Skripsi 4G LTE &amp; Naive Bayes?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="Bagaimana Oktafian memakai AI tanpa vibe code?">How AI without vibe-coding?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?">Availability &amp; relocation?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What is his TOEFL 590 and IABEE accreditation?">TOEFL 590 &amp; IABEE status?</button>
+    </div>
+    <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
+    <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
+      <input id="ask-input" class="ask-input" type="text" maxlength="320" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
+      <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn">Ask Agent</button>
+    </form>
+  </dialog>
+
+  <dialog id="deck-dialog" class="modal-dialog deck-dialog" aria-labelledby="deck-heading">
+    <div class="deck-bar">
+      <div class="deck-title-wrap">
+        <span class="ask-badge mono">INTERVIEW SCREEN-SHARE DECK · KEY [P]</span>
+        <h2 id="deck-heading">Oktafian Bayu Prakosa, S.T. · Executive Walkthrough</h2>
+      </div>
+      <div class="deck-controls">
+        <span id="deck-counter" class="mono">1 / 6</span>
+        <button type="button" class="hdr-btn" id="deck-prev-btn" aria-label="Previous slide">Prev</button>
+        <button type="button" class="hdr-btn" id="deck-next-btn" aria-label="Next slide">Next</button>
+        <button type="button" class="hdr-btn" id="deck-close-btn">Close (Esc)</button>
+      </div>
+    </div>
+    <div id="deck-stage" class="deck-stage" data-spotlight tabindex="0" aria-live="polite"></div>
+    <div id="deck-dots" class="deck-dots" role="tablist" aria-label="Select walkthrough slide"></div>
+  </dialog>
+
+  <dialog id="verify-dialog" class="modal-dialog verify-dialog" aria-labelledby="verify-heading">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">THIRD-PARTY &amp; CRYPTOGRAPHIC AUTHENTICITY LEDGER</span>
+        <h2 id="verify-heading">Verify External Evidence Anchors (7 Proofs)</h2>
+      </div>
+      <button type="button" class="hdr-btn" id="verify-close-btn">Close (Esc)</button>
+    </div>
+    <p class="item-org">Every headline figure in this dossier links to an independently verifiable publisher DOI, university repository, ETS credential, or live automated CI/SBOM pipeline.</p>
+    <div class="verify-list">
+      <div class="verify-row">
+        <div><strong>01 · Peer-Reviewed Solar PV Publication (JUPAMU DOI)</strong><span>600 Wp off-grid LiFePO4 street lighting, 87.6% CAPEX cut, Vol. 1 No. 3 May 2026 · DOI: <code>10.66031/jupamu.v1i3.297</code></span></div>
+        <a class="btn btn-outline btn-sm" href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer">Verify DOI -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span>Solar 4G LTE + on-device Gaussian Naive Bayes soil classifier (93.34%, n=50, Rp 2,302,000) · Handle: <code>123456789/58423</code></span></div>
+        <a class="btn btn-outline btn-sm" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer">Verify DSpace -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>03 · Official ETS TOEFL ITP Score 590 (Silver, Listening C1)</strong><span>Cert. No. <code>1507638</code> · Tested 07 Oct 2025 · Listening 63/68 C1, Structure 63/68, Reading 51/67 (Public PII-safe PDF)</span></div>
+        <a class="btn btn-outline btn-sm" href="assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">Inspect PDF -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>04 · UKK Network Technician Competency (PT BEON x MikroTik)</strong><span>Enterprise VLAN &amp; routing competency credential · Reg. No. <code>SRK/479</code> (SMK Telkom Malang)</span></div>
+        <a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/1CcKF1Rx9FG0MWGyoltRwYh8qVrMhT_oG/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify Cert -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>05 · Signed PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span>347 PLN PDKB jobs (18,143.197 kWh saved, 0 K3) + INKA 15 kW Motor SCADA &amp; 394-test Cost API [Clean-Room]</span></div>
+        <a class="btn btn-outline btn-sm" href="projects/motor-scada/">Case Studies -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>06 · 11/11 GitHub Actions CI + CycloneDX 1.6 SBOM (178 Pkgs, 0 CVEs)</strong><span>40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, live Playwright + Lighthouse CI</span></div>
+        <a class="btn btn-outline btn-sm" href="index.html#telemetry">Inspect CI Table -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>07 · Dual-Origin Edge Telemetry &amp; Machine-Readable Dossier</strong><span>Live GitHub Pages + Cloudflare Pages D1/Turnstile + 9 Edge APIs + JSON Resume v1.0</span></div>
+        <a class="btn btn-outline btn-sm" href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">Inspect API -&gt;</a>
+      </div>
+    </div>
+  </dialog>
+
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="scripts/main.js?v=10.3.0" defer></script>
-  <script src="scripts/v9_kinetic.js?v=10.3.0" defer></script>
+  <script src="scripts/main.js?v=11.0.0" defer></script>
+  <script src="scripts/v9_kinetic.js?v=11.0.0" defer></script>
+  <script src="scripts/v11_flagship.js?v=11.0.0" defer></script>
   
 <script src="scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="scripts/vendor/metric-roll.js" integrity="sha384-jZiaJIz+7S/uiMgWMvLpHc7cElbSJhLnQRDRATU/e2YTQYz0E3DmK7UVjH5UwXEv" defer></script>
-<script src="scripts/simulators.js?v=10.0.0" defer></script>
+<script src="scripts/simulators.js?v=11.0.0" defer></script>
 
 </body>
 </html>

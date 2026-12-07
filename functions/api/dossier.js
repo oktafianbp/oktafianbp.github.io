@@ -5,7 +5,7 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "10.1.0",
+    version: "11.0.0",
     candidate: {
       name: "Oktafian Bayu Prakosa, S.T.",
       title: "OT-IT Systems Engineer (Electrical Power, PLC/SCADA & Enterprise Software)",
@@ -43,6 +43,8 @@ export async function onRequestGet(context) {
       health: `${url.origin}/api/health`,
       telemetry: `${url.origin}/api/edge-telemetry`,
       jd_match: `${url.origin}/api/jd-match?preset=automation`,
+      ask_agent: `${url.origin}/api/ask?q=motor`,
+      vcard: `${url.origin}/api/vcard`,
       interview_ics: `${url.origin}/api/interview-ics?track=power`,
       badge_svg: `${url.origin}/api/badge.svg?metric=ci`,
       contact: `${url.origin}/api/contact`,
