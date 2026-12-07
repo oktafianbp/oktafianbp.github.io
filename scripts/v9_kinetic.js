@@ -51,9 +51,7 @@
     window.setTimeout(function () { el.textContent = msg; }, 20);
   }
 
-  // ---------------------------------------------------------------------------
-  // 1. Read-Only SCADA Telemetry Trace Logger (Easter Egg: press 'S')
-  // ---------------------------------------------------------------------------
+  // Read-Only SCADA Telemetry Trace Logger (Easter Egg: press 'S').
   var traceDrawer = byId("scada-trace-drawer");
   var traceLogEl = byId("scada-trace-log");
   var traceToggleBtn = byId("trace-toggle-btn");
@@ -105,9 +103,7 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 2. CAD X-Ray Blueprint Grid Overlay (Easter Egg: press 'G')
-  // ---------------------------------------------------------------------------
+  // CAD X-Ray Blueprint Grid Overlay (Easter Egg: press 'G').
   var gridOverlay = byId("cad-grid-overlay");
   var gridHud = byId("cad-grid-hud");
   var gridBtn = byId("grid-toggle-btn");
@@ -132,9 +128,7 @@
     if (document.documentElement.classList.contains("cad-grid-on")) updateGridHud();
   }, { passive: true });
 
-  // ---------------------------------------------------------------------------
-  // 3. Hardware-Manual Live Edge Status Bar + WIB Clock
-  // ---------------------------------------------------------------------------
+  // Hardware-Manual Live Edge Status Bar + WIB Clock.
   var wibClock = byId("status-wib-clock");
   var edgeLabel = byId("status-edge-origin");
 
@@ -180,9 +174,7 @@
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // 4. Dual-Mode Visitor Switch (Overview | Recruiter 10s | Engineer Spec + ?mode=hr)
-  // ---------------------------------------------------------------------------
+  // Dual-Mode Visitor Switch (Overview | Recruiter 10s | Engineer Spec + ?mode=hr).
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-visitor-mode]"));
   var hrSummaryBand = byId("recruiter-brief-strip");
 
@@ -212,9 +204,7 @@
     else if (qMode === "eng" || qMode === "engineer") applyVisitorMode("eng", false);
   } catch (_e) {}
 
-  // ---------------------------------------------------------------------------
-  // 5. Hero Live OT-IT Sequence Bus (anime.js v4 lazy packet choreography + E-STOP)
-  // ---------------------------------------------------------------------------
+  // Hero Live OT-IT Sequence Bus (anime.js v4 lazy packet choreography + E-STOP).
   var busSvg = byId("hero-bus-svg");
   var busStateEl = byId("hero-bus-state");
   var busModeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-bus-mode]"));
@@ -307,9 +297,7 @@
     else window.addEventListener("load", scheduleHeroAnime, { once: true });
   }
 
-  // ---------------------------------------------------------------------------
-  // 6. Drafting Pen Highlights (rough-notation, once on viewport entry)
-  // ---------------------------------------------------------------------------
+  // Drafting Pen Highlights (rough-notation, once on viewport entry).
   var roughTargets = Array.prototype.slice.call(document.querySelectorAll("[data-rough]"));
   if (roughTargets.length && !prefersReduced() && "IntersectionObserver" in window) {
     var roughBooted = false;
@@ -340,9 +328,7 @@
     roughIo.observe(roughTargets[0]);
   }
 
-  // ---------------------------------------------------------------------------
-  // 7. Playable Drawflow Purdue L0-L4 Sandbox (lazy-loaded + WCAG 2.5.7 buttons)
-  // ---------------------------------------------------------------------------
+  // Playable Drawflow Purdue L0-L4 Sandbox (lazy-loaded + WCAG 2.5.7 buttons).
   var dfMount = byId("drawflow-canvas");
   var dfInspector = byId("drawflow-inspector");
   var dfEditor = null;
@@ -475,9 +461,7 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 8. 2-Tier All-Skills & Specialization Matrix (Table | Purdue + Filter + Search)
-  // ---------------------------------------------------------------------------
+  // 2-Tier All-Skills & Specialization Matrix (Table | Purdue + Filter + Search).
   var skillViewBtns = Array.prototype.slice.call(document.querySelectorAll("[data-skill-view]"));
   var skillTableWrap = byId("skill-view-table");
   var skillLayerWrap = byId("skill-view-layers");
@@ -543,9 +527,7 @@
   });
   if (skillSearch) skillSearch.addEventListener("input", filterSkills);
 
-  // ---------------------------------------------------------------------------
-  // 9. Monochrome WebGL Dot-Globe (cobe 5 KB, lazy-loaded via IntersectionObserver)
-  // ---------------------------------------------------------------------------
+  // Monochrome WebGL Dot-Globe (cobe 5 KB, lazy-loaded via IntersectionObserver).
   var globeCanvas = byId("relocation-globe-canvas");
   var globeMeta = byId("globe-active-meta");
   var globeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-globe-lat]"));
@@ -631,9 +613,7 @@
     gIo.observe(globeCanvas);
   }
 
-  // ---------------------------------------------------------------------------
-  // 10. 60-Second Guided Recruiter Tour (driver.js, strictly opt-in on click)
-  // ---------------------------------------------------------------------------
+  // 60-Second Guided Recruiter Tour (driver.js, strictly opt-in on click).
   var tourBtn = byId("start-tour-btn");
   if (tourBtn) {
     tourBtn.addEventListener("click", function () {
@@ -664,9 +644,7 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 11. Multi-Channel Inquiry & Interview Packet Modal (Gmail + mailto + .ics + InMail)
-  // ---------------------------------------------------------------------------
+  // Multi-Channel Inquiry & Interview Packet Modal (Gmail + mailto + .ics + InMail).
   var contactDialog = byId("contact-dialog");
   var contactClose = byId("contact-close");
   var contactTrack = byId("contact-track");
@@ -810,9 +788,7 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 12. Tier-1 Parameter Sweep Interpolation Slider on /labs/*/
-  // ---------------------------------------------------------------------------
+  // Tier-1 Parameter Sweep Interpolation Slider on /labs/*/.
   var sweepDataEl = byId("lab-sweep-data");
   var sweepRange = byId("lab-sweep-range");
   if (sweepDataEl && sweepRange) {
@@ -848,9 +824,279 @@
     } catch (_e) {}
   }
 
-  // ---------------------------------------------------------------------------
-  // 13. Global Keyboard Shortcuts ('G' = CAD Grid, 'S' = SCADA Trace)
-  // ---------------------------------------------------------------------------
+  // Progressive View Transitions wrapper for smooth filter and matcher DOM swaps.
+  function transitionDom(updateFn) {
+    if (!prefersReduced() && typeof document.startViewTransition === "function") {
+      try {
+        document.startViewTransition(updateFn);
+        return;
+      } catch (_e) {}
+    }
+    updateFn();
+  }
+
+  // Instant deterministic Recruiter & JD Role-Fit Matcher (client-side, zero fabricated claims).
+  var jdInput = byId("jd-matcher-input");
+  var jdRunBtn = byId("jd-matcher-run");
+  var jdClearBtn = byId("jd-matcher-clear");
+  var jdTrackEl = byId("jd-out-track");
+  var jdCountEl = byId("jd-out-count");
+  var jdChipsEl = byId("jd-out-chips");
+  var jdProofsEl = byId("jd-out-proofs");
+  var jdCvLink = byId("jd-out-cv");
+  var jdCopyIntroBtn = byId("jd-out-copy-intro");
+  var jdContactBtn = byId("jd-out-contact");
+  var jdLatencyEl = byId("jd-matcher-latency");
+  var jdPresetBtns = Array.prototype.slice.call(document.querySelectorAll("[data-jd-preset]"));
+
+  var JD_PRESETS = {
+    power: "Electrical Power Distribution Engineer - 20 kV switchgear, PDKB live-line maintenance, IEEE 1366 SAIDI SAIFI reliability, PUIL 2020, IEC 60947 motor protection, ETAP, Solar PV LiFePO4, TOEFL >= 550.",
+    automation: "Industrial Automation & PLC/SCADA Engineer - Siemens S7-1200 TIA Portal (LAD FBD SCL), Beckhoff TwinCAT 3, Modbus RTU RS-485, ANSI/ISA-101 HMI, IEC 61131-3 interlocks, E-Stop NC safety.",
+    datacenter: "Data Center Critical Infrastructure & Controls Engineer - 20 kV/400V electrical distribution, BMS/SCADA Modbus RS485, PT100 thermal telemetry, 300/5A CT coordination, shift-ready, C1 English listening.",
+    software: "Industrial IoT & Full-Stack Systems Engineer - ESP32 Dual-Core FreeRTOS, MQTT Sparkplug B, Laravel 11 PHP 8.3, MySQL 8.0, Python SciPy, Docker, GitLab CI/CD, OWASP Top 10:2025, Cloudflare Edge.",
+    risk: "Technology Risk & OT Security Consulting (Big 4) - Purdue ISA-95 segmentation, SHA-256 tamper-evident audit trails, ISO 37001 Segregation of Duties, OWASP Top 10:2025, CycloneDX SBOM, IEEE 1366 ESG.",
+  };
+
+  var JD_RULES = [
+    { kw: ["20 kv", "pdkb", "saidi", "saifi", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu"], tag: "20 kV PDKB & IEEE 1366", track: "power", proofId: "pln" },
+    { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "600 Wp Solar PV (87.6% CAPEX)", track: "power", proofId: "pln" },
+    { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3"], tag: "15 kW IEC 60947 Motor Protection", track: "power", proofId: "motor" },
+    { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & TwinCAT 3 PLC", track: "power", proofId: "plc" },
+    { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA", track: "power", proofId: "motor" },
+    { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "mqtt", "sparkplug", "4g", "lte", "tinyml", "naive bayes", "sensor", "firmware"], tag: "ESP32 Dual-Core FreeRTOS & Edge ML", track: "systems", proofId: "iiot" },
+    { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Tests)", track: "systems", proofId: "cost" },
+    { kw: ["docker", "ci/cd", "gitlab", "github actions", "devsecops", "cloudflare", "python", "scipy", "wasm", "sbom", "cyclonedx"], tag: "CI/CD, Python Colab & Cloudflare Edge", track: "systems", proofId: "labs" },
+    { kw: ["owasp", "sha-256", "audit", "iso 37001", "rbac", "risk", "governance", "big 4", "compliance", "segregation", "purdue", "esg", "security"], tag: "OWASP Top 10:2025 & SHA-256 Audit", track: "risk", proofId: "cost" },
+    { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international"], tag: "IABEE Washington Accord · TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
+  ];
+
+  var JD_PROOFS = {
+    motor: {
+      title: "15 kW 3-Phase Motor Protection & Dual-Core FreeRTOS Web SCADA",
+      meta: "PT INKA (Persero) EDC · Schneider PM2230 RS-485 · 300/5 A CT · < 10 ms HMI · 7.0 s DOL debounce",
+      links: [
+        { text: "Case Study", href: "projects/motor-scada/" },
+        { text: "Run Python WASM", href: "labs/02-iec60947-motor-inrush-ct/wasm/" },
+        { text: "Open Colab NB #02", href: "https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb", ext: true },
+      ],
+    },
+    pln: {
+      title: "PT PLN 20 kV Live-Line (PDKB) IEEE 1366 Study & 600 Wp Solar PV",
+      meta: "347 PDKB jobs · 18,143.197 kWh saved · >55% SAIDI cut · 87.6% Solar CAPEX savings (JUPAMU DOI)",
+      links: [
+        { text: "Case Study", href: "projects/pln-20kv-pdkb-solar/" },
+        { text: "Lab 01 Sweep", href: "labs/01-pln-20kv-pdkb-solar-lcoe/" },
+        { text: "Open Colab NB #01", href: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb", ext: true },
+      ],
+    },
+    plc: {
+      title: "Siemens SIMATIC S7-1200 (TIA Portal) & Beckhoff TwinCAT 3 Suite",
+      meta: "10 LAD/FBD/SCL modules · 0 overlap interlocks · hardwired NC E-Stop (%I0.1)",
+      links: [
+        { text: "Case Study", href: "projects/s7-1200-plc-edge-iiot/" },
+        { text: "Run Python WASM", href: "labs/06-plc-s7-1200-scan-interlock/wasm/" },
+        { text: "Open Colab NB #06", href: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb", ext: true },
+      ],
+    },
+    cost: {
+      title: "6-Division Manufacturing Cost & Approval Governance [Clean-Room]",
+      meta: "Laravel 11 / PHP 8.3 · 394 automated tests (>6,255 assertions) · SHA-256 chain · -85% ETag",
+      links: [
+        { text: "Case Study", href: "projects/enterprise-cost-governance/" },
+        { text: "Lab 04 VaR Audit", href: "labs/04-cost-governance-var-sha256/" },
+        { text: "Open Colab NB #04", href: "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb", ext: true },
+      ],
+    },
+    iiot: {
+      title: "Solar 4G LTE Paddy Telemetry & Edge ML + Forest Fire / Hydroponic Nodes",
+      meta: "93.34% Naive Bayes accuracy (n=50) · emlearn C99 · 5 kV EL817 opto · 3-sensor fusion",
+      links: [
+        { text: "Lab 03 TinyML", href: "labs/03-edge-tinyml-emlearn-quantization/" },
+        { text: "Lab 08 Hydroponic", href: "labs/08-hydroponic-reservoir-telemetry/" },
+        { text: "Open Colab NB #03", href: "https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb", ext: true },
+      ],
+    },
+    labs: {
+      title: "9 Verified Google Colab Labs + 2 Pyodide WASM Apps + Cloudflare Edge",
+      meta: "11/11 GitHub CI green · CycloneDX 1.6 SBOM · RFC 7807 /api/edge-telemetry · JSON Resume v1.0",
+      links: [
+        { text: "All 9 Labs", href: "labs/" },
+        { text: "resume.json", href: "resume.json" },
+      ],
+    },
+  };
+
+  var JD_TRACK_META = {
+    power: {
+      badge: "TRACK A · POWER, PROTECTION & PLC/SCADA",
+      cv: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
+      cvLabel: "Open Track A CV (2p PDF)",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I built and bench-validated a 15 kW 3-phase motor protection and Dual-Core FreeRTOS Web SCADA panel at PT INKA EDC, programmed Siemens S7-1200 and TwinCAT 3 PLC suites, and evaluated 347 PT PLN 20 kV live-line (PDKB) jobs preserving 18,143.197 kWh with zero K3 incidents. Live proofs and 9 Colab labs: https://oktafianbp.github.io/?track=power",
+    },
+    systems: {
+      badge: "TRACK B · IIOT, EMBEDDED & ENTERPRISE SOFTWARE",
+      cv: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
+      cvLabel: "Open Track B CV (2p PDF)",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I co-architected a 6-division Laravel 11 / MySQL 8.0 manufacturing cost governance platform backed by 394 automated tests, SHA-256 audit chains, and -85% ETag caching, alongside Dual-Core ESP32 FreeRTOS Web SCADA (< 10 ms) and 4G LTE Edge ML telemetry (93.34% accuracy). Portfolio and 9 Colab labs: https://oktafianbp.github.io/?track=systems",
+    },
+    risk: {
+      badge: "MASTER HYBRID · OT CYBER, RISK & GOVERNANCE",
+      cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
+      cvLabel: "Open Master Hybrid CV (2p PDF)",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1), bridging industrial OT protection (PT PLN 20 kV PDKB, PT INKA 15 kW SCADA, Purdue L0-L4 segmentation) with audited enterprise software (ISO 37001 Segregation of Duties, OWASP Top 10:2025, SHA-256 tamper-evident ledger, 394 automated tests, CycloneDX 1.6 SBOM). Live dossier: https://oktafianbp.github.io/?mode=hr",
+    },
+    hybrid: {
+      badge: "MASTER HYBRID · OT-IT SYSTEMS ENGINEER",
+      cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
+      cvLabel: "Open Master Hybrid CV (2p PDF)",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). My work spans 20 kV utility reliability at PT PLN (18,143.197 kWh saved), 15 kW motor protection Web SCADA at PT INKA EDC, Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio and 9 Colab labs: https://oktafianbp.github.io/",
+    },
+  };
+
+  var lastJdIntro = JD_TRACK_META.power.intro;
+
+  function evaluateJdText(rawText) {
+    if (!jdChipsEl || !jdProofsEl) return;
+    var t0 = typeof performance !== "undefined" ? performance.now() : 0;
+    var low = (" " + (rawText || "").toLowerCase() + " ");
+    var matchedTags = [];
+    var proofScores = { motor: 0, pln: 0, plc: 0, cost: 0, iiot: 0, labs: 0 };
+    var trackScores = { power: 0, systems: 0, risk: 0 };
+
+    JD_RULES.forEach(function (rule) {
+      var hits = 0;
+      rule.kw.forEach(function (k) {
+        if (low.indexOf(k) !== -1) hits += 1;
+      });
+      if (hits > 0) {
+        matchedTags.push(rule.tag);
+        proofScores[rule.proofId] = (proofScores[rule.proofId] || 0) + hits + 1;
+        if (rule.track === "power") trackScores.power += hits;
+        else if (rule.track === "systems") trackScores.systems += hits;
+        else if (rule.track === "risk") trackScores.risk += hits + 1;
+      }
+    });
+
+    if (!matchedTags.length) {
+      matchedTags = ["15 kW IEC 60947 Motor Protection", "20 kV PDKB & IEEE 1366", "Laravel 11 / PHP 8.3 (394 Tests)", "IABEE Washington Accord · TOEFL 590 (C1 L)"];
+      proofScores.motor = 3; proofScores.pln = 2; proofScores.cost = 1;
+    }
+
+    var winTrack = "hybrid";
+    if (trackScores.risk >= 2 && trackScores.risk >= trackScores.power && trackScores.risk >= trackScores.systems) winTrack = "risk";
+    else if (trackScores.power > trackScores.systems + 1) winTrack = "power";
+    else if (trackScores.systems > trackScores.power + 1) winTrack = "systems";
+
+    var meta = JD_TRACK_META[winTrack];
+    lastJdIntro = meta.intro;
+
+    var topProofIds = Object.keys(proofScores)
+      .sort(function (a, b) { return proofScores[b] - proofScores[a]; })
+      .slice(0, 3);
+
+    transitionDom(function () {
+      if (jdTrackEl) jdTrackEl.textContent = meta.badge;
+      if (jdCountEl) jdCountEl.textContent = matchedTags.length + " verified competencies matched";
+      if (jdCvLink) {
+        jdCvLink.href = meta.cv;
+        jdCvLink.textContent = meta.cvLabel;
+      }
+      if (jdContactBtn) jdContactBtn.setAttribute("data-open-contact", winTrack);
+
+      jdChipsEl.innerHTML = "";
+      matchedTags.forEach(function (tag) {
+        var sp = document.createElement("span");
+        sp.className = "matcher-hit-chip";
+        sp.textContent = tag;
+        jdChipsEl.appendChild(sp);
+      });
+
+      jdProofsEl.innerHTML = "";
+      topProofIds.forEach(function (pid) {
+        var pr = JD_PROOFS[pid];
+        if (!pr) return;
+        var card = document.createElement("div");
+        card.className = "matcher-proof-item";
+        var st = document.createElement("strong"); st.textContent = pr.title;
+        var sm = document.createElement("span"); sm.textContent = pr.meta;
+        var lr = document.createElement("div"); lr.className = "matcher-proof-links";
+        pr.links.forEach(function (lk) {
+          var a = document.createElement("a");
+          a.href = lk.ext ? lk.href : ROOT + lk.href;
+          a.textContent = lk.text + " ->";
+          if (lk.ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          lr.appendChild(a);
+        });
+        card.appendChild(st); card.appendChild(sm); card.appendChild(lr);
+        jdProofsEl.appendChild(card);
+      });
+
+      if (jdLatencyEl && t0) {
+        var ms = Math.max(0.2, performance.now() - t0).toFixed(1);
+        jdLatencyEl.textContent = "Matched in " + ms + " ms · 0 API cost";
+      }
+    });
+    logTrace("JD_MATCH", "track=" + winTrack + " hits=" + matchedTags.length);
+  }
+
+  if (jdInput) {
+    jdPresetBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-jd-preset") || "power";
+        var txt = JD_PRESETS[key] || JD_PRESETS.power;
+        jdInput.value = txt;
+        jdPresetBtns.forEach(function (x) {
+          x.setAttribute("aria-pressed", x.getAttribute("data-jd-preset") === key ? "true" : "false");
+        });
+        evaluateJdText(txt);
+        if (btn.classList.contains("hero-lens-pill")) {
+          var sec = byId("role-matcher");
+          if (sec) sec.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+        }
+      });
+    });
+    if (jdRunBtn) jdRunBtn.addEventListener("click", function () { evaluateJdText(jdInput.value); });
+    if (jdClearBtn) {
+      jdClearBtn.addEventListener("click", function () {
+        jdInput.value = "";
+        evaluateJdText("");
+        jdInput.focus();
+      });
+    }
+    if (jdCopyIntroBtn) {
+      jdCopyIntroBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastJdIntro).then(function () {
+            toast("Copied tailored 60-second executive intro.");
+          }).catch(function () {});
+        }
+      });
+    }
+    jdInput.value = JD_PRESETS.power;
+    evaluateJdText(JD_PRESETS.power);
+  }
+
+  // Quiet desktop scroll-spy rail highlights active section cleanly via IntersectionObserver.
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll("[data-spy-target]"));
+  if (spyLinks.length && "IntersectionObserver" in window) {
+    var spyMap = {};
+    spyLinks.forEach(function (lnk) { spyMap[lnk.getAttribute("data-spy-target")] = lnk; });
+    var spyIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var tid = en.target.id;
+        if (!spyMap[tid]) return;
+        spyLinks.forEach(function (l) { l.removeAttribute("aria-current"); });
+        spyMap[tid].setAttribute("aria-current", "true");
+      });
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 });
+    Object.keys(spyMap).forEach(function (id) {
+      var el = byId(id);
+      if (el) spyIo.observe(el);
+    });
+  }
+
+  // Global keyboard shortcuts ('G' toggles CAD grid, 'S' toggles read-only SCADA trace).
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = ((document.activeElement && document.activeElement.tagName) || "").toLowerCase();
