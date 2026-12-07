@@ -830,6 +830,8 @@
   var jdCvLink = byId("jd-out-cv");
   var jdIcsLink = byId("jd-out-ics");
   var jdCopyIntroBtn = byId("jd-out-copy-intro");
+  var jdIntroPreview = byId("jd-out-intro-preview");
+  var jdVerdictEl = byId("jd-out-verdict");
   var jdContactBtn = byId("jd-out-contact");
   var jdLatencyEl = byId("jd-matcher-latency");
   var jdPresetBtns = Array.prototype.slice.call(document.querySelectorAll("[data-jd-preset]"));
@@ -843,18 +845,22 @@
   };
 
   var JD_RULES = [
-    { kw: ["20 kv", "pdkb", "saidi", "saifi", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu", "ieee 1366", "esg"], tag: "20 kV PDKB & IEEE 1366 Grid", track: "power", proofId: "pln" },
-    { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "600 Wp Solar PV (87.6% CAPEX)", track: "power", proofId: "pln" },
-    { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3"], tag: "15 kW IEC 60947 Motor Protection", track: "power", proofId: "motor" },
-    { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & TwinCAT 3 PLC", track: "power", proofId: "plc" },
-    { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA", track: "power", proofId: "motor" },
-    { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "mqtt", "sparkplug", "4g", "lte", "tinyml", "naive bayes", "sensor", "firmware"], tag: "ESP32 Dual-Core FreeRTOS & Edge ML", track: "systems", proofId: "iiot" },
-    { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Tests)", track: "systems", proofId: "cost" },
-    { kw: ["docker", "ci/cd", "gitlab", "github actions", "devsecops", "cloudflare", "python", "scipy", "wasm"], tag: "CI/CD, Python Colab & Cloudflare Edge", track: "systems", proofId: "labs" },
-    { kw: ["purdue", "isa-95", "ot security", "ot cyber", "segmentation", "iec 62443"], tag: "Purdue ISA-95 OT-IT Segmentation", track: "risk", proofId: "motor" },
-    { kw: ["sha-256", "iso 37001", "audit", "segregation", "rbac", "governance", "big 4", "compliance", "risk"], tag: "ISO 37001 & SHA-256 Audit Chain", track: "risk", proofId: "cost" },
-    { kw: ["owasp", "sbom", "cyclonedx", "security", "zero-trust"], tag: "OWASP Top 10:2025 & CycloneDX SBOM", track: "risk", proofId: "labs" },
-    { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord · TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
+    { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu"], tag: "20 kV Distribution & PDKB Live-Line", track: "power", proofId: "pln" },
+    { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability (SAIDI/SAIFI) & ESG", track: "power", proofId: "pln" },
+    { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "600 Wp Solar PV & LiFePO4 (87.6% CAPEX)", track: "power", proofId: "pln" },
+    { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3", "thermal"], tag: "15 kW IEC 60947 Motor Protection & CT Sizing", track: "power", proofId: "motor" },
+    { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC", track: "power", proofId: "plc" },
+    { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA / HMI", track: "power", proofId: "motor" },
+    { kw: ["purdue", "isa-95", "iec 62443", "nist", "ot security", "ot-it", "segmentation", "industrial security"], tag: "Purdue ISA-95 & IEC 62443 OT Segmentation", track: "risk", proofId: "motor" },
+    { kw: ["iso 37001", "segregation", "rbac", "governance", "compliance", "big 4", "technology risk", "tech risk", "advisory", "risk"], tag: "ISO 37001 Segregation of Duties & RBAC", track: "risk", proofId: "cost" },
+    { kw: ["sha-256", "sha256", "tamper", "audit", "immutable", "hash chain", "ledger"], tag: "SHA-256 Tamper-Evident Audit Chain", track: "risk", proofId: "cost" },
+    { kw: ["owasp", "zero-trust", "security", "appsec", "csp", "turnstile"], tag: "OWASP Top 10:2025 & Zero-Trust AppSec", track: "risk", proofId: "cost" },
+    { kw: ["sbom", "cyclonedx", "ci/cd", "devsecops", "github actions", "gitlab", "docker", "osv", "gitleaks"], tag: "CycloneDX 1.6 SBOM & DevSecOps CI/CD", track: "systems", proofId: "labs" },
+    { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Automated Tests)", track: "systems", proofId: "cost" },
+    { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "emc", "opto", "mqtt", "sparkplug", "4g", "lte"], tag: "ESP32 Dual-Core FreeRTOS & 5 kV Isolation", track: "systems", proofId: "iiot" },
+    { kw: ["tinyml", "naive bayes", "emlearn", "machine learning", "sensor fusion", "roc", "sensor"], tag: "Edge TinyML & Sensor Fusion (93.34% NB)", track: "systems", proofId: "iiot" },
+    { kw: ["python", "scipy", "pandapower", "wasm", "colab", "simulation", "cloudflare"], tag: "Python SciPy / Colab (9 Labs) & Cloudflare Edge", track: "systems", proofId: "labs" },
+    { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord & TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
   ];
 
   var JD_PROOFS = {
@@ -918,25 +924,25 @@
       badge: "TRACK A · POWER, PROTECTION & PLC/SCADA",
       cv: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
       cvLabel: "Open Track A CV (2p PDF)",
-      intro: "Candidate Fit Summary for Hiring Manager: Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord Electrical Engineering, ETS TOEFL ITP 590 Silver, Listening 63/68 C1). Bench-validated 15 kW 3-phase motor protection & Dual-Core FreeRTOS Web SCADA at PT INKA EDC, built 10 Siemens S7-1200 & TwinCAT 3 PLC modules, and evaluated 347 PT PLN 20 kV live-line (PDKB) jobs preserving 18,143.197 kWh with zero K3 incidents. Live portfolio & 9 Colab labs: https://oktafianbp.github.io/?track=power | Contact: ooktafian77@gmail.com",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I built and bench-validated a 15 kW 3-phase motor protection and Dual-Core FreeRTOS Web SCADA panel at PT INKA EDC, programmed Siemens S7-1200 and TwinCAT 3 PLC suites, and evaluated 347 PT PLN 20 kV live-line (PDKB) jobs preserving 18,143.197 kWh with zero K3 incidents. Live proofs and 9 Colab labs: https://oktafianbp.github.io/?track=power",
     },
     systems: {
       badge: "TRACK B · IIOT, EMBEDDED & ENTERPRISE SOFTWARE",
       cv: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
       cvLabel: "Open Track B CV (2p PDF)",
-      intro: "Candidate Fit Summary for Hiring Manager: Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord Electrical Engineering, ETS TOEFL ITP 590 Silver, Listening 63/68 C1). Co-architected a 6-division Laravel 11 / MySQL 8.0 manufacturing cost governance platform backed by 394 automated tests, SHA-256 audit chains, and -85% ETag caching, alongside Dual-Core ESP32 FreeRTOS Web SCADA (< 10 ms) and 4G LTE Edge ML telemetry (93.34% accuracy). Portfolio & 9 Colab labs: https://oktafianbp.github.io/?track=systems | Contact: ooktafian77@gmail.com",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I co-architected a 6-division Laravel 11 / MySQL 8.0 manufacturing cost governance platform backed by 394 automated tests, SHA-256 audit chains, and -85% ETag caching, alongside Dual-Core ESP32 FreeRTOS Web SCADA (< 10 ms) and 4G LTE Edge ML telemetry (93.34% accuracy). Portfolio and 9 Colab labs: https://oktafianbp.github.io/?track=systems",
     },
     risk: {
       badge: "MASTER HYBRID · OT CYBER, RISK & GOVERNANCE",
       cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
       cvLabel: "Open Master Hybrid CV (2p PDF)",
-      intro: "Candidate Fit Summary for Hiring Manager: Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord Electrical Engineering, ETS TOEFL ITP 590 Silver, Listening 63/68 C1). Bridges industrial OT protection (PT PLN 20 kV PDKB, PT INKA 15 kW SCADA, Purdue ISA-95 segmentation) with audited enterprise software (ISO 37001 Segregation of Duties, OWASP Top 10:2025, SHA-256 tamper-evident ledger, 394 automated tests, CycloneDX 1.6 SBOM). Live dossier: https://oktafianbp.github.io/?mode=hr | Contact: ooktafian77@gmail.com",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1), bridging industrial OT protection (PT PLN 20 kV PDKB, PT INKA 15 kW SCADA, Purdue L0-L4 segmentation) with audited enterprise software (ISO 37001 Segregation of Duties, OWASP Top 10:2025, SHA-256 tamper-evident ledger, 394 automated tests, CycloneDX 1.6 SBOM). Live dossier: https://oktafianbp.github.io/?mode=hr",
     },
     hybrid: {
       badge: "MASTER HYBRID · OT-IT SYSTEMS ENGINEER",
       cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
       cvLabel: "Open Master Hybrid CV (2p PDF)",
-      intro: "Candidate Fit Summary for Hiring Manager: Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord Electrical Engineering, ETS TOEFL ITP 590 Silver, Listening 63/68 C1). Shipped 20 kV utility reliability at PT PLN (18,143.197 kWh saved), 15 kW motor protection Web SCADA at PT INKA EDC, Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio & 9 Colab labs: https://oktafianbp.github.io/ | Contact: ooktafian77@gmail.com",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). My work spans 20 kV utility reliability at PT PLN (18,143.197 kWh saved), 15 kW motor protection Web SCADA at PT INKA EDC, Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio and 9 Colab labs: https://oktafianbp.github.io/",
     },
   };
 
@@ -983,6 +989,13 @@
 
     if (jdTrackEl) jdTrackEl.textContent = meta.badge;
     if (jdCountEl) jdCountEl.textContent = matchedTags.length + " verified competencies matched";
+    if (jdIntroPreview) jdIntroPreview.textContent = meta.intro;
+    if (jdVerdictEl) {
+      var realHits = (rawText || "").trim() ? matchedTags.length : 0;
+      jdVerdictEl.textContent = realHits >= 4
+        ? "STRONG FIT · " + realHits + " VERIFIED MATCHES"
+        : (realHits >= 1 ? "DIRECT FIT · " + realHits + " VERIFIED MATCHES" : "BASELINE OVERVIEW · 4 CORE PROOFS");
+    }
     if (jdCvLink) {
       jdCvLink.href = meta.cv;
       jdCvLink.textContent = meta.cvLabel;
@@ -1055,10 +1068,10 @@
     if (jdCopyIntroBtn) {
       jdCopyIntroBtn.addEventListener("click", function () {
         if (window.OBPCopyText) {
-          window.OBPCopyText(lastJdIntro, "Copied Hiring Manager brief to clipboard.");
+          window.OBPCopyText(lastJdIntro, "Copied tailored 60-second executive intro.");
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(lastJdIntro).then(function () {
-            toast("Copied Hiring Manager brief to clipboard.");
+            toast("Copied tailored 60-second executive intro.");
           }).catch(function () {});
         }
       });
@@ -1142,6 +1155,108 @@
             }
           });
       });
+    });
+  }
+
+  // Progressive Opt-In Cloudflare Turnstile + D1 Direct Inquiry Inbox (#contact-d1-details).
+  var d1Details = byId("contact-d1-details");
+  var tsMount = byId("turnstile-widget-mount");
+  var d1Submit = byId("d1-submit-btn");
+  var d1Status = byId("d1-status");
+  var tsToken = "";
+  var tsWidgetId = null;
+  var tsScriptLoaded = false;
+
+  function renderTurnstileWidget() {
+    if (!tsMount || tsWidgetId !== null || typeof window.turnstile === "undefined") return;
+    var sk = tsMount.getAttribute("data-sitekey");
+    if (!sk) return;
+    try {
+      tsWidgetId = window.turnstile.render(tsMount, {
+        sitekey: sk,
+        action: "contact",
+        theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+        callback: function (tok) {
+          tsToken = tok || "";
+          if (d1Status) d1Status.textContent = "Human check verified. Ready to send.";
+        },
+        "expired-callback": function () {
+          tsToken = "";
+          if (d1Status) d1Status.textContent = "Check expired. Please verify again.";
+        },
+        "error-callback": function () {
+          tsToken = "";
+          if (d1Status) d1Status.textContent = "Turnstile unavailable here; use Gmail Compose above.";
+        }
+      });
+    } catch (_e) {}
+  }
+
+  if (d1Details && tsMount) {
+    d1Details.addEventListener("toggle", function () {
+      if (!d1Details.open) return;
+      var noteVal = (byId("contact-note") && byId("contact-note").value || "").trim();
+      var d1Msg = byId("d1-message");
+      if (d1Msg && !d1Msg.value.trim() && noteVal) d1Msg.value = noteVal;
+      if (tsScriptLoaded) {
+        renderTurnstileWidget();
+        return;
+      }
+      tsScriptLoaded = true;
+      var sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      sc.async = true;
+      sc.defer = true;
+      sc.onload = renderTurnstileWidget;
+      sc.onerror = function () {
+        if (d1Status) d1Status.textContent = "Offline mode: use Gmail Compose or Default Mail App above.";
+      };
+      document.head.appendChild(sc);
+    });
+  }
+
+  if (d1Submit) {
+    d1Submit.addEventListener("click", function () {
+      var name = (byId("d1-name") && byId("d1-name").value || "").trim();
+      var email = (byId("d1-email") && byId("d1-email").value || "").trim();
+      var message = (byId("d1-message") && byId("d1-message").value || "").trim();
+      var track = (byId("contact-track") && byId("contact-track").value) || "hybrid";
+      var hp = (byId("d1-website") && byId("d1-website").value) || "";
+      if (!name || email.indexOf("@") === -1 || message.length < 10) {
+        if (d1Status) d1Status.textContent = "Enter name, valid email, and message (>= 10 chars).";
+        return;
+      }
+      if (!tsToken) {
+        if (d1Status) d1Status.textContent = "Complete the Cloudflare Turnstile check first.";
+        return;
+      }
+      d1Submit.disabled = true;
+      if (d1Status) d1Status.textContent = "Sending to Cloudflare D1 inbox...";
+      var apiUrl = (window.location.hostname.indexOf("pages.dev") !== -1 ? "" : "https://oktafianbp-portfolio.pages.dev") + "/api/contact";
+      fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, email: email, track: track, message: message, turnstile_token: tsToken, website: hp })
+      })
+        .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+        .then(function (res) {
+          if (res.status === 201 && res.body && res.body.ok) {
+            if (d1Status) d1Status.textContent = "Delivered to verified D1 inbox (Ref " + String(res.body.inquiry_id || "").slice(0, 8) + ").";
+            toast("Verified inquiry delivered to Oktafian's D1 inbox.");
+            logTrace("D1_INQUIRY", "HTTP 201 stored track=" + track);
+            tsToken = "";
+            if (byId("d1-message")) byId("d1-message").value = "";
+            if (window.turnstile && tsWidgetId !== null) { try { window.turnstile.reset(tsWidgetId); } catch (_e) {} }
+          } else {
+            if (d1Status) d1Status.textContent = (res.body && res.body.detail) || "Delivery blocked; please use Gmail Compose above.";
+          }
+        })
+        .catch(function () {
+          if (d1Status) d1Status.textContent = "Network error; use Open in Gmail Web above.";
+        })
+        .finally(function () {
+          d1Submit.disabled = false;
+        });
     });
   }
 

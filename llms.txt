@@ -24,4 +24,4 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): 602299396031
+Manifest Digest (SHA-256): 94c04ad7b561

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT | Oktafian Bayu Prakosa, S.T.</title>
   <meta name="description" content="Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 &amp; Beckhoff TwinCAT 3) with zero safety violations over 10,000 fuzzer scans, paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor fire escalation nodes.">
@@ -385,7 +385,7 @@ ELSE
         <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
         <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
-        <a href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">Edge API</a> ·
+        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
         <a href="../../llms.txt">llms.txt</a> ·
         <a href="../../llms-full.txt">llms-full.txt</a> ·
         <a href="../../data/tokens.json">tokens.json</a>
@@ -472,6 +472,32 @@ ELSE
       <button type="button" class="hdr-btn" id="contact-dl-ics">Download Invite (.ics)</button>
       <a class="hdr-btn" id="contact-open-pdf" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Matching ATS CV PDF</a>
     </div>
+    <details id="contact-d1-details" class="contact-d1-details">
+      <summary>Or Send Directly to Verified D1 Inbox (Cloudflare Turnstile)</summary>
+      <div class="contact-d1-body">
+        <p class="coursework-note">Stored securely in Cloudflare D1 (<code>obp-contact-inquiries</code>) after Turnstile human check. Zero external scripts load unless you expand this box.</p>
+        <div class="contact-form-grid">
+          <div class="contact-field">
+            <label for="d1-name">Your Name</label>
+            <input id="d1-name" type="text" maxlength="120" placeholder="e.g. Nadia Putri (Talent Acquisition)">
+          </div>
+          <div class="contact-field">
+            <label for="d1-email">Work Email</label>
+            <input id="d1-email" type="email" maxlength="160" placeholder="recruiter@company.com">
+          </div>
+          <div class="contact-field">
+            <label for="d1-message">Message / Interview Details</label>
+            <textarea id="d1-message" maxlength="1800" rows="3" placeholder="Share role title, location, or preferred interview schedule..."></textarea>
+          </div>
+        </div>
+        <input id="d1-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
+        <div id="turnstile-widget-mount" class="turnstile-mount" data-sitekey="0x4AAAAAAGjv8WwAfShZ7qrF"></div>
+        <div class="contact-d1-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="d1-submit-btn">Send Verified Inquiry</button>
+          <span id="d1-status" class="mono contact-d1-status" role="status" aria-live="polite">Complete Turnstile check to submit.</span>
+        </div>
+      </div>
+    </details>
     <p class="coursework-note contact-direct-links">Direct links: <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion Portfolio</a> · <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../../resume.json" target="_blank" rel="noopener noreferrer">JSON Resume v1.0</a></p>
   </dialog>
 

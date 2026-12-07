@@ -13,17 +13,21 @@ const PRESETS = {
 };
 
 const RULES = [
-  { kw: ["20 kv", "pdkb", "saidi", "saifi", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu", "ieee 1366", "esg"], tag: "20 kV PDKB & IEEE 1366 Grid", track: "power", proofId: "pln" },
-  { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "600 Wp Solar PV (87.6% CAPEX)", track: "power", proofId: "pln" },
-  { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3"], tag: "15 kW IEC 60947 Motor Protection", track: "power", proofId: "motor" },
-  { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & TwinCAT 3 PLC", track: "power", proofId: "plc" },
-  { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA", track: "power", proofId: "motor" },
-  { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "mqtt", "sparkplug", "4g", "lte", "tinyml", "naive bayes", "sensor", "firmware"], tag: "ESP32 Dual-Core FreeRTOS & Edge ML", track: "systems", proofId: "iiot" },
-  { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Tests)", track: "systems", proofId: "cost" },
-  { kw: ["docker", "ci/cd", "gitlab", "github actions", "devsecops", "cloudflare", "python", "scipy", "wasm"], tag: "CI/CD, Python Colab & Cloudflare Edge", track: "systems", proofId: "labs" },
-  { kw: ["purdue", "isa-95", "ot security", "ot cyber", "segmentation", "iec 62443"], tag: "Purdue ISA-95 OT-IT Segmentation", track: "risk", proofId: "motor" },
-  { kw: ["sha-256", "iso 37001", "audit", "segregation", "rbac", "governance", "big 4", "compliance", "risk"], tag: "ISO 37001 & SHA-256 Audit Chain", track: "risk", proofId: "cost" },
-  { kw: ["owasp", "sbom", "cyclonedx", "security", "zero-trust"], tag: "OWASP Top 10:2025 & CycloneDX SBOM", track: "risk", proofId: "labs" },
+  { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu"], tag: "20 kV Distribution & PDKB Live-Line", track: "power", proofId: "pln" },
+  { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability (SAIDI/SAIFI) & ESG", track: "power", proofId: "pln" },
+  { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "600 Wp Solar PV & LiFePO4 (87.6% CAPEX)", track: "power", proofId: "pln" },
+  { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3", "thermal"], tag: "15 kW IEC 60947 Motor Protection & CT Sizing", track: "power", proofId: "motor" },
+  { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC", track: "power", proofId: "plc" },
+  { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA / HMI", track: "power", proofId: "motor" },
+  { kw: ["purdue", "isa-95", "iec 62443", "nist", "ot security", "ot-it", "segmentation", "industrial security"], tag: "Purdue ISA-95 & IEC 62443 OT Segmentation", track: "risk", proofId: "motor" },
+  { kw: ["iso 37001", "segregation", "rbac", "governance", "compliance", "big 4", "technology risk", "tech risk", "advisory", "risk"], tag: "ISO 37001 Segregation of Duties & RBAC", track: "risk", proofId: "cost" },
+  { kw: ["sha-256", "sha256", "tamper", "audit", "immutable", "hash chain", "ledger"], tag: "SHA-256 Tamper-Evident Audit Chain", track: "risk", proofId: "cost" },
+  { kw: ["owasp", "zero-trust", "security", "appsec", "csp", "turnstile"], tag: "OWASP Top 10:2025 & Zero-Trust AppSec", track: "risk", proofId: "cost" },
+  { kw: ["sbom", "cyclonedx", "ci/cd", "devsecops", "github actions", "gitlab", "docker", "osv", "gitleaks"], tag: "CycloneDX 1.6 SBOM & DevSecOps CI/CD", track: "systems", proofId: "labs" },
+  { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Automated Tests)", track: "systems", proofId: "cost" },
+  { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "emc", "opto", "mqtt", "sparkplug", "4g", "lte"], tag: "ESP32 Dual-Core FreeRTOS & 5 kV Isolation", track: "systems", proofId: "iiot" },
+  { kw: ["tinyml", "naive bayes", "emlearn", "machine learning", "sensor fusion", "roc", "sensor"], tag: "Edge TinyML & Sensor Fusion (93.34% NB)", track: "systems", proofId: "iiot" },
+  { kw: ["python", "scipy", "pandapower", "wasm", "colab", "simulation", "cloudflare"], tag: "Python SciPy / Colab (9 Labs) & Cloudflare Edge", track: "systems", proofId: "labs" },
   { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord & TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
 ];
 
@@ -140,13 +144,14 @@ function evaluate(rawText, origin) {
 
   const meta = TRACKS[win];
   return {
-    version: "10.1.0",
+    version: "10.2.0",
     candidate: "Oktafian Bayu Prakosa, S.T.",
     deterministic: true,
+    fit_verdict: matched.length >= 4 ? "STRONG_FIT" : (matched.length >= 1 ? "DIRECT_FIT" : "BASELINE"),
     recommended_track: meta.code,
     track_badge: meta.badge,
     matched_count: matched.length,
-    matched_competencies: matched.length ? matched : ["15 kW IEC 60947 Motor Protection", "20 kV PDKB & IEEE 1366", "Laravel 11 / PHP 8.3 (394 Tests)"],
+    matched_competencies: matched.length ? matched : ["15 kW IEC 60947 Motor Protection & CT Sizing", "20 kV Distribution & PDKB Live-Line", "Laravel 11 / PHP 8.3 (394 Automated Tests)"],
     top_3_proofs: topProofs,
     cv_pdf_url: meta.cv_pdf,
     portfolio_url: meta.portfolio,

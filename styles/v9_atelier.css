@@ -1289,7 +1289,7 @@ dialog[open] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (min-width: 58rem) {
@@ -1299,8 +1299,87 @@ dialog[open] {
 }
 
 .matcher-input-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.matcher-brief-card {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
   display: grid;
   gap: 10px;
+}
+
+[data-theme="dark"] .matcher-brief-card {
+  background: #192028;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.matcher-brief-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.matcher-brief-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.matcher-verdict-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #ECF6F2;
+  border: 1px solid #A7D7C5;
+  color: #064E3B;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .matcher-verdict-pill {
+  background: #14332D;
+  border-color: #34D399;
+  color: #5EEAD4;
+}
+
+.matcher-intro-preview {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.matcher-baseline-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.matcher-baseline-pills span {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .matcher-baseline-pills span {
+  background: #11161C;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #CBD5E1;
 }
 
 .matcher-label {
@@ -1340,11 +1419,11 @@ dialog[open] {
   background: #11161C;
   color: #F3F5F7;
   border-radius: 10px;
-  padding: 14px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 
 .matcher-track-bar {
@@ -1385,28 +1464,27 @@ dialog[open] {
 .matcher-hit-chip {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: #18292F;
-  border: 1px solid rgba(52, 211, 153, 0.36);
-  color: #A7F3D0;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F3F5F7;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.74rem;
 }
 
 .matcher-proof-list {
   display: grid;
-  gap: 7px;
+  gap: 8px;
 }
 
 .matcher-proof-item {
-  padding: 9px 12px;
+  padding: 10px 12px;
   border-radius: 8px;
-  background: #171E26;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   display: grid;
-  gap: 3px;
+  gap: 4px;
 }
 
 .matcher-proof-item strong {
@@ -1427,7 +1505,7 @@ dialog[open] {
 }
 
 .matcher-proof-links a {
-  color: #34D399;
+  color: #5EEAD4;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 700;
@@ -1436,21 +1514,81 @@ dialog[open] {
 }
 
 .matcher-cta-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 520px) {
+  .matcher-cta-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.matcher-cta-row .btn,
+.matcher-cta-row .hdr-btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  min-height: 40px;
 }
 
 .matcher-cta-row .hdr-btn {
-  background: #1D2733;
+  background: #1E2732;
   color: #F3F5F7;
   border-color: rgba(255, 255, 255, 0.22);
 }
 
 .matcher-cta-row .hdr-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: #283544;
+}
+
+/* Collapsible Opt-In Cloudflare Turnstile + D1 Direct Inquiry Box */
+.contact-d1-details {
+  margin-top: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  padding: 10px 14px;
+}
+
+[data-theme="dark"] .contact-d1-details {
+  background: #141A21;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.contact-d1-details summary {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--accent-emerald);
+}
+
+[data-theme="dark"] .contact-d1-details summary {
+  color: #5EEAD4;
+}
+
+.contact-d1-body {
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.turnstile-mount {
+  min-height: 66px;
+}
+
+.contact-d1-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-d1-status {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
 }
 
 /* Asymmetric 12-Column Precision Bento for Automation Pillars */

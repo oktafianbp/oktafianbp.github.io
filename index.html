@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer (Power, PLC &amp; Software)</title>
   <meta name="description" content="OT-IT Systems Engineer (UII IABEE Washington Accord, ETS TOEFL ITP 590 C1 Listening). PT PLN 20 kV PDKB (18,143.2 kWh saved), 15 kW Motor SCADA, 9 Colab Labs + 2 WASM, and CI-verified enterprise software.">
@@ -317,13 +317,13 @@
   </div>
 </section>
 
-<section id="role-matcher" class="matcher-band" aria-label="Recruiter and hiring manager candidate role-fit checker">
+<section id="role-matcher" class="matcher-band" aria-label="Recruiter and hiring manager instant role-fit evidence verifier">
   <div class="matcher-shell">
     <div class="matcher-head">
       <div>
-        <p class="section-index">00B / FOR RECRUITERS &amp; HIRING MANAGERS · 5-SECOND ROLE-FIT CHECK</p>
-        <h2 data-i18n="matcher.heading">Check Oktafian's Fit for Your Open Role</h2>
-        <p class="matcher-sub">Recruiter or Hiring Manager? Pick a target role below or paste your Job Description (EN / ID) to immediately surface Oktafian's verified matching projects, 2-page CV track, and live Colab/WASM proofs (runs client-side in &lt; 15 ms, zero hallucinated claims).</p>
+        <p class="section-index">00B / FOR HRD &amp; HIRING MANAGERS · ZERO-LOGIN ROLE-FIT VERIFIER</p>
+        <h2 data-i18n="matcher.heading">Check Role Fit Against Your Job Description in 10 Seconds</h2>
+        <p class="matcher-sub">Built for fast HR screening and technical leads: pick a hiring profile below or paste any Job Description (EN / ID). Runs deterministically inside your browser (0 AI hallucination) to map your requirements to shipped projects, the right 2-page CV PDF, and a ready-to-forward 60-second summary.</p>
       </div>
       <div class="matcher-presets" role="group" aria-label="Select common engineering hiring profile">
         <button type="button" class="matcher-pill" data-jd-preset="power" aria-pressed="true">Power &amp; 20 kV Grid</button>
@@ -336,12 +336,26 @@
 
     <div class="matcher-grid">
       <div class="matcher-input-col">
-        <label for="jd-matcher-input" class="matcher-label">Paste Your Open Role's Job Description or Required Stack (EN / ID)</label>
+        <label for="jd-matcher-input" class="matcher-label">1. Paste Job Description or Required Technical Stack (EN / ID)</label>
         <textarea id="jd-matcher-input" class="matcher-textarea" rows="5" placeholder="Example: Electrical Automation Engineer - Siemens S7-1200 PLC, Modbus RS485, 20 kV switchgear, IEC 60947 motor protection, ETAP, TOEFL >= 550..."></textarea>
         <div class="matcher-input-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="jd-matcher-run" data-i18n="matcher.btn">Evaluate Candidate Fit</button>
+          <button type="button" class="btn btn-primary btn-sm" id="jd-matcher-run" data-i18n="matcher.btn">Analyze Fit &amp; Evidence</button>
           <button type="button" class="hdr-btn" id="jd-matcher-clear">Clear</button>
           <span class="mono matcher-latency" id="jd-matcher-latency">Deterministic · 0 API cost</span>
+        </div>
+
+        <div class="matcher-brief-card" aria-label="Verified candidate baseline and ready-to-forward pitch">
+          <div class="matcher-brief-head">
+            <span class="matcher-brief-kicker mono">2. READY-TO-FORWARD HR SUMMARY</span>
+            <span class="matcher-verdict-pill mono" id="jd-out-verdict">STRONG FIT · VERIFIED</span>
+          </div>
+          <p id="jd-out-intro-preview" class="matcher-intro-preview">Select a hiring profile or paste a JD to preview the tailored 60-second recruiter summary grounded 100% in verified CV and field records.</p>
+          <div class="matcher-baseline-pills">
+            <span>IABEE Washington Accord</span>
+            <span>ETS TOEFL ITP 590 (C1 L)</span>
+            <span>PT PLN &amp; PT INKA EDC</span>
+            <span>Available Now · Relocation</span>
+          </div>
         </div>
       </div>
 
@@ -354,9 +368,9 @@
         <div id="jd-out-proofs" class="matcher-proof-list"></div>
         <div class="matcher-cta-row">
           <a class="btn btn-primary btn-sm" id="jd-out-cv" href="https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Track A CV (2p PDF)</a>
-          <button type="button" class="hdr-btn" id="jd-out-copy-intro">Copy Hiring Manager Brief</button>
+          <button type="button" class="hdr-btn" id="jd-out-copy-intro">Copy 60s HR Intro</button>
           <a class="hdr-btn" id="jd-out-ics" href="https://oktafianbp-portfolio.pages.dev/api/interview-ics?track=power" target="_blank" rel="noopener noreferrer">Download .ics Invite</a>
-          <button type="button" class="hdr-btn" id="jd-out-contact" data-open-contact="power">Invite via Gmail</button>
+          <button type="button" class="hdr-btn" id="jd-out-contact" data-open-contact="power">Open Pre-Filled Gmail</button>
         </div>
       </div>
     </div>
@@ -605,11 +619,11 @@
           
           <tr>
             <td class="mono">2026</td>
-            <td><strong>Offline-First Vector PDF &amp; W3C Design Token PWA (Open-Source Tool)</strong></td>
+            <td><strong>Apply Studio Offline PWA &amp; 21+ ATS JSON Radar</strong></td>
             <td>Full-Stack / DevSecOps</td>
-            <td>Client-side pdf-lib + W3C DTCG OKLCH/APCA 44/44 PASS + Lighthouse 100</td>
+            <td>Client PDF/DOCX + OKLCH APCA 44/44 PASS + Lighthouse 100</td>
             <td class="table-links">
-              <a href="labs/07-design-system-oklch-apca/" >Case</a>
+              <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Case</a>
                · <a href="labs/07-design-system-oklch-apca/">Lab</a>
               · <a href="https://github.com/oktafianbp/cover-letter-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
@@ -1846,7 +1860,7 @@
         <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitLab</a> ·
         <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
-        <a href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">Edge API</a> ·
+        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
         <a href="llms.txt">llms.txt</a> ·
         <a href="llms-full.txt">llms-full.txt</a> ·
         <a href="data/tokens.json">tokens.json</a>
@@ -1933,6 +1947,32 @@
       <button type="button" class="hdr-btn" id="contact-dl-ics">Download Invite (.ics)</button>
       <a class="hdr-btn" id="contact-open-pdf" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Matching ATS CV PDF</a>
     </div>
+    <details id="contact-d1-details" class="contact-d1-details">
+      <summary>Or Send Directly to Verified D1 Inbox (Cloudflare Turnstile)</summary>
+      <div class="contact-d1-body">
+        <p class="coursework-note">Stored securely in Cloudflare D1 (<code>obp-contact-inquiries</code>) after Turnstile human check. Zero external scripts load unless you expand this box.</p>
+        <div class="contact-form-grid">
+          <div class="contact-field">
+            <label for="d1-name">Your Name</label>
+            <input id="d1-name" type="text" maxlength="120" placeholder="e.g. Nadia Putri (Talent Acquisition)">
+          </div>
+          <div class="contact-field">
+            <label for="d1-email">Work Email</label>
+            <input id="d1-email" type="email" maxlength="160" placeholder="recruiter@company.com">
+          </div>
+          <div class="contact-field">
+            <label for="d1-message">Message / Interview Details</label>
+            <textarea id="d1-message" maxlength="1800" rows="3" placeholder="Share role title, location, or preferred interview schedule..."></textarea>
+          </div>
+        </div>
+        <input id="d1-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
+        <div id="turnstile-widget-mount" class="turnstile-mount" data-sitekey="0x4AAAAAAGjv8WwAfShZ7qrF"></div>
+        <div class="contact-d1-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="d1-submit-btn">Send Verified Inquiry</button>
+          <span id="d1-status" class="mono contact-d1-status" role="status" aria-live="polite">Complete Turnstile check to submit.</span>
+        </div>
+      </div>
+    </details>
     <p class="coursework-note contact-direct-links">Direct links: <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion Portfolio</a> · <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="resume.json" target="_blank" rel="noopener noreferrer">JSON Resume v1.0</a></p>
   </dialog>
 
