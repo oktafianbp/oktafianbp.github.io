@@ -367,6 +367,46 @@ def main() -> int:
                 if broken_l:
                     failures.append(f"Broken images on {slug}: {broken_l}")
 
+            # 27b. v13.0 Industrial OS 5 Dedicated Apps + Lab 04 SHA-256 + Zero Overflow + axe
+            for app_slug in ("scada", "plc-studio", "twin", "design-system", "api-docs"):
+                page.goto(f"{base_url}/{app_slug}/index.html", wait_until="networkidle")
+                for w, h in [(1440, 900), (375, 812)]:
+                    page.set_viewport_size({"width": w, "height": h})
+                    page.wait_for_timeout(30)
+                    ov_a = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                    if ov_a > 1:
+                        failures.append(f"/{app_slug}/ overflow {ov_a}px at {w}x{h}")
+                page.set_viewport_size({"width": 1440, "height": 900})
+                _run_axe(page, f"app-{app_slug}", failures)
+
+            # Interactive smoke checks across apps
+            page.goto(f"{base_url}/scada/index.html", wait_until="networkidle")
+            page.click("[data-chaos='overcurrent']")
+            if "NVS LATCHED TRIP" not in (page.text_content("#scada-sys-badge") or ""):
+                failures.append("/scada/ overcurrent chaos did not latch NVS trip.")
+            page.click("#scada-reset-latch")
+
+            page.goto(f"{base_url}/plc-studio/index.html", wait_until="networkidle")
+            page.click("#plc-step-btn")
+            page.click("[data-mb-preset='01030441F9999AFFFF']")
+            if "REJECTED" not in (page.text_content("#modbus-crc-badge") or ""):
+                failures.append("/plc-studio/ bad CRC frame was not rejected.")
+
+            page.goto(f"{base_url}/twin/index.html", wait_until="networkidle")
+            page.click("[data-twin-scene='paddy']")
+            if "GAUSSIAN NB" not in (page.text_content("#twin-paddy-svg-txt") or ""):
+                failures.append("/twin/ Naive Bayes classifier did not update.")
+
+            page.goto(f"{base_url}/design-system/index.html", wait_until="networkidle")
+            page.wait_for_timeout(150)
+            if page.locator("#sbom-tbody tr").count() < 10:
+                failures.append("/design-system/ SBOM table did not populate.")
+
+            page.goto(f"{base_url}/labs/04-cost-governance-var-sha256/index.html", wait_until="networkidle")
+            page.click("#l4-tamper-btn")
+            if "TAMPER DETECTED" not in (page.text_content("#l4-hash-out") or ""):
+                failures.append("Lab 04 Web Crypto SHA-256 tamper detection failed.")
+
             # 28. Zero runtime console/page/request errors
             if console_errors or page_errors or failed_requests:
                 failures.append(f"Runtime errors console={console_errors} page={page_errors} req={failed_requests}")

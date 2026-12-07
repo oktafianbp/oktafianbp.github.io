@@ -1,5 +1,5 @@
-/* Service worker v12.0.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
-const CACHE_NAME = "obp-workspace-v12-0-0";
+/* Service worker v13.0.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
+const CACHE_NAME = "obp-workspace-v13-0-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,22 +7,31 @@ const CORE_ASSETS = [
   "./resume.json",
   "./llms.txt",
   "./.well-known/agent-card.json",
-  "./styles/fonts.css?v=12.0.0",
-  "./styles/tokens.css?v=12.0.0",
-  "./styles/monograph.css?v=12.0.0",
-  "./styles/v9_atelier.css?v=12.0.0",
-  "./scripts/theme-boot.js?v=12.0.0",
+  "./styles/fonts.css?v=13.0.0",
+  "./styles/tokens.css?v=13.0.0",
+  "./styles/monograph.css?v=13.0.0",
+  "./styles/v9_atelier.css?v=13.0.0",
+  "./styles/v13_apps.css?v=13.0.0",
+  "./scripts/theme-boot.js?v=13.0.0",
   "./scripts/vendor/fuse.basic.min.js",
   "./scripts/vendor/metric-roll.js",
-  "./scripts/main.js?v=12.0.0",
-  "./scripts/v9_kinetic.js?v=12.0.0",
-  "./scripts/v11_flagship.js?v=12.0.0",
-  "./scripts/v12_copilot.js?v=12.0.0",
+  "./scripts/main.js?v=13.0.0",
+  "./scripts/v9_kinetic.js?v=13.0.0",
+  "./scripts/v11_flagship.js?v=13.0.0",
+  "./scripts/v12_copilot.js?v=13.0.0",
+  "./scripts/v13_os.js?v=13.0.0",
+  "./scripts/lab_workbench.js?v=13.0.0",
   "./data/tokens.json",
   "./data/adrs.json",
   "./data/i18n_id.json",
   "./data/dossier_qa.json",
+  "./data/sbom_summary.json",
   "./data/repos_snapshot.json",
+  "./scada/",
+  "./plc-studio/",
+  "./twin/",
+  "./design-system/",
+  "./api-docs/",
   "./projects/motor-scada/",
   "./projects/pln-20kv-pdkb-solar/",
   "./projects/enterprise-cost-governance/",
@@ -98,7 +107,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // True Stale-While-Revalidate for fonts, JSON, SVGs, WebPs
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
       cache.match(req).then((cached) => {

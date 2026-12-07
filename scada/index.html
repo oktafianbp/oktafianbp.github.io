@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="theme-color" content="#F7F7F4">
+  <title>ISA-101 SCADA Control Room &amp; 7-State Alarm Matrix | Oktafian Bayu Prakosa, S.T.</title>
+  <meta name="description" content="Interactive IEC 60617 20 kV + 15 kW Motor Protection Control Room with Select-Before-Operate and Sparkplug B quality.">
+  <link rel="canonical" href="https://oktafianbp.github.io/scada/">
+  <link rel="alternate" type="application/json" title="JSON Resume v1.0.0" href="../resume.json">
+  <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../feed.xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-600.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
+  <link rel="stylesheet" href="../styles/fonts.css?v=13.0.0">
+
+  <meta property="og:title" content="ISA-101 SCADA Control Room &amp; 7-State Alarm Matrix | Oktafian Bayu Prakosa, S.T.">
+  <meta property="og:description" content="Interactive IEC 60617 20 kV + 15 kW Motor Protection Control Room with Select-Before-Operate and Sparkplug B quality.">
+  <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://oktafianbp.github.io/scada/">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ISA-101 SCADA Control Room &amp; 7-State Alarm Matrix | Oktafian Bayu Prakosa, S.T.">
+  <meta name="twitter:description" content="Interactive IEC 60617 20 kV + 15 kW Motor Protection Control Room with Select-Before-Operate and Sparkplug B quality.">
+  <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
+
+  <script src="../scripts/theme-boot.js?v=13.0.0"></script>
+  <link rel="stylesheet" href="../styles/tokens.css?v=13.0.0">
+  <link rel="stylesheet" href="../scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
+  <link rel="stylesheet" href="../styles/monograph.css?v=13.0.0">
+  <link rel="stylesheet" href="../styles/v9_atelier.css?v=13.0.0">
+  <link rel="stylesheet" href="../styles/v13_apps.css?v=13.0.0">
+  
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ISA-101 SCADA Control Room & 7-State Alarm Matrix | Oktafian Bayu Prakosa, S.T.", "description": "Interactive IEC 60617 20 kV + 15 kW Motor Protection Control Room with Select-Before-Operate and Sparkplug B quality.", "url": "https://oktafianbp.github.io/scada/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ISA-101 SCADA Control Room & 7-State Alarm Matrix", "item": "https://oktafianbp.github.io/scada/"}]}]}</script>
+
+</head>
+<body data-root="../">
+  <svg hidden aria-hidden="true">
+    <symbol id="ico-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.58 9.58 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+    <symbol id="ico-gitlab" viewBox="0 0 24 24"><path fill="currentColor" d="m22.65 14.39-1.41-4.34-2.8-8.6a.64.64 0 0 0-1.22 0L14.42 10H9.58L6.78 1.45a.64.64 0 0 0-1.22 0l-2.8 8.6-1.41 4.34a1.28 1.28 0 0 0 .46 1.43L12 23.22l10.19-7.4a1.28 1.28 0 0 0 .46-1.43Z"/></symbol>
+    <symbol id="ico-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></symbol>
+  </svg>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="status-telemetry-bar" role="region" aria-label="Live availability and edge origin telemetry">
+    <div class="status-telemetry-inner">
+      <div class="status-telemetry-left">
+        <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
+        <span id="status-wib-clock">UTC+7 WIB</span>
+        <span id="status-edge-origin">REV 13.0 · INDUSTRIAL OS</span>
+      </div>
+      <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
+        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
+        <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" title="Open Live HR Interview Scorecard">SCORECARD</button>
+        <button type="button" class="status-mini-btn" id="grid-toggle-btn" aria-pressed="false" title="Toggle CAD 12-column blueprint grid (key G)">GRID [G]</button>
+        <button type="button" class="status-mini-btn" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" title="Toggle read-only SCADA event trace (key S)">TRACE [S]</button>
+      <a class="status-mini-btn" href="../resume.json">resume.json</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="../index.html">
+        <span class="brand-monogram" aria-hidden="true">OBP</span>
+        <span class="brand-name">Oktafian B. Prakosa</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="../index.html#industrial-os-apps" class="nav-link" data-i18n="nav.apps">Apps (5)</a>
+        <a href="../index.html#role-matcher" class="nav-link" data-i18n="nav.matcher">Value &amp; Fit</a>
+        <a href="../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
+        <a href="../index.html#skills-matrix" class="nav-link" data-i18n="nav.skills">Skills</a>
+        <a href="../labs/" class="nav-link" data-i18n="nav.labs">Labs (9)</a>
+        <a href="../index.html#about" class="nav-link" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN / ID</span>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="ask-dossier-btn" aria-haspopup="dialog" aria-controls="ask-dialog" title="Ask verified dossier Q&A agent (key ?)">
+          <span data-i18n="nav.ask">Ask</span>
+          <kbd>?</kbd>
+        </button>
+        <button type="button" class="hdr-btn hdr-desktop-only" id="cmd-trigger" aria-haspopup="dialog" aria-controls="cmd-dialog" title="Open Quick Jump fuzzy search (Ctrl+K)">
+          <span data-i18n="nav.jump">Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Drafting Paper Light and Carbon Dark theme">
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog" data-i18n="nav.contact">Hire / Contact</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span id="mobile-nav-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="../scada/" class="mobile-nav-link" data-close-drawer>ISA-101 SCADA Control Room (/scada/)</a>
+      <a href="../plc-studio/" class="mobile-nav-link" data-close-drawer>IEC 61131-3 PLC Studio (/plc-studio/)</a>
+      <a href="../twin/" class="mobile-nav-link" data-close-drawer>2.5D Digital Twins (/twin/)</a>
+      <a href="../api-docs/" class="mobile-nav-link" data-close-drawer>OpenAPI 3.1 &amp; Remote MCP (/api-docs/)</a>
+      <a href="../index.html#role-matcher" class="mobile-nav-link" data-close-drawer>Instant JD Role-Fit Matcher</a>
+      <a href="../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
+      <a href="../labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
+      <a href="../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
+    </div>
+    <div class="mobile-drawer-utils">
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-ask-trigger">Ask Dossier [?]</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-deck-trigger">Interview Deck [P]</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger">Fuzzy Search (Ctrl+K)</button>
+      <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid">Contact / Gmail</button>
+    </div>
+  </nav>
+
+  <noscript>
+    <div class="noscript-banner">
+      <strong>JavaScript disabled:</strong> All engineering credentials, case studies, 9 Colab static reports, JSON Resume, and 2-page CV downloads remain accessible. Links: <a href="https://github.com/oktafianbp">GitHub</a> · <a href="https://gitlab.com/oktafianbp">GitLab</a> · <a href="https://www.linkedin.com/in/oktafianbp">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio">Notion</a> · <a href="../resume.json">resume.json</a> · <a href="../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf">TOEFL 590 PDF</a>.
+    </div>
+  </noscript>
+
+  <main id="main-content" class="page-frame">
+    
+<article class="case-article" aria-label="ISA-101 SCADA Control Room">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="../index.html">Industrial OS</a>
+    <span aria-hidden="true">/</span>
+    <span>SCADA Control Room</span>
+  </nav>
+
+  <section class="app-hero-strip" aria-label="Control Room Header">
+    <div class="app-hero-id">
+      <img src="../assets/favicon.svg" width="28" height="28" fetchpriority="high" alt="Oktafian Industrial OS Mark">
+      <div>
+        <h1>ISA-101 SCADA Control Room &amp; ISA-18.2 Alarm Matrix</h1>
+        <p class="app-hero-sub">20 kV Feeder PMT-201 + 15 kW Compressor Motor Protection · Select-Before-Operate (SBO) &amp; MQTT Sparkplug B Quality</p>
+      </div>
+    </div>
+    <div class="app-hero-tools">
+      <span class="app-tag-sim">[SIMULATED / CLEAN-ROOM HMI]</span>
+      <button type="button" class="app-btn-dark" id="scada-flow-btn" aria-pressed="false">Pause Flow</button>
+      <button type="button" class="app-btn-dark" id="scada-audio-btn" aria-pressed="false">Sound: Muted</button>
+      <button type="button" class="app-btn-dark" id="scada-export-soe">Export SOE CSV</button>
+      <button type="button" class="app-btn-dark" id="scada-export-fat">Signed FAT (.md)</button>
+    </div>
+  </section>
+
+  <div class="app-shell" id="scada-app-shell">
+    <aside class="app-rail" aria-label="ISA-101 Hierarchy Navigation">
+      <div class="app-rail-head">
+        <span class="app-rail-title">ISA-101 Views</span>
+        <button type="button" class="app-btn-dark" id="scada-rail-toggle" aria-expanded="true" aria-label="Toggle navigation rail width">&lt;-&gt;</button>
+      </div>
+      <div class="app-rail-nav" role="tablist" aria-label="Control room level views">
+        <button type="button" role="tab" class="rail-nav-btn" data-scada-view="l2-sld" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M12 6v5M7 11h10v6H7z"/><circle cx="12" cy="20" r="2"/></svg>
+          <span class="rail-label">L2 · SLD Bay Control</span>
+        </button>
+        <button type="button" role="tab" class="rail-nav-btn" data-scada-view="l1-kpi" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="7" height="7"/><rect x="14" y="4" width="7" height="7"/><rect x="3" y="13" width="7" height="7"/><rect x="14" y="13" width="7" height="7"/></svg>
+          <span class="rail-label">L1 · Plant KPI Grid</span>
+        </button>
+        <button type="button" role="tab" class="rail-nav-btn" data-scada-view="l3-diag" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 16l5-6 4 4 5-8 4 5"/></svg>
+          <span class="rail-label">L3 · uPlot Diagnostics</span>
+        </button>
+        <button type="button" role="tab" class="rail-nav-btn" data-scada-view="soe-log" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h10"/></svg>
+          <span class="rail-label">SOE Event Ledger</span>
+        </button>
+        <button type="button" role="tab" class="rail-nav-btn" data-scada-view="uns-tree" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="10" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H13v12h2.5M13 10h2.5"/></svg>
+          <span class="rail-label">UNS / Sparkplug B</span>
+        </button>
+      </div>
+    </aside>
+
+    <section class="app-canvas" aria-label="Active SCADA Canvas">
+      <div class="app-panel-title">
+        <span id="scada-view-heading">L2 · 20 kV / 400 V Substation &amp; 15 kW Motor Protection SLD</span>
+        <span id="scada-sys-badge" class="alarm-badge alarm-normal mono">SYS NORMAL · 25.64 A</span>
+      </div>
+
+      <div id="scada-view-l2-sld" data-scada-panel>
+        <div class="scada-sld-stage" id="scada-sld-stage">
+          <svg viewBox="0 0 760 270" role="img" aria-label="Interactive IEC 60617 Single-Line Diagram for 20 kV Bus and 15 kW Motor">
+            <rect x="0" y="0" width="760" height="270" fill="#090D11" rx="6"/>
+            <line x1="30" y1="36" x2="730" y2="36" stroke="#34D399" stroke-width="3"/>
+            <text x="32" y="25" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">20 kV BUS A (UP3 SURAKARTA / PDKB REF)</text>
+
+            <line x1="170" y1="36" x2="170" y2="70" stroke="#34D399" stroke-width="2.5"/>
+            <g class="iec-device" id="sld-pmt" tabindex="0" role="button" aria-label="PMT-201 20 kV Circuit Breaker. Click to open SBO faceplate">
+              <rect x="148" y="70" width="44" height="36" rx="4" fill="#14332D" stroke="#34D399" stroke-width="2"/>
+              <path d="M162 80l16 16M178 80l-16 16" stroke="#F3F5F7" stroke-width="2"/>
+              <text x="198" y="85" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">PMT-201</text>
+              <text id="sld-pmt-txt" x="198" y="100" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="11">CLOSED</text>
+            </g>
+
+            <line id="sld-line-1" class="flow-pulse" x1="170" y1="106" x2="170" y2="142" stroke="#34D399" stroke-width="2.5"/>
+            <g class="iec-device" id="sld-lbs" tabindex="0" role="button" aria-label="LBS-202 Load Break Switch. Click to open SBO faceplate">
+              <circle cx="170" cy="148" r="6" fill="#090D11" stroke="#34D399" stroke-width="2"/>
+              <line id="sld-lbs-blade" x1="170" y1="148" x2="170" y2="178" stroke="#34D399" stroke-width="2.5"/>
+              <circle cx="170" cy="182" r="5" fill="#090D11" stroke="#34D399" stroke-width="2"/>
+              <text x="184" y="166" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="11">LBS-202 / DS-203</text>
+            </g>
+
+            <line id="sld-line-2" class="flow-pulse" x1="170" y1="187" x2="290" y2="187" stroke="#34D399" stroke-width="2.5"/>
+            <g aria-label="20 kV to 400 V Step-Down Transformer">
+              <circle cx="322" cy="187" r="22" fill="none" stroke="#60A5FA" stroke-width="2"/>
+              <circle cx="350" cy="187" r="22" fill="none" stroke="#34D399" stroke-width="2"/>
+              <text x="296" y="156" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="11">20 kV / 400 V</text>
+            </g>
+
+            <line id="sld-line-3" class="flow-pulse" x1="372" y1="187" x2="470" y2="187" stroke="#34D399" stroke-width="2.5"/>
+            <g class="iec-device" id="sld-km1" tabindex="0" role="button" aria-label="KM1 Fuji SC-N2 50 A Contactor. Click for Select-Before-Operate">
+              <rect x="470" y="167" width="70" height="40" rx="5" fill="#14332D" stroke="#34D399" stroke-width="2"/>
+              <text x="505" y="184" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">KM1</text>
+              <text id="sld-km1-txt" x="505" y="199" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="11">RUN</text>
+            </g>
+
+            <g aria-label="CT 300/5 A Class 0.5 and Schneider PM2230">
+              <circle cx="574" cy="187" r="10" fill="none" stroke="#FDE68A" stroke-width="2"/>
+              <line x1="574" y1="177" x2="574" y2="128" stroke="#FDE68A" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <rect x="520" y="72" width="180" height="56" rx="6" fill="#18212A" stroke="#3B82F6" stroke-width="1.5"/>
+              <text x="530" y="91" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="11" font-weight="700">PM2230 RS-485 + MAX31865</text>
+              <text id="sld-telemetry-txt" x="530" y="111" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="11.5">25.64 A · 380.0 V · 62.4 C</text>
+            </g>
+
+            <line id="sld-line-4" class="flow-pulse" x1="540" y1="187" x2="646" y2="187" stroke="#34D399" stroke-width="2.5"/>
+            <g class="iec-device" id="sld-motor" tabindex="0" role="button" aria-label="M1 15 kW 3-Phase Induction Motor. Click for faceplate">
+              <circle cx="678" cy="187" r="30" fill="#14332D" stroke="#34D399" stroke-width="2.5"/>
+              <path class="rotor-spin" id="sld-rotor-glyph" d="M678 164v8M678 202v8M655 187h8M693 187h8" stroke="#5EEAD4" stroke-width="2"/>
+              <text x="678" y="191" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="13" font-weight="700">M 3~</text>
+              <text x="678" y="233" text-anchor="middle" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="11">15 kW · TT-101</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="chaos-toolbar" role="group" aria-label="Fault injection chaos drills">
+          <button type="button" class="app-btn-dark is-active" data-chaos="nominal">Nominal (25.64 A)</button>
+          <button type="button" class="app-btn-dark app-btn-warn" data-chaos="inrush">DOL Start (180 A / 4.2s)</button>
+          <button type="button" class="app-btn-dark app-btn-danger" data-chaos="overcurrent">Inject Locked Rotor (34.8 A)</button>
+          <button type="button" class="app-btn-dark app-btn-danger" data-chaos="pt100">Inject PT100 Overheat (108 C)</button>
+          <button type="button" class="app-btn-dark app-btn-warn" data-chaos="sag">Inject Grid Sag (332 V)</button>
+          <button type="button" class="app-btn-dark app-btn-danger" data-chaos="ndeath">Simulate Sparkplug NDEATH</button>
+        </div>
+      </div>
+
+      <div id="scada-view-l1-kpi" data-scada-panel hidden>
+        <div class="kv-grid">
+          <div class="kv-box"><div class="kv-key">Line Current (I_avg)</div><div class="kv-val mono" id="scada-k-i">25.64 A</div></div>
+          <div class="kv-box"><div class="kv-key">Line Voltage (V_LL)</div><div class="kv-val mono" id="scada-k-v">380.0 V</div></div>
+          <div class="kv-box"><div class="kv-key">Bearing RTD (TT-101)</div><div class="kv-val mono" id="scada-k-t">62.4 C</div></div>
+          <div class="kv-box"><div class="kv-key">Core 1 Scan / Core 0 HMI</div><div class="kv-val mono">500 ms / &lt;10 ms</div></div>
+          <div class="kv-box"><div class="kv-key">Trip / DOL Debounce</div><div class="kv-val mono">&gt;= 29.49 A / 7.0 s</div></div>
+          <div class="kv-box"><div class="kv-key">20 kV PDKB Context</div><div class="kv-val mono">347 jobs · 0 K3</div></div>
+        </div>
+      </div>
+
+      <div id="scada-view-l3-diag" data-scada-panel hidden>
+        <div id="scada-uplot-box" class="uplot-mount" role="img" aria-label="60fps protection current vs 29.49 A IEC trip curve"></div>
+      </div>
+
+      <div id="scada-view-soe-log" data-scada-panel hidden>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Sequence of Events SOE Millisecond Ledger">
+          <table class="app-dark-table">
+            <thead>
+              <tr><th>UTC Timestamp</th><th>Tag</th><th>Event / Transition</th><th>Severity</th></tr>
+            </thead>
+            <tbody id="scada-soe-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="scada-view-uns-tree" data-scada-panel hidden>
+        <div id="scada-uns-box" class="kv-box">
+          <div class="kv-key">Unified Namespace (ISA-95 / Sparkplug B Hierarchy)</div>
+          <p class="mono" style="margin:6px 0;font-size:0.84rem;" id="scada-uns-topic">spBv1.0/INKA_Demo/DDATA/Madiun_UtilityBay/Line01_Motor15kW</p>
+          <p id="scada-uns-quality" class="alarm-badge alarm-normal mono">DBIRTH ONLINE · CRC_ERR=0 · QUALITY=GOOD (192)</p>
+        </div>
+      </div>
+
+      <h2 style="margin:14px 0 8px;font-size:0.95rem;color:#F3F5F7;">ISA-18.2 / IEC 62682 Seven-State Alarm Annunciator</h2>
+      <div class="app-hero-tools" style="margin-bottom:8px;">
+        <button type="button" class="app-btn-dark" id="scada-ack-all">Acknowledge All</button>
+        <button type="button" class="app-btn-dark" id="scada-shelve-btn">Shelve Non-Trip 60s</button>
+        <button type="button" class="app-btn-dark" id="scada-reset-latch">Reset NVS Latch</button>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="ISA-18.2 Seven-State Alarm Annunciator">
+        <table class="app-dark-table">
+          <thead>
+            <tr><th>Priority</th><th>Tag</th><th>Condition</th><th>ISA-18.2 Lifecycle State</th></tr>
+          </thead>
+          <tbody id="scada-alarm-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="app-inspector" aria-label="L4 Select-Before-Operate Faceplate">
+      <div class="app-panel-title">
+        <span>L4 Device Faceplate</span>
+        <span class="mono" id="sbo-device-id" style="font-size:0.78rem;color:#5EEAD4;">KM1 · 50A AC-3</span>
+      </div>
+      <p id="sbo-device-desc" style="margin:0;font-size:0.8rem;color:#A6B1BC;">Select equipment on the SLD to operate via 2-step Select-Before-Operate (Escape cancels).</p>
+
+      <div class="sbo-box" id="sbo-controls">
+        <div class="kv-key">Selected State: <strong id="sbo-state-txt" style="color:#F3F5F7;">CLOSED / ENERGIZED</strong></div>
+        <button type="button" class="app-btn-dark" id="sbo-arm-btn">1. Select &amp; Arm Command</button>
+        <button type="button" class="app-btn-dark app-btn-warn" id="sbo-exec-btn" disabled>2. Execute Switch Toggle</button>
+        <button type="button" class="app-btn-dark" id="sbo-cancel-btn">Cancel (Esc)</button>
+      </div>
+
+      <div class="sbo-box" style="margin-top:10px;">
+        <div class="kv-key">Live Electrical Metrics</div>
+        <div class="mono" style="font-size:0.8rem;line-height:1.55;">
+          CT Ratio: 300/5 A Class 0.5<br>
+          Trip Ceiling: &gt;= 29.49 A (7.0 s)<br>
+          Optocoupler: EL817 (5 kV)<br>
+          Unshelve Timer: <span id="scada-shelve-cd">Inactive</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</article>
+
+  </main>
+  
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
+        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
+        <div class="footer-standards mono">REV 13.0 · Oktafian Industrial OS · 5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA · Press [G] Grid / [S] Trace / [?] Ask / [P] Deck</div>
+      </div>
+      <div class="footer-links">
+        <a href="../scada/">/scada/</a> ·
+        <a href="../plc-studio/">/plc-studio/</a> ·
+        <a href="../twin/">/twin/</a> ·
+        <a href="../design-system/">/design-system/</a> ·
+        <a href="../api-docs/">/api-docs/</a> ·
+        <a href="../labs/">Labs (9)</a> ·
+        <a href="../resume.json">resume.json</a> ·
+        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-github"/></svg> GitHub</a> ·
+        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-gitlab"/></svg> GitLab</a> ·
+        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-linkedin"/></svg> LinkedIn</a> ·
+        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
+        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
+        <a href="../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-bottom-dock" aria-label="Quick mobile navigation">
+    <a class="dock-item" href="../index.html#role-matcher">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>
+      <span>Value</span>
+    </a>
+    <a class="dock-item" href="../index.html#work">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><rect x="3" y="4" width="8" height="7"/><rect x="13" y="4" width="8" height="11"/><rect x="3" y="13" width="8" height="7"/><rect x="13" y="17" width="8" height="3"/></svg>
+      <span>Work</span>
+    </a>
+    <a class="dock-item" href="../labs/">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"/></svg>
+      <span>Labs 9</span>
+    </a>
+    <a class="dock-item" href="../index.html#dossier">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h4"/></svg>
+      <span>CV PDF</span>
+    </a>
+    <button type="button" class="dock-item dock-item-cta" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>
+      <span>Hire</span>
+    </button>
+  </nav>
+
+  <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-labelledby="cmd-heading">
+    <h2 id="cmd-heading" class="sr-only">Workspace Quick Jump Fuzzy Search</h2>
+    <div class="cmd-head">
+      <label for="cmd-input" class="sr-only">Fuzzy search case studies, interactive labs, simulators, and CV tracks</label>
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
+      <button type="button" class="hdr-btn" id="cmd-close" aria-label="Esc close quick jump dialog">Esc</button>
+    </div>
+    <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available quick jump targets"></ul>
+    <p id="cmd-empty" class="cmd-empty" hidden>No matching command found.</p>
+    <div class="cmd-foot">
+      <span><kbd>Up</kbd>/<kbd>Down</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
+      <span>Powered by Fuse.js (Offline)</span>
+    </div>
+  </dialog>
+
+  <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
+    <div class="modal-bar">
+      <h2 id="adr-heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <button type="button" class="hdr-btn" id="adr-close">Close (Esc)</button>
+    </div>
+    <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
+  </dialog>
+
+  <dialog id="contact-dialog" class="modal-dialog contact-dialog" aria-labelledby="contact-heading">
+    <div class="modal-bar">
+      <h2 id="contact-heading">Interview Packet &amp; Multi-Channel Contact</h2>
+      <button type="button" class="hdr-btn" id="contact-close">Close (Esc)</button>
+    </div>
+    <p class="item-org">Zero-friction outreach keeping a permanent copy in your Sent folder. Choose a role track to prefill Gmail, LinkedIn InMail, an RFC 5545 calendar invite, and the matching 2-page ATS PDF.</p>
+    <div class="contact-form-grid">
+      <div class="contact-field">
+        <label for="contact-track">Target Role Track</label>
+        <select id="contact-track">
+          <option value="hybrid">Master Hybrid: OT-IT Systems Engineer</option>
+          <option value="power">Track A: Electrical, Power Protection &amp; PLC/SCADA</option>
+          <option value="systems">Track B: IIoT, Embedded &amp; Enterprise Software</option>
+          <option value="risk">Advisory: Technology Risk, OT Governance &amp; Audit</option>
+        </select>
+      </div>
+      <div class="contact-field">
+        <label for="contact-company">Company / Organization (optional)</label>
+        <input id="contact-company" type="text" maxlength="100" placeholder="e.g. Siemens Energy, PT PLN, Schneider Electric">
+      </div>
+      <div class="contact-field">
+        <label for="contact-note">Brief Note or Location (optional)</label>
+        <textarea id="contact-note" maxlength="400" placeholder="e.g. Role location, hybrid/remote option, or preferred interview window"></textarea>
+      </div>
+    </div>
+    <div class="contact-actions-grid">
+      <a class="btn btn-primary btn-sm" id="contact-open-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ooktafian77@gmail.com" target="_blank" rel="noopener noreferrer">Open in Gmail Web</a>
+      <a class="btn btn-outline btn-sm" id="contact-open-mailto" href="mailto:ooktafian77@gmail.com">Default Mail App</a>
+      <button type="button" class="hdr-btn" id="contact-copy-email">Copy Email Address</button>
+      <button type="button" class="hdr-btn" id="contact-copy-inmail">Copy LinkedIn InMail</button>
+      <button type="button" class="hdr-btn" id="contact-dl-ics">Download Invite (.ics)</button>
+      <a class="hdr-btn" id="contact-open-pdf" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Matching ATS CV PDF</a>
+    </div>
+    <details id="contact-d1-details" class="contact-d1-details">
+      <summary>Or Send Directly to Verified D1 Inbox (Cloudflare Turnstile)</summary>
+      <div class="contact-d1-body">
+        <p class="coursework-note">Stored securely in Cloudflare D1 (<code>obp-contact-inquiries</code>) after Turnstile human check. Zero external scripts load unless you expand this box.</p>
+        <div class="contact-form-grid">
+          <div class="contact-field">
+            <label for="d1-name">Your Name</label>
+            <input id="d1-name" type="text" maxlength="120" placeholder="e.g. Nadia Putri (Talent Acquisition)">
+          </div>
+          <div class="contact-field">
+            <label for="d1-email">Work Email</label>
+            <input id="d1-email" type="email" maxlength="160" placeholder="recruiter@company.com">
+          </div>
+          <div class="contact-field">
+            <label for="d1-message">Message / Interview Details</label>
+            <textarea id="d1-message" maxlength="1800" rows="3" placeholder="Share role title, location, or preferred interview schedule..."></textarea>
+          </div>
+        </div>
+        <input id="d1-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
+        <div id="turnstile-widget-mount" class="turnstile-mount" data-sitekey="0x4AAAAAAGjv8WwAfShZ7qrF"></div>
+        <div class="contact-d1-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="d1-submit-btn">Send Verified Inquiry</button>
+          <span id="d1-status" class="mono contact-d1-status" role="status" aria-live="polite">Complete Turnstile check to submit.</span>
+        </div>
+      </div>
+    </details>
+    <p class="coursework-note contact-direct-links">Direct links: <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion Portfolio</a> · <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="../resume.json" target="_blank" rel="noopener noreferrer">JSON Resume v1.0</a></p>
+  </dialog>
+
+  <div id="cad-grid-overlay" class="cad-grid-overlay" aria-hidden="true" hidden>
+    <div class="cad-grid-cols">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div id="cad-grid-hud" class="cad-grid-hud">CAD GRID 12-COL</div>
+  </div>
+
+  <aside id="scada-trace-drawer" class="scada-trace-drawer" aria-label="Read-only SCADA session telemetry trace" hidden>
+    <div class="scada-trace-head">
+      <span>OBP-TRACE // READ-ONLY SESSION BUS (KEY: S)</span>
+      <button type="button" class="bus-btn" id="trace-close-btn">Close [Esc]</button>
+    </div>
+    <pre id="scada-trace-log" class="scada-trace-log"></pre>
+    <div class="scada-trace-cmd">
+      <label for="trace-cmd-input" class="sr-only">Trace quick command</label>
+      <span aria-hidden="true">&gt;</span>
+      <input id="trace-cmd-input" type="text" autocomplete="off" placeholder="Type help, status, stack, labs, pdf, contact, grid, resume, clear...">
+    </div>
+  </aside>
+
+  <dialog id="ask-dialog" class="modal-dialog ask-dialog" aria-labelledby="ask-heading">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">GROUNDED DOSSIER AGENT · 0% HALLUCINATION · EN / ID</span>
+        <h2 id="ask-heading" data-i18n="ask.heading">Ask Oktafian's Verified Dossier</h2>
+      </div>
+      <button type="button" class="hdr-btn" id="ask-close" data-i18n="ask.close">Close (Esc)</button>
+    </div>
+    <p class="item-org" data-i18n="ask.sub">Ask any HR, electrical, PLC/SCADA, or software engineering question below (English or Bahasa Indonesia). Every answer is grounded strictly in CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records with direct citation links.</p>
+    <div id="ask-mode-tabs" class="chaos-toolbar" role="tablist" aria-label="Choose Dossier Mode" style="margin:6px 0 10px;">
+      <button type="button" role="tab" class="app-btn-dark is-active" id="ask-mode-qa" aria-selected="true">Ask 45-Chunk Dossier</button>
+      <button type="button" role="tab" class="app-btn-dark" id="ask-mode-grill" aria-selected="false">Grill Me (Panel Interview)</button>
+    </div>
+    <div id="grill-panel-box" hidden style="margin-bottom:10px;">
+      <div class="personalize-row" style="margin-bottom:8px;">
+        <label for="grill-persona-select" class="mono" style="font-size:0.78rem;">Select Interview Panelist:</label>
+        <select id="grill-persona-select" class="ask-input">
+          <option value="pln">PT PLN / Utility Power Grid Lead</option>
+          <option value="automation">Automation &amp; PLC/SCADA Principal</option>
+          <option value="backend">Enterprise Backend &amp; DevSecOps Lead</option>
+          <option value="hrbp">Multinational / Big 4 HRBP</option>
+        </select>
+      </div>
+      <div id="grill-out" class="ask-thread"></div>
+    </div>
+    <div id="ask-quick-chips" class="ask-chips" role="group" aria-label="Popular hiring and technical questions">
+      <button type="button" class="ask-chip-btn" data-ask-q="Why use 300/5 A CTs instead of 50/5 A on a 15 kW motor?">Why 300/5 A CT vs 50/5 A?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What were the verified PT PLN 20 kV PDKB results?">PT PLN 20 kV PDKB impact?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What software engineering and SHA-256 security depth is in Laravel?">Laravel &amp; SHA-256 depth?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What is verified in Siemens S7-1200 PLC &amp; TwinCAT 3?">Siemens S7-1200 PLC proofs?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="Bagaimana detail skripsi IoT sawah 4G LTE &amp; Naive Bayes?">Skripsi 4G LTE &amp; Naive Bayes?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="Bagaimana Oktafian memakai AI tanpa vibe code?">How AI without vibe-coding?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?">Availability &amp; relocation?</button>
+      <button type="button" class="ask-chip-btn" data-ask-q="What is his TOEFL 590 and IABEE accreditation?">TOEFL 590 &amp; IABEE status?</button>
+    </div>
+    <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
+    <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
+      <input id="ask-input" class="ask-input" type="text" maxlength="320" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
+      <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask Agent</button>
+    </form>
+  </dialog>
+
+  <dialog id="deck-dialog" class="modal-dialog deck-dialog" aria-labelledby="deck-heading">
+    <div class="deck-bar">
+      <div class="deck-title-wrap">
+        <span class="ask-badge mono">INTERVIEW SCREEN-SHARE DECK · KEY [P]</span>
+        <h2 id="deck-heading" data-i18n="deck.heading">Oktafian Bayu Prakosa, S.T. · Executive Walkthrough</h2>
+      </div>
+      <div class="deck-controls">
+        <span id="deck-counter" class="mono">1 / 6</span>
+        <button type="button" class="hdr-btn" id="deck-prev-btn" aria-label="Previous slide">Prev</button>
+        <button type="button" class="hdr-btn" id="deck-next-btn" aria-label="Next slide">Next</button>
+        <button type="button" class="hdr-btn" id="deck-close-btn">Close (Esc)</button>
+      </div>
+    </div>
+    <div id="deck-stage" class="deck-stage" data-spotlight tabindex="0" aria-live="polite"></div>
+    <div id="deck-dots" class="deck-dots" role="tablist" aria-label="Select walkthrough slide"></div>
+  </dialog>
+
+  <dialog id="verify-dialog" class="modal-dialog verify-dialog" aria-labelledby="verify-heading">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">THIRD-PARTY &amp; CRYPTOGRAPHIC AUTHENTICITY LEDGER</span>
+        <h2 id="verify-heading" data-i18n="verify.heading">Verify External Evidence Anchors (7 Proofs)</h2>
+      </div>
+      <button type="button" class="hdr-btn" id="verify-close-btn">Close (Esc)</button>
+    </div>
+    <p class="item-org">Every headline figure in this dossier links to an independently verifiable publisher DOI, university repository, ETS credential, or live automated CI/SBOM pipeline.</p>
+    <div class="verify-list">
+      <div class="verify-row">
+        <div><strong>01 · Peer-Reviewed Solar PV Publication (JUPAMU DOI)</strong><span>600 Wp off-grid LiFePO4 street lighting, 87.6% CAPEX cut, Vol. 1 No. 3 May 2026 · DOI: <code>10.66031/jupamu.v1i3.297</code></span></div>
+        <a class="btn btn-outline btn-sm" href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer">Verify DOI -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span>Solar 4G LTE + on-device Gaussian Naive Bayes soil classifier (93.34%, n=50, Rp 2,302,000) · Handle: <code>123456789/58423</code></span></div>
+        <a class="btn btn-outline btn-sm" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer">Verify DSpace -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>03 · Official ETS TOEFL ITP Score 590 (Silver, Listening C1)</strong><span>Cert. No. <code>1507638</code> · Tested 07 Oct 2025 · Listening 63/68 C1, Structure 63/68, Reading 51/67 (Public PII-safe PDF)</span></div>
+        <a class="btn btn-outline btn-sm" href="../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">Inspect PDF -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>04 · UKK Network Technician Competency (PT BEON x MikroTik)</strong><span>Enterprise VLAN &amp; routing competency credential · Reg. No. <code>SRK/479</code> (SMK Telkom Malang)</span></div>
+        <a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/1CcKF1Rx9FG0MWGyoltRwYh8qVrMhT_oG/view?usp=sharing" target="_blank" rel="noopener noreferrer">Verify Cert -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>05 · Signed PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span>347 PLN PDKB jobs (18,143.197 kWh saved, 0 K3) + INKA 15 kW Motor SCADA &amp; 394-test Cost API [Clean-Room]</span></div>
+        <a class="btn btn-outline btn-sm" href="../projects/motor-scada/">Case Studies -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>06 · 11/11 GitHub Actions CI + CycloneDX 1.6 SBOM (178 Pkgs, 0 CVEs)</strong><span>40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, live Playwright + Lighthouse CI</span></div>
+        <a class="btn btn-outline btn-sm" href="../index.html#telemetry">Inspect CI Table -&gt;</a>
+      </div>
+      <div class="verify-row">
+        <div><strong>07 · Dual-Origin Edge Telemetry &amp; Machine-Readable Dossier</strong><span>Live GitHub Pages + Cloudflare Pages D1/Turnstile + 11 Edge APIs + OpenAPI 3.1 + A2A Agent Card + JSON Resume v1.0</span></div>
+        <a class="btn btn-outline btn-sm" href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">Inspect API -&gt;</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="scorecard-dialog" class="modal-dialog scorecard-dialog" aria-labelledby="scorecard-heading">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">STRUCTURED HIRING RUBRIC · ATS &amp; PANEL EXPORT</span>
+        <h2 id="scorecard-heading" data-i18n="scorecard.heading">Live HR &amp; Engineering Evaluation Scorecard</h2>
+      </div>
+      <button type="button" class="hdr-btn" id="scorecard-close-btn">Close (Esc)</button>
+    </div>
+    <p class="item-org" data-i18n="scorecard.sub">Check verified competencies during screening or interviews and copy a clean evaluation packet formatted for ATS notes, Slack, or hiring panels (stored locally in sessionStorage only).</p>
+    <div class="scorecard-summary-bar">
+      <span id="scorecard-score-pill" class="matcher-verdict-pill mono">6 / 6 VERIFIED</span>
+      <button type="button" class="btn btn-primary btn-sm" id="scorecard-copy-btn" data-i18n="scorecard.copy">Copy ATS Evaluation Packet</button>
+      <button type="button" class="hdr-btn" id="scorecard-reset-btn">Reset All</button>
+    </div>
+    <div id="scorecard-list" class="scorecard-list">
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="20 kV Power &amp; PDKB Reliability (PT PLN UP3 Surakarta, 347 jobs, 18,143.2 kWh preserved, 0 K3 incidents)" checked><span><strong>Power &amp; 20 kV Protection:</strong> 347 PDKB jobs, &gt;55% SAIDI cut, 18,143.2 kWh saved, 0 K3 (<a href="../projects/pln-20kv-pdkb-solar/">Case Study</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="15 kW Motor Protection, Schneider PM2230 RS-485 &amp; Siemens S7-1200 PLC (PT INKA EDC, 0 overlaps, NC E-Stop)" checked><span><strong>PLC / SCADA &amp; Safety Interlocks:</strong> 15 kW 300/5 A CT + Dual-Core FreeRTOS &lt; 10 ms + S7-1200 (<a href="../projects/motor-scada/">Motor SCADA</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="Audited Full-Stack Software &amp; Security (Laravel 11 / PHP 8.3, 394 tests, ISO 37001 SoD, SHA-256 chain, -85% ETag)" checked><span><strong>Tested Software &amp; SHA-256 Audit:</strong> 394 tests (&gt;6,255 assertions), 0 CVEs, 11/11 SHA-pinned CI (<a href="../projects/enterprise-cost-governance/">Governance</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="Academic &amp; English Readiness (B.Eng. UII IABEE Washington Accord, GPA 3.20/4.00, ETS TOEFL ITP 590 Listening C1)" checked><span><strong>IABEE Accreditation &amp; TOEFL 590:</strong> Full Signatory Washington Accord + Listening 63/68 CEFR C1 (<a href="../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">TOEFL PDF</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="First-Principles Troubleshooting &amp; Responsible AI Discipline (9 Colab Pro + 2 WASM, JUPAMU 2026 DOI)" checked><span><strong>First-Principles Rigor (No Vibe-Coding):</strong> JUPAMU DOI 10.66031 + UII DSpace Thesis 93.34% + 9 Colab (<a href="../labs/">All 9 Labs</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="Immediate Onboarding, Shift Work &amp; Global Relocation Readiness (Madiun base, 0 PEPARNAS outage standby)" checked><span><strong>Immediate Availability &amp; Relocation:</strong> Shift-ready, nationwide Indonesia &amp; global/remote deployment (<a href="../#about">Timeline</a>)</span></label>
+    </div>
+    <div class="contact-field" style="margin-top:10px;">
+      <label for="scorecard-notes">Interviewer Notes (Included in Copied ATS Packet):</label>
+      <textarea id="scorecard-notes" rows="2" maxlength="600" placeholder="Optional panel notes (e.g. Strong CT saturation defense &amp; NC safety interlock explanation)..."></textarea>
+    </div>
+  </dialog>
+
+  <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
+  <script src="../scripts/main.js?v=13.0.0" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=13.0.0" defer></script>
+  <script src="../scripts/v11_flagship.js?v=13.0.0" defer></script>
+  <script src="../scripts/v12_copilot.js?v=13.0.0" defer></script>
+  <script src="../scripts/v13_os.js?v=13.0.0" defer></script>
+  
+<script src="../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
+<script src="../scripts/app_scada.js?v=13.0.0" defer></script>
+
+</body>
+</html>

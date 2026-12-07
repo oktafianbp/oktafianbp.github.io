@@ -282,11 +282,7 @@
       }).catch(function () {});
     };
     var scheduleHeroAnime = function () {
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(bootHeroAnime, { timeout: 2200 });
-      } else {
-        window.setTimeout(bootHeroAnime, 1200);
-      }
+      window.setTimeout(bootHeroAnime, 3800);
     };
     if (document.readyState === "complete") scheduleHeroAnime();
     else window.addEventListener("load", scheduleHeroAnime, { once: true });

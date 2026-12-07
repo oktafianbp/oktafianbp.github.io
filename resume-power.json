@@ -258,12 +258,14 @@
     }
   ],
   "meta": {
-    "version": "11.0.0",
+    "version": "13.0.0",
     "track": "power",
     "lastModified": "2026-12-06T00:00:00Z",
-    "manifestDigest": "bef0cadf53a4",
+    "manifestDigest": "a693ff00a6e3",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
+    "industrialOsApps": 5,
+    "mcpEndpoint": "https://oktafianbp-portfolio.pages.dev/api/mcp",
     "policy": "Zero individual course letter grades; zero private PII included."
   }
 }

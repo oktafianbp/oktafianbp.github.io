@@ -1,10 +1,10 @@
 {
   "schema_version": "a2a/1.0",
-  "name": "Oktafian Bayu Prakosa Verified Engineering Dossier Agent",
-  "description": "Deterministic, zero-hallucination OT-IT & Power Engineering candidate dossier with grounded EN/ID Q&A, JD role matching, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS verification anchors.",
+  "name": "Oktafian Bayu Prakosa Industrial OS & Verified Engineering Agent",
+  "description": "Deterministic, zero-hallucination OT-IT & Power Engineering platform with a Remote MCP Server (5 tools), 5 standalone interactive web apps, grounded 45-chunk EN/ID Q&A, JD matcher, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS anchors.",
   "url": "https://oktafianbp.github.io/",
   "edge_mirror_url": "https://oktafianbp-portfolio.pages.dev/",
-  "version": "12.0.0",
+  "version": "13.0.0",
   "provider": {
     "organization": "Oktafian Bayu Prakosa, S.T.",
     "url": "https://github.com/oktafianbp",
@@ -12,19 +12,34 @@
   },
   "documentationUrl": "https://oktafianbp.github.io/llms-full.txt",
   "openapiUrl": "https://oktafianbp-portfolio.pages.dev/api/openapi.json",
+  "mcpUrl": "https://oktafianbp-portfolio.pages.dev/api/mcp",
+  "apps": {
+    "scada": "https://oktafianbp.github.io/scada/",
+    "plc_studio": "https://oktafianbp.github.io/plc-studio/",
+    "digital_twin": "https://oktafianbp.github.io/twin/",
+    "design_system": "https://oktafianbp.github.io/design-system/",
+    "api_docs": "https://oktafianbp.github.io/api-docs/"
+  },
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
     "zeroHallucinationGuardrail": true,
+    "remoteMcp": true,
     "bilingual": ["en", "id"]
   },
   "defaultInputModes": ["text/plain", "application/json"],
   "defaultOutputModes": ["application/json", "text/vcard", "text/calendar", "image/svg+xml"],
   "skills": [
     {
+      "id": "remote-mcp-server",
+      "name": "Model Context Protocol (JSON-RPC 2.0)",
+      "description": "Exposes 5 engineering and recruiting tools plus 3 resources over stateless HTTP MCP.",
+      "endpoint": "https://oktafianbp-portfolio.pages.dev/api/mcp"
+    },
+    {
       "id": "grounded-dossier-qa",
-      "name": "Grounded Dossier Q&A",
-      "description": "Answers technical, PT PLN 20 kV PDKB, PT INKA 15 kW Motor SCADA, Siemens S7-1200, Laravel 394-test governance, UII thesis, and HR readiness questions strictly from verified records.",
+      "name": "Grounded 45-Chunk Dossier Q&A",
+      "description": "Answers technical, ADRs, STAR behavioral, PT PLN 20 kV PDKB, PT INKA 15 kW Motor SCADA, Siemens S7-1200, Laravel 394-test governance, UII thesis, and HR readiness questions strictly from verified records.",
       "endpoint": "https://oktafianbp-portfolio.pages.dev/api/ask"
     },
     {
@@ -32,6 +47,12 @@
       "name": "Deterministic Job Description Matcher",
       "description": "Scores any English or Indonesian job description against verified competencies, returning recommended CV track, proof links, and portfolio lens.",
       "endpoint": "https://oktafianbp-portfolio.pages.dev/api/jd-match"
+    },
+    {
+      "id": "iec60947-motor-solver",
+      "name": "IEC 60947-4-1 Motor & CT Sizing API",
+      "description": "Computes nominal current, 1.15x overload threshold, DOL inrush, CT ratio, and AC-3 contactor sizing.",
+      "endpoint": "https://oktafianbp-portfolio.pages.dev/api/calc-motor?kw=15&v=380"
     },
     {
       "id": "machine-readable-resume",

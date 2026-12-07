@@ -1,8 +1,10 @@
 {
-  "version": "12.0.0",
+  "version": "13.0.0",
   "built_on": "2026-12-06",
-  "manifest_digest": "bef0cadf53a4",
-  "mpa_pages": 15,
+  "manifest_digest": "a693ff00a6e3",
+  "mpa_pages": 20,
+  "apps_count": 5,
+  "edge_endpoints": 13,
   "wasm_labs": 2,
   "public_labs": 9
 }

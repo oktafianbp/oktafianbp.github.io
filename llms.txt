@@ -1,9 +1,11 @@
-# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer (v12.0)
+# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer & Oktafian Industrial OS (v13.0)
 
 > Canonical Web: https://oktafianbp.github.io/
-> Cloudflare Edge Mirror: https://oktafianbp-portfolio.pages.dev/ (11 Live Edge APIs: /api/health, /api/edge-telemetry, /api/jd-match, /api/ask, /api/vcard, /api/dossier, /api/badge.svg, /api/card.svg, /api/openapi.json, /api/interview-ics, /api/contact D1+Turnstile)
+> Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
+> Cloudflare Edge Mirror: https://oktafianbp-portfolio.pages.dev/ (13 Live Edge APIs including POST /api/mcp Remote MCP Server and GET /api/calc-motor)
 > A2A Agent Card: https://oktafianbp.github.io/.well-known/agent-card.json
 > OpenAPI 3.1 Spec: https://oktafianbp-portfolio.pages.dev/api/openapi.json
+> Remote MCP Server: https://oktafianbp-portfolio.pages.dev/api/mcp
 > JSON Resume v1.0.0: https://oktafianbp.github.io/resume.json
 > Full Dossier Markdown: https://oktafianbp.github.io/llms-full.txt
 > Email: ooktafian77@gmail.com | Location: Madiun & Yogyakarta, Indonesia | Status: Immediately Available, Open to Global Relocation
@@ -13,7 +15,8 @@
 - ETS TOEFL ITP Level 1: 590 (Silver, Cert. No. 1507638, 07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
 - Peer-Reviewed Publication: JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297 (600 Wp Solar PV, 87.6% CAPEX cut).
 
-## Primary MPA Routes (15 HTML Pages + 2 Pyodide WASM Labs)
+## Primary MPA Routes (20 HTML Pages + 2 Pyodide WASM Labs)
+- Industrial OS Apps: https://oktafianbp.github.io/scada/ | https://oktafianbp.github.io/plc-studio/ | https://oktafianbp.github.io/twin/ | https://oktafianbp.github.io/design-system/ | https://oktafianbp.github.io/api-docs/
 - Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
 - Engineering Simulation Labs (9 Public + 2 WASM): https://oktafianbp.github.io/labs/
 - Apply Studio Offline PWA: https://oktafianbp.github.io/cover-letter-studio/
@@ -26,4 +29,4 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): bef0cadf53a4
+Manifest Digest (SHA-256): a693ff00a6e3

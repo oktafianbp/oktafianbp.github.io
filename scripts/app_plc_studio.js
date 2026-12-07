@@ -1,0 +1,246 @@
+/* Oktafian Bayu Prakosa v13.0 - /plc-studio/ Synchronized Ladder+SCL, RS-485 Decoder & 10 Missions */
+(function () {
+  "use strict";
+
+  var byId = function (id) { return document.getElementById(id); };
+  if (!byId("plc-ladder-svg")) return;
+
+  var scanCount = 1;
+  var running = true;
+  var q00 = false;
+  var q01 = false;
+  var m01 = false;
+  var tonElapsed = 0.0;
+
+  function stepPlcScan() {
+    scanCount += 1;
+    var iStart = Boolean(byId("plc-in-start") && byId("plc-in-start").checked);
+    var iEstop = Boolean(byId("plc-in-estop") && byId("plc-in-estop").checked);
+    var iStop = Boolean(byId("plc-in-stop") && byId("plc-in-stop").checked);
+    var iBottle = Boolean(byId("plc-in-bottle") && byId("plc-in-bottle").checked);
+    var iReset = Boolean(byId("plc-in-reset") && byId("plc-in-reset").checked);
+    var iRms = Number((byId("plc-in-current") && byId("plc-in-current").value) || 25.64);
+    if (byId("plc-cur-readout")) byId("plc-cur-readout").textContent = iRms.toFixed(2);
+
+    if (iRms >= 29.49) {
+      tonElapsed = Math.min(7.0, tonElapsed + 0.5);
+      if (tonElapsed >= 7.0) m01 = true;
+    } else {
+      tonElapsed = Math.max(0.0, tonElapsed - 0.5);
+    }
+    if (iReset && iRms < 29.49) m01 = false;
+
+    var safe = iEstop && iStop && !m01;
+    q01 = safe && iBottle;
+    q00 = safe && (iStart || q00) && !q01;
+
+    if (byId("plc-scan-counter")) byId("plc-scan-counter").textContent = "SCAN #" + ("0000" + scanCount).slice(-4);
+    if (byId("plc-ton-box")) byId("plc-ton-box").textContent = "TON ET: " + tonElapsed.toFixed(1) + "s";
+
+    function paintCoil(id, active, strokeHot) {
+      var el = byId(id);
+      if (!el) return;
+      el.setAttribute("fill", active ? "#14332D" : "#18212A");
+      el.setAttribute("stroke", active ? (strokeHot || "#34D399") : "#64748B");
+    }
+    paintCoil("coil-q00", q00, "#34D399");
+    paintCoil("coil-q01", q01, "#60A5FA");
+    paintCoil("coil-m01", m01, "#FDA4AF");
+    paintCoil("coil-q05", m01, "#FDA4AF");
+
+    if (byId("rung-1-wire")) byId("rung-1-wire").setAttribute("stroke", safe && q00 ? "#34D399" : "#64748B");
+    if (byId("rung-2-wire")) byId("rung-2-wire").setAttribute("stroke", q01 ? "#60A5FA" : "#64748B");
+    if (byId("rung-3-wire")) byId("rung-3-wire").setAttribute("stroke", iRms >= 29.49 ? "#FDE68A" : "#64748B");
+    if (byId("rung-4-wire")) byId("rung-4-wire").setAttribute("stroke", m01 ? "#FDA4AF" : "#64748B");
+
+    var mapHot = [
+      ["scl-l1", safe, "watch-safe", safe ? "TRUE" : "FALSE"],
+      ["scl-l2", iRms >= 29.49, "watch-et", tonElapsed.toFixed(1) + " s"],
+      ["scl-l3", m01, "watch-latch", m01 ? "TRUE" : "FALSE"],
+      ["scl-l4", q01, "watch-q01", q01 ? "TRUE" : "FALSE"],
+      ["scl-l5", q00, "watch-q00", q00 ? "TRUE" : "FALSE"],
+      ["scl-l6", iReset && !m01, "watch-irms", iRms.toFixed(2) + " A"],
+    ];
+    mapHot.forEach(function (row) {
+      var ln = byId(row[0]);
+      var wt = byId(row[2]);
+      if (ln) ln.classList.toggle("is-hot", Boolean(row[1]));
+      if (wt) wt.textContent = row[3];
+    });
+
+    var ib = byId("plc-interlock-badge");
+    if (ib) {
+      ib.textContent = (q00 && q01) ? "OVERLAP DETECTED" : "MUTUAL EXCLUSION: 0 OVERLAPS";
+    }
+  }
+
+  window.setInterval(function () {
+    if (running) stepPlcScan();
+  }, 350);
+
+  if (byId("plc-mode-run")) {
+    byId("plc-mode-run").addEventListener("click", function () {
+      running = true;
+      this.classList.add("is-active");
+      if (byId("plc-mode-pause")) byId("plc-mode-pause").classList.remove("is-active");
+    });
+  }
+  if (byId("plc-mode-pause")) {
+    byId("plc-mode-pause").addEventListener("click", function () {
+      running = false;
+      this.classList.add("is-active");
+      if (byId("plc-mode-run")) byId("plc-mode-run").classList.remove("is-active");
+    });
+  }
+  if (byId("plc-step-btn")) {
+    byId("plc-step-btn").addEventListener("click", function () {
+      running = false;
+      if (byId("plc-mode-run")) byId("plc-mode-run").classList.remove("is-active");
+      if (byId("plc-mode-pause")) byId("plc-mode-pause").classList.add("is-active");
+      stepPlcScan();
+    });
+  }
+
+  /* Modbus RTU CRC-16 Decoder */
+  function crc16Modbus(bytes) {
+    var crc = 0xFFFF;
+    for (var i = 0; i < bytes.length; i += 1) {
+      crc ^= bytes[i];
+      for (var b = 0; b < 8; b += 1) {
+        crc = (crc & 1) ? ((crc >> 1) ^ 0xA001) : (crc >> 1);
+      }
+    }
+    return crc;
+  }
+
+  function decodeModbusFrame() {
+    var raw = (byId("mb-hex-input").value || "").replace(/[^0-9a-fA-F]/g, "").toUpperCase();
+    var crcBadge = byId("modbus-crc-badge");
+    if (raw.length < 10 || raw.length % 2 !== 0) {
+      if (crcBadge) {
+        crcBadge.className = "alarm-badge alarm-unack-active mono";
+        crcBadge.textContent = "FRAME TOO SHORT / ODD HEX";
+      }
+      return;
+    }
+    var bytes = [];
+    for (var i = 0; i < raw.length; i += 2) bytes.push(parseInt(raw.slice(i, i + 2), 16));
+    var payload = bytes.slice(0, -2);
+    var rxLo = bytes[bytes.length - 2];
+    var rxHi = bytes[bytes.length - 1];
+    var calc = crc16Modbus(payload);
+    var cLo = calc & 0xFF;
+    var cHi = (calc >> 8) & 0xFF;
+    var ok = (rxLo === cLo && rxHi === cHi);
+
+    var hx = function (n) { return ("00" + n.toString(16).toUpperCase()).slice(-2); };
+    if (byId("mb-meta-val")) byId("mb-meta-val").textContent = "Addr 0x" + hx(bytes[0]) + " · FC 0x" + hx(bytes[1]) + " · Len " + bytes[2];
+    if (byId("mb-crc-val")) {
+      byId("mb-crc-val").textContent = ok
+        ? "VALID (" + hx(cLo) + hx(cHi) + ")"
+        : "ERR RX=" + hx(rxLo) + hx(rxHi) + " EXP=" + hx(cLo) + hx(cHi);
+    }
+    if (crcBadge) {
+      crcBadge.className = "alarm-badge mono " + (ok ? "alarm-normal" : "alarm-unack-active");
+      crcBadge.textContent = ok ? "CRC-16 VALID" : "CRC-16 REJECTED";
+    }
+
+    if (payload.length >= 7) {
+      var abcdBuf = new ArrayBuffer(4);
+      var abcdView = new DataView(abcdBuf);
+      abcdView.setUint8(0, payload[3]);
+      abcdView.setUint8(1, payload[4]);
+      abcdView.setUint8(2, payload[5]);
+      abcdView.setUint8(3, payload[6]);
+      var fAbcd = abcdView.getFloat32(0, false);
+
+      var cdabBuf = new ArrayBuffer(4);
+      var cdabView = new DataView(cdabBuf);
+      cdabView.setUint8(0, payload[5]);
+      cdabView.setUint8(1, payload[6]);
+      cdabView.setUint8(2, payload[3]);
+      cdabView.setUint8(3, payload[4]);
+      var fCdab = cdabView.getFloat32(0, false);
+
+      if (byId("mb-abcd-val")) byId("mb-abcd-val").textContent = Number.isFinite(fAbcd) ? fAbcd.toFixed(3) : "NaN";
+      if (byId("mb-cdab-val")) byId("mb-cdab-val").textContent = Number.isFinite(fCdab) ? fCdab.toFixed(3) : "NaN";
+    }
+  }
+
+  document.querySelectorAll("[data-mb-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-mb-preset]").forEach(function (b) { b.classList.remove("is-active"); });
+      btn.classList.add("is-active");
+      byId("mb-hex-input").value = btn.getAttribute("data-mb-preset");
+      decodeModbusFrame();
+    });
+  });
+  if (byId("mb-decode-btn")) byId("mb-decode-btn").addEventListener("click", decodeModbusFrame);
+  decodeModbusFrame();
+
+  /* 10 Commissioning Missions */
+  var missions = [
+    { q: "01. 15 kW DOL pulls 180 A on start vs 25.64 A run. Best CT ratio?", opts: ["50/5 A Class 1", "300/5 A Class 0.5 + 7.0 s debounce", "100/5 A no debounce"], ans: 1, why: "50/5 A saturates at 180 A; 300/5 A stays linear with 7.0 s DOL ride-through." },
+    { q: "02. Hardwired E-Stop contact wiring for IEC 60204 fail-safe wire break?", opts: ["Normally Open (NO)", "Normally Closed (NC) + Rung 0 gating", "Software UI stop only"], ans: 1, why: "NC de-energizes outputs automatically on snapped conductor." },
+    { q: "03. Prevent Wi-Fi/TCP reconnects from stalling Modbus protection?", opts: ["Single Arduino delay()", "Pin 500 ms protection on Core 1, HMI on Core 0", "Poll every 5 s"], ans: 1, why: "Dual-core FreeRTOS isolation guarantees Core 1 deterministic deadlines." },
+    { q: "04. Milk-filling conveyor Q0.0 vs fill valve Q0.1 mutual exclusion?", opts: ["Lock Q0.0 whenever Q0.1 active", "Open-loop 2 s sleep", "Energize both simultaneously"], ans: 0, why: "NOT Q0.1 contact prevents bottle movement while solenoid pours." },
+    { q: "05. IEC 60947 sustained trip threshold for 25.64 A nominal motor?", opts: ["20.00 A", "29.49 A (115% In)", "180.0 A"], ans: 1, why: "1.15 x 25.64 A = 29.49 A thermal trip ceiling after 7.0 s startup." },
+    { q: "06. Schneider PM2230 reads 0x41CD 0x1EB8. If word-swapped CDAB reads noise, fix?", opts: ["Invert RS-485 A/B", "Switch parser endianness to ABCD", "Multiply by 10"], ans: 1, why: "Big-endian Float32 ABCD reconstructs 25.640 A accurately." },
+    { q: "07. Contactor coil driven from 3.3 V MCU GPIO near 380 VAC loads needs?", opts: ["Direct GPIO trace", "EL817 5 kV opto-isolation + Fuji SC-N2 50 A", "Unshielded breadboard"], ans: 1, why: "Galvanic 5 kV optocoupler + 50 A AC-3 margin isolate noise & surges." },
+    { q: "08. Corrupt CRC-16 trailer in RS-485 response must trigger?", opts: ["Silent zero overwrite", "Reject frame, increment CRC_ERR, keep quality check", "Reboot PLC"], ans: 1, why: "CRC validation prevents phantom current readings from poisoning protection." },
+    { q: "09. NVS fault latch after trip should clear only when?", opts: ["Immediately after 100 ms", "On explicit operator Reset with I_rms < 29.49 A", "On page refresh"], ans: 1, why: "Prevents hazardous automatic restart into an unresolved mechanical jam." },
+    { q: "10. Minimum RS-485 inter-frame silent gap at 9600 bps 8E1?", opts: ["0.1 ms", "t3.5 (>= 4.01 ms)", "500 ms"], ans: 1, why: "Modbus RTU mandates 3.5 character times (~4.01 ms at 9600 bps)." },
+  ];
+
+  var solved = {};
+  try { solved = JSON.parse(sessionStorage.getItem("obp_plc_missions") || "{}") || {}; } catch (_e) { solved = {}; }
+
+  function renderMissions() {
+    var grid = byId("plc-missions-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    var rightCnt = 0;
+    missions.forEach(function (m, idx) {
+      var card = document.createElement("div");
+      card.className = "drill-card";
+      var h4 = document.createElement("h4");
+      h4.textContent = m.q;
+      card.appendChild(h4);
+
+      var optsWrap = document.createElement("div");
+      optsWrap.className = "drill-options";
+      var picked = solved[String(idx)];
+      if (picked === m.ans) rightCnt += 1;
+
+      m.opts.forEach(function (optTxt, oi) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "drill-opt-btn";
+        b.textContent = optTxt;
+        if (picked !== undefined) {
+          if (oi === m.ans) b.classList.add("is-correct");
+          else if (oi === picked) b.classList.add("is-wrong");
+        }
+        b.addEventListener("click", function () {
+          solved[String(idx)] = oi;
+          try { sessionStorage.setItem("obp_plc_missions", JSON.stringify(solved)); } catch (_e) { /* noop */ }
+          renderMissions();
+        });
+        optsWrap.appendChild(b);
+      });
+      card.appendChild(optsWrap);
+
+      if (picked !== undefined) {
+        var vd = document.createElement("div");
+        vd.className = "drill-verdict " + (picked === m.ans ? "is-pass" : "is-hint");
+        vd.textContent = (picked === m.ans ? "PASS: " : "REVIEW: ") + m.why;
+        card.appendChild(vd);
+      }
+      grid.appendChild(card);
+    });
+    if (byId("plc-mission-score")) byId("plc-mission-score").textContent = rightCnt + " / " + missions.length + " SOLVED";
+  }
+
+  stepPlcScan();
+  renderMissions();
+})();

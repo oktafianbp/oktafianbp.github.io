@@ -1,4 +1,5 @@
 {
+  "nav.apps": "Aplikasi (5)",
   "nav.matcher": "Nilai & Peran",
   "nav.work": "Karya",
   "nav.skills": "Keahlian",
@@ -56,8 +57,11 @@
   "labs.all": "Lihat Semua 9 Lab",
   "telemetry.heading": "Verifikasi CI Repositori Publik Langsung",
   "edge.kicker": "OTOMASI EDGE SERVERLESS · CLOUDFLARE PAGES FUNCTIONS + D1 + TURNSTILE",
-  "edge.heading": "11 Live Cloudflare Edge API + Spesifikasi OpenAPI 3.1 & Kartu A2A",
+  "edge.heading": "13 Live Cloudflare Edge API + Remote MCP Server & OpenAPI 3.1",
   "edge.selftest": "Uji Latensi & Status Edge Live",
+  "apps.kicker": "OKTAFIAN INDUSTRIAL OS · 5 APLIKASI WEB PENUH + SERVER REMOTE MCP",
+  "apps.heading": "Ruang Kerja Teknik Interaktif Mandiri (Keluar dari Halaman Statis)",
+  "audio.kicker": "RINGKASAN EKSEKUTIF 60 DETIK (BILINGUAL · MUTE AWAL)",
   "ai.kicker": "KESIAPAN AGEN AI & LLM · VERIFIKASI SAYA DENGAN AI ANDA SENDIRI",
   "ai.copy": "Salin Prompt Audit AI",
   "ai.proofs": "7 Bukti Eksternal",

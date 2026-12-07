@@ -12,11 +12,11 @@
 
 /
   Speculation-Rules: "/speculation.json"
-  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=12.0.0>; rel=preload; as=style, </styles/monograph.css?v=12.0.0>; rel=preload; as=style, </styles/v9_atelier.css?v=12.0.0>; rel=preload; as=style
+  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=13.0.0>; rel=preload; as=style, </styles/monograph.css?v=13.0.0>; rel=preload; as=style, </styles/v9_atelier.css?v=13.0.0>; rel=preload; as=style, </styles/v13_apps.css?v=13.0.0>; rel=preload; as=style
 
 /index.html
   Speculation-Rules: "/speculation.json"
-  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=12.0.0>; rel=preload; as=style, </styles/monograph.css?v=12.0.0>; rel=preload; as=style, </styles/v9_atelier.css?v=12.0.0>; rel=preload; as=style
+  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=13.0.0>; rel=preload; as=style, </styles/monograph.css?v=13.0.0>; rel=preload; as=style, </styles/v9_atelier.css?v=13.0.0>; rel=preload; as=style, </styles/v13_apps.css?v=13.0.0>; rel=preload; as=style
 
 /projects/*
   Speculation-Rules: "/speculation.json"

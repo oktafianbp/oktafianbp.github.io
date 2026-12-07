@@ -1,7 +1,7 @@
 {
-  "name": "Oktafian Bayu Prakosa, S.T. - OT-IT Engineering Portfolio & Workbench",
-  "short_name": "OBP OT-IT",
-  "description": "Swiss-industrial OT-IT engineering portfolio, 4 deep-dive case studies, 9 zero-login Colab reports (+2 WASM), 6 interactive SCADA/ROI twins, and 11 live Cloudflare Edge APIs.",
+  "name": "Oktafian Bayu Prakosa, S.T. - Industrial OS & Engineering Dossier",
+  "short_name": "OBP Ind.OS",
+  "description": "Oktafian Industrial OS: 5 standalone interactive engineering apps (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/), 9 Colab + 2 WASM labs, and 13 Cloudflare Edge APIs + Remote MCP.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,24 +10,29 @@
   "categories": ["engineering", "utilities", "productivity"],
   "shortcuts": [
     {
+      "name": "SCADA Control Room",
+      "short_name": "/scada/",
+      "url": "./scada/"
+    },
+    {
+      "name": "IEC 61131-3 PLC Studio",
+      "short_name": "/plc-studio/",
+      "url": "./plc-studio/"
+    },
+    {
+      "name": "2.5D Digital Twins",
+      "short_name": "/twin/",
+      "url": "./twin/"
+    },
+    {
+      "name": "OpenAPI & MCP Console",
+      "short_name": "/api-docs/",
+      "url": "./api-docs/"
+    },
+    {
       "name": "Ask Verified Dossier [?]",
       "short_name": "Ask [?]",
       "url": "./?open=ask"
-    },
-    {
-      "name": "Download 2p ATS CVs",
-      "short_name": "CV PDFs",
-      "url": "./#dossier"
-    },
-    {
-      "name": "Live SCADA & ROI Workbench",
-      "short_name": "Workbench",
-      "url": "./#simulators"
-    },
-    {
-      "name": "Interview Deck [P]",
-      "short_name": "Deck [P]",
-      "url": "./?open=deck"
     }
   ],
   "icons": [

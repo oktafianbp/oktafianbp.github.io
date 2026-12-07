@@ -4,6 +4,11 @@
   if (!mount) return;
   var path = (window.location.pathname || "").toLowerCase();
   var routes = [
+    { rx: /(hmi|isa-101|control|alarm)/, title: "ISA-101 SCADA Control Room (/scada/)", href: "/scada/" },
+    { rx: /(ladder|scl|rs485|studio|crc)/, title: "IEC 61131-3 PLC & Modbus Studio (/plc-studio/)", href: "/plc-studio/" },
+    { rx: /(twin|isometric|pdkb|solar|paddy)/, title: "2.5D Isometric Digital Twins (/twin/)", href: "/twin/" },
+    { rx: /(token|design|apca|sbom|symbol|foundry)/, title: "W3C DTCG Tokens & SBOM Foundry (/design-system/)", href: "/design-system/" },
+    { rx: /(api|mcp|openapi|swagger|rpc|calc)/, title: "OpenAPI 3.1 & Remote MCP Console (/api-docs/)", href: "/api-docs/" },
     { rx: /(motor|scada|compressor|pm2230|inka)/, title: "15 kW Motor SCADA Case Study", href: "/projects/motor-scada/" },
     { rx: /(pln|20kv|pdkb|solar|pv|jupamu|grid)/, title: "PT PLN 20 kV PDKB & Solar PV Study", href: "/projects/pln-20kv-pdkb-solar/" },
     { rx: /(plc|s7|siemens|twincat|interlock)/, title: "Siemens S7-1200 & TwinCAT 3 Study", href: "/projects/s7-1200-plc-edge-iiot/" },

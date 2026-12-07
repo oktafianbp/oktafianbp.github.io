@@ -1,11 +1,11 @@
 /**
- * GET /api/dossier - Canonical machine-readable hiring dossier index for recruiters & ATS tools.
+ * GET /api/dossier - Canonical machine-readable hiring dossier index for recruiters & MCP/A2A clients.
  */
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "12.0.0",
+    version: "13.0.0",
     candidate: {
       name: "Oktafian Bayu Prakosa, S.T.",
       title: "OT-IT Systems Engineer (Electrical Power, PLC/SCADA & Enterprise Software)",
@@ -23,6 +23,13 @@ export async function onRequestGet(context) {
       notion_public: "https://bit.ly/oktafianbp-portfolio",
       github: "https://github.com/oktafianbp",
       linkedin: "https://www.linkedin.com/in/oktafianbp/",
+    },
+    industrial_os_apps: {
+      scada_control_room: "https://oktafianbp.github.io/scada/",
+      plc_ladder_studio: "https://oktafianbp.github.io/plc-studio/",
+      digital_twin_25d: "https://oktafianbp.github.io/twin/",
+      design_system_sbom_foundry: "https://oktafianbp.github.io/design-system/",
+      api_playground: "https://oktafianbp.github.io/api-docs/",
     },
     verified_pdfs: {
       track_a_electrical_automation: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
@@ -42,6 +49,8 @@ export async function onRequestGet(context) {
       colo: cf.colo || "EDGE",
       health: `${url.origin}/api/health`,
       telemetry: `${url.origin}/api/edge-telemetry`,
+      remote_mcp_server: `${url.origin}/api/mcp`,
+      iec60947_motor_calc: `${url.origin}/api/calc-motor?kw=15&v=380`,
       jd_match: `${url.origin}/api/jd-match?preset=automation`,
       ask_agent: `${url.origin}/api/ask?q=motor`,
       vcard: `${url.origin}/api/vcard`,

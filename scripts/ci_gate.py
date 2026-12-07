@@ -7,7 +7,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CSS_PATHS = [ROOT / "styles" / "monograph.css", ROOT / "styles" / "v9_atelier.css"]
+CSS_PATHS = [ROOT / "styles" / "monograph.css", ROOT / "styles" / "v9_atelier.css", ROOT / "styles" / "v13_apps.css"]
 TOKENS_CSS_PATH = ROOT / "styles" / "tokens.css"
 TOKENS_JSON_PATH = ROOT / "data" / "tokens.json"
 SNAP_PATH = ROOT / "data" / "repos_snapshot.json"
@@ -87,18 +87,32 @@ REQUIRED_ROOT_FILES = [
     "data/i18n_id.json",
     "data/dossier_qa.json",
     "data/portfolio_content.json",
+    "data/sbom_summary.json",
     "data/vendor_sri.json",
     "data/ssot_manifest.json",
     "styles/tokens.css",
     "styles/monograph.css",
     "styles/v9_atelier.css",
+    "styles/v13_apps.css",
     "scripts/theme-boot.js",
     "scripts/main.js",
     "scripts/v9_kinetic.js",
     "scripts/v11_flagship.js",
     "scripts/v12_copilot.js",
+    "scripts/v13_os.js",
+    "scripts/app_scada.js",
+    "scripts/app_plc_studio.js",
+    "scripts/app_twin.js",
+    "scripts/app_design_system.js",
+    "scripts/app_api_docs.js",
+    "scripts/lab_workbench.js",
     "scripts/notfound.js",
     "scripts/simulators.js",
+    "scada/index.html",
+    "plc-studio/index.html",
+    "twin/index.html",
+    "design-system/index.html",
+    "api-docs/index.html",
     "scripts/vendor/uPlot.iife.min.js",
     "scripts/vendor/uPlot.min.css",
     "scripts/vendor/panzoom.min.js",
@@ -118,6 +132,8 @@ REQUIRED_ROOT_FILES = [
     "functions/api/badge.svg.js",
     "functions/api/card.svg.js",
     "functions/api/openapi.json.js",
+    "functions/api/mcp.js",
+    "functions/api/calc-motor.js",
     "functions/api/interview-ics.js",
     "functions/api/jd-match.js",
     "functions/api/ask.js",
@@ -172,8 +188,8 @@ def main() -> int:
         p for p in ROOT.rglob("*.html")
         if p.name != "404.html" and "vendor" not in p.parts and "wasm" not in p.parts
     )
-    if len(html_pages) < 15:
-        errors.append(f"Expected >= 15 MPA HTML pages, found {len(html_pages)}.")
+    if len(html_pages) < 20:
+        errors.append(f"Expected >= 20 MPA HTML pages, found {len(html_pages)}.")
 
     all_html_chunks: list[str] = []
     total_table_scrolls = 0
@@ -397,7 +413,7 @@ def main() -> int:
     print(
         f"CI GATE v9.0 PASS: {len(html_pages)} MPA HTML pages (+2 WASM), {total_ids} IDs, "
         f"{asset_count} assets (0 orphans, <=300KB), {total_table_scrolls} .table-scroll, "
-        f"15/15 JSON-LD, 9/9 Colab SVGs, SRI + resume.json + Edge Functions clean."
+        f"{len(html_pages)}/{len(html_pages)} JSON-LD, 9/9 Colab SVGs, SRI + resume.json + Edge Functions + MCP clean."
     )
     return 0
 

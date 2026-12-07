@@ -1,5 +1,5 @@
 /**
- * GET /api/edge-telemetry - Cached repository CI telemetry + Cloudflare edge colo metadata.
+ * GET /api/edge-telemetry - Cached repository CI telemetry, Cloudflare edge colo metadata & Geo-Smart Framing.
  * Optional ?repo=<slug> allowlisted strictly against static data/repos_snapshot.json.
  */
 function problem(status, title, detail, instance) {
@@ -19,6 +19,35 @@ function problem(status, title, detail, instance) {
       },
     }
   );
+}
+
+function buildGeoFraming(countryCode) {
+  const cc = String(countryCode || "XX").toUpperCase();
+  if (cc === "ID") {
+    return {
+      country: cc,
+      region_mode: "indonesia-national",
+      badge_en: "ID Visitor · Nationwide On-Site Relocation & EN/ID Briefing",
+      badge_id: "Pengunjung ID · Siap Relokasi Nasional & Briefing EN/ID",
+      highlight_track: "power",
+    };
+  }
+  if (["SG", "MY", "AU", "JP", "DE", "NL", "GB", "US"].includes(cc)) {
+    return {
+      country: cc,
+      region_mode: "global-mnc",
+      badge_en: `${cc} Visitor · IABEE Washington Accord + TOEFL 590 (Listening 63/68 C1)`,
+      badge_id: `Pengunjung ${cc} · Akreditasi IABEE Washington Accord + TOEFL 590 C1`,
+      highlight_track: "master",
+    };
+  }
+  return {
+    country: cc,
+    region_mode: "international-default",
+    badge_en: `Edge ${cc} · IABEE Washington Accord · Global & ID Relocation Ready`,
+    badge_id: `Edge ${cc} · Akreditasi IABEE Washington Accord · Siap Relokasi`,
+    highlight_track: "master",
+  };
 }
 
 export async function onRequestGet(context) {
@@ -42,6 +71,7 @@ export async function onRequestGet(context) {
     return new Response(
       JSON.stringify({
         origin: "cloudflare-pages",
+        version: "13.0.0",
         colo: cf.colo || "EDGE",
         tls: cf.tlsVersion || "TLSv1.3",
         http: cf.httpProtocol || "HTTP/2",
@@ -59,7 +89,7 @@ export async function onRequestGet(context) {
 
   const body = {
     origin: "cloudflare-pages",
-    version: "12.0.0",
+    version: "13.0.0",
     colo: cf.colo || "EDGE",
     country: cf.country || "XX",
     tls: cf.tlsVersion || "TLSv1.3",
@@ -68,7 +98,9 @@ export async function onRequestGet(context) {
     summary: snap.summary || { public_repos: repos.length, active_workflows: 11, workflows_passing: 11 },
     labs_count: 9,
     wasm_labs_count: 2,
-    edge_endpoints_count: 11,
+    apps_count: 5,
+    edge_endpoints_count: 13,
+    geo_framing: buildGeoFraming(cf.country || "XX"),
     repos,
   };
 
@@ -78,7 +110,7 @@ export async function onRequestGet(context) {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",
       "Cross-Origin-Resource-Policy": "cross-origin",
-      "Cache-Control": "public, max-age=900, stale-while-revalidate=3600",
+      "Cache-Control": "public, max-age=300, stale-while-revalidate=1800",
     },
   });
 }

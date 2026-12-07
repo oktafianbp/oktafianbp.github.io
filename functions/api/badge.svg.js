@@ -49,8 +49,12 @@ export async function onRequestGet(context) {
     accent = "#1D4ED8";
   } else if (metric === "edge") {
     label = "Edge APIs";
-    value = "11 Live · v12.0";
+    value = "13 Live · v13.0";
     accent = "#0B5D4E";
+  } else if (metric === "apps") {
+    label = "Industrial OS";
+    value = "5 Live Web Apps";
+    accent = "#1D4ED8";
   } else if (metric === "repos") {
     try {
       const snapRes = await context.env.ASSETS.fetch(new Request(new URL("/data/repos_snapshot.json", url.origin).toString()));

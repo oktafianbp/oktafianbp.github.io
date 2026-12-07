@@ -311,7 +311,12 @@
   }
 
   var COMMANDS = [
-    { label: "Ask Oktafian's Verified Dossier Agent [?] (EN / ID)", meta: "Agent", keys: "ask bot q&a chat dossier question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
+    { label: "Launch /scada/ ISA-101 Control Room & 7-State Alarms", meta: "App", keys: "scada isa-101 sbo alarm 20kv 15kw", run: function () { navTo("scada/"); } },
+    { label: "Launch /plc-studio/ S7-1200 Ladder + SCL & Modbus CRC", meta: "App", keys: "plc ladder scl modbus crc rs485 studio", run: function () { navTo("plc-studio/"); } },
+    { label: "Launch /twin/ 2.5D Isometric Engineering Digital Twins", meta: "App", keys: "twin isometric pdkb solar paddy naive bayes", run: function () { navTo("twin/"); } },
+    { label: "Launch /design-system/ Tokens, APCA Lc & 178-Pkg SBOM", meta: "App", keys: "design system tokens dtcg apca symbols sbom", run: function () { navTo("design-system/"); } },
+    { label: "Launch /api-docs/ OpenAPI 3.1 & Remote MCP Console", meta: "App", keys: "api docs openapi mcp remote server json-rpc", run: function () { navTo("api-docs/"); } },
+    { label: "Ask Oktafian's Verified Dossier Agent [?] (EN / ID)", meta: "Agent", keys: "ask bot q&a chat dossier grill panel question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
     { label: "Open Live Interview Screen-Share Deck [P] (6 Slides)", meta: "Deck", keys: "deck slides presentation interview zoom p", run: function () { var b = byId("deck-open-btn") || document.querySelector("[data-open-deck]"); if (b) b.click(); } },
     { label: "Open Structured HR Interview Scorecard (ATS Export)", meta: "HR", keys: "scorecard rubric hr evaluation ats checklist copy", run: function () { var b = document.querySelector("[data-open-scorecard]"); if (b) b.click(); } },
     { label: "Verify 7 External Proof Anchors (DOI, DSpace, ETS, SBOM)", meta: "Verify", keys: "verify ledger proof doi dspace toefl sbom authenticity", run: function () { var b = byId("verify-open-btn") || document.querySelector("[data-open-verify]"); if (b) b.click(); } },
