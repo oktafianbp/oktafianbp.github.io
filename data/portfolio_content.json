@@ -489,10 +489,10 @@
   "archive_index": [
     {
       "year": "2026",
-      "title": "Apply Studio Offline PWA & 21+ ATS JSON Radar",
+      "title": "Offline-First Vector PDF & W3C Design Token PWA (Open-Source Tool)",
       "discipline": "Full-Stack / DevSecOps",
-      "proof": "Client PDF/DOCX + OKLCH APCA 44/44 PASS + Lighthouse 100",
-      "case_url": "https://oktafianbp.github.io/cover-letter-studio/",
+      "proof": "Client-side pdf-lib + W3C DTCG OKLCH/APCA 44/44 PASS + Lighthouse 100",
+      "case_url": "labs/07-design-system-oklch-apca/",
       "lab_url": "labs/07-design-system-oklch-apca/",
       "repo_url": "https://github.com/oktafianbp/cover-letter-studio"
     },

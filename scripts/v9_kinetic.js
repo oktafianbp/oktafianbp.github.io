@@ -843,16 +843,18 @@
   };
 
   var JD_RULES = [
-    { kw: ["20 kv", "pdkb", "saidi", "saifi", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu"], tag: "20 kV PDKB & IEEE 1366", track: "power", proofId: "pln" },
+    { kw: ["20 kv", "pdkb", "saidi", "saifi", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu", "ieee 1366", "esg"], tag: "20 kV PDKB & IEEE 1366 Grid", track: "power", proofId: "pln" },
     { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "600 Wp Solar PV (87.6% CAPEX)", track: "power", proofId: "pln" },
     { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3"], tag: "15 kW IEC 60947 Motor Protection", track: "power", proofId: "motor" },
     { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & TwinCAT 3 PLC", track: "power", proofId: "plc" },
     { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA", track: "power", proofId: "motor" },
     { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "mqtt", "sparkplug", "4g", "lte", "tinyml", "naive bayes", "sensor", "firmware"], tag: "ESP32 Dual-Core FreeRTOS & Edge ML", track: "systems", proofId: "iiot" },
     { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Tests)", track: "systems", proofId: "cost" },
-    { kw: ["docker", "ci/cd", "gitlab", "github actions", "devsecops", "cloudflare", "python", "scipy", "wasm", "sbom", "cyclonedx"], tag: "CI/CD, Python Colab & Cloudflare Edge", track: "systems", proofId: "labs" },
-    { kw: ["owasp", "sha-256", "audit", "iso 37001", "rbac", "risk", "governance", "big 4", "compliance", "segregation", "purdue", "esg", "security"], tag: "OWASP Top 10:2025 & SHA-256 Audit", track: "risk", proofId: "cost" },
-    { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international"], tag: "IABEE Washington Accord · TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
+    { kw: ["docker", "ci/cd", "gitlab", "github actions", "devsecops", "cloudflare", "python", "scipy", "wasm"], tag: "CI/CD, Python Colab & Cloudflare Edge", track: "systems", proofId: "labs" },
+    { kw: ["purdue", "isa-95", "ot security", "ot cyber", "segmentation", "iec 62443"], tag: "Purdue ISA-95 OT-IT Segmentation", track: "risk", proofId: "motor" },
+    { kw: ["sha-256", "iso 37001", "audit", "segregation", "rbac", "governance", "big 4", "compliance", "risk"], tag: "ISO 37001 & SHA-256 Audit Chain", track: "risk", proofId: "cost" },
+    { kw: ["owasp", "sbom", "cyclonedx", "security", "zero-trust"], tag: "OWASP Top 10:2025 & CycloneDX SBOM", track: "risk", proofId: "labs" },
+    { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord · TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
   ];
 
   var JD_PROOFS = {
@@ -916,25 +918,25 @@
       badge: "TRACK A · POWER, PROTECTION & PLC/SCADA",
       cv: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
       cvLabel: "Open Track A CV (2p PDF)",
-      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I built and bench-validated a 15 kW 3-phase motor protection and Dual-Core FreeRTOS Web SCADA panel at PT INKA EDC, programmed Siemens S7-1200 and TwinCAT 3 PLC suites, and evaluated 347 PT PLN 20 kV live-line (PDKB) jobs preserving 18,143.197 kWh with zero K3 incidents. Live proofs and 9 Colab labs: https://oktafianbp.github.io/?track=power",
+      intro: "Candidate Fit Summary for Hiring Manager: Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord Electrical Engineering, ETS TOEFL ITP 590 Silver, Listening 63/68 C1). Bench-validated 15 kW 3-phase motor protection & Dual-Core FreeRTOS Web SCADA at PT INKA EDC, built 10 Siemens S7-1200 & TwinCAT 3 PLC modules, and evaluated 347 PT PLN 20 kV live-line (PDKB) jobs preserving 18,143.197 kWh with zero K3 incidents. Live portfolio & 9 Colab labs: https://oktafianbp.github.io/?track=power | Contact: ooktafian77@gmail.com",
     },
     systems: {
       badge: "TRACK B · IIOT, EMBEDDED & ENTERPRISE SOFTWARE",
       cv: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
       cvLabel: "Open Track B CV (2p PDF)",
-      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I co-architected a 6-division Laravel 11 / MySQL 8.0 manufacturing cost governance platform backed by 394 automated tests, SHA-256 audit chains, and -85% ETag caching, alongside Dual-Core ESP32 FreeRTOS Web SCADA (< 10 ms) and 4G LTE Edge ML telemetry (93.34% accuracy). Portfolio and 9 Colab labs: https://oktafianbp.github.io/?track=systems",
+      intro: "Candidate Fit Summary for Hiring Manager: Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord Electrical Engineering, ETS TOEFL ITP 590 Silver, Listening 63/68 C1). Co-architected a 6-division Laravel 11 / MySQL 8.0 manufacturing cost governance platform backed by 394 automated tests, SHA-256 audit chains, and -85% ETag caching, alongside Dual-Core ESP32 FreeRTOS Web SCADA (< 10 ms) and 4G LTE Edge ML telemetry (93.34% accuracy). Portfolio & 9 Colab labs: https://oktafianbp.github.io/?track=systems | Contact: ooktafian77@gmail.com",
     },
     risk: {
       badge: "MASTER HYBRID · OT CYBER, RISK & GOVERNANCE",
       cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
       cvLabel: "Open Master Hybrid CV (2p PDF)",
-      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1), bridging industrial OT protection (PT PLN 20 kV PDKB, PT INKA 15 kW SCADA, Purdue L0-L4 segmentation) with audited enterprise software (ISO 37001 Segregation of Duties, OWASP Top 10:2025, SHA-256 tamper-evident ledger, 394 automated tests, CycloneDX 1.6 SBOM). Live dossier: https://oktafianbp.github.io/?mode=hr",
+      intro: "Candidate Fit Summary for Hiring Manager: Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord Electrical Engineering, ETS TOEFL ITP 590 Silver, Listening 63/68 C1). Bridges industrial OT protection (PT PLN 20 kV PDKB, PT INKA 15 kW SCADA, Purdue ISA-95 segmentation) with audited enterprise software (ISO 37001 Segregation of Duties, OWASP Top 10:2025, SHA-256 tamper-evident ledger, 394 automated tests, CycloneDX 1.6 SBOM). Live dossier: https://oktafianbp.github.io/?mode=hr | Contact: ooktafian77@gmail.com",
     },
     hybrid: {
       badge: "MASTER HYBRID · OT-IT SYSTEMS ENGINEER",
       cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
       cvLabel: "Open Master Hybrid CV (2p PDF)",
-      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). My work spans 20 kV utility reliability at PT PLN (18,143.197 kWh saved), 15 kW motor protection Web SCADA at PT INKA EDC, Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio and 9 Colab labs: https://oktafianbp.github.io/",
+      intro: "Candidate Fit Summary for Hiring Manager: Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord Electrical Engineering, ETS TOEFL ITP 590 Silver, Listening 63/68 C1). Shipped 20 kV utility reliability at PT PLN (18,143.197 kWh saved), 15 kW motor protection Web SCADA at PT INKA EDC, Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio & 9 Colab labs: https://oktafianbp.github.io/ | Contact: ooktafian77@gmail.com",
     },
   };
 
@@ -1053,10 +1055,10 @@
     if (jdCopyIntroBtn) {
       jdCopyIntroBtn.addEventListener("click", function () {
         if (window.OBPCopyText) {
-          window.OBPCopyText(lastJdIntro, "Copied tailored 60-second executive intro.");
+          window.OBPCopyText(lastJdIntro, "Copied Hiring Manager brief to clipboard.");
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(lastJdIntro).then(function () {
-            toast("Copied tailored 60-second executive intro.");
+            toast("Copied Hiring Manager brief to clipboard.");
           }).catch(function () {});
         }
       });

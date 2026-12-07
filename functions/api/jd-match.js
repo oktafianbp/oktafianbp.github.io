@@ -13,16 +13,18 @@ const PRESETS = {
 };
 
 const RULES = [
-  { kw: ["20 kv", "pdkb", "saidi", "saifi", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu"], tag: "20 kV PDKB & IEEE 1366", track: "power", proofId: "pln" },
+  { kw: ["20 kv", "pdkb", "saidi", "saifi", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu", "ieee 1366", "esg"], tag: "20 kV PDKB & IEEE 1366 Grid", track: "power", proofId: "pln" },
   { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "600 Wp Solar PV (87.6% CAPEX)", track: "power", proofId: "pln" },
   { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3"], tag: "15 kW IEC 60947 Motor Protection", track: "power", proofId: "motor" },
   { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & TwinCAT 3 PLC", track: "power", proofId: "plc" },
   { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA", track: "power", proofId: "motor" },
   { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "mqtt", "sparkplug", "4g", "lte", "tinyml", "naive bayes", "sensor", "firmware"], tag: "ESP32 Dual-Core FreeRTOS & Edge ML", track: "systems", proofId: "iiot" },
   { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Tests)", track: "systems", proofId: "cost" },
-  { kw: ["docker", "ci/cd", "gitlab", "github actions", "devsecops", "cloudflare", "python", "scipy", "wasm", "sbom", "cyclonedx"], tag: "CI/CD, Python Colab & Cloudflare Edge", track: "systems", proofId: "labs" },
-  { kw: ["owasp", "sha-256", "audit", "iso 37001", "rbac", "risk", "governance", "big 4", "compliance", "segregation", "purdue", "esg", "security"], tag: "OWASP Top 10:2025 & SHA-256 Audit", track: "risk", proofId: "cost" },
-  { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international"], tag: "IABEE Washington Accord & TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
+  { kw: ["docker", "ci/cd", "gitlab", "github actions", "devsecops", "cloudflare", "python", "scipy", "wasm"], tag: "CI/CD, Python Colab & Cloudflare Edge", track: "systems", proofId: "labs" },
+  { kw: ["purdue", "isa-95", "ot security", "ot cyber", "segmentation", "iec 62443"], tag: "Purdue ISA-95 OT-IT Segmentation", track: "risk", proofId: "motor" },
+  { kw: ["sha-256", "iso 37001", "audit", "segregation", "rbac", "governance", "big 4", "compliance", "risk"], tag: "ISO 37001 & SHA-256 Audit Chain", track: "risk", proofId: "cost" },
+  { kw: ["owasp", "sbom", "cyclonedx", "security", "zero-trust"], tag: "OWASP Top 10:2025 & CycloneDX SBOM", track: "risk", proofId: "labs" },
+  { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord & TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
 ];
 
 const PROOFS = {
