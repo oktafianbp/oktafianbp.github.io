@@ -4,7 +4,7 @@
   "intents": [
     {
       "id": "ct_300_5a_inrush",
-      "keywords": ["ct", "300/5", "50/5", "inrush", "dol", "saturation", "saturasi", "arus", "start", "180", "25.64", "29.49", "debounce", "7.0"],
+      "keywords": ["ct", "300/5", "50/5", "inrush", "dol", "saturation", "saturasi", "arus", "start", "180", "25.64", "29.49", "debounce", "7.0", "motor", "15 kw", "protection", "proteksi", "380", "metsect5ma030", "compressor", "kompresor"],
       "q_en": "Why use 300/5 A CTs instead of 50/5 A on a 15 kW motor?",
       "q_id": "Mengapa memakai CT 300/5 A bukan 50/5 A pada motor 15 kW?",
       "a_en": "A 15 kW (380 VAC) compressor draws I_nom = 25.64 A steady state, but Direct-On-Line (DOL) startup pulls 6x-7x inrush (~180 A). A 50/5 A CT saturates magnetically during startup, distorting RMS sensing. Using 300/5 A Class 0.5 CTs (METSECT5MA030) keeps flux linear through startup while maintaining accurate metering, paired with a 7.0 s startup debounce before sustained trip at >= 29.49 A (115% I_nom).",
@@ -17,7 +17,7 @@
     },
     {
       "id": "dual_core_emc",
-      "keywords": ["esp32", "dual core", "dual-core", "freertos", "emc", "optocoupler", "el817", "modbus", "rs485", "stall", "wifi", "emi", "pt100", "max31865", "fuji"],
+      "keywords": ["esp32", "dual core", "dual-core", "freertos", "emc", "optocoupler", "el817", "modbus", "rs485", "stall", "wifi", "emi", "pt100", "max31865", "fuji", "scada", "pm2230", "schneider", "mqtt", "thingsboard", "panel"],
       "q_en": "How was Web SCADA latency kept < 10 ms without blocking protection?",
       "q_id": "Bagaimana menjaga Web SCADA < 10 ms tanpa mengganggu proteksi?",
       "a_en": "Single-loop Wi-Fi/HTTP stalls delayed Modbus polling by 200-800 ms. Oktafian pinned deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU (9600 8E1) + SPI MAX31865 PT100 protection and NVS flash fault latching strictly to ESP32 Core 1, isolating < 10 ms WebSocket HMI and ThingsBoard MQTT to Core 0, plus left/right 220 VAC vs 3.3 V/5 V duct separation and 5 kV EL817 optocouplers driving a 50 A Fuji SC-N2 contactor (+35% AC-3 margin).",
