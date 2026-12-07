@@ -2908,9 +2908,315 @@ dialog[open] {
   }
 }
 
+/* v12.0 Recruiter 10s Executive Fast-Track Compression (>60% vertical height reduction) */
+html[data-visitor-mode="hr"] #purdue-section,
+html[data-visitor-mode="hr"] #fundamentals,
+html[data-visitor-mode="hr"] #skills-matrix,
+html[data-visitor-mode="hr"] #simulators,
+html[data-visitor-mode="hr"] #labs-showcase,
+html[data-visitor-mode="hr"] #telemetry,
+html[data-visitor-mode="hr"] #about,
+html[data-visitor-mode="hr"] #all-projects {
+  display: none !important;
+}
+
+.recruiter-brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Paint/layout isolation for heavy off-screen sections */
+#skills-matrix,
+#simulators,
+#labs-showcase,
+#telemetry,
+#about {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+.purdue-h2 {
+  margin: 4px 0 6px;
+  font-size: clamp(1.15rem, 0.95rem + 0.65vw, 1.48rem);
+}
+
+/* Company Personalized Banner (?role=&company=) */
+.company-brief-banner {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #ECF6F2;
+  color: #064E3B;
+  border: 1px solid #0B5D4E;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-theme="dark"] .company-brief-banner {
+  background: #14332D;
+  color: #5EEAD4;
+  border-color: #34D399;
+}
+
+.company-brief-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.personalize-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.personalize-row .ask-input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+/* Ask Agent Guided Follow-Up Chips */
+.ask-followups {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ask-followup-lbl {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.ask-followup-btn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #1D4ED8;
+  background: #EEF4FF;
+  color: #1E3A8A;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.ask-followup-btn:hover {
+  background: #1E3A8A;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .ask-followup-btn {
+  background: #16243E;
+  border-color: #60A5FA;
+  color: #93C5FD;
+}
+
+/* Interactive Field Fault-Diagnosis Drill */
+.troubleshoot-drill {
+  margin-block: 18px 22px;
+  padding: clamp(16px, 2.2vw, 22px);
+  border-radius: 12px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 14px;
+}
+
+[data-theme="dark"] .troubleshoot-drill {
+  background: #141A21;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.drill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.drill-card {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+[data-theme="dark"] .drill-card {
+  background: #11161C;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.drill-card h4 {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.drill-options {
+  display: grid;
+  gap: 6px;
+}
+
+.drill-opt-btn {
+  text-align: left;
+  padding: 8px 10px;
+  min-height: 40px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .drill-opt-btn {
+  background: #18212A;
+  color: #F3F5F7;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.drill-opt-btn.is-correct,
+.drill-verdict.is-pass {
+  background: #ECF6F2;
+  color: #064E3B;
+  border-color: #0B5D4E;
+}
+
+.drill-opt-btn.is-wrong,
+.drill-verdict.is-hint {
+  background: #FDF2F4;
+  color: #881337;
+  border-color: #BE123C;
+}
+
+[data-theme="dark"] .drill-opt-btn.is-correct,
+[data-theme="dark"] .drill-verdict.is-pass {
+  background: #14332D;
+  color: #5EEAD4;
+  border-color: #34D399;
+}
+
+[data-theme="dark"] .drill-opt-btn.is-wrong,
+[data-theme="dark"] .drill-verdict.is-hint {
+  background: #2C1219;
+  color: #FDA4AF;
+  border-color: #FB7185;
+}
+
+.drill-verdict {
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* Scorecard Dialog */
+.scorecard-dialog {
+  max-width: 700px;
+  width: min(94vw, 700px);
+}
+
+.scorecard-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-block: 10px 12px;
+}
+
+.scorecard-list {
+  display: grid;
+  gap: 8px;
+}
+
+.scorecard-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .scorecard-item {
+  background: #141A21;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.scorecard-item input {
+  margin-top: 3px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Live Edge Self-Test Console Output */
+.edge-selftest-out {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #11161C;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  color: #F3F5F7;
+}
+
+.selftest-summary {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #34D399;
+  margin-bottom: 8px;
+}
+
+.selftest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 5px 12px;
+}
+
+.selftest-row {
+  font-size: 0.72rem;
+  color: #CBD5E1;
+}
+
+.selftest-row.is-err {
+  color: #FDA4AF;
+}
+
+.lab-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+}
+
 @media print {
+  #skills-matrix,
+  #simulators,
+  #labs-showcase,
+  #telemetry,
+  #about {
+    content-visibility: visible !important;
+  }
   .status-telemetry-bar,
   .visitor-mode-row,
+  .company-brief-banner,
   .hero-bus-wrap,
   .hero-lens-row,
   .hero-actions,
@@ -2920,6 +3226,7 @@ dialog[open] {
   .val-tab-group,
   .jd-custom-drawer,
   .compare-lab,
+  .troubleshoot-drill,
   .hr-table-details,
   .bench-colab-bar,
   .ai-verify-bar,

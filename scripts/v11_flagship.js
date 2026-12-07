@@ -47,7 +47,7 @@
     return /\b(apa|apakah|bagaimana|mengapa|kenapa|berapa|dimana|di mana|kapan|siapa|yang|untuk|dengan|dan|atau|skripsi|kelistrikan|perusahaan|siap|bisa|tidak|punya)\b/i.test(q || "");
   }
 
-  function appendAskMessage(role, badgeText, bodyText, citations) {
+  function appendAskMessage(role, badgeText, bodyText, citations, followups) {
     if (!askThread) return;
     var item = document.createElement("article");
     item.className = "ask-msg ask-msg-" + role;
@@ -78,6 +78,23 @@
         row.appendChild(a);
       });
       item.appendChild(row);
+    }
+    if (followups && followups.length) {
+      var fwrap = document.createElement("div");
+      fwrap.className = "ask-followups";
+      var flbl = document.createElement("span");
+      flbl.className = "ask-followup-lbl mono";
+      flbl.textContent = "Next question:";
+      fwrap.appendChild(flbl);
+      followups.forEach(function (fq) {
+        var fb = document.createElement("button");
+        fb.type = "button";
+        fb.className = "ask-followup-btn";
+        fb.textContent = fq.label + " ->";
+        fb.addEventListener("click", function () { runAskQuery(fq.query); });
+        fwrap.appendChild(fb);
+      });
+      item.appendChild(fwrap);
     }
     askThread.appendChild(item);
     askThread.scrollTop = askThread.scrollHeight;
@@ -133,12 +150,23 @@
         return;
       }
 
-      var ans = isId ? best.a_id : best.a_en;
+      var useId = isId || document.documentElement.lang === "id";
+      var ans = useId ? best.a_id : best.a_en;
+      var byIdMap = {};
+      intents.forEach(function (x) { byIdMap[x.id] = x; });
+      var fups = (best.followups || []).map(function (fid) {
+        var target = byIdMap[fid];
+        if (!target) return null;
+        var qTxt = useId ? target.q_id : target.q_en;
+        var shortTxt = qTxt.length > 52 ? qTxt.slice(0, 49) + "..." : qTxt;
+        return { label: shortTxt, query: qTxt };
+      }).filter(Boolean).slice(0, 3);
       appendAskMessage(
         "agent",
         "GROUNDED · 0% HALLUCINATION · " + ms + " ms",
         ans,
-        best.citations || []
+        best.citations || [],
+        fups
       );
       trace("ASK_MATCH", "intent=" + best.id + " score=" + bestScore);
     });
@@ -167,6 +195,7 @@
 
   Array.prototype.slice.call(document.querySelectorAll("[data-open-ask], #ask-dossier-btn, #mobile-ask-trigger")).forEach(function (btn) {
     btn.addEventListener("click", function () {
+      if (btn.hasAttribute("data-ask-q")) return;
       var drawer = byId("mobile-drawer");
       if (drawer && !drawer.hidden) {
         var mbtn = byId("mobile-nav-btn");

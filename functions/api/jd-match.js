@@ -144,7 +144,7 @@ function evaluate(rawText, origin) {
 
   const meta = TRACKS[win];
   return {
-    version: "11.0.0",
+    version: "12.0.0",
     candidate: "Oktafian Bayu Prakosa, S.T.",
     deterministic: true,
     fit_verdict: matched.length >= 4 ? "STRONG_FIT" : (matched.length >= 1 ? "DIRECT_FIT" : "BASELINE"),

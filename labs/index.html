@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  <link rel="stylesheet" href="../styles/fonts.css?v=11.0.0">
+  <link rel="stylesheet" href="../styles/fonts.css?v=12.0.0">
 
   <meta property="og:title" content="Verified Colab Pro Simulation Reports (9 Labs) | Oktafian Bayu Prakosa, S.T.">
   <meta property="og:description" content="9 static zero-login interactive engineering reports (+ 2 live Pyodide WASM notebooks) verified across pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, HC-SR04/UART, and APCA contrast.">
@@ -34,11 +34,11 @@
   <meta name="twitter:description" content="9 static zero-login interactive engineering reports (+ 2 live Pyodide WASM notebooks) verified across pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, HC-SR04/UART, and APCA contrast.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../scripts/theme-boot.js?v=11.0.0"></script>
-  <link rel="stylesheet" href="../styles/tokens.css?v=11.0.0">
+  <script src="../scripts/theme-boot.js?v=12.0.0"></script>
+  <link rel="stylesheet" href="../styles/tokens.css?v=12.0.0">
   
-  <link rel="stylesheet" href="../styles/monograph.css?v=11.0.0">
-  <link rel="stylesheet" href="../styles/v9_atelier.css?v=11.0.0">
+  <link rel="stylesheet" href="../styles/monograph.css?v=12.0.0">
+  <link rel="stylesheet" href="../styles/v9_atelier.css?v=12.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Verified Engineering Simulation Reports (9 Public Labs + 2 WASM)", "url": "https://oktafianbp.github.io/labs/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T."}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}]}]}</script>
 
@@ -52,11 +52,12 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 11.0 · STATIC</span>
+        <span id="status-edge-origin">REV 12.0 · STATIC</span>
       </div>
       <div class="status-telemetry-right">
         <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
         <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
+        <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" title="Open Live HR Interview Scorecard">SCORECARD</button>
         <button type="button" class="status-mini-btn" id="grid-toggle-btn" aria-pressed="false" title="Toggle CAD 12-column blueprint grid (key G)">GRID [G]</button>
         <button type="button" class="status-mini-btn" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" title="Toggle read-only SCADA event trace (key S)">TRACE [S]</button>
       <a class="status-mini-btn" href="../resume.json">resume.json</a>
@@ -418,7 +419,7 @@
       <div class="footer-left">
         <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
         <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
-        <div class="footer-standards mono">REV 10.0 · Atelier Automaton Ultimate · ISO 24495-1 · BIPM SI · PUIL 2020 · W3C DTCG 2025.10 · WCAG 2.2 AA / APCA · Press [G] Grid / [S] Trace</div>
+        <div class="footer-standards mono">REV 12.0 · Autonomous Systems Dossier · OpenAPI 3.1 · A2A · ISO 24495-1 · BIPM SI · PUIL 2020 · WCAG 2.2 AA / APCA · Press [G] Grid / [S] Trace / [?] Ask / [P] Deck</div>
       </div>
       <div class="footer-links">
         <a href="../labs/">Labs (9)</a> ·
@@ -568,11 +569,11 @@
     <div class="modal-bar">
       <div>
         <span class="ask-badge mono">GROUNDED DOSSIER AGENT · 0% HALLUCINATION · EN / ID</span>
-        <h2 id="ask-heading">Ask Oktafian's Verified Dossier</h2>
+        <h2 id="ask-heading" data-i18n="ask.heading">Ask Oktafian's Verified Dossier</h2>
       </div>
-      <button type="button" class="hdr-btn" id="ask-close">Close (Esc)</button>
+      <button type="button" class="hdr-btn" id="ask-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
-    <p class="item-org">Ask any HR, electrical, PLC/SCADA, or software engineering question below (English or Bahasa Indonesia). Every answer is grounded strictly in CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records with direct citation links.</p>
+    <p class="item-org" data-i18n="ask.sub">Ask any HR, electrical, PLC/SCADA, or software engineering question below (English or Bahasa Indonesia). Every answer is grounded strictly in CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records with direct citation links.</p>
     <div id="ask-quick-chips" class="ask-chips" role="group" aria-label="Popular hiring and technical questions">
       <button type="button" class="ask-chip-btn" data-ask-q="Why use 300/5 A CTs instead of 50/5 A on a 15 kW motor?">Why 300/5 A CT vs 50/5 A?</button>
       <button type="button" class="ask-chip-btn" data-ask-q="What were the verified PT PLN 20 kV PDKB results?">PT PLN 20 kV PDKB impact?</button>
@@ -587,7 +588,7 @@
     <form id="ask-form" class="ask-form" action="javascript:void(0)">
       <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
       <input id="ask-input" class="ask-input" type="text" maxlength="320" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
-      <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn">Ask Agent</button>
+      <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask Agent</button>
     </form>
   </dialog>
 
@@ -595,7 +596,7 @@
     <div class="deck-bar">
       <div class="deck-title-wrap">
         <span class="ask-badge mono">INTERVIEW SCREEN-SHARE DECK · KEY [P]</span>
-        <h2 id="deck-heading">Oktafian Bayu Prakosa, S.T. · Executive Walkthrough</h2>
+        <h2 id="deck-heading" data-i18n="deck.heading">Oktafian Bayu Prakosa, S.T. · Executive Walkthrough</h2>
       </div>
       <div class="deck-controls">
         <span id="deck-counter" class="mono">1 / 6</span>
@@ -612,7 +613,7 @@
     <div class="modal-bar">
       <div>
         <span class="ask-badge mono">THIRD-PARTY &amp; CRYPTOGRAPHIC AUTHENTICITY LEDGER</span>
-        <h2 id="verify-heading">Verify External Evidence Anchors (7 Proofs)</h2>
+        <h2 id="verify-heading" data-i18n="verify.heading">Verify External Evidence Anchors (7 Proofs)</h2>
       </div>
       <button type="button" class="hdr-btn" id="verify-close-btn">Close (Esc)</button>
     </div>
@@ -643,18 +644,47 @@
         <a class="btn btn-outline btn-sm" href="../index.html#telemetry">Inspect CI Table -&gt;</a>
       </div>
       <div class="verify-row">
-        <div><strong>07 · Dual-Origin Edge Telemetry &amp; Machine-Readable Dossier</strong><span>Live GitHub Pages + Cloudflare Pages D1/Turnstile + 9 Edge APIs + JSON Resume v1.0</span></div>
+        <div><strong>07 · Dual-Origin Edge Telemetry &amp; Machine-Readable Dossier</strong><span>Live GitHub Pages + Cloudflare Pages D1/Turnstile + 11 Edge APIs + OpenAPI 3.1 + A2A Agent Card + JSON Resume v1.0</span></div>
         <a class="btn btn-outline btn-sm" href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">Inspect API -&gt;</a>
       </div>
+    </div>
+  </dialog>
+
+  <dialog id="scorecard-dialog" class="modal-dialog scorecard-dialog" aria-labelledby="scorecard-heading">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">STRUCTURED HIRING RUBRIC · ATS &amp; PANEL EXPORT</span>
+        <h2 id="scorecard-heading" data-i18n="scorecard.heading">Live HR &amp; Engineering Evaluation Scorecard</h2>
+      </div>
+      <button type="button" class="hdr-btn" id="scorecard-close-btn">Close (Esc)</button>
+    </div>
+    <p class="item-org" data-i18n="scorecard.sub">Check verified competencies during screening or interviews and copy a clean evaluation packet formatted for ATS notes, Slack, or hiring panels (stored locally in sessionStorage only).</p>
+    <div class="scorecard-summary-bar">
+      <span id="scorecard-score-pill" class="matcher-verdict-pill mono">6 / 6 VERIFIED</span>
+      <button type="button" class="btn btn-primary btn-sm" id="scorecard-copy-btn" data-i18n="scorecard.copy">Copy ATS Evaluation Packet</button>
+      <button type="button" class="hdr-btn" id="scorecard-reset-btn">Reset All</button>
+    </div>
+    <div id="scorecard-list" class="scorecard-list">
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="20 kV Power &amp; PDKB Reliability (PT PLN UP3 Surakarta, 347 jobs, 18,143.2 kWh preserved, 0 K3 incidents)" checked><span><strong>Power &amp; 20 kV Protection:</strong> 347 PDKB jobs, &gt;55% SAIDI cut, 18,143.2 kWh saved, 0 K3 (<a href="../projects/pln-20kv-pdkb-solar/">Case Study</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="15 kW Motor Protection, Schneider PM2230 RS-485 &amp; Siemens S7-1200 PLC (PT INKA EDC, 0 overlaps, NC E-Stop)" checked><span><strong>PLC / SCADA &amp; Safety Interlocks:</strong> 15 kW 300/5 A CT + Dual-Core FreeRTOS &lt; 10 ms + S7-1200 (<a href="../projects/motor-scada/">Motor SCADA</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="Audited Full-Stack Software &amp; Security (Laravel 11 / PHP 8.3, 394 tests, ISO 37001 SoD, SHA-256 chain, -85% ETag)" checked><span><strong>Tested Software &amp; SHA-256 Audit:</strong> 394 tests (&gt;6,255 assertions), 0 CVEs, 11/11 SHA-pinned CI (<a href="../projects/enterprise-cost-governance/">Governance</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="Academic &amp; English Readiness (B.Eng. UII IABEE Washington Accord, GPA 3.20/4.00, ETS TOEFL ITP 590 Listening C1)" checked><span><strong>IABEE Accreditation &amp; TOEFL 590:</strong> Full Signatory Washington Accord + Listening 63/68 CEFR C1 (<a href="../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">TOEFL PDF</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="First-Principles Troubleshooting &amp; Responsible AI Discipline (9 Colab Pro + 2 WASM, JUPAMU 2026 DOI)" checked><span><strong>First-Principles Rigor (No Vibe-Coding):</strong> JUPAMU DOI 10.66031 + UII DSpace Thesis 93.34% + 9 Colab (<a href="../labs/">All 9 Labs</a>)</span></label>
+      <label class="scorecard-item"><input type="checkbox" class="sc-check" value="Immediate Onboarding, Shift Work &amp; Global Relocation Readiness (Madiun base, 0 PEPARNAS outage standby)" checked><span><strong>Immediate Availability &amp; Relocation:</strong> Shift-ready, nationwide Indonesia &amp; global/remote deployment (<a href="../#about">Timeline</a>)</span></label>
+    </div>
+    <div class="contact-field" style="margin-top:10px;">
+      <label for="scorecard-notes">Interviewer Notes (Included in Copied ATS Packet):</label>
+      <textarea id="scorecard-notes" rows="2" maxlength="600" placeholder="Optional panel notes (e.g. Strong CT saturation defense &amp; NC safety interlock explanation)..."></textarea>
     </div>
   </dialog>
 
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=11.0.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=11.0.0" defer></script>
-  <script src="../scripts/v11_flagship.js?v=11.0.0" defer></script>
+  <script src="../scripts/main.js?v=12.0.0" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=12.0.0" defer></script>
+  <script src="../scripts/v11_flagship.js?v=12.0.0" defer></script>
+  <script src="../scripts/v12_copilot.js?v=12.0.0" defer></script>
   
 </body>
 </html>

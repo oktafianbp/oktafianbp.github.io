@@ -49,7 +49,7 @@ export async function onRequestGet(context) {
     accent = "#1D4ED8";
   } else if (metric === "edge") {
     label = "Edge APIs";
-    value = "9 Live · v11.0";
+    value = "11 Live · v12.0";
     accent = "#0B5D4E";
   } else if (metric === "repos") {
     try {

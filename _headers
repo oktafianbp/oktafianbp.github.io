@@ -12,11 +12,11 @@
 
 /
   Speculation-Rules: "/speculation.json"
-  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=11.0.0>; rel=preload; as=style, </styles/monograph.css?v=11.0.0>; rel=preload; as=style
+  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=12.0.0>; rel=preload; as=style, </styles/monograph.css?v=12.0.0>; rel=preload; as=style, </styles/v9_atelier.css?v=12.0.0>; rel=preload; as=style
 
 /index.html
   Speculation-Rules: "/speculation.json"
-  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=11.0.0>; rel=preload; as=style, </styles/monograph.css?v=11.0.0>; rel=preload; as=style
+  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=12.0.0>; rel=preload; as=style, </styles/monograph.css?v=12.0.0>; rel=preload; as=style, </styles/v9_atelier.css?v=12.0.0>; rel=preload; as=style
 
 /projects/*
   Speculation-Rules: "/speculation.json"
@@ -29,6 +29,12 @@
 
 /labs/06-plc-s7-1200-scan-interlock/wasm/*
   Content-Security-Policy: default-src 'self' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://pypi.org https://files.pythonhosted.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';
+
+/.well-known/agent-card.json
+  Content-Type: application/json; charset=utf-8
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
 
 /speculation.json
   Content-Type: application/speculationrules+json; charset=utf-8

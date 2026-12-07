@@ -5,7 +5,7 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "11.0.0",
+    version: "12.0.0",
     candidate: {
       name: "Oktafian Bayu Prakosa, S.T.",
       title: "OT-IT Systems Engineer (Electrical Power, PLC/SCADA & Enterprise Software)",
@@ -47,6 +47,9 @@ export async function onRequestGet(context) {
       vcard: `${url.origin}/api/vcard`,
       interview_ics: `${url.origin}/api/interview-ics?track=power`,
       badge_svg: `${url.origin}/api/badge.svg?metric=ci`,
+      proof_card_svg: `${url.origin}/api/card.svg?track=master`,
+      openapi_spec: `${url.origin}/api/openapi.json`,
+      a2a_agent_card: "https://oktafianbp.github.io/.well-known/agent-card.json",
       contact: `${url.origin}/api/contact`,
     },
   };

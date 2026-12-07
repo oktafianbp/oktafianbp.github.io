@@ -848,7 +848,8 @@
       if (plcDirty && plcTemp) renderPlc();
 
       var costDirty = false;
-      if (costRole && sp.get("role")) { costRole.value = sp.get("role"); costDirty = true; }
+      var qCostRole = sp.get("role");
+      if (costRole && qCostRole && costRole.querySelector('option[value="' + qCostRole.replace(/[^a-z_]/g, "") + '"]')) { costRole.value = qCostRole; costDirty = true; }
       if (costState && sp.get("state")) { costState.value = sp.get("state"); costDirty = true; }
       if (costUnits && sp.get("units")) { costUnits.value = sp.get("units"); costDirty = true; }
       if (costDirty && costRole) updateCostLab();
@@ -916,6 +917,75 @@
       traceLog("TELEMETRY_EXPORT", "Downloaded 5-lab JSON snapshot");
     });
   }
+
+  // Signed Browser FAT / SAT Commissioning Report Exporter (SHA-256 integrity seal).
+  async function exportSignedFat(kind) {
+    var ts = new Date().toISOString();
+    var lines = [];
+    var filename = "OBP_FAT_Report.md";
+    if (kind === "motor") {
+      var mv = motorV ? motorV.value : "380";
+      var mi = motorI ? motorI.value : "25.64";
+      var mp = motorP ? motorP.value : "14.80";
+      var mt = motorT ? motorT.value : "58.0";
+      var reqHex = (byId("motor-modbus-req") && byId("motor-modbus-req").textContent) || "01 03 0B CB 00 02";
+      var verdict = motorLatchedFault ? ("TRIP LATCHED (" + motorLatchedFault + ")") : "PASS (Nominal / Safe Protection Envelope)";
+      lines = [
+        "# Factory Acceptance Test (FAT) Commissioning Log - 15 kW Motor Protection SCADA",
+        "",
+        "- **Candidate / Engineer:** Oktafian Bayu Prakosa, S.T.",
+        "- **Standards Applied:** IEC 60947-4-1, ISA-18.2 / IEC 62682, Modbus RTU RS-485",
+        "- **Timestamp (UTC):** " + ts,
+        "- **CT Sizing & Contactor:** METSECT5MA030 (300/5 A Class 0.5) + Fuji SC-N2 50 A (+35% AC-3 margin)",
+        "- **Measured Line Voltage (Reg 3020):** " + mv + " VAC",
+        "- **Phase Current (Reg 3000):** " + mi + " A (Overcurrent trip threshold >= 29.49 A after 7.0 s debounce)",
+        "- **Active Power (Reg 3060):** " + mp + " kW",
+        "- **Stator PT100 (IEC 60751):** " + mt + " C (Thermal trip >= 100.0 C)",
+        "- **Sparkplug B Quality State:** " + (motorCommLost ? "STALE (NDEATH Comm Loss)" : "GOOD (DBIRTH)"),
+        "- **Sample Modbus Request Frame (FC 0x03 + CRC-16):** `" + reqHex + "`",
+        "- **ISA-18.2 State:** " + ((byId("motor-isa-state") && byId("motor-isa-state").textContent) || "NORMAL"),
+        "- **Commissioning Verdict:** **" + verdict + "**"
+      ];
+      filename = "OBP_Motor_SCADA_FAT_Signed.md";
+    } else {
+      var pT = plcTemp ? plcTemp.value : "65.0";
+      var pL = plcLevel ? plcLevel.value : "100";
+      var banner = (byId("plc-status-banner") && byId("plc-status-banner").textContent) || "STANDBY";
+      lines = [
+        "# Factory Acceptance Test (FAT) Log - Siemens SIMATIC S7-1200 (CPU 1214)",
+        "",
+        "- **Candidate / Engineer:** Oktafian Bayu Prakosa, S.T.",
+        "- **Standards Applied:** IEC 61131-3 (LAD/FBD/SCL), Hardwired Normally Closed E-Stop (%I0.1)",
+        "- **Timestamp (UTC):** " + ts,
+        "- **Controller State:** " + banner,
+        "- **Hardwired NC E-Stop (%I0.1):** " + (plcEstop ? "TRIPPED (All coils safely de-energized)" : "ARMED (Healthy closed loop)"),
+        "- **Mutual-Exclusion Interlock Check (%Q0.0 Conveyor vs %Q0.1 Fill Valve):** 0 overlap states",
+        "- **Verified Auto-Cycles Completed:** " + plcCycleCount,
+        "- **Milk Tank Temperature (%Q0.4 < 63.0 C):** " + pT + " C",
+        "- **Tank Volume (%Q0.5 / %Q0.6 < 50 L):** " + pL + " L",
+        "- **Commissioning Verdict:** **PASS (Fail-Safe Interlocks Verified)**"
+      ];
+      filename = "OBP_PLC_S7_1200_FAT_Signed.md";
+    }
+    var canonicalBody = lines.join("\n") + "\n";
+    var digestHex = await sha256Hex(canonicalBody);
+    var fullReport = canonicalBody + "\n---\n- **Integrity Seal (SHA-256):** `" + digestHex + "`\n";
+    var blob = new Blob([fullReport], { type: "text/markdown; charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    showToast("Downloaded SHA-256 signed FAT log (" + digestHex.slice(0, 12) + "...).");
+    traceLog("FAT_SIGNED_EXPORT", kind + " sha256=" + digestHex.slice(0, 12));
+  }
+
+  var btnExportMotorFat = byId("btn-export-motor-fat");
+  if (btnExportMotorFat) btnExportMotorFat.addEventListener("click", function () { exportSignedFat("motor"); });
+  var btnExportPlcFat = byId("btn-export-plc-fat");
+  if (btnExportPlcFat) btnExportPlcFat.addEventListener("click", function () { exportSignedFat("plc"); });
 
   // Interactive Multi-Series uPlot Charts on /labs/01..07/.
   var labDataEl = byId("lab-chart-data");

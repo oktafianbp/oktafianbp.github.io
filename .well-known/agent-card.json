@@ -1,0 +1,49 @@
+{
+  "schema_version": "a2a/1.0",
+  "name": "Oktafian Bayu Prakosa Verified Engineering Dossier Agent",
+  "description": "Deterministic, zero-hallucination OT-IT & Power Engineering candidate dossier with grounded EN/ID Q&A, JD role matching, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS verification anchors.",
+  "url": "https://oktafianbp.github.io/",
+  "edge_mirror_url": "https://oktafianbp-portfolio.pages.dev/",
+  "version": "12.0.0",
+  "provider": {
+    "organization": "Oktafian Bayu Prakosa, S.T.",
+    "url": "https://github.com/oktafianbp",
+    "email": "ooktafian77@gmail.com"
+  },
+  "documentationUrl": "https://oktafianbp.github.io/llms-full.txt",
+  "openapiUrl": "https://oktafianbp-portfolio.pages.dev/api/openapi.json",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "zeroHallucinationGuardrail": true,
+    "bilingual": ["en", "id"]
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json", "text/vcard", "text/calendar", "image/svg+xml"],
+  "skills": [
+    {
+      "id": "grounded-dossier-qa",
+      "name": "Grounded Dossier Q&A",
+      "description": "Answers technical, PT PLN 20 kV PDKB, PT INKA 15 kW Motor SCADA, Siemens S7-1200, Laravel 394-test governance, UII thesis, and HR readiness questions strictly from verified records.",
+      "endpoint": "https://oktafianbp-portfolio.pages.dev/api/ask"
+    },
+    {
+      "id": "jd-role-matcher",
+      "name": "Deterministic Job Description Matcher",
+      "description": "Scores any English or Indonesian job description against verified competencies, returning recommended CV track, proof links, and portfolio lens.",
+      "endpoint": "https://oktafianbp-portfolio.pages.dev/api/jd-match"
+    },
+    {
+      "id": "machine-readable-resume",
+      "name": "JSON Resume & Dossier Snapshot",
+      "description": "Exports canonical JSON Resume v1.0, track variants, and SHA-verified third-party anchors.",
+      "endpoint": "https://oktafianbp-portfolio.pages.dev/api/dossier"
+    },
+    {
+      "id": "recruiter-artifacts",
+      "name": "vCard & iCalendar Export",
+      "description": "Generates privacy-safe RFC 6350 .vcf contact cards and RFC 5545 .ics interview invites.",
+      "endpoint": "https://oktafianbp-portfolio.pages.dev/api/vcard"
+    }
+  ]
+}

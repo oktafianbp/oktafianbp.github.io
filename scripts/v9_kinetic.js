@@ -167,7 +167,7 @@
     } else if (host === "oktafianbp.github.io") {
       edgeLabel.textContent = "ORIGIN: GITHUB PAGES · STATIC";
     } else {
-      edgeLabel.textContent = "ORIGIN: LOCAL PREVIEW · v9.0";
+      edgeLabel.textContent = "ORIGIN: LOCAL PREVIEW · v12.0";
     }
   }
 

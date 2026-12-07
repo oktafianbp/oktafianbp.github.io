@@ -59,7 +59,7 @@ export async function onRequestGet(context) {
 
   const body = {
     origin: "cloudflare-pages",
-    version: "11.0.0",
+    version: "12.0.0",
     colo: cf.colo || "EDGE",
     country: cf.country || "XX",
     tls: cf.tlsVersion || "TLSv1.3",
@@ -68,7 +68,7 @@ export async function onRequestGet(context) {
     summary: snap.summary || { public_repos: repos.length, active_workflows: 11, workflows_passing: 11 },
     labs_count: 9,
     wasm_labs_count: 2,
-    edge_endpoints_count: 9,
+    edge_endpoints_count: 11,
     repos,
   };
 

@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/styles/tokens.css">
   <script src="/scripts/theme-boot.js"></script>
+  <script src="/scripts/notfound.js" defer></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -84,13 +85,16 @@
   <main>
     <span class="code-tag">HTTP 404 · TELEMETRY ROUTE NOT FOUND</span>
     <h1>Endpoint outside active workspace map</h1>
-    <p>The requested URL does not match a published path on <code>oktafianbp.github.io</code>. Jump directly to one of the verified engineering routes below:</p>
+    <p>The requested URL does not match a published path on this workspace. Jump directly to one of the verified engineering routes below:</p>
+    <div id="notfound-suggest" style="margin-bottom:12px;"></div>
     <div class="routes">
-      <a class="route-btn" href="https://oktafianbp.github.io/"><span>Main Engineering Workspace</span><span>Home</span></a>
-      <a class="route-btn" href="https://oktafianbp.github.io/?track=power"><span>Track A: Power &amp; PLC</span><span>?track=power</span></a>
-      <a class="route-btn" href="https://oktafianbp.github.io/?track=systems"><span>Track B: IIoT &amp; Software</span><span>?track=systems</span></a>
-      <a class="route-btn" href="https://oktafianbp.github.io/#simulators"><span>5 Interactive SCADA Labs</span><span>#simulators</span></a>
-      <a class="route-btn" href="https://oktafianbp.github.io/cover-letter-studio/"><span>Apply Studio Offline PWA</span><span>App</span></a>
+      <a class="route-btn" href="/"><span>Main Engineering Workspace</span><span>Home</span></a>
+      <a class="route-btn" href="/?track=power"><span>Track A: Power &amp; PLC</span><span>?track=power</span></a>
+      <a class="route-btn" href="/?track=systems"><span>Track B: IIoT &amp; Software</span><span>?track=systems</span></a>
+      <a class="route-btn" href="/?open=ask"><span>Ask Verified Dossier [?]</span><span>Q&amp;A Bot</span></a>
+      <a class="route-btn" href="/labs/"><span>9 Colab + 2 WASM Labs</span><span>/labs/</span></a>
+      <a class="route-btn" href="/#dossier"><span>Download 2p ATS CVs</span><span>#dossier</span></a>
+      <a class="route-btn" href="/cover-letter-studio/"><span>Apply Studio Offline PWA</span><span>App</span></a>
       <a class="route-btn" href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><span>GitLab DevSecOps Profile</span><span>GitLab</span></a>
     </div>
   </main>

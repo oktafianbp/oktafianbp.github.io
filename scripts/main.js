@@ -208,6 +208,7 @@
     });
     if (langLabel) langLabel.textContent = next === "id" ? "ID / EN" : "EN / ID";
     try { localStorage.setItem("obp-lang", next); } catch (_e) {}
+    try { window.dispatchEvent(new CustomEvent("obp:langchange", { detail: { lang: next } })); } catch (_e) {}
     if (announce) showToast(next === "id" ? "Bahasa antarmuka disetel ke Indonesia." : "Interface language set to English.");
   }
 
@@ -312,7 +313,12 @@
   var COMMANDS = [
     { label: "Ask Oktafian's Verified Dossier Agent [?] (EN / ID)", meta: "Agent", keys: "ask bot q&a chat dossier question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
     { label: "Open Live Interview Screen-Share Deck [P] (6 Slides)", meta: "Deck", keys: "deck slides presentation interview zoom p", run: function () { var b = byId("deck-open-btn") || document.querySelector("[data-open-deck]"); if (b) b.click(); } },
+    { label: "Open Structured HR Interview Scorecard (ATS Export)", meta: "HR", keys: "scorecard rubric hr evaluation ats checklist copy", run: function () { var b = document.querySelector("[data-open-scorecard]"); if (b) b.click(); } },
     { label: "Verify 7 External Proof Anchors (DOI, DSpace, ETS, SBOM)", meta: "Verify", keys: "verify ledger proof doi dspace toefl sbom authenticity", run: function () { var b = byId("verify-open-btn") || document.querySelector("[data-open-verify]"); if (b) b.click(); } },
+    { label: "Personalize Share Link for Company (?role=&company=)", meta: "Share", keys: "personalize company link share url siemens pln hr", run: function () { var p = byId("personalize-popover"); if (p) { p.open = true; p.scrollIntoView({ behavior: "smooth" }); } var i = byId("personalize-company-input"); if (i) i.focus(); } },
+    { label: "Start 30-Second Troubleshooting Drill (#fundamentals)", meta: "Drill", keys: "troubleshoot drill quiz physics iec ct emc e-stop", run: function () { navTo("index.html#troubleshoot-drill"); } },
+    { label: "Switch to Recruiter 10-Second Executive Brief", meta: "Mode", keys: "recruiter 10s executive brief compress hr mode", run: function () { var b = document.querySelector("[data-visitor-mode='hr']"); if (b) b.click(); } },
+    { label: "Run Live Edge Self-Test (11 Cloudflare APIs Latency)", meta: "Edge", keys: "cloudflare edge self-test openapi card health latency", run: function () { var b = byId("btn-edge-selftest"); if (b) { b.scrollIntoView({ behavior: "smooth" }); b.click(); } } },
     { label: "Copy AI Verification Prompt (LLM / ATS Evaluation)", meta: "AI", keys: "ai llm gemini copilot ats prompt llms.txt verify", run: function () { var b = byId("btn-copy-ai-prompt"); if (b) b.click(); } },
     { label: "Download Contact vCard (.vcf)", meta: "Export", keys: "vcard vcf contact outlook save", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/vcard", "_blank", "noopener,noreferrer"); } },
     { label: "Open First-Principles Engineering ROI Estimator", meta: "Bench", keys: "roi calculator estimator kwh capex etag", run: function () { var t = byId("tab-roi"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); } },
