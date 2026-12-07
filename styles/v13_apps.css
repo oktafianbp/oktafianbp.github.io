@@ -62,7 +62,8 @@
   color: var(--accent-emerald);
 }
 
-.ios-app-tile.is-dark-tile .ios-app-kicker {
+.ios-app-tile.is-dark-tile .ios-app-kicker,
+.audio-brief-bar .ios-app-kicker {
   color: #5EEAD4;
 }
 
