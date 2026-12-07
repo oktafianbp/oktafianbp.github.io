@@ -59,7 +59,12 @@
   var themeLabel = byId("theme-toggle-label");
   function applyTheme(mode, announce) {
     var isDark = mode === "dark";
-    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    var rootEl = document.documentElement;
+    rootEl.classList.add("theme-switching");
+    rootEl.dataset.theme = isDark ? "dark" : "light";
+    // Flush styles synchronously so dark/light palette snaps atomically without mid-transition contrast drop.
+    void rootEl.offsetHeight;
+    rootEl.classList.remove("theme-switching");
     if (themeBtn) {
       themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
       themeBtn.setAttribute("aria-label", isDark ? "Switch to Drafting Paper Light theme" : "Switch to Carbon Dark theme");

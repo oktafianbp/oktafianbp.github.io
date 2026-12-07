@@ -37,13 +37,6 @@
     return loadedAssets[url];
   }
 
-  function transitionDom(fn) {
-    if (!prefersReduced() && typeof document.startViewTransition === "function") {
-      try { document.startViewTransition(fn); return; } catch (_e) {}
-    }
-    fn();
-  }
-
   function toast(msg) {
     var el = byId("toast-announcer");
     if (!el) return;
@@ -180,13 +173,11 @@
 
   function applyVisitorMode(mode, announceChange) {
     var valid = (mode === "hr" || mode === "eng") ? mode : "overview";
-    transitionDom(function () {
-      document.documentElement.setAttribute("data-visitor-mode", valid);
-      modeBtns.forEach(function (b) {
-        b.setAttribute("aria-pressed", b.getAttribute("data-visitor-mode") === valid ? "true" : "false");
-      });
-      if (hrSummaryBand) hrSummaryBand.hidden = (valid !== "hr");
+    document.documentElement.setAttribute("data-visitor-mode", valid);
+    modeBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-visitor-mode") === valid ? "true" : "false");
     });
+    if (hrSummaryBand) hrSummaryBand.hidden = (valid !== "hr");
     logTrace("VIEW_MODE", "mode=" + valid);
     if (announceChange) {
       var labels = { overview: "Balanced overview mode.", hr: "Recruiter 10-second executive brief active.", eng: "Principal engineer specification mode active." };
@@ -824,17 +815,6 @@
     } catch (_e) {}
   }
 
-  // Progressive View Transitions wrapper for smooth filter and matcher DOM swaps.
-  function transitionDom(updateFn) {
-    if (!prefersReduced() && typeof document.startViewTransition === "function") {
-      try {
-        document.startViewTransition(updateFn);
-        return;
-      } catch (_e) {}
-    }
-    updateFn();
-  }
-
   // Instant deterministic Recruiter & JD Role-Fit Matcher (client-side, zero fabricated claims).
   var jdInput = byId("jd-matcher-input");
   var jdRunBtn = byId("jd-matcher-run");
@@ -994,48 +974,46 @@
       .sort(function (a, b) { return proofScores[b] - proofScores[a]; })
       .slice(0, 3);
 
-    transitionDom(function () {
-      if (jdTrackEl) jdTrackEl.textContent = meta.badge;
-      if (jdCountEl) jdCountEl.textContent = matchedTags.length + " verified competencies matched";
-      if (jdCvLink) {
-        jdCvLink.href = meta.cv;
-        jdCvLink.textContent = meta.cvLabel;
-      }
-      if (jdContactBtn) jdContactBtn.setAttribute("data-open-contact", winTrack);
+    if (jdTrackEl) jdTrackEl.textContent = meta.badge;
+    if (jdCountEl) jdCountEl.textContent = matchedTags.length + " verified competencies matched";
+    if (jdCvLink) {
+      jdCvLink.href = meta.cv;
+      jdCvLink.textContent = meta.cvLabel;
+    }
+    if (jdContactBtn) jdContactBtn.setAttribute("data-open-contact", winTrack);
 
-      jdChipsEl.innerHTML = "";
-      matchedTags.forEach(function (tag) {
-        var sp = document.createElement("span");
-        sp.className = "matcher-hit-chip";
-        sp.textContent = tag;
-        jdChipsEl.appendChild(sp);
-      });
-
-      jdProofsEl.innerHTML = "";
-      topProofIds.forEach(function (pid) {
-        var pr = JD_PROOFS[pid];
-        if (!pr) return;
-        var card = document.createElement("div");
-        card.className = "matcher-proof-item";
-        var st = document.createElement("strong"); st.textContent = pr.title;
-        var sm = document.createElement("span"); sm.textContent = pr.meta;
-        var lr = document.createElement("div"); lr.className = "matcher-proof-links";
-        pr.links.forEach(function (lk) {
-          var a = document.createElement("a");
-          a.href = lk.ext ? lk.href : ROOT + lk.href;
-          a.textContent = lk.text + " ->";
-          if (lk.ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
-          lr.appendChild(a);
-        });
-        card.appendChild(st); card.appendChild(sm); card.appendChild(lr);
-        jdProofsEl.appendChild(card);
-      });
-
-      if (jdLatencyEl && t0) {
-        var ms = Math.max(0.2, performance.now() - t0).toFixed(1);
-        jdLatencyEl.textContent = "Matched in " + ms + " ms · 0 API cost";
-      }
+    jdChipsEl.innerHTML = "";
+    matchedTags.forEach(function (tag) {
+      var sp = document.createElement("span");
+      sp.className = "matcher-hit-chip";
+      sp.textContent = tag;
+      jdChipsEl.appendChild(sp);
     });
+
+    jdProofsEl.innerHTML = "";
+    topProofIds.forEach(function (pid) {
+      var pr = JD_PROOFS[pid];
+      if (!pr) return;
+      var card = document.createElement("div");
+      card.className = "matcher-proof-item";
+      var st = document.createElement("strong"); st.textContent = pr.title;
+      var sm = document.createElement("span"); sm.textContent = pr.meta;
+      var lr = document.createElement("div"); lr.className = "matcher-proof-links";
+      pr.links.forEach(function (lk) {
+        var a = document.createElement("a");
+        a.href = lk.ext ? lk.href : ROOT + lk.href;
+        a.textContent = lk.text + " ->";
+        if (lk.ext) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        lr.appendChild(a);
+      });
+      card.appendChild(st); card.appendChild(sm); card.appendChild(lr);
+      jdProofsEl.appendChild(card);
+    });
+
+    if (jdLatencyEl && t0) {
+      var ms = Math.max(0.2, performance.now() - t0).toFixed(1);
+      jdLatencyEl.textContent = "Matched in " + ms + " ms · 0 API cost";
+    }
     logTrace("JD_MATCH", "track=" + winTrack + " hits=" + matchedTags.length);
   }
 
@@ -1065,7 +1043,9 @@
     }
     if (jdCopyIntroBtn) {
       jdCopyIntroBtn.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
+        if (window.OBPCopyText) {
+          window.OBPCopyText(lastJdIntro, "Copied tailored 60-second executive intro.");
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(lastJdIntro).then(function () {
             toast("Copied tailored 60-second executive intro.");
           }).catch(function () {});
@@ -1074,6 +1054,22 @@
     }
     jdInput.value = JD_PRESETS.power;
     evaluateJdText(JD_PRESETS.power);
+  }
+
+  // Filter fundamentals troubleshooting cards by engineering layer synchronously.
+  var diagBtns = Array.prototype.slice.call(document.querySelectorAll("[data-diag-cat]"));
+  var diagCards = Array.prototype.slice.call(document.querySelectorAll("[data-diag-item]"));
+  if (diagBtns.length && diagCards.length) {
+    diagBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-diag-cat") || "all";
+        diagBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === btn ? "true" : "false"); });
+        diagCards.forEach(function (card) {
+          card.hidden = (cat !== "all" && card.getAttribute("data-diag-item") !== cat);
+        });
+        logTrace("DIAG_FILTER", "layer=" + cat);
+      });
+    });
   }
 
   // Quiet desktop scroll-spy rail highlights active section cleanly via IntersectionObserver.
