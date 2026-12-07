@@ -2927,14 +2927,12 @@ html[data-visitor-mode="hr"] #all-projects {
   align-items: center;
 }
 
-/* Paint/layout isolation for heavy off-screen sections */
-#skills-matrix,
-#simulators,
-#labs-showcase,
-#telemetry,
-#about {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
+/* Explicit opaque surface on uPlot legend inside dark instrument mounts (WCAG 2.2 AA / Axe-core) */
+.uplot-mount .u-legend,
+.uplot-mount .u-series th,
+.uplot-mount .u-series td {
+  background-color: #0D1217;
+  color: #F3F5F7;
 }
 
 .purdue-h2 {
@@ -3207,13 +3205,6 @@ html[data-visitor-mode="hr"] #all-projects {
 }
 
 @media print {
-  #skills-matrix,
-  #simulators,
-  #labs-showcase,
-  #telemetry,
-  #about {
-    content-visibility: visible !important;
-  }
   .status-telemetry-bar,
   .visitor-mode-row,
   .company-brief-banner,
