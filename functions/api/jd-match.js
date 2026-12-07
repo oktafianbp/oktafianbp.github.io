@@ -2,7 +2,7 @@
  * GET /api/jd-match?preset=power|automation|datacenter|software|risk
  * POST /api/jd-match { "jd": "..." }
  * Serverless deterministic Recruiter JD-to-Evidence API (<2 ms CPU, $0 cost, zero hallucination).
- * Synchronized 1:1 with oktafianbp.github.io #role-matcher and D:\CV\automation\career_os_cli.py.
+ * Synchronized 1:1 with oktafianbp.github.io #role-matcher and automation/career_os_cli.py.
  */
 const PRESETS = {
   power: "Electrical Power Distribution Engineer - 20 kV switchgear, PDKB live-line maintenance, IEEE 1366 SAIDI SAIFI reliability, PUIL 2020, IEC 60947 motor protection, ETAP, Solar PV LiFePO4, TOEFL >= 550.",
