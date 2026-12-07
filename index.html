@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer (Power, PLC &amp; Software)</title>
   <meta name="description" content="OT-IT Systems Engineer (UII IABEE Washington Accord, ETS TOEFL ITP 590 C1 Listening). PT PLN 20 kV PDKB (18,143.2 kWh saved), 15 kW Motor SCADA, 9 Colab Labs + 2 WASM, and CI-verified enterprise software.">
@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  <link rel="stylesheet" href="styles/fonts.css?v=10.0.1">
+  <link rel="stylesheet" href="styles/fonts.css?v=10.1.0">
 
   <meta property="og:title" content="Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer (Power, PLC &amp; Software)">
   <meta property="og:description" content="OT-IT Systems Engineer (UII IABEE Washington Accord, ETS TOEFL ITP 590 C1 Listening). PT PLN 20 kV PDKB (18,143.2 kWh saved), 15 kW Motor SCADA, 9 Colab Labs + 2 WASM, and CI-verified enterprise software.">
@@ -34,11 +34,11 @@
   <meta name="twitter:description" content="OT-IT Systems Engineer (UII IABEE Washington Accord, ETS TOEFL ITP 590 C1 Listening). PT PLN 20 kV PDKB (18,143.2 kWh saved), 15 kW Motor SCADA, 9 Colab Labs + 2 WASM, and CI-verified enterprise software.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="scripts/theme-boot.js?v=10.0.1"></script>
-  <link rel="stylesheet" href="styles/tokens.css?v=10.0.1">
+  <script src="scripts/theme-boot.js?v=10.1.0"></script>
+  <link rel="stylesheet" href="styles/tokens.css?v=10.1.0">
   <link rel="stylesheet" href="scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
-  <link rel="stylesheet" href="styles/monograph.css?v=10.0.1">
-  <link rel="stylesheet" href="styles/v9_atelier.css?v=10.0.1">
+  <link rel="stylesheet" href="styles/monograph.css?v=10.1.0">
+  <link rel="stylesheet" href="styles/v9_atelier.css?v=10.1.0">
   
 <script type="application/ld+json">
 {
@@ -355,6 +355,7 @@
         <div class="matcher-cta-row">
           <a class="btn btn-primary btn-sm" id="jd-out-cv" href="https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Recommended 2p CV</a>
           <button type="button" class="hdr-btn" id="jd-out-copy-intro">Copy Tailored 60s Intro</button>
+          <a class="hdr-btn" id="jd-out-ics" href="https://oktafianbp-portfolio.pages.dev/api/interview-ics?track=power" target="_blank" rel="noopener noreferrer">Download .ics Invite</a>
           <button type="button" class="hdr-btn" id="jd-out-contact" data-open-contact="power">Open Pre-Filled Gmail</button>
         </div>
       </div>
@@ -1068,6 +1069,7 @@
             <button type="button" class="bench-btn bench-btn-amber" id="motor-preset-inrush">180 A DOL Inrush (4.5 s)</button>
             <button type="button" class="bench-btn bench-btn-rose" id="motor-preset-overcurrent">Sustained 31.5 A Fault</button>
             <button type="button" class="bench-btn bench-btn-sky" id="motor-reset-nvs">Reset NVS Fault Latch</button>
+            <button type="button" class="bench-btn bench-btn-sky" id="motor-btn-auto-fat" aria-pressed="false">Run Auto-FAT Sequence</button>
           </div>
           <div class="bench-colab-bar">
             <span class="kv-key">Verify in Python / Google Colab (NB #02):</span>
@@ -1190,6 +1192,7 @@
           <div class="preset-row">
             <button type="button" class="bench-btn bench-btn-sky" id="plc-btn-start">Pulse Start (%I0.0)</button>
             <button type="button" class="bench-btn bench-btn-amber" id="plc-btn-bottle">Trigger Photoelectric (%I0.2)</button>
+            <button type="button" class="bench-btn bench-btn-sky" id="plc-btn-autocycle" aria-pressed="false">Start Auto-Cycle Loop</button>
             <button type="button" class="bench-btn bench-btn-rose" id="plc-btn-estop">Drop E-Stop (%I0.1 NC)</button>
           </div>
           <div class="control-group">
@@ -1221,6 +1224,7 @@
             <div class="kv-box"><div class="kv-key">%Q0.4 Heater</div><div id="plc-q04" class="kv-val">OFF</div></div>
             <div class="kv-box"><div class="kv-key">%Q0.6 Refill</div><div id="plc-q06" class="kv-val">OFF</div></div>
             <div class="kv-box"><div class="kv-key">%Q0.5 Alarm</div><div id="plc-q05" class="kv-val">OFF</div></div>
+            <div class="kv-box"><div class="kv-key">Auto Cycles</div><div id="plc-cycles" class="kv-val">0 (0 overlaps)</div></div>
           </div>
           <div class="waveform-box">
             <svg id="plc-waveform-svg" viewBox="0 0 540 84" role="img" aria-label="Siemens S7-1200 IEC 61131-3 interlock timing waveform"></svg>
@@ -1257,6 +1261,7 @@
           </div>
           <div class="preset-row">
             <button type="button" class="bench-btn bench-btn-rose" id="cost-btn-tamper">Simulate DB Tamper</button>
+            <button type="button" class="bench-btn bench-btn-sky" id="cost-btn-auto-audit" aria-pressed="false">Run Auto-Audit Drill</button>
           </div>
           <div class="bench-colab-bar">
             <span class="kv-key">Verify 100k-Trial FX VaR &amp; Audit (NB #04):</span>
@@ -1517,6 +1522,51 @@
         <tr><td colspan="5">Loading verified repository telemetry from <code>data/repos_snapshot.json</code>...</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <div id="edge-automation-panel" class="edge-api-panel" role="region" aria-label="Live serverless Cloudflare Edge automation endpoints">
+    <div class="edge-api-head">
+      <div>
+        <span class="item-kicker">AUTOMATED EDGE INFRASTRUCTURE · 7 CLOUDFLARE PAGES FUNCTIONS (RFC 7807)</span>
+        <h3>Live Serverless Recruiting &amp; Telemetry APIs</h3>
+      </div>
+      <div class="edge-api-actions">
+        <span id="edge-probe-summary" class="telemetry-pill" data-state="ok" role="status" aria-live="polite">7 endpoints live · click Probe to measure ms</span>
+        <button type="button" class="btn btn-primary btn-sm" id="edge-probe-all-btn">Probe All Edge APIs</button>
+      </div>
+    </div>
+    <div class="edge-api-grid">
+      <a class="edge-api-card" data-edge-endpoint="/api/health" href="https://oktafianbp-portfolio.pages.dev/api/health" target="_blank" rel="noopener noreferrer">
+        <span class="edge-api-path mono">GET /api/health</span>
+        <span class="edge-api-desc">Zero-upstream Cloudflare colo &amp; TLS probe</span>
+        <span class="edge-api-status mono" data-edge-status="/api/health">READY</span>
+      </a>
+      <a class="edge-api-card" data-edge-endpoint="/api/jd-match?preset=automation" href="https://oktafianbp-portfolio.pages.dev/api/jd-match?preset=automation" target="_blank" rel="noopener noreferrer">
+        <span class="edge-api-path mono">GET/POST /api/jd-match</span>
+        <span class="edge-api-desc">Deterministic JD-to-Evidence API (0 hallucination)</span>
+        <span class="edge-api-status mono" data-edge-status="/api/jd-match?preset=automation">READY</span>
+      </a>
+      <a class="edge-api-card" data-edge-endpoint="/api/dossier" href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">
+        <span class="edge-api-path mono">GET /api/dossier</span>
+        <span class="edge-api-desc">Machine-readable CV PDFs, Labs &amp; ATS index</span>
+        <span class="edge-api-status mono" data-edge-status="/api/dossier">READY</span>
+      </a>
+      <a class="edge-api-card" data-edge-endpoint="/api/edge-telemetry" href="https://oktafianbp-portfolio.pages.dev/api/edge-telemetry" target="_blank" rel="noopener noreferrer">
+        <span class="edge-api-path mono">GET /api/edge-telemetry</span>
+        <span class="edge-api-desc">Cached 11-repo CI status &amp; edge POP telemetry</span>
+        <span class="edge-api-status mono" data-edge-status="/api/edge-telemetry">READY</span>
+      </a>
+      <a class="edge-api-card" data-edge-endpoint="/api/interview-ics?track=power" href="https://oktafianbp-portfolio.pages.dev/api/interview-ics?track=power" target="_blank" rel="noopener noreferrer">
+        <span class="edge-api-path mono">GET /api/interview-ics</span>
+        <span class="edge-api-desc">RFC 5545 calendar invite generator (Track A/B/Risk)</span>
+        <span class="edge-api-status mono" data-edge-status="/api/interview-ics?track=power">READY</span>
+      </a>
+      <a class="edge-api-card" data-edge-endpoint="/api/badge.svg?metric=edge" href="https://oktafianbp-portfolio.pages.dev/api/badge.svg?metric=edge" target="_blank" rel="noopener noreferrer">
+        <span class="edge-api-path mono">GET /api/badge.svg</span>
+        <span class="edge-api-desc">Live embeddable SVG badges for GitHub &amp; Notion</span>
+        <span class="edge-api-status mono" data-edge-status="/api/badge.svg?metric=edge">READY</span>
+      </a>
+    </div>
   </div>
 
   <div id="standards" class="standards-block">
@@ -1910,8 +1960,8 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="scripts/main.js?v=10.0.1" defer></script>
-  <script src="scripts/v9_kinetic.js?v=10.0.1" defer></script>
+  <script src="scripts/main.js?v=10.1.0" defer></script>
+  <script src="scripts/v9_kinetic.js?v=10.1.0" defer></script>
   
 <script src="scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="scripts/vendor/metric-roll.js" integrity="sha384-jZiaJIz+7S/uiMgWMvLpHc7cElbSJhLnQRDRATU/e2YTQYz0E3DmK7UVjH5UwXEv" defer></script>

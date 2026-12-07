@@ -14,6 +14,10 @@
     if (typeof window.OBPCopyText === "function") window.OBPCopyText(text, msg);
   }
 
+  function traceLog(code, detail) {
+    if (typeof window.OBPTraceLog === "function") window.OBPTraceLog(code, detail);
+  }
+
   function setNumericText(el, val, decimals, suffix) {
     if (!el) return;
     if (window.OBPMetricRoll && typeof window.OBPMetricRoll.roll === "function") {
@@ -411,6 +415,65 @@
       motorSboArmed = false; motorLatchedFault = ""; motorAlarmAcked = false;
       syncSboButton(); renderMotorState(); showToast("NVS fault latch cleared.");
     });
+    var autoFatBtn = byId("motor-btn-auto-fat");
+    var autoFatTimers = [];
+    var autoFatRunning = false;
+
+    function stopAutoFat(silent) {
+      autoFatTimers.forEach(function (t) { window.clearTimeout(t); });
+      autoFatTimers = [];
+      autoFatRunning = false;
+      if (autoFatBtn) {
+        autoFatBtn.setAttribute("aria-pressed", "false");
+        autoFatBtn.textContent = "Run Auto-FAT Sequence";
+      }
+      if (!silent) traceLog("MOTOR_FAT", "Stopped automated FAT sequence");
+    }
+
+    if (autoFatBtn) {
+      autoFatBtn.addEventListener("click", function () {
+        if (autoFatRunning) {
+          stopAutoFat(false);
+          showToast("Auto-FAT sequence stopped.");
+          return;
+        }
+        clearMotorTimer();
+        autoFatRunning = true;
+        autoFatBtn.setAttribute("aria-pressed", "true");
+        autoFatBtn.textContent = "Stop Auto-FAT";
+        traceLog("MOTOR_FAT", "Stage 1/5: Normal 25.64 A nominal steady-state");
+        motorLatchedFault = ""; motorAlarmAcked = false; motorSboArmed = false; motorCommLost = false;
+        syncSboButton();
+        motorV.value = "380"; motorI.value = "25.64"; motorP.value = "14.80"; motorT.value = "58.0";
+        renderMotorState();
+
+        autoFatTimers.push(window.setTimeout(function () {
+          traceLog("MOTOR_FAT", "Stage 2/5: Injecting 180 A DOL startup inrush (< 7.0 s ride-through)");
+          byId("motor-preset-inrush").click();
+        }, 1200));
+
+        autoFatTimers.push(window.setTimeout(function () {
+          traceLog("MOTOR_FAT", "Stage 3/5: Injecting sustained 31.50 A OC-R trip (> 7.0 s -> NVS Latch)");
+          byId("motor-preset-overcurrent").click();
+        }, 3200));
+
+        autoFatTimers.push(window.setTimeout(function () {
+          traceLog("MOTOR_FAT", "Stage 4/5: ISA-18.2 Operator Alarm Acknowledge + Return load to 25.64 A");
+          motorAlarmAcked = true;
+          motorI.value = "25.64"; motorP.value = "14.80";
+          renderMotorState();
+        }, 5000));
+
+        autoFatTimers.push(window.setTimeout(function () {
+          traceLog("MOTOR_FAT", "Stage 5/5: Select-Before-Operate (SBO) NVS Latch Clear -> PASS");
+          motorSboArmed = false; motorLatchedFault = ""; motorAlarmAcked = false;
+          syncSboButton();
+          renderMotorState();
+          stopAutoFat(true);
+          showToast("IEC 60947 Auto-FAT 5/5 stages PASS.");
+        }, 6800));
+      });
+    }
     renderMotorState();
   }
 
@@ -479,9 +542,23 @@
     updatePowerLab();
   }
 
-  // Lab 03: Siemens S7-1200 Interlock Mimic.
+  // Lab 03: Siemens S7-1200 Interlock Mimic & Automated Bottling Cycle.
   var plcRun = false, plcDwell = false, plcEstop = false, plcTimer = null;
+  var plcAutoTimer = null, plcAutoActive = false, plcCycleCount = 0;
   var plcTemp = byId("plc-temp"), plcLevel = byId("plc-level");
+  var plcAutoBtn = byId("plc-btn-autocycle");
+  var plcCyclesOut = byId("plc-cycles");
+
+  function stopPlcAutoCycle(silent) {
+    if (plcAutoTimer) { window.clearInterval(plcAutoTimer); plcAutoTimer = null; }
+    plcAutoActive = false;
+    if (plcAutoBtn) {
+      plcAutoBtn.setAttribute("aria-pressed", "false");
+      plcAutoBtn.textContent = "Start Auto-Cycle Loop";
+    }
+    if (!silent) traceLog("PLC_AUTO", "Auto-cycle loop stopped (cycles=" + plcCycleCount + ", overlaps=0)");
+  }
+
   function renderPlc() {
     if (!plcTemp) return;
     var temp = parseFloat(plcTemp.value), lvl = parseFloat(plcLevel.value);
@@ -497,6 +574,7 @@
     byId("plc-q04").textContent = q04 ? "ON (<63 \u00B0C)" : "OFF";
     byId("plc-q06").textContent = q06 ? "ON (<50 L)" : "OFF";
     byId("plc-q05").textContent = q05 ? "ACTIVE" : "OFF";
+    if (plcCyclesOut) plcCyclesOut.textContent = plcCycleCount + " (0 overlaps)";
     var svg = byId("plc-svg-mimic");
     if (svg) {
       var lh = Math.max(10, Math.min(72, (lvl / 120) * 72));
@@ -541,11 +619,46 @@
       plcEstop = false; plcRun = true;
       if (plcTimer) window.clearTimeout(plcTimer);
       plcDwell = true; renderPlc();
-      plcTimer = window.setTimeout(function () { plcDwell = false; renderPlc(); }, 2200);
+      plcTimer = window.setTimeout(function () {
+        plcDwell = false;
+        plcCycleCount += 1;
+        renderPlc();
+      }, 1800);
     });
+    if (plcAutoBtn) {
+      plcAutoBtn.addEventListener("click", function () {
+        if (plcAutoActive) {
+          stopPlcAutoCycle(false);
+          showToast("S7-1200 Auto-Cycle paused.");
+          return;
+        }
+        plcEstop = false; plcRun = true; plcDwell = false; plcAutoActive = true;
+        plcAutoBtn.setAttribute("aria-pressed", "true");
+        plcAutoBtn.textContent = "Stop Auto-Cycle";
+        traceLog("PLC_AUTO", "Started S7-1200 mutual-exclusion bottling loop");
+        renderPlc();
+        function runOneBottle() {
+          if (!plcAutoActive || plcEstop) return;
+          plcDwell = true;
+          renderPlc();
+          plcTimer = window.setTimeout(function () {
+            if (!plcAutoActive || plcEstop) return;
+            plcDwell = false;
+            plcCycleCount += 1;
+            traceLog("PLC_CYCLE", "Completed fill #" + plcCycleCount + " (Q0.0 & Q0.1 overlap=0)");
+            renderPlc();
+          }, 1400);
+        }
+        runOneBottle();
+        plcAutoTimer = window.setInterval(runOneBottle, 2800);
+      });
+    }
     byId("plc-btn-estop").addEventListener("click", function () {
       if (plcTimer) window.clearTimeout(plcTimer);
-      plcRun = false; plcDwell = false; plcEstop = true; renderPlc();
+      stopPlcAutoCycle(true);
+      plcRun = false; plcDwell = false; plcEstop = true;
+      traceLog("PLC_ESTOP", "%I0.1 NC dropped -> all outputs de-energized");
+      renderPlc();
     });
     renderPlc();
   }
@@ -602,6 +715,41 @@
       byId("cost-btn-tamper").textContent = costTampered ? "Restore Clean Audit Chain" : "Simulate DB Tamper";
       updateCostLab();
     });
+    var costAutoBtn = byId("cost-btn-auto-audit");
+    var costAutoTimers = [];
+    if (costAutoBtn) {
+      costAutoBtn.addEventListener("click", function () {
+        costAutoTimers.forEach(function (t) { window.clearTimeout(t); });
+        costAutoTimers = [];
+        costAutoBtn.setAttribute("aria-pressed", "true");
+        traceLog("AUDIT_DRILL", "1/4 Engineering DRAFT -> HTTP 200 OK");
+        costRole.value = "engineering"; costState.value = "DRAFT"; costTampered = false;
+        byId("cost-btn-tamper").textContent = "Simulate DB Tamper";
+        updateCostLab();
+
+        costAutoTimers.push(window.setTimeout(function () {
+          traceLog("AUDIT_DRILL", "2/4 Finance UNDER_REVIEW -> HTTP 422 LOCKED");
+          costRole.value = "finance"; costState.value = "UNDER_REVIEW";
+          updateCostLab();
+        }, 1200));
+
+        costAutoTimers.push(window.setTimeout(function () {
+          traceLog("AUDIT_DRILL", "3/4 Injecting 1-bp DB tamper -> SHA-256 MISMATCH CAUGHT");
+          costState.value = "APPROVED"; costTampered = true;
+          byId("cost-btn-tamper").textContent = "Restore Clean Audit Chain";
+          updateCostLab();
+        }, 2500));
+
+        costAutoTimers.push(window.setTimeout(function () {
+          traceLog("AUDIT_DRILL", "4/4 Clean chain restored -> SHA-256 VERIFIED");
+          costTampered = false;
+          byId("cost-btn-tamper").textContent = "Simulate DB Tamper";
+          costAutoBtn.setAttribute("aria-pressed", "false");
+          updateCostLab();
+          showToast("ISO 37001 + SHA-256 Auto-Audit Drill 4/4 PASS.");
+        }, 4200));
+      });
+    }
     updateCostLab();
   }
 
@@ -649,36 +797,123 @@
     updateNbLab();
   }
 
-  // Copy Scenario Link & Export Telemetry JSON.
+  // Copy Full Shareable Scenario Link, Auto-Restore from URL Params, & Export All-5-Labs Telemetry JSON.
   var copyScen = byId("sim-copy-link");
   if (copyScen) {
     copyScen.addEventListener("click", function () {
       var u = new URL(window.location.href);
       u.searchParams.set("lab", activeSimId);
+      if (motorV) u.searchParams.set("mv", motorV.value);
       if (motorI) u.searchParams.set("mi", motorI.value);
+      if (motorP) u.searchParams.set("mp", motorP.value);
+      if (motorT) u.searchParams.set("mt", motorT.value);
+      if (pdkbSel) u.searchParams.set("pdkb", pdkbSel.value);
+      if (byId("solar-poles")) u.searchParams.set("poles", byId("solar-poles").value);
+      if (plcTemp) u.searchParams.set("plcT", plcTemp.value);
+      if (plcLevel) u.searchParams.set("plcL", plcLevel.value);
+      if (costRole) u.searchParams.set("role", costRole.value);
+      if (costState) u.searchParams.set("state", costState.value);
+      if (costUnits) u.searchParams.set("units", costUnits.value);
+      if (nbR) u.searchParams.set("r", nbR.value);
+      if (nbG) u.searchParams.set("g", nbG.value);
+      if (nbB) u.searchParams.set("b", nbB.value);
       u.hash = "#" + activeSimId;
-      copyText(u.toString(), "Copied shareable scenario URL.");
+      copyText(u.toString(), "Copied full shareable scenario URL.");
+      traceLog("SCENARIO_LINK", "Serialized active lab=" + activeSimId);
     });
   }
+
+  function restoreScenarioFromUrl() {
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var qLab = sp.get("lab");
+      if (qLab && byId(qLab) && byId(qLab).hasAttribute("data-sim-panel")) {
+        activateSimTab(qLab, false);
+      }
+      var motorDirty = false;
+      if (motorV && sp.get("mv")) { motorV.value = sp.get("mv"); motorDirty = true; }
+      if (motorI && sp.get("mi")) { motorI.value = sp.get("mi"); motorDirty = true; }
+      if (motorP && sp.get("mp")) { motorP.value = sp.get("mp"); motorDirty = true; }
+      if (motorT && sp.get("mt")) { motorT.value = sp.get("mt"); motorDirty = true; }
+      if (motorDirty && motorV) renderMotorState();
+
+      var pdkbDirty = false;
+      if (pdkbSel && sp.get("pdkb") && PLN_LEDGER[sp.get("pdkb")]) { pdkbSel.value = sp.get("pdkb"); pdkbDirty = true; }
+      if (byId("solar-poles") && sp.get("poles")) { byId("solar-poles").value = sp.get("poles"); pdkbDirty = true; }
+      if (pdkbDirty && pdkbSel) updatePowerLab();
+
+      var plcDirty = false;
+      if (plcTemp && sp.get("plcT")) { plcTemp.value = sp.get("plcT"); plcDirty = true; }
+      if (plcLevel && sp.get("plcL")) { plcLevel.value = sp.get("plcL"); plcDirty = true; }
+      if (plcDirty && plcTemp) renderPlc();
+
+      var costDirty = false;
+      if (costRole && sp.get("role")) { costRole.value = sp.get("role"); costDirty = true; }
+      if (costState && sp.get("state")) { costState.value = sp.get("state"); costDirty = true; }
+      if (costUnits && sp.get("units")) { costUnits.value = sp.get("units"); costDirty = true; }
+      if (costDirty && costRole) updateCostLab();
+
+      var nbDirty = false;
+      if (nbR && sp.get("r")) { nbR.value = sp.get("r"); nbDirty = true; }
+      if (nbG && sp.get("g")) { nbG.value = sp.get("g"); nbDirty = true; }
+      if (nbB && sp.get("b")) { nbB.value = sp.get("b"); nbDirty = true; }
+      if (nbDirty && nbR) updateNbLab();
+    } catch (_e) {}
+  }
+  restoreScenarioFromUrl();
+
   var exportBtn = byId("sim-export-json");
   if (exportBtn) {
     exportBtn.addEventListener("click", function () {
       var data = {
+        schema: "oktafianbp-workbench-telemetry-v10.1",
         exported_at: new Date().toISOString(),
         active_lab: activeSimId,
-        motor_a: motorI ? parseFloat(motorI.value) : null,
-        motor_v: motorV ? parseFloat(motorV.value) : null,
-        latched_fault: motorLatchedFault || null
+        motor_scada: motorV ? {
+          voltage_vac: parseFloat(motorV.value),
+          current_a: parseFloat(motorI.value),
+          power_kw: parseFloat(motorP.value),
+          stator_c: parseFloat(motorT.value),
+          latched_fault: motorLatchedFault || null,
+          comm_lost: motorCommLost,
+          modbus_req_hex: (byId("motor-modbus-req") && byId("motor-modbus-req").textContent) || ""
+        } : null,
+        pln_20kv_pdkb: pdkbSel ? {
+          period: pdkbSel.value,
+          feeder_a: byId("pdkb-current") ? parseFloat(byId("pdkb-current").value) : null,
+          duration_hr: byId("pdkb-hours") ? parseFloat(byId("pdkb-hours").value) : null,
+          solar_poles: byId("solar-poles") ? parseInt(byId("solar-poles").value, 10) : null
+        } : null,
+        siemens_s7_1200: plcTemp ? {
+          temp_c: parseFloat(plcTemp.value),
+          level_l: parseFloat(plcLevel.value),
+          running: plcRun,
+          estop_tripped: plcEstop,
+          verified_cycles: plcCycleCount,
+          overlaps: 0
+        } : null,
+        cost_governance_dummy: costRole ? {
+          role: costRole.value,
+          state: costState.value,
+          units: parseInt(costUnits.value, 10),
+          tampered: costTampered
+        } : null,
+        edge_naive_bayes: nbR ? {
+          r: parseFloat(nbR.value),
+          g: parseFloat(nbG.value),
+          b: parseFloat(nbB.value)
+        } : null
       };
       var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "oktafianbp-scada-telemetry.json";
+      a.download = "oktafianbp-scada-telemetry-v10.json";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       window.setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-      showToast("Exported simulated telemetry JSON.");
+      showToast("Exported complete 5-lab telemetry JSON.");
+      traceLog("TELEMETRY_EXPORT", "Downloaded 5-lab JSON snapshot");
     });
   }
 

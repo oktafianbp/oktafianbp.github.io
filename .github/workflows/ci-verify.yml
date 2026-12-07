@@ -50,6 +50,8 @@ jobs:
           node --check --input-type=module < functions/api/edge-telemetry.js
           node --check --input-type=module < functions/api/badge.svg.js
           node --check --input-type=module < functions/api/interview-ics.js
+          node --check --input-type=module < functions/api/jd-match.js
+          node --check --input-type=module < functions/api/dossier.js
           node --check --input-type=module < functions/api/contact.js
 
       - name: Run HTML, WebP byte-budget, orphan, DTCG token, and privacy gate

@@ -59,15 +59,16 @@ export async function onRequestGet(context) {
 
   const body = {
     origin: "cloudflare-pages",
-    version: "9.0.0",
+    version: "10.1.0",
     colo: cf.colo || "EDGE",
     country: cf.country || "XX",
     tls: cf.tlsVersion || "TLSv1.3",
     http: cf.httpProtocol || "HTTP/2",
-    generated_at: snap.generated_at || "2026-12-06",
+    generated_at: snap.generated_at || "2026-12-07",
     summary: snap.summary || { public_repos: repos.length, active_workflows: 11, workflows_passing: 11 },
     labs_count: 9,
     wasm_labs_count: 2,
+    edge_endpoints_count: 7,
     repos,
   };
 
@@ -75,6 +76,8 @@ export async function onRequestGet(context) {
     status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
       "Cache-Control": "public, max-age=900, stale-while-revalidate=3600",
     },
   });

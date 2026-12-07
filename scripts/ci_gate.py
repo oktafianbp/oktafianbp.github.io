@@ -113,6 +113,8 @@ REQUIRED_ROOT_FILES = [
     "functions/api/edge-telemetry.js",
     "functions/api/badge.svg.js",
     "functions/api/interview-ics.js",
+    "functions/api/jd-match.js",
+    "functions/api/dossier.js",
     "functions/api/contact.js",
     "assets/og-card.png",
     "assets/badges/ci.svg",

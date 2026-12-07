@@ -47,6 +47,10 @@ export async function onRequestGet(context) {
     label = "Colab Labs";
     value = "9 Public + 2 WASM";
     accent = "#1D4ED8";
+  } else if (metric === "edge") {
+    label = "Edge APIs";
+    value = "7 Live · v10.1";
+    accent = "#0B5D4E";
   } else if (metric === "repos") {
     try {
       const snapRes = await context.env.ASSETS.fetch(new Request(new URL("/data/repos_snapshot.json", url.origin).toString()));

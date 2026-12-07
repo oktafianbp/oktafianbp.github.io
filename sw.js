@@ -1,20 +1,20 @@
-/* Service worker v10.0.1: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
-const CACHE_NAME = "obp-workspace-v10-0-1";
+/* Service worker v10.1.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
+const CACHE_NAME = "obp-workspace-v10-1-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./resume.json",
   "./llms.txt",
-  "./styles/fonts.css?v=10.0.1",
-  "./styles/tokens.css?v=10.0.1",
-  "./styles/monograph.css?v=10.0.1",
-  "./styles/v9_atelier.css?v=10.0.1",
-  "./scripts/theme-boot.js?v=10.0.1",
+  "./styles/fonts.css?v=10.1.0",
+  "./styles/tokens.css?v=10.1.0",
+  "./styles/monograph.css?v=10.1.0",
+  "./styles/v9_atelier.css?v=10.1.0",
+  "./scripts/theme-boot.js?v=10.1.0",
   "./scripts/vendor/fuse.basic.min.js",
   "./scripts/vendor/metric-roll.js",
-  "./scripts/main.js?v=10.0.1",
-  "./scripts/v9_kinetic.js?v=10.0.1",
+  "./scripts/main.js?v=10.1.0",
+  "./scripts/v9_kinetic.js?v=10.1.0",
   "./data/tokens.json",
   "./data/adrs.json",
   "./data/i18n_id.json",

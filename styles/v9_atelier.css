@@ -1844,6 +1844,130 @@ dialog[open] {
   }
 }
 
+/* Serverless Edge Automation Control Panel (#edge-automation-panel) */
+.edge-api-panel {
+  margin-top: 22px;
+  padding: clamp(16px, 2.2vw, 24px);
+  border-radius: 12px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] .edge-api-panel {
+  background: #141A21;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.edge-api-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.edge-api-head h3 {
+  margin: 4px 0 0;
+  font-size: 1.08rem;
+}
+
+.edge-api-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.edge-api-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .edge-api-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .edge-api-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.edge-api-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  text-decoration: none;
+  color: var(--ink-primary);
+  min-width: 0;
+  transition: border-color 140ms var(--ease-out-quart), transform 140ms var(--ease-out-quart);
+}
+
+.edge-api-card:hover {
+  border-color: var(--accent-emerald);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .edge-api-card {
+  background: #192028;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #F3F5F7;
+}
+
+.edge-api-path {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #064E3B;
+  word-break: break-word;
+}
+
+[data-theme="dark"] .edge-api-path {
+  color: #5EEAD4;
+}
+
+.edge-api-desc {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.edge-api-status {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1E3A8A;
+}
+
+[data-theme="dark"] .edge-api-status {
+  color: #93C5FD;
+}
+
+.edge-api-status[data-ok="true"] {
+  color: #064E3B;
+}
+
+[data-theme="dark"] .edge-api-status[data-ok="true"] {
+  color: #34D399;
+}
+
+.edge-api-status[data-ok="false"] {
+  color: #B91C1C;
+}
+
+[data-theme="dark"] .edge-api-status[data-ok="false"] {
+  color: #FCA5A5;
+}
+
 /* Honor reduced-motion strictly */
 @media (prefers-reduced-motion: reduce) {
   .spec-pillar-card:hover,

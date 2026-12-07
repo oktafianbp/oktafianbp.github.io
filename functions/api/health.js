@@ -6,18 +6,29 @@ export async function onRequestGet(context) {
   const payload = {
     status: "ok",
     service: "oktafianbp-portfolio-edge",
-    version: "9.0.0",
+    version: "10.1.0",
     origin: "cloudflare-pages",
     colo: cf.colo || "EDGE",
     country: cf.country || "XX",
     tls: cf.tlsVersion || "TLSv1.3",
     http: cf.httpProtocol || "HTTP/2",
+    endpoints: [
+      "/api/health",
+      "/api/edge-telemetry",
+      "/api/badge.svg",
+      "/api/interview-ics",
+      "/api/jd-match",
+      "/api/dossier",
+      "/api/contact",
+    ],
     timestamp_utc: new Date().toISOString(),
   };
   return new Response(JSON.stringify(payload, null, 2) + "\n", {
     status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
       "Cache-Control": "no-store",
     },
   });

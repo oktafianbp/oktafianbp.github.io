@@ -310,6 +310,11 @@
   }
 
   var COMMANDS = [
+    { label: "Instant Role-Fit & JD Evidence Matcher (0 API cost)", meta: "Auto", keys: "jd matcher recruiter fit track score cv", run: function () { navTo("index.html#role-matcher"); } },
+    { label: "Fundamentals-First Troubleshooting Log (4 Field Cases)", meta: "Proof", keys: "fundamentals troubleshooting debug emc rtos plc", run: function () { navTo("index.html#fundamentals"); } },
+    { label: "Run Motor SCADA 5-Stage Auto-FAT Commissioning", meta: "Auto", keys: "motor scada auto fat sequence commissioning iec60947", run: function () { var t = document.querySelector("[data-sim-tab='sim-motor-scada']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("motor-btn-auto-fat"); if (b) b.click(); } },
+    { label: "Start Siemens S7-1200 PLC Auto-Cycle Bottling Loop", meta: "Auto", keys: "plc s7-1200 auto cycle conveyor valve interlock", run: function () { var t = document.querySelector("[data-sim-tab='sim-plc-s7']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("plc-btn-autocycle"); if (b) b.click(); } },
+    { label: "Probe All 7 Live Cloudflare Edge APIs (ms latency)", meta: "Edge", keys: "cloudflare edge api probe health jd-match dossier ics", run: function () { var p = byId("edge-automation-panel"); if (p) p.scrollIntoView({ behavior: "smooth" }); var b = byId("edge-probe-all-btn"); if (b) b.click(); } },
     { label: "Flagship Works Overview", meta: "Home", keys: "top work portfolio", run: function () { navTo("index.html#work"); } },
     { label: "Case Study 01: 15 kW Motor SCADA", meta: "Project", keys: "motor scada pm2230 modbus", run: function () { navTo("projects/motor-scada/"); } },
     { label: "Case Study 02: PT PLN 20 kV PDKB & Solar PV", meta: "Project", keys: "pln pdkb saidi solar jupamu", run: function () { navTo("projects/pln-20kv-pdkb-solar/"); } },
@@ -319,8 +324,10 @@
     { label: "All 9 Zero-Login Colab Engineering Reports (+2 WASM)", meta: "Labs", keys: "colab pandapower pvlib tinyml var roc hydroponic parking wasm marimo", run: function () { navTo("labs/"); } },
     { label: "Live Python WASM: Lab 02 Motor Inrush (marimo)", meta: "WASM", keys: "wasm pyodide marimo motor inrush ct", run: function () { navTo("labs/02-iec60947-motor-inrush-ct/wasm/"); } },
     { label: "Live Python WASM: Lab 06 S7-1200 PLC (marimo)", meta: "WASM", keys: "wasm pyodide marimo siemens plc s7-1200", run: function () { navTo("labs/06-plc-s7-1200-scan-interlock/wasm/"); } },
+    { label: "Open Apply Studio Offline PWA (Cover Letter & Radar)", meta: "PWA", keys: "pwa cover letter studio radar offline", run: function () { window.open("https://oktafianbp.github.io/cover-letter-studio/", "_blank", "noopener,noreferrer"); } },
     { label: "Open Multi-Channel Contact & .ics Builder", meta: "Hire", keys: "gmail contact email hire interview ics linkedin", run: function () { var b = document.querySelector("[data-open-contact]"); if (b) b.click(); } },
     { label: "Download JSON Resume v1.0.0 (resume.json)", meta: "JSON", keys: "json resume schema api machine readable", run: function () { window.open(ROOT + "resume.json", "_blank", "noopener,noreferrer"); } },
+    { label: "Inspect Live Edge API /api/dossier (JSON)", meta: "Edge", keys: "edge api dossier json cloudflare", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/dossier", "_blank", "noopener,noreferrer"); } },
     { label: "Interactive SCADA Workbench", meta: "Bench", keys: "simulator twin waveform", run: function () { navTo("index.html#simulators"); } },
     { label: "Experience, STAR Leadership & Coursework", meta: "About", keys: "timeline star pln inka iabee toefl", run: function () { navTo("index.html#about"); } },
     { label: "MADR v4 Architecture Decisions (6)", meta: "Modal", keys: "adr decisions trade-off", run: openAdrModal },
@@ -449,7 +456,7 @@
         "Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer (IABEE Electrical Engineering, IEA Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
         "1) PT PLN 20 kV PDKB: 347 live-line jobs across 908,834 customers (>55% SAIDI cut, 18,143.2 kWh / Rp 20.57M preserved, 0 K3 incidents).\n" +
         "2) PT INKA EDC: 15 kW 3-phase motor protection & Dual-Core ESP32 SCADA (<10 ms HMI, IEC 60947-4-1) + clean-room Laravel 11 cost governance (394 PHPUnit tests, -85% ETag, SHA-256 chain).\n" +
-        "3) Published 600 Wp Solar PV (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297) & 7 zero-login simulation reports.\n" +
+        "3) Published 600 Wp Solar PV (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297) & 9 zero-login Colab reports (+2 Pyodide WASM).\n" +
         "Portfolio & CVs: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
         "Copied 10-second English hiring brief to clipboard."
       );
@@ -462,7 +469,7 @@
         "Oktafian Bayu Prakosa, S.T. | Engineer Sistem OT-IT (S1 Teknik Elektro UII terakreditasi IABEE Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
         "1) PT PLN 20 kV PDKB: 347 pekerjaan bertegangan melayani 908.834 pelanggan (SAIDI turun >55%, 18.143,2 kWh / Rp 20,57 jt terselamatkan, 0 insiden K3).\n" +
         "2) PT INKA EDC: Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (<10 ms HMI, IEC 60947-4-1) + API tata kelola biaya Laravel 11 (394 tes otomatis, -85% ETag, rantai SHA-256).\n" +
-        "3) Publikasi PLTS 600 Wp (hemat CAPEX 87,6%, DOI 10.66031/jupamu.v1i3.297) & 7 laporan simulasi interaktif tanpa login.\n" +
+        "3) Publikasi PLTS 600 Wp (hemat CAPEX 87,6%, DOI 10.66031/jupamu.v1i3.297) & 9 laporan Colab tanpa login (+2 Pyodide WASM).\n" +
         "Portofolio & CV: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
         "Ringkasan HRD Bahasa Indonesia berhasil disalin."
       );

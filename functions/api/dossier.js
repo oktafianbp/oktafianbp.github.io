@@ -1,0 +1,60 @@
+/**
+ * GET /api/dossier - Canonical machine-readable hiring dossier index for recruiters & ATS tools.
+ */
+export async function onRequestGet(context) {
+  const url = new URL(context.request.url);
+  const cf = context.request.cf || {};
+  const payload = {
+    version: "10.1.0",
+    candidate: {
+      name: "Oktafian Bayu Prakosa, S.T.",
+      title: "OT-IT Systems Engineer (Electrical Power, PLC/SCADA & Enterprise Software)",
+      location: "Madiun, East Java, Indonesia (Open to Nationwide & Global Relocation)",
+      email: "ooktafian77@gmail.com",
+      accreditation: "B.Eng. Electrical Engineering, Universitas Islam Indonesia (BAN-PT Unggul, IABEE Washington Accord, GPA 3.20/4.00)",
+      english: "ETS TOEFL ITP 590 Silver (CEFR B2, Listening 63/68 C1)",
+    },
+    canonical_urls: {
+      portfolio_primary: "https://oktafianbp.github.io/",
+      portfolio_edge: "https://oktafianbp-portfolio.pages.dev/",
+      json_resume: "https://oktafianbp.github.io/resume.json",
+      llms_txt: "https://oktafianbp.github.io/llms.txt",
+      apply_studio_pwa: "https://oktafianbp.github.io/cover-letter-studio/",
+      notion_public: "https://bit.ly/oktafianbp-portfolio",
+      github: "https://github.com/oktafianbp",
+      linkedin: "https://www.linkedin.com/in/oktafianbp/",
+    },
+    verified_pdfs: {
+      track_a_electrical_automation: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
+      master_hybrid_cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
+      track_b_iiot_software: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
+      technical_monograph_8p: "https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing",
+      toefl_590_public_cert: "https://drive.google.com/file/d/1EZW2NjuhOxsi83rvCWEHXM0QCuDcUrPr/view?usp=sharing",
+    },
+    computational_labs: {
+      total_colab_notebooks: 9,
+      live_pyodide_wasm_labs: 2,
+      hub_url: "https://oktafianbp.github.io/labs/",
+      wasm_motor_inrush: "https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/wasm/",
+      wasm_plc_s7_1200: "https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/wasm/",
+    },
+    edge_apis: {
+      colo: cf.colo || "EDGE",
+      health: `${url.origin}/api/health`,
+      telemetry: `${url.origin}/api/edge-telemetry`,
+      jd_match: `${url.origin}/api/jd-match?preset=automation`,
+      interview_ics: `${url.origin}/api/interview-ics?track=power`,
+      badge_svg: `${url.origin}/api/badge.svg?metric=ci`,
+      contact: `${url.origin}/api/contact`,
+    },
+  };
+  return new Response(JSON.stringify(payload, null, 2) + "\n", {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
+      "Cache-Control": "public, max-age=900, stale-while-revalidate=3600",
+    },
+  });
+}

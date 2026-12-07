@@ -39,7 +39,7 @@ export async function onRequestGet(context) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Oktafian Bayu Prakosa//Portfolio v9.0//EN",
+    "PRODID:-//Oktafian Bayu Prakosa//Portfolio v10.1//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
@@ -61,6 +61,8 @@ export async function onRequestGet(context) {
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
       "Content-Disposition": `attachment; filename="interview-oktafian-${trackKey}.ics"`,
+      "Access-Control-Allow-Origin": "*",
+      "Cross-Origin-Resource-Policy": "cross-origin",
       "Cache-Control": "no-store",
     },
   });

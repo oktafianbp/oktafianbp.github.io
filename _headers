@@ -8,15 +8,15 @@
   Cross-Origin-Resource-Policy: same-origin
   X-Robots-Tag: noindex, follow
   Content-Signal: search=yes, ai-input=yes, ai-train=no
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests;
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests;
 
 /
   Speculation-Rules: "/speculation.json"
-  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=10.0.1>; rel=preload; as=style, </styles/monograph.css?v=10.0.1>; rel=preload; as=style
+  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=10.1.0>; rel=preload; as=style, </styles/monograph.css?v=10.1.0>; rel=preload; as=style
 
 /index.html
   Speculation-Rules: "/speculation.json"
-  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=10.0.1>; rel=preload; as=style, </styles/monograph.css?v=10.0.1>; rel=preload; as=style
+  Link: </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/tokens.css?v=10.1.0>; rel=preload; as=style, </styles/monograph.css?v=10.1.0>; rel=preload; as=style
 
 /projects/*
   Speculation-Rules: "/speculation.json"

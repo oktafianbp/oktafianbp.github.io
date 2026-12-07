@@ -22,6 +22,26 @@ function problem(status, title, detail, extra) {
   );
 }
 
+const ALLOWED_ORIGINS = new Set([
+  "https://oktafianbp.github.io",
+  "https://oktafianbp-portfolio.pages.dev",
+]);
+
+function corsFor(request) {
+  const origin = request.headers.get("Origin") || "";
+  const allow = ALLOWED_ORIGINS.has(origin) ? origin : "https://oktafianbp.github.io";
+  return {
+    "Access-Control-Allow-Origin": allow,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin",
+  };
+}
+
+export async function onRequestOptions(context) {
+  return new Response(null, { status: 204, headers: corsFor(context.request) });
+}
+
 export async function onRequestPost(context) {
   const len = Number(context.request.headers.get("content-length") || "0");
   if (len > 4096) {

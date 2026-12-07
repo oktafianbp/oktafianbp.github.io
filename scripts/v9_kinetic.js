@@ -62,7 +62,8 @@
       traceLogEl.scrollTop = traceLogEl.scrollHeight;
     }
   }
-  logTrace("SYS_BOOT", "oktafianbp v9.0 Atelier Automaton ready");
+  window.OBPTraceLog = logTrace;
+  logTrace("SYS_BOOT", "oktafianbp v10.1 Atelier Automaton Ultimate ready");
 
   function setTraceOpen(open) {
     if (!traceDrawer) return;
@@ -83,14 +84,17 @@
       traceInput.value = "";
       if (!raw) return;
       logTrace("CLI>", raw);
-      if (raw === "help") logTrace("OUT", "commands: status | stack | labs | pdf | contact | grid | resume | clear");
-      else if (raw === "status") logTrace("OUT", "AVAILABLE · Madiun ID (UTC+7) · Open to Global Relocation · 11/11 CI PASS");
+      if (raw === "help") logTrace("OUT", "commands: status | stack | labs | pdf | contact | grid | resume | fat | plc | probe | clear");
+      else if (raw === "status") logTrace("OUT", "AVAILABLE · Madiun ID (UTC+7) · Open to Global Relocation · 11/11 CI PASS · 7 Edge APIs");
       else if (raw === "stack") logTrace("OUT", "L0: 20kV/IEC60947 | L1: S7-1200/ESP32 | L2: Modbus/MQTT | L3: Laravel 11 | L4: Python/CF Edge");
       else if (raw === "labs") { logTrace("OUT", "navigating -> labs/ (9 public + 2 WASM)"); window.location.href = ROOT + "labs/"; }
       else if (raw === "resume") { logTrace("OUT", "opening -> resume.json (JSON Resume v1.0.0)"); window.open(ROOT + "resume.json", "_blank", "noopener,noreferrer"); }
       else if (raw === "pdf") { setTraceOpen(false); var d = byId("dossier"); if (d) d.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth" }); }
       else if (raw === "contact") { setTraceOpen(false); openContactModal("hybrid"); }
       else if (raw === "grid") { toggleBlueprintGrid(); }
+      else if (raw === "fat") { var fb = byId("motor-btn-auto-fat"); if (fb) { fb.click(); logTrace("OUT", "Triggered Motor SCADA Auto-FAT"); } }
+      else if (raw === "plc") { var pb = byId("plc-btn-autocycle"); if (pb) { pb.click(); logTrace("OUT", "Toggled S7-1200 PLC Auto-Cycle"); } }
+      else if (raw === "probe") { var eb = byId("edge-probe-all-btn"); if (eb) { eb.click(); logTrace("OUT", "Probing 7 Cloudflare Edge APIs"); } }
       else if (raw === "clear") { traceEntries = []; if (traceLogEl) traceLogEl.textContent = ""; }
       else logTrace("ERR", "unknown command '" + raw + "' (try 'help')");
     });
@@ -824,6 +828,7 @@
   var jdChipsEl = byId("jd-out-chips");
   var jdProofsEl = byId("jd-out-proofs");
   var jdCvLink = byId("jd-out-cv");
+  var jdIcsLink = byId("jd-out-ics");
   var jdCopyIntroBtn = byId("jd-out-copy-intro");
   var jdContactBtn = byId("jd-out-contact");
   var jdLatencyEl = byId("jd-matcher-latency");
@@ -980,6 +985,10 @@
       jdCvLink.href = meta.cv;
       jdCvLink.textContent = meta.cvLabel;
     }
+    if (jdIcsLink) {
+      var icsBase = window.location.hostname.indexOf("pages.dev") !== -1 ? "" : "https://oktafianbp-portfolio.pages.dev";
+      jdIcsLink.href = icsBase + "/api/interview-ics?track=" + encodeURIComponent(winTrack);
+    }
     if (jdContactBtn) jdContactBtn.setAttribute("data-open-contact", winTrack);
 
     jdChipsEl.innerHTML = "";
@@ -1089,6 +1098,48 @@
     Object.keys(spyMap).forEach(function (id) {
       var el = byId(id);
       if (el) spyIo.observe(el);
+    });
+  }
+
+  // Live Serverless Cloudflare Edge API Prober (#edge-probe-all-btn).
+  var edgeProbeBtn = byId("edge-probe-all-btn");
+  var edgeProbeSummary = byId("edge-probe-summary");
+  var edgeCards = Array.prototype.slice.call(document.querySelectorAll("[data-edge-endpoint]"));
+  if (edgeProbeBtn && edgeCards.length) {
+    edgeProbeBtn.addEventListener("click", function () {
+      var base = window.location.hostname.indexOf("pages.dev") !== -1 ? "" : "https://oktafianbp-portfolio.pages.dev";
+      if (edgeProbeSummary) {
+        edgeProbeSummary.setAttribute("data-state", "loading");
+        edgeProbeSummary.textContent = "Probing 6 live read-only Cloudflare Edge APIs...";
+      }
+      var passed = 0;
+      var done = 0;
+      edgeCards.forEach(function (card) {
+        var ep = card.getAttribute("data-edge-endpoint");
+        var stEl = card.querySelector("[data-edge-status]");
+        var t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
+        if (stEl) { stEl.textContent = "PROBING..."; stEl.setAttribute("data-ok", ""); }
+        fetch(base + ep, { cache: "no-store" })
+          .then(function (r) {
+            var ms = Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0);
+            if (r.ok) passed += 1;
+            if (stEl) {
+              stEl.textContent = "HTTP " + r.status + " · " + ms + " ms";
+              stEl.setAttribute("data-ok", r.ok ? "true" : "false");
+            }
+            logTrace("EDGE_PROBE", ep + " -> HTTP " + r.status + " (" + ms + " ms)");
+          })
+          .catch(function () {
+            if (stEl) { stEl.textContent = "OFFLINE / CORS"; stEl.setAttribute("data-ok", "false"); }
+          })
+          .finally(function () {
+            done += 1;
+            if (done === edgeCards.length && edgeProbeSummary) {
+              edgeProbeSummary.setAttribute("data-state", passed === edgeCards.length ? "ok" : "stale");
+              edgeProbeSummary.textContent = passed + "/" + edgeCards.length + " Edge APIs live (+ POST /api/contact)";
+            }
+          });
+      });
     });
   }
 
