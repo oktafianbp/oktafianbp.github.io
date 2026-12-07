@@ -1304,6 +1304,224 @@ dialog[open] {
   gap: 12px;
 }
 
+.val-pitch-card {
+  flex: 1 1 auto;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+[data-theme="dark"] .val-pitch-card {
+  background: #192028;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.val-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+  line-height: 1.32;
+  color: var(--ink-primary);
+}
+
+.val-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--ink-primary);
+}
+
+.val-bullets li strong {
+  color: #064E3B;
+}
+
+[data-theme="dark"] .val-bullets li strong {
+  color: #5EEAD4;
+}
+
+.val-exec-summary {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 6px;
+}
+
+.jd-custom-drawer {
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  padding: 10px 14px;
+}
+
+[data-theme="dark"] .jd-custom-drawer {
+  background: #141A21;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.jd-custom-drawer summary {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #064E3B;
+}
+
+[data-theme="dark"] .jd-custom-drawer summary {
+  color: #5EEAD4;
+}
+
+.jd-custom-body {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+/* Complete All-11 Shipped Projects Portfolio Catalog (#all-projects) */
+.archive-head-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.all-proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+@media (max-width: 1024px) {
+  .all-proj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .all-proj-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.all-proj-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+  transition: border-color 140ms var(--ease-out-quart), transform 140ms var(--ease-out-quart);
+}
+
+.all-proj-card:hover {
+  border-color: var(--accent-emerald);
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .all-proj-card {
+  background: #141A21;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.all-proj-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.all-proj-year {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.all-proj-card h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.all-proj-org {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #064E3B;
+}
+
+[data-theme="dark"] .all-proj-org {
+  color: #5EEAD4;
+}
+
+.all-proj-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.all-proj-metrics {
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #ECF6F2;
+  border: 1px solid #A7D7C5;
+  color: #064E3B;
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+[data-theme="dark"] .all-proj-metrics {
+  background: #142B27;
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #5EEAD4;
+}
+
+.all-proj-links {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.8rem;
+}
+
+.hr-table-details {
+  margin-top: 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-white);
+  padding: 12px 16px;
+}
+
+[data-theme="dark"] .hr-table-details {
+  background: #141A21;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.hr-table-details summary {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.hr-table-details .table-scroll {
+  margin-top: 12px;
+}
+
 .matcher-brief-card {
   margin-top: auto;
   padding: 14px 16px;

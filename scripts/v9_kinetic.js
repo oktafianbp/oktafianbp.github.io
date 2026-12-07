@@ -832,7 +832,68 @@
   var jdCopyIntroBtn = byId("jd-out-copy-intro");
   var jdIntroPreview = byId("jd-out-intro-preview");
   var jdVerdictEl = byId("jd-out-verdict");
+  var valHeadlineEl = byId("val-headline");
+  var valBulletsEl = byId("val-bullets");
   var jdContactBtn = byId("jd-out-contact");
+
+  var ROLE_VALUE_PROPS = {
+    power: {
+      headline: "Field-tested on live 20 kV utility feeders at PT PLN and 15 kW IEC 60947 motor protection panels at PT INKA EDC.",
+      bullets: [
+        { lead: "PT PLN (Persero) UP3 Surakarta:", body: "Zero-incident 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII standby; quantified 347 PDKB live-line jobs preserving 18,143.197 kWh (Rp 20.57M) with >55% SAIDI & 68% SAIFI reduction." },
+        { lead: "PT INKA (Persero) EDC:", body: "Designed & bench-validated 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs, 7.0 s DOL debounce, 50 A Fuji SC-N2 +35% AC-3 margin)." },
+        { lead: "Peer-Reviewed Solar PV Lead:", body: "Directed 5-member team deploying six 100 Wp (600 Wp) off-grid LiFePO4 street lights cutting unit CAPEX by 87.6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297)." }
+      ]
+    },
+    automation: {
+      headline: "Hands-on IEC 61131-3 PLC interlocks, Modbus RTU RS-485 fieldbus, and deterministic < 10 ms Web SCADA engineering.",
+      bullets: [
+        { lead: "Siemens S7-1200 & TwinCAT 3:", body: "Programmed an automated milk-bottling line (hardwired %I0.1 NC E-Stop, 5 s dwell, mutual-exclusion %Q0.0/%Q0.1 interlock with 0 overlap states, < 63 C thermal & < 50 L refill) plus 10 TIA Portal modules." },
+        { lead: "Dual-Core FreeRTOS SCADA:", body: "Pinned 500 ms Modbus RTU RS-485 + SPI PT100 protection & NVS fault latch to ESP32 Core 1 while serving sub-10 ms Web SCADA HMI on Core 0 across 5 kV EL817 optocouplers." },
+        { lead: "Physical EMC & ISA-101 Discipline:", body: "Split 220 VAC left vs 3.3 V/5 V right panel ducts to eliminate contactor EMI garbling, plus ISA-18.2 alarm acknowledge & Select-Before-Operate (SBO) fault resets." }
+      ]
+    },
+    datacenter: {
+      headline: "Combines 20 kV critical-uptime standby discipline, 380 VAC thermal/current protection, and C1 English listening readiness.",
+      bullets: [
+        { lead: "Zero-Outage Standby & K3 Record:", body: "Supported live 20 kV distribution switchgear operations at PT PLN during PEPARNAS XVII national event standby with zero outages and zero K3 safety incidents." },
+        { lead: "BMS / SCADA Thermal & Power Telemetry:", body: "Built Schneider PM2230 Modbus RS-485 metering (300/5 A Class 0.5 CTs) + 3-wire PT100 stator temperature monitoring (+/-0.5 C) with Sparkplug B stale-quality NDEATH detection." },
+        { lead: "Shift & Global Team Ready:", body: "Immediately available for 24/7 shift operations and nationwide/global relocation, backed by IABEE Washington Accord degree & ETS TOEFL ITP 590 (Listening 63/68 C1)." }
+      ]
+    },
+    software: {
+      headline: "Ships CI-verified enterprise backend APIs (394 tests), Dual-Core IIoT firmware, offline PWAs, and Cloudflare Edge services.",
+      bullets: [
+        { lead: "PT INKA 6-Division Cost API:", body: "Co-architected Laravel 11 / PHP 8.3 / MySQL 8.0 manufacturing tender platform passing 394 automated tests (>6,255 assertions, 100% pass) with -85% HTTP 304 ETag payload savings and SHA-256 audit chains." },
+        { lead: "Edge IIoT & On-Device ML:", body: "Shipped 4G LTE solar paddy telemetry (93.34% Naive Bayes accuracy, 56 B SRAM, UII DSpace), 3-sensor ESP32 forest fire EWS (97.8% sensitivity), hydroponic PHP/MySQL, and dual-MCU smart parking." },
+        { lead: "DevSecOps & Full-Stack Automation:", body: "Built Apply Studio offline PWA, Chrome MV3 Co-Pilot v6.0, 7 Cloudflare Pages Functions (D1 + Turnstile), 9 Google Colab labs (+2 Pyodide WASM), and 11/11 SHA-pinned CI workflows." }
+      ]
+    },
+    risk: {
+      headline: "Rare OT-IT bridge uniting physical Purdue L0-L2 electrical safety with ISO 37001, OWASP Top 10:2025, and cryptographic auditability.",
+      bullets: [
+        { lead: "Cryptographic & SoD Governance:", body: "Enforced ISO 37001 Segregation of Duties across 6 divisions (22 personas), fixed-precision integer ledgers, HTTP 409/422 concurrency locks, and O(1) append-only SHA-256 tamper-evident hash chains." },
+        { lead: "OT-IT Segmentation & AppSec:", body: "Separated L1 physical protection (NVS latch, NC E-Stop, 5 kV galvanic optocouplers) from L4 network/UI layers, aligned with Purdue ISA-95, IEC 62443, and OWASP Top 10:2025." },
+        { lead: "Supply-Chain & ESG Verification:", body: "Zero-bot 40-char SHA-pinned CI, CycloneDX 1.6 SBOM (178 components, 0 OSV CVEs), Gitleaks hygiene, plus IEEE 1366 utility reliability & 87.6% off-grid Solar PV ESG quantification." }
+      ]
+    }
+  };
+
+  function renderValueProposition(roleKey) {
+    var vp = ROLE_VALUE_PROPS[roleKey] || ROLE_VALUE_PROPS.power;
+    if (valHeadlineEl) valHeadlineEl.textContent = vp.headline;
+    if (valBulletsEl) {
+      valBulletsEl.innerHTML = "";
+      vp.bullets.forEach(function (item) {
+        var li = document.createElement("li");
+        var st = document.createElement("strong");
+        st.textContent = item.lead + " ";
+        li.appendChild(st);
+        li.appendChild(document.createTextNode(item.body));
+        valBulletsEl.appendChild(li);
+      });
+    }
+  }
   var jdLatencyEl = byId("jd-matcher-latency");
   var jdPresetBtns = Array.prototype.slice.call(document.querySelectorAll("[data-jd-preset]"));
 
@@ -948,7 +1009,7 @@
 
   var lastJdIntro = JD_TRACK_META.power.intro;
 
-  function evaluateJdText(rawText) {
+  function evaluateJdText(rawText, explicitRoleKey) {
     if (!jdChipsEl || !jdProofsEl) return;
     var t0 = typeof performance !== "undefined" ? performance.now() : 0;
     var low = (" " + (rawText || "").toLowerCase() + " ");
@@ -982,6 +1043,8 @@
 
     var meta = JD_TRACK_META[winTrack];
     lastJdIntro = meta.intro;
+    var rolePropKey = explicitRoleKey || (winTrack === "risk" ? "risk" : (winTrack === "systems" ? "software" : "power"));
+    renderValueProposition(rolePropKey);
 
     var topProofIds = Object.keys(proofScores)
       .sort(function (a, b) { return proofScores[b] - proofScores[a]; })
@@ -1050,7 +1113,7 @@
         jdPresetBtns.forEach(function (x) {
           x.setAttribute("aria-pressed", x.getAttribute("data-jd-preset") === key ? "true" : "false");
         });
-        evaluateJdText(txt);
+        evaluateJdText(txt, key);
         if (btn.classList.contains("hero-lens-pill")) {
           var sec = byId("role-matcher");
           if (sec) sec.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
@@ -1077,7 +1140,30 @@
       });
     }
     jdInput.value = JD_PRESETS.power;
-    evaluateJdText(JD_PRESETS.power);
+    evaluateJdText(JD_PRESETS.power, "power");
+  }
+
+  // Filter complete All-11 shipped engineering projects catalog (#all-projects).
+  var projCatBtns = Array.prototype.slice.call(document.querySelectorAll("[data-proj-cat]"));
+  var projCards = Array.prototype.slice.call(document.querySelectorAll("[data-proj-item]"));
+  var projStatus = byId("all-proj-status");
+  if (projCatBtns.length && projCards.length) {
+    projCatBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-proj-cat") || "all";
+        var visible = 0;
+        projCatBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        projCards.forEach(function (card) {
+          var hide = (cat !== "all" && card.getAttribute("data-proj-item") !== cat);
+          card.hidden = hide;
+          if (!hide) visible += 1;
+        });
+        if (projStatus) {
+          projStatus.textContent = "Showing " + visible + " of " + projCards.length + " verified shipped engineering projects & GitHub repositories.";
+        }
+        logTrace("PROJ_FILTER", "cat=" + cat + " shown=" + visible);
+      });
+    });
   }
 
   // Filter fundamentals troubleshooting cards by engineering layer synchronously.
