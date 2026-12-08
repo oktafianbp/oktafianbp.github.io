@@ -1,5 +1,5 @@
 /* Service worker v14.0.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
-const CACHE_NAME = "obp-workspace-v14-0-0";
+const CACHE_NAME = "obp-workspace-v14-0-1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -30,6 +30,11 @@ const CORE_ASSETS = [
   "./data/dossier_qa.json",
   "./data/sbom_summary.json",
   "./data/repos_snapshot.json",
+  "./assets/media/mockup_3d_scada_workstation.webp",
+  "./assets/media/mockup_3d_motor_cabinet.webp",
+  "./assets/media/mockup_3d_plc_conveyor.webp",
+  "./assets/media/mockup_3d_grid_solar_diorama.webp",
+  "./assets/media/mockup_3d_enterprise_devices.webp",
   "./scada/",
   "./plc-studio/",
   "./twin/",

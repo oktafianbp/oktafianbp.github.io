@@ -429,9 +429,11 @@
       <h2 class="studio-3d-title" data-i18n="studio.heading">Hardware-to-Cloud 3D Studio Mockups &amp; Interactive Exploded Stack</h2>
       <p class="studio-3d-sub" data-i18n="studio.sub">Move your cursor across any 3D plate for depth tilt and radial X-Ray blueprint inspection, sweep with the single-clock Optical Scanner, click to open the Zoom Lightbox, or orbit the 5-layer GPU 3D OT-IT stack.</p>
     </div>
-    <div class="studio-3d-toolbar" role="tablist" aria-label="Switch between 3D Mockup Gallery and Exploded 3D OT-IT Stack">
-      <button type="button" role="tab" class="app-btn-dark is-active" id="studio-mode-gallery" aria-selected="true" data-i18n="studio.tab_gallery">3D Studio Gallery (5 Plates)</button>
-      <button type="button" role="tab" class="app-btn-dark" id="studio-mode-stack" aria-selected="false" data-i18n="studio.tab_stack">Exploded 3D OT-IT Stack</button>
+    <div class="studio-3d-toolbar" role="toolbar" aria-label="3D Studio Controls">
+      <div class="studio-3d-toolbar" role="tablist" aria-label="Switch between 3D Mockup Gallery and Exploded 3D OT-IT Stack">
+        <button type="button" role="tab" class="app-btn-dark is-active" id="studio-mode-gallery" aria-selected="true" data-i18n="studio.tab_gallery">3D Studio Gallery (5 Plates)</button>
+        <button type="button" role="tab" class="app-btn-dark" id="studio-mode-stack" aria-selected="false" data-i18n="studio.tab_stack">Exploded 3D OT-IT Stack</button>
+      </div>
       <button type="button" class="app-btn-dark" id="studio-scan-btn" aria-pressed="false" data-i18n="studio.btn_scan">Optical Scan UI</button>
       <span id="scan-hud-readout" class="scan-hud">Reticle Ready · Move pointer over plates</span>
     </div>
@@ -440,7 +442,7 @@
   <div id="studio-3d-gallery-panel" class="studio-3d-grid">
     <article class="studio-3d-card is-hero-plate tilt-3d-card">
       <div class="chamfer-frame studio-3d-media">
-        <img class="studio-3d-img" src="assets/media/mockup_3d_scada_workstation.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D Studio Mockup of Ultrawide ISA-101 SCADA Monitor and Industrial Tablet">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_scada_workstation.webp" width="1200" height="675" decoding="async" alt="3D Studio Mockup of Ultrawide ISA-101 SCADA Monitor and Industrial Tablet">
         <div class="ink-reveal-layer" aria-hidden="true">
           <svg class="ink-reveal-svg" viewBox="0 0 800 450" fill="none">
             <rect x="40" y="36" width="720" height="378" stroke="#5EEAD4" stroke-opacity="0.4" stroke-dasharray="6 6"/>
@@ -470,7 +472,7 @@
 
     <article class="studio-3d-card tilt-3d-card">
       <div class="chamfer-frame studio-3d-media">
-        <img class="studio-3d-img" src="assets/media/mockup_3d_motor_cabinet.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Isometric 3D Cutaway of 3-Phase Motor Protection DIN-Rail Cabinet">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_motor_cabinet.webp" width="1000" height="750" decoding="async" alt="Isometric 3D Cutaway of 3-Phase Motor Protection DIN-Rail Cabinet">
         <div class="ink-reveal-layer" aria-hidden="true">
           <svg class="ink-reveal-svg" viewBox="0 0 600 450" fill="none">
             <rect x="70" y="60" width="460" height="330" stroke="#5EEAD4" stroke-dasharray="5 5"/>
@@ -500,7 +502,7 @@
 
     <article class="studio-3d-card tilt-3d-card">
       <div class="chamfer-frame studio-3d-media">
-        <img class="studio-3d-img" src="assets/media/mockup_3d_plc_conveyor.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Isometric 3D Diorama of Siemens S7-1200 PLC Rack and Bottling Conveyor">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_plc_conveyor.webp" width="1000" height="750" decoding="async" alt="Isometric 3D Diorama of Siemens S7-1200 PLC Rack and Bottling Conveyor">
         <div class="ink-reveal-layer" aria-hidden="true">
           <svg class="ink-reveal-svg" viewBox="0 0 600 450" fill="none">
             <rect x="65" y="75" width="165" height="295" rx="6" stroke="#5EEAD4" stroke-width="2"/>
@@ -528,7 +530,7 @@
 
     <article class="studio-3d-card tilt-3d-card">
       <div class="chamfer-frame studio-3d-media">
-        <img class="studio-3d-img" src="assets/media/mockup_3d_grid_solar_diorama.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Isometric 3D Diorama of 20 kV Distribution Substation to 600 Wp Solar PV Streetlight">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_grid_solar_diorama.webp" width="1000" height="750" decoding="async" alt="Isometric 3D Diorama of 20 kV Distribution Substation to 600 Wp Solar PV Streetlight">
         <div class="ink-reveal-layer" aria-hidden="true">
           <svg class="ink-reveal-svg" viewBox="0 0 600 450" fill="none">
             <polygon points="90,340 300,220 510,340 300,405" stroke="#5EEAD4" stroke-dasharray="5 5"/>
@@ -557,7 +559,7 @@
 
     <article class="studio-3d-card tilt-3d-card">
       <div class="chamfer-frame studio-3d-media">
-        <img class="studio-3d-img" src="assets/media/mockup_3d_enterprise_devices.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Multi-Device 3D Studio Mockup for 6-Division Enterprise Cost Governance Platform">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_enterprise_devices.webp" width="1200" height="675" decoding="async" alt="Multi-Device 3D Studio Mockup for 6-Division Enterprise Cost Governance Platform">
         <div class="ink-reveal-layer" aria-hidden="true">
           <svg class="ink-reveal-svg" viewBox="0 0 800 450" fill="none">
             <rect x="90" y="90" width="290" height="240" rx="10" stroke="#5EEAD4" stroke-width="2"/>
