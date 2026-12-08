@@ -477,7 +477,7 @@
     renderMotorState();
   }
 
-  // Lab 02: PT PLN 20 kV PDKB Reliability & 600 Wp Solar PV CAPEX.
+  // Lab 02: Part A: PT PLN ULP Kartasura 20 kV PDKB | Part B: KKN RTH Cingkrang 600 Wp Solar PV.
   var PLN_LEDGER = {
     jan: { customers: "895,550", saidi: "25.00 vs 13.74 min", saifi: "1.44x vs 0.55x", kwh: "0.000 kWh", rp: "Rp 0 (Switching)" },
     feb: { customers: "895,550", saidi: "56 Outages Avoided", saifi: "1.44x vs 0.44x", kwh: "2,797.180 kWh", rp: "Rp 3,152,422" },

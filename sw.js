@@ -1,5 +1,5 @@
-/* Service worker v16.1.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
-const CACHE_NAME = "obp-workspace-v16-1-0";
+/* Service worker v17.0.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
+const CACHE_NAME = "obp-workspace-v17-0-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -13,8 +13,8 @@ const CORE_ASSETS = [
   "./styles/v9_atelier.css?v=13.0.0",
   "./styles/v13_apps.css?v=14.0.0",
   "./styles/v14_3d_studio.css?v=14.0.0",
-  "./styles/v15_webgl_3d.css?v=16.1.0",
-  "./styles/v16_3d_experience.css?v=16.1.0",
+  "./styles/v15_webgl_3d.css?v=17.0.0",
+  "./styles/v16_3d_experience.css?v=17.0.0",
   "./scripts/theme-boot.js?v=13.0.0",
   "./scripts/vendor/fuse.basic.min.js",
   "./scripts/vendor/metric-roll.js",
@@ -24,10 +24,12 @@ const CORE_ASSETS = [
   "./scripts/v12_copilot.js?v=14.0.0",
   "./scripts/v13_os.js?v=14.0.0",
   "./scripts/v14_3d_studio.js?v=14.0.0",
-  "./scripts/v15_webgl_core.js?v=16.1.0",
-  "./scripts/v15_scenes.js?v=16.1.0",
-  "./scripts/v16_showcase_3d.js?v=16.1.0",
-  "./scripts/v16_3d_experience.js?v=16.1.0",
+  "./scripts/v15_webgl_core.js?v=17.0.0",
+  "./scripts/v15_scenes.js?v=17.0.0",
+  "./scripts/vendor/three-pbr-bundle.min.js",
+  "./scripts/v17_three_pbr_core.js?v=17.0.0",
+  "./scripts/v16_showcase_3d.js?v=17.0.0",
+  "./scripts/v16_3d_experience.js?v=17.0.0",
   "./scripts/lab_workbench.js?v=13.0.0",
   "./data/tokens.json",
   "./data/adrs.json",
@@ -46,7 +48,8 @@ const CORE_ASSETS = [
   "./design-system/",
   "./api-docs/",
   "./projects/motor-scada/",
-  "./projects/pln-20kv-pdkb-solar/",
+  "./projects/pln-20kv-pdkb/",
+  "./projects/kkn-rth-cingkrang-solar/",
   "./projects/enterprise-cost-governance/",
   "./projects/s7-1200-plc-edge-iiot/",
   "./labs/"

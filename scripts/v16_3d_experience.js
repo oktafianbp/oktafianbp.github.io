@@ -199,7 +199,7 @@
   function mountAppEmblems() {
     var tiles = document.querySelectorAll(".ios-app-tile");
     tiles.forEach(function (tile, idx) {
-      if (tile.querySelector(".ios-app-3d-emblem")) {
+      if (tile.querySelector(".ios-app-pbr-box") || tile.querySelector(".ios-app-3d-emblem")) {
         appEmblemCount += 1;
         return;
       }

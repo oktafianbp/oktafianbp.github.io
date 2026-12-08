@@ -73,7 +73,7 @@ Manifest Digest (SHA-256): ad6fded27730
 ---
 
 ## 9 Verified Computational Colab Pro Labs (Zero-Login Reports)
-- **Lab 01: 20 kV Distribution Power Flow, IEEE 1366 PDKB & 600 Wp Solar PV LCOE**: https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/
+- **Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)**: https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/
   - KPIs: Live-Line Jobs: 347 PDKB Ops, Energy Saved: 18,143.2 kWh, Revenue Protected: Rp 20.57M PLN Tariff, SAIDI / SAIFI Cut: >55% / 68% IEEE 1366
   - Provenance: verified 2026-12-06, seed=2024, samples=25000, sha256=29ebc97f7b39986d
 - **Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination**: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/ | Live WASM: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/wasm/

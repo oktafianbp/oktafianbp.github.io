@@ -1,6 +1,6 @@
 {
   "slug": "01-pln-20kv-pdkb-solar-lcoe",
-  "title": "Lab 01: 20 kV Distribution Power Flow, IEEE 1366 PDKB & 600 Wp Solar PV LCOE",
+  "title": "Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)",
   "track": "Track A: Power & Utility Engineering",
   "colab_url": "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb",
   "github_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",

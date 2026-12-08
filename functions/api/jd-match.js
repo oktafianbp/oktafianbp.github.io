@@ -44,7 +44,7 @@ const PROOFS = {
     id: "pln",
     title: "PT PLN 20 kV Live-Line (PDKB) IEEE 1366 Study & 600 Wp Solar PV",
     org: "PT PLN (Persero) UP3 Surakarta & JUPAMU DOI",
-    case_study: "https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/",
+    case_study: "https://oktafianbp.github.io/projects/pln-20kv-pdkb/",
     colab: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb",
   },
   plc: {

@@ -197,63 +197,120 @@
     return true;
   }
 
+  var i18nTranslating = false;
+  var DYNAMIC_ID_RULES = [
+    [/\bSystem Normal\b/g, "Sistem Normal"],
+    [/\bRunning Normal\b/g, "Berjalan Normal"],
+    [/\bFault Latched\b/g, "Gangguan Terkunci"],
+    [/\bOvercurrent Trip\b/g, "Trip Arus Lebih"],
+    [/\bE-Stop Tripped\b/g, "E-Stop Aktif"],
+    [/\bBreaker CLOSED\b/g, "Pemutus TERTUTUP"],
+    [/\bBreaker OPEN\b/g, "Pemutus TERBUKA"],
+    [/\bOpen Breaker\b/g, "Buka Pemutus"],
+    [/\bClose Breaker\b/g, "Tutup Pemutus"],
+    [/\bAcknowledge Alarm\b/g, "Konfirmasi Alarm"],
+    [/\bClear Fault\b/g, "Reset Gangguan"],
+    [/\bReset Latch\b/g, "Reset Pengunci"],
+    [/\bConveyor Running\b/g, "Konveyor Berjalan"],
+    [/\bFilling Dwell\b/g, "Jeda Pengisian"],
+    [/\bHeater Active\b/g, "Pemanas Aktif"],
+    [/\bEnergy Preserved\b/g, "Energi Terselamatkan"],
+    [/\bRevenue Protected\b/g, "Pendapatan Terlindungi"],
+    [/\bCAPEX Savings\b/g, "Penghematan CAPEX"],
+    [/\bUnit Cost\b/g, "Biaya per Unit"],
+    [/\bNightly Runtime\b/g, "Durasi Nyala Malam"],
+    [/\bBattery Reserve\b/g, "Cadangan Baterai"],
+    [/\bGrounded Answer\b/g, "Jawaban Terverifikasi"],
+    [/\bAsk Agent\b/g, "Tanya Agen"],
+    [/\bCopy Link\b/g, "Salin Tautan"],
+    [/\bCopied\b/g, "Tersalin"],
+    [/\bVerified\b/g, "Terverifikasi"],
+    [/\bPassed\b/g, "Lolos"],
+    [/\bHealthy\b/g, "Sehat"],
+    [/\bReady\b/g, "Siap"],
+  ];
+
+  function translateDynamicText(raw) {
+    if (!raw || raw.length < 3 || raw.length > 260) return null;
+    var out = raw;
+    for (var r = 0; r < DYNAMIC_ID_RULES.length; r += 1) {
+      out = out.replace(DYNAMIC_ID_RULES[r][0], DYNAMIC_ID_RULES[r][1]);
+    }
+    return out !== raw ? out : null;
+  }
+
   function translateExactDom(rootEl, nextLang) {
     if (!rootEl) return;
-    if (nextLang === "en" && enTextNodes && translatedTextNodes.length) {
-      translatedTextNodes.forEach(function (tn) {
-        if (enTextNodes.has(tn)) tn.nodeValue = enTextNodes.get(tn);
-      });
-    }
-    var nodes = rootEl.querySelectorAll("h1, h2, h3, h4, h5, p, a, button, span, label, th, td, li, summary, figcaption, dt, dd, strong, small, option");
-    for (var i = 0; i < nodes.length; i += 1) {
-      var el = nodes[i];
-      if (el.hasAttribute("data-i18n") || el.closest("[data-no-i18n], pre, code, .code-box") || SKIP_TAGS[el.tagName]) continue;
-      if (nextLang === "en") {
-        if (el.dataset && el.dataset.obpEn) {
-          el.textContent = el.dataset.obpEn;
-        }
-        continue;
+    i18nTranslating = true;
+    try {
+      if (nextLang === "en" && enTextNodes && translatedTextNodes.length) {
+        translatedTextNodes.forEach(function (tn) {
+          if (enTextNodes.has(tn)) tn.nodeValue = enTextNodes.get(tn);
+        });
       }
-      if (!i18nPhrasesId) continue;
-      if (hasOnlyTextOrSafeInline(el)) {
-        var raw = el.dataset && el.dataset.obpEn ? el.dataset.obpEn : el.textContent;
-        var norm = normPhrase(raw);
-        if (norm && norm.length >= 2 && i18nPhrasesId[norm]) {
-          if (el.dataset && !el.dataset.obpEn) el.dataset.obpEn = raw;
-          el.textContent = i18nPhrasesId[norm];
-        }
-      } else {
-        for (var j = 0; j < el.childNodes.length; j += 1) {
-          var tn = el.childNodes[j];
-          if (tn.nodeType !== 3) continue;
-          var rawTn = (enTextNodes && enTextNodes.has(tn)) ? enTextNodes.get(tn) : tn.nodeValue;
-          var normTn = normPhrase(rawTn);
-          if (!normTn || normTn.length < 3 || !i18nPhrasesId[normTn]) continue;
-          if (enTextNodes && !enTextNodes.has(tn)) {
-            enTextNodes.set(tn, rawTn);
-            translatedTextNodes.push(tn);
+      var nodes = rootEl.querySelectorAll("h1, h2, h3, h4, h5, p, a, button, span, label, th, td, li, summary, figcaption, dt, dd, strong, small, option");
+      for (var i = 0; i < nodes.length; i += 1) {
+        var el = nodes[i];
+        if (el.hasAttribute("data-i18n") || el.closest("[data-no-i18n], pre, code, .code-box") || SKIP_TAGS[el.tagName]) continue;
+        if (nextLang === "en") {
+          if (el.dataset && el.dataset.obpEn) {
+            el.textContent = el.dataset.obpEn;
+            delete el.dataset.obpId;
           }
-          var lead = (rawTn.match(/^\s*/) || [""])[0];
-          var trail = (rawTn.match(/\s*$/) || [""])[0];
-          tn.nodeValue = lead + i18nPhrasesId[normTn] + trail;
+          continue;
+        }
+        if (!i18nPhrasesId) continue;
+        if (hasOnlyTextOrSafeInline(el)) {
+          var current = el.textContent;
+          if (el.dataset && el.dataset.obpId && current !== el.dataset.obpId) {
+            el.dataset.obpEn = current;
+            delete el.dataset.obpId;
+          }
+          var raw = el.dataset && el.dataset.obpEn ? el.dataset.obpEn : current;
+          var norm = normPhrase(raw);
+          var mapped = (norm && norm.length >= 2 && i18nPhrasesId[norm]) ? i18nPhrasesId[norm] : translateDynamicText(raw);
+          if (mapped && mapped !== current) {
+            if (el.dataset && !el.dataset.obpEn) el.dataset.obpEn = raw;
+            el.textContent = mapped;
+            if (el.dataset) el.dataset.obpId = mapped;
+          }
+        } else {
+          for (var j = 0; j < el.childNodes.length; j += 1) {
+            var tn = el.childNodes[j];
+            if (tn.nodeType !== 3) continue;
+            var rawTn = (enTextNodes && enTextNodes.has(tn)) ? enTextNodes.get(tn) : tn.nodeValue;
+            var normTn = normPhrase(rawTn);
+            var mappedTn = (normTn && normTn.length >= 3 && i18nPhrasesId[normTn]) ? i18nPhrasesId[normTn] : translateDynamicText(rawTn);
+            if (!mappedTn) continue;
+            if (enTextNodes && !enTextNodes.has(tn)) {
+              enTextNodes.set(tn, rawTn);
+              translatedTextNodes.push(tn);
+            }
+            var lead = (rawTn.match(/^\s*/) || [""])[0];
+            var trail = (rawTn.match(/\s*$/) || [""])[0];
+            var finalTn = i18nPhrasesId[normTn] ? (lead + mappedTn + trail) : mappedTn;
+            if (tn.nodeValue !== finalTn) tn.nodeValue = finalTn;
+          }
         }
       }
-    }
-    var phEls = rootEl.querySelectorAll("input[placeholder], textarea[placeholder]");
-    for (var pIdx = 0; pIdx < phEls.length; pIdx += 1) {
-      var pe = phEls[pIdx];
-      if (pe.hasAttribute("data-i18n-placeholder") || pe.closest("[data-no-i18n]")) continue;
-      if (nextLang === "en") {
-        if (pe.dataset && pe.dataset.obpEnPh) pe.placeholder = pe.dataset.obpEnPh;
-        continue;
+      var phEls = rootEl.querySelectorAll("input[placeholder], textarea[placeholder]");
+      for (var pIdx = 0; pIdx < phEls.length; pIdx += 1) {
+        var pe = phEls[pIdx];
+        if (pe.hasAttribute("data-i18n-placeholder") || pe.closest("[data-no-i18n]")) continue;
+        if (nextLang === "en") {
+          if (pe.dataset && pe.dataset.obpEnPh) pe.placeholder = pe.dataset.obpEnPh;
+          continue;
+        }
+        if (!i18nPhrasesId) continue;
+        var rawPh = pe.dataset && pe.dataset.obpEnPh ? pe.dataset.obpEnPh : (pe.getAttribute("placeholder") || "");
+        var normPh = normPhrase(rawPh);
+        if (normPh && i18nPhrasesId[normPh]) {
+          if (pe.dataset && !pe.dataset.obpEnPh) pe.dataset.obpEnPh = rawPh;
+          pe.placeholder = i18nPhrasesId[normPh];
+        }
       }
-      if (!i18nPhrasesId) continue;
-      var rawPh = pe.dataset && pe.dataset.obpEnPh ? pe.dataset.obpEnPh : (pe.getAttribute("placeholder") || "");
-      var normPh = normPhrase(rawPh);
-      if (normPh && i18nPhrasesId[normPh]) {
-        if (pe.dataset && !pe.dataset.obpEnPh) pe.dataset.obpEnPh = rawPh;
-        pe.placeholder = i18nPhrasesId[normPh];
-      }
+    } finally {
+      i18nTranslating = false;
     }
   }
 
@@ -265,16 +322,16 @@
   var i18nMutPending = false;
   if (typeof MutationObserver === "function" && document.body) {
     var i18nMo = new MutationObserver(function (muts) {
-      if (curLang !== "id" || !i18nPhrasesId || i18nMutPending) return;
-      var hasAdded = muts.some(function (m) { return m.addedNodes && m.addedNodes.length > 0; });
-      if (!hasAdded) return;
+      if (i18nTranslating || curLang !== "id" || !i18nPhrasesId || i18nMutPending) return;
+      var hasChange = muts.some(function (m) { return (m.addedNodes && m.addedNodes.length > 0) || m.type === "characterData"; });
+      if (!hasChange) return;
       i18nMutPending = true;
       window.requestAnimationFrame(function () {
         i18nMutPending = false;
-        if (curLang === "id") translateExactDom(document.body, "id");
+        if (curLang === "id" && !i18nTranslating) translateExactDom(document.body, "id");
       });
     });
-    i18nMo.observe(document.body, { childList: true, subtree: true });
+    i18nMo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   function applyLanguage(lang, announce) {
@@ -445,7 +502,8 @@
     { label: "Probe All 7 Live Cloudflare Edge APIs (ms latency)", meta: "Edge", keys: "cloudflare edge api probe health jd-match dossier ics", run: function () { var p = byId("edge-automation-panel"); if (p) p.scrollIntoView({ behavior: "smooth" }); var b = byId("edge-probe-all-btn"); if (b) b.click(); } },
     { label: "Flagship Works Overview", meta: "Home", keys: "top work portfolio", run: function () { navTo("index.html#work"); } },
     { label: "Case Study 01: 15 kW Motor SCADA", meta: "Project", keys: "motor scada pm2230 modbus", run: function () { navTo("projects/motor-scada/"); } },
-    { label: "Case Study 02: PT PLN 20 kV PDKB & Solar PV", meta: "Project", keys: "pln pdkb saidi solar jupamu", run: function () { navTo("projects/pln-20kv-pdkb-solar/"); } },
+    { label: "Case Study 02: PT PLN 20 kV PDKB (Kerja Praktik)", meta: "Project", keys: "pln pdkb saidi saifi kartasura 20kv", run: function () { navTo("projects/pln-20kv-pdkb/"); } },
+    { label: "Case Study 03: KKN UII RTH Cingkrang 600 Wp Solar PV", meta: "Project", keys: "kkn solar pv jupamu cingkrang tepus lifepo4", run: function () { navTo("projects/kkn-rth-cingkrang-solar/"); } },
     { label: "Case Study 03: Enterprise Cost Governance [Dummy]", meta: "Project", keys: "laravel sha256 big4 audit", run: function () { navTo("projects/enterprise-cost-governance/"); } },
     { label: "Case Study 04: S7-1200 PLC & Edge IIoT", meta: "Project", keys: "siemens plc twincat paddy fire", run: function () { navTo("projects/s7-1200-plc-edge-iiot/"); } },
     { label: "All Verified Skills & Specializations (L0-L4)", meta: "Skills", keys: "skills matrix specialization plc scada laravel python puil", run: function () { navTo("index.html#skills-matrix"); } },

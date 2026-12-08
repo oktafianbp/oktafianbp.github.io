@@ -204,7 +204,101 @@ html[data-3d-mode="eco"] .showcase-3d-canvas {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  margin-bottom: 8px;
+}
+
+.pbr-explode-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
   margin-bottom: 10px;
+  border-radius: 6px;
+  background: #0E151D;
+  border: 1px solid #24303D;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #CBD5E1;
+}
+
+.pbr-explode-row label {
+  white-space: nowrap;
+  font-weight: 600;
+  color: #5EEAD4;
+}
+
+.pbr-explode-row input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 72px;
+  accent-color: #5EEAD4;
+  cursor: pointer;
+}
+
+.pbr-explode-row strong {
+  min-width: 42px;
+  text-align: right;
+  color: #F3F5F7;
+}
+
+.ios-app-pbr-box {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 56px;
+  height: 44px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  background: #0C131C;
+  pointer-events: none;
+}
+
+.ios-app-pbr-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-3d-mode="eco"] .ios-app-pbr-box {
+  display: none;
+}
+
+.java-career-stage {
+  margin: 18px 0;
+  border-radius: 12px;
+  background: #0B0F14;
+  border: 1px solid #24303D;
+  color: #F3F5F7;
+  overflow: hidden;
+}
+
+.java-career-viewport {
+  position: relative;
+  width: 100%;
+  height: 248px;
+  background: #090F17;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.java-career-viewport:active {
+  cursor: grabbing;
+}
+
+.java-career-readout {
+  margin: 0;
+  padding: 10px 14px;
+  background: #0E151D;
+  border-top: 1px solid #24303D;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #CBD5E1;
+}
+
+@media (max-width: 640px) {
+  .java-career-viewport {
+    height: 205px;
+  }
 }
 
 /* Diagnostics Card Real-Time Waveform Strip */

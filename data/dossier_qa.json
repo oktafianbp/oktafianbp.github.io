@@ -4,589 +4,1578 @@
   "intents": [
     {
       "id": "ct_300_5a_inrush",
-      "keywords": ["ct", "300/5", "50/5", "inrush", "dol", "saturation", "saturasi", "arus", "start", "180", "25.64", "29.49", "debounce", "7.0", "motor", "15 kw", "protection", "proteksi", "380", "metsect5ma030", "compressor", "kompresor"],
+      "keywords": [
+        "ct",
+        "300/5",
+        "50/5",
+        "inrush",
+        "dol",
+        "saturation",
+        "saturasi",
+        "arus",
+        "start",
+        "180",
+        "25.64",
+        "29.49",
+        "debounce",
+        "7.0",
+        "motor",
+        "15 kw",
+        "protection",
+        "proteksi",
+        "380",
+        "metsect5ma030",
+        "compressor",
+        "kompresor"
+      ],
       "q_en": "Why use 300/5 A CTs instead of 50/5 A on a 15 kW motor?",
       "q_id": "Mengapa memakai CT 300/5 A bukan 50/5 A pada motor 15 kW?",
       "a_en": "A 15 kW (380 VAC) compressor draws I_nom = 25.64 A steady state, but Direct-On-Line (DOL) startup pulls 6x-7x inrush (~180 A). A 50/5 A CT saturates magnetically during startup, distorting RMS sensing. Using 300/5 A Class 0.5 CTs (METSECT5MA030) keeps flux linear through startup while maintaining accurate metering, paired with a 7.0 s startup debounce before sustained trip at >= 29.49 A (115% I_nom).",
       "a_id": "Kompresor 15 kW (380 VAC) berarus nominal I_nom = 25,64 A, namun saat start DOL menarik inrush 6x-7x (~180 A). CT 50/5 A mengalami saturasi magnetik sehingga pembacaan rusak. CT 300/5 A Class 0.5 (METSECT5MA030) menjaga fluks tetap linear saat start tanpa mengorbankan akurasi steady-state, dipadukan dengan jendela debounce 7,0 detik sebelum trip >= 29,49 A (115% I_nom).",
       "citations": [
-        {"label": "Motor SCADA Case Study", "href": "projects/motor-scada/"},
-        {"label": "Live Control Room (/scada/)", "href": "scada/"},
-        {"label": "Run Motor WASM Lab", "href": "labs/02-iec60947-motor-inrush-ct/wasm/"}
+        {
+          "label": "Motor SCADA Case Study",
+          "href": "projects/motor-scada/"
+        },
+        {
+          "label": "Live Control Room (/scada/)",
+          "href": "scada/"
+        },
+        {
+          "label": "Run Motor WASM Lab",
+          "href": "labs/02-iec60947-motor-inrush-ct/wasm/"
+        }
       ],
-      "followups": ["dual_core_emc", "star_inka_motor_inrush_fix", "fuji_scn2_contactor_margin"]
+      "followups": [
+        "dual_core_emc",
+        "star_inka_motor_inrush_fix",
+        "fuji_scn2_contactor_margin"
+      ]
     },
     {
       "id": "dual_core_emc",
-      "keywords": ["esp32", "dual core", "dual-core", "freertos", "emc", "optocoupler", "el817", "modbus", "rs485", "stall", "wifi", "emi", "pt100", "max31865", "fuji", "scada", "pm2230", "schneider", "mqtt", "thingsboard", "panel"],
+      "keywords": [
+        "esp32",
+        "dual core",
+        "dual-core",
+        "freertos",
+        "emc",
+        "optocoupler",
+        "el817",
+        "modbus",
+        "rs485",
+        "stall",
+        "wifi",
+        "emi",
+        "pt100",
+        "max31865",
+        "fuji",
+        "scada",
+        "pm2230",
+        "schneider",
+        "mqtt",
+        "thingsboard",
+        "panel"
+      ],
       "q_en": "How was Web SCADA latency kept < 10 ms without blocking protection?",
       "q_id": "Bagaimana menjaga Web SCADA < 10 ms tanpa mengganggu proteksi?",
       "a_en": "Single-loop Wi-Fi/HTTP stalls delayed Modbus polling by 200-800 ms. Oktafian pinned deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU (9600 8E1) + SPI MAX31865 PT100 protection and NVS flash fault latching strictly to ESP32 Core 1, isolating < 10 ms WebSocket HMI and ThingsBoard MQTT to Core 0, plus left/right 220 VAC vs 3.3 V/5 V duct separation and 5 kV EL817 optocouplers driving a 50 A Fuji SC-N2 contactor (+35% AC-3 margin).",
       "a_id": "Loop tunggal Wi-Fi/HTTP sempat menunda polling Modbus 200-800 ms. Oktafian mengunci loop proteksi deterministik 500 ms Modbus RTU RS-485 (Schneider PM2230) + SPI PT100 dan NVS latch ke Core 1 ESP32, memisahkan WebSocket HMI < 10 ms + MQTT ke Core 0, serta memisahkan jalur kabel 220 VAC kiri vs 3,3 V/5 V kanan memakai optocoupler EL817 5 kV dan kontaktor Fuji SC-N2 50 A.",
       "citations": [
-        {"label": "Motor SCADA Case Study", "href": "projects/motor-scada/"},
-        {"label": "Live SCADA Control Room", "href": "scada/"}
+        {
+          "label": "Motor SCADA Case Study",
+          "href": "projects/motor-scada/"
+        },
+        {
+          "label": "Live SCADA Control Room",
+          "href": "scada/"
+        }
       ],
-      "followups": ["adr_0001_freertos", "ct_300_5a_inrush", "modbus_rtu_word_order"]
+      "followups": [
+        "adr_0001_freertos",
+        "ct_300_5a_inrush",
+        "modbus_rtu_word_order"
+      ]
     },
     {
       "id": "pln_pdkb_results",
-      "keywords": ["pln", "20 kv", "pdkb", "saidi", "saifi", "kwh", "18143", "18,143", "surakarta", "kartasura", "peparnas", "k3", "switchgear", "live line"],
+      "keywords": [
+        "pln",
+        "20 kv",
+        "pdkb",
+        "saidi",
+        "saifi",
+        "kwh",
+        "18143",
+        "18,143",
+        "surakarta",
+        "kartasura",
+        "peparnas",
+        "k3",
+        "switchgear",
+        "live line"
+      ],
       "q_en": "What were the verified PT PLN 20 kV PDKB & PEPARNAS XVII results?",
       "q_id": "Apa hasil terukur magang PT PLN 20 kV PDKB dan siaga PEPARNAS XVII?",
       "a_en": "At PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Oct-Nov 2024), Oktafian assisted K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. In a management-approved report covering 347 PDKB live-line jobs across 895,550 to 908,834 customers, PDKB cut SAIDI >55% and SAIFI 68%, preserving 18,143.197 kWh and Rp 20,566,420.53 (isolating incomplete baseline rows honestly).",
       "a_id": "Di PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Analisis laporan resmi atas 347 pekerjaan PDKB (908.834 pelanggan) membuktikan penurunan SAIDI >55% dan SAIFI 68%, menyelamatkan 18.143,197 kWh senilai Rp 20.566.420,53.",
       "citations": [
-        {"label": "20 kV & Solar Case Study", "href": "projects/pln-20kv-pdkb-solar/"},
-        {"label": "2.5D Digital Twin (/twin/)", "href": "twin/"},
-        {"label": "Grid Lab 01", "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"}
+        {
+          "label": "20 kV & Solar Case Study",
+          "href": "projects/pln-20kv-pdkb/"
+        },
+        {
+          "label": "2.5D Digital Twin (/twin/)",
+          "href": "twin/"
+        },
+        {
+          "label": "Grid Lab 01",
+          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
+        }
       ],
-      "followups": ["ieee_1366_metrics_detail", "star_pln_peparnas_standby", "jupamu_solar_pv"]
+      "followups": [
+        "ieee_1366_metrics_detail",
+        "star_pln_peparnas_standby",
+        "jupamu_solar_pv"
+      ]
     },
     {
       "id": "jupamu_solar_pv",
-      "keywords": ["solar", "pv", "plts", "600 w", "600 wp", "jupamu", "doi", "lifepo4", "gunung kidul", "capex", "87.6", "kkn", "pju", "street light"],
+      "keywords": [
+        "solar",
+        "pv",
+        "plts",
+        "600 w",
+        "600 wp",
+        "jupamu",
+        "doi",
+        "lifepo4",
+        "gunung kidul",
+        "capex",
+        "87.6",
+        "kkn",
+        "pju",
+        "street light"
+      ],
       "q_en": "Tell me about the JUPAMU 2026 peer-reviewed Solar PV publication.",
       "q_id": "Bagaimana detail publikasi ilmiah PLTS 600 Wp di JUPAMU 2026?",
       "a_en": "Oktafian led a 5-member multidisciplinary team in Gunung Kidul commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights with automatic LDR dusk-to-dawn control (11-12 hr/night, 20-36 hr reserve). Unit cost reached Rp 253,000 vs Rp 2,036,000 for grid extension (87.6% CAPEX savings), published in JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297.",
       "a_id": "Oktafian memimpin tim 5 anggota di Gunung Kidul merancang dan mengoperasikan 6 titik PJU PLTS off-grid 100 Wp (total 600 Wp, baterai LiFePO4 cadangan 20-36 jam, kontrol LDR 11-12 jam/malam) dengan efisiensi CAPEX 87,6% (Rp 253.000 vs Rp 2.036.000 tarik jaringan), terbit di JUPAMU Vol. 1 No. 3 (Mei 2026), DOI 10.66031/jupamu.v1i3.297.",
       "citations": [
-        {"label": "Verify DOI 10.66031", "href": "https://doi.org/10.66031/jupamu.v1i3.297", "ext": true},
-        {"label": "2.5D Solar PV Twin (/twin/)", "href": "twin/"},
-        {"label": "Solar LCOE Lab 01", "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"}
+        {
+          "label": "Verify DOI 10.66031",
+          "href": "https://doi.org/10.66031/jupamu.v1i3.297",
+          "ext": true
+        },
+        {
+          "label": "2.5D Solar PV Twin (/twin/)",
+          "href": "twin/"
+        },
+        {
+          "label": "Solar LCOE Lab 01",
+          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
+        }
       ],
-      "followups": ["star_kkn_solar_leadership", "adr_0004_pdkb_lifepo4", "pln_pdkb_results"]
+      "followups": [
+        "star_kkn_solar_leadership",
+        "adr_0004_pdkb_lifepo4",
+        "pln_pdkb_results"
+      ]
     },
     {
       "id": "plc_s7_1200",
-      "keywords": ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "interlock", "e-stop", "bottle", "botol", "iec 61131"],
+      "keywords": [
+        "plc",
+        "siemens",
+        "s7-1200",
+        "tia portal",
+        "twincat",
+        "beckhoff",
+        "lad",
+        "fbd",
+        "scl",
+        "interlock",
+        "e-stop",
+        "bottle",
+        "botol",
+        "iec 61131"
+      ],
       "q_en": "What is verified in the Siemens S7-1200 & Beckhoff TwinCAT 3 PLC work?",
       "q_id": "Apa bukti pengalaman PLC Siemens S7-1200 dan TwinCAT 3?",
       "a_en": "Oktafian programmed 10 industrial LAD/FBD/SCL modules in Siemens TIA Portal (CPU 1214 DC/DC/DC) plus Beckhoff TwinCAT 3 Structured Text. The flagship automated milk-filling line enforces hardwired Normally Closed E-Stop (%I0.1, fail-safe on wire break), mutual-exclusion interlocks between Conveyor (%Q0.0) and Fill Valve (%Q0.1) with 0 overlap states verified across 10,000 simulated scans, heater loop (%Q0.4 < 63 C), and low-level refill/alarm (%Q0.6/%Q0.5 < 50 L).",
       "a_id": "Oktafian memprogram 10 modul LAD/FBD/SCL pada Siemens TIA Portal (CPU 1214) dan Beckhoff TwinCAT 3 Structured Text. Lini pengisian botol otomatisnya menerapkan E-Stop Normally Closed (%I0.1 fail-safe bila kabel putus), interlock mutual-exclusion Konveyor (%Q0.0) vs Katup Isi (%Q0.1) dengan 0 overlap di 10.000 scan, pemanas < 63 C, dan alarm level < 50 L.",
       "citations": [
-        {"label": "PLC Case Study", "href": "projects/s7-1200-plc-edge-iiot/"},
-        {"label": "Live PLC Studio (/plc-studio/)", "href": "plc-studio/"},
-        {"label": "Run PLC WASM Lab", "href": "labs/06-plc-s7-1200-scan-interlock/wasm/"}
+        {
+          "label": "PLC Case Study",
+          "href": "projects/s7-1200-plc-edge-iiot/"
+        },
+        {
+          "label": "Live PLC Studio (/plc-studio/)",
+          "href": "plc-studio/"
+        },
+        {
+          "label": "Run PLC WASM Lab",
+          "href": "labs/06-plc-s7-1200-scan-interlock/wasm/"
+        }
       ],
-      "followups": ["adr_0003_nc_estop_plc", "ct_300_5a_inrush", "industrial_os_apps"]
+      "followups": [
+        "adr_0003_nc_estop_plc",
+        "ct_300_5a_inrush",
+        "industrial_os_apps"
+      ]
     },
     {
       "id": "cost_governance_laravel",
-      "keywords": ["laravel", "php", "mysql", "394", "6255", "sha-256", "sha256", "iso 37001", "owasp", "etag", "cost", "biaya", "governance", "inka", "nda", "dummy", "gitlab", "enterprise"],
+      "keywords": [
+        "laravel",
+        "php",
+        "mysql",
+        "394",
+        "6255",
+        "sha-256",
+        "sha256",
+        "iso 37001",
+        "owasp",
+        "etag",
+        "cost",
+        "biaya",
+        "governance",
+        "inka",
+        "nda",
+        "dummy",
+        "gitlab",
+        "enterprise"
+      ],
       "q_en": "What software engineering & security depth is proved in the Laravel platform?",
       "q_id": "Bagaimana pembuktian rekayasa perangkat lunak Laravel, keamanan, & 394 tes?",
       "a_en": "At PT INKA EDC, Oktafian co-architected a 6-division rolling stock cost-estimation and tiered executive approval platform (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) supporting 2,000-unit BOMs, monotonic Incoterms 2020 stages, ISO 37001 Segregation of Duties (22 personas), fixed-precision integer arithmetic, HTTP 409 OCC, HTTP 422 upstream locks, append-only SHA-256 hash chains verified in O(1) memory, -85% HTTP 304 ETag payload savings, and 394 automated tests (>6,255 assertions). Public demos strictly use clean-room [DUMMY EXAMPLE] integers to respect NDA.",
       "a_id": "Di PT INKA EDC, Oktafian turut merancang platform estimasi biaya manufaktur 6 divisi (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) dengan ISO 37001 Segregation of Duties (22 persona), aritmetika presisi tetap (tanpa drift float), kunci konkurensi HTTP 409/422, rantai audit SHA-256 O(1), penghematan payload -85% HTTP 304 ETag, dan 394 tes otomatis (>6.255 asersi). Demo publik memakai angka [DUMMY EXAMPLE] demi mematuhi NDA.",
       "citations": [
-        {"label": "Cost Governance Case Study", "href": "projects/enterprise-cost-governance/"},
-        {"label": "Audit Lab 04 (SHA-256 Verifier)", "href": "labs/04-cost-governance-var-sha256/"},
-        {"label": "Clean-Room GitHub Repo", "href": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance", "ext": true}
+        {
+          "label": "Cost Governance Case Study",
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "label": "Audit Lab 04 (SHA-256 Verifier)",
+          "href": "labs/04-cost-governance-var-sha256/"
+        },
+        {
+          "label": "Clean-Room GitHub Repo",
+          "href": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
+          "ext": true
+        }
       ],
-      "followups": ["adr_0002_sha256_sod", "tradeoff_raw_sql_vs_orm", "star_inka_cost_concurrency"]
+      "followups": [
+        "adr_0002_sha256_sod",
+        "tradeoff_raw_sql_vs_orm",
+        "star_inka_cost_concurrency"
+      ]
     },
     {
       "id": "uii_thesis_edge_ml",
-      "keywords": ["thesis", "skripsi", "paddy", "sawah", "93.34", "naive bayes", "sim7000e", "4g", "lte", "tcs3200", "2302000", "2.30m", "dspace", "emlearn", "tinyml", "56 b"],
+      "keywords": [
+        "thesis",
+        "skripsi",
+        "paddy",
+        "sawah",
+        "93.34",
+        "naive bayes",
+        "sim7000e",
+        "4g",
+        "lte",
+        "tcs3200",
+        "2302000",
+        "2.30m",
+        "dspace",
+        "emlearn",
+        "tinyml",
+        "56 b"
+      ],
       "q_en": "How did the UII solar 4G LTE thesis achieve 93.34% on-device ML accuracy?",
       "q_id": "Bagaimana detail skripsi IoT sawah 4G LTE tenaga surya & Naive Bayes 93,34%?",
       "a_en": "Oktafian's defended UII undergraduate thesis deployed an off-grid 2.2 m solar telemetry pole (21.41 V solar open-loop regulated to 12.00 V via XL4015, ~2.8-day autonomy) combining SIM7000E 4G LTE/NB-IoT, FC-28 moisture, and TCS3200 optical RGB sensing. An on-device Gaussian Naive Bayes classifier (6 classes, 56 B SRAM weights) achieved 93.34% field accuracy (n = 50, mean error 6.66%) at an exact Rp 2,302,000 zero-variance BOM, archived openly in UII DSpace (handle 123456789/58423).",
       "a_id": "Skripsi UII Oktafian membangun tiang telemetri sawah 2,2 m bertenaga surya penuh (21,41 V teregulasi 12,00 V via XL4015, otonomi ~2,8 hari) dengan SIM7000E 4G LTE, sensor kelembapan FC-28, dan TCS3200 RGB. Klasifikasi Gaussian Naive Bayes langsung di perangkat (56 B SRAM) mencapai akurasi lapangan 93,34% (n = 50) tepat sesuai anggaran Rp 2.302.000, tersimpan terbuka di UII DSpace.",
       "citations": [
-        {"label": "UII DSpace Handle", "href": "https://dspace.uii.ac.id/handle/123456789/58423", "ext": true},
-        {"label": "Interactive TinyML Lab 03", "href": "labs/03-edge-tinyml-emlearn-quantization/"},
-        {"label": "2.5D Paddy Twin (/twin/)", "href": "twin/"}
+        {
+          "label": "UII DSpace Handle",
+          "href": "https://dspace.uii.ac.id/handle/123456789/58423",
+          "ext": true
+        },
+        {
+          "label": "Interactive TinyML Lab 03",
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
+        },
+        {
+          "label": "2.5D Paddy Twin (/twin/)",
+          "href": "twin/"
+        }
       ],
-      "followups": ["adr_0005_tinyml_offline", "iot_hardware_portfolio", "jupamu_solar_pv"]
+      "followups": [
+        "adr_0005_tinyml_offline",
+        "iot_hardware_portfolio",
+        "jupamu_solar_pv"
+      ]
     },
     {
       "id": "iot_hardware_portfolio",
-      "keywords": ["fire", "kebakaran", "hydroponic", "hidroponik", "parking", "parkir", "hc-sr04", "dht11", "dht22", "mq-135", "esp8266", "uart", "97.8"],
+      "keywords": [
+        "fire",
+        "kebakaran",
+        "hydroponic",
+        "hidroponik",
+        "parking",
+        "parkir",
+        "hc-sr04",
+        "dht11",
+        "dht22",
+        "mq-135",
+        "esp8266",
+        "uart",
+        "97.8"
+      ],
       "q_en": "What additional embedded IIoT hardware builds exist in the 11 repos?",
       "q_id": "Apa saja proyek hardware IIoT lain di antara 11 repositori GitHub?",
       "a_en": "Beyond the 15 kW SCADA and 4G LTE Thesis pole, Oktafian built 3 more documented hardware systems: (1) ESP32 3-Sensor Forest Fire Early Warning fusing IR Flame (< 2000), DHT11 (>= 30 C), and MQ-135 (> 1800) with OLED alerts and 97.8% sensitivity across 50k ROC frames (Lab 05); (2) ESP32 Hydroponic Telemetry with HC-SR04 (<= 20.0 cm) interlock and prepared-SQLi-safe PHP/MySQL portal (Lab 08 + YouTube demos); (3) Dual-MCU Arduino Uno + ESP8266 9600 bps UART Smart Parking safety monitor (Lab 09).",
       "a_id": "Selain SCADA 15 kW dan Skripsi 4G LTE, terdapat 3 proyek hardware terdokumentasi lainnya: (1) Detektor Kebakaran Hutan ESP32 fusi 3 sensor (IR Flame, DHT11 >= 30 C, MQ-135, sensitivitas 97,8% pada 50 ribu frame ROC, Lab 05); (2) Hidroponik ESP32 + HC-SR04 <= 20 cm dengan portal PHP/MySQL anti-SQLi (Lab 08); (3) Smart Parking Dual-MCU Arduino Uno + ESP8266 UART 9600 bps (Lab 09).",
       "citations": [
-        {"label": "All 11 Projects Catalog", "href": "index.html#all-projects"},
-        {"label": "Interactive Labs Hub", "href": "labs/"}
+        {
+          "label": "All 11 Projects Catalog",
+          "href": "index.html#all-projects"
+        },
+        {
+          "label": "Interactive Labs Hub",
+          "href": "labs/"
+        }
       ],
-      "followups": ["adr_0006_fire_fusion", "uii_thesis_edge_ml", "dual_core_emc"]
+      "followups": [
+        "adr_0006_fire_fusion",
+        "uii_thesis_edge_ml",
+        "dual_core_emc"
+      ]
     },
     {
       "id": "education_iabee_smk",
-      "keywords": ["education", "pendidikan", "uii", "gpa", "ipk", "3.20", "iabee", "washington accord", "ban-pt", "smk", "telkom", "mikrotik", "ukk", "srk"],
+      "keywords": [
+        "education",
+        "pendidikan",
+        "uii",
+        "gpa",
+        "ipk",
+        "3.20",
+        "iabee",
+        "washington accord",
+        "ban-pt",
+        "smk",
+        "telkom",
+        "mikrotik",
+        "ukk",
+        "srk"
+      ],
       "q_en": "What are Oktafian's academic degrees & international accreditations?",
       "q_id": "Apa riwayat pendidikan, IPK, akreditasi IABEE, & sertifikasi kompetensi?",
       "a_en": "Oktafian earned a B.Eng. (S.T.) in Electrical Engineering from Universitas Islam Indonesia (Sep 2021 - Oct 2025, GPA 3.20 / 4.00, 144 SKS). The program holds BAN-PT Unggul and IABEE international accreditation (Full Signatory of the IEA Washington Accord). Previously at SMK Telkom Malang (2018 - 2021, Computer & Network Engineering, avg 89.94/100), he earned a UKK Network Technician certification with PT BEON Intermedia x MikroTik (VLAN & Routing, No. SRK/479).",
       "a_id": "Oktafian adalah Sarjana Teknik (S.T.) Teknik Elektro Universitas Islam Indonesia (Sep 2021 - Okt 2025, IPK 3,20 / 4,00, 144 SKS) dari program studi terakreditasi Unggul BAN-PT dan IABEE (Full Signatory Washington Accord). Sebelumnya di SMK Telkom Malang (2018-2021, TKJ, rata-rata 89,94/100), tersertifikasi UKK Teknisi Jaringan PT BEON Intermedia x MikroTik (SRK/479).",
       "citations": [
-        {"label": "Education & Timeline", "href": "index.html#about"},
-        {"label": "JSON Resume v1.0", "href": "resume.json"}
+        {
+          "label": "Education & Timeline",
+          "href": "index.html#about"
+        },
+        {
+          "label": "JSON Resume v1.0",
+          "href": "resume.json"
+        }
       ],
-      "followups": ["toefl_english", "mikrotik_network_ukk", "cv_downloads_contact"]
+      "followups": [
+        "toefl_english",
+        "mikrotik_network_ukk",
+        "cv_downloads_contact"
+      ]
     },
     {
       "id": "toefl_english",
-      "keywords": ["toefl", "english", "inggris", "590", "listening", "c1", "cefr", "b2", "1507638", "communication", "bahasa"],
+      "keywords": [
+        "toefl",
+        "english",
+        "inggris",
+        "590",
+        "listening",
+        "c1",
+        "cefr",
+        "b2",
+        "1507638",
+        "communication",
+        "bahasa"
+      ],
       "q_en": "What is his verified English proficiency for multinational teams?",
       "q_id": "Berapa skor TOEFL dan kemampuan Bahasa Inggris untuk tim global?",
       "a_en": "Oktafian holds an Official ETS TOEFL ITP Level 1 score of 590 (Silver Certificate No. 1507638, tested 07 Oct 2025): overall CEFR B2 (cut >= 543) with Listening 63/68 (CEFR C1), Structure & Written Expression 63/68, and Reading 51/67. The privacy-safe public certificate PDF is linked directly in the dossier.",
       "a_id": "Oktafian memiliki sertifikat resmi ETS TOEFL ITP Level 1 skor 590 (Silver, No. 1507638, 07 Okt 2025): tingkat keseluruhan CEFR B2 (ambang >= 543), dengan kemampuan Listening 63/68 (setara CEFR C1), Structure 63/68, dan Reading 51/67. Salinan sertifikat publik bebas PII tersedia untuk verifikasi langsung.",
       "citations": [
-        {"label": "Open TOEFL 590 PDF", "href": "assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf"}
+        {
+          "label": "Open TOEFL 590 PDF",
+          "href": "assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf"
+        }
       ],
-      "followups": ["education_iabee_smk", "availability_relocation", "datacenter_bms_controls"]
+      "followups": [
+        "education_iabee_smk",
+        "availability_relocation",
+        "datacenter_bms_controls"
+      ]
     },
     {
       "id": "availability_relocation",
-      "keywords": ["available", "relocation", "relokasi", "shift", "location", "lokasi", "madiun", "jakarta", "singapore", "remote", "kapan", "ready", "notice"],
+      "keywords": [
+        "available",
+        "relocation",
+        "relokasi",
+        "shift",
+        "location",
+        "lokasi",
+        "madiun",
+        "jakarta",
+        "singapore",
+        "remote",
+        "kapan",
+        "ready",
+        "notice"
+      ],
       "q_en": "When can he start, and is he open to shift work & relocation?",
       "q_id": "Kapan bisa mulai bekerja, dan apakah siap sistem shift & relokasi?",
       "a_en": "Based in Madiun, East Java, Indonesia, Oktafian is immediately available for full-time onboarding, accustomed to strict K3 field safety and shift standby duties (proven during PT PLN PEPARNAS XVII zero-outage standby), and open to nationwide relocation across Indonesia as well as APAC, Middle East, Europe, or remote international engineering roles.",
       "a_id": "Berdomisili di Madiun, Jawa Timur, Oktafian siap bergabung segera untuk posisi penuh waktu, terbiasa disiplin K3 lapangan & piket standby (terbukti nol pemadaman di PT PLN saat siaga PEPARNAS XVII), serta bersedia relokasi di seluruh Indonesia maupun penempatan internasional / remote.",
       "citations": [
-        {"label": "Field Relocation Globe", "href": "index.html#about"},
-        {"label": "Contact & Schedule", "href": "index.html#dossier"}
+        {
+          "label": "Field Relocation Globe",
+          "href": "index.html#about"
+        },
+        {
+          "label": "Contact & Schedule",
+          "href": "index.html#dossier"
+        }
       ],
-      "followups": ["toefl_english", "pln_pdkb_results", "cv_downloads_contact"]
+      "followups": [
+        "toefl_english",
+        "pln_pdkb_results",
+        "cv_downloads_contact"
+      ]
     },
     {
       "id": "ai_fundamentals_discipline",
-      "keywords": ["ai", "vibe", "vibecode", "fundamental", "troubleshooting", "automation", "testing", "sbom", "ci", "lighthouse", "playwright"],
+      "keywords": [
+        "ai",
+        "vibe",
+        "vibecode",
+        "fundamental",
+        "troubleshooting",
+        "automation",
+        "testing",
+        "sbom",
+        "ci",
+        "lighthouse",
+        "playwright"
+      ],
       "q_en": "How does Oktafian use AI & automation without 'vibe-coding'?",
       "q_id": "Bagaimana Oktafian memakai AI & otomasi dengan kuat secara fundamental (bukan vibe code)?",
       "a_en": "Oktafian treats AI as an accelerator only after verifying first-principles physics, IEC/IEEE equations, NC hardware safety logic, and SQL/ACID invariants. Every deliverable passes deterministic gates: 394 PHPUnit tests (>6,255 assertions), Playwright + axe-core checks, Lighthouse CI (>= 98), 40-char SHA-pinned workflows (0 CVEs, CycloneDX 1.6 SBOM with 178 packages), and 9 public Google Colab + 2 Pyodide WASM verifications.",
       "a_id": "Oktafian menggunakan AI sebagai akselerator setelah mengunci persamaan fisika/IEC/IEEE, logika keselamatan NC hardware, dan skema ACID terlebih dahulu. Setiap kode wajib lolos gerbang deterministik: 394 tes PHPUnit, uji Playwright + axe-core, Lighthouse CI, CycloneDX 1.6 SBOM (0 CVE), serta 9 lab Google Colab (+2 WASM).",
       "citations": [
-        {"label": "Fundamentals & Troubleshooting", "href": "index.html#fundamentals"},
-        {"label": "Design System & SBOM Foundry", "href": "design-system/"}
+        {
+          "label": "Fundamentals & Troubleshooting",
+          "href": "index.html#fundamentals"
+        },
+        {
+          "label": "Design System & SBOM Foundry",
+          "href": "design-system/"
+        }
       ],
-      "followups": ["cyclonedx_sbom_zero_bot", "remote_mcp_server", "dual_core_emc"]
+      "followups": [
+        "cyclonedx_sbom_zero_bot",
+        "remote_mcp_server",
+        "dual_core_emc"
+      ]
     },
     {
       "id": "big4_risk_governance",
-      "keywords": ["big 4", "deloitte", "pwc", "ey", "kpmg", "risk", "audit", "purdue", "iec 62443", "esg", "security", "cyber", "advisory"],
+      "keywords": [
+        "big 4",
+        "deloitte",
+        "pwc",
+        "ey",
+        "kpmg",
+        "risk",
+        "audit",
+        "purdue",
+        "iec 62443",
+        "esg",
+        "security",
+        "cyber",
+        "advisory"
+      ],
       "q_en": "Why is Oktafian suited for Big 4 Technology Risk, OT Security, or ESG?",
       "q_id": "Mengapa cocok untuk Big 4 Technology Risk, OT Security, atau ESG?",
       "a_en": "He pairs hands-on Purdue L0-L2 OT safety (20 kV PT PLN live switchgear, 5 kV EL817 opto-isolation, hardwired NC PLC interlocks) with enterprise controls: ISO 37001 Segregation of Duties across 22 personas, OWASP Top 10:2025, append-only SHA-256 tamper detection verified by 394 tests, CycloneDX 1.6 SBOM governance, plus quantified Scope-2 reliability (18,143.2 kWh) and 87.6% off-grid Solar PV ESG economics.",
       "a_id": "Ia memadukan penguasaan OT lapangan Purdue L0-L2 (20 kV PLN, opto-isolasi 5 kV, interlock PLC NC) dengan tata kelola TI: ISO 37001 Segregation of Duties 22 persona, OWASP Top 10:2025, audit SHA-256 anti-ubah (394 tes), CycloneDX 1.6 SBOM, serta kuantifikasi ESG kelistrikan 18.143,2 kWh dan efisiensi PLTS 87,6%.",
       "citations": [
-        {"label": "Cost Governance Study", "href": "projects/enterprise-cost-governance/"},
-        {"label": "Design & SBOM Foundry", "href": "design-system/"}
+        {
+          "label": "Cost Governance Study",
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "label": "Design & SBOM Foundry",
+          "href": "design-system/"
+        }
       ],
-      "followups": ["standards_honesty_guardrail", "nda_clean_room_policy", "cost_governance_laravel"]
+      "followups": [
+        "standards_honesty_guardrail",
+        "nda_clean_room_policy",
+        "cost_governance_laravel"
+      ]
     },
     {
       "id": "datacenter_bms_controls",
-      "keywords": ["data center", "datacenter", "aws", "equinix", "bms", "epms", "facility", "critical", "ups", "chiller", "uptime"],
+      "keywords": [
+        "data center",
+        "datacenter",
+        "aws",
+        "equinix",
+        "bms",
+        "epms",
+        "facility",
+        "critical",
+        "ups",
+        "chiller",
+        "uptime"
+      ],
       "q_en": "How does his experience map to Data Center Electrical / BMS Controls?",
       "q_id": "Sejauh mana kecocokan untuk Data Center Electrical & BMS/Controls?",
       "a_en": "Direct transfer across 4 pillars: (1) 20 kV utility switchgear & zero-outage PEPARNAS XVII standby discipline (0 K3 incidents); (2) 380 VAC 3-phase motor protection + Schneider PM2230 Modbus RS-485 metering & 300/5 A Class 0.5 CT sizing; (3) PT100 thermal telemetry & Sparkplug B stale-quality NDEATH fault detection so silent zeros never mask failures; (4) ETS TOEFL ITP 590 (Listening 63/68 C1) for global operations.",
       "a_id": "Keahlian langsung relevan di 4 pilar: (1) switchgear 20 kV & siaga nol-padam PEPARNAS XVII (0 insiden K3); (2) panel proteksi motor 380 VAC + Schneider PM2230 Modbus RS-485 & CT 300/5 A; (3) telemetri suhu PT100 + deteksi kualitas basi Sparkplug B NDEATH; (4) TOEFL ITP 590 (Listening C1) siap shift operasional global.",
       "citations": [
-        {"label": "Live SCADA Control Room", "href": "scada/"},
-        {"label": "Data Center Value Fit", "href": "index.html#role-matcher"}
+        {
+          "label": "Live SCADA Control Room",
+          "href": "scada/"
+        },
+        {
+          "label": "Data Center Value Fit",
+          "href": "index.html#role-matcher"
+        }
       ],
-      "followups": ["sparkplug_b_ndeath", "sbo_select_before_operate", "pln_pdkb_results"]
+      "followups": [
+        "sparkplug_b_ndeath",
+        "sbo_select_before_operate",
+        "pln_pdkb_results"
+      ]
     },
     {
       "id": "automation_edge_ecosystem",
-      "keywords": ["edge", "cloudflare", "d1", "turnstile", "pwa", "extension", "chrome", "colab", "wasm", "api", "ics", "vcard"],
+      "keywords": [
+        "edge",
+        "cloudflare",
+        "d1",
+        "turnstile",
+        "pwa",
+        "extension",
+        "chrome",
+        "colab",
+        "wasm",
+        "api",
+        "ics",
+        "vcard"
+      ],
       "q_en": "What full-stack automations power this portfolio & Career OS?",
       "q_id": "Apa saja fitur otomasi modern yang berjalan di portofolio dan Career OS ini?",
       "a_en": "Oktafian Industrial OS v13.0 runs dual-origin on GitHub Pages + Cloudflare Pages with 13 live Edge APIs (including a Remote MCP Server at /api/mcp, IEC 60947 solver /api/calc-motor, 45-chunk RAG /api/ask, /api/jd-match, /api/card.svg, /api/openapi.json, /api/vcard, /api/interview-ics, and /api/contact), 5 dedicated standalone web apps (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/), 9 Colab notebooks (+2 WASM labs), Apply Studio PWA, and Chrome MV3 HITL Co-Pilot.",
       "a_id": "Oktafian Industrial OS v13.0 berjalan dual-origin di GitHub Pages + Cloudflare Pages dengan 13 Edge API aktif (termasuk Remote MCP Server /api/mcp, kalkulator IEC /api/calc-motor, RAG /api/ask 45 chunk, OpenAPI 3.1, SVG proof card, dan contact inbox), 5 aplikasi web penuh (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/), 9 lab Colab (+2 WASM), dan Apply Studio PWA.",
       "citations": [
-        {"label": "Interactive API Playground", "href": "api-docs/"},
-        {"label": "Cloudflare Edge Panel", "href": "index.html#edge-automation-panel"}
+        {
+          "label": "Interactive API Playground",
+          "href": "api-docs/"
+        },
+        {
+          "label": "Cloudflare Edge Panel",
+          "href": "index.html#edge-automation-panel"
+        }
       ],
-      "followups": ["remote_mcp_server", "industrial_os_apps", "career_os_sniper_workflow"]
+      "followups": [
+        "remote_mcp_server",
+        "industrial_os_apps",
+        "career_os_sniper_workflow"
+      ]
     },
     {
       "id": "cv_downloads_contact",
-      "keywords": ["cv", "resume", "pdf", "download", "unduh", "email", "contact", "kontak", "interview", "wawancara", "linkedin", "github", "gitlab", "notion"],
+      "keywords": [
+        "cv",
+        "resume",
+        "pdf",
+        "download",
+        "unduh",
+        "email",
+        "contact",
+        "kontak",
+        "interview",
+        "wawancara",
+        "linkedin",
+        "github",
+        "gitlab",
+        "notion"
+      ],
       "q_en": "Which CV PDF should HR download and how to schedule an interview?",
       "q_id": "CV PDF mana yang paling cocok diunduh HRD dan bagaimana menjadwalkan interview?",
       "a_en": "Three role-tailored 2-page ATS PDFs are ready on Google Drive: Track A (Power, Protection & PLC/SCADA), Track B (IIoT & Industrial Software), and Master Hybrid (MNC & Big 4). You can email ooktafian77@gmail.com, open the prefilled Gmail/D1 Inbox dialog, download an instant .vcf contact card or .ics interview invite, or personalize links with ?company=...&role=....",
       "a_id": "Tersedia 3 varian CV ATS 2 halaman di Google Drive: Track A (Power, Proteksi & PLC), Track B (IIoT & Software), dan Master Hybrid. Anda dapat langsung membuka dialog Hire / Contact (Gmail atau Inbox D1), mengunduh kartu kontak .vcf, atau mengunduh undangan kalender .ics.",
       "citations": [
-        {"label": "Download 2p ATS CVs", "href": "index.html#dossier"},
-        {"label": "Download vCard (.vcf)", "href": "https://oktafianbp-portfolio.pages.dev/api/vcard", "ext": true}
+        {
+          "label": "Download 2p ATS CVs",
+          "href": "index.html#dossier"
+        },
+        {
+          "label": "Download vCard (.vcf)",
+          "href": "https://oktafianbp-portfolio.pages.dev/api/vcard",
+          "ext": true
+        }
       ],
-      "followups": ["availability_relocation", "toefl_english", "education_iabee_smk"]
+      "followups": [
+        "availability_relocation",
+        "toefl_english",
+        "education_iabee_smk"
+      ]
     },
     {
       "id": "industrial_os_apps",
-      "keywords": ["apps", "scada app", "plc studio", "digital twin", "design system", "api docs", "foundry", "control room", "l1", "l4"],
+      "keywords": [
+        "apps",
+        "scada app",
+        "plc studio",
+        "digital twin",
+        "design system",
+        "api docs",
+        "foundry",
+        "control room",
+        "l1",
+        "l4"
+      ],
       "q_en": "What are the 5 standalone engineering web apps in Oktafian Industrial OS?",
       "q_id": "Apa saja 5 aplikasi web teknik mandiri di dalam Oktafian Industrial OS?",
       "a_en": "Instead of burying tools inside one long landing page, v13.0 ships 5 dedicated interactive routes: (1) /scada/ (ISA-101 L1-L4 Control Room with Select-Before-Operate, ISA-18.2 7-state alarm matrix, Sparkplug B quality & SOE CSV export); (2) /plc-studio/ (synchronized IEC 61131-3 Ladder + SCL stepper, RS-485 timing & 10 commissioning missions); (3) /twin/ (3 isometric 2.5D vector twins for PDKB, Solar PV & TinyML); (4) /design-system/ (W3C DTCG tokens, APCA Lc checker, IEC symbols, 178-pkg SBOM); (5) /api-docs/ (live OpenAPI 3.1 + MCP console).",
       "a_id": "Alih-alih memadati satu halaman panjang, v13.0 menghadirkan 5 aplikasi khusus: (1) /scada/ (Control Room ISA-101 L1-L4, SBO, matriks alarm 7-state ISA-18.2 & SOE CSV); (2) /plc-studio/ (eksekusi sinkron Ladder + SCL step-by-step, decoder Modbus RS-485 & 10 misi commissioning); (3) /twin/ (3 kembar digital isometrik 2.5D PDKB, PLTS & sawah TinyML); (4) /design-system/ (token DTCG, pengukur APCA, simbol IEC & SBOM 178 paket); (5) /api-docs/ (konsol OpenAPI 3.1 + MCP).",
       "citations": [
-        {"label": "Open /scada/", "href": "scada/"},
-        {"label": "Open /plc-studio/", "href": "plc-studio/"},
-        {"label": "Open /twin/", "href": "twin/"}
+        {
+          "label": "Open /scada/",
+          "href": "scada/"
+        },
+        {
+          "label": "Open /plc-studio/",
+          "href": "plc-studio/"
+        },
+        {
+          "label": "Open /twin/",
+          "href": "twin/"
+        }
       ],
-      "followups": ["sbo_select_before_operate", "isa182_alarm_fatigue", "remote_mcp_server"]
+      "followups": [
+        "sbo_select_before_operate",
+        "isa182_alarm_fatigue",
+        "remote_mcp_server"
+      ]
     },
     {
       "id": "remote_mcp_server",
-      "keywords": ["mcp", "model context protocol", "json-rpc", "a2a", "agent card", "llm", "tool", "openapi", "rpc"],
+      "keywords": [
+        "mcp",
+        "model context protocol",
+        "json-rpc",
+        "a2a",
+        "agent card",
+        "llm",
+        "tool",
+        "openapi",
+        "rpc"
+      ],
       "q_en": "How can AI agents or technical leads connect to the Remote MCP Server?",
       "q_id": "Bagaimana cara agen AI atau lead engineer terhubung ke Remote MCP Server?",
       "a_en": "Oktafian's portfolio exposes a stateless JSON-RPC 2.0 MCP server at https://oktafianbp-portfolio.pages.dev/api/mcp alongside /.well-known/agent-card.json (a2a/1.0) and /api/openapi.json (3.1.0). MCP clients can call initialize, tools/list, and 5 real tools (get_candidate_dossier, evaluate_jd_fit, query_verified_evidence, solve_iec60947_motor, get_repo_ci_and_sbom) plus 3 JSON resources with zero authentication friction.",
       "a_id": "Portofolio ini menyediakan server MCP JSON-RPC 2.0 stateless di https://oktafianbp-portfolio.pages.dev/api/mcp beserta /.well-known/agent-card.json (a2a/1.0) dan /api/openapi.json (3.1.0). Klien MCP dapat memanggil 5 tool nyata (dossier, JD match, tanya jawab 0% halusinasi, kalkulator motor IEC 60947, serta status CI & SBOM) langsung tanpa login.",
       "citations": [
-        {"label": "Interactive /api-docs/ Console", "href": "api-docs/"},
-        {"label": "Live MCP Discovery", "href": "https://oktafianbp-portfolio.pages.dev/api/mcp", "ext": true}
+        {
+          "label": "Interactive /api-docs/ Console",
+          "href": "api-docs/"
+        },
+        {
+          "label": "Live MCP Discovery",
+          "href": "https://oktafianbp-portfolio.pages.dev/api/mcp",
+          "ext": true
+        }
       ],
-      "followups": ["automation_edge_ecosystem", "ai_fundamentals_discipline", "industrial_os_apps"]
+      "followups": [
+        "automation_edge_ecosystem",
+        "ai_fundamentals_discipline",
+        "industrial_os_apps"
+      ]
     },
     {
       "id": "adr_0001_freertos",
-      "keywords": ["adr-0001", "adr 0001", "core 0", "core 1", "mutex", "ring buffer", "arduino loop"],
+      "keywords": [
+        "adr-0001",
+        "adr 0001",
+        "core 0",
+        "core 1",
+        "mutex",
+        "ring buffer",
+        "arduino loop"
+      ],
       "q_en": "ADR-0001: Why isolate protection on ESP32 Core 1 instead of a single loop?",
       "q_id": "ADR-0001: Mengapa memisahkan proteksi ke Core 1 ESP32 daripada memakai satu loop?",
       "a_en": "Per MADR ADR-0001, synchronous Wi-Fi TCP reconnects or HTTP client reads can stall a single-core Arduino loop for 200-800 ms, delaying overcurrent evaluation or corrupting RS-485 timing. Pinning Modbus RTU (500 ms) + MAX31865 PT100 + NVS latching to Core 1 guarantees deterministic scan deadlines at a small +16 KB task stack cost inside 520 KB SRAM, passing shared snapshots to Core 0 WebSocket HMI via mutex-guarded buffers.",
       "a_id": "Sesuai ADR-0001, rekoneksi Wi-Fi/TCP di satu loop dapat memblokir proses 200-800 ms sehingga mengganggu pembacaan RS-485 atau menunda proteksi. Mengunci polling Modbus (500 ms) + PT100 + NVS latch di Core 1 menjamin ketepatan waktu deterministik, sementara Core 0 melayani WebSocket HMI (< 10 ms) melalui buffer bermutex.",
       "citations": [
-        {"label": "Motor SCADA Case Study", "href": "projects/motor-scada/"},
-        {"label": "Live SCADA Control Room", "href": "scada/"}
+        {
+          "label": "Motor SCADA Case Study",
+          "href": "projects/motor-scada/"
+        },
+        {
+          "label": "Live SCADA Control Room",
+          "href": "scada/"
+        }
       ],
-      "followups": ["dual_core_emc", "star_inka_motor_inrush_fix", "pt100_max31865_filter"]
+      "followups": [
+        "dual_core_emc",
+        "star_inka_motor_inrush_fix",
+        "pt100_max31865_filter"
+      ]
     },
     {
       "id": "adr_0002_sha256_sod",
-      "keywords": ["adr-0002", "adr 0002", "hash chain", "append only", "immutable", "segregation of duties", "22 personas", "tamper"],
+      "keywords": [
+        "adr-0002",
+        "adr 0002",
+        "hash chain",
+        "append only",
+        "immutable",
+        "segregation of duties",
+        "22 personas",
+        "tamper"
+      ],
       "q_en": "ADR-0002: Why build an append-only SHA-256 chain alongside ISO 37001 SoD?",
       "q_id": "ADR-0002: Mengapa membangun rantai SHA-256 append-only selain RBAC?",
       "a_en": "Mutable database timestamps like updated_at cannot prove that an approved quotation was never modified directly in SQL after sign-off. ADR-0002 chains every approval step with SHA-256(prev_hash || canonical_payload || actor_role || utc_ts), enforces 22-persona Segregation of Duties across 6 divisions plus HTTP 422 write-locks on UNDER_REVIEW/APPROVED records, and verifies O(1)-memory chain integrity in automated tests.",
       "a_id": "Kolom timestamp biasa (updated_at) tidak mampu membuktikan suatu persetujuan biaya tidak pernah diubah langsung di database. ADR-0002 merangkai setiap transisi status dengan SHA-256(prev_hash || payload || peran || waktu), menerapkan Segregation of Duties 22 persona + kunci HTTP 422, serta memverifikasi rantai dalam memori O(1).",
       "citations": [
-        {"label": "Cost Governance Case Study", "href": "projects/enterprise-cost-governance/"},
-        {"label": "Interactive SHA-256 Lab 04", "href": "labs/04-cost-governance-var-sha256/"}
+        {
+          "label": "Cost Governance Case Study",
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "label": "Interactive SHA-256 Lab 04",
+          "href": "labs/04-cost-governance-var-sha256/"
+        }
       ],
-      "followups": ["cost_governance_laravel", "tradeoff_raw_sql_vs_orm", "star_inka_cost_concurrency"]
+      "followups": [
+        "cost_governance_laravel",
+        "tradeoff_raw_sql_vs_orm",
+        "star_inka_cost_concurrency"
+      ]
     },
     {
       "id": "adr_0003_nc_estop_plc",
-      "keywords": ["adr-0003", "adr 0003", "normally closed", "nc", "wire break", "mutual exclusion", "spill", "conveyor"],
+      "keywords": [
+        "adr-0003",
+        "adr 0003",
+        "normally closed",
+        "nc",
+        "wire break",
+        "mutual exclusion",
+        "spill",
+        "conveyor"
+      ],
       "q_en": "ADR-0003: Why hardwire Normally Closed (NC) E-Stop and mutually exclude Q0.0/Q0.1?",
       "q_id": "ADR-0003: Mengapa E-Stop memakai kontak Normally Closed (NC) dan interlock Q0.0/Q0.1?",
       "a_en": "A Normally Open (NO) emergency stop fails silently in the unsafe state if a field wire snaps or loosens. ADR-0003 wires %I0.1 Normally Closed at Rung 0 so any open wire de-energizes outputs immediately, and places mutual-exclusion contacts between Conveyor (%Q0.0) and Fill Valve (%Q0.1) validated across 10,000 simulated PLC scan cycles with zero overlap states.",
       "a_id": "Tombol E-Stop Normally Open (NO) gagal mendeteksi kabel putus sehingga berbahaya. ADR-0003 memasang %I0.1 Normally Closed di Rung 0 agar putus kabel langsung memutus output, serta mengunci mutual exclusion antara Konveyor (%Q0.0) dan Katup Isi (%Q0.1) dengan hasil 0 overlap selama 10.000 siklus scan.",
       "citations": [
-        {"label": "Live PLC Studio (/plc-studio/)", "href": "plc-studio/"},
-        {"label": "PLC S7-1200 Case Study", "href": "projects/s7-1200-plc-edge-iiot/"}
+        {
+          "label": "Live PLC Studio (/plc-studio/)",
+          "href": "plc-studio/"
+        },
+        {
+          "label": "PLC S7-1200 Case Study",
+          "href": "projects/s7-1200-plc-edge-iiot/"
+        }
       ],
-      "followups": ["plc_s7_1200", "puil_2020_k3_safety", "ct_300_5a_inrush"]
+      "followups": [
+        "plc_s7_1200",
+        "puil_2020_k3_safety",
+        "ct_300_5a_inrush"
+      ]
     },
     {
       "id": "adr_0004_pdkb_lifepo4",
-      "keywords": ["adr-0004", "adr 0004", "lead acid", "battery", "baterai", "grid extension", "tarik jaringan"],
+      "keywords": [
+        "adr-0004",
+        "adr 0004",
+        "lead acid",
+        "battery",
+        "baterai",
+        "grid extension",
+        "tarik jaringan"
+      ],
       "q_en": "ADR-0004: Why choose off-grid LiFePO4 600 Wp over 220 VAC grid extension or lead-acid?",
       "q_id": "ADR-0004: Mengapa memilih PLTS LiFePO4 600 Wp ketimbang tarik jaringan PLN atau aki lead-acid?",
       "a_en": "Extending 220 VAC overhead distribution to dispersed peripheral green-space poles in Gunung Kidul cost Rp 2,036,000 per pole vs Rp 253,000 for 100 Wp modular off-grid units (87.6% CAPEX reduction). LiFePO4 was chosen over lead-acid for deeper cycle tolerance, higher thermal stability, and 20-36 hr autonomous reserve under 11-12 hr/night dusk-to-dawn LDR scheduling.",
       "a_id": "Penarikan kabel 220 VAC ke area RTH/desa membutuhkan biaya Rp 2.036.000/unit dibanding Rp 253.000/unit PLTS otonom 100 Wp (hemat 87,6% CAPEX). Baterai LiFePO4 dipilih daripada lead-acid karena usia siklus jauh lebih panjang, stabilitas termal lebih tinggi, dan cadangan energi 20-36 jam.",
       "citations": [
-        {"label": "JUPAMU Paper DOI", "href": "https://doi.org/10.66031/jupamu.v1i3.297", "ext": true},
-        {"label": "2.5D Solar Twin (/twin/)", "href": "twin/"}
+        {
+          "label": "JUPAMU Paper DOI",
+          "href": "https://doi.org/10.66031/jupamu.v1i3.297",
+          "ext": true
+        },
+        {
+          "label": "2.5D Solar Twin (/twin/)",
+          "href": "twin/"
+        }
       ],
-      "followups": ["jupamu_solar_pv", "star_kkn_solar_leadership", "ieee_1366_metrics_detail"]
+      "followups": [
+        "jupamu_solar_pv",
+        "star_kkn_solar_leadership",
+        "ieee_1366_metrics_detail"
+      ]
     },
     {
       "id": "adr_0005_tinyml_offline",
-      "keywords": ["adr-0005", "adr 0005", "cloud ml", "cellular", "airtime", "bandwith", "bandwidth", "energy budget"],
+      "keywords": [
+        "adr-0005",
+        "adr 0005",
+        "cloud ml",
+        "cellular",
+        "airtime",
+        "bandwith",
+        "bandwidth",
+        "energy budget"
+      ],
       "q_en": "ADR-0005: Why run Gaussian Naive Bayes on-device instead of cloud ML inference?",
       "q_id": "ADR-0005: Mengapa menjalankan Naive Bayes langsung di MCU alih-alih mengirim ke cloud ML?",
       "a_en": "Rural SIM7000E 4G LTE/NB-IoT links suffer intermittent coverage and tight solar battery budgets (18 Wh/day). Streaming raw RGB + moisture arrays drains cellular TX current quickly and fails when disconnected. Compiling 6-class Gaussian Naive Bayes weights down to 56 B SRAM yields 0.14 ms local classification (93.34% accuracy, n=50) before compact batch uplinks.",
       "a_id": "Jaringan SIM7000E di area persawahan sering tidak stabil dan baterai surya terbatas (18 Wh/hari). Mengirim data mentah terus-menerus ke cloud menguras daya TX. Menjalankan Gaussian Naive Bayes langsung di MCU hanya memakan 56 B SRAM dengan latensi 0,14 ms dan akurasi 93,34% (n=50) sebelum sinkronisasi ringkas.",
       "citations": [
-        {"label": "Interactive TinyML Lab 03", "href": "labs/03-edge-tinyml-emlearn-quantization/"},
-        {"label": "2.5D Paddy Twin (/twin/)", "href": "twin/"}
+        {
+          "label": "Interactive TinyML Lab 03",
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
+        },
+        {
+          "label": "2.5D Paddy Twin (/twin/)",
+          "href": "twin/"
+        }
       ],
-      "followups": ["uii_thesis_edge_ml", "iot_hardware_portfolio", "ai_fundamentals_discipline"]
+      "followups": [
+        "uii_thesis_edge_ml",
+        "iot_hardware_portfolio",
+        "ai_fundamentals_discipline"
+      ]
     },
     {
       "id": "adr_0006_fire_fusion",
-      "keywords": ["adr-0006", "adr 0006", "roc", "false alarm", "alarm palsu", "mq135", "flame", "majority vote"],
+      "keywords": [
+        "adr-0006",
+        "adr 0006",
+        "roc",
+        "false alarm",
+        "alarm palsu",
+        "mq135",
+        "flame",
+        "majority vote"
+      ],
       "q_en": "ADR-0006: How did multi-sensor fusion cut forest-fire false alarms by 89%?",
       "q_id": "ADR-0006: Bagaimana fusi 3 sensor menekan alarm palsu kebakaran hingga 89%?",
       "a_en": "Single MQ-135 gas sensors drift violently with ambient humidity and dust. Fusing IR Flame (< 2000), DHT11 temperature (>= 30 C with RoC rise), and MQ-135 (> 1800) with majority/weighted gating achieved 97.8% true-positive sensitivity and -89% false-positive rate across 50,000 simulated noise/drift frames (verified in Lab 05 ROC analyzer).",
       "a_id": "Sensor gas tunggal MQ-135 rentan drift akibat kelembapan dan debu. Menggabungkan IR Flame (< 2000), suhu DHT11 (>= 30 C + laju naik RoC), dan MQ-135 (> 1800) meningkatkan sensitivitas deteksi menjadi 97,8% sekaligus memangkas alarm palsu 89% pada 50.000 frame uji ROC (Lab 05).",
       "citations": [
-        {"label": "Interactive Fire ROC Lab 05", "href": "labs/05-fire-multisensor-roc-calibration/"}
+        {
+          "label": "Interactive Fire ROC Lab 05",
+          "href": "labs/05-fire-multisensor-roc-calibration/"
+        }
       ],
-      "followups": ["iot_hardware_portfolio", "uii_thesis_edge_ml", "ai_fundamentals_discipline"]
+      "followups": [
+        "iot_hardware_portfolio",
+        "uii_thesis_edge_ml",
+        "ai_fundamentals_discipline"
+      ]
     },
     {
       "id": "tradeoff_raw_sql_vs_orm",
-      "keywords": ["sql", "mysql", "prepared", "sqli", "acid", "index", "foreign key", "lockforupdate", "orm", "409"],
+      "keywords": [
+        "sql",
+        "mysql",
+        "prepared",
+        "sqli",
+        "acid",
+        "index",
+        "foreign key",
+        "lockforupdate",
+        "orm",
+        "409"
+      ],
       "q_en": "Why prioritize indexed MySQL 8.0, lockForUpdate(), and prepared queries over heavy abstractions?",
       "q_id": "Mengapa memprioritaskan query SQL terindeks, lockForUpdate(), & prepared statements?",
       "a_en": "In 2,000-line BOM cost rollups and multi-approver concurrent requests, naive ORM lazy loading (N+1) and floating-point drift distort totals and allow double-approvals. Using foreign-key composite indexes, pessimistic MySQL InnoDB row locks (lockForUpdate() preventing 63/64 race conflicts via HTTP 409), fixed-point integer arithmetic, and parameterized queries protects both latency and ACID integrity.",
       "a_id": "Pada BOM 2.000 baris dan persetujuan konkuren 6 divisi, ORM N+1 query memperlambat respon sementara float membuat selisih pembulatan. Pemakaian indeks FK, row-locking InnoDB lockForUpdate() (menahan 63/64 race request dengan HTTP 409), aritmetika integer presisi tetap, dan prepared statement menjaga performa serta integritas ACID.",
       "citations": [
-        {"label": "Cost Governance Case Study", "href": "projects/enterprise-cost-governance/"},
-        {"label": "Lab 04 Cost VaR & Hash", "href": "labs/04-cost-governance-var-sha256/"}
+        {
+          "label": "Cost Governance Case Study",
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "label": "Lab 04 Cost VaR & Hash",
+          "href": "labs/04-cost-governance-var-sha256/"
+        }
       ],
-      "followups": ["cost_governance_laravel", "adr_0002_sha256_sod", "star_inka_cost_concurrency"]
+      "followups": [
+        "cost_governance_laravel",
+        "adr_0002_sha256_sod",
+        "star_inka_cost_concurrency"
+      ]
     },
     {
       "id": "tradeoff_static_mpa_vs_spa",
-      "keywords": ["mpa", "spa", "react", "vite", "cloudflare", "lcp", "tbt", "bundle", "zero-build", "lighthouserc"],
+      "keywords": [
+        "mpa",
+        "spa",
+        "react",
+        "vite",
+        "cloudflare",
+        "lcp",
+        "tbt",
+        "bundle",
+        "zero-build",
+        "lighthouserc"
+      ],
       "q_en": "Why architect this portfolio as a multi-app zero-build MPA + Edge Functions instead of a heavy SPA?",
       "q_id": "Mengapa situs portofolio ini dibangun sebagai MPA multi-app tanpa bloat SPA?",
       "a_en": "Heavy client-side SPA frameworks ship large JS hydration bundles that hurt mobile First Paint and fail without hydration. Using deterministic Jinja2 static compilation across 20 focused routes (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/, /labs/) backed by Cloudflare Pages Functions delivers instant HTML paint, clean schema.org JSON-LD per URL, SW offline caching, and Lighthouse >= 98 accessibility.",
       "a_id": "Framework SPA berat memaksa browser mengunduh bundel hidrasi besar yang memperlambat LCP. Kompilasi statik deterministik menjadi 20 rute fokus (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/, /labs/) yang dipadukan Cloudflare Edge Functions menghasilkan render instan, JSON-LD per halaman, cache PWA offline, dan skor aksesibilitas tinggi.",
       "citations": [
-        {"label": "Design System & Tokens", "href": "design-system/"},
-        {"label": "API Playground", "href": "api-docs/"}
+        {
+          "label": "Design System & Tokens",
+          "href": "design-system/"
+        },
+        {
+          "label": "API Playground",
+          "href": "api-docs/"
+        }
       ],
-      "followups": ["industrial_os_apps", "tradeoff_uplot_svg_vs_webgl", "automation_edge_ecosystem"]
+      "followups": [
+        "industrial_os_apps",
+        "tradeoff_uplot_svg_vs_webgl",
+        "automation_edge_ecosystem"
+      ]
     },
     {
       "id": "tradeoff_uplot_svg_vs_webgl",
-      "keywords": ["uplot", "webgl", "three", "svg", "isometric", "chart", "canvas", "lightweight"],
+      "keywords": [
+        "uplot",
+        "webgl",
+        "three",
+        "svg",
+        "isometric",
+        "chart",
+        "canvas",
+        "lightweight"
+      ],
       "q_en": "Why use uPlot + 2.5D Vector SVG Twins instead of Three.js / heavy charting suites?",
       "q_id": "Mengapa memilih uPlot + SVG Isometrik 2.5D daripada Three.js atau library chart berat?",
       "a_en": "Industrial waveforms (180 A DOL inrush, PLC scan ticks) demand 60 fps canvas clarity with minimal JS overhead (uPlot is ~50 KB with zero bloat), while 2.5D isometric vector SVG twins stay sharp at 4K/200% zoom, cost < 45 KB, support keyboard/screen-reader semantics, and keep mobile CPUs cool instead of burning battery on unnecessary 3D shaders.",
       "a_id": "Gelombang arus industri dan trace PLC butuh grafik 60 fps yang ringan (uPlot ~50 KB) tanpa overhead library raksasa, sedangkan kembar digital isometrik 2.5D berbasis SVG vektor tetap tajam di layar 4K/zoom 200%, berukuran < 45 KB, mendukung navigasi keyboard, dan tidak membebani GPU ponsel.",
       "citations": [
-        {"label": "2.5D Digital Twin (/twin/)", "href": "twin/"},
-        {"label": "Design System Foundry", "href": "design-system/"}
+        {
+          "label": "2.5D Digital Twin (/twin/)",
+          "href": "twin/"
+        },
+        {
+          "label": "Design System Foundry",
+          "href": "design-system/"
+        }
       ],
-      "followups": ["tradeoff_static_mpa_vs_spa", "industrial_os_apps", "ai_fundamentals_discipline"]
+      "followups": [
+        "tradeoff_static_mpa_vs_spa",
+        "industrial_os_apps",
+        "ai_fundamentals_discipline"
+      ]
     },
     {
       "id": "modbus_rtu_word_order",
-      "keywords": ["word order", "abcd", "cdab", "endian", "crc16", "crc-16", "float32", "register", "0x03", "pm2230", "frame"],
+      "keywords": [
+        "word order",
+        "abcd",
+        "cdab",
+        "endian",
+        "crc16",
+        "crc-16",
+        "float32",
+        "register",
+        "0x03",
+        "pm2230",
+        "frame"
+      ],
       "q_en": "How are Modbus RTU RS-485 frames, CRC-16, and Float32 word order (ABCD/CDAB) handled?",
       "q_id": "Bagaimana penanganan frame Modbus RTU RS-485, CRC-16, dan urutan kata Float32 (ABCD/CDAB)?",
       "a_en": "Schneider PM2230 power meters expose 32-bit IEEE-754 floats across adjacent 16-bit registers over RS-485 (9600 bps, 8E1) using FC 0x03/0x04 and polynomial CRC-16 (0xA001 little-endian trailer). Misconfigured word order swaps ABCD <-> CDAB and produces garbage currents; /plc-studio/ includes a live Modbus CRC-16 validator, Float32 ABCD/CDAB decoder, and RS-485 half-duplex t3.5 timing diagram.",
       "a_id": "Meter Schneider PM2230 mengirim nilai Float32 IEEE-754 melalui dua register 16-bit di bus RS-485 (9600 8E1, FC 0x03/0x04) dengan CRC-16 (0xA001). Kesalahan urutan kata ABCD vs CDAB membuat nilai arus kacau; aplikasi /plc-studio/ menyediakan dekoder frame hex + validator CRC-16 + diagram timing RS-485 live.",
       "citations": [
-        {"label": "Modbus & Timing Analyzer (/plc-studio/)", "href": "plc-studio/"},
-        {"label": "Motor SCADA Case Study", "href": "projects/motor-scada/"}
+        {
+          "label": "Modbus & Timing Analyzer (/plc-studio/)",
+          "href": "plc-studio/"
+        },
+        {
+          "label": "Motor SCADA Case Study",
+          "href": "projects/motor-scada/"
+        }
       ],
-      "followups": ["plc_s7_1200", "dual_core_emc", "pt100_max31865_filter"]
+      "followups": [
+        "plc_s7_1200",
+        "dual_core_emc",
+        "pt100_max31865_filter"
+      ]
     },
     {
       "id": "pt100_max31865_filter",
-      "keywords": ["pt100", "max31865", "rtd", "iir", "butterworth", "spike", "glitch", "bearing", "suhu"],
+      "keywords": [
+        "pt100",
+        "max31865",
+        "rtd",
+        "iir",
+        "butterworth",
+        "spike",
+        "glitch",
+        "bearing",
+        "suhu"
+      ],
       "q_en": "How does PT100 / MAX31865 filtering separate real stator heat from EMI spikes?",
       "q_id": "Bagaimana filter PT100 / MAX31865 membedakan panas stator nyata dari lonjakan EMI?",
       "a_en": "Contactor switching radiates broadband EMI that can cause single-sample RTD glitches. Paired with shielded 3-wire PT100 compensation on the MAX31865 SPI converter and clean low/high-voltage duct separation, a 2nd-order Butterworth IIR filter attenuates transient spikes so genuine stator/bearing overheating (>= 100 C) triggers alarms without phantom trips.",
       "a_id": "Proses switching kontaktor menimbulkan EMI sesaat pada kabel sensor. Melalui kompensasi RTD 3-kawat MAX31865 via SPI, pemisahan kanal kabel daya vs sinyal, dan filter IIR Butterworth orde-2, lonjakan sesaat diredam sehingga hanya pemanasan nyata (>= 100 C) yang memicu proteksi.",
       "citations": [
-        {"label": "Motor SCADA Case Study", "href": "projects/motor-scada/"},
-        {"label": "Live SCADA Control Room", "href": "scada/"}
+        {
+          "label": "Motor SCADA Case Study",
+          "href": "projects/motor-scada/"
+        },
+        {
+          "label": "Live SCADA Control Room",
+          "href": "scada/"
+        }
       ],
-      "followups": ["dual_core_emc", "adr_0001_freertos", "ct_300_5a_inrush"]
+      "followups": [
+        "dual_core_emc",
+        "adr_0001_freertos",
+        "ct_300_5a_inrush"
+      ]
     },
     {
       "id": "fuji_scn2_contactor_margin",
-      "keywords": ["fuji", "sc-n2", "50 a", "ac-3", "margin", "contactor", "kontaktor", "derating", "35%"],
+      "keywords": [
+        "fuji",
+        "sc-n2",
+        "50 a",
+        "ac-3",
+        "margin",
+        "contactor",
+        "kontaktor",
+        "derating",
+        "35%"
+      ],
       "q_en": "Why select a 50 A Fuji SC-N2 AC-3 contactor for a 25.64 A steady-state load?",
       "q_id": "Mengapa memilih kontaktor Fuji SC-N2 50 A AC-3 untuk beban nominal 25,64 A?",
       "a_en": "Compressor duty under IEC 60947-4-1 AC-3 breaks inductive locked-rotor/running current repeatedly under warm enclosure ambient temperatures. Selecting a 50 A AC-3 Fuji SC-N2 instead of a borderline 25-32 A unit gives generous thermal/contact-erosion headroom (+35%+ switching margin), driven safely from 3.3 V GPIO through EL817 5 kV optocouplers.",
       "a_id": "Kompresor beban induktif kategori AC-3 IEC 60947-4-1 sering memutus arus tinggi di dalam panel bersuhu hangat. Pemakaian kontaktor Fuji SC-N2 50 A ketimbang ukuran pas-pasan 25-32 A memberi margin keandalan termal dan keausan kontak yang aman, dikemudikan dari GPIO 3,3 V lewat optocoupler EL817 5 kV.",
       "citations": [
-        {"label": "Motor SCADA Case Study", "href": "projects/motor-scada/"},
-        {"label": "IEC Motor Calculator API", "href": "api-docs/"}
+        {
+          "label": "Motor SCADA Case Study",
+          "href": "projects/motor-scada/"
+        },
+        {
+          "label": "IEC Motor Calculator API",
+          "href": "api-docs/"
+        }
       ],
-      "followups": ["ct_300_5a_inrush", "dual_core_emc", "puil_2020_k3_safety"]
+      "followups": [
+        "ct_300_5a_inrush",
+        "dual_core_emc",
+        "puil_2020_k3_safety"
+      ]
     },
     {
       "id": "sbo_select_before_operate",
-      "keywords": ["sbo", "select before operate", "select-before-operate", "faceplate", "arm", "execute", "accidental"],
+      "keywords": [
+        "sbo",
+        "select before operate",
+        "select-before-operate",
+        "faceplate",
+        "arm",
+        "execute",
+        "accidental"
+      ],
       "q_en": "What is Select-Before-Operate (SBO) in Oktafian's SCADA HMI design?",
       "q_id": "Apa fungsi Select-Before-Operate (SBO) pada desain HMI SCADA ini?",
       "a_en": "On critical switchgear (20 kV PMT, LBS, 15 kW Motor Contactor KM1), single-click toggling risks unintended energization or trip. Following ANSI/ISA-101 control room ergonomics, /scada/ enforces two-step Select-Before-Operate (Click device -> Inspect L4 Faceplate -> ARM -> EXECUTE, with Escape cancelling cleanly).",
       "a_id": "Pada switchgear kritis (PMT 20 kV, LBS, kontaktor motor 15 kW), pengoperasian satu klik berisiko salah tekan. Mengikuti kaidah ISA-101, /scada/ menerapkan pengamanan dua tahap Select-Before-Operate (Pilih aset di SLD -> Cek Faceplate L4 -> ARM -> EXECUTE, tombol Esc otomatis membatalkan).",
       "citations": [
-        {"label": "Launch /scada/ Control Room", "href": "scada/"}
+        {
+          "label": "Launch /scada/ Control Room",
+          "href": "scada/"
+        }
       ],
-      "followups": ["isa182_alarm_fatigue", "sparkplug_b_ndeath", "industrial_os_apps"]
+      "followups": [
+        "isa182_alarm_fatigue",
+        "sparkplug_b_ndeath",
+        "industrial_os_apps"
+      ]
     },
     {
       "id": "isa182_alarm_fatigue",
-      "keywords": ["isa-18.2", "isa 18.2", "iec 62682", "alarm fatigue", "shelve", "latch", "nvs", "suppress", "oos", "7-state", "acknowledge"],
+      "keywords": [
+        "isa-18.2",
+        "isa 18.2",
+        "iec 62682",
+        "alarm fatigue",
+        "shelve",
+        "latch",
+        "nvs",
+        "suppress",
+        "oos",
+        "7-state",
+        "acknowledge"
+      ],
       "q_en": "How does /scada/ apply ISA-18.2 / IEC 62682 alarm lifecycle discipline?",
       "q_id": "Bagaimana /scada/ menerapkan disiplin manajemen alarm ISA-18.2 / IEC 62682?",
       "a_en": "Instead of flattening faults into static red/green boxes, /scada/ implements 7 distinct lifecycle states with shape + text + contrast encoding: Normal, Unack-Active (P1/P2 priority shapes, <= 2 Hz blink respectful of reduced motion), Ack-Active, RTN-Unack, NVS Latched (requiring manual Reset), Timed Shelved (live auto-unshelve countdown), and Suppressed/OOS (automatic cascade suppression when upstream PMT-201 opens).",
       "a_id": "Alih-alih lampu merah-hijau datar, /scada/ memodelkan 7 siklus status ISA-18.2 berbasis bentuk + teks + kontras: Normal, Unack-Active, Ack-Active, RTN-Unack, Latched NVS (wajib reset manual), Shelved (timer mundur otomatis), dan Suppressed/OOS (supresi kaskade saat PMT hulu terbuka).",
       "citations": [
-        {"label": "Launch /scada/ Control Room", "href": "scada/"}
+        {
+          "label": "Launch /scada/ Control Room",
+          "href": "scada/"
+        }
       ],
-      "followups": ["sbo_select_before_operate", "sparkplug_b_ndeath", "datacenter_bms_controls"]
+      "followups": [
+        "sbo_select_before_operate",
+        "sparkplug_b_ndeath",
+        "datacenter_bms_controls"
+      ]
     },
     {
       "id": "sparkplug_b_ndeath",
-      "keywords": ["sparkplug", "ndeath", "dbirth", "stale", "quality", "heartbeat", "bad_comm_failure", "watchdog"],
+      "keywords": [
+        "sparkplug",
+        "ndeath",
+        "dbirth",
+        "stale",
+        "quality",
+        "heartbeat",
+        "bad_comm_failure",
+        "watchdog"
+      ],
       "q_en": "Why implement MQTT Sparkplug B NDEATH / DBIRTH data-quality signaling?",
       "q_id": "Mengapa menerapkan status kualitas MQTT Sparkplug B NDEATH / DBIRTH?",
       "a_en": "If an edge RTU loses power or RS-485 cabling breaks, displaying the last cached '25.64 A' or zero as live telemetry misleads operators. Sparkplug B NDEATH + Modbus heartbeat watchdogs immediately mark readings BAD_COMM_FAILURE with a hatched Stale/Offline overlay in /scada/ so stale data never masquerades as healthy.",
       "a_id": "Jika koneksi RTU putus, menampilkan angka beku terakhir seolah kondisi nyata sangat berbahaya bagi operator. Melalui siklus DBIRTH/NDEATH Sparkplug B dan watchdog heartbeat di /scada/, nilai langsung ditandai BAD_COMM_FAILURE dengan arsir Stale/Offline agar operator tidak tertipu data basi.",
       "citations": [
-        {"label": "Inspect UNS Tree in /scada/", "href": "scada/"}
+        {
+          "label": "Inspect UNS Tree in /scada/",
+          "href": "scada/"
+        }
       ],
-      "followups": ["isa182_alarm_fatigue", "datacenter_bms_controls", "dual_core_emc"]
+      "followups": [
+        "isa182_alarm_fatigue",
+        "datacenter_bms_controls",
+        "dual_core_emc"
+      ]
     },
     {
       "id": "star_pln_peparnas_standby",
-      "keywords": ["star", "peparnas", "standby", "shift", "story", "behavioral", "k3", "incident"],
+      "keywords": [
+        "star",
+        "peparnas",
+        "standby",
+        "shift",
+        "story",
+        "behavioral",
+        "k3",
+        "incident"
+      ],
       "q_en": "STAR Story: Keeping 20 kV Distribution Reliable Under High-Stakes Event Standby",
       "q_id": "Cerita STAR: Siaga Andal Jaringan 20 kV PT PLN Saat Event Nasional PEPARNAS XVII",
       "a_en": "Situation: During PT PLN UP3 Surakarta ULP Kartasura internship & PEPARNAS XVII multi-venue national standby, feeder reliability was mission-critical. Task: Assist K3-governed energized 20 kV inspections and analyze 347 PDKB jobs across ~908k customers. Action: Checked MV transformers, PMT/LBS/DS switches, protection relays, and audited incomplete PDKB baseline rows transparently rather than inflating results. Result: Zero safety incidents, zero outages, and >55% SAIDI / 18,143.197 kWh savings verified.",
       "a_id": "Situasi: Siaga event nasional PEPARNAS XVII di PT PLN UP3 Surakarta - ULP Kartasura menuntut nol gangguan pasokan. Tugas: Mendampingi inspeksi jaringan 20 kV bertegangan K3 dan menganalisis 347 pekerjaan PDKB (~908 ribu pelanggan). Aksi: Memeriksa trafo, PMT/LBS/DS, relai proteksi, dan memisahkan baris baseline tak lengkap secara jujur. Hasil: 0 insiden K3, 0 padam, SAIDI turun >55% (18.143,197 kWh terselamatkan).",
       "citations": [
-        {"label": "PT PLN Case Study", "href": "projects/pln-20kv-pdkb-solar/"},
-        {"label": "2.5D Utility Twin (/twin/)", "href": "twin/"}
+        {
+          "label": "PT PLN Case Study",
+          "href": "projects/pln-20kv-pdkb/"
+        },
+        {
+          "label": "2.5D Utility Twin (/twin/)",
+          "href": "twin/"
+        }
       ],
-      "followups": ["pln_pdkb_results", "ieee_1366_metrics_detail", "availability_relocation"]
+      "followups": [
+        "pln_pdkb_results",
+        "ieee_1366_metrics_detail",
+        "availability_relocation"
+      ]
     },
     {
       "id": "star_inka_motor_inrush_fix",
-      "keywords": ["star", "troubleshoot", "nuisance", "trip", "compressor", "inka", "freeze", "hmi"],
+      "keywords": [
+        "star",
+        "troubleshoot",
+        "nuisance",
+        "trip",
+        "compressor",
+        "inka",
+        "freeze",
+        "hmi"
+      ],
       "q_en": "STAR Story: Fixing Nuisance Startup Trips & WebSocket Stalls on 15 kW Motor SCADA",
       "q_id": "Cerita STAR: Mengatasi False Trip Start Motor 15 kW & Lag Web SCADA di PT INKA EDC",
       "a_en": "Situation: Prototyping a 15 kW compressor SCADA bench exposed false overcurrent trips during DOL inrush plus 200-800 ms UI freezes when Wi-Fi polled alongside Modbus. Task: Guarantee safe protection without nuisance shutdowns and deliver smooth HMI telemetry. Action: Replaced 50/5 A CTs with 300/5 A Class 0.5, calibrated a 7.0 s DOL debounce before 29.49 A trip, split Core 1 protection from Core 0 HMI, and added 5 kV EL817 isolation. Result: Deterministic 500 ms protection + < 10 ms WebSocket HMI.",
       "a_id": "Situasi: Purwarupa SCADA kompresor 15 kW sempat mengalami false trip saat inrush DOL serta jeda Modbus 200-800 ms akibat Wi-Fi. Tugas: Menjamin proteksi aman sekaligus HMI responsif. Aksi: Mengganti CT ke 300/5 A Class 0.5, menyetel debounce 7,0 detik sebelum trip 29,49 A, memisahkan FreeRTOS Core 1 vs Core 0, dan memasang optocoupler 5 kV. Hasil: Siklus proteksi deterministik 500 ms dan HMI < 10 ms.",
       "citations": [
-        {"label": "Motor SCADA Case Study", "href": "projects/motor-scada/"},
-        {"label": "Test Faults in /scada/", "href": "scada/"}
+        {
+          "label": "Motor SCADA Case Study",
+          "href": "projects/motor-scada/"
+        },
+        {
+          "label": "Test Faults in /scada/",
+          "href": "scada/"
+        }
       ],
-      "followups": ["ct_300_5a_inrush", "adr_0001_freertos", "pt100_max31865_filter"]
+      "followups": [
+        "ct_300_5a_inrush",
+        "adr_0001_freertos",
+        "pt100_max31865_filter"
+      ]
     },
     {
       "id": "star_inka_cost_concurrency",
-      "keywords": ["star", "concurrency", "double approval", "race condition", "float", "drift", "394", "inka"],
+      "keywords": [
+        "star",
+        "concurrency",
+        "double approval",
+        "race condition",
+        "float",
+        "drift",
+        "394",
+        "inka"
+      ],
       "q_en": "STAR Story: Eliminating Approval Race Conditions & Audit Blind Spots in Cost API",
       "q_id": "Cerita STAR: Mencegah Race Condition Persetujuan & Drift Perhitungan di Platform Biaya",
       "a_en": "Situation: A 6-division 2,000-unit BOM estimation workflow needed tamper-evident sign-offs and zero concurrent approval corruption. Task: Secure state transitions and validate all business invariants under automated CI. Action: Designed 22-persona ISO 37001 SoD, InnoDB lockForUpdate() + HTTP 409 OCC, fixed-precision integer money math, O(1) SHA-256 hash chaining, -85% ETag 304 caching, and 394 tests (>6,255 assertions). Result: 63/64 concurrent race writes safely rejected; clean-room patterns published.",
       "a_id": "Situasi: Alur estimasi BOM 2.000 baris lintas 6 divisi membutuhkan bukti audit anti-manipulasi dan konsistensi saat disetujui bersamaan. Tugas: Mengamankan transisi status dan pembuktian otomatis. Aksi: Menerapkan SoD 22 peran, lockForUpdate() + HTTP 409, aritmetika integer, rantai SHA-256 O(1), ETag 304 (-85%), serta 394 tes (>6.255 asersi). Hasil: 63/64 race request ditolak aman dan terverifikasi 100%.",
       "citations": [
-        {"label": "Cost Governance Case Study", "href": "projects/enterprise-cost-governance/"},
-        {"label": "Audit Lab 04", "href": "labs/04-cost-governance-var-sha256/"}
+        {
+          "label": "Cost Governance Case Study",
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "label": "Audit Lab 04",
+          "href": "labs/04-cost-governance-var-sha256/"
+        }
       ],
-      "followups": ["cost_governance_laravel", "adr_0002_sha256_sod", "nda_clean_room_policy"]
+      "followups": [
+        "cost_governance_laravel",
+        "adr_0002_sha256_sod",
+        "nda_clean_room_policy"
+      ]
     },
     {
       "id": "star_kkn_solar_leadership",
-      "keywords": ["star", "leadership", "lead", "tim", "team", "5-member", "gunung kidul", "village", "desa"],
+      "keywords": [
+        "star",
+        "leadership",
+        "lead",
+        "tim",
+        "team",
+        "5-member",
+        "gunung kidul",
+        "village",
+        "desa"
+      ],
       "q_en": "STAR Story: Leading Cross-Disciplinary Solar PV Field Commissioning & Publication",
       "q_id": "Cerita STAR: Memimpin Tim Lintas Disiplin Pemasangan PJU PLTS & Publikasi JUPAMU",
       "a_en": "Situation: Unlit peripheral village roads faced Rp 2,036,000/unit grid-extension barriers. Task: Lead a 5-member multidisciplinary team from electrical sizing to physical pole commissioning and scientific publication. Action: Engineered 6x 100 Wp (600 Wp) off-grid LiFePO4 + LDR controllers for 11-12 hr/night duty, documented maintenance training for residents, and co-authored the economic/reliability paper. Result: 87.6% CAPEX savings (Rp 253k/unit) and peer-reviewed JUPAMU publication.",
       "a_id": "Situasi: Jalan desa terpencil terkendala biaya tarik listrik PLN Rp 2.036.000/titik. Tugas: Memimpin tim 5 anggota lintas jurusan dari perhitungan daya hingga pemasangan tiang dan publikasi ilmiah. Aksi: Merancang 6 titik PJU PLTS off-grid 100 Wp LiFePO4 + kontrol otomatis LDR serta pelatihan warga. Hasil: Hemat CAPEX 87,6% (Rp 253 rb/unit) dan terbit di jurnal JUPAMU.",
       "citations": [
-        {"label": "Verify JUPAMU DOI", "href": "https://doi.org/10.66031/jupamu.v1i3.297", "ext": true},
-        {"label": "2.5D Solar Twin (/twin/)", "href": "twin/"}
+        {
+          "label": "Verify JUPAMU DOI",
+          "href": "https://doi.org/10.66031/jupamu.v1i3.297",
+          "ext": true
+        },
+        {
+          "label": "2.5D Solar Twin (/twin/)",
+          "href": "twin/"
+        }
       ],
-      "followups": ["jupamu_solar_pv", "adr_0004_pdkb_lifepo4", "pln_pdkb_results"]
+      "followups": [
+        "jupamu_solar_pv",
+        "adr_0004_pdkb_lifepo4",
+        "pln_pdkb_results"
+      ]
     },
     {
       "id": "ieee_1366_metrics_detail",
-      "keywords": ["ieee 1366", "saidi", "saifi", "caidi", "895550", "908834", "20566420", "baseline", "data hygiene"],
+      "keywords": [
+        "ieee 1366",
+        "saidi",
+        "saifi",
+        "caidi",
+        "895550",
+        "908834",
+        "20566420",
+        "baseline",
+        "data hygiene"
+      ],
       "q_en": "How were IEEE 1366 SAIDI/SAIFI & incomplete utility rows handled honestly?",
       "q_id": "Bagaimana perhitungan IEEE 1366 SAIDI/SAIFI dan pemisahan data baseline PLN?",
       "a_en": "SAIDI measures customer minutes interrupted divided by total customers served (895,550 to 908,834 across UP3 Surakarta), while SAIFI tracks interruption frequency. Rather than fabricating missing feeder outage durations in older baseline logs, Oktafian explicitly quarantined incomplete rows in the Python verification dataset while confirming 18,143.197 kWh energy saved and Rp 20,566,420.53 tariff revenue preserved across 347 PDKB operations.",
       "a_id": "SAIDI mengukur total menit padam dibagi jumlah pelanggan (895.550-908.834 pelanggan di UP3 Surakarta), sedangkan SAIFI mengukur frekuensi padam. Alih-alih mengarang data baseline lama yang tidak lengkap, Oktafian mengisolasi baris rumpang tersebut di skrip Python sambil membuktikan 18.143,197 kWh dan Rp 20.566.420,53 terselamatkan dari 347 operasi PDKB.",
       "citations": [
-        {"label": "Grid & Solar Lab 01", "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"},
-        {"label": "2.5D Utility Twin (/twin/)", "href": "twin/"}
+        {
+          "label": "Grid & Solar Lab 01",
+          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
+        },
+        {
+          "label": "2.5D Utility Twin (/twin/)",
+          "href": "twin/"
+        }
       ],
-      "followups": ["pln_pdkb_results", "star_pln_peparnas_standby", "standards_honesty_guardrail"]
+      "followups": [
+        "pln_pdkb_results",
+        "star_pln_peparnas_standby",
+        "standards_honesty_guardrail"
+      ]
     },
     {
       "id": "nda_clean_room_policy",
-      "keywords": ["nda", "confidential", "proprietary", "clean-room", "clean room", "synthetic", "dummy", "secret"],
+      "keywords": [
+        "nda",
+        "confidential",
+        "proprietary",
+        "clean-room",
+        "clean room",
+        "synthetic",
+        "dummy",
+        "secret"
+      ],
       "q_en": "How does Oktafian showcase enterprise work without breaching employer NDA?",
       "q_id": "Bagaimana Oktafian menampilkan proyek perusahaan tanpa melanggar NDA?",
       "a_en": "Every industrial/enterprise showcase strictly applies Clean-Room separation: internal proprietary schematics, class names, employee usernames, and real pricing matrices are excluded and quarantined from public repos. Public reference repositories, interactive simulators, and Case Studies replace financial quantities with labeled [DUMMY EXAMPLE] synthetic integers while verifying architectural mechanics via independent tests and CI.",
       "a_id": "Seluruh publikasi proyek industri menerapkan prinsip Clean-Room: skema internal rahasia, nama kelas/endpoint asli, identitas karyawan, dan angka komersial tidak pernah dipublikasikan. Contoh kode dan simulator publik memakai label [DUMMY EXAMPLE] sintetis sementara mekanik arsitekturnya dibuktikan oleh tes terisolasi.",
       "citations": [
-        {"label": "Clean-Room Governance Case", "href": "projects/enterprise-cost-governance/"},
-        {"label": "Privacy Policy (PRIVACY.md)", "href": "PRIVACY.md"}
+        {
+          "label": "Clean-Room Governance Case",
+          "href": "projects/enterprise-cost-governance/"
+        },
+        {
+          "label": "Privacy Policy (PRIVACY.md)",
+          "href": "PRIVACY.md"
+        }
       ],
-      "followups": ["cost_governance_laravel", "standards_honesty_guardrail", "owasp_asvs_edge_headers"]
+      "followups": [
+        "cost_governance_laravel",
+        "standards_honesty_guardrail",
+        "owasp_asvs_edge_headers"
+      ]
     },
     {
       "id": "owasp_asvs_edge_headers",
-      "keywords": ["csp", "headers", "gitleaks", "codeql", "40-char", "sha pinning", "x-frame-options", "turnstile", "appsec"],
+      "keywords": [
+        "csp",
+        "headers",
+        "gitleaks",
+        "codeql",
+        "40-char",
+        "sha pinning",
+        "x-frame-options",
+        "turnstile",
+        "appsec"
+      ],
       "q_en": "What DevSecOps & HTTP security hardening protects this platform?",
       "q_id": "Apa saja pengamanan DevSecOps dan HTTP header yang melindungi platform ini?",
       "a_en": "All 20+ GitHub Actions workflows enforce 40-character immutable SHA action pinning (zero third-party marketplace bots), automated Gitleaks DLP scanning (0 secret leaks), CodeQL checks, and RFC 9457 error responses on Edge Functions. Static delivery enforces strict CSP (object-src 'none', frame-ancestors 'none'), X-Content-Type-Options: nosniff, Referrer-Policy, Permissions-Policy, and SRI hashes on vendored JS/CSS.",
       "a_id": "Seluruh workflow GitHub Actions dikunci dengan 40-karakter commit SHA penuh (tanpa bot marketplace), dipindai Gitleaks (0 bocoran kredensial) dan CodeQL, dengan respon galat standar RFC 9457. Pengiriman web menegakkan header CSP ketat, X-Frame-Options, nosniff, serta SRI integrity pada aset vendor.",
       "citations": [
-        {"label": "Security Policy (SECURITY.md)", "href": "SECURITY.md"},
-        {"label": "CI Telemetry Section", "href": "index.html#telemetry"}
+        {
+          "label": "Security Policy (SECURITY.md)",
+          "href": "SECURITY.md"
+        },
+        {
+          "label": "CI Telemetry Section",
+          "href": "index.html#telemetry"
+        }
       ],
-      "followups": ["cyclonedx_sbom_zero_bot", "ai_fundamentals_discipline", "remote_mcp_server"]
+      "followups": [
+        "cyclonedx_sbom_zero_bot",
+        "ai_fundamentals_discipline",
+        "remote_mcp_server"
+      ]
     },
     {
       "id": "cyclonedx_sbom_zero_bot",
-      "keywords": ["sbom", "cyclonedx", "178", "cve", "osv", "pip-audit", "zero-bot", "license", "spdx"],
+      "keywords": [
+        "sbom",
+        "cyclonedx",
+        "178",
+        "cve",
+        "osv",
+        "pip-audit",
+        "zero-bot",
+        "license",
+        "spdx"
+      ],
       "q_en": "How are the CycloneDX 1.6 SBOM (178 components) and 0-CVE gate verified?",
       "q_id": "Bagaimana verifikasi CycloneDX 1.6 SBOM (178 paket) dan gerbang 0 CVE dilakukan?",
       "a_en": "An automated local audit pipeline generates a CycloneDX 1.6 Software Bill of Materials covering 178 Python/workspace dependencies, cross-checks both OSV and pip-audit vulnerability feeds (0 CVEs), verifies SPDX licenses, and runs under a strict Zero-Bot repository rule (zero automated dependency-bot PR noise). The full searchable SBOM table is inspectable live at /design-system/#sbom.",
       "a_id": "Pipeline audit menghasilkan CycloneDX 1.6 SBOM berisi 178 komponen dependensi, memindai kerentanan via OSV dan pip-audit (hasil 0 CVE), memverifikasi lisensi SPDX, serta bebas PR bot otomatis. Tabel SBOM lengkap dapat dicari langsung secara interaktif di /design-system/#sbom.",
       "citations": [
-        {"label": "Open /design-system/ SBOM Explorer", "href": "design-system/"}
+        {
+          "label": "Open /design-system/ SBOM Explorer",
+          "href": "design-system/"
+        }
       ],
-      "followups": ["owasp_asvs_edge_headers", "ai_fundamentals_discipline", "industrial_os_apps"]
+      "followups": [
+        "owasp_asvs_edge_headers",
+        "ai_fundamentals_discipline",
+        "industrial_os_apps"
+      ]
     },
     {
       "id": "mikrotik_network_ukk",
-      "keywords": ["mikrotik", "vlan", "routing", "beon", "smk telkom", "malang", "tkj", "srk/479", "network", "networking"],
+      "keywords": [
+        "mikrotik",
+        "vlan",
+        "routing",
+        "beon",
+        "smk telkom",
+        "malang",
+        "tkj",
+        "srk/479",
+        "network",
+        "networking"
+      ],
       "q_en": "What networking foundation does Oktafian have before OT-IT / IIoT?",
       "q_id": "Apa dasar keahlian jaringan komputer (networking) Oktafian sebelum masuk OT-IT?",
       "a_en": "Before graduating in Electrical Engineering, Oktafian studied Computer & Network Engineering at SMK Telkom Malang (2018-2021, 89.94/100 average) and passed the PT BEON Intermedia x MikroTik UKK competency exam (Reg. SRK/479), mastering VLAN trunking, subnetting, static/dynamic routing, firewalling, and Linux TCP/IP troubleshooting - a direct advantage for industrial Purdue DMZ & MQTT telemetry networks.",
       "a_id": "Sebelum S1 Teknik Elektro, Oktafian menempuh TKJ di SMK Telkom Malang (2018-2021, rata-rata 89,94/100) dan lulus sertifikasi kompetensi UKK PT BEON Intermedia x MikroTik (No. SRK/479) pada VLAN, subnetting, routing, dan firewall - modal kuat untuk segmen jaringan industri DMZ dan IIoT.",
       "citations": [
-        {"label": "Education & Credentials", "href": "index.html#about"},
-        {"label": "Verify Anchor 04", "href": "index.html#role-matcher"}
+        {
+          "label": "Education & Credentials",
+          "href": "index.html#about"
+        },
+        {
+          "label": "Verify Anchor 04",
+          "href": "index.html#role-matcher"
+        }
       ],
-      "followups": ["education_iabee_smk", "dual_core_emc", "big4_risk_governance"]
+      "followups": [
+        "education_iabee_smk",
+        "dual_core_emc",
+        "big4_risk_governance"
+      ]
     },
     {
       "id": "puil_2020_k3_safety",
-      "keywords": ["puil", "loto", "lockout", "grounding", "earthing", "220 vac", "separation", "duct", "k3 safety"],
+      "keywords": [
+        "puil",
+        "loto",
+        "lockout",
+        "grounding",
+        "earthing",
+        "220 vac",
+        "separation",
+        "duct",
+        "k3 safety"
+      ],
       "q_en": "How are PUIL 2020 & physical electrical panel safety practiced?",
       "q_id": "Bagaimana penerapan standar PUIL 2020 dan keselamatan panel listrik secara fisik?",
       "a_en": "On high-voltage/utility work at PT PLN, inspections followed strict K3 PPE clearances and energized PDKB rules. In low-voltage control cabinets (380/220 VAC vs 3.3/5 VDC logic), panels enforce dedicated left/right wireway separation to curb inductive coupling, 5 kV EL817 galvanic optocouplers, protective earthing, hardware NC emergency stops, and PUIL 2020 conductor ampacity/breaker margins.",
       "a_id": "Pada sistem tegangan menengah PLN, pekerjaan tunduk pada SOP K3 dan jarak aman PDKB. Pada panel kontrol 380/220 VAC vs logika 3,3/5 VDC, panel memisahkan duct kabel daya kiri dan sinyal kanan, memakai isolasi optik EL817 5 kV, pembumian proteksi, E-Stop NC, serta sizing penghantar sesuai PUIL 2020.",
       "citations": [
-        {"label": "Motor SCADA Case Study", "href": "projects/motor-scada/"},
-        {"label": "20 kV Utility Case Study", "href": "projects/pln-20kv-pdkb-solar/"}
+        {
+          "label": "Motor SCADA Case Study",
+          "href": "projects/motor-scada/"
+        },
+        {
+          "label": "20 kV Utility Case Study",
+          "href": "projects/pln-20kv-pdkb/"
+        }
       ],
-      "followups": ["adr_0003_nc_estop_plc", "fuji_scn2_contactor_margin", "pln_pdkb_results"]
+      "followups": [
+        "adr_0003_nc_estop_plc",
+        "fuji_scn2_contactor_margin",
+        "pln_pdkb_results"
+      ]
     },
     {
       "id": "career_os_sniper_workflow",
-      "keywords": ["sniper", "apply studio", "cover letter", "job radar", "crm", "hitl", "human in the loop", "draft"],
+      "keywords": [
+        "sniper",
+        "apply studio",
+        "cover letter",
+        "job radar",
+        "crm",
+        "hitl",
+        "human in the loop",
+        "draft"
+      ],
       "q_en": "How does the local Career OS & Apply Studio PWA tailor applications ethically?",
       "q_id": "Bagaimana cara kerja Career OS & Apply Studio PWA menyusun lamaran secara etis (HITL)?",
       "a_en": "Instead of blind auto-apply bots, the Python Career OS parses target job descriptions, picks the optimal verified CV track (Track A, Track B, or Master Hybrid), generates a personalized portfolio URL (?company=...&role=&track=...), runs ATS keyword coverage analysis inside the offline Apply Studio PWA, and creates an explicit human-reviewed Gmail Draft via HITL controls before any message leaves.",
       "a_id": "Alih-alih spam auto-apply, Career OS Python menganalisis JD lowongan, memilih varian CV terbaik (Track A, Track B, atau Master), menghasilkan tautan portofolio terpersonalisasi (?company=...&role=...), mengecek cakupan kata kunci ATS di Apply Studio PWA offline, dan menyusun Gmail Draft untuk review manual manusia sebelum dikirim.",
       "citations": [
-        {"label": "Launch Apply Studio PWA", "href": "https://oktafianbp.github.io/cover-letter-studio/", "ext": true},
-        {"label": "Interactive /api-docs/", "href": "api-docs/"}
+        {
+          "label": "Launch Apply Studio PWA",
+          "href": "https://oktafianbp.github.io/cover-letter-studio/",
+          "ext": true
+        },
+        {
+          "label": "Interactive /api-docs/",
+          "href": "api-docs/"
+        }
       ],
-      "followups": ["automation_edge_ecosystem", "cv_downloads_contact", "big4_risk_governance"]
+      "followups": [
+        "automation_edge_ecosystem",
+        "cv_downloads_contact",
+        "big4_risk_governance"
+      ]
     },
     {
       "id": "standards_honesty_guardrail",
-      "keywords": ["certified", "certification", "sertifikasi", "en 50126", "en 50128", "en 50155", "iec 62443 cert", "honest", "jujur"],
+      "keywords": [
+        "certified",
+        "certification",
+        "sertifikasi",
+        "en 50126",
+        "en 50128",
+        "en 50155",
+        "iec 62443 cert",
+        "honest",
+        "jujur"
+      ],
       "q_en": "Which industrial standards are implemented vs formally certified?",
       "q_id": "Standar industri mana yang diterapkan secara desain vs diklaim sebagai sertifikasi resmi?",
       "a_en": "Strict honesty rule: Oktafian holds formal accredited credentials for his B.Eng. UII degree (BAN-PT Unggul & IABEE Washington Accord), ETS TOEFL ITP 590 (Cert. 1507638), and SMK Telkom x MikroTik UKK (SRK/479). Engineering deliverables follow design principles of IEC 60947-4-1, IEC 61131-3, IEEE 1366, ANSI/ISA-101, ISA-18.2, PUIL 2020, ISO 37001, and OWASP ASVS without ever claiming third-party personal EN 50126 or IEC 62443 certification.",
       "a_id": "Prinsip kejujuran ketat: kredensial tersertifikasi resmi adalah S.T. UII (BAN-PT Unggul & IABEE Washington Accord), ETS TOEFL ITP 590 (1507638), dan UKK MikroTik (SRK/479). Adapun proyek memakai prinsip rekayasa IEC 60947-4-1, IEC 61131-3, IEEE 1366, ISA-101/18.2, PUIL 2020, ISO 37001, dan OWASP ASVS tanpa pernah mengklaim sertifikasi pribadi pihak ketiga yang belum diambil.",
       "citations": [
-        {"label": "Verify 7 Proof Anchors", "href": "index.html#role-matcher"},
-        {"label": "Standards Alignment Matrix", "href": "index.html#fundamentals"}
+        {
+          "label": "Verify 7 Proof Anchors",
+          "href": "index.html#role-matcher"
+        },
+        {
+          "label": "Standards Alignment Matrix",
+          "href": "index.html#fundamentals"
+        }
       ],
-      "followups": ["education_iabee_smk", "toefl_english", "nda_clean_room_policy"]
+      "followups": [
+        "education_iabee_smk",
+        "toefl_english",
+        "nda_clean_room_policy"
+      ]
     }
   ]
 }

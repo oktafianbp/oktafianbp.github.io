@@ -41,8 +41,8 @@
   <link rel="stylesheet" href="../../styles/v9_atelier.css?v=13.0.0">
   <link rel="stylesheet" href="../../styles/v13_apps.css?v=14.0.0">
   <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=14.0.0">
-  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=16.1.0">
-  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=16.1.0">
+  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=17.0.0">
+  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=17.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination", "description": "Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination", "url": "https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "Dataset", "name": "Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination - Verification JSON", "description": "Deterministic exported results for Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination.", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oktafianbp.github.io/data/colab_results/lab_02.json"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}, {"@type": "ListItem", "position": 3, "name": "Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination", "item": "https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/"}]}]}</script>
 
@@ -61,7 +61,7 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 16.1 · FULL-3D INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 17.0 · THREE.JS PBR INDUSTRIAL OS</span>
       </div>
       <div class="status-telemetry-right">
         <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
@@ -656,7 +656,7 @@ NB02_EXPORT_OK</code></pre>
 
     <div class="case-bottom-nav lab-pagination" aria-label="Engineering report navigation">
       
-      <a class="btn btn-outline btn-sm" href="../01-pln-20kv-pdkb-solar-lcoe/">&lt;- Prev: Lab 01: 20 kV Distribution P...</a>
+      <a class="btn btn-outline btn-sm" href="../01-pln-20kv-pdkb-solar-lcoe/">&lt;- Prev: Lab 01: PT PLN 20 kV PDKB Re...</a>
       
       <a class="btn btn-outline btn-sm" href="../">All 9 Reports</a>
       
@@ -711,7 +711,7 @@ NB02_EXPORT_OK</code></pre>
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 16.1 · Oktafian Full-3D Industrial OS</span>
+        <span>REV 17.0 · Oktafian PBR 3D Industrial OS</span>
         <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
@@ -1006,10 +1006,12 @@ NB02_EXPORT_OK</code></pre>
   <script src="../../scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="../../scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="../../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
-  <script src="../../scripts/v15_webgl_core.js?v=16.1.0" defer></script>
-  <script src="../../scripts/v15_scenes.js?v=16.1.0" defer></script>
-  <script src="../../scripts/v16_showcase_3d.js?v=16.1.0" defer></script>
-  <script src="../../scripts/v16_3d_experience.js?v=16.1.0" defer></script>
+  <script src="../../scripts/v15_webgl_core.js?v=17.0.0" defer></script>
+  <script src="../../scripts/v15_scenes.js?v=17.0.0" defer></script>
+  <script src="../../scripts/vendor/three-pbr-bundle.min.js" integrity="sha384-Vz/828dojNtPNoD0m00KYaSihLbPQVI5uf/xgGx0TEPgG/ukxKID9YRPJZnqsBD+" crossorigin="anonymous" defer></script>
+  <script src="../../scripts/v17_three_pbr_core.js?v=17.0.0" defer></script>
+  <script src="../../scripts/v16_showcase_3d.js?v=17.0.0" defer></script>
+  <script src="../../scripts/v16_3d_experience.js?v=17.0.0" defer></script>
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
