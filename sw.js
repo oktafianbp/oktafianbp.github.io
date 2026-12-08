@@ -1,5 +1,5 @@
-/* Service worker v13.0.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
-const CACHE_NAME = "obp-workspace-v13-0-0";
+/* Service worker v14.0.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
+const CACHE_NAME = "obp-workspace-v14-0-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -11,19 +11,22 @@ const CORE_ASSETS = [
   "./styles/tokens.css?v=13.0.0",
   "./styles/monograph.css?v=13.0.0",
   "./styles/v9_atelier.css?v=13.0.0",
-  "./styles/v13_apps.css?v=13.0.0",
+  "./styles/v13_apps.css?v=14.0.0",
+  "./styles/v14_3d_studio.css?v=14.0.0",
   "./scripts/theme-boot.js?v=13.0.0",
   "./scripts/vendor/fuse.basic.min.js",
   "./scripts/vendor/metric-roll.js",
-  "./scripts/main.js?v=13.0.0",
-  "./scripts/v9_kinetic.js?v=13.0.0",
-  "./scripts/v11_flagship.js?v=13.0.0",
-  "./scripts/v12_copilot.js?v=13.0.0",
-  "./scripts/v13_os.js?v=13.0.0",
+  "./scripts/main.js?v=14.0.0",
+  "./scripts/v9_kinetic.js?v=14.0.0",
+  "./scripts/v11_flagship.js?v=14.0.0",
+  "./scripts/v12_copilot.js?v=14.0.0",
+  "./scripts/v13_os.js?v=14.0.0",
+  "./scripts/v14_3d_studio.js?v=14.0.0",
   "./scripts/lab_workbench.js?v=13.0.0",
   "./data/tokens.json",
   "./data/adrs.json",
   "./data/i18n_id.json",
+  "./data/i18n_phrases_id.json",
   "./data/dossier_qa.json",
   "./data/sbom_summary.json",
   "./data/repos_snapshot.json",

@@ -39,7 +39,8 @@
   
   <link rel="stylesheet" href="../../styles/monograph.css?v=13.0.0">
   <link rel="stylesheet" href="../../styles/v9_atelier.css?v=13.0.0">
-  <link rel="stylesheet" href="../../styles/v13_apps.css?v=13.0.0">
+  <link rel="stylesheet" href="../../styles/v13_apps.css?v=14.0.0">
+  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=14.0.0">
   
 <meta name="citation_title" content="Off-Grid 600 Wp Solar PV Public Street Lighting Deployment (Gunung Kidul)">
   <meta name="citation_author" content="Prakosa, Oktafian Bayu">
@@ -65,7 +66,7 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 13.0 · INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 14.0 · INDUSTRIAL OS</span>
       </div>
       <div class="status-telemetry-right">
         <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
@@ -182,12 +183,43 @@
 
   
   <section class="case-section">
-    <h2>2. Commissioned Hardware &amp; Field Evidence</h2>
+    <h2>2. Commissioned Hardware, 3D Studio Mockup &amp; Field Evidence</h2>
+    
+    <figure class="project-3d-plate tilt-3d-card" data-no-i18n-card>
+      <div class="chamfer-frame studio-3d-media">
+        <img class="studio-3d-img" src="../../assets/media/mockup_3d_grid_solar_diorama.webp" width="1200" height="750" fetchpriority="high" decoding="async" alt="PT PLN 20 kV PDKB Reliability &amp; 600 Wp Solar PV 3D Concept Mockup">
+        <div class="ink-reveal-layer" aria-hidden="true">
+          <svg class="ink-reveal-svg" viewBox="0 0 800 450" fill="none">
+            <rect x="44" y="42" width="712" height="366" stroke="#5EEAD4" stroke-opacity="0.45" stroke-dasharray="6 6"/>
+            <path d="M90 225 H710 M400 70 V380" stroke="#5EEAD4" stroke-opacity="0.28"/>
+            <rect x="145" y="105" width="215" height="240" rx="8" stroke="#5EEAD4" stroke-width="2"/>
+            <rect x="440" y="105" width="215" height="240" rx="8" stroke="#FDE68A" stroke-width="2"/>
+            <circle cx="252" cy="225" r="56" stroke="#5EEAD4" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <circle cx="547" cy="225" r="56" stroke="#FDE68A" stroke-width="1.8"/>
+            <text x="252" y="230" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="14">CAD X-RAY // VERIFIED</text>
+            <text x="547" y="230" text-anchor="middle" fill="#FDE68A" font-family="monospace" font-size="14">IEC / ISO TOLERANCE</text>
+          </svg>
+        </div>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <figcaption class="project-3d-plate-bar">
+        <div>
+          <span class="studio-3d-concept-tag" style="margin-bottom:4px;">3D CONCEPT MOCKUP // 20 KV PDKB TO 600 WP SOLAR PV</span><br>
+          <strong>3D architectural diorama linking live-line 20 kV switchgear reliability to off-grid LiFePO4 solar PV streetlighting.</strong>
+        </div>
+        <div class="studio-3d-toolbar">
+          <button type="button" class="app-btn-dark" data-toggle-xray aria-pressed="false" data-i18n="studio.btn_xray">X-Ray Blueprint</button>
+          <button type="button" class="app-btn-dark" data-open-lightbox="grid" data-i18n="studio.btn_zoom">Zoom 3D</button>
+        </div>
+      </figcaption>
+    </figure>
+    
+    
     <div class="case-gallery-grid">
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/solar_pole.webp" width="559" height="746" fetchpriority="high" decoding="async" alt="Commissioned 600 W off-grid LiFePO4 solar street light pole with field team">
+          <img src="../../assets/media/solar_pole.webp" width="559" height="746" loading="lazy" decoding="async" alt="Commissioned 600 W off-grid LiFePO4 solar street light pole with field team">
         </div>
         <figcaption>Commissioned 100 Wp LiFePO4 off-grid pole in Padukuhan Munggur</figcaption>
       </figure>
@@ -200,6 +232,7 @@
       </figure>
       
     </div>
+    
   </section>
   
 
@@ -292,25 +325,45 @@ solar_capex_cut_pct = ((2_036_000 - 253_000) / 2_036_000) * <span class="tok-num
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-left">
-        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
-        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
-        <div class="footer-standards mono">REV 13.0 · Oktafian Industrial OS · 5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA · Press [G] Grid / [S] Trace / [?] Ask / [P] Deck</div>
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand-name">Oktafian Bayu Prakosa, S.T.</div>
+          <p class="footer-brand-meta">Madiun &amp; Yogyakarta, Indonesia · <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a></p>
+          <span class="footer-avail-pill mono">Open to Global Relocation · Available Immediately</span>
+          <p class="footer-keys-hint mono">Shortcuts: [G] Grid · [S] Trace · [?] Ask · [P] Deck · [Ctrl+K] Jump</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title" data-i18n="footer.col_apps">Interactive Apps</p>
+          <ul class="footer-col-list">
+            <li><a href="../../scada/" data-i18n="footer.app_scada">Web SCADA (/scada/)</a></li>
+            <li><a href="../../plc-studio/" data-i18n="footer.app_plc">PLC Studio (/plc-studio/)</a></li>
+            <li><a href="../../twin/" data-i18n="footer.app_twin">Digital Twin (/twin/)</a></li>
+            <li><a href="../../design-system/" data-i18n="footer.app_ds">Design System (/design-system/)</a></li>
+            <li><a href="../../api-docs/" data-i18n="footer.app_api">API &amp; MCP (/api-docs/)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Specs</p>
+          <ul class="footer-col-list">
+            <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
+            <li><a href="../../resume.json">JSON Resume v1.0</a></li>
+            <li><a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer" data-i18n="footer.pwa">Apply Studio PWA</a></li>
+            <li><a href="../../llms.txt" data-i18n="footer.llms">LLM Agent Index (llms.txt)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title" data-i18n="footer.col_profiles">Profiles &amp; Dossier</p>
+          <ul class="footer-col-list">
+            <li><a class="footer-social-link" href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-github"/></svg><span>GitHub</span></a></li>
+            <li><a class="footer-social-link" href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-gitlab"/></svg><span>GitLab</span></a></li>
+            <li><a class="footer-social-link" href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-linkedin"/></svg><span>LinkedIn</span></a></li>
+            <li><a class="footer-social-link" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.notion">Notion Master Dossier</span></a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="../../scada/">/scada/</a> ·
-        <a href="../../plc-studio/">/plc-studio/</a> ·
-        <a href="../../twin/">/twin/</a> ·
-        <a href="../../design-system/">/design-system/</a> ·
-        <a href="../../api-docs/">/api-docs/</a> ·
-        <a href="../../labs/">Labs (9)</a> ·
-        <a href="../../resume.json">resume.json</a> ·
-        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-github"/></svg> GitHub</a> ·
-        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-gitlab"/></svg> GitLab</a> ·
-        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-linkedin"/></svg> LinkedIn</a> ·
-        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
-        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
-        <a href="../../llms.txt">llms.txt</a>
+      <div class="footer-bottom-bar mono">
+        <span>REV 14.0 · Oktafian Industrial OS</span>
+        <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
   </footer>
@@ -453,9 +506,9 @@ solar_capex_cut_pct = ((2_036_000 - 253_000) / 2_036_000) * <span class="tok-num
       <button type="button" class="hdr-btn" id="ask-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <p class="item-org" data-i18n="ask.sub">Ask any HR, electrical, PLC/SCADA, or software engineering question below (English or Bahasa Indonesia). Every answer is grounded strictly in CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records with direct citation links.</p>
-    <div id="ask-mode-tabs" class="chaos-toolbar" role="tablist" aria-label="Choose Dossier Mode" style="margin:6px 0 10px;">
-      <button type="button" role="tab" class="app-btn-dark is-active" id="ask-mode-qa" aria-selected="true">Ask 45-Chunk Dossier</button>
-      <button type="button" role="tab" class="app-btn-dark" id="ask-mode-grill" aria-selected="false">Grill Me (Panel Interview)</button>
+    <div id="ask-mode-tabs" class="ask-mode-tabs" role="tablist" aria-label="Choose Dossier Mode">
+      <button type="button" role="tab" class="ask-mode-tab is-active" id="ask-mode-qa" aria-selected="true">Ask 45-Chunk Dossier</button>
+      <button type="button" role="tab" class="ask-mode-tab" id="ask-mode-grill" aria-selected="false">Grill Me (Panel Interview)</button>
     </div>
     <div id="grill-panel-box" hidden style="margin-bottom:10px;">
       <div class="personalize-row" style="margin-bottom:8px;">
@@ -482,7 +535,7 @@ solar_capex_cut_pct = ((2_036_000 - 253_000) / 2_036_000) * <span class="tok-num
     <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
     <form id="ask-form" class="ask-form" action="javascript:void(0)">
       <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
-      <input id="ask-input" class="ask-input" type="text" maxlength="320" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
+      <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
       <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask Agent</button>
     </form>
   </dialog>
@@ -545,6 +598,28 @@ solar_capex_cut_pct = ((2_036_000 - 253_000) / 2_036_000) * <span class="tok-num
     </div>
   </dialog>
 
+  <dialog id="mockup-lightbox" class="modal-dialog mockup-lightbox" aria-labelledby="mockup-lb-title">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">STUDIO 3D CONCEPT MOCKUP // VITORA GALLERY VIEW</span>
+        <h2 id="mockup-lb-title">3D Concept Mockup Plate</h2>
+      </div>
+      <div class="deck-controls">
+        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
+        <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
+        <button type="button" class="hdr-btn" id="mockup-lb-close" data-i18n="ask.close">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="mockup-lightbox-stage">
+      <img id="mockup-lb-img" src="../../assets/media/mockup_3d_scada_workstation.webp" width="1200" height="675" alt="3D Concept Mockup Stage">
+    </div>
+    <div class="mockup-lightbox-meta">
+      <span id="mockup-lb-spec" class="mono" style="font-size:0.78rem;color:#A6B1BC;">Ultra-wide ISA-101 Monitor + Field Tablet</span>
+      <a class="btn btn-primary btn-sm" id="mockup-lb-cta" href="../../scada/">Open Workbench -&gt;</a>
+    </div>
+  </dialog>
+
   <dialog id="scorecard-dialog" class="modal-dialog scorecard-dialog" aria-labelledby="scorecard-heading">
     <div class="modal-bar">
       <div>
@@ -576,11 +651,12 @@ solar_capex_cut_pct = ((2_036_000 - 253_000) / 2_036_000) * <span class="tok-num
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../../scripts/main.js?v=13.0.0" defer></script>
-  <script src="../../scripts/v9_kinetic.js?v=13.0.0" defer></script>
-  <script src="../../scripts/v11_flagship.js?v=13.0.0" defer></script>
-  <script src="../../scripts/v12_copilot.js?v=13.0.0" defer></script>
-  <script src="../../scripts/v13_os.js?v=13.0.0" defer></script>
+  <script src="../../scripts/main.js?v=14.0.0" defer></script>
+  <script src="../../scripts/v9_kinetic.js?v=14.0.0" defer></script>
+  <script src="../../scripts/v11_flagship.js?v=14.0.0" defer></script>
+  <script src="../../scripts/v12_copilot.js?v=14.0.0" defer></script>
+  <script src="../../scripts/v13_os.js?v=14.0.0" defer></script>
+  <script src="../../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
   
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
 <script src="../../scripts/simulators.js?v=13.0.0" defer></script>

@@ -416,8 +416,36 @@ h3[id] {
   padding: 8px 12px;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-surface-alt);
+  color: var(--ink-primary);
   font-family: var(--font-mono);
   font-size: 0.74rem;
+}
+
+[data-theme="dark"] .drawflow-toolbar,
+[data-theme="dark"] .df-node-jump-bar {
+  background: #0F1419;
+  border-color: #2A3744;
+  color: #F3F5F7;
+}
+
+[data-theme="dark"] .drawflow-toolbar .status-mini-btn,
+[data-theme="dark"] .df-node-jump-bar .status-mini-btn {
+  background: #161C24;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+[data-theme="dark"] .drawflow-toolbar .status-mini-btn:hover,
+[data-theme="dark"] .df-node-jump-bar .status-mini-btn[aria-pressed="true"] {
+  background: #132622;
+  border-color: #5EEAD4;
+  color: #5EEAD4;
+}
+
+.df-node-jump-bar .status-mini-btn[aria-pressed="true"] {
+  background: #F0F7F5;
+  border-color: #0B5D4E;
+  color: #0B5D4E;
 }
 
 .drawflow-stage {
@@ -425,6 +453,7 @@ h3[id] {
   width: 100%;
   height: 300px;
   min-height: 280px;
+  background-color: #F8FAFC;
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--ink-primary) 5%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in srgb, var(--ink-primary) 5%, transparent) 1px, transparent 1px);
@@ -433,32 +462,88 @@ h3[id] {
   touch-action: pan-x pan-y;
 }
 
-.drawflow-stage .drawflow-node {
-  width: 162px;
-  background: var(--bg-white);
-  border: 1px solid var(--border-strong);
-  border-radius: 5px;
-  padding: 8px 10px;
-  color: var(--ink-primary);
-  box-shadow: none;
+[data-theme="dark"] #drawflow-canvas.drawflow-stage {
+  background-color: #0B1016;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
 }
 
-.drawflow-stage .drawflow-node.selected {
-  border-color: var(--accent-emerald);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-emerald) 24%, transparent);
+#drawflow-canvas.drawflow-stage .drawflow-node {
+  width: 172px;
+  min-height: 62px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-top: 3px solid #0B5D4E;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #0F172A;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
-.drawflow-stage .connection .main-path {
-  stroke: var(--accent-emerald);
-  stroke-width: 2px;
+#drawflow-canvas.drawflow-stage .drawflow-node.selected,
+#drawflow-canvas.drawflow-stage .drawflow-node.df-node-active {
+  background: #F0F7F5;
+  border-color: #0B5D4E;
+  box-shadow: 0 0 0 2px rgba(11, 93, 78, 0.22);
 }
 
-.drawflow-stage .drawflow-node .input,
-.drawflow-stage .drawflow-node .output {
-  background: var(--accent-emerald);
-  border: 2px solid var(--bg-white);
-  width: 12px;
-  height: 12px;
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .drawflow-node {
+  background: #161C24;
+  border: 1.5px solid #2E3B4A;
+  border-top: 3px solid #34D399;
+  color: #F3F5F7;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .drawflow-node.selected,
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .drawflow-node.df-node-active {
+  background: #132622;
+  border-color: #5EEAD4;
+  box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.24);
+}
+
+#drawflow-canvas.drawflow-stage .connection .main-path {
+  stroke: #64748B;
+  stroke-width: 2.25px;
+}
+
+#drawflow-canvas.drawflow-stage .connection .main-path:hover,
+#drawflow-canvas.drawflow-stage .connection .main-path.selected {
+  stroke: #0B5D4E;
+}
+
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .connection .main-path {
+  stroke: #64748B;
+}
+
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .connection .main-path:hover,
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .connection .main-path.selected {
+  stroke: #5EEAD4;
+}
+
+#drawflow-canvas.drawflow-stage .drawflow-node .input,
+#drawflow-canvas.drawflow-stage .drawflow-node .output {
+  background: #0B5D4E;
+  border: 2px solid #FFFFFF;
+  width: 11px;
+  height: 11px;
+}
+
+#drawflow-canvas.drawflow-stage .drawflow-node .input {
+  left: -18px;
+  top: 2px;
+}
+
+#drawflow-canvas.drawflow-stage .drawflow-node .output {
+  right: -6px;
+  top: 2px;
+}
+
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .drawflow-node .input,
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .drawflow-node .output {
+  background: #34D399;
+  border-color: #0D1217;
 }
 
 .df-card {
@@ -468,22 +553,34 @@ h3[id] {
   line-height: 1.25;
 }
 
-.df-tag {
+#drawflow-canvas.drawflow-stage .df-tag {
   font-family: var(--font-mono);
   font-size: 0.69rem;
-  color: var(--accent-emerald);
+  color: #0B5D4E;
   font-weight: 700;
 }
 
-.df-card strong {
+#drawflow-canvas.drawflow-stage .df-card strong {
   font-size: 0.82rem;
-  color: var(--ink-primary);
+  color: #0F172A;
 }
 
-.df-card small {
+#drawflow-canvas.drawflow-stage .df-card small {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--ink-muted);
+  color: #475569;
+}
+
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .df-tag {
+  color: #5EEAD4;
+}
+
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .df-card strong {
+  color: #F3F5F7;
+}
+
+[data-theme="dark"] #drawflow-canvas.drawflow-stage .df-card small {
+  color: #A6B1BC;
 }
 
 .drawflow-inspector {
@@ -494,6 +591,12 @@ h3[id] {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+[data-theme="dark"] .drawflow-inspector {
+  background: #161C24;
+  border-color: #2A3744;
+  color: #F3F5F7;
 }
 
 .drawflow-inspector h4 {
@@ -512,7 +615,7 @@ h3[id] {
 .df-node-jump-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
   padding: 8px 12px;
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-surface-alt);
@@ -2646,14 +2749,75 @@ dialog[open] {
 
 .ask-badge {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 4px;
-  background: #14332D;
-  border: 1px solid #34D399;
-  color: #5EEAD4;
+  background: #F0F7F5;
+  border: 1px solid #B7DDD3;
+  color: #0B5D4E;
   font-size: 0.7rem;
   font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+[data-theme="dark"] .ask-badge {
+  background: #132622;
+  border-color: #285E50;
+  color: #5EEAD4;
+}
+
+.ask-mode-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin: 6px 0 12px;
+  border-radius: 8px;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+}
+
+[data-theme="dark"] .ask-mode-tabs {
+  background: #0F1419;
+  border-color: #2A3744;
+}
+
+.ask-mode-tab {
+  appearance: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ask-mode-tab:hover {
+  color: #0F172A;
+}
+
+.ask-mode-tab.is-active {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #CBD5E1;
+  box-shadow: inset 0 -2px 0 #0B5D4E;
+}
+
+[data-theme="dark"] .ask-mode-tab {
+  color: #A6B1BC;
+}
+
+[data-theme="dark"] .ask-mode-tab:hover {
+  color: #F3F5F7;
+}
+
+[data-theme="dark"] .ask-mode-tab.is-active {
+  background: #161C24;
+  color: #F3F5F7;
+  border-color: #334155;
+  box-shadow: inset 0 -2px 0 #5EEAD4;
 }
 
 .ask-chips {
@@ -2675,14 +2839,20 @@ dialog[open] {
 
 .ask-chip-btn:hover {
   border-color: #0B5D4E;
-  background: #ECF6F2;
-  color: #064E3B;
+  background: #F0F7F5;
+  color: #0B5D4E;
 }
 
 [data-theme="dark"] .ask-chip-btn {
   background: #192028;
   color: #F3F5F7;
   border-color: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="dark"] .ask-chip-btn:hover {
+  border-color: #5EEAD4;
+  background: #132622;
+  color: #5EEAD4;
 }
 
 .ask-thread {
@@ -2703,38 +2873,60 @@ dialog[open] {
 }
 
 .ask-msg {
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-radius: 8px;
   display: grid;
   gap: 6px;
 }
 
 .ask-msg-user {
-  background: #ECF6F2;
-  border: 1px solid #A7D7C5;
-  color: #064E3B;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
 }
 
 .ask-msg-agent {
-  background: #11161C;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #F3F5F7;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-left: 3px solid #0B5D4E;
+  color: #0F172A;
 }
 
 .ask-msg-badge {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #5EEAD4;
+  color: #0B5D4E;
 }
 
 .ask-msg-user .ask-msg-badge {
-  color: #064E3B;
+  color: #475569;
+}
+
+[data-theme="dark"] .ask-msg-user {
+  background: #1A222C;
+  border-color: #2E3B4A;
+  color: #F3F5F7;
+}
+
+[data-theme="dark"] .ask-msg-user .ask-msg-badge {
+  color: #A6B1BC;
+}
+
+[data-theme="dark"] .ask-msg-agent {
+  background: #161C24;
+  border-color: #2A3744;
+  border-left: 3px solid #5EEAD4;
+  color: #F3F5F7;
+}
+
+[data-theme="dark"] .ask-msg-agent .ask-msg-badge {
+  color: #5EEAD4;
 }
 
 .ask-msg-text {
   margin: 0;
   font-size: 0.88rem;
-  line-height: 1.5;
+  line-height: 1.52;
 }
 
 .ask-citations {
@@ -2744,11 +2936,16 @@ dialog[open] {
 }
 
 .ask-cite-link {
-  color: #5EEAD4;
+  color: #0B5D4E;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
   text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+[data-theme="dark"] .ask-cite-link {
+  color: #5EEAD4;
 }
 
 .ask-form {
@@ -2998,24 +3195,32 @@ html[data-visitor-mode="hr"] #all-projects {
 }
 
 .ask-followup-btn {
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: 6px;
-  border: 1px solid #1D4ED8;
-  background: #EEF4FF;
-  color: #1E3A8A;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
   font-size: 0.74rem;
   font-weight: 600;
+  cursor: pointer;
 }
 
 .ask-followup-btn:hover {
-  background: #1E3A8A;
-  color: #FFFFFF;
+  background: #F0F7F5;
+  border-color: #0B5D4E;
+  color: #0B5D4E;
 }
 
 [data-theme="dark"] .ask-followup-btn {
-  background: #16243E;
-  border-color: #60A5FA;
-  color: #93C5FD;
+  background: #1E2732;
+  border-color: #334155;
+  color: #E2E8F0;
+}
+
+[data-theme="dark"] .ask-followup-btn:hover {
+  background: #132622;
+  border-color: #5EEAD4;
+  color: #5EEAD4;
 }
 
 /* Interactive Field Fault-Diagnosis Drill */

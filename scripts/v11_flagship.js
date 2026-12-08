@@ -176,11 +176,15 @@
     if (!askDialog) return;
     askLastFocus = document.activeElement;
     if (askThread && askThread.children.length === 0) {
-      appendAskMessage(
+        askThread.children.length === 0 && appendAskMessage(
         "agent",
-        "VERIFIED DOSSIER READY · 16 GROUNDED TOPICS",
-        "Ask any question in English or Bahasa Indonesia about Oktafian's PT PLN 20 kV PDKB work, PT INKA 15 kW Motor SCADA, Siemens S7-1200 PLC, Laravel 11 / SHA-256 governance, UII Solar 4G LTE thesis, TOEFL 590, or availability.",
-        [{ label: "All 11 GitHub Projects", href: "index.html#all-projects" }]
+        document.documentElement.lang === "id"
+          ? "DOSSIER TERVERIFIKASI SIAP · 45 TOPIK TERGROUNDING"
+          : "VERIFIED DOSSIER READY · 45 GROUNDED TOPICS",
+        document.documentElement.lang === "id"
+          ? "Ajukan pertanyaan (EN atau ID) mengenai proyek PT PLN 20 kV PDKB, SCADA Motor 15 kW PT INKA, PLC Siemens S7-1200, API Laravel 11 / SHA-256, Skripsi Solar 4G LTE UII, TOEFL 590, atau kesiapan penempatan."
+          : "Ask any question in English or Bahasa Indonesia about Oktafian's PT PLN 20 kV PDKB work, PT INKA 15 kW Motor SCADA, Siemens S7-1200 PLC, Laravel 11 / SHA-256 governance, UII Solar 4G LTE thesis, TOEFL 590, or availability.",
+        [{ label: document.documentElement.lang === "id" ? "Lihat Semua 11 Proyek GitHub" : "All 11 GitHub Projects", href: "index.html#all-projects" }]
       );
     }
     if (typeof askDialog.showModal === "function" && !askDialog.open) askDialog.showModal();
@@ -274,8 +278,54 @@
   var rampHeadlineEl = byId("val-ramp-headline");
   var rampListEl = byId("val-ramp-list");
 
+  var activeRampRole = "power";
+  var RAMP_PLANS_ID = {
+    power: {
+      headline: "Cetak Biru Onboarding Rekayasa 90 Hari (Daya Listrik & Proteksi 20 kV)",
+      steps: [
+        { lead: "Hari 1-30 (Audit & Keselamatan K3):", body: "Menguasai gambar SLD/P&ID pabrik, prosedur lock-out/tag-out K3, setelan relai proteksi switchgear, dan baseline beban penyulang." },
+        { lead: "Hari 31-60 (Uji & Verifikasi):", body: "Menjalankan inspeksi PM/PDKB, simulasi koordinasi ETAP/pandapower, serta verifikasi beban CT tanpa pemadaman tak terencana." },
+        { lead: "Hari 61-90 (Komisioning & Skala):", body: "Menyajikan laporan SAIDI/SAIFI dan penghematan energi terukur disertai SOP pemeliharaan Diataxis siap serah terima." }
+      ]
+    },
+    automation: {
+      headline: "Cetak Biru Onboarding Rekayasa 90 Hari (PLC / SCADA & Otomasi)",
+      steps: [
+        { lead: "Hari 1-30 (Tabel I/O & Interlock):", body: "Mengaudit peta alamat I/O PLC, jalur pengaman hardware E-Stop NC, peta register Modbus RS-485, serta prioritas alarm HMI." },
+        { lead: "Hari 31-60 (Logika & FAT):", body: "Memprogram sekuens LAD/FBD/SCL deterministik, menguji interlock eksklusi timbal-balik (0 tumpang-tindih), dan memisahkan jalur kabel daya/sinyal." },
+        { lead: "Hari 61-90 (SAT & Operator):", body: "Menuntaskan Factory/Site Acceptance Tests, rasionalisasi alarm ISA-18.2, dan panduan troubleshooting shift operator." }
+      ]
+    },
+    datacenter: {
+      headline: "Cetak Biru Onboarding Rekayasa 90 Hari (Infrastruktur Kritis Data Center)",
+      steps: [
+        { lead: "Hari 1-30 (Aliran Kritis & SOP):", body: "Mempelajari jalur daya redundan MV/LV, titik Modbus BMS/EPMS, amplop termal chiller/kompresor, serta SOP eskalasi." },
+        { lead: "Hari 31-60 (Telemetri & Simulasi):", body: "Memvalidasi alarm kualitas komunikasi, kesehatan sensor CT/PT100, serta daftar serah-terima shift berstandar 100% K3." },
+        { lead: "Hari 61-90 (Optimasi Uptime):", body: "Berkontribusi pada analisis tren kapasitas preventif dan eksekusi pemeliharaan tanpa downtime di shift 24/7." }
+      ]
+    },
+    software: {
+      headline: "Cetak Biru Onboarding Rekayasa 90 Hari (IIoT & Enterprise Full-Stack)",
+      steps: [
+        { lead: "Hari 1-30 (Skema & Tes):", body: "Memetakan kontrak API, batas transaksi ACID, gate CI berjalan, serta antrean telemetri hardware-to-cloud." },
+        { lead: "Hari 31-60 (Keamanan & Optimasi):", body: "Merilis modul teruji (PHPUnit/Playwright), menerapkan kontrol OWASP Top 10:2025, dan memangkas latensi lewat ETag/pinning core RTOS." },
+        { lead: "Hari 61-90 (Observabilitas & Rilis):", body: "Menjaga reproduktibilitas CI/CD bertanda SHA, kepatuhan SBOM CycloneDX, serta dokumentasi arsitektur Diataxis." }
+      ]
+    },
+    risk: {
+      headline: "Cetak Biru Onboarding Rekayasa 90 Hari (Risiko Teknologi OT & Tata Kelola ESG)",
+      steps: [
+        { lead: "Hari 1-30 (Pemetaan Kontrol):", body: "Menetapkan batas zona Purdue L0-L4, matriks Segregation of Duties ISO 37001, dan jalur data energi Scope-2." },
+        { lead: "Hari 31-60 (Audit & Bukti):", body: "Memverifikasi integritas buku besar kriptografi SHA-256, kunci persetujuan HTTP 409/422, serta kepatuhan SBOM/CVE lintas tim." },
+        { lead: "Hari 61-90 (Laporan Eksekutif):", body: "Menyampaikan temuan risiko teraudit yang menyatukan batasan fisik OT dengan kontrol finansial dan kepatuhan terukur." }
+      ]
+    }
+  };
+
   function renderRampPlan(roleKey) {
-    var rp = RAMP_PLANS[roleKey] || RAMP_PLANS.power;
+    activeRampRole = roleKey || activeRampRole || "power";
+    var isId = document.documentElement.lang === "id";
+    var rp = (isId ? RAMP_PLANS_ID[activeRampRole] : RAMP_PLANS[activeRampRole]) || RAMP_PLANS[activeRampRole] || RAMP_PLANS.power;
     if (rampHeadlineEl) rampHeadlineEl.textContent = rp.headline;
     if (rampListEl) {
       rampListEl.innerHTML = "";
@@ -302,6 +352,11 @@
     btn.addEventListener("click", function () {
       renderRampPlan(btn.getAttribute("data-jd-preset") || "power");
     });
+  });
+  window.addEventListener("obp:langchange", function () {
+    renderRampPlan(activeRampRole);
+    if (deckDialog && deckDialog.open) renderDeckSlide(deckIdx);
+    if (askThread && window.OBP_TRANSLATE_TREE) window.OBP_TRANSLATE_TREE(askThread);
   });
   renderRampPlan("power");
 

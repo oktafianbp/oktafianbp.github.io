@@ -619,6 +619,119 @@ html.motion-paused .rotor-spin {
   overflow-wrap: anywhere;
 }
 
+/* Interactive Animated Role Live Demonstrator (Section 00B) */
+.role-demo-stage {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #0F1419;
+  border: 1px solid #2A3744;
+  color: #F3F5F7;
+  display: grid;
+  gap: 10px;
+}
+
+.role-demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.role-demo-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #A6B1BC;
+  letter-spacing: 0.04em;
+}
+
+.role-demo-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.role-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.role-demo-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #0B1016;
+  border: 1px solid #222D39;
+  border-radius: 6px;
+}
+
+@keyframes roleSignalFlow {
+  from {
+    stroke-dashoffset: 22;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.role-demo-flow {
+  animation: roleSignalFlow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .role-demo-flow {
+    animation: none;
+  }
+}
+
+.role-demo-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.role-demo-kpi {
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: #161C24;
+  border: 1px solid #2A3744;
+  display: grid;
+  gap: 2px;
+}
+
+.role-demo-kpi span {
+  font-size: 0.67rem;
+  color: #A6B1BC;
+}
+
+.role-demo-kpi strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.role-demo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.role-demo-desc {
+  margin: 0;
+  flex: 1 1 220px;
+  font-size: 0.78rem;
+  color: #D2DAE2;
+  line-height: 1.45;
+}
+
+@media (max-width: 560px) {
+  .role-demo-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1080px) {
   .app-shell,
   .app-shell.is-rail-collapsed,

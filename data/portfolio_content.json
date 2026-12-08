@@ -196,7 +196,13 @@
           "alt": "Colab verification chart comparing 300/5 A and 50/5 A CT curves"
         }
       ],
-      "next_slug": "pln-20kv-pdkb-solar"
+      "next_slug": "pln-20kv-pdkb-solar",
+      "mockup_3d": {
+        "src": "assets/media/mockup_3d_motor_cabinet.webp",
+        "lb_id": "motor",
+        "tag": "3D CONCEPT MOCKUP // IEC 60947 PANEL CUTAWAY",
+        "caption": "3D studio cutaway concept illustrating DIN-rail 300/5 A CTs, Fuji SC-N2 AC-3 contactor, and dual-core MCU isolation."
+      }
     },
     {
       "id": "pln-20kv-pdkb-solar",
@@ -273,7 +279,13 @@
           "alt": "Colab simulation plot of pandapower IEEE 1366 and pvlib LCOE"
         }
       ],
-      "next_slug": "enterprise-cost-governance"
+      "next_slug": "enterprise-cost-governance",
+      "mockup_3d": {
+        "src": "assets/media/mockup_3d_grid_solar_diorama.webp",
+        "lb_id": "grid",
+        "tag": "3D CONCEPT MOCKUP // 20 KV PDKB TO 600 WP SOLAR PV",
+        "caption": "3D architectural diorama linking live-line 20 kV switchgear reliability to off-grid LiFePO4 solar PV streetlighting."
+      }
     },
     {
       "id": "enterprise-cost-governance",
@@ -350,7 +362,13 @@
           "alt": "Colab simulation plot of 100k FX shock VaR and Incoterms waterfall"
         }
       ],
-      "next_slug": "s7-1200-plc-edge-iiot"
+      "next_slug": "s7-1200-plc-edge-iiot",
+      "mockup_3d": {
+        "src": "assets/media/mockup_3d_enterprise_devices.webp",
+        "lb_id": "enterprise",
+        "tag": "3D CONCEPT MOCKUP // 6-DIVISION COST & SHA-256 GOVERNANCE",
+        "caption": "Multi-device studio staging depicting clean-room ERP cost approvals, HTTP 304 ETag cuts, and SHA-256 audit chains."
+      }
     },
     {
       "id": "s7-1200-plc-edge-iiot",
@@ -483,7 +501,13 @@
           "alt": "Dual-controller Arduino Uno and ESP8266 UART parking architecture"
         }
       ],
-      "next_slug": "motor-scada"
+      "next_slug": "motor-scada",
+      "mockup_3d": {
+        "src": "assets/media/mockup_3d_plc_conveyor.webp",
+        "lb_id": "plc",
+        "tag": "3D CONCEPT MOCKUP // SIEMENS S7-1200 & BOTTLING CONVEYOR",
+        "caption": "Isometric 3D diorama depicting DIN-rail S7-1200 controller, conveyor dwell sequence, dosing solenoid, and thermal vessel."
+      }
     }
   ],
   "all_projects": [
@@ -496,7 +520,12 @@
       "org": "PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present",
       "summary": "Bench-validated IEC 60947-4-1 compressor protection panel isolating 500 ms Schneider PM2230 Modbus RS-485 & PT100 auto-trip on ESP32 Core 1 from < 10 ms Web SCADA on Core 0 via 5 kV EL817 optocouplers.",
       "metrics": "< 10 ms HMI · 300/5 A Class 0.5 CT · 7.0 s DOL debounce · NVS latch",
-      "stack": ["ESP32 FreeRTOS", "Modbus RS-485", "IEC 60947", "Fuji SC-N2"],
+      "stack": [
+        "ESP32 FreeRTOS",
+        "Modbus RS-485",
+        "IEC 60947",
+        "Fuji SC-N2"
+      ],
       "primary_url": "projects/motor-scada/",
       "primary_label": "Case Study",
       "lab_url": "labs/02-iec60947-motor-inrush-ct/wasm/",
@@ -512,7 +541,12 @@
       "org": "PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present",
       "summary": "Co-architected multi-division railcar tender cost & executive approval platform enforcing ISO 37001 Segregation of Duties, fixed-precision Incoterms 2020 ladders, HTTP 409/422 locks, and SHA-256 hash-chained audit logs.",
       "metrics": "394 PHPUnit tests (>6,255 assertions) · -85% HTTP 304 ETag · 29 smoke checks",
-      "stack": ["Laravel 11", "PHP 8.3", "MySQL 8.0", "OWASP Top 10:2025"],
+      "stack": [
+        "Laravel 11",
+        "PHP 8.3",
+        "MySQL 8.0",
+        "OWASP Top 10:2025"
+      ],
       "primary_url": "projects/enterprise-cost-governance/",
       "primary_label": "Case Study",
       "lab_url": "labs/04-cost-governance-var-sha256/",
@@ -528,7 +562,12 @@
       "org": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura · Oct - Nov 2024",
       "summary": "Executed K3-supervised live 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII zero-outage standby and quantified 347 signed PDKB live-line jobs across 908,834 customers under IEEE 1366.",
       "metrics": "18,143.197 kWh & Rp 20.57M saved · >55% SAIDI & 68% SAIFI cut · 0 K3 incidents",
-      "stack": ["20 kV Switchgear", "IEEE 1366", "PUIL 2020", "pandapower"],
+      "stack": [
+        "20 kV Switchgear",
+        "IEEE 1366",
+        "PUIL 2020",
+        "pandapower"
+      ],
       "primary_url": "projects/pln-20kv-pdkb-solar/",
       "primary_label": "Case Study",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
@@ -544,7 +583,12 @@
       "org": "Project Leader (5-Member Team) · Gunung Kidul · JUPAMU Vol. 1 No. 3",
       "summary": "Directed procurement, site sizing, and commissioning of six 100 Wp off-grid LiFePO4 solar street light poles (20-36 hr reserve, automatic LDR 11-12 hr/night) replacing costly overhead grid extensions.",
       "metrics": "87.6% CAPEX cut (Rp 253k vs Rp 2.04M/pole) · DOI 10.66031/jupamu.v1i3.297",
-      "stack": ["600 Wp Solar PV", "LiFePO4 BESS", "pvlib LCOE", "LDR + IoT"],
+      "stack": [
+        "600 Wp Solar PV",
+        "LiFePO4 BESS",
+        "pvlib LCOE",
+        "LDR + IoT"
+      ],
       "primary_url": "https://doi.org/10.66031/jupamu.v1i3.297",
       "primary_label": "Published DOI",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
@@ -560,7 +604,12 @@
       "org": "Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025",
       "summary": "Programmed an automated milk-bottling production line (photoelectric indexing, 5 s conveyor dwell, mutual-exclusion fill valve, < 63 C thermal loop, < 50 L refill, NC E-Stop) plus 10 industrial LAD/FBD/SCL modules.",
       "metrics": "10 PLC modules · 10,000-scan fuzzer · 0 interlock overlaps · TIA video demo",
-      "stack": ["Siemens S7-1200", "TIA Portal", "TwinCAT 3", "IEC 61131-3"],
+      "stack": [
+        "Siemens S7-1200",
+        "TIA Portal",
+        "TwinCAT 3",
+        "IEC 61131-3"
+      ],
       "primary_url": "projects/s7-1200-plc-edge-iiot/",
       "primary_label": "Case Study",
       "lab_url": "labs/06-plc-s7-1200-scan-interlock/wasm/",
@@ -578,7 +627,12 @@
       "org": "Universitas Islam Indonesia · B.Eng. Final Thesis · 2024 - 2025",
       "summary": "Field-deployed 2.2 m off-grid solar telemetry pole (21.41 V regulated to 12.00 V via XL4015, ~2.8-day autonomy) using SIM7000E 4G LTE, TCS3200 optical RGB, FC-28 moisture, and on-device Gaussian Naive Bayes soil inference.",
       "metrics": "93.34% field accuracy (n = 50) · 56 B SRAM model · Rp 2,302,000 zero-variance BOM",
-      "stack": ["SIM7000E 4G LTE", "Naive Bayes C99", "TCS3200 / FC-28", "Solar PV"],
+      "stack": [
+        "SIM7000E 4G LTE",
+        "Naive Bayes C99",
+        "TCS3200 / FC-28",
+        "Solar PV"
+      ],
       "primary_url": "https://dspace.uii.ac.id/handle/123456789/58423",
       "primary_label": "UII DSpace Thesis",
       "lab_url": "labs/03-edge-tinyml-emlearn-quantization/",
@@ -594,7 +648,12 @@
       "org": "UII Disaster Mitigation Systems · Dec 2024",
       "summary": "Soldered standalone ESP32 early-warning hardware fusing IR Flame (< 2000), DHT11 temperature (>= 30.0 C), and MQ-135 gas (> 1800) into a 3-stage LED/buzzer escalation state machine with SSD1306 OLED live readout.",
       "metrics": "50,000-frame ROC calibration · 97.8% sensitivity · zero single-sensor false alarms",
-      "stack": ["ESP32 C++", "IR Flame + MQ-135", "SSD1306 OLED", "SciPy ROC"],
+      "stack": [
+        "ESP32 C++",
+        "IR Flame + MQ-135",
+        "SSD1306 OLED",
+        "SciPy ROC"
+      ],
       "primary_url": "projects/s7-1200-plc-edge-iiot/",
       "primary_label": "Case Study",
       "lab_url": "labs/05-fire-multisensor-roc-calibration/",
@@ -610,7 +669,12 @@
       "org": "UII Electronic Systems Design · 2024 - 2025",
       "summary": "Real-time hydroponic telemetry rig combining DHT22 climate sensing and HC-SR04 ultrasonic depth interlock (<= 20.0 cm alert) streaming into an authenticated, prepared-statement (SQLi-safe) PHP/MySQL web dashboard.",
       "metrics": "HC-SR04 <= 20.0 cm safety interlock · Prepared SQL AppSec · 2 demo videos",
-      "stack": ["ESP32", "DHT22 + HC-SR04", "PHP / MySQL", "Prepared SQL"],
+      "stack": [
+        "ESP32",
+        "DHT22 + HC-SR04",
+        "PHP / MySQL",
+        "Prepared SQL"
+      ],
       "primary_url": "https://youtu.be/wnlTxblHokY",
       "primary_label": "YouTube Demo",
       "lab_url": "labs/08-hydroponic-reservoir-telemetry/",
@@ -626,7 +690,12 @@
       "org": "UII Embedded Systems · 2024 - 2025",
       "summary": "Bench-tested Arduino Uno + ESP8266 9600 bps UART bridge multiplexing TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration detection, and DHT22 thermal fire alerts (>= 32 C) to Blynk mobile telemetry.",
       "metrics": "9600 bps UART multiplex · 4 sensor modalities · bench-calibrated thresholds",
-      "stack": ["Arduino Uno", "ESP8266 UART", "TCRT5000 / SW-420", "Blynk IoT"],
+      "stack": [
+        "Arduino Uno",
+        "ESP8266 UART",
+        "TCRT5000 / SW-420",
+        "Blynk IoT"
+      ],
       "primary_url": "labs/09-smart-parking-safety-telemetry/",
       "primary_label": "Lab 09 Report",
       "lab_url": "projects/s7-1200-plc-edge-iiot/",
@@ -642,7 +711,12 @@
       "org": "Independent Full-Stack & DevSecOps · 2026",
       "summary": "Zero-quota offline-first PWA generating 1-page A4 PDF/DOCX cover letters paired with a 21+ ATS radar, HITL Chrome MV3 Co-Pilot (v6.0, 16 verified rules), automated Gmail Drafts, and 2-way Google Sheets CRM sync.",
       "metrics": "W3C DTCG OKLCH/APCA 44/44 PASS · 33/33 pytest · zero auto-submit HITL",
-      "stack": ["PWA / Service Worker", "Chrome MV3", "Python CLI", "W3C DTCG"],
+      "stack": [
+        "PWA / Service Worker",
+        "Chrome MV3",
+        "Python CLI",
+        "W3C DTCG"
+      ],
       "primary_url": "https://oktafianbp.github.io/cover-letter-studio/",
       "primary_label": "Launch PWA",
       "lab_url": "labs/07-design-system-oklch-apca/",
@@ -658,7 +732,12 @@
       "org": "Independent Platform & DevSecOps Engineering · 2026",
       "summary": "15-page MPA engineering monograph deployed across GitHub Pages and Cloudflare Pages with 7 serverless Edge APIs (/api/jd-match, /api/dossier, /api/contact D1+Turnstile, /api/interview-ics), 5 digital twins, and 9 Colab labs (+2 Pyodide WASM).",
       "metrics": "11/11 CI green · 28/28 Playwright + axe-core · CycloneDX 1.6 SBOM (178 pkgs)",
-      "stack": ["Cloudflare Pages/D1", "Turnstile", "Playwright/LHCI", "Pyodide WASM"],
+      "stack": [
+        "Cloudflare Pages/D1",
+        "Turnstile",
+        "Playwright/LHCI",
+        "Pyodide WASM"
+      ],
       "primary_url": "https://oktafianbp-portfolio.pages.dev/api/dossier",
       "primary_label": "Edge Dossier API",
       "lab_url": "labs/",

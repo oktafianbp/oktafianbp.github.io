@@ -331,28 +331,32 @@
     5: { code: "L4 · CLOUD & AI ANALYTICS", title: "9 Colab Pro Labs + Cloudflare Edge", proto: "Python NumPy/SciPy/pandapower · Pyodide WASM · Workers", std: "ISO 24495-1, JSON Resume v1.0, CycloneDX 1.6", proof: "9 zero-login reports + 2 live WASM labs + /api/edge-telemetry", href: "labs/", colab: "https://drive.google.com/drive/folders/13OV6KaH694IMKn8PABqcTNGs_1F2qb9l" },
   };
 
+  var activeDfId = 2;
   function renderDfInspect(id) {
-    var numId = Number(id) || 2;
+    var numId = Number(id) || activeDfId || 2;
+    activeDfId = numId;
     var m = DF_META[numId] || DF_META[2];
+    var isId = document.documentElement.lang === "id";
     if (!dfInspector) return;
     dfInspector.innerHTML = "";
     var k = document.createElement("span"); k.className = "item-kicker"; k.textContent = m.code;
     var h = document.createElement("h4"); h.textContent = m.title;
-    var p1 = document.createElement("p"); p1.innerHTML = "<strong>Protocol / Signal:</strong> "; p1.appendChild(document.createTextNode(m.proto));
-    var p2 = document.createElement("p"); p2.innerHTML = "<strong>Standards:</strong> "; p2.appendChild(document.createTextNode(m.std));
-    var p3 = document.createElement("p"); p3.innerHTML = "<strong>Verified Proof:</strong> "; p3.appendChild(document.createTextNode(m.proof));
+    var p1 = document.createElement("p"); p1.innerHTML = "<strong>" + (isId ? "Protokol / Sinyal:" : "Protocol / Signal:") + "</strong> "; p1.appendChild(document.createTextNode(m.proto));
+    var p2 = document.createElement("p"); p2.innerHTML = "<strong>" + (isId ? "Standar:" : "Standards:") + "</strong> "; p2.appendChild(document.createTextNode(m.std));
+    var p3 = document.createElement("p"); p3.innerHTML = "<strong>" + (isId ? "Bukti Terverifikasi:" : "Verified Proof:") + "</strong> "; p3.appendChild(document.createTextNode(m.proof));
     var links = document.createElement("div"); links.className = "df-inspect-links";
-    var a = document.createElement("a"); a.className = "text-link"; a.href = ROOT + m.href; a.textContent = "Inspect Full Evidence ->";
+    var a = document.createElement("a"); a.className = "text-link"; a.href = ROOT + m.href; a.textContent = isId ? "Lihat Bukti Lengkap ->" : "Inspect Full Evidence ->";
     links.appendChild(a);
     if (m.wasm) {
-      var aw = document.createElement("a"); aw.className = "text-link"; aw.href = ROOT + m.wasm; aw.textContent = "Run Python WASM ->";
+      var aw = document.createElement("a"); aw.className = "text-link"; aw.href = ROOT + m.wasm; aw.textContent = isId ? "Jalankan WASM Python ->" : "Run Python WASM ->";
       links.appendChild(aw);
     }
     if (m.colab) {
-      var ac = document.createElement("a"); ac.className = "text-link"; ac.href = m.colab; ac.target = "_blank"; ac.rel = "noopener noreferrer"; ac.textContent = "Open in Google Colab ->";
+      var ac = document.createElement("a"); ac.className = "text-link"; ac.href = m.colab; ac.target = "_blank"; ac.rel = "noopener noreferrer"; ac.textContent = isId ? "Buka di Google Colab ->" : "Open in Google Colab ->";
       links.appendChild(ac);
     }
     dfInspector.appendChild(k); dfInspector.appendChild(h); dfInspector.appendChild(p1); dfInspector.appendChild(p2); dfInspector.appendChild(p3); dfInspector.appendChild(links);
+    if (isId && window.OBP_TRANSLATE_TREE) window.OBP_TRANSLATE_TREE(dfInspector);
     Array.prototype.slice.call(document.querySelectorAll("[data-df-select]")).forEach(function (b) {
       b.setAttribute("aria-pressed", Number(b.getAttribute("data-df-select")) === numId ? "true" : "false");
     });
@@ -875,8 +879,54 @@
     }
   };
 
+  var activeRolePropKey = "power";
+  var ROLE_VALUE_PROPS_ID = {
+    power: {
+      headline: "Teruji di penyulang 20 kV PT PLN dan panel proteksi motor IEC 60947 15 kW di PT INKA EDC.",
+      bullets: [
+        { lead: "PT PLN (Persero) UP3 Surakarta:", body: "Mendampingi inspeksi switchgear 20 kV (PMT/LBS/DS/relai) selama siaga nasional PEPARNAS XVII tanpa insiden K3; menghitung 347 pekerjaan PDKB yang menjaga 18.143,197 kWh (Rp 20,57 juta) dengan penurunan SAIDI >55% & SAIFI 68%." },
+        { lead: "PT INKA (Persero) EDC:", body: "Merancang dan memvalidasi panel proteksi kompresor 15 kW 380 VAC (Schneider PM2230 RS-485, CT 300/5 A Kelas 0,5, debounce DOL 7,0 dtk, kontaktor Fuji SC-N2 50 A margin +35% AC-3)." },
+        { lead: "Ketua Tim Publikasi Solar PV:", body: "Memimpin tim 5 orang memasang 6 titik PJU Solar PV 600 Wp LiFePO4 yang memangkas CAPEX unit 87,6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297)." }
+      ]
+    },
+    automation: {
+      headline: "Berpengalaman membangun interlock PLC IEC 61131-3, bus RS-485 Modbus RTU, dan HMI Web SCADA < 10 ms.",
+      bullets: [
+        { lead: "Siemens S7-1200 & TwinCAT 3:", body: "Memprogram lini pengisian otomatis berbasis E-Stop NC (%I0.1), jeda konveyor 5 dtk, interlock eksklusi %Q0.0/%Q0.1 (0 kondisi tumpang-tindih), kontrol pemanas < 63 C & isi ulang < 50 L, plus 10 modul praktikum TIA Portal." },
+        { lead: "SCADA FreeRTOS Dual-Core:", body: "Mengisolasi task proteksi Modbus RTU 500 ms + PT100 + latch NVS pada ESP32 Core 1 sementara Core 0 melayani HMI WebSocket < 10 ms melewati optocoupler 5 kV EL817." },
+        { lead: "Disiplin EMC & ISA-101:", body: "Memisahkan jalur kabel 220 VAC kiri dari sinyal 3,3 V/5 V kanan agar bebas noise EMI kontaktor, lengkap dengan konfirmasi alarm ISA-18.2 dan reset fault Select-Before-Operate (SBO)." }
+      ]
+    },
+    datacenter: {
+      headline: "Memadukan disiplin operasi kritis 20 kV, proteksi termal/arus 380 VAC, serta kesiapan Bahasa Inggris Listening C1.",
+      bullets: [
+        { lead: "Rekam Jejak Siaga K3 Tanpa Padam:", body: "Mendukung operasional switchgear distribusi 20 kV bertegangan di PT PLN pada siaga PEPARNAS XVII dengan nol pemadaman dan nol kecelakaan K3." },
+        { lead: "Telemetri Daya & Termal BMS/SCADA:", body: "Membangun metering Schneider PM2230 Modbus RS-485 (CT 300/5 A Kelas 0,5) + pemantauan suhu stator PT100 3-kawat (+/-0,5 C) dengan deteksi komunikasi terputus Sparkplug B NDEATH." },
+        { lead: "Siap Shift 24/7 & Penempatan Global:", body: "Siap bekerja segera dalam sistem shift 24/7 dan relokasi nasional/global, ditopang akreditasi IABEE Washington Accord & ETS TOEFL ITP 590 (Listening 63/68 C1)." }
+      ]
+    },
+    software: {
+      headline: "Mengirimkan API enterprise teruji CI (394 tes), firmware IIoT Dual-Core, PWA offline, dan fungsi Cloudflare Edge.",
+      bullets: [
+        { lead: "Platform Biaya 6 Divisi PT INKA:", body: "Merancang platform tender manufaktur Laravel 11 / PHP 8.3 / MySQL 8.0 yang lolos 394 tes otomatis (>6.255 asersi, 100% lulus) dengan penghematan payload HTTP 304 ETag 85% serta rantai audit SHA-256." },
+        { lead: "Edge IIoT & Machine Learning Lokal:", body: "Merilis telemetri sawah Solar 4G LTE (akurasi Naive Bayes 93,34%, 56 B SRAM, DSpace UII), deteksi dini kebakaran ESP32 3-sensor, hidroponik PHP/MySQL, serta monitor parkir dual-MCU." },
+        { lead: "Otomasi DevSecOps & Full-Stack:", body: "Membangun Apply Studio PWA offline, Chrome Co-Pilot MV3, 13 Cloudflare Pages Functions + Remote MCP, 9 Lab Colab (+2 WASM), dan 11/11 workflow CI bertanda SHA." }
+      ]
+    },
+    risk: {
+      headline: "Jembatan OT-IT yang menyatukan keselamatan listrik fisik Purdue L0-L2 dengan ISO 37001, OWASP Top 10:2025, dan audit kriptografi.",
+      bullets: [
+        { lead: "Tata Kelola SoD & Kriptografi:", body: "Menerapkan Segregation of Duties ISO 37001 lintas 6 divisi (22 persona), buku besar bilangan bulat presisi, kunci konkurensi HTTP 409/422, serta rantai hash anti-manipulasi SHA-256 O(1)." },
+        { lead: "Segmentasi OT-IT & AppSec:", body: "Memisahkan proteksi fisik L1 (latch NVS, E-Stop NC, isolasi 5 kV) dari lapisan jaringan dan antarmuka L4 mengacu pada Purdue ISA-95, IEC 62443, dan OWASP Top 10:2025." },
+        { lead: "Verifikasi Rantai Pasok & ESG:", body: "Workflow CI bebas bot dengan pinning SHA 40 karakter, SBOM CycloneDX 1.6 (178 komponen, 0 CVE OSV), pemindaian Gitleaks bersih, serta kuantifikasi ESG kelistrikan IEEE 1366 & 87,6% Solar PV." }
+      ]
+    }
+  };
+
   function renderValueProposition(roleKey) {
-    var vp = ROLE_VALUE_PROPS[roleKey] || ROLE_VALUE_PROPS.power;
+    activeRolePropKey = roleKey || activeRolePropKey || "power";
+    var isId = document.documentElement.lang === "id";
+    var vp = (isId ? ROLE_VALUE_PROPS_ID[activeRolePropKey] : ROLE_VALUE_PROPS[activeRolePropKey]) || ROLE_VALUE_PROPS[activeRolePropKey] || ROLE_VALUE_PROPS.power;
     if (valHeadlineEl) valHeadlineEl.textContent = vp.headline;
     if (valBulletsEl) {
       valBulletsEl.innerHTML = "";
@@ -1003,10 +1053,36 @@
     },
   };
 
+  var JD_TRACK_META_ID = {
+    power: {
+      badge: "JALUR A · DAYA LISTRIK, PROTEKSI & PLC/SCADA",
+      cvLabel: "Buka CV Jalur A (PDF 2 Hal)",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (Lulusan Teknik Elektro UII terakreditasi IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Saya membangun panel proteksi motor 3-fasa 15 kW + Web SCADA Dual-Core FreeRTOS di PT INKA EDC, memprogram suite PLC Siemens S7-1200 & TwinCAT 3, dan mengevaluasi 347 pekerjaan PDKB 20 kV PT PLN yang menyelamatkan 18.143,197 kWh tanpa insiden K3. Portofolio live & 9 lab Colab: https://oktafianbp.github.io/?track=power",
+    },
+    systems: {
+      badge: "JALUR B · IIOT, EMBEDDED & PERANGKAT LUNAK ENTERPRISE",
+      cvLabel: "Buka CV Jalur B (PDF 2 Hal)",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Saya merancang platform tata kelola biaya 6 divisi Laravel 11 / MySQL 8.0 dengan 394 tes otomatis, rantai audit SHA-256, dan hemat payload ETag 85%, serta Web SCADA Dual-Core ESP32 FreeRTOS (< 10 ms) dan telemetri Edge ML 4G LTE (akurasi 93,34%). Portofolio & 9 lab Colab: https://oktafianbp.github.io/?track=systems",
+    },
+    risk: {
+      badge: "MASTER HYBRID · OT CYBER, RISIKO TEKNOLOGI & TATA KELOLA",
+      cvLabel: "Buka CV Master Hybrid (PDF 2 Hal)",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1), menjembatani proteksi OT industri (PDKB 20 kV PT PLN, SCADA 15 kW PT INKA, segmentasi Purdue L0-L4) dengan perangkat lunak enterprise teraudit (SoD ISO 37001, OWASP Top 10:2025, rantai SHA-256, 394 tes otomatis, SBOM CycloneDX 1.6). Dossier live: https://oktafianbp.github.io/?mode=hr",
+    },
+    hybrid: {
+      badge: "MASTER HYBRID · ENGINEER SISTEM OT-IT",
+      cvLabel: "Buka CV Master Hybrid (PDF 2 Hal)",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Pengalaman mencakup keandalan jaringan 20 kV PT PLN (18.143,197 kWh terselamatkan), proteksi motor 15 kW & Web SCADA PT INKA EDC, otomasi PLC Siemens S7-1200, serta platform Laravel 11 teraudit (394 tes otomatis). Portofolio interaktif: https://oktafianbp.github.io/",
+    },
+  };
+
   var lastJdIntro = JD_TRACK_META.power.intro;
+  var lastExplicitRole = "power";
 
   function evaluateJdText(rawText, explicitRoleKey) {
     if (!jdChipsEl || !jdProofsEl) return;
+    lastExplicitRole = explicitRoleKey || lastExplicitRole || "power";
+    var isId = document.documentElement.lang === "id";
     var t0 = typeof performance !== "undefined" ? performance.now() : 0;
     var low = (" " + (rawText || "").toLowerCase() + " ");
     var matchedTags = [];
@@ -1038,7 +1114,8 @@
     else if (trackScores.systems > trackScores.power + 1) winTrack = "systems";
 
     var meta = JD_TRACK_META[winTrack];
-    lastJdIntro = meta.intro;
+    var metaId = JD_TRACK_META_ID[winTrack] || meta;
+    lastJdIntro = isId ? metaId.intro : meta.intro;
     var rolePropKey = explicitRoleKey || (winTrack === "risk" ? "risk" : (winTrack === "systems" ? "software" : "power"));
     renderValueProposition(rolePropKey);
 
@@ -1046,18 +1123,24 @@
       .sort(function (a, b) { return proofScores[b] - proofScores[a]; })
       .slice(0, 3);
 
-    if (jdTrackEl) jdTrackEl.textContent = meta.badge;
-    if (jdCountEl) jdCountEl.textContent = matchedTags.length + " verified competencies matched";
-    if (jdIntroPreview) jdIntroPreview.textContent = meta.intro;
+    if (jdTrackEl) jdTrackEl.textContent = isId ? metaId.badge : meta.badge;
+    if (jdCountEl) jdCountEl.textContent = matchedTags.length + (isId ? " kompetensi terverifikasi cocok" : " verified competencies matched");
+    if (jdIntroPreview) jdIntroPreview.textContent = isId ? metaId.intro : meta.intro;
     if (jdVerdictEl) {
       var realHits = (rawText || "").trim() ? matchedTags.length : 0;
-      jdVerdictEl.textContent = realHits >= 4
-        ? "STRONG FIT · " + realHits + " VERIFIED MATCHES"
-        : (realHits >= 1 ? "DIRECT FIT · " + realHits + " VERIFIED MATCHES" : "BASELINE OVERVIEW · 4 CORE PROOFS");
+      if (isId) {
+        jdVerdictEl.textContent = realHits >= 4
+          ? "SANGAT COCOK · " + realHits + " BUKTI TERVERIFIKASI"
+          : (realHits >= 1 ? "COCOK LANGSUNG · " + realHits + " BUKTI TERVERIFIKASI" : "RINGKASAN DASAR · 4 BUKTI INTI");
+      } else {
+        jdVerdictEl.textContent = realHits >= 4
+          ? "STRONG FIT · " + realHits + " VERIFIED MATCHES"
+          : (realHits >= 1 ? "DIRECT FIT · " + realHits + " VERIFIED MATCHES" : "BASELINE OVERVIEW · 4 CORE PROOFS");
+      }
     }
     if (jdCvLink) {
       jdCvLink.href = meta.cv;
-      jdCvLink.textContent = meta.cvLabel;
+      jdCvLink.textContent = isId ? metaId.cvLabel : meta.cvLabel;
     }
     if (jdIcsLink) {
       var icsBase = window.location.hostname.indexOf("pages.dev") !== -1 ? "" : "https://oktafianbp-portfolio.pages.dev";
@@ -1072,6 +1155,7 @@
       sp.textContent = tag;
       jdChipsEl.appendChild(sp);
     });
+    if (isId && window.OBP_TRANSLATE_TREE) window.OBP_TRANSLATE_TREE(jdChipsEl);
 
     jdProofsEl.innerHTML = "";
     topProofIds.forEach(function (pid) {
@@ -1092,13 +1176,19 @@
       card.appendChild(st); card.appendChild(sm); card.appendChild(lr);
       jdProofsEl.appendChild(card);
     });
+    if (isId && window.OBP_TRANSLATE_TREE) window.OBP_TRANSLATE_TREE(jdProofsEl);
 
     if (jdLatencyEl && t0) {
       var ms = Math.max(0.2, performance.now() - t0).toFixed(1);
-      jdLatencyEl.textContent = "Matched in " + ms + " ms · 0 API cost";
+      jdLatencyEl.textContent = (isId ? "Dicocokkan dalam " : "Matched in ") + ms + (isId ? " ms · 0 biaya API" : " ms · 0 API cost");
     }
     logTrace("JD_MATCH", "track=" + winTrack + " hits=" + matchedTags.length);
   }
+
+  window.addEventListener("obp:langchange", function () {
+    renderDfInspect(activeDfId);
+    if (jdInput) evaluateJdText(jdInput.value, lastExplicitRole);
+  });
 
   if (jdInput) {
     jdPresetBtns.forEach(function (btn) {

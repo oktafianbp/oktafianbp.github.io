@@ -39,7 +39,8 @@
   <link rel="stylesheet" href="scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
   <link rel="stylesheet" href="styles/monograph.css?v=13.0.0">
   <link rel="stylesheet" href="styles/v9_atelier.css?v=13.0.0">
-  <link rel="stylesheet" href="styles/v13_apps.css?v=13.0.0">
+  <link rel="stylesheet" href="styles/v13_apps.css?v=14.0.0">
+  <link rel="stylesheet" href="styles/v14_3d_studio.css?v=14.0.0">
   
 <script type="application/ld+json">
 {
@@ -110,7 +111,7 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 13.0 · INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 14.0 · INDUSTRIAL OS</span>
       </div>
       <div class="status-telemetry-right">
         <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
@@ -421,6 +422,233 @@
   </div>
 </section>
 
+<section id="studio-3d-showcase" class="studio-3d-band" aria-label="3D Studio Concept Mockups, X-Ray Blueprint Reveal, Optical Scan & Exploded 3D OT-IT Stack">
+  <div class="studio-3d-head">
+    <div>
+      <span class="studio-3d-kicker" data-i18n="studio.kicker">3D STUDIO SHOWCASE · BENDITO / LS.GRAPHICS / CREATOOM / THREEUI INSPIRED</span>
+      <h2 class="studio-3d-title" data-i18n="studio.heading">Hardware-to-Cloud 3D Studio Mockups &amp; Interactive Exploded Stack</h2>
+      <p class="studio-3d-sub" data-i18n="studio.sub">Move your cursor across any 3D plate for depth tilt and radial X-Ray blueprint inspection, sweep with the single-clock Optical Scanner, click to open the Zoom Lightbox, or orbit the 5-layer GPU 3D OT-IT stack.</p>
+    </div>
+    <div class="studio-3d-toolbar" role="tablist" aria-label="Switch between 3D Mockup Gallery and Exploded 3D OT-IT Stack">
+      <button type="button" role="tab" class="app-btn-dark is-active" id="studio-mode-gallery" aria-selected="true" data-i18n="studio.tab_gallery">3D Studio Gallery (5 Plates)</button>
+      <button type="button" role="tab" class="app-btn-dark" id="studio-mode-stack" aria-selected="false" data-i18n="studio.tab_stack">Exploded 3D OT-IT Stack</button>
+      <button type="button" class="app-btn-dark" id="studio-scan-btn" aria-pressed="false" data-i18n="studio.btn_scan">Optical Scan UI</button>
+      <span id="scan-hud-readout" class="scan-hud">Reticle Ready · Move pointer over plates</span>
+    </div>
+  </div>
+
+  <div id="studio-3d-gallery-panel" class="studio-3d-grid">
+    <article class="studio-3d-card is-hero-plate tilt-3d-card">
+      <div class="chamfer-frame studio-3d-media">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_scada_workstation.webp" width="1200" height="675" loading="lazy" decoding="async" alt="3D Studio Mockup of Ultrawide ISA-101 SCADA Monitor and Industrial Tablet">
+        <div class="ink-reveal-layer" aria-hidden="true">
+          <svg class="ink-reveal-svg" viewBox="0 0 800 450" fill="none">
+            <rect x="40" y="36" width="720" height="378" stroke="#5EEAD4" stroke-opacity="0.4" stroke-dasharray="6 6"/>
+            <rect x="88" y="88" width="380" height="230" rx="8" stroke="#5EEAD4" stroke-width="2"/>
+            <rect x="505" y="138" width="195" height="175" rx="8" stroke="#FDE68A" stroke-width="2"/>
+            <path d="M120 215 Q200 135 280 215 T440 215" stroke="#5EEAD4" stroke-width="2.2"/>
+            <circle cx="602" cy="225" r="46" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 4"/>
+            <text x="278" y="290" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="14">CORE 0 WEB SCADA &lt; 10 MS · CORE 1 500 MS GUARD</text>
+          </svg>
+        </div>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[3D CONCEPT MOCKUP]</span>
+          <span class="studio-3d-ratio-tag">16:9 WIDE STAGE · BENDITO / LS.GRAPHICS</span>
+        </div>
+        <h3 data-i18n="studio.c1_title">Dual-Screen 15 kW SCADA Workstation &amp; Tablet HMI</h3>
+        <p data-i18n="studio.c1_desc">Abstract hardware showcase mapping Core 0 &lt;10 ms SoftAP Web SCADA and Schneider PM2230 RS-485 fault latching onto real industrial instrumentation.</p>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-toggle-xray aria-pressed="false" data-i18n="studio.btn_xray">X-Ray Blueprint</button>
+          <button type="button" class="app-btn-dark" data-open-lightbox="scada" data-i18n="studio.btn_zoom">Zoom 3D</button>
+          <a class="ask-cite-link" href="scada/" data-i18n="studio.c1_cta">Open /scada/ -&gt;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="studio-3d-card tilt-3d-card">
+      <div class="chamfer-frame studio-3d-media">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_motor_cabinet.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Isometric 3D Cutaway of 3-Phase Motor Protection DIN-Rail Cabinet">
+        <div class="ink-reveal-layer" aria-hidden="true">
+          <svg class="ink-reveal-svg" viewBox="0 0 600 450" fill="none">
+            <rect x="70" y="60" width="460" height="330" stroke="#5EEAD4" stroke-dasharray="5 5"/>
+            <circle cx="195" cy="185" r="34" stroke="#5EEAD4" stroke-width="2"/>
+            <circle cx="300" cy="185" r="34" stroke="#5EEAD4" stroke-width="2"/>
+            <circle cx="405" cy="185" r="34" stroke="#5EEAD4" stroke-width="2"/>
+            <rect x="165" y="255" width="270" height="72" rx="6" stroke="#FDE68A" stroke-width="2"/>
+            <text x="300" y="368" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="13">3x 300/5 A CT · FUJI SC-N2 50 A · 29.49 A TRIP</text>
+          </svg>
+        </div>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[3D CONCEPT MOCKUP]</span>
+          <span class="studio-3d-ratio-tag">4:3 CAD CUTAWAY · CREATOOM</span>
+        </div>
+        <h3 data-i18n="studio.c2_title">15 kW Motor Protection Panel Cutaway</h3>
+        <p data-i18n="studio.c2_desc">IEC 60947-4-1 bench layout: 300/5 A Class 0.5 toroidal CTs, 50 A AC-3 contactor, PT100 RTD, and 5 kV EL817 isolation.</p>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-toggle-xray aria-pressed="false" data-i18n="studio.btn_xray">X-Ray Blueprint</button>
+          <button type="button" class="app-btn-dark" data-open-lightbox="motor" data-i18n="studio.btn_zoom">Zoom 3D</button>
+          <a class="ask-cite-link" href="projects/motor-scada/" data-i18n="studio.c2_cta">Inspect P1 -&gt;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="studio-3d-card tilt-3d-card">
+      <div class="chamfer-frame studio-3d-media">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_plc_conveyor.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Isometric 3D Diorama of Siemens S7-1200 PLC Rack and Bottling Conveyor">
+        <div class="ink-reveal-layer" aria-hidden="true">
+          <svg class="ink-reveal-svg" viewBox="0 0 600 450" fill="none">
+            <rect x="65" y="75" width="165" height="295" rx="6" stroke="#5EEAD4" stroke-width="2"/>
+            <rect x="255" y="145" width="280" height="145" rx="6" stroke="#FDE68A" stroke-width="2"/>
+            <path d="M230 190 H255 M395 95 V145" stroke="#5EEAD4" stroke-width="2"/>
+            <text x="300" y="355" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="13">CPU 1214C · %I0.1 NC E-STOP · 5 S FILL DWELL</text>
+          </svg>
+        </div>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[3D CONCEPT MOCKUP]</span>
+          <span class="studio-3d-ratio-tag">4:3 DIORAMA · CREATOOM / UNBLAST</span>
+        </div>
+        <h3 data-i18n="studio.c3_title">Siemens S7-1200 PLC &amp; Automated Filling Line</h3>
+        <p data-i18n="studio.c3_desc">Simulated IEC 61131-3 rack paired with photoelectric bottle detection (I0.2), 5 s dwell, Q0.4 heater (&lt;63 C), and NC E-Stop safety.</p>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-toggle-xray aria-pressed="false" data-i18n="studio.btn_xray">X-Ray Blueprint</button>
+          <button type="button" class="app-btn-dark" data-open-lightbox="plc" data-i18n="studio.btn_zoom">Zoom 3D</button>
+          <a class="ask-cite-link" href="plc-studio/" data-i18n="studio.c3_cta">Open /plc-studio/ -&gt;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="studio-3d-card tilt-3d-card">
+      <div class="chamfer-frame studio-3d-media">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_grid_solar_diorama.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Isometric 3D Diorama of 20 kV Distribution Substation to 600 Wp Solar PV Streetlight">
+        <div class="ink-reveal-layer" aria-hidden="true">
+          <svg class="ink-reveal-svg" viewBox="0 0 600 450" fill="none">
+            <polygon points="90,340 300,220 510,340 300,405" stroke="#5EEAD4" stroke-dasharray="5 5"/>
+            <line x1="185" y1="120" x2="185" y2="285" stroke="#5EEAD4" stroke-width="2.5"/>
+            <line x1="415" y1="115" x2="415" y2="285" stroke="#FDE68A" stroke-width="2.5"/>
+            <path d="M185 135 Q300 105 415 135" stroke="#5EEAD4" stroke-width="2"/>
+            <text x="300" y="382" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="13">20 KV PDKB (18,143.2 KWH) + JUPAMU 600 WP (-87.6%)</text>
+          </svg>
+        </div>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[3D CONCEPT MOCKUP]</span>
+          <span class="studio-3d-ratio-tag">4:3 GRID DIORAMA · UNBLAST</span>
+        </div>
+        <h3 data-i18n="studio.c4_title">20 kV PDKB Live-Line &amp; 600 Wp Solar PV</h3>
+        <p data-i18n="studio.c4_desc">Links PT PLN 347 energized maintenance jobs (&gt;55% SAIDI, 68% SAIFI reduction) with JUPAMU DOI 10.66031 off-grid LiFePO4 lighting.</p>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-toggle-xray aria-pressed="false" data-i18n="studio.btn_xray">X-Ray Blueprint</button>
+          <button type="button" class="app-btn-dark" data-open-lightbox="grid" data-i18n="studio.btn_zoom">Zoom 3D</button>
+          <a class="ask-cite-link" href="twin/" data-i18n="studio.c4_cta">Open /twin/ -&gt;</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="studio-3d-card tilt-3d-card">
+      <div class="chamfer-frame studio-3d-media">
+        <img class="studio-3d-img" src="assets/media/mockup_3d_enterprise_devices.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Multi-Device 3D Studio Mockup for 6-Division Enterprise Cost Governance Platform">
+        <div class="ink-reveal-layer" aria-hidden="true">
+          <svg class="ink-reveal-svg" viewBox="0 0 800 450" fill="none">
+            <rect x="90" y="90" width="290" height="240" rx="10" stroke="#5EEAD4" stroke-width="2"/>
+            <rect x="425" y="120" width="180" height="190" rx="8" stroke="#FDE68A" stroke-width="2"/>
+            <rect x="635" y="135" width="95" height="180" rx="10" stroke="#5EEAD4" stroke-width="2"/>
+            <path d="M380 205 H425 M605 205 H635" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="400" y="388" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="14">394 TESTS · SHA-256 SEAL · HTTP 304 ETAG (-85%)</text>
+          </svg>
+        </div>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[3D CONCEPT MOCKUP]</span>
+          <span class="studio-3d-ratio-tag">16:9 MULTI-DEVICE · VITORA STYLE</span>
+        </div>
+        <h3 data-i18n="studio.c5_title">Enterprise Cost Governance &amp; Audit Stage</h3>
+        <p data-i18n="studio.c5_desc">Clean-room Laravel 11 + MySQL 8.0 + REST API stage backed by 394 automated tests, ISO 37001 22-persona SoD, and SHA-256 chain locks.</p>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-toggle-xray aria-pressed="false" data-i18n="studio.btn_xray">X-Ray Blueprint</button>
+          <button type="button" class="app-btn-dark" data-open-lightbox="enterprise" data-i18n="studio.btn_zoom">Zoom 3D</button>
+          <a class="ask-cite-link" href="projects/enterprise-cost-governance/" data-i18n="studio.c5_cta">Inspect P2 -&gt;</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div id="studio-3d-stack-panel" class="iso3d-wrap" hidden>
+    <div id="iso3d-viewport" class="iso3d-viewport">
+      <div class="studio-3d-meta-row">
+        <span class="studio-3d-kicker" style="margin-bottom:0;" data-i18n="iso.hint">DRAG OR CLICK LAYERS · REAL GPU CSS 3D ISOMETRIC STACK</span>
+        <button type="button" class="app-btn-dark" id="iso3d-reset" data-i18n="iso.reset">Reset 3D View</button>
+      </div>
+      <div class="iso3d-stage">
+        <div id="iso3d-stack" class="iso3d-stack">
+          <button type="button" class="iso3d-layer" style="--layer-idx:0;" data-iso-layer="0" aria-pressed="false">
+            <span class="iso3d-layer-tag">L0 · FIELD OT</span>
+            <strong>20 kV Feeders &amp; CTs</strong>
+            <small>300/5 A · PT100 · PDKB</small>
+          </button>
+          <button type="button" class="iso3d-layer is-selected" style="--layer-idx:1;" data-iso-layer="1" aria-pressed="true">
+            <span class="iso3d-layer-tag">L1 · CONTROL CORE 1</span>
+            <strong>S7-1200 &amp; ESP32 Guard</strong>
+            <small>500 ms · 7.0 s DOL · NC I0.1</small>
+          </button>
+          <button type="button" class="iso3d-layer" style="--layer-idx:2;" data-iso-layer="2" aria-pressed="false">
+            <span class="iso3d-layer-tag">L2 · WEB SCADA</span>
+            <strong>Core 0 HMI &amp; Modbus</strong>
+            <small>&lt;10 ms WS · ISA-101 · MQTT</small>
+          </button>
+          <button type="button" class="iso3d-layer" style="--layer-idx:3;" data-iso-layer="3" aria-pressed="false">
+            <span class="iso3d-layer-tag">L3 · ENTERPRISE</span>
+            <strong>Laravel 11 &amp; SHA-256</strong>
+            <small>394 Tests · -85% ETag · SoD</small>
+          </button>
+          <button type="button" class="iso3d-layer" style="--layer-idx:4;" data-iso-layer="4" aria-pressed="false">
+            <span class="iso3d-layer-tag">L4 · EDGE &amp; MCP</span>
+            <strong>Cloudflare Edge &amp; WASM</strong>
+            <small>13 APIs · 5 MCP Tools · 0 CVE</small>
+          </button>
+        </div>
+      </div>
+      <div class="mono" style="font-size:0.74rem;color:#A6B1BC;" data-i18n="iso.caption">Select L0-L4 or drag to inspect every hardware-to-cloud architectural boundary.</div>
+    </div>
+
+    <aside class="iso3d-sidebar" aria-label="Exploded 3D camera controls and telemetry">
+      <div class="iso3d-controls-grid">
+        <div class="iso3d-slider-row">
+          <label for="iso3d-spread"><span data-i18n="iso.spread">Explode Z Separation</span><strong id="iso3d-spread-lbl">62 px</strong></label>
+          <input id="iso3d-spread" type="range" min="40" max="82" value="62">
+        </div>
+        <div class="iso3d-slider-row">
+          <label for="iso3d-yaw"><span data-i18n="iso.yaw">Orbit Yaw</span><strong id="iso3d-yaw-lbl">-22 deg</strong></label>
+          <input id="iso3d-yaw" type="range" min="-70" max="20" value="-22">
+        </div>
+        <div class="iso3d-slider-row">
+          <label for="iso3d-pitch"><span data-i18n="iso.pitch">Camera Pitch</span><strong id="iso3d-pitch-lbl">58 deg</strong></label>
+          <input id="iso3d-pitch" type="range" min="36" max="72" value="58">
+        </div>
+      </div>
+
+      <div>
+        <span class="studio-3d-kicker" data-i18n="iso.instruments">3D SALTMERE INSTRUMENT BEZELS (LIVE LAYER TELEMETRY)</span>
+        <div id="saltmere-gauges" class="saltmere-gauges"></div>
+      </div>
+
+      <div id="iso3d-inspector" class="iso3d-inspector-box" aria-live="polite"></div>
+    </aside>
+  </div>
+</section>
+
 <section id="role-matcher" class="matcher-band" aria-label="Candidate executive value proposition and verified experience by target role">
   <div class="matcher-shell">
     <div class="matcher-head">
@@ -509,6 +737,7 @@
           <span class="mono matcher-count" id="jd-out-count">6 verified competencies matched</span>
         </div>
         <div id="jd-out-chips" class="matcher-chip-row"></div>
+        <div id="role-live-demo" class="role-demo-stage" aria-live="polite"></div>
         <div id="jd-out-proofs" class="matcher-proof-list"></div>
         <div class="matcher-cta-row">
           <a class="btn btn-primary btn-sm" id="jd-out-cv" href="https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Track A CV (2p PDF)</a>
@@ -2415,25 +2644,45 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-left">
-        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
-        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
-        <div class="footer-standards mono">REV 13.0 · Oktafian Industrial OS · 5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA · Press [G] Grid / [S] Trace / [?] Ask / [P] Deck</div>
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand-name">Oktafian Bayu Prakosa, S.T.</div>
+          <p class="footer-brand-meta">Madiun &amp; Yogyakarta, Indonesia · <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a></p>
+          <span class="footer-avail-pill mono">Open to Global Relocation · Available Immediately</span>
+          <p class="footer-keys-hint mono">Shortcuts: [G] Grid · [S] Trace · [?] Ask · [P] Deck · [Ctrl+K] Jump</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title" data-i18n="footer.col_apps">Interactive Apps</p>
+          <ul class="footer-col-list">
+            <li><a href="scada/" data-i18n="footer.app_scada">Web SCADA (/scada/)</a></li>
+            <li><a href="plc-studio/" data-i18n="footer.app_plc">PLC Studio (/plc-studio/)</a></li>
+            <li><a href="twin/" data-i18n="footer.app_twin">Digital Twin (/twin/)</a></li>
+            <li><a href="design-system/" data-i18n="footer.app_ds">Design System (/design-system/)</a></li>
+            <li><a href="api-docs/" data-i18n="footer.app_api">API &amp; MCP (/api-docs/)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Specs</p>
+          <ul class="footer-col-list">
+            <li><a href="labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
+            <li><a href="resume.json">JSON Resume v1.0</a></li>
+            <li><a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer" data-i18n="footer.pwa">Apply Studio PWA</a></li>
+            <li><a href="llms.txt" data-i18n="footer.llms">LLM Agent Index (llms.txt)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title" data-i18n="footer.col_profiles">Profiles &amp; Dossier</p>
+          <ul class="footer-col-list">
+            <li><a class="footer-social-link" href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-github"/></svg><span>GitHub</span></a></li>
+            <li><a class="footer-social-link" href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-gitlab"/></svg><span>GitLab</span></a></li>
+            <li><a class="footer-social-link" href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-linkedin"/></svg><span>LinkedIn</span></a></li>
+            <li><a class="footer-social-link" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.notion">Notion Master Dossier</span></a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="scada/">/scada/</a> ·
-        <a href="plc-studio/">/plc-studio/</a> ·
-        <a href="twin/">/twin/</a> ·
-        <a href="design-system/">/design-system/</a> ·
-        <a href="api-docs/">/api-docs/</a> ·
-        <a href="labs/">Labs (9)</a> ·
-        <a href="resume.json">resume.json</a> ·
-        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-github"/></svg> GitHub</a> ·
-        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-gitlab"/></svg> GitLab</a> ·
-        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-linkedin"/></svg> LinkedIn</a> ·
-        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
-        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
-        <a href="llms.txt">llms.txt</a>
+      <div class="footer-bottom-bar mono">
+        <span>REV 14.0 · Oktafian Industrial OS</span>
+        <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
   </footer>
@@ -2576,9 +2825,9 @@
       <button type="button" class="hdr-btn" id="ask-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <p class="item-org" data-i18n="ask.sub">Ask any HR, electrical, PLC/SCADA, or software engineering question below (English or Bahasa Indonesia). Every answer is grounded strictly in CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records with direct citation links.</p>
-    <div id="ask-mode-tabs" class="chaos-toolbar" role="tablist" aria-label="Choose Dossier Mode" style="margin:6px 0 10px;">
-      <button type="button" role="tab" class="app-btn-dark is-active" id="ask-mode-qa" aria-selected="true">Ask 45-Chunk Dossier</button>
-      <button type="button" role="tab" class="app-btn-dark" id="ask-mode-grill" aria-selected="false">Grill Me (Panel Interview)</button>
+    <div id="ask-mode-tabs" class="ask-mode-tabs" role="tablist" aria-label="Choose Dossier Mode">
+      <button type="button" role="tab" class="ask-mode-tab is-active" id="ask-mode-qa" aria-selected="true">Ask 45-Chunk Dossier</button>
+      <button type="button" role="tab" class="ask-mode-tab" id="ask-mode-grill" aria-selected="false">Grill Me (Panel Interview)</button>
     </div>
     <div id="grill-panel-box" hidden style="margin-bottom:10px;">
       <div class="personalize-row" style="margin-bottom:8px;">
@@ -2605,7 +2854,7 @@
     <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
     <form id="ask-form" class="ask-form" action="javascript:void(0)">
       <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
-      <input id="ask-input" class="ask-input" type="text" maxlength="320" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
+      <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
       <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask Agent</button>
     </form>
   </dialog>
@@ -2668,6 +2917,28 @@
     </div>
   </dialog>
 
+  <dialog id="mockup-lightbox" class="modal-dialog mockup-lightbox" aria-labelledby="mockup-lb-title">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">STUDIO 3D CONCEPT MOCKUP // VITORA GALLERY VIEW</span>
+        <h2 id="mockup-lb-title">3D Concept Mockup Plate</h2>
+      </div>
+      <div class="deck-controls">
+        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
+        <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
+        <button type="button" class="hdr-btn" id="mockup-lb-close" data-i18n="ask.close">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="mockup-lightbox-stage">
+      <img id="mockup-lb-img" src="assets/media/mockup_3d_scada_workstation.webp" width="1200" height="675" alt="3D Concept Mockup Stage">
+    </div>
+    <div class="mockup-lightbox-meta">
+      <span id="mockup-lb-spec" class="mono" style="font-size:0.78rem;color:#A6B1BC;">Ultra-wide ISA-101 Monitor + Field Tablet</span>
+      <a class="btn btn-primary btn-sm" id="mockup-lb-cta" href="scada/">Open Workbench -&gt;</a>
+    </div>
+  </dialog>
+
   <dialog id="scorecard-dialog" class="modal-dialog scorecard-dialog" aria-labelledby="scorecard-heading">
     <div class="modal-bar">
       <div>
@@ -2699,11 +2970,12 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="scripts/main.js?v=13.0.0" defer></script>
-  <script src="scripts/v9_kinetic.js?v=13.0.0" defer></script>
-  <script src="scripts/v11_flagship.js?v=13.0.0" defer></script>
-  <script src="scripts/v12_copilot.js?v=13.0.0" defer></script>
-  <script src="scripts/v13_os.js?v=13.0.0" defer></script>
+  <script src="scripts/main.js?v=14.0.0" defer></script>
+  <script src="scripts/v9_kinetic.js?v=14.0.0" defer></script>
+  <script src="scripts/v11_flagship.js?v=14.0.0" defer></script>
+  <script src="scripts/v12_copilot.js?v=14.0.0" defer></script>
+  <script src="scripts/v13_os.js?v=14.0.0" defer></script>
+  <script src="scripts/v14_3d_studio.js?v=14.0.0" defer></script>
   
 <script src="scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="scripts/vendor/metric-roll.js" integrity="sha384-jZiaJIz+7S/uiMgWMvLpHc7cElbSJhLnQRDRATU/e2YTQYz0E3DmK7UVjH5UwXEv" defer></script>

@@ -82,7 +82,7 @@
     var playBtn = byId("audio-play-btn");
     if (playBtn) {
       playBtn.setAttribute("aria-pressed", "false");
-      playBtn.textContent = "Play 60s Brief";
+      playBtn.textContent = document.documentElement.lang === "id" ? "Putar Ringkasan 60d" : "Play 60s Brief";
     }
   }
 
@@ -92,7 +92,7 @@
     var playBtn = byId("audio-play-btn");
     if (playBtn) {
       playBtn.setAttribute("aria-pressed", "true");
-      playBtn.textContent = "Pause Brief";
+      playBtn.textContent = document.documentElement.lang === "id" ? "Jeda Ringkasan" : "Pause Brief";
     }
     var key = audioTrack + "-" + audioLang;
     var lines = BRIEF_SCRIPTS[key] || BRIEF_SCRIPTS["power-en"];
@@ -208,12 +208,13 @@
     out.innerHTML = "";
     list.forEach(function (item) {
       var card = document.createElement("div");
-      card.className = "ask-msg";
+      card.className = "ask-msg ask-msg-agent";
+      var isId = document.documentElement.lang === "id";
       var qh = document.createElement("strong");
-      qh.textContent = "Panel Question: " + item.q;
+      qh.textContent = (isId ? "Pertanyaan Panel: " : "Panel Question: ") + item.q;
       var ap = document.createElement("p");
       ap.style.margin = "6px 0";
-      ap.textContent = "Verified Defense: " + item.a;
+      ap.textContent = (isId ? "Pembuktian Terverifikasi: " : "Verified Defense: ") + item.a;
       var tr = document.createElement("p");
       tr.className = "coursework-note";
       tr.style.margin = "4px 0 8px";
@@ -221,7 +222,7 @@
       var lnk = document.createElement("a");
       lnk.className = "ask-cite-link";
       lnk.href = root + item.href;
-      lnk.textContent = "Inspect Live Proof ->";
+      lnk.textContent = isId ? "Periksa Bukti Live ->" : "Inspect Live Proof ->";
       card.appendChild(qh);
       card.appendChild(ap);
       card.appendChild(tr);
@@ -265,4 +266,377 @@
       });
     }
   }
+
+  /* 4. Interactive Animated Role Live Demonstrator (Section 00B) */
+  var ROLE_DEMOS = {
+    power: {
+      kicker: "INTERACTIVE DEMO // 20 KV PDKB LIVE-LINE BYPASS",
+      href: "twin/",
+      cta: "Open 2.5D Grid Twin ->",
+      states: [
+        {
+          id: "pdkb",
+          label: "PDKB Live-Line (Active)",
+          badge: "CUSTOMER LOAD ENERGIZED · ZERO OUTAGE",
+          tone: "#5EEAD4",
+          lineColor: "#5EEAD4",
+          kpis: [
+            { l: "SAIDI (Jun)", v: "5.36 min/cust" },
+            { l: "SAIFI Reduction", v: "68% cut" },
+            { l: "6-Mo Saved", v: "18,143.2 kWh" },
+          ],
+          nodes: ["20 kV Feeder", "PDKB Shunt", "908k Cust ON"],
+          flow: "Bypass bridge active: live PMT/LBS maintenance with Rp 20.57M avoided unserved energy.",
+        },
+        {
+          id: "outage",
+          label: "Conventional Outage",
+          badge: "FEEDER DE-ENERGIZED · DOWNTIME LOSS",
+          tone: "#F59E0B",
+          lineColor: "#F59E0B",
+          kpis: [
+            { l: "SAIDI Baseline", v: "14.00 min/cust" },
+            { l: "SAIFI Baseline", v: "1.38 freq" },
+            { l: "Outage Loss", v: "18.14 MWh lost" },
+          ],
+          nodes: ["20 kV Breaker", "Switch OPEN", "Feeder OFF"],
+          flow: "Conventional maintenance forces upstream breaker trip, interrupting critical feeder continuity.",
+        },
+      ],
+    },
+    automation: {
+      kicker: "INTERACTIVE DEMO // S7-1200 SCAN & FAIL-SAFE INTERLOCK",
+      href: "plc-studio/",
+      cta: "Open PLC Studio ->",
+      states: [
+        {
+          id: "fill",
+          label: "Bottle Arrival (I0.2)",
+          badge: "SCAN <= 2 MS · 5 S FILL DWELL ACTIVE",
+          tone: "#5EEAD4",
+          lineColor: "#5EEAD4",
+          kpis: [
+            { l: "Conveyor Q0.0", v: "HOLD (0)" },
+            { l: "Solenoid Q0.1", v: "OPEN (1)" },
+            { l: "Tank Thermal", v: "Q0.4 < 63 C" },
+          ],
+          nodes: ["I0.1 NC OK", "S7-1200 CPU", "Q0.1 Filling"],
+          flow: "Photoelectric I0.2 pauses Q0.0 conveyor and opens Q0.1 fill valve inside 1 deterministic scan cycle.",
+        },
+        {
+          id: "estop",
+          label: "Break NC E-Stop (I0.1)",
+          badge: "WIRE-BREAK DETECTED · SAFE HALT LATCHED",
+          tone: "#FCA5A5",
+          lineColor: "#FCA5A5",
+          kpis: [
+            { l: "Conveyor Q0.0", v: "SAFE OFF (0)" },
+            { l: "Solenoid Q0.1", v: "SAFE OFF (0)" },
+            { l: "Alarm Q0.5", v: "STROBE ON (1)" },
+          ],
+          nodes: ["I0.1 NC = 0", "OB1 Halts All", "Q0.5 Fault"],
+          flow: "Break-to-open NC E-Stop clears Q0.0 + Q0.1 before latch evaluation and latches fault beacon Q0.5.",
+        },
+      ],
+    },
+    datacenter: {
+      kicker: "INTERACTIVE DEMO // DUAL-CORE FREERTOS SCADA BUS",
+      href: "scada/",
+      cta: "Open Web SCADA ->",
+      states: [
+        {
+          id: "nominal",
+          label: "Normal Run (25.64 A)",
+          badge: "CORE 1 (500 MS) ISOLATED FROM CORE 0 HMI",
+          tone: "#5EEAD4",
+          lineColor: "#5EEAD4",
+          kpis: [
+            { l: "Line Current", v: "25.64 A (I_n)" },
+            { l: "PT100 Stator", v: "68.4 C < 100 C" },
+            { l: "Web HMI", v: "< 10 ms Push" },
+          ],
+          nodes: ["PM2230 RS485", "Core 1 Guard", "Core 0 <10ms"],
+          flow: "300/5 A CTs + 3-wire PT100 poll cleanly every 500 ms on Core 1 while Core 0 serves live SCADA WebSockets.",
+        },
+        {
+          id: "inrush",
+          label: "6x DOL Inrush (4.5s)",
+          badge: "7.0 S DEBOUNCE HOLD · NO NUISANCE TRIP",
+          tone: "#F59E0B",
+          lineColor: "#F59E0B",
+          kpis: [
+            { l: "Startup Peak", v: "153.8 A (4.5 s)" },
+            { l: "Timer Guard", v: "4.5 s < 7.0 s" },
+            { l: "Fuji SC-N2", v: "50 A Closed" },
+          ],
+          nodes: ["153.8 A Surge", "7.0 s Debounce", "Hold Online"],
+          flow: "Class 0.5 CTs avoid saturation during DOL startup; 7.0 s debounce suppresses false trip cleanly.",
+        },
+        {
+          id: "trip",
+          label: "31.2 A Trip (>7.0s)",
+          badge: "OVERCURRENT >= 29.49 A · NVS FAULT LATCHED",
+          tone: "#FCA5A5",
+          lineColor: "#FCA5A5",
+          kpis: [
+            { l: "Sustained Fault", v: "31.2 A >= 29.49 A" },
+            { l: "Contactor", v: "OPEN (Tripped)" },
+            { l: "Brownout Guard", v: "NVS Latch OK" },
+          ],
+          nodes: ["EL817 5kV Opto", "Trip Coil OFF", "NVS Locked"],
+          flow: "Core 1 opens 50 A Fuji SC-N2 via 5 kV EL817 optocouplers and commits persistent NVS lockout.",
+        },
+      ],
+    },
+    software: {
+      kicker: "INTERACTIVE DEMO // HTTP 304 ETAG & 394-TEST PIPELINE",
+      href: "api-docs/",
+      cta: "Open API Console ->",
+      states: [
+        {
+          id: "etag",
+          label: "HTTP 304 ETag (-85%)",
+          badge: "CONDITIONAL CACHE HIT · VERIFIED PAYLOAD CUT",
+          tone: "#5EEAD4",
+          lineColor: "#5EEAD4",
+          kpis: [
+            { l: "LAN Payload", v: "15% (-85% cut)" },
+            { l: "CI Suite", v: "394 Tests 100%" },
+            { l: "Assertions", v: "> 6,255 Checks" },
+          ],
+          nodes: ["Client If-Match", "Laravel 11", "304 Minimal"],
+          flow: "Conditional ETag headers trim 85% redundant factory JSON transfers across 6 division estimators.",
+        },
+        {
+          id: "full",
+          label: "Uncached 200 JSON",
+          badge: "BASELINE FULL PAYLOAD · 100% BODY SIZE",
+          tone: "#F59E0B",
+          lineColor: "#F59E0B",
+          kpis: [
+            { l: "LAN Payload", v: "100% Baseline" },
+            { l: "Concurrency", v: "HTTP 409 OCC" },
+            { l: "Rate Guard", v: "OWASP Top 10" },
+          ],
+          nodes: ["GET /api/v1", "MySQL 8.0 BOM", "100% JSON"],
+          flow: "Full uncached serialization pushes all 6-division BOM + FX tables on initial tender sync.",
+        },
+      ],
+    },
+    risk: {
+      kicker: "INTERACTIVE DEMO // ISO 37001 SHA-256 TAMPER AUDIT CHAIN",
+      href: "labs/04-cost-governance-var-sha256/",
+      cta: "Open Crypto Lab 04 ->",
+      states: [
+        {
+          id: "valid",
+          label: "Verified Chain",
+          badge: "ALL 3 APPROVAL BLOCKS HASH-SEALED",
+          tone: "#5EEAD4",
+          lineColor: "#5EEAD4",
+          kpis: [
+            { l: "SoD Matrix", v: "22 Personas" },
+            { l: "Sign-Off Seal", v: "SHA-256 Valid" },
+            { l: "Audit Integrity", v: "0 Mismatches" },
+          ],
+          nodes: ["#1 Eng BOM OK", "#2 Fin FX OK", "#3 Exec Seal OK"],
+          flow: "Sequential SHA-256 chaining binds Engineering BOM, Finance FX VaR, and Executive tender approval.",
+        },
+        {
+          id: "tamper",
+          label: "1-Bit Tamper (Blk #2)",
+          badge: "HASH MISMATCH DETECTED · SIGN-OFF BLOCKED",
+          tone: "#FCA5A5",
+          lineColor: "#FCA5A5",
+          kpis: [
+            { l: "Block #2", v: "Edited +0.01" },
+            { l: "Chain Check", v: "FAIL (Broken)" },
+            { l: "Guardrail", v: "Sign-Off Denied" },
+          ],
+          nodes: ["#1 Eng BOM OK", "#2 Tampered!", "#3 REJECTED"],
+          flow: "A single-bit change in Logistics/Finance invalidates downstream SHA-256 seal before executive sign-off.",
+        },
+      ],
+    },
+  };
+
+  function buildDemoSvg(st) {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 420 74");
+    svg.setAttribute("class", "role-demo-svg");
+    svg.setAttribute("aria-hidden", "true");
+
+    [
+      { x1: 112, x2: 152 },
+      { x1: 268, x2: 308 },
+    ].forEach(function (seg) {
+      var bg = document.createElementNS(ns, "line");
+      bg.setAttribute("x1", String(seg.x1));
+      bg.setAttribute("y1", "37");
+      bg.setAttribute("x2", String(seg.x2));
+      bg.setAttribute("y2", "37");
+      bg.setAttribute("stroke", "#2A3744");
+      bg.setAttribute("stroke-width", "3");
+      svg.appendChild(bg);
+
+      var pulse = document.createElementNS(ns, "line");
+      pulse.setAttribute("x1", String(seg.x1));
+      pulse.setAttribute("y1", "37");
+      pulse.setAttribute("x2", String(seg.x2));
+      pulse.setAttribute("y2", "37");
+      pulse.setAttribute("stroke", st.lineColor);
+      pulse.setAttribute("stroke-width", "2.5");
+      pulse.setAttribute("stroke-dasharray", "6 5");
+      pulse.setAttribute("class", "role-demo-flow");
+      svg.appendChild(pulse);
+    });
+
+    st.nodes.forEach(function (label, idx) {
+      var x = 8 + idx * 148;
+      var g = document.createElementNS(ns, "g");
+      var r = document.createElementNS(ns, "rect");
+      r.setAttribute("x", String(x));
+      r.setAttribute("y", "16");
+      r.setAttribute("width", "108");
+      r.setAttribute("height", "42");
+      r.setAttribute("rx", "6");
+      r.setAttribute("fill", "#161C24");
+      r.setAttribute("stroke", idx === 2 ? st.lineColor : "#334155");
+      r.setAttribute("stroke-width", idx === 2 ? "1.6" : "1.2");
+      var t = document.createElementNS(ns, "text");
+      t.setAttribute("x", String(x + 54));
+      t.setAttribute("y", "41");
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("fill", idx === 2 ? st.tone : "#F3F5F7");
+      t.setAttribute("font-size", "10.5");
+      t.setAttribute("font-family", "monospace");
+      t.setAttribute("font-weight", "700");
+      t.textContent = label;
+      g.appendChild(r);
+      g.appendChild(t);
+      svg.appendChild(g);
+    });
+
+    return svg;
+  }
+
+  function initRoleLiveDemo() {
+    var mount = byId("role-live-demo");
+    if (!mount) return;
+    var root = (document.body && document.body.getAttribute("data-root")) || "";
+    var currentRole = "power";
+    var currentIdx = 0;
+
+    function render() {
+      var cfg = ROLE_DEMOS[currentRole] || ROLE_DEMOS.power;
+      var st = cfg.states[currentIdx] || cfg.states[0];
+      mount.innerHTML = "";
+
+      var head = document.createElement("div");
+      head.className = "role-demo-head";
+      var k = document.createElement("span");
+      k.className = "role-demo-kicker mono";
+      k.textContent = cfg.kicker;
+      var b = document.createElement("span");
+      b.className = "role-demo-badge mono";
+      b.style.color = st.tone;
+      b.textContent = st.badge;
+      head.appendChild(k);
+      head.appendChild(b);
+
+      var controls = document.createElement("div");
+      controls.className = "role-demo-controls";
+      cfg.states.forEach(function (opt, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "app-btn-dark" + (idx === currentIdx ? " is-active" : "");
+        btn.setAttribute("aria-pressed", idx === currentIdx ? "true" : "false");
+        btn.setAttribute("data-role-demo-opt", opt.id);
+        btn.textContent = opt.label;
+        btn.addEventListener("click", function () {
+          currentIdx = idx;
+          render();
+        });
+        controls.appendChild(btn);
+      });
+
+      var kpis = document.createElement("div");
+      kpis.className = "role-demo-kpis";
+      st.kpis.forEach(function (kp) {
+        var box = document.createElement("div");
+        box.className = "role-demo-kpi";
+        var lbl = document.createElement("span");
+        lbl.className = "mono";
+        lbl.textContent = kp.l;
+        var val = document.createElement("strong");
+        val.className = "mono";
+        val.style.color = st.tone;
+        val.textContent = kp.v;
+        box.appendChild(lbl);
+        box.appendChild(val);
+        kpis.appendChild(box);
+      });
+
+      var foot = document.createElement("div");
+      foot.className = "role-demo-foot";
+      var txt = document.createElement("p");
+      txt.className = "role-demo-desc";
+      txt.textContent = st.flow;
+      var lnk = document.createElement("a");
+      lnk.className = "ask-cite-link";
+      lnk.style.color = "#5EEAD4";
+      lnk.href = root + cfg.href;
+      lnk.textContent = cfg.cta;
+      foot.appendChild(txt);
+      foot.appendChild(lnk);
+
+      mount.appendChild(head);
+      mount.appendChild(controls);
+      mount.appendChild(buildDemoSvg(st));
+      mount.appendChild(kpis);
+      mount.appendChild(foot);
+      if (window.OBP_TRANSLATE_TREE) window.OBP_TRANSLATE_TREE(mount);
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll("[data-jd-preset]")).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextRole = btn.getAttribute("data-jd-preset") || "power";
+        if (nextRole !== currentRole) {
+          currentRole = nextRole;
+          currentIdx = 0;
+          render();
+        }
+      });
+    });
+
+    window.addEventListener("obp:langchange", function (ev) {
+      var nextL = (ev && ev.detail && ev.detail.lang) || document.documentElement.lang || "en";
+      audioLang = nextL === "id" ? "id" : "en";
+      document.querySelectorAll("[data-audio-lang]").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-audio-lang") === audioLang);
+      });
+      var playBtn = byId("audio-play-btn");
+      if (playBtn) {
+        playBtn.textContent = audioPlaying
+          ? (audioLang === "id" ? "Jeda Ringkasan" : "Pause Brief")
+          : (audioLang === "id" ? "Putar Ringkasan 60d" : "Play 60s Brief");
+      }
+      renderAudioCues();
+      render();
+      var grillOut = byId("grill-out");
+      if (grillOut && byId("grill-panel-box") && !byId("grill-panel-box").hidden) {
+        renderGrillQuestion((byId("grill-persona-select") && byId("grill-persona-select").value) || "pln");
+        if (window.OBP_TRANSLATE_TREE) window.OBP_TRANSLATE_TREE(grillOut);
+      }
+    });
+
+    var activePreset = document.querySelector('[data-jd-preset][aria-pressed="true"]');
+    if (activePreset) {
+      currentRole = activePreset.getAttribute("data-jd-preset") || "power";
+    }
+    render();
+  }
+
+  initRoleLiveDemo();
 })();

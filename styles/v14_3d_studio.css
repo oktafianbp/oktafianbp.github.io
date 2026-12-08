@@ -1,0 +1,569 @@
+/* Oktafian Bayu Prakosa v14.0 - ThreeUI 3D Studio Craft, Collective Minds Chamfers, Vitora Showcase & GPU Exploded OT-IT Stack */
+
+.studio-3d-band {
+  margin-block: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(22px, 3.6vw, 42px) clamp(16px, 2.8vw, 32px);
+  border-radius: 14px;
+  background: #0B0F14;
+  border: 1px solid #24303D;
+  color: #F3F5F7;
+  display: grid;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.studio-3d-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.studio-3d-kicker {
+  display: block;
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #5EEAD4;
+  text-transform: uppercase;
+}
+
+.studio-3d-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 1.15rem + 1.5vw, 2.1rem);
+  line-height: 1.18;
+  color: #F3F5F7;
+}
+
+.studio-3d-sub {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 0.92rem;
+  color: #A6B1BC;
+  line-height: 1.55;
+}
+
+.studio-3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.studio-3d-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+@media (min-width: 780px) {
+  .studio-3d-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-3d-card.is-hero-plate {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1120px) {
+  .studio-3d-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .studio-3d-card.is-hero-plate {
+    grid-column: span 2;
+  }
+}
+
+/* Collective Minds Architectural Chamfered Double-Frame + Vitora 18px Studio Card + GPU 3D Tilt */
+.studio-3d-card {
+  position: relative;
+  border-radius: 12px;
+  background: #141B23;
+  border: 1px solid #2A3744;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+  overflow: hidden;
+}
+
+.studio-3d-card:hover {
+  border-color: #5EEAD4;
+}
+
+.chamfer-frame {
+  position: relative;
+  overflow: hidden;
+  background: #090D11;
+  clip-path: polygon(0 0, 100% 0, 100% 89%, 92% 100%, 0 100%);
+  border-bottom: 1px solid #24303D;
+}
+
+.chamfer-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  clip-path: polygon(0 0, 100% 0, 100% 89%, 92% 100%, 0 100%);
+  transform: translate(0, 0);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), border-color 340ms ease;
+}
+
+.studio-3d-card:hover .chamfer-frame::after,
+.project-3d-plate:hover .chamfer-frame::after {
+  border-color: rgba(94, 234, 212, 0.65);
+  transform: translate(-3px, -3px);
+}
+
+.studio-3d-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #090D11;
+}
+
+.studio-3d-card.is-hero-plate .studio-3d-media {
+  aspect-ratio: 16 / 9;
+}
+
+.studio-3d-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.01);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.studio-3d-card:hover .studio-3d-img,
+.project-3d-plate:hover .studio-3d-img {
+  transform: scale(1.05);
+}
+
+/* ThreeUI Folvra: Pointer-Tracked Feathered Radial Ink-on-Hover X-Ray Blueprint Reveal */
+.ink-reveal-layer {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 17, 24, 0.92);
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(
+    circle var(--ink-r, 155px) at var(--ink-x, -260px) var(--ink-y, -260px),
+    #000 0%,
+    #000 54%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--ink-r, 155px) at var(--ink-x, -260px) var(--ink-y, -260px),
+    #000 0%,
+    #000 54%,
+    transparent 100%
+  );
+  transition: opacity 220ms ease;
+}
+
+.studio-3d-media.is-ink-active .ink-reveal-layer,
+.studio-3d-media.is-ink-locked .ink-reveal-layer {
+  opacity: 1;
+}
+
+.studio-3d-media.is-ink-locked .ink-reveal-layer {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.ink-reveal-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ThreeUI Exuvia: Single-Clock Optical UI Scan Sweep & Reticle HUD */
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  top: 0;
+  background: #5EEAD4;
+  box-shadow: 0 0 14px 2px rgba(94, 234, 212, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0);
+}
+
+.scan-hud {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #0E151D;
+  border: 1px solid #2A3744;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #5EEAD4;
+}
+
+.studio-3d-body {
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 8px;
+  transform: translateZ(18px);
+}
+
+.studio-3d-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.studio-3d-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #0E151D;
+  border: 1px solid #3B4958;
+  color: #FDE68A;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+}
+
+.studio-3d-ratio-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #A6B1BC;
+}
+
+.studio-3d-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: #F3F5F7;
+  line-height: 1.3;
+}
+
+.studio-3d-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #A6B1BC;
+  line-height: 1.48;
+}
+
+.studio-3d-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #24303D;
+}
+
+.studio-3d-actions .ask-cite-link {
+  margin-left: auto;
+  color: #5EEAD4;
+  font-size: 0.74rem;
+}
+
+/* Interactive Pure-GPU Exploded 3D OT-IT Purdue Stack + Saltmere 3D Gauges */
+.iso3d-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  .iso3d-wrap {
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 1fr);
+  }
+}
+
+.iso3d-viewport {
+  position: relative;
+  min-height: 450px;
+  border-radius: 12px;
+  background: #0E151D;
+  border: 1px solid #2A3744;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.iso3d-viewport:active {
+  cursor: grabbing;
+}
+
+.iso3d-stage {
+  position: relative;
+  height: 370px;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+}
+
+.iso3d-stack {
+  position: relative;
+  width: min(260px, 66vw);
+  height: 76px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--iso-pitch, 58deg)) rotateZ(var(--iso-yaw, -22deg));
+  transition: transform 140ms ease-out;
+}
+
+.iso3d-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  gap: 2px;
+  line-height: 1.2;
+  background: rgba(20, 27, 35, 0.94);
+  border: 1.5px solid #334155;
+  color: #F3F5F7;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: translateZ(calc((var(--layer-idx, 0) - 2) * var(--iso-spread, 62px)));
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.42);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.iso3d-layer:hover {
+  border-color: #5EEAD4;
+}
+
+.iso3d-layer.is-selected {
+  background: #132622;
+  border-color: #5EEAD4;
+  box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.32), 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+
+.iso3d-layer-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #5EEAD4;
+}
+
+.iso3d-layer strong {
+  font-size: 0.84rem;
+  color: #F3F5F7;
+}
+
+.iso3d-layer small {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #94A3B8;
+}
+
+.iso3d-sidebar {
+  border-radius: 12px;
+  background: #141B23;
+  border: 1px solid #2A3744;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.iso3d-controls-grid {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #0E151D;
+  border: 1px solid #24303D;
+}
+
+.iso3d-slider-row {
+  display: grid;
+  gap: 4px;
+}
+
+.iso3d-slider-row label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #A6B1BC;
+}
+
+.iso3d-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: #5EEAD4;
+}
+
+/* ThreeUI Saltmere 3D Tilted Instrument Bezels */
+.saltmere-gauges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  perspective: 720px;
+}
+
+.saltmere-dial {
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: #0E151D;
+  border: 1px solid #2A3744;
+  text-align: center;
+  transform: rotateX(12deg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 14px rgba(0, 0, 0, 0.35);
+  display: grid;
+  gap: 4px;
+}
+
+.saltmere-dial svg {
+  width: 56px;
+  height: 34px;
+  margin-inline: auto;
+  display: block;
+}
+
+.saltmere-dial-val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #5EEAD4;
+}
+
+.saltmere-dial-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  color: #A6B1BC;
+}
+
+.iso3d-inspector-box {
+  padding: 12px;
+  border-radius: 8px;
+  background: #0E151D;
+  border: 1px solid #2A3744;
+  border-left: 3px solid #5EEAD4;
+  display: grid;
+  gap: 6px;
+}
+
+.iso3d-inspector-box h4 {
+  margin: 0;
+  font-size: 0.96rem;
+  color: #F3F5F7;
+}
+
+.iso3d-inspector-box p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #A6B1BC;
+  line-height: 1.48;
+}
+
+/* Case Study 3D Showcase Lead Plate (Vitora 1-Wide + 2-Square Gallery Pattern) */
+.project-3d-plate {
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #141B23;
+  border: 1px solid #2A3744;
+  overflow: hidden;
+  color: #F3F5F7;
+}
+
+.project-3d-plate .studio-3d-media {
+  aspect-ratio: 16 / 9;
+  max-height: 410px;
+}
+
+.project-3d-plate-bar {
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #0E151D;
+}
+
+.project-3d-plate-bar strong {
+  color: #F3F5F7;
+  font-size: 0.9rem;
+}
+
+.project-3d-plate-bar span {
+  color: #A6B1BC;
+  font-size: 0.78rem;
+}
+
+/* Vitora Click-to-Zoom Studio Lightbox Dialog */
+.mockup-lightbox {
+  width: min(940px, calc(100vw - 24px));
+  max-height: calc(100vh - 28px);
+  background: #0B0F14;
+  color: #F3F5F7;
+  border: 1px solid #2A3744;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.mockup-lightbox::backdrop {
+  background: rgba(5, 8, 12, 0.86);
+}
+
+.mockup-lightbox-stage {
+  margin: 12px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #070A0E;
+  border: 1px solid #24303D;
+}
+
+.mockup-lightbox-stage img {
+  width: 100%;
+  max-height: 58vh;
+  object-fit: contain;
+  display: block;
+}
+
+.mockup-lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* /twin/ Interactive 3D Isometric Camera Viewport Tilt */
+.twin-3d-viewport {
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(var(--twin-tilt, 12deg));
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 10px;
+}
+
+/* Touch screens & reduced-motion safety */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .studio-3d-card,
+  .saltmere-dial,
+  .twin-3d-viewport {
+    transform: none;
+    transition: none;
+  }
+  .scan-beam {
+    display: none;
+  }
+}

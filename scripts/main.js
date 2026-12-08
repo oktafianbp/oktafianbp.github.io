@@ -167,32 +167,130 @@
     else if (qsTrack === "systems" || qsTrack === "software") applyTrackLens("systems", false);
   } catch (_e) {}
 
-  // Bilingual EN / ID Switcher.
+  // Bilingual EN / ID Switcher (2-Layer: explicit [data-i18n] keys + exact-phrase DOM translator).
   var langBtn = byId("lang-toggle");
   var mobileLangBtn = byId("mobile-lang-trigger");
   var langLabel = byId("lang-toggle-label");
   var i18nEn = {};
   var i18nId = null;
+  var i18nPhrasesId = null;
   var curLang = "en";
+  var SKIP_TAGS = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, SVG: 1, TEXTAREA: 1, INPUT: 1, KBD: 1 };
 
   Array.prototype.slice.call(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
     i18nEn[el.getAttribute("data-i18n")] = el.textContent;
   });
 
+  var enTextNodes = typeof WeakMap === "function" ? new WeakMap() : null;
+  var translatedTextNodes = [];
+
+  function normPhrase(s) {
+    return String(s || "").replace(/\s+/g, " ").trim();
+  }
+
+  function hasOnlyTextOrSafeInline(el) {
+    if (!el || !el.childNodes || !el.childNodes.length) return false;
+    for (var i = 0; i < el.childNodes.length; i += 1) {
+      var n = el.childNodes[i];
+      if (n.nodeType !== 3) return false;
+    }
+    return true;
+  }
+
+  function translateExactDom(rootEl, nextLang) {
+    if (!rootEl) return;
+    if (nextLang === "en" && enTextNodes && translatedTextNodes.length) {
+      translatedTextNodes.forEach(function (tn) {
+        if (enTextNodes.has(tn)) tn.nodeValue = enTextNodes.get(tn);
+      });
+    }
+    var nodes = rootEl.querySelectorAll("h1, h2, h3, h4, h5, p, a, button, span, label, th, td, li, summary, figcaption, dt, dd, strong, small, option");
+    for (var i = 0; i < nodes.length; i += 1) {
+      var el = nodes[i];
+      if (el.hasAttribute("data-i18n") || el.closest("[data-no-i18n], pre, code, .code-box") || SKIP_TAGS[el.tagName]) continue;
+      if (nextLang === "en") {
+        if (el.dataset && el.dataset.obpEn) {
+          el.textContent = el.dataset.obpEn;
+        }
+        continue;
+      }
+      if (!i18nPhrasesId) continue;
+      if (hasOnlyTextOrSafeInline(el)) {
+        var raw = el.dataset && el.dataset.obpEn ? el.dataset.obpEn : el.textContent;
+        var norm = normPhrase(raw);
+        if (norm && norm.length >= 2 && i18nPhrasesId[norm]) {
+          if (el.dataset && !el.dataset.obpEn) el.dataset.obpEn = raw;
+          el.textContent = i18nPhrasesId[norm];
+        }
+      } else {
+        for (var j = 0; j < el.childNodes.length; j += 1) {
+          var tn = el.childNodes[j];
+          if (tn.nodeType !== 3) continue;
+          var rawTn = (enTextNodes && enTextNodes.has(tn)) ? enTextNodes.get(tn) : tn.nodeValue;
+          var normTn = normPhrase(rawTn);
+          if (!normTn || normTn.length < 3 || !i18nPhrasesId[normTn]) continue;
+          if (enTextNodes && !enTextNodes.has(tn)) {
+            enTextNodes.set(tn, rawTn);
+            translatedTextNodes.push(tn);
+          }
+          var lead = (rawTn.match(/^\s*/) || [""])[0];
+          var trail = (rawTn.match(/\s*$/) || [""])[0];
+          tn.nodeValue = lead + i18nPhrasesId[normTn] + trail;
+        }
+      }
+    }
+    var phEls = rootEl.querySelectorAll("input[placeholder], textarea[placeholder]");
+    for (var pIdx = 0; pIdx < phEls.length; pIdx += 1) {
+      var pe = phEls[pIdx];
+      if (pe.hasAttribute("data-i18n-placeholder") || pe.closest("[data-no-i18n]")) continue;
+      if (nextLang === "en") {
+        if (pe.dataset && pe.dataset.obpEnPh) pe.placeholder = pe.dataset.obpEnPh;
+        continue;
+      }
+      if (!i18nPhrasesId) continue;
+      var rawPh = pe.dataset && pe.dataset.obpEnPh ? pe.dataset.obpEnPh : (pe.getAttribute("placeholder") || "");
+      var normPh = normPhrase(rawPh);
+      if (normPh && i18nPhrasesId[normPh]) {
+        if (pe.dataset && !pe.dataset.obpEnPh) pe.dataset.obpEnPh = rawPh;
+        pe.placeholder = i18nPhrasesId[normPh];
+      }
+    }
+  }
+
+  window.OBP_GET_LANG = function () { return curLang; };
+  window.OBP_TRANSLATE_TREE = function (el) {
+    if (curLang === "id" && i18nPhrasesId && el) translateExactDom(el, "id");
+  };
+
+  var i18nMutPending = false;
+  if (typeof MutationObserver === "function" && document.body) {
+    var i18nMo = new MutationObserver(function (muts) {
+      if (curLang !== "id" || !i18nPhrasesId || i18nMutPending) return;
+      var hasAdded = muts.some(function (m) { return m.addedNodes && m.addedNodes.length > 0; });
+      if (!hasAdded) return;
+      i18nMutPending = true;
+      window.requestAnimationFrame(function () {
+        i18nMutPending = false;
+        if (curLang === "id") translateExactDom(document.body, "id");
+      });
+    });
+    i18nMo.observe(document.body, { childList: true, subtree: true });
+  }
+
   function applyLanguage(lang, announce) {
     var next = lang === "id" ? "id" : "en";
-    if (next === "id" && !i18nId) {
-      fetch(ROOT + "data/i18n_id.json")
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
-        .then(function (dict) {
-          i18nId = dict;
+    if (next === "id" && (!i18nId || !i18nPhrasesId)) {
+      Promise.all([
+        fetch(ROOT + "data/i18n_id.json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+        fetch(ROOT + "data/i18n_phrases_id.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }),
+      ])
+        .then(function (res) {
+          i18nId = res[0] || {};
+          i18nPhrasesId = res[1] || {};
           applyLanguage("id", announce);
         })
         .catch(function (err) {
-          showToast("Indonesian dictionary unavailable (" + err.message + ").");
+          showToast("Kamus Bahasa Indonesia belum tersedia (" + err.message + ").");
         });
       return;
     }
@@ -203,13 +301,26 @@
       var k = el.getAttribute("data-i18n");
       if (map && map[k]) el.textContent = map[k];
     });
+    Array.prototype.slice.call(document.querySelectorAll("[data-i18n-placeholder]")).forEach(function (el) {
+      var k = el.getAttribute("data-i18n-placeholder");
+      if (next === "en" && el.dataset && el.dataset.obpEnPh) {
+        el.placeholder = el.dataset.obpEnPh;
+      } else if (next === "id" && map && map[k]) {
+        if (el.dataset && !el.dataset.obpEnPh) el.dataset.obpEnPh = el.placeholder || "";
+        el.placeholder = map[k];
+      }
+    });
+    translateExactDom(document.body, next);
     [langBtn, mobileLangBtn].filter(Boolean).forEach(function (b) {
       b.setAttribute("aria-pressed", next === "id" ? "true" : "false");
     });
     if (langLabel) langLabel.textContent = next === "id" ? "ID / EN" : "EN / ID";
     try { localStorage.setItem("obp-lang", next); } catch (_e) {}
     try { window.dispatchEvent(new CustomEvent("obp:langchange", { detail: { lang: next } })); } catch (_e) {}
-    if (announce) showToast(next === "id" ? "Bahasa antarmuka disetel ke Indonesia." : "Interface language set to English.");
+    if (next === "id") {
+      setTimeout(function () { translateExactDom(document.body, "id"); }, 60);
+    }
+    if (announce) showToast(next === "id" ? "Bahasa antarmuka disetel ke Indonesia (penuh)." : "Interface language set to English.");
   }
 
   function toggleLang() {

@@ -39,7 +39,8 @@
   
   <link rel="stylesheet" href="../styles/monograph.css?v=13.0.0">
   <link rel="stylesheet" href="../styles/v9_atelier.css?v=13.0.0">
-  <link rel="stylesheet" href="../styles/v13_apps.css?v=13.0.0">
+  <link rel="stylesheet" href="../styles/v13_apps.css?v=14.0.0">
+  <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=14.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "2.5D Isometric Vector Digital Twins | Oktafian Bayu Prakosa, S.T.", "description": "Multi-scene vector twins for PT PLN 20 kV PDKB, JUPAMU 600 Wp Solar PV, and UII Thesis Gaussian Naive Bayes classifier.", "url": "https://oktafianbp.github.io/twin/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "2.5D Isometric Vector Digital Twins", "item": "https://oktafianbp.github.io/twin/"}]}]}</script>
 
@@ -58,7 +59,7 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 13.0 · INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 14.0 · INDUSTRIAL OS</span>
       </div>
       <div class="status-telemetry-right">
         <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
@@ -157,6 +158,7 @@
     <div class="app-hero-tools">
       <span class="app-tag-sim">[SIMULATED DIGITAL TWIN]</span>
       <button type="button" class="app-btn-dark" id="twin-flow-btn" aria-pressed="false">Pause Flow</button>
+      <button type="button" class="app-btn-dark" id="twin-view-3d-mockup" aria-pressed="false" data-i18n="twin.diorama_btn">Studio 3D Diorama</button>
     </div>
   </section>
 
@@ -165,9 +167,25 @@
       <button type="button" role="tab" class="app-btn-dark is-active" data-twin-scene="pdkb" aria-selected="true">Scene A: PT PLN 20 kV PDKB Corridor</button>
       <button type="button" role="tab" class="app-btn-dark" data-twin-scene="solar" aria-selected="false">Scene B: JUPAMU 600 Wp Solar PV Streetlight</button>
       <button type="button" role="tab" class="app-btn-dark" data-twin-scene="paddy" aria-selected="false">Scene C: UII 4G LTE TinyML Paddy Pole</button>
+      <label class="mono" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;color:#F3F5F7;">
+        <span>3D Tilt: <strong id="twin-3d-tilt-lbl">12 deg</strong></span>
+        <input id="twin-3d-tilt" type="range" min="0" max="26" value="12" style="width:96px;accent-color:#5EEAD4;">
+      </label>
+    </div>
+
+    <div id="twin-studio-diorama-box" class="project-3d-plate" hidden>
+      <div class="chamfer-frame studio-3d-media">
+        <img class="studio-3d-img" src="../assets/media/mockup_3d_grid_solar_diorama.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Studio 3D Concept Mockup of 20 kV Substation to Solar PV Streetlight Diorama">
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="project-3d-plate-bar">
+        <span><span class="studio-3d-concept-tag">[3D CONCEPT MOCKUP]</span> Unblast / Bendito Architectural Diorama: 20 kV Substation Bay to 600 Wp Solar PV + LiFePO4 Cube</span>
+        <button type="button" class="app-btn-dark" data-open-lightbox="grid">Zoom 3D</button>
+      </div>
     </div>
 
     <div id="twin-scene-pdkb" data-twin-panel>
+      <div class="twin-3d-viewport">
       <div class="scada-sld-stage" style="margin-bottom:12px;">
         <svg viewBox="0 0 720 230" role="img" aria-label="2.5D Isometric 20 kV PDKB Live-Line Corridor Twin">
           <rect width="720" height="230" fill="#090D11" rx="6"/>
@@ -186,6 +204,7 @@
           <text id="twin-pdkb-svg-txt" x="360" y="198" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="12">20 kV · 90.96 A · PF 0.85 · E_safe = 2.68 MWh/hr</text>
         </svg>
       </div>
+      </div>
       <div class="kv-grid" style="margin-bottom:10px;">
         <div class="kv-box"><label for="tw-pdkb-i" class="kv-key">Feeder Load Current (A): <span id="tw-pdkb-i-lbl">90.96</span></label><input id="tw-pdkb-i" type="range" min="20" max="220" step="0.5" value="90.96" style="width:100%;"></div>
         <div class="kv-box"><label for="tw-pdkb-pf" class="kv-key">Power Factor cos(phi): <span id="tw-pdkb-pf-lbl">0.85</span></label><input id="tw-pdkb-pf" type="range" min="0.70" max="0.99" step="0.01" value="0.85" style="width:100%;"></div>
@@ -202,6 +221,7 @@
     </div>
 
     <div id="twin-scene-solar" data-twin-panel hidden>
+      <div class="twin-3d-viewport">
       <div class="scada-sld-stage" style="margin-bottom:12px;">
         <svg viewBox="0 0 720 230" role="img" aria-label="2.5D Isometric JUPAMU 600 Wp Solar PV Streetlight">
           <rect id="twin-solar-sky" width="720" height="230" fill="#0D1622" rx="6"/>
@@ -214,6 +234,7 @@
           <ellipse id="twin-led-glow" cx="355" cy="90" rx="48" ry="18" fill="rgba(253, 230, 138, 0.28)" stroke="#FDE68A"/>
           <text id="twin-solar-svg-txt" x="455" y="196" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="12">12:00 WIB · PV Charging 600 Wp Array · LDR Streetlight OFF</text>
         </svg>
+      </div>
       </div>
       <div class="kv-grid" style="margin-bottom:10px;">
         <div class="kv-box"><label for="tw-solar-hr" class="kv-key">WIB Hour (00-23): <span id="tw-solar-hr-lbl">12</span>:00</label><input id="tw-solar-hr" type="range" min="0" max="23" step="1" value="12" style="width:100%;"></div>
@@ -230,6 +251,7 @@
     </div>
 
     <div id="twin-scene-paddy" data-twin-panel hidden>
+      <div class="twin-3d-viewport">
       <div class="scada-sld-stage" style="margin-bottom:12px;">
         <svg viewBox="0 0 720 230" role="img" aria-label="2.5D Isometric UII Thesis Solar 4G LTE Paddy Node">
           <rect width="720" height="230" fill="#090D11" rx="6"/>
@@ -241,6 +263,7 @@
           <text id="twin-paddy-svg-txt" x="455" y="115" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="13" font-weight="700">GAUSSIAN NB PREDICTION: OPTIMAL (LCC-4) · 94%</text>
           <text x="455" y="138" text-anchor="middle" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="11">On-Device 56 B SRAM · 0.14 ms MCU Inference · Rp 2,302,000 Zero-Variance BOM</text>
         </svg>
+      </div>
       </div>
       <div class="kv-grid">
         <div class="kv-box"><label for="tw-pad-moist" class="kv-key">Soil Moisture (%): <span id="tw-pad-moist-lbl">72</span>%</label><input id="tw-pad-moist" type="range" min="15" max="95" value="72" style="width:100%;"></div>
@@ -257,25 +280,45 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-left">
-        <strong>Oktafian Bayu Prakosa, S.T.</strong> · Madiun &amp; Yogyakarta, Indonesia ·
-        <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a>
-        <div class="footer-standards mono">REV 13.0 · Oktafian Industrial OS · 5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA · Press [G] Grid / [S] Trace / [?] Ask / [P] Deck</div>
+      <div class="footer-grid">
+        <div class="footer-col footer-brand-col">
+          <div class="footer-brand-name">Oktafian Bayu Prakosa, S.T.</div>
+          <p class="footer-brand-meta">Madiun &amp; Yogyakarta, Indonesia · <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a></p>
+          <span class="footer-avail-pill mono">Open to Global Relocation · Available Immediately</span>
+          <p class="footer-keys-hint mono">Shortcuts: [G] Grid · [S] Trace · [?] Ask · [P] Deck · [Ctrl+K] Jump</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title" data-i18n="footer.col_apps">Interactive Apps</p>
+          <ul class="footer-col-list">
+            <li><a href="../scada/" data-i18n="footer.app_scada">Web SCADA (/scada/)</a></li>
+            <li><a href="../plc-studio/" data-i18n="footer.app_plc">PLC Studio (/plc-studio/)</a></li>
+            <li><a href="../twin/" data-i18n="footer.app_twin">Digital Twin (/twin/)</a></li>
+            <li><a href="../design-system/" data-i18n="footer.app_ds">Design System (/design-system/)</a></li>
+            <li><a href="../api-docs/" data-i18n="footer.app_api">API &amp; MCP (/api-docs/)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Specs</p>
+          <ul class="footer-col-list">
+            <li><a href="../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
+            <li><a href="../resume.json">JSON Resume v1.0</a></li>
+            <li><a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer" data-i18n="footer.pwa">Apply Studio PWA</a></li>
+            <li><a href="../llms.txt" data-i18n="footer.llms">LLM Agent Index (llms.txt)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title" data-i18n="footer.col_profiles">Profiles &amp; Dossier</p>
+          <ul class="footer-col-list">
+            <li><a class="footer-social-link" href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-github"/></svg><span>GitHub</span></a></li>
+            <li><a class="footer-social-link" href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-gitlab"/></svg><span>GitLab</span></a></li>
+            <li><a class="footer-social-link" href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-linkedin"/></svg><span>LinkedIn</span></a></li>
+            <li><a class="footer-social-link" href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.notion">Notion Master Dossier</span></a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="../scada/">/scada/</a> ·
-        <a href="../plc-studio/">/plc-studio/</a> ·
-        <a href="../twin/">/twin/</a> ·
-        <a href="../design-system/">/design-system/</a> ·
-        <a href="../api-docs/">/api-docs/</a> ·
-        <a href="../labs/">Labs (9)</a> ·
-        <a href="../resume.json">resume.json</a> ·
-        <a href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-github"/></svg> GitHub</a> ·
-        <a href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-gitlab"/></svg> GitLab</a> ·
-        <a href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" aria-hidden="true" style="vertical-align:-0.125em;"><use href="#ico-linkedin"/></svg> LinkedIn</a> ·
-        <a href="https://bit.ly/oktafianbp-portfolio" target="_blank" rel="noopener noreferrer">Notion</a> ·
-        <a href="https://oktafianbp.github.io/cover-letter-studio/" target="_blank" rel="noopener noreferrer">Apply Studio</a> ·
-        <a href="../llms.txt">llms.txt</a>
+      <div class="footer-bottom-bar mono">
+        <span>REV 14.0 · Oktafian Industrial OS</span>
+        <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
   </footer>
@@ -418,9 +461,9 @@
       <button type="button" class="hdr-btn" id="ask-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <p class="item-org" data-i18n="ask.sub">Ask any HR, electrical, PLC/SCADA, or software engineering question below (English or Bahasa Indonesia). Every answer is grounded strictly in CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records with direct citation links.</p>
-    <div id="ask-mode-tabs" class="chaos-toolbar" role="tablist" aria-label="Choose Dossier Mode" style="margin:6px 0 10px;">
-      <button type="button" role="tab" class="app-btn-dark is-active" id="ask-mode-qa" aria-selected="true">Ask 45-Chunk Dossier</button>
-      <button type="button" role="tab" class="app-btn-dark" id="ask-mode-grill" aria-selected="false">Grill Me (Panel Interview)</button>
+    <div id="ask-mode-tabs" class="ask-mode-tabs" role="tablist" aria-label="Choose Dossier Mode">
+      <button type="button" role="tab" class="ask-mode-tab is-active" id="ask-mode-qa" aria-selected="true">Ask 45-Chunk Dossier</button>
+      <button type="button" role="tab" class="ask-mode-tab" id="ask-mode-grill" aria-selected="false">Grill Me (Panel Interview)</button>
     </div>
     <div id="grill-panel-box" hidden style="margin-bottom:10px;">
       <div class="personalize-row" style="margin-bottom:8px;">
@@ -447,7 +490,7 @@
     <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
     <form id="ask-form" class="ask-form" action="javascript:void(0)">
       <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
-      <input id="ask-input" class="ask-input" type="text" maxlength="320" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
+      <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. BERAPA kWh PLN? / How Dual-Core FreeRTOS works?)...">
       <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask Agent</button>
     </form>
   </dialog>
@@ -510,6 +553,28 @@
     </div>
   </dialog>
 
+  <dialog id="mockup-lightbox" class="modal-dialog mockup-lightbox" aria-labelledby="mockup-lb-title">
+    <div class="modal-bar">
+      <div>
+        <span class="ask-badge mono">STUDIO 3D CONCEPT MOCKUP // VITORA GALLERY VIEW</span>
+        <h2 id="mockup-lb-title">3D Concept Mockup Plate</h2>
+      </div>
+      <div class="deck-controls">
+        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
+        <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
+        <button type="button" class="hdr-btn" id="mockup-lb-close" data-i18n="ask.close">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="mockup-lightbox-stage">
+      <img id="mockup-lb-img" src="../assets/media/mockup_3d_scada_workstation.webp" width="1200" height="675" alt="3D Concept Mockup Stage">
+    </div>
+    <div class="mockup-lightbox-meta">
+      <span id="mockup-lb-spec" class="mono" style="font-size:0.78rem;color:#A6B1BC;">Ultra-wide ISA-101 Monitor + Field Tablet</span>
+      <a class="btn btn-primary btn-sm" id="mockup-lb-cta" href="../scada/">Open Workbench -&gt;</a>
+    </div>
+  </dialog>
+
   <dialog id="scorecard-dialog" class="modal-dialog scorecard-dialog" aria-labelledby="scorecard-heading">
     <div class="modal-bar">
       <div>
@@ -541,11 +606,12 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=13.0.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=13.0.0" defer></script>
-  <script src="../scripts/v11_flagship.js?v=13.0.0" defer></script>
-  <script src="../scripts/v12_copilot.js?v=13.0.0" defer></script>
-  <script src="../scripts/v13_os.js?v=13.0.0" defer></script>
+  <script src="../scripts/main.js?v=14.0.0" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=14.0.0" defer></script>
+  <script src="../scripts/v11_flagship.js?v=14.0.0" defer></script>
+  <script src="../scripts/v12_copilot.js?v=14.0.0" defer></script>
+  <script src="../scripts/v13_os.js?v=14.0.0" defer></script>
+  <script src="../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
   
 <script src="../scripts/app_twin.js?v=13.0.0" defer></script>
 

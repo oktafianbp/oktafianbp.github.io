@@ -1,0 +1,618 @@
+/* Oktafian Bayu Prakosa v14.0 - ThreeUI Folvra Ink-on-Hover, Exuvia Scan UI, Saltmere 3D Gauges, GPU Exploded 3D Stack & Vitora Lightbox */
+(function () {
+  "use strict";
+
+  var byId = function (id) { return document.getElementById(id); };
+  var lang = function () { return (document.documentElement.lang === "id" || (window.OBP_GET_LANG && window.OBP_GET_LANG() === "id")) ? "id" : "en"; };
+  var prefersReduced = function () {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  };
+  var isCoarsePointer = function () {
+    return window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  };
+
+  var MOCKUP_CATALOG = [
+    {
+      id: "scada",
+      img: "assets/media/mockup_3d_scada_workstation.webp",
+      title_en: "3-Phase 15 kW SCADA Workstation Mockup",
+      title_id: "Mockup Stasiun Kerja SCADA Motor 3-Fasa 15 kW",
+      spec_en: "Ultrawide ISA-101 Monitor + Field Tablet · Core 0 <10 ms HMI · Core 1 500 ms Guard",
+      spec_id: "Monitor Ultrawide ISA-101 + Tablet Lapangan · HMI Core 0 <10 ms · Proteksi Core 1 500 ms",
+      href: "scada/",
+      cta_en: "Open /scada/ Workbench ->",
+      cta_id: "Buka Workbench /scada/ ->",
+    },
+    {
+      id: "motor",
+      img: "assets/media/mockup_3d_motor_cabinet.webp",
+      title_en: "IEC 60947-4-1 Motor Protection Cutaway Panel",
+      title_id: "Panel Cutaway Proteksi Motor IEC 60947-4-1",
+      spec_en: "3x 300/5 A Class 0.5 CTs · 50 A Fuji SC-N2 (+35% AC-3) · MAX31865 PT100 · 5 kV EL817",
+      spec_id: "3x CT 300/5 A Kelas 0,5 · Kontaktor Fuji SC-N2 50 A (+35% AC-3) · PT100 · Opto 5 kV EL817",
+      href: "projects/motor-scada/",
+      cta_en: "Inspect Case Study ->",
+      cta_id: "Lihat Studi Kasus ->",
+    },
+    {
+      id: "plc",
+      img: "assets/media/mockup_3d_plc_conveyor.webp",
+      title_en: "Siemens S7-1200 PLC Rack & Filling Conveyor",
+      title_id: "Rak PLC Siemens S7-1200 & Konveyor Pengisian Otomatis",
+      spec_en: "CPU 1214C DC/DC/DC · NC E-Stop I0.1 Fail-Safe · 5 s Bottle Dwell (I0.2 -> Q0.0/Q0.1)",
+      spec_id: "CPU 1214C DC/DC/DC · E-Stop NC I0.1 Fail-Safe · Jeda Konveyor 5 dtk (I0.2 -> Q0.0/Q0.1)",
+      href: "plc-studio/",
+      cta_en: "Open /plc-studio/ ->",
+      cta_id: "Buka Studio /plc-studio/ ->",
+    },
+    {
+      id: "grid",
+      img: "assets/media/mockup_3d_grid_solar_diorama.webp",
+      title_en: "20 kV PDKB Live-Line & 600 Wp Solar PV Diorama",
+      title_id: "Diorama Jaringan PDKB 20 kV & PJU Solar PV 600 Wp",
+      spec_en: "347 PDKB Jobs (>55% SAIDI, 68% SAIFI Cut) + JUPAMU 2026 Solar PV (-87.6% CAPEX)",
+      spec_id: "347 Pekerjaan PDKB (>55% SAIDI, 68% SAIFI Turun) + PJU Solar JUPAMU (-87,6% CAPEX)",
+      href: "twin/",
+      cta_en: "Open /twin/ 2.5D Simulator ->",
+      cta_id: "Buka Simulator /twin/ ->",
+    },
+    {
+      id: "enterprise",
+      img: "assets/media/mockup_3d_enterprise_devices.webp",
+      title_en: "6-Division Cost Governance Multi-Device Suite",
+      title_id: "Suite Multi-Perangkat Tata Kelola Biaya 6 Divisi",
+      spec_en: "Laravel 11 · 394 Automated Tests · SHA-256 Hash Chain · HTTP 304 ETag (-85% Payload)",
+      spec_id: "Laravel 11 · 394 Tes Otomatis · Rantai Hash SHA-256 · HTTP 304 ETag (-85% Payload)",
+      href: "projects/enterprise-cost-governance/",
+      cta_en: "Inspect Clean-Room Architecture ->",
+      cta_id: "Lihat Arsitektur Clean-Room ->",
+    },
+  ];
+
+  var ISO3D_LAYERS = [
+    {
+      id: 0,
+      tag: "L0 · FIELD OT",
+      name_en: "20 kV Feeders, CTs & PT100",
+      name_id: "Jaringan 20 kV, CT & Sensor PT100",
+      sub: "300/5 A CT · +/-0.5 C · 5 kV EL817",
+      proto_en: "3-wire PT100 SPI, 300/5 A CT burden scaling, hardwired NC %I0.1 E-Stop",
+      proto_id: "PT100 3-kawat SPI, rasio CT 300/5 A, rangkaian E-Stop NC keras %I0.1",
+      proof_en: "347 PDKB live-line points (18,143.197 kWh saved) + 600 Wp Solar PV (-87.6% CAPEX)",
+      proof_id: "347 titik PDKB bertegangan (18.143,197 kWh hemat) + PJU Solar 600 Wp (-87,6% CAPEX)",
+      dials: [
+        { lbl_en: "Feeder Voltage", lbl_id: "Tegangan", val: "20.0 kV", angle: 42 },
+        { lbl_en: "CT Burden", lbl_id: "Rasio CT", val: "300/5 A", angle: 28 },
+        { lbl_en: "RTD Error", lbl_id: "Akurasi RTD", val: "+/-0.5 C", angle: -18 },
+      ],
+    },
+    {
+      id: 1,
+      tag: "L1 · CONTROL CORE 1",
+      name_en: "Siemens S7-1200 & ESP32 Guard",
+      name_id: "PLC Siemens S7-1200 & ESP32 Core 1",
+      sub: "500 ms Loop · 7.0 s DOL · <=2 ms Scan",
+      proto_en: "IEC 61131-3 LAD/FBD/SCL OB1 scan + FreeRTOS Core 1 pinned protection task",
+      proto_id: "Siklus OB1 IEC 61131-3 LAD/FBD/SCL + task proteksi deterministik Core 1 FreeRTOS",
+      proof_en: "29.49 A thermal trip latch in NVS + 50 A Fuji SC-N2 (+35% AC-3 margin)",
+      proof_id: "Latch trip arus >= 29,49 A ke NVS + kontaktor Fuji SC-N2 50 A (margin +35% AC-3)",
+      dials: [
+        { lbl_en: "Nominal Current", lbl_id: "Arus Nominal", val: "25.64 A", angle: 16 },
+        { lbl_en: "DOL Debounce", lbl_id: "Debounce DOL", val: "7.0 s", angle: 34 },
+        { lbl_en: "Stator Temp", lbl_id: "Suhu Stator", val: "68.4 C", angle: -10 },
+      ],
+    },
+    {
+      id: 2,
+      tag: "L2 · WEB SCADA",
+      name_en: "ESP32 Core 0 HMI & Modbus",
+      name_id: "HMI Web SCADA Core 0 & Modbus",
+      sub: "<10 ms Push · ISA-101 · RS-485 9600",
+      proto_en: "RS-485 Schneider PM2230 RTU, SoftAP 192.168.4.1, Sparkplug B / ThingsBoard MQTT",
+      proto_id: "RS-485 Schneider PM2230 RTU, SoftAP 192.168.4.1, Sparkplug B / MQTT",
+      proof_en: "Non-blocking <10 ms live SLD telemetry isolated cleanly from trip logic",
+      proof_id: "Telemetri SLD WebSocket <10 ms terisolasi penuh tanpa mengganggu logika trip",
+      dials: [
+        { lbl_en: "HMI Latency", lbl_id: "Latensi HMI", val: "< 10 ms", angle: -32 },
+        { lbl_en: "RS-485 Baud", lbl_id: "Baud RS-485", val: "9600 bps", angle: 22 },
+        { lbl_en: "Line Freq", lbl_id: "Frekuensi", val: "50.00 Hz", angle: 0 },
+      ],
+    },
+    {
+      id: 3,
+      tag: "L3 · ENTERPRISE",
+      name_en: "Laravel 11 & SHA-256 SoD API",
+      name_id: "API Laravel 11 & Rantai Audit SHA-256",
+      sub: "394 Tests · -85% ETag · 22 Personas",
+      proto_en: "MySQL 8.0, HTTP 304 ETag conditional caching, HTTP 409 OCC, OWASP Top 10:2025",
+      proto_id: "MySQL 8.0, cache ETag HTTP 304, kunci HTTP 409 OCC, pertahanan OWASP Top 10:2025",
+      proof_en: "394 automated tests (>6,255 assertions, 100% pass) + SHA-256 sign-off seal",
+      proof_id: "394 tes otomatis (>6.255 asersi, 100% lulus) + segel persetujuan hash SHA-256",
+      dials: [
+        { lbl_en: "Payload Cut", lbl_id: "Hemat ETag", val: "-85%", angle: -40 },
+        { lbl_en: "Test Pass", lbl_id: "Tes Lulus", val: "394 / 394", angle: 46 },
+        { lbl_en: "SoD Roles", lbl_id: "Peran SoD", val: "22 Peran", angle: 12 },
+      ],
+    },
+    {
+      id: 4,
+      tag: "L4 · EDGE & MCP",
+      name_en: "Cloudflare Edge, WASM & Colab",
+      name_id: "Cloudflare Edge, WASM & Google Colab",
+      sub: "13 Edge APIs · 5 MCP Tools · 9 Labs",
+      proto_en: "Stateless JSON-RPC 2.0 Remote MCP Server + 2 in-browser Pyodide WASM labs",
+      proto_id: "Server Remote MCP JSON-RPC 2.0 stateless + 2 laboratorium Pyodide WASM di browser",
+      proof_en: "178-package CycloneDX 1.6 SBOM (0 CVEs) & dual-origin GitHub Pages + CF mirror",
+      proof_id: "SBOM CycloneDX 1.6 178 paket (0 CVE) + mirror dual-origin GitHub Pages & CF",
+      dials: [
+        { lbl_en: "Edge Endpoints", lbl_id: "API Edge", val: "13 Live", angle: 36 },
+        { lbl_en: "MCP Tools", lbl_id: "Alat MCP", val: "5 Tools", angle: 18 },
+        { lbl_en: "Known CVEs", lbl_id: "CVE Aktif", val: "0 CVEs", angle: -44 },
+      ],
+    },
+  ];
+
+  var studioMode = "gallery";
+  var activeIsoIdx = 1;
+  var isoState = { spread: 62, yaw: -22, pitch: 58 };
+  var lightboxIdx = 0;
+
+  /* 1. Folvra Feathered Radial X-Ray Ink-on-Hover + GPU 3D Card Tilt (Single-Clock rAF) */
+  function initFolvraAndTilt() {
+    var mediaBoxes = Array.prototype.slice.call(document.querySelectorAll(".studio-3d-media"));
+    var states = mediaBoxes.map(function (box) {
+      var card = box.closest(".studio-3d-card, .project-3d-plate");
+      return {
+        box: box,
+        card: card,
+        isHovering: false,
+        targetX: -260,
+        targetY: -260,
+        curX: -260,
+        curY: -260,
+        rx: 0,
+        ry: 0,
+        targetRx: 0,
+        targetRy: 0,
+      };
+    });
+
+    var hud = byId("scan-hud-readout");
+    var rafRunning = false;
+
+    function tick() {
+      var keepGoing = false;
+      states.forEach(function (s) {
+        s.curX += (s.targetX - s.curX) * 0.2;
+        s.curY += (s.targetY - s.curY) * 0.2;
+        s.rx += (s.targetRx - s.rx) * 0.18;
+        s.ry += (s.targetRy - s.ry) * 0.18;
+
+        s.box.style.setProperty("--ink-x", s.curX.toFixed(1) + "px");
+        s.box.style.setProperty("--ink-y", s.curY.toFixed(1) + "px");
+        if (s.card && !prefersReduced() && !isCoarsePointer() && s.card.classList.contains("tilt-3d-card")) {
+          s.card.style.setProperty("--rx", s.rx.toFixed(2) + "deg");
+          s.card.style.setProperty("--ry", s.ry.toFixed(2) + "deg");
+        }
+        if (
+          Math.abs(s.targetX - s.curX) > 0.4 ||
+          Math.abs(s.targetY - s.curY) > 0.4 ||
+          Math.abs(s.targetRx - s.rx) > 0.05 ||
+          Math.abs(s.targetRy - s.ry) > 0.05
+        ) {
+          keepGoing = true;
+        }
+      });
+      if (keepGoing) {
+        window.requestAnimationFrame(tick);
+      } else {
+        rafRunning = false;
+      }
+    }
+
+    function ensureTick() {
+      if (!rafRunning) {
+        rafRunning = true;
+        window.requestAnimationFrame(tick);
+      }
+    }
+
+    states.forEach(function (s) {
+      s.box.addEventListener("pointermove", function (ev) {
+        if (ev.pointerType === "touch") return;
+        var rect = s.box.getBoundingClientRect();
+        var x = ev.clientX - rect.left;
+        var y = ev.clientY - rect.top;
+        s.targetX = x;
+        s.targetY = y;
+        if (!s.isHovering) {
+          s.curX = x;
+          s.curY = y;
+          s.isHovering = true;
+          s.box.classList.add("is-ink-active");
+        }
+        if (!prefersReduced() && rect.width > 0 && rect.height > 0) {
+          var nx = (x / rect.width) - 0.5;
+          var ny = (y / rect.height) - 0.5;
+          s.targetRy = nx * 9;
+          s.targetRx = -ny * 7;
+          if (hud) {
+            hud.textContent =
+              "X " + Math.round(x) + "px · Y " + Math.round(y) + "px · Tilt " +
+              s.targetRx.toFixed(1) + "/" + s.targetRy.toFixed(1) + " deg";
+          }
+        }
+        ensureTick();
+      });
+
+      s.box.addEventListener("pointerleave", function () {
+        s.isHovering = false;
+        s.box.classList.remove("is-ink-active");
+        s.targetRx = 0;
+        s.targetRy = 0;
+        if (hud) {
+          hud.textContent = lang() === "id"
+            ? "Retikel Siaga · Gerakkan kursor ke kartu"
+            : "Reticle Ready · Move pointer over plates";
+        }
+        ensureTick();
+      });
+    });
+
+    // Keyboard & touch toggle buttons for Folvra X-Ray Blueprint overlay
+    Array.prototype.slice.call(document.querySelectorAll("[data-toggle-xray]")).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = btn.closest(".studio-3d-card, .project-3d-plate");
+        var box = card && card.querySelector(".studio-3d-media");
+        if (!box) return;
+        var locked = box.classList.toggle("is-ink-locked");
+        btn.setAttribute("aria-pressed", locked ? "true" : "false");
+        btn.classList.toggle("is-active", locked);
+      });
+    });
+  }
+
+  /* 2. Exuvia Single-Clock Optical UI Scan Sweep */
+  function initExuviaScan() {
+    var scanBtn = byId("studio-scan-btn");
+    var hud = byId("scan-hud-readout");
+    if (!scanBtn) return;
+
+    scanBtn.addEventListener("click", function () {
+      var grid = byId("studio-3d-gallery-panel");
+      if (grid && grid.hidden && byId("studio-mode-gallery")) {
+        byId("studio-mode-gallery").click();
+      }
+      var beams = Array.prototype.slice.call(document.querySelectorAll("#studio-3d-showcase .scan-beam"));
+      var boxes = Array.prototype.slice.call(document.querySelectorAll("#studio-3d-showcase .studio-3d-media"));
+      if (prefersReduced()) {
+        boxes.forEach(function (b) { b.classList.toggle("is-ink-locked"); });
+        if (hud) hud.textContent = lang() === "id" ? "X-Ray Terbuka (Reduced Motion)" : "X-Ray Toggled (Reduced Motion)";
+        return;
+      }
+      var duration = 1280;
+      var t0 = performance.now();
+      scanBtn.setAttribute("aria-pressed", "true");
+      scanBtn.classList.add("is-active");
+      boxes.forEach(function (b) { b.classList.add("is-ink-locked"); });
+
+      function step(now) {
+        var progress = Math.min(1, (now - t0) / duration);
+        var activeOpacity = progress >= 1 ? 0 : (1 - Math.abs(progress - 0.5) * 0.4);
+        beams.forEach(function (beam) {
+          var parentH = (beam.parentElement && beam.parentElement.clientHeight) || 240;
+          beam.style.opacity = activeOpacity.toFixed(3);
+          beam.style.transform = "translateY(" + (progress * parentH).toFixed(1) + "px)";
+        });
+        if (hud) {
+          hud.textContent = (lang() === "id" ? "Pindai Optik " : "Optical Scan ") + Math.round(progress * 100) + "%";
+        }
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          beams.forEach(function (beam) {
+            beam.style.opacity = "0";
+            beam.style.transform = "translateY(0)";
+          });
+          setTimeout(function () {
+            boxes.forEach(function (b) { b.classList.remove("is-ink-locked"); });
+            scanBtn.setAttribute("aria-pressed", "false");
+            scanBtn.classList.remove("is-active");
+            if (hud) {
+              hud.textContent = lang() === "id" ? "Scan Selesai · 5/5 Pelat 3D OK" : "Scan Complete · 5/5 3D Plates Verified";
+            }
+          }, 420);
+        }
+      }
+      window.requestAnimationFrame(step);
+    });
+  }
+
+  /* 3. Interactive GPU Exploded 3D OT-IT Stack + Saltmere 3D Instruments */
+  function renderIso3DInspector() {
+    var ins = byId("iso3d-inspector");
+    var gauges = byId("saltmere-gauges");
+    var layers = Array.prototype.slice.call(document.querySelectorAll(".iso3d-layer"));
+    var data = ISO3D_LAYERS[activeIsoIdx] || ISO3D_LAYERS[1];
+    var isId = lang() === "id";
+
+    layers.forEach(function (el, idx) {
+      el.classList.toggle("is-selected", idx === activeIsoIdx);
+      el.setAttribute("aria-pressed", idx === activeIsoIdx ? "true" : "false");
+    });
+
+    if (ins) {
+      ins.innerHTML = "";
+      var k = document.createElement("span");
+      k.className = "studio-3d-kicker";
+      k.style.marginBottom = "0";
+      k.textContent = data.tag;
+      var h = document.createElement("h4");
+      h.textContent = isId ? data.name_id : data.name_en;
+      var p1 = document.createElement("p");
+      p1.textContent = (isId ? "Protokol / Mekanisme: " : "Protocol / Mechanics: ") + (isId ? data.proto_id : data.proto_en);
+      var p2 = document.createElement("p");
+      p2.textContent = (isId ? "Bukti Terverifikasi: " : "Verified Proof: ") + (isId ? data.proof_id : data.proof_en);
+      ins.appendChild(k);
+      ins.appendChild(h);
+      ins.appendChild(p1);
+      ins.appendChild(p2);
+    }
+
+    if (gauges) {
+      gauges.innerHTML = "";
+      data.dials.forEach(function (d) {
+        var card = document.createElement("div");
+        card.className = "saltmere-dial";
+        var ns = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 60 36");
+        svg.setAttribute("aria-hidden", "true");
+        var arc = document.createElementNS(ns, "path");
+        arc.setAttribute("d", "M 8 30 A 22 22 0 0 1 52 30");
+        arc.setAttribute("fill", "none");
+        arc.setAttribute("stroke", "#2A3744");
+        arc.setAttribute("stroke-width", "4");
+        arc.setAttribute("stroke-linecap", "round");
+        var activeArc = document.createElementNS(ns, "path");
+        activeArc.setAttribute("d", "M 8 30 A 22 22 0 0 1 52 30");
+        activeArc.setAttribute("fill", "none");
+        activeArc.setAttribute("stroke", "#5EEAD4");
+        activeArc.setAttribute("stroke-width", "4");
+        activeArc.setAttribute("stroke-dasharray", "70");
+        activeArc.setAttribute("stroke-dashoffset", String(Math.max(10, Math.min(58, 35 - Math.round(d.angle / 2)))));
+        activeArc.setAttribute("stroke-linecap", "round");
+        var rad = ((d.angle - 90) * Math.PI) / 180;
+        var nx = 30 + Math.cos(rad) * 16;
+        var ny = 30 + Math.sin(rad) * 16;
+        var needle = document.createElementNS(ns, "line");
+        needle.setAttribute("x1", "30");
+        needle.setAttribute("y1", "30");
+        needle.setAttribute("x2", nx.toFixed(1));
+        needle.setAttribute("y2", ny.toFixed(1));
+        needle.setAttribute("stroke", "#FDE68A");
+        needle.setAttribute("stroke-width", "2.2");
+        needle.setAttribute("stroke-linecap", "round");
+        var hub = document.createElementNS(ns, "circle");
+        hub.setAttribute("cx", "30");
+        hub.setAttribute("cy", "30");
+        hub.setAttribute("r", "3");
+        hub.setAttribute("fill", "#F3F5F7");
+        svg.appendChild(arc);
+        svg.appendChild(activeArc);
+        svg.appendChild(needle);
+        svg.appendChild(hub);
+
+        var valEl = document.createElement("span");
+        valEl.className = "saltmere-dial-val";
+        valEl.textContent = d.val;
+        var lblEl = document.createElement("span");
+        lblEl.className = "saltmere-dial-lbl";
+        lblEl.textContent = isId ? d.lbl_id : d.lbl_en;
+        card.appendChild(svg);
+        card.appendChild(valEl);
+        card.appendChild(lblEl);
+        gauges.appendChild(card);
+      });
+    }
+  }
+
+  function applyIsoTransform() {
+    var stack = byId("iso3d-stack");
+    if (!stack) return;
+    stack.style.setProperty("--iso-spread", isoState.spread + "px");
+    stack.style.setProperty("--iso-yaw", isoState.yaw + "deg");
+    stack.style.setProperty("--iso-pitch", isoState.pitch + "deg");
+    if (byId("iso3d-spread-lbl")) byId("iso3d-spread-lbl").textContent = isoState.spread + " px";
+    if (byId("iso3d-yaw-lbl")) byId("iso3d-yaw-lbl").textContent = isoState.yaw + " deg";
+    if (byId("iso3d-pitch-lbl")) byId("iso3d-pitch-lbl").textContent = isoState.pitch + " deg";
+  }
+
+  function initExploded3D() {
+    var stackPanel = byId("studio-3d-stack-panel");
+    var galPanel = byId("studio-3d-gallery-panel");
+    var btnGal = byId("studio-mode-gallery");
+    var btnStack = byId("studio-mode-stack");
+
+    if (btnGal && btnStack && galPanel && stackPanel) {
+      btnGal.addEventListener("click", function () {
+        studioMode = "gallery";
+        galPanel.hidden = false;
+        stackPanel.hidden = true;
+        btnGal.classList.add("is-active");
+        btnGal.setAttribute("aria-selected", "true");
+        btnStack.classList.remove("is-active");
+        btnStack.setAttribute("aria-selected", "false");
+      });
+      btnStack.addEventListener("click", function () {
+        studioMode = "stack";
+        galPanel.hidden = true;
+        stackPanel.hidden = false;
+        btnStack.classList.add("is-active");
+        btnStack.setAttribute("aria-selected", "true");
+        btnGal.classList.remove("is-active");
+        btnGal.setAttribute("aria-selected", "false");
+        applyIsoTransform();
+        renderIso3DInspector();
+      });
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll(".iso3d-layer")).forEach(function (layerEl, idx) {
+      layerEl.addEventListener("click", function () {
+        activeIsoIdx = idx;
+        renderIso3DInspector();
+      });
+    });
+
+    var slSpread = byId("iso3d-spread");
+    var slYaw = byId("iso3d-yaw");
+    var slPitch = byId("iso3d-pitch");
+    var btnReset = byId("iso3d-reset");
+
+    if (slSpread) slSpread.addEventListener("input", function () { isoState.spread = Number(slSpread.value); applyIsoTransform(); });
+    if (slYaw) slYaw.addEventListener("input", function () { isoState.yaw = Number(slYaw.value); applyIsoTransform(); });
+    if (slPitch) slPitch.addEventListener("input", function () { isoState.pitch = Number(slPitch.value); applyIsoTransform(); });
+    if (btnReset) {
+      btnReset.addEventListener("click", function () {
+        isoState = { spread: 62, yaw: -22, pitch: 58 };
+        if (slSpread) slSpread.value = "62";
+        if (slYaw) slYaw.value = "-22";
+        if (slPitch) slPitch.value = "58";
+        applyIsoTransform();
+      });
+    }
+
+    var vp = byId("iso3d-viewport");
+    if (vp) {
+      var dragging = false;
+      var lastX = 0;
+      var lastY = 0;
+      vp.addEventListener("pointerdown", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest(".iso3d-layer")) return;
+        dragging = true;
+        lastX = ev.clientX;
+        lastY = ev.clientY;
+      });
+      window.addEventListener("pointermove", function (ev) {
+        if (!dragging) return;
+        isoState.yaw = Math.max(-75, Math.min(25, isoState.yaw + (ev.clientX - lastX) * 0.35));
+        isoState.pitch = Math.max(28, Math.min(72, isoState.pitch - (ev.clientY - lastY) * 0.25));
+        lastX = ev.clientX;
+        lastY = ev.clientY;
+        if (slYaw) slYaw.value = String(Math.round(isoState.yaw));
+        if (slPitch) slPitch.value = String(Math.round(isoState.pitch));
+        applyIsoTransform();
+      });
+      window.addEventListener("pointerup", function () { dragging = false; });
+    }
+
+    applyIsoTransform();
+    renderIso3DInspector();
+  }
+
+  /* 4. Vitora Click-to-Zoom Studio Lightbox */
+  function renderLightbox() {
+    var root = (document.body && document.body.getAttribute("data-root")) || "";
+    var item = MOCKUP_CATALOG[lightboxIdx] || MOCKUP_CATALOG[0];
+    var isId = lang() === "id";
+    if (byId("mockup-lb-img")) {
+      byId("mockup-lb-img").src = root + item.img;
+      byId("mockup-lb-img").alt = isId ? item.title_id : item.title_en;
+    }
+    if (byId("mockup-lb-title")) byId("mockup-lb-title").textContent = isId ? item.title_id : item.title_en;
+    if (byId("mockup-lb-spec")) byId("mockup-lb-spec").textContent = isId ? item.spec_id : item.spec_en;
+    if (byId("mockup-lb-count")) byId("mockup-lb-count").textContent = (lightboxIdx + 1) + " / " + MOCKUP_CATALOG.length;
+    if (byId("mockup-lb-cta")) {
+      byId("mockup-lb-cta").href = root + item.href;
+      byId("mockup-lb-cta").textContent = isId ? item.cta_id : item.cta_en;
+    }
+  }
+
+  function initLightbox() {
+    var dlg = byId("mockup-lightbox");
+    if (!dlg) return;
+
+    Array.prototype.slice.call(document.querySelectorAll("[data-open-lightbox]")).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-open-lightbox");
+        var found = MOCKUP_CATALOG.findIndex(function (m) { return m.id === key; });
+        lightboxIdx = found >= 0 ? found : 0;
+        renderLightbox();
+        if (typeof dlg.showModal === "function") dlg.showModal();
+        else dlg.setAttribute("open", "open");
+      });
+    });
+
+    if (byId("mockup-lb-prev")) {
+      byId("mockup-lb-prev").addEventListener("click", function () {
+        lightboxIdx = (lightboxIdx - 1 + MOCKUP_CATALOG.length) % MOCKUP_CATALOG.length;
+        renderLightbox();
+      });
+    }
+    if (byId("mockup-lb-next")) {
+      byId("mockup-lb-next").addEventListener("click", function () {
+        lightboxIdx = (lightboxIdx + 1) % MOCKUP_CATALOG.length;
+        renderLightbox();
+      });
+    }
+    if (byId("mockup-lb-close")) {
+      byId("mockup-lb-close").addEventListener("click", function () {
+        if (typeof dlg.close === "function") dlg.close();
+        else dlg.removeAttribute("open");
+      });
+    }
+    dlg.addEventListener("click", function (ev) {
+      if (ev.target === dlg) {
+        if (typeof dlg.close === "function") dlg.close();
+        else dlg.removeAttribute("open");
+      }
+    });
+  }
+
+  /* 5. /twin/ Interactive 3D Isometric Camera Tilt & Studio Diorama Switcher */
+  function initTwin3DControls() {
+    var slTilt = byId("twin-3d-tilt");
+    var lblTilt = byId("twin-3d-tilt-lbl");
+    var viewports = Array.prototype.slice.call(document.querySelectorAll(".twin-3d-viewport"));
+    var btnDiorama = byId("twin-view-3d-mockup");
+    var dioramaCard = byId("twin-studio-diorama-box");
+
+    if (slTilt) {
+      var updateTilt = function () {
+        var val = slTilt.value + "deg";
+        viewports.forEach(function (vp) { vp.style.setProperty("--twin-tilt", val); });
+        if (lblTilt) lblTilt.textContent = slTilt.value + " deg";
+      };
+      slTilt.addEventListener("input", updateTilt);
+      updateTilt();
+    }
+    if (btnDiorama && dioramaCard) {
+      btnDiorama.addEventListener("click", function () {
+        var show = dioramaCard.hidden;
+        dioramaCard.hidden = !show;
+        btnDiorama.setAttribute("aria-pressed", show ? "true" : "false");
+        btnDiorama.classList.toggle("is-active", show);
+      });
+    }
+  }
+
+  function sync3DStudioLanguage() {
+    renderIso3DInspector();
+    var dlg = byId("mockup-lightbox");
+    if (dlg && dlg.open) renderLightbox();
+    var scanHud = byId("scan-hud-readout");
+    if (scanHud && scanHud.textContent.indexOf("deg") === -1 && scanHud.textContent.indexOf("%") === -1) {
+      scanHud.textContent = lang() === "id"
+        ? "Retikel Siaga · Gerakkan kursor ke pelat 3D"
+        : "Reticle Ready · Move pointer over 3D plates";
+    }
+  }
+
+  window.addEventListener("obp:langchange", sync3DStudioLanguage);
+
+  initFolvraAndTilt();
+  initExuviaScan();
+  initExploded3D();
+  initLightbox();
+  initTwin3DControls();
+})();
