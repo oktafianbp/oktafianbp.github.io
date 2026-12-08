@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../styles/v9_atelier.css?v=13.0.0">
   <link rel="stylesheet" href="../styles/v13_apps.css?v=14.0.0">
   <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=14.0.0">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=15.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ISA-101 SCADA Control Room & 7-State Alarm Matrix | Oktafian Bayu Prakosa, S.T.", "description": "Interactive IEC 60617 20 kV + 15 kW Motor Protection Control Room with Select-Before-Operate and Sparkplug B quality.", "url": "https://oktafianbp.github.io/scada/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ISA-101 SCADA Control Room & 7-State Alarm Matrix", "item": "https://oktafianbp.github.io/scada/"}]}]}</script>
 
@@ -59,9 +60,10 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 14.0 · INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 15.0 · 3D INDUSTRIAL OS</span>
       </div>
       <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
         <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
         <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
         <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" title="Open Live HR Interview Scorecard">SCORECARD</button>
@@ -263,6 +265,22 @@
           <button type="button" class="app-btn-dark app-btn-warn" data-chaos="sag">Inject Grid Sag (332 V)</button>
           <button type="button" class="app-btn-dark app-btn-danger" data-chaos="ndeath">Simulate Sparkplug NDEATH</button>
         </div>
+
+        <div class="webgl-stage-shell" role="region" aria-label="Live 3D Switchgear and Busbar Thermal Bay">
+          <div class="webgl-stage-head">
+            <div class="webgl-stage-title-group">
+              <span class="webgl-pill">3D SWITCHGEAR BAY · PMT-201 / LBS-202 / KM1 MOTOR FEEDER</span>
+              <p class="webgl-stage-sub">Synchronizes live with Select-Before-Operate switching and ISA-18.2 alarm states.</p>
+            </div>
+            <div class="webgl-stage-actions">
+              <button type="button" class="webgl-ctrl-btn" data-3d-scan="scada-3d-canvas">Scan Pulse</button>
+              <button type="button" class="webgl-ctrl-btn" data-3d-reset="scada-3d-canvas">Reset 3D</button>
+            </div>
+          </div>
+          <div class="webgl-stage-viewport is-compact">
+            <canvas id="scada-3d-canvas" class="webgl-3d-canvas" data-3d-scene="scada-switchgear-3d" aria-hidden="true"></canvas>
+          </div>
+        </div>
       </div>
 
       <div id="scada-view-l1-kpi" data-scada-panel hidden>
@@ -384,7 +402,7 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 14.0 · Oktafian Industrial OS</span>
+        <span>REV 15.0 · Oktafian 3D Industrial OS</span>
         <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
@@ -679,6 +697,8 @@
   <script src="../scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="../scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=15.0.0" defer></script>
+  <script src="../scripts/v15_scenes.js?v=15.0.0" defer></script>
   
 <script src="../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../scripts/app_scada.js?v=13.0.0" defer></script>

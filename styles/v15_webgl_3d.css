@@ -1,0 +1,245 @@
+/* Oktafian Bayu Prakosa v15.0 - Procedural WebGL + GLSL 3D Stages Across All 20 MPA Pages */
+
+.hero-3d-wrap {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  max-height: 230px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0B0F14;
+  border: 1px solid #24303D;
+}
+
+.hero-3d-wrap .hero-schematic-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 220ms ease;
+}
+
+.hero-3d-wrap.is-3d-live .hero-schematic-img {
+  opacity: 0.14;
+}
+
+.webgl-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.webgl-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: grab;
+  transition: opacity 220ms ease;
+}
+
+.webgl-hero-overlay:active {
+  cursor: grabbing;
+}
+
+.hero-3d-wrap.is-2d-fallback .webgl-hero-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-3d-toolbar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.webgl-stage-shell {
+  margin-block: 14px;
+  border-radius: 12px;
+  background: #0B0F14;
+  border: 1px solid #24303D;
+  color: #F3F5F7;
+  overflow: hidden;
+}
+
+.webgl-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  background: #0E151D;
+  border-bottom: 1px solid #24303D;
+}
+
+.webgl-stage-title-group {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.webgl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #5EEAD4;
+  text-transform: uppercase;
+}
+
+.webgl-stage-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #A6B1BC;
+  line-height: 1.4;
+}
+
+.webgl-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.webgl-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #141B23;
+  color: #F3F5F7;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.webgl-ctrl-btn:hover,
+.webgl-ctrl-btn:focus-visible {
+  border-color: #5EEAD4;
+  background: #132622;
+  color: #F3F5F7;
+  outline: 2px solid #5EEAD4;
+  outline-offset: 1px;
+}
+
+.webgl-ctrl-btn.is-active {
+  border-color: #5EEAD4;
+  background: #132622;
+  color: #5EEAD4;
+}
+
+.webgl-stage-viewport {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background: radial-gradient(circle at 50% 42%, #13202D 0%, #090D12 75%);
+  cursor: grab;
+  overflow: hidden;
+}
+
+.webgl-stage-viewport:active {
+  cursor: grabbing;
+}
+
+.webgl-stage-viewport.is-tall {
+  height: 310px;
+}
+
+.webgl-stage-viewport.is-compact {
+  height: 205px;
+}
+
+.webgl-hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 8px 14px;
+  background: #0E151D;
+  border-top: 1px solid #24303D;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #A6B1BC;
+}
+
+.webgl-hud-status {
+  color: #F3F5F7;
+}
+
+.webgl-inline-card {
+  margin-top: 12px;
+  border-radius: 10px;
+  background: #0B0F14;
+  border: 1px solid #24303D;
+  overflow: hidden;
+  color: #F3F5F7;
+}
+
+.iso3d-gl-backdrop {
+  position: relative;
+  width: 100%;
+  height: 132px;
+  border-radius: 8px;
+  border: 1px solid #24303D;
+  background: #090D12;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.engine-eco-hidden {
+  display: none;
+}
+
+html[data-3d-mode="eco"] .webgl-hero-overlay {
+  display: none;
+}
+
+html[data-3d-mode="eco"] .hero-3d-wrap .hero-schematic-img {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .webgl-stage-viewport {
+    height: 220px;
+  }
+  .webgl-stage-viewport.is-tall {
+    height: 250px;
+  }
+  .webgl-stage-viewport.is-compact {
+    height: 185px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webgl-ctrl-btn,
+  .webgl-hero-overlay,
+  .hero-3d-wrap .hero-schematic-img {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .webgl-stage-shell,
+  .webgl-inline-card,
+  .webgl-ctrl-btn {
+    border: 1px solid CanvasText;
+  }
+}

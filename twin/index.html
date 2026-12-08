@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../styles/v9_atelier.css?v=13.0.0">
   <link rel="stylesheet" href="../styles/v13_apps.css?v=14.0.0">
   <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=14.0.0">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=15.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "2.5D Isometric Vector Digital Twins | Oktafian Bayu Prakosa, S.T.", "description": "Multi-scene vector twins for PT PLN 20 kV PDKB, JUPAMU 600 Wp Solar PV, and UII Thesis Gaussian Naive Bayes classifier.", "url": "https://oktafianbp.github.io/twin/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "2.5D Isometric Vector Digital Twins", "item": "https://oktafianbp.github.io/twin/"}]}]}</script>
 
@@ -59,9 +60,10 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 14.0 · INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 15.0 · 3D INDUSTRIAL OS</span>
       </div>
       <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
         <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
         <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
         <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" title="Open Live HR Interview Scorecard">SCORECARD</button>
@@ -184,7 +186,27 @@
       </div>
     </div>
 
-    <div id="twin-scene-pdkb" data-twin-panel>
+    <section id="twin-webgl-shell" class="webgl-stage-shell" role="region" aria-label="Real-time WebGL 3D Digital Twin Stage">
+    <div class="webgl-stage-head">
+      <div class="webgl-stage-title-group">
+        <span class="webgl-pill">LIVE 3D WEBGL DIGITAL TWIN · SYNCHRONIZED WITH PHYSICS SLIDERS</span>
+        <p class="webgl-stage-sub">Drag to orbit in 3D space. Switches dynamically between 20 kV Grid + 600 Wp Solar PV, 15 kW Induction Motor, and S7-1200 Conveyor.</p>
+      </div>
+      <div class="webgl-stage-actions">
+        <button type="button" class="webgl-ctrl-btn" data-3d-scan="twin-3d-canvas">Scan Pulse</button>
+        <button type="button" class="webgl-ctrl-btn" data-3d-reset="twin-3d-canvas">Reset 3D</button>
+      </div>
+    </div>
+    <div class="webgl-stage-viewport">
+      <canvas id="twin-3d-canvas" class="webgl-3d-canvas" data-3d-scene="twin-grid-solar-3d" aria-hidden="true"></canvas>
+    </div>
+    <div class="webgl-hud-bar">
+      <span>Engine: Procedural PBR + Exuvia Survey Shader</span>
+      <span class="webgl-hud-status">Interactive Orbit Active</span>
+    </div>
+  </section>
+
+  <div id="twin-scene-pdkb" data-twin-panel>
       <div class="twin-3d-viewport">
       <div class="scada-sld-stage" style="margin-bottom:12px;">
         <svg viewBox="0 0 720 230" role="img" aria-label="2.5D Isometric 20 kV PDKB Live-Line Corridor Twin">
@@ -317,7 +339,7 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 14.0 · Oktafian Industrial OS</span>
+        <span>REV 15.0 · Oktafian 3D Industrial OS</span>
         <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
@@ -612,6 +634,8 @@
   <script src="../scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="../scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=15.0.0" defer></script>
+  <script src="../scripts/v15_scenes.js?v=15.0.0" defer></script>
   
 <script src="../scripts/app_twin.js?v=13.0.0" defer></script>
 

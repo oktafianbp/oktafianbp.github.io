@@ -1,5 +1,5 @@
-/* Service worker v14.0.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
-const CACHE_NAME = "obp-workspace-v14-0-1";
+/* Service worker v15.0.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
+const CACHE_NAME = "obp-workspace-v15-0-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,7 @@ const CORE_ASSETS = [
   "./styles/v9_atelier.css?v=13.0.0",
   "./styles/v13_apps.css?v=14.0.0",
   "./styles/v14_3d_studio.css?v=14.0.0",
+  "./styles/v15_webgl_3d.css?v=15.0.0",
   "./scripts/theme-boot.js?v=13.0.0",
   "./scripts/vendor/fuse.basic.min.js",
   "./scripts/vendor/metric-roll.js",
@@ -22,6 +23,8 @@ const CORE_ASSETS = [
   "./scripts/v12_copilot.js?v=14.0.0",
   "./scripts/v13_os.js?v=14.0.0",
   "./scripts/v14_3d_studio.js?v=14.0.0",
+  "./scripts/v15_webgl_core.js?v=15.0.0",
+  "./scripts/v15_scenes.js?v=15.0.0",
   "./scripts/lab_workbench.js?v=13.0.0",
   "./data/tokens.json",
   "./data/adrs.json",

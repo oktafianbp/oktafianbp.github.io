@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../styles/v9_atelier.css?v=13.0.0">
   <link rel="stylesheet" href="../styles/v13_apps.css?v=14.0.0">
   <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=14.0.0">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=15.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "W3C DTCG Tokens, APCA Contrast & CycloneDX SBOM Foundry | Oktafian Bayu Prakosa, S.T.", "description": "Perceptual OKLCH design tokens, WCAG 2.2 AA & APCA Lc calculator, IEC 60617 vector SVG copier, and searchable 178-component SBOM.", "url": "https://oktafianbp.github.io/design-system/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "W3C DTCG Tokens, APCA Contrast & CycloneDX SBOM Foundry", "item": "https://oktafianbp.github.io/design-system/"}]}]}</script>
 
@@ -59,9 +60,10 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 14.0 · INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 15.0 · 3D INDUSTRIAL OS</span>
       </div>
       <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
         <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
         <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
         <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" title="Open Live HR Interview Scorecard">SCORECARD</button>
@@ -186,6 +188,21 @@
         <button type="button" class="app-btn-dark" data-ds-mode="dark">Dark Tokens</button>
       </div>
     </div>
+    <div class="webgl-stage-shell" style="margin-bottom:14px;" role="region" aria-label="Interactive 3D Perceptual OKLCH Token Cylinder">
+      <div class="webgl-stage-head">
+        <div class="webgl-stage-title-group">
+          <span class="webgl-pill">3D OKLCH COLOR SPACE EXPLORER · LIGHTNESS (Y) x CHROMA (R) x HUE (THETA)</span>
+          <p class="webgl-stage-sub">Drag to inspect perceptual W3C DTCG token coordinates across Light and Dark modes.</p>
+        </div>
+        <div class="webgl-stage-actions">
+          <button type="button" class="webgl-ctrl-btn" data-3d-scan="ds-3d-canvas">Scan Pulse</button>
+          <button type="button" class="webgl-ctrl-btn" data-3d-reset="ds-3d-canvas">Reset 3D</button>
+        </div>
+      </div>
+      <div class="webgl-stage-viewport is-compact">
+        <canvas id="ds-3d-canvas" class="webgl-3d-canvas" data-3d-scene="design-oklch-3d" aria-hidden="true"></canvas>
+      </div>
+    </div>
     <div id="ds-swatch-grid" class="ds-swatch-grid"></div>
   </section>
 
@@ -260,7 +277,7 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 14.0 · Oktafian Industrial OS</span>
+        <span>REV 15.0 · Oktafian 3D Industrial OS</span>
         <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
@@ -555,6 +572,8 @@
   <script src="../scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="../scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=15.0.0" defer></script>
+  <script src="../scripts/v15_scenes.js?v=15.0.0" defer></script>
   
 <script src="../scripts/app_design_system.js?v=13.0.0" defer></script>
 

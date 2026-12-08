@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../../styles/v9_atelier.css?v=13.0.0">
   <link rel="stylesheet" href="../../styles/v13_apps.css?v=14.0.0">
   <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=14.0.0">
+  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=15.0.0">
   
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareSourceCode", "name": "6-Division Enterprise Cost Governance API [DUMMY EXAMPLE]", "description": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.", "url": "https://oktafianbp.github.io/projects/enterprise-cost-governance/", "codeRepository": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance", "programmingLanguage": ["Laravel 11 / PHP 8.3", "MySQL 8.0", "OWASP Top 10", "SHA-256 Chain"], "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://oktafianbp.github.io/#work"}, {"@type": "ListItem", "position": 3, "name": "6-Division Enterprise Cost Governance API [DUMMY EXAMPLE]", "item": "https://oktafianbp.github.io/projects/enterprise-cost-governance/"}]}]}</script>
@@ -60,9 +61,10 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 14.0 · INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 15.0 · 3D INDUSTRIAL OS</span>
       </div>
       <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
         <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
         <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
         <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" title="Open Live HR Interview Scorecard">SCORECARD</button>
@@ -178,6 +180,21 @@
   
   <section class="case-section">
     <h2>2. Commissioned Hardware, 3D Studio Mockup &amp; Field Evidence</h2>
+    <div id="project-3d-shell" class="webgl-stage-shell" role="region" aria-label="Scroll-Scrubbed 3D System Cutaway">
+      <div class="webgl-stage-head">
+        <div class="webgl-stage-title-group">
+          <span class="webgl-pill">SCROLL-SCRUBBED 3D ARCHITECTURE CUTAWAY · 03</span>
+          <p class="webgl-stage-sub">Drag to orbit in 3D or scroll down to separate mechanical and cryptographic system layers live.</p>
+        </div>
+        <div class="webgl-stage-actions">
+          <button type="button" class="webgl-ctrl-btn" data-3d-scan="project-3d-canvas">Scan Pulse</button>
+          <button type="button" class="webgl-ctrl-btn" data-3d-reset="project-3d-canvas">Reset 3D</button>
+        </div>
+      </div>
+      <div class="webgl-stage-viewport is-compact">
+        <canvas id="project-3d-canvas" class="webgl-3d-canvas" data-3d-scene="project-cutaway-3d" data-3d-param="enterprise-cost-governance" aria-hidden="true"></canvas>
+      </div>
+    </div>
     
     <figure class="project-3d-plate tilt-3d-card" data-no-i18n-card>
       <div class="chamfer-frame studio-3d-media">
@@ -366,7 +383,7 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 14.0 · Oktafian Industrial OS</span>
+        <span>REV 15.0 · Oktafian 3D Industrial OS</span>
         <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
@@ -661,6 +678,8 @@
   <script src="../../scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="../../scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="../../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
+  <script src="../../scripts/v15_webgl_core.js?v=15.0.0" defer></script>
+  <script src="../../scripts/v15_scenes.js?v=15.0.0" defer></script>
   
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
 <script src="../../scripts/simulators.js?v=13.0.0" defer></script>

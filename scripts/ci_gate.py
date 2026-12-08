@@ -7,7 +7,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CSS_PATHS = [ROOT / "styles" / "monograph.css", ROOT / "styles" / "v9_atelier.css", ROOT / "styles" / "v13_apps.css", ROOT / "styles" / "v14_3d_studio.css"]
+CSS_PATHS = [ROOT / "styles" / "monograph.css", ROOT / "styles" / "v9_atelier.css", ROOT / "styles" / "v13_apps.css", ROOT / "styles" / "v14_3d_studio.css", ROOT / "styles" / "v15_webgl_3d.css"]
 TOKENS_CSS_PATH = ROOT / "styles" / "tokens.css"
 TOKENS_JSON_PATH = ROOT / "data" / "tokens.json"
 SNAP_PATH = ROOT / "data" / "repos_snapshot.json"
@@ -96,6 +96,7 @@ REQUIRED_ROOT_FILES = [
     "styles/v9_atelier.css",
     "styles/v13_apps.css",
     "styles/v14_3d_studio.css",
+    "styles/v15_webgl_3d.css",
     "scripts/theme-boot.js",
     "scripts/main.js",
     "scripts/v9_kinetic.js",
@@ -103,6 +104,8 @@ REQUIRED_ROOT_FILES = [
     "scripts/v12_copilot.js",
     "scripts/v13_os.js",
     "scripts/v14_3d_studio.js",
+    "scripts/v15_webgl_core.js",
+    "scripts/v15_scenes.js",
     "scripts/app_scada.js",
     "scripts/app_plc_studio.js",
     "scripts/app_twin.js",

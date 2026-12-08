@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="../styles/v9_atelier.css?v=13.0.0">
   <link rel="stylesheet" href="../styles/v13_apps.css?v=14.0.0">
   <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=14.0.0">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=15.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Verified Engineering Simulation Reports (9 Public Labs + 2 WASM)", "url": "https://oktafianbp.github.io/labs/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T."}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}]}]}</script>
 
@@ -59,9 +60,10 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 14.0 · INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 15.0 · 3D INDUSTRIAL OS</span>
       </div>
       <div class="status-telemetry-right">
+        <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
         <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
         <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
         <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" title="Open Live HR Interview Scorecard">SCORECARD</button>
@@ -152,6 +154,22 @@
     <h1>Verified Engineering Simulation Reports (9 Public Labs)</h1>
     <p class="hero-lead">Every engineering repository now pairs with a deterministically executed Python notebook (pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, HC-SR04 / UART verification, APCA Contrast) published with Tier-1 instant parameter sweep sliders, provenance SHA-256 stamps, zero login wall, plus 2 opt-in live browser Pyodide WASM notebooks (Labs 02 &amp; 06).</p>
   </header>
+
+  <div class="webgl-stage-shell" role="region" aria-label="Interactive 3D Lab Suite Constellation">
+    <div class="webgl-stage-head">
+      <div class="webgl-stage-title-group">
+        <span class="webgl-pill">3D SIMULATION SUITE · 9 COLAB PRO LABS + 2 PYODIDE WASM</span>
+        <p class="webgl-stage-sub">Track A Power &amp; PLC nodes (Amber) and Track B Edge AI &amp; AppSec nodes (Cobalt) orbiting the verification hub.</p>
+      </div>
+      <div class="webgl-stage-actions">
+        <button type="button" class="webgl-ctrl-btn" data-3d-scan="labs-hub-3d-canvas">Scan Pulse</button>
+        <button type="button" class="webgl-ctrl-btn" data-3d-reset="labs-hub-3d-canvas">Reset 3D</button>
+      </div>
+    </div>
+    <div class="webgl-stage-viewport is-compact">
+      <canvas id="labs-hub-3d-canvas" class="webgl-3d-canvas" data-3d-scene="labs-hub-3d" aria-hidden="true"></canvas>
+    </div>
+  </div>
 
   <div class="labs-index-list">
     
@@ -461,7 +479,7 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 14.0 · Oktafian Industrial OS</span>
+        <span>REV 15.0 · Oktafian 3D Industrial OS</span>
         <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
@@ -756,6 +774,8 @@
   <script src="../scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="../scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=15.0.0" defer></script>
+  <script src="../scripts/v15_scenes.js?v=15.0.0" defer></script>
   
 </body>
 </html>
