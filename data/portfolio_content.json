@@ -82,7 +82,7 @@
       "code": "L0 · FIELD",
       "title": "Physical Process & Grid",
       "desc": "20 kV PMT/LBS/DS switchgear, 300/5 A CTs, 3-wire PT100 RTD, TCS3200 optical & 100 Wp LiFePO4 solar poles.",
-      "jump": "projects/pln-20kv-pdkb-solar/"
+      "jump": "projects/pln-20kv-pdkb/"
     },
     {
       "key": "l1",
@@ -196,101 +196,144 @@
           "alt": "Colab verification chart comparing 300/5 A and 50/5 A CT curves"
         }
       ],
-      "next_slug": "pln-20kv-pdkb-solar",
-      "mockup_3d": {
-        "src": "assets/media/mockup_3d_motor_cabinet.webp",
-        "lb_id": "motor",
-        "tag": "3D CONCEPT MOCKUP // IEC 60947 PANEL CUTAWAY",
-        "caption": "3D studio cutaway concept illustrating DIN-rail 300/5 A CTs, Fuji SC-N2 AC-3 contactor, and dual-core MCU isolation."
-      }
+      "next_slug": "pln-20kv-pdkb"
     },
     {
-      "id": "pln-20kv-pdkb-solar",
+      "id": "pln-20kv-pdkb",
       "num": "02",
       "fig_code": "FIG. 02 / IEEE 1366",
       "cats": "power",
-      "badge": "UTILITY POWER & RENEWABLE MICROGRIDS",
-      "title": "PT PLN 20 kV PDKB Reliability & 600 Wp Solar PV",
-      "org": "PT PLN (Persero) UP3 Surakarta & KKN Gunung Kidul · 2024 - 2026",
-      "summary": "Cut feeder SAIDI >55% and SAIFI 68% across 347 live-line 20 kV maintenance operations serving 908,834 customers (18,143.2 kWh preserved), alongside commissioning 6 off-grid 100 Wp LiFePO4 solar poles reducing unit CAPEX by 87.6%.",
+      "badge": "KERJA PRAKTIK · PT PLN ULP KARTASURA",
+      "title": "PT PLN 20 kV Distribution Operations & PDKB Live-Line Reliability",
+      "org": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Kerja Praktik) · Oct - Nov 2024",
+      "summary": "Industrial internship (Kerja Praktik) at PT PLN ULP Kartasura: supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs serving 908,834 customers (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).",
       "metrics": [
         "18,143.2 kWh Saved",
         "Rp 20.57M Protected",
-        "87.6% Solar CAPEX Cut"
+        ">55% SAIDI / 68% SAIFI Cut"
       ],
       "stack": [
         "IEEE 1366",
         "20 kV Switchgear",
-        "pvlib / pandapower",
-        "LiFePO4 PV"
+        "PUIL 2020",
+        "pandapower"
       ],
-      "cover_img": "assets/media/solar_pole.webp",
-      "cover_w": 559,
-      "cover_h": 746,
-      "cover_alt": "Commissioned 100 Wp LiFePO4 off-grid solar street light pole in Gunung Kidul",
+      "cover_img": "assets/diagrams/saidi_comparison_2024.svg",
+      "cover_w": 820,
+      "cover_h": 230,
+      "cover_alt": "PT PLN UP3 Surakarta 2024 monthly SAIDI comparison with vs without PDKB live-line maintenance",
       "lab_slug": "01-pln-20kv-pdkb-solar-lcoe",
       "sim_id": "sim-power-pdkb",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
-      "context": "Medium-voltage 20 kV feeder maintenance forces planned blackouts unless executed via Live-Line Maintenance (PDKB), while extending 220 VAC overhead lines into low-load rural public spaces carries high pole and cabling cost.",
+      "context": "Medium-voltage 20 kV feeder maintenance normally forces planned customer blackouts unless performed via Live-Line Maintenance (PDKB). During my Kerja Praktik at PT PLN (Persero) ULP Kartasura, UP3 Surakarta (Oct - Nov 2024), I supported field distribution operations and audited six months of signed PDKB maintenance records.",
       "constraints": [
-        "Strict K3 electrical safety around energized 20 kV transformers, PMT breakers, LBS, DS, and protection relays during PEPARNAS XVII national event standby.",
-        "Quantify customer-hour reliability gain rigorously under IEEE 1366 SAIDI/SAIFI definitions across 6 operational months.",
-        "Deliver autonomous rural street lighting sized for multi-day overcast weather windows."
+        "Strict K3 electrical safety compliance around energized 20 kV transformers, PMT circuit breakers, LBS, DS, and protection relays during PEPARNAS XVII national event standby.",
+        "Quantify customer-weighted reliability improvements rigorously under IEEE 1366 SAIDI and SAIFI definitions across 347 signed PDKB work orders.",
+        "Calculate preserved three-phase active energy (kWh) and protected utility revenue across feeder load profiles serving 908,834 customers."
       ],
-      "decision": "Verified customer-weighted SAIDI/SAIFI impacts across 347 signed PDKB jobs (E_safe = sqrt(3) x 20 kV x I x pf x t), and commissioned standalone 100 Wp + LiFePO4 solar poles instead of extending conventional feeder wiring.",
-      "what_broke": "Conventional lead-acid deep-cycle packs degrade rapidly under irregular rural solar recharge profiles. Adopting LiFePO4 packs with 20-36 hr reserve capacity reduced lifecycle replacement risk while holding total unit cost to Rp 253,000 vs Rp 2,036,000/pole for grid extension.",
+      "decision": "Verified customer-weighted SAIDI/SAIFI reductions across all 347 signed PDKB jobs using three-phase active energy accounting (E_safe = sqrt(3) x 20 kV x I x cos(phi) x t) and modeled feeder continuity in pandapower.",
+      "what_broke": "Unverified monthly averages can overstate reliability gains if feeder customer counts are unweighted. Weighting every PDKB work order against its actual affected customer count and feeder load isolated true IEEE 1366 SAIDI (>55% cut) and SAIFI (68% cut) improvements.",
       "outcomes": [
-        "Preserved 18,143.197 kWh and Rp 20,566,420.53 across 347 PDKB interventions (>55% SAIDI cut, 68% SAIFI cut).",
-        "Maintained zero safety incidents and zero unscheduled blackouts during PEPARNAS XVII utility standby.",
-        "Published peer-reviewed findings in JUPAMU (DOI: 10.66031/jupamu.v1i3.297) leading a 5-member multidisciplinary team."
+        "Preserved 18,143.197 kWh and Rp 20,566,420.53 in utility revenue across 347 signed PDKB live-line interventions.",
+        "Documented >55% SAIDI reduction and 68% SAIFI reduction across 908,834 customers in PT PLN UP3 Surakarta.",
+        "Maintained zero K3 safety incidents and zero unscheduled blackouts throughout PEPARNAS XVII 20 kV switchgear standby."
       ],
       "equation": "E_preserved = sqrt(3) x 20 kV x I_feeder x cos(phi) x t_duration | SAIDI_gain = sum(U_i x N_i) / N_total (>55% reduction)",
-      "code_lang": "Python (IEEE 1366 & 20 kV Feeder Reliability Calculator)",
-      "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 3)\n\n# Verified 6-month UP3 Surakarta baseline: 347 jobs -> 18,143.197 kWh | Rp 20,566,420.53\nsolar_capex_cut_pct = ((2_036_000 - 253_000) / 2_036_000) * 100.0  # 87.6%",
-      "gallery": [
-        {
-          "src": "assets/media/solar_pole.webp",
-          "w": 559,
-          "h": 746,
-          "caption": "Commissioned 100 Wp LiFePO4 off-grid pole in Padukuhan Munggur",
-          "alt": "Commissioned 600 W off-grid LiFePO4 solar street light pole with field team"
-        },
-        {
-          "src": "assets/media/solar_map.webp",
-          "w": 713,
-          "h": 477,
-          "caption": "Geospatial distribution of all 6 rural RTH lighting poles",
-          "alt": "Geospatial site map of 6 commissioned 600 W solar street light poles"
-        }
-      ],
+      "code_lang": "Python (IEEE 1366 & 20 kV PDKB Reliability Calculator)",
+      "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during 20 kV PDKB live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 3)\n\n# Verified 6-month PT PLN UP3 Surakarta / ULP Kartasura baseline:\n# 347 signed PDKB jobs -> 18,143.197 kWh preserved | Rp 20,566,420.53 protected",
+      "gallery": [],
       "diagrams": [
         {
           "src": "assets/diagrams/saidi_comparison_2024.svg",
           "w": 820,
           "h": 230,
-          "caption": "UP3 Surakarta 2024 Monthly SAIDI With vs Without PDKB",
+          "caption": "PT PLN UP3 Surakarta 2024 Monthly SAIDI With vs Without PDKB Live-Line Maintenance",
           "alt": "PT PLN UP3 Surakarta 2024 SAIDI monthly comparison chart"
         },
         {
           "src": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
           "w": 800,
           "h": 302,
-          "caption": "Colab Verification: Pandapower IEEE 1366 & pvlib Solar LCOE",
-          "alt": "Colab simulation plot of pandapower IEEE 1366 and pvlib LCOE"
+          "caption": "Colab Verification: Pandapower IEEE 1366 Reliability Simulation",
+          "alt": "Colab simulation plot of pandapower IEEE 1366 reliability analysis"
         }
       ],
-      "next_slug": "enterprise-cost-governance",
-      "mockup_3d": {
-        "src": "assets/media/mockup_3d_grid_solar_diorama.webp",
-        "lb_id": "grid",
-        "tag": "3D CONCEPT MOCKUP // 20 KV PDKB TO 600 WP SOLAR PV",
-        "caption": "3D architectural diorama linking live-line 20 kV switchgear reliability to off-grid LiFePO4 solar PV streetlighting."
-      }
+      "next_slug": "kkn-rth-cingkrang-solar"
+    },
+    {
+      "id": "kkn-rth-cingkrang-solar",
+      "num": "03",
+      "fig_code": "FIG. 03 / JUPAMU DOI",
+      "cats": "power",
+      "badge": "KKN UII ANGKATAN 70 · PEER-REVIEWED DOI",
+      "title": "KKN UII: 600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang)",
+      "org": "KKN Universitas Islam Indonesia (Angkatan 70) · RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul · Jan - Feb 2025",
+      "summary": "University community service engineering project (KKN UII Angkatan 70, independent of PT PLN internship): led a 5-member team from geospatial site mapping and BOM procurement to commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights at RTH Cingkrang, cutting unit CAPEX by 87.6% and published in JUPAMU Vol. 1 No. 3 (May 2026).",
+      "metrics": [
+        "6 x 100 Wp Solar Poles",
+        "87.6% Unit CAPEX Cut",
+        "JUPAMU DOI 10.66031"
+      ],
+      "stack": [
+        "600 Wp Solar PV",
+        "LiFePO4 BESS",
+        "LDR Dusk-to-Dawn",
+        "pvlib LCOE"
+      ],
+      "cover_img": "assets/media/solar_pole.webp",
+      "cover_w": 559,
+      "cover_h": 746,
+      "cover_alt": "Commissioned 100 Wp LiFePO4 off-grid solar street light pole at RTH Cingkrang, Desa Tepus, Gunung Kidul",
+      "lab_slug": "01-pln-20kv-pdkb-solar-lcoe",
+      "sim_id": "sim-power-pdkb",
+      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
+      "context": "Dark public areas across Ruang Terbuka Hijau (RTH) Cingkrang in Desa Wisata Tepus, Gunung Kidul restricted evening UMKM trade and community safety, while extending conventional 220 VAC overhead cables required Rp 2,036,000 per pole plus ongoing monthly utility bills.",
+      "constraints": [
+        "Map and cover three distinct public zones (stage, garden, and parking) at RTH Cingkrang with six standalone lighting points (Lampu 1 to 6).",
+        "Size solar PV (100 Wp/pole) and LiFePO4 battery storage for 11-12 hr nightly illumination and 20-36 hr overcast autonomy.",
+        "Deliver transparent BOM procurement, pre-installation discharge verification, and peer-reviewed engineering documentation within the Jan - Feb 2025 KKN deployment window."
+      ],
+      "decision": "Led a 5-member multidisciplinary KKN UII team to design, discharge-test, and commission six standalone 100 Wp + 128-LED + LiFePO4 solar poles with automatic LDR dusk-to-dawn switching instead of extending grid wiring.",
+      "what_broke": "Conventional lead-acid deep-cycle batteries degrade rapidly under irregular rural solar recharge profiles. Selecting LiFePO4 packs with 20-36 hr reserve capacity minimized replacement risk while holding total unit CAPEX to Rp 253,000 vs Rp 2,036,000 per pole for grid extension (87.6% savings).",
+      "outcomes": [
+        "Commissioned 6 off-grid 100 Wp (600 Wp total) solar street light poles covering stage, garden, and parking zones at RTH Cingkrang.",
+        "Achieved 87.6% capital cost savings per unit (Rp 253,000 vs Rp 2,036,000), 11-12 hr/night automatic LDR operation, and zero monthly electricity bills.",
+        "Published peer-reviewed paper in JUPAMU Vol. 1 No. 3 (May 2026), DOI: 10.66031/jupamu.v1i3.297."
+      ],
+      "equation": "CAPEX_savings = (Rp 2,036,000 - Rp 253,000) / Rp 2,036,000 = 87.6% | Total Array = 6 x 100 Wp = 600 Wp (20-36 hr LiFePO4 reserve)",
+      "code_lang": "Python (RTH Cingkrang 600 Wp Solar PV CAPEX & Autonomy Model)",
+      "code_snippet": "unit_grid_extension_idr = 2_036_000\nunit_solar_lifepo4_idr = 253_000\ncapex_savings_pct = ((unit_grid_extension_idr - unit_solar_lifepo4_idr) / unit_grid_extension_idr) * 100.0\n\n# RTH Cingkrang, Desa Wisata Tepus (KKN UII Angkatan 70, Jan - Feb 2025):\n# 6 poles x 100 Wp = 600 Wp | 11-12 hr/night LDR | 20-36 hr LiFePO4 reserve | 87.6% CAPEX cut",
+      "gallery": [
+        {
+          "src": "assets/media/solar_pole.webp",
+          "w": 559,
+          "h": 746,
+          "caption": "Commissioned 100 Wp LiFePO4 off-grid solar street light pole and KKN UII engineering team at RTH Cingkrang, Desa Tepus",
+          "alt": "Commissioned 100 Wp off-grid LiFePO4 solar street light pole with KKN UII team at RTH Cingkrang"
+        },
+        {
+          "src": "assets/media/solar_map.webp",
+          "w": 713,
+          "h": 477,
+          "caption": "Geospatial layout of all 6 commissioned poles (Lampu 1 - 6) covering stage, garden, and parking zones at RTH Cingkrang",
+          "alt": "Geospatial site map of 6 commissioned solar street light poles at RTH Cingkrang"
+        }
+      ],
+      "diagrams": [
+        {
+          "src": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
+          "w": 800,
+          "h": 302,
+          "caption": "Colab Verification: pvlib Solar PV Yield & LCOE CAPEX Benchmark",
+          "alt": "Colab simulation plot of pvlib solar PV yield and LCOE comparison"
+        }
+      ],
+      "next_slug": "enterprise-cost-governance"
     },
     {
       "id": "enterprise-cost-governance",
-      "num": "03",
-      "fig_code": "FIG. 03 / ISO 37001 SOD",
+      "num": "04",
+      "fig_code": "FIG. 04 / ISO 37001",
       "cats": "software",
       "badge": "ENTERPRISE BACKEND & TECH RISK [DUMMY EXAMPLE]",
       "title": "6-Division Enterprise Cost Governance API [DUMMY EXAMPLE]",
@@ -362,18 +405,12 @@
           "alt": "Colab simulation plot of 100k FX shock VaR and Incoterms waterfall"
         }
       ],
-      "next_slug": "s7-1200-plc-edge-iiot",
-      "mockup_3d": {
-        "src": "assets/media/mockup_3d_enterprise_devices.webp",
-        "lb_id": "enterprise",
-        "tag": "3D CONCEPT MOCKUP // 6-DIVISION COST & SHA-256 GOVERNANCE",
-        "caption": "Multi-device studio staging depicting clean-room ERP cost approvals, HTTP 304 ETag cuts, and SHA-256 audit chains."
-      }
+      "next_slug": "s7-1200-plc-edge-iiot"
     },
     {
       "id": "s7-1200-plc-edge-iiot",
-      "num": "04",
-      "fig_code": "FIG. 04 / IEC 61131-3",
+      "num": "05",
+      "fig_code": "FIG. 05 / IEC 61131-3",
       "cats": "power software",
       "badge": "PLC AUTOMATION & EDGE IIOT SUITE",
       "title": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
@@ -501,13 +538,7 @@
           "alt": "Dual-controller Arduino Uno and ESP8266 UART parking architecture"
         }
       ],
-      "next_slug": "motor-scada",
-      "mockup_3d": {
-        "src": "assets/media/mockup_3d_plc_conveyor.webp",
-        "lb_id": "plc",
-        "tag": "3D CONCEPT MOCKUP // SIEMENS S7-1200 & BOTTLING CONVEYOR",
-        "caption": "Isometric 3D diorama depicting DIN-rail S7-1200 controller, conveyor dwell sequence, dosing solenoid, and thermal vessel."
-      }
+      "next_slug": "motor-scada"
     }
   ],
   "all_projects": [
@@ -557,9 +588,9 @@
       "num": "03",
       "year": "2024",
       "cat": "power",
-      "badge": "PT PLN UP3 SURAKARTA · 20 kV GRID",
+      "badge": "KERJA PRAKTIK · PT PLN ULP KARTASURA",
       "title": "PT PLN 20 kV Distribution Operations & PDKB Live-Line Study",
-      "org": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura · Oct - Nov 2024",
+      "org": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Kerja Praktik) · Oct - Nov 2024",
       "summary": "Executed K3-supervised live 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII zero-outage standby and quantified 347 signed PDKB live-line jobs across 908,834 customers under IEEE 1366.",
       "metrics": "18,143.197 kWh & Rp 20.57M saved · >55% SAIDI & 68% SAIFI cut · 0 K3 incidents",
       "stack": [
@@ -568,7 +599,7 @@
         "PUIL 2020",
         "pandapower"
       ],
-      "primary_url": "projects/pln-20kv-pdkb-solar/",
+      "primary_url": "projects/pln-20kv-pdkb/",
       "primary_label": "Case Study",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "lab_label": "Grid Lab 01",
@@ -576,12 +607,12 @@
     },
     {
       "num": "04",
-      "year": "2025 - 2026",
+      "year": "2025",
       "cat": "power",
-      "badge": "PEER-REVIEWED DOI · SOLAR PV LEAD",
+      "badge": "KKN UII ANGKATAN 70 · RTH CINGKRANG",
       "title": "600 Wp Off-Grid LiFePO4 Solar PV & IoT Street Lighting",
-      "org": "Project Leader (5-Member Team) · Gunung Kidul · JUPAMU Vol. 1 No. 3",
-      "summary": "Directed procurement, site sizing, and commissioning of six 100 Wp off-grid LiFePO4 solar street light poles (20-36 hr reserve, automatic LDR 11-12 hr/night) replacing costly overhead grid extensions.",
+      "org": "KKN UII Angkatan 70 · Project Coordinator (5-Member Team) · RTH Cingkrang, Desa Tepus · Jan - Feb 2025",
+      "summary": "Coordinated site mapping, procurement, discharge testing, and commissioning of six 100 Wp off-grid LiFePO4 solar street lights (128-LED, 20-36 hr reserve, LDR 11-12 hr/night) for the stage, garden, and parking zones of RTH Cingkrang, replacing costly overhead grid extensions.",
       "metrics": "87.6% CAPEX cut (Rp 253k vs Rp 2.04M/pole) · DOI 10.66031/jupamu.v1i3.297",
       "stack": [
         "600 Wp Solar PV",
@@ -589,8 +620,8 @@
         "pvlib LCOE",
         "LDR + IoT"
       ],
-      "primary_url": "https://doi.org/10.66031/jupamu.v1i3.297",
-      "primary_label": "Published DOI",
+      "primary_url": "projects/kkn-rth-cingkrang-solar/",
+      "primary_label": "Case Study",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "lab_label": "LCOE Lab 01",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
@@ -769,7 +800,7 @@
       "title": "PT PLN 20 kV Distribution Operations & PDKB Live-Line Study",
       "discipline": "Utility Power / IEEE 1366",
       "proof": "347 PDKB jobs · 18,143.197 kWh (Rp 20.57M) saved · >55% SAIDI cut · 0 K3",
-      "case_url": "projects/pln-20kv-pdkb-solar/",
+      "case_url": "projects/pln-20kv-pdkb/",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
     },
@@ -778,7 +809,7 @@
       "title": "600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (Peer-Reviewed JUPAMU)",
       "discipline": "Renewable Energy / Lead",
       "proof": "87.6% CAPEX cut (6 poles) · DOI 10.66031/jupamu.v1i3.297 · 5-member team",
-      "case_url": "https://doi.org/10.66031/jupamu.v1i3.297",
+      "case_url": "projects/kkn-rth-cingkrang-solar/",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
     },
@@ -796,7 +827,7 @@
       "title": "Solar 4G LTE Paddy Telemetry & Gaussian NB Firmware (UII Thesis)",
       "discipline": "Embedded IIoT / Edge ML",
       "proof": "93.34% Acc (n = 50) · DSpace 58423 · Rp 2.30M zero variance",
-      "case_url": "https://dspace.uii.ac.id/handle/123456789/58423",
+      "case_url": "projects/kkn-rth-cingkrang-solar/",
       "lab_url": "labs/03-edge-tinyml-emlearn-quantization/",
       "repo_url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry"
     },
@@ -972,7 +1003,7 @@
         "IEEE 1366",
         "ETAP / AutoCAD"
       ],
-      "jump": "projects/pln-20kv-pdkb-solar/",
+      "jump": "projects/pln-20kv-pdkb/",
       "cat": "ot",
       "colab_url": "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb",
       "lab_href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
@@ -1026,7 +1057,7 @@
         {
           "name": "20 kV Distribution & PDKB",
           "count": 2,
-          "href": "projects/pln-20kv-pdkb-solar/"
+          "href": "projects/pln-20kv-pdkb/"
         },
         {
           "name": "300/5 A CT & Schneider PM2230",
@@ -1046,7 +1077,7 @@
         {
           "name": "Off-Grid LiFePO4 Solar PV",
           "count": 3,
-          "href": "projects/pln-20kv-pdkb-solar/"
+          "href": "projects/pln-20kv-pdkb/"
         }
       ],
       "applied": [
@@ -1058,7 +1089,7 @@
         {
           "name": "K3 Live-Line Safety Audit",
           "count": 1,
-          "href": "projects/pln-20kv-pdkb-solar/"
+          "href": "projects/pln-20kv-pdkb/"
         },
         {
           "name": "Fuji SC-N2 AC-3 Contactors",

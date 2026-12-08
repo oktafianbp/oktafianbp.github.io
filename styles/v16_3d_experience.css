@@ -1,0 +1,377 @@
+/* Oktafian Bayu Prakosa v16.0 - Full-Spectrum 3D Spatial Atmosphere, Exuvia HUD, Folvra Cursor Lens & Card Physics */
+
+#obp-spatial-3d-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+main,
+footer.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-3d-mode="eco"] #obp-spatial-3d-bg,
+html[data-3d-mode="eco"] #obp-exuvia-hud,
+html[data-3d-mode="eco"] .folvra-lens-overlay,
+html[data-3d-mode="eco"] .diag-wave-canvas {
+  display: none;
+}
+
+/* Global Card 3D Spring Tilt + Pointer Specular Glare (Fine Pointers Only) */
+.obp-tilt-3d {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.obp-tilt-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(94, 234, 212, 0.14), rgba(56, 189, 248, 0.04) 45%, transparent 72%);
+  transition: opacity 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-3d-mode="eco"]) .obp-tilt-3d.is-tilting {
+    transform: perspective(920px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    box-shadow: 0 14px 32px rgba(9, 13, 18, 0.16);
+  }
+  html[data-theme="dark"]:not([data-3d-mode="eco"]) .obp-tilt-3d.is-tilting {
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  }
+  html:not([data-3d-mode="eco"]) .obp-tilt-3d.is-tilting::after {
+    opacity: 1;
+  }
+}
+
+/* 3D Stacked Engineering Dossier Foil on CV Cards */
+.cv-card.obp-tilt-3d {
+  box-shadow: 4px 4px 0 rgba(15, 118, 110, 0.14), 8px 8px 0 rgba(15, 23, 42, 0.07);
+}
+html[data-theme="dark"] .cv-card.obp-tilt-3d {
+  box-shadow: 4px 4px 0 rgba(94, 234, 212, 0.18), 8px 8px 0 rgba(0, 0, 0, 0.42);
+}
+
+/* 5 Unique Isometric Animated 3D App Emblems on Interactive App Launcher */
+.ios-app-tile {
+  position: relative;
+}
+
+.ios-app-3d-emblem {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  perspective: 220px;
+}
+
+.ios-cube-spin {
+  width: 18px;
+  height: 18px;
+  margin: 4px auto;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: obpCubeOrbit 9s linear infinite;
+}
+
+.ios-app-tile:hover .ios-cube-spin {
+  animation-duration: 3.2s;
+}
+
+.ios-cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #0F766E;
+  background: rgba(15, 118, 110, 0.12);
+  border-radius: 3px;
+}
+
+.ios-app-tile.is-dark-tile .ios-cube-face,
+html[data-theme="dark"] .ios-cube-face {
+  border-color: #5EEAD4;
+  background: rgba(94, 234, 212, 0.14);
+}
+
+.ios-cube-face.f1 { transform: translateZ(9px); }
+.ios-cube-face.f2 { transform: rotateY(90deg) translateZ(9px); }
+.ios-cube-face.f3 { transform: rotateX(90deg) translateZ(9px); }
+
+.ios-app-3d-emblem[data-emblem="scada"] .ios-cube-face { border-color: #38BDF8; }
+.ios-app-3d-emblem[data-emblem="plc"] .ios-cube-face { border-color: #F59E0B; }
+.ios-app-3d-emblem[data-emblem="api"] .ios-cube-face { border-color: #A78BFA; }
+.ios-app-3d-emblem[data-emblem="design"] .ios-cube-face { border-color: #10B981; }
+
+@keyframes obpCubeOrbit {
+  0% { transform: rotateX(-24deg) rotateY(0deg); }
+  100% { transform: rotateX(-24deg) rotateY(360deg); }
+}
+
+/* Folvra Cursor X-Ray Blueprint Lens Overlay */
+.folvra-lens-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-color: rgba(11, 15, 20, 0.78);
+  background-image:
+    linear-gradient(to right, rgba(94, 234, 212, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.22) 1px, transparent 1px),
+    radial-gradient(circle at center, rgba(94, 234, 212, 0.16), transparent 70%);
+  background-size: 22px 22px, 22px 22px, 100% 100%;
+  clip-path: circle(0px at var(--lx, 50%) var(--ly, 50%));
+  transition: clip-path 180ms ease-out, opacity 200ms ease;
+  opacity: 0;
+}
+
+.studio-3d-media.is-lens-active .folvra-lens-overlay {
+  opacity: 1;
+  clip-path: circle(92px at var(--lx, 50%) var(--ly, 50%));
+}
+
+.studio-3d-media.is-ink-locked .folvra-lens-overlay {
+  opacity: 0.72;
+  clip-path: circle(150% at 50% 50%);
+}
+
+.folvra-lens-badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #0B0F14;
+  border: 1px solid #5EEAD4;
+  color: #5EEAD4;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Live Functional 3D Showcase Canvas + Instant Real-Photo Toggle */
+.studio-3d-grid.is-evidence-grid {
+  grid-auto-flow: row dense;
+}
+
+.studio-3d-media.is-evidence-contain {
+  background: #0B0F14;
+}
+
+.studio-3d-media.is-evidence-contain .studio-3d-img {
+  object-fit: contain;
+}
+
+.studio-3d-media.is-evidence-light {
+  background: #F8FAFC;
+}
+
+.showcase-3d-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 220ms ease;
+}
+
+.showcase-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.studio-3d-media.is-photo-mode .showcase-3d-canvas,
+html[data-3d-mode="eco"] .showcase-3d-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.showcase-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+/* Diagnostics Card Real-Time Waveform Strip */
+.diag-wave-canvas {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin-top: 10px;
+  border-radius: 6px;
+  background: #0B0F14;
+  border: 1px solid #24303D;
+}
+
+/* Exuvia Floating 3D Optical Telemetry Inspector HUD (Desktop >= 1240px Top-Level Aside) */
+#obp-exuvia-hud {
+  display: none;
+}
+
+@media (min-width: 1240px) {
+  #obp-exuvia-hud {
+    display: block;
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 40;
+    width: 244px;
+    max-width: 244px;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  html[data-theme="dark"] #obp-exuvia-hud {
+    background: #0E151D;
+    color: #F3F5F7;
+    border-color: #2A3744;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52);
+  }
+
+  #obp-exuvia-hud[data-collapsed="true"] .exuvia-hud-body {
+    display: none;
+  }
+
+  #obp-exuvia-hud[data-collapsed="true"] {
+    width: auto;
+  }
+}
+
+.exuvia-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exuvia-hud-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: #0F766E;
+  letter-spacing: 0.04em;
+}
+
+html[data-theme="dark"] .exuvia-hud-title {
+  color: #5EEAD4;
+}
+
+.exuvia-reticle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: perspective(120px) rotateX(var(--gx, 0deg)) rotateY(var(--gy, 0deg));
+  transition: transform 90ms linear;
+}
+
+.exuvia-reticle::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.exuvia-hud-toggle {
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+  border-radius: 5px;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html[data-theme="dark"] .exuvia-hud-toggle {
+  border-color: #334155;
+  background: #141B23;
+  color: #F3F5F7;
+}
+
+.exuvia-hud-toggle:focus-visible {
+  outline: 2px solid #0F766E;
+  outline-offset: 2px;
+}
+
+html[data-theme="dark"] .exuvia-hud-toggle:focus-visible {
+  outline-color: #5EEAD4;
+}
+
+.exuvia-hud-body {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid #E2E8F0;
+  display: grid;
+  gap: 3px;
+}
+
+html[data-theme="dark"] .exuvia-hud-body {
+  border-top-color: #24303D;
+}
+
+.exuvia-hud-target {
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-theme="dark"] .exuvia-hud-target {
+  color: #CBD5E1;
+}
+
+.exuvia-hud-coords {
+  color: #0F766E;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .exuvia-hud-coords {
+  color: #5EEAD4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #obp-spatial-3d-bg,
+  #obp-exuvia-hud,
+  .folvra-lens-overlay,
+  .diag-wave-canvas {
+    display: none;
+  }
+  .ios-cube-spin {
+    animation: none;
+  }
+  .obp-tilt-3d,
+  .obp-tilt-3d::after,
+  .exuvia-reticle {
+    transition: none;
+  }
+}

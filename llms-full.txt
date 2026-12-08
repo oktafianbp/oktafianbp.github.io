@@ -17,7 +17,7 @@
 
 ## Primary MPA Routes (20 HTML Pages + 2 Pyodide WASM Labs)
 - Industrial OS Apps: https://oktafianbp.github.io/scada/ | https://oktafianbp.github.io/plc-studio/ | https://oktafianbp.github.io/twin/ | https://oktafianbp.github.io/design-system/ | https://oktafianbp.github.io/api-docs/
-- Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
+- Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
 - Engineering Simulation Labs (9 Public + 2 WASM): https://oktafianbp.github.io/labs/
 - Apply Studio Offline PWA: https://oktafianbp.github.io/cover-letter-studio/
 - Public Notion Portfolio: https://bit.ly/oktafianbp-portfolio
@@ -29,7 +29,7 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): 770b0979530b
+Manifest Digest (SHA-256): ad6fded27730
 
 ---
 
@@ -42,21 +42,28 @@ Manifest Digest (SHA-256): 770b0979530b
 - Stack: ESP32 FreeRTOS, Modbus RTU, IEC 60947-4-1, Fuji SC-N2
 - Decision (ADR): Pinned Schneider PM2230 RS-485 polling (Float32 ABCD decode), MAX31865 PT100 filtering, 7.0 s inrush debouncing, and NVS persistent fault latching strictly to FreeRTOS Core 1, passing frames via mutex-guarded queues to Core 0 WebSocket HMI tasks.
 
-### 02 - PT PLN 20 kV PDKB Reliability & 600 Wp Solar PV (PT PLN (Persero) UP3 Surakarta & KKN Gunung Kidul · 2024 - 2026)
-- URL: https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
-- Summary: Cut feeder SAIDI >55% and SAIFI 68% across 347 live-line 20 kV maintenance operations serving 908,834 customers (18,143.2 kWh preserved), alongside commissioning 6 off-grid 100 Wp LiFePO4 solar poles reducing unit CAPEX by 87.6%.
-- Metrics: 18,143.2 kWh Saved | Rp 20.57M Protected | 87.6% Solar CAPEX Cut
-- Stack: IEEE 1366, 20 kV Switchgear, pvlib / pandapower, LiFePO4 PV
-- Decision (ADR): Verified customer-weighted SAIDI/SAIFI impacts across 347 signed PDKB jobs (E_safe = sqrt(3) x 20 kV x I x pf x t), and commissioned standalone 100 Wp + LiFePO4 solar poles instead of extending conventional feeder wiring.
+### 02 - PT PLN 20 kV Distribution Operations & PDKB Live-Line Reliability (PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Kerja Praktik) · Oct - Nov 2024)
+- URL: https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
+- Summary: Industrial internship (Kerja Praktik) at PT PLN ULP Kartasura: supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs serving 908,834 customers (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).
+- Metrics: 18,143.2 kWh Saved | Rp 20.57M Protected | >55% SAIDI / 68% SAIFI Cut
+- Stack: IEEE 1366, 20 kV Switchgear, PUIL 2020, pandapower
+- Decision (ADR): Verified customer-weighted SAIDI/SAIFI reductions across all 347 signed PDKB jobs using three-phase active energy accounting (E_safe = sqrt(3) x 20 kV x I x cos(phi) x t) and modeled feeder continuity in pandapower.
 
-### 03 - 6-Division Enterprise Cost Governance API [DUMMY EXAMPLE] (PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data))
+### 03 - KKN UII: 600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang) (KKN Universitas Islam Indonesia (Angkatan 70) · RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul · Jan - Feb 2025)
+- URL: https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
+- Summary: University community service engineering project (KKN UII Angkatan 70, independent of PT PLN internship): led a 5-member team from geospatial site mapping and BOM procurement to commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights at RTH Cingkrang, cutting unit CAPEX by 87.6% and published in JUPAMU Vol. 1 No. 3 (May 2026).
+- Metrics: 6 x 100 Wp Solar Poles | 87.6% Unit CAPEX Cut | JUPAMU DOI 10.66031
+- Stack: 600 Wp Solar PV, LiFePO4 BESS, LDR Dusk-to-Dawn, pvlib LCOE
+- Decision (ADR): Led a 5-member multidisciplinary KKN UII team to design, discharge-test, and commission six standalone 100 Wp + 128-LED + LiFePO4 solar poles with automatic LDR dusk-to-dawn switching instead of extending grid wiring.
+
+### 04 - 6-Division Enterprise Cost Governance API [DUMMY EXAMPLE] (PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data))
 - URL: https://oktafianbp.github.io/projects/enterprise-cost-governance/ | Repo: https://github.com/oktafianbp/enterprise-manufacturing-cost-governance
 - Summary: Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.
 - Metrics: 394 PHPUnit Tests | -85% ETag Payload | SHA-256 + ISO 37001 SoD
 - Stack: Laravel 11 / PHP 8.3, MySQL 8.0, OWASP Top 10, SHA-256 Chain
 - Decision (ADR): Implemented integer minor-unit arithmetic, database row locking (lockForUpdate()) returning HTTP 409/422 on locked states, 22-persona RBAC Segregation of Duties aligned with ISO 37001 principles, and an append-only SHA-256 audit hash chain.
 
-### 04 - Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT (UII Automation & Embedded Systems Labs · 2024 - 2025)
+### 05 - Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT (UII Automation & Embedded Systems Labs · 2024 - 2025)
 - URL: https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/ | Repo: https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite
 - Summary: Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations over 10,000 fuzzer scans, paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor fire escalation nodes.
 - Metrics: 10 IEC 61131-3 Modules | 93.34% Soil Edge ML | 0 Fuzzer Violations

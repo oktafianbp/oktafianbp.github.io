@@ -1,5 +1,5 @@
-/* Service worker v15.0.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
-const CACHE_NAME = "obp-workspace-v15-0-0";
+/* Service worker v16.1.0: network-first HTML/CSS/JS with MIME validation and stale-while-revalidate media. */
+const CACHE_NAME = "obp-workspace-v16-1-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -13,7 +13,8 @@ const CORE_ASSETS = [
   "./styles/v9_atelier.css?v=13.0.0",
   "./styles/v13_apps.css?v=14.0.0",
   "./styles/v14_3d_studio.css?v=14.0.0",
-  "./styles/v15_webgl_3d.css?v=15.0.0",
+  "./styles/v15_webgl_3d.css?v=16.1.0",
+  "./styles/v16_3d_experience.css?v=16.1.0",
   "./scripts/theme-boot.js?v=13.0.0",
   "./scripts/vendor/fuse.basic.min.js",
   "./scripts/vendor/metric-roll.js",
@@ -23,8 +24,10 @@ const CORE_ASSETS = [
   "./scripts/v12_copilot.js?v=14.0.0",
   "./scripts/v13_os.js?v=14.0.0",
   "./scripts/v14_3d_studio.js?v=14.0.0",
-  "./scripts/v15_webgl_core.js?v=15.0.0",
-  "./scripts/v15_scenes.js?v=15.0.0",
+  "./scripts/v15_webgl_core.js?v=16.1.0",
+  "./scripts/v15_scenes.js?v=16.1.0",
+  "./scripts/v16_showcase_3d.js?v=16.1.0",
+  "./scripts/v16_3d_experience.js?v=16.1.0",
   "./scripts/lab_workbench.js?v=13.0.0",
   "./data/tokens.json",
   "./data/adrs.json",
@@ -33,11 +36,10 @@ const CORE_ASSETS = [
   "./data/dossier_qa.json",
   "./data/sbom_summary.json",
   "./data/repos_snapshot.json",
-  "./assets/media/mockup_3d_scada_workstation.webp",
-  "./assets/media/mockup_3d_motor_cabinet.webp",
-  "./assets/media/mockup_3d_plc_conveyor.webp",
-  "./assets/media/mockup_3d_grid_solar_diorama.webp",
-  "./assets/media/mockup_3d_enterprise_devices.webp",
+  "./assets/media/solar_map.webp",
+  "./assets/media/motor_rs485.webp",
+  "./assets/media/paddy_field.webp",
+  "./assets/media/p2_portal_concept.webp",
   "./scada/",
   "./plc-studio/",
   "./twin/",

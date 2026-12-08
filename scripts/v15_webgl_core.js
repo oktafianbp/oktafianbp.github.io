@@ -261,6 +261,89 @@
       return { positions: new Float32Array(pos), normals: new Float32Array(nrm), indices: new Uint16Array(idx) };
     },
 
+    octahedron: function (r) {
+      r = r || 0.5;
+      var vtx = [
+        [0, r, 0], [r, 0, 0], [0, 0, r],
+        [-r, 0, 0], [0, 0, -r], [0, -r, 0],
+      ];
+      var tris = [
+        [0, 2, 1], [0, 1, 4], [0, 4, 3], [0, 3, 2],
+        [5, 1, 2], [5, 4, 1], [5, 3, 4], [5, 2, 3],
+      ];
+      var pos = [], nrm = [], idx = [];
+      for (var t = 0; t < tris.length; t += 1) {
+        var a = vtx[tris[t][0]], b = vtx[tris[t][1]], c = vtx[tris[t][2]];
+        var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+        var vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+        var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        var l = Math.hypot(nx, ny, nz) || 1;
+        nx /= l; ny /= l; nz /= l;
+        var base = t * 3;
+        pos.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+        nrm.push(nx, ny, nz, nx, ny, nz, nx, ny, nz);
+        idx.push(base, base + 1, base + 2);
+      }
+      return { positions: new Float32Array(pos), normals: new Float32Array(nrm), indices: new Uint16Array(idx) };
+    },
+
+    cone: function (r, h, seg) {
+      r = r || 0.35; h = h || 0.8; seg = seg || 14;
+      var pos = [], nrm = [], idx = [];
+      var hy = h * 0.5;
+      var slope = r / Math.max(0.05, h);
+      var nl = Math.hypot(1, slope) || 1;
+      for (var i = 0; i <= seg; i += 1) {
+        var th = (i / seg) * Math.PI * 2;
+        var ct = Math.cos(th), st = Math.sin(th);
+        pos.push(r * ct, -hy, r * st, 0, hy, 0);
+        nrm.push(ct / nl, slope / nl, st / nl, ct / nl, slope / nl, st / nl);
+      }
+      for (var k = 0; k < seg; k += 1) {
+        var a = k * 2, b = a + 2, c = a + 1;
+        idx.push(a, c, b);
+      }
+      var bc = pos.length / 3;
+      pos.push(0, -hy, 0);
+      nrm.push(0, -1, 0);
+      for (var m = 0; m <= seg; m += 1) {
+        var ph = (m / seg) * Math.PI * 2;
+        pos.push(r * Math.cos(ph), -hy, r * Math.sin(ph));
+        nrm.push(0, -1, 0);
+      }
+      for (var j = 0; j < seg; j += 1) {
+        idx.push(bc, bc + 2 + j, bc + 1 + j);
+      }
+      return { positions: new Float32Array(pos), normals: new Float32Array(nrm), indices: new Uint16Array(idx) };
+    },
+
+    helixTube: function (r, h, turns, seg, tubeR) {
+      r = r || 0.42; h = h || 1.1; turns = turns || 3.5; seg = seg || 42; tubeR = tubeR || 0.055;
+      var sides = 6;
+      var pos = [], nrm = [], idx = [];
+      for (var i = 0; i <= seg; i += 1) {
+        var u = i / seg;
+        var a = u * Math.PI * 2 * turns;
+        var cx = r * Math.cos(a), cy = (u - 0.5) * h, cz = r * Math.sin(a);
+        var rx = Math.cos(a), rz = Math.sin(a);
+        for (var j = 0; j <= sides; j += 1) {
+          var v = (j / sides) * Math.PI * 2;
+          var cv = Math.cos(v), sv = Math.sin(v);
+          var nx = cv * rx, ny = sv, nz = cv * rz;
+          pos.push(cx + tubeR * nx, cy + tubeR * ny, cz + tubeR * nz);
+          nrm.push(nx, ny, nz);
+        }
+      }
+      var row = sides + 1;
+      for (var ii = 0; ii < seg; ii += 1) {
+        for (var jj = 0; jj < sides; jj += 1) {
+          var i0 = ii * row + jj, i1 = i0 + 1, i2 = (ii + 1) * row + jj, i3 = i2 + 1;
+          idx.push(i0, i2, i1, i1, i2, i3);
+        }
+      }
+      return { positions: new Float32Array(pos), normals: new Float32Array(nrm), indices: new Uint16Array(idx) };
+    },
+
     gridLines: function (size, div) {
       size = size || 6; div = div || 10;
       var step = size / div, half = size * 0.5;
@@ -306,6 +389,7 @@
     "uniform float uScanRadius;",
     "uniform float uScanWidth;",
     "uniform float uScanActive;",
+    "uniform float uTime;",
     "void main(){",
     "  vec3 N = normalize(vNrm);",
     "  vec3 V = normalize(uCam - vWorld);",
@@ -316,10 +400,12 @@
     "  float hemi = 0.5 + 0.5 * N.y;",
     "  vec3 H1 = normalize(L1 + V);",
     "  float spec = pow(max(dot(N, H1), 0.0), mix(14.0, 44.0, uMetal));",
-    "  float fres = pow(1.0 - max(dot(N, V), 0.0), 2.6);",
-    "  vec3 lit = uColor * (0.24 + 0.32 * hemi + 0.78 * d1 + 0.24 * d2);",
-    "  lit += mix(vec3(0.22), uColor, uMetal) * spec * 0.55;",
-    "  lit += uRimColor * fres * 0.42;",
+    "  float fres = pow(1.0 - max(dot(N, V), 0.0), 2.5);",
+    "  vec3 lit = uColor * (0.24 + 0.34 * hemi + 0.78 * d1 + 0.28 * d2);",
+    "  lit += mix(vec3(0.22), uColor, uMetal) * spec * 0.58;",
+    "  lit += mix(uRimColor, vec3(0.96, 0.56, 0.24), 0.28 * d2) * fres * 0.46;",
+    "  float contour = pow(max(0.0, sin((vWorld.y * 14.0) - uTime * 2.1)), 12.0);",
+    "  lit += uRimColor * contour * (0.08 + 0.14 * uMetal);",
     "  lit += uEmissive;",
     "  if (uHeat > 0.01) {",
     "    vec3 hot = mix(vec3(0.99, 0.72, 0.16), vec3(0.99, 0.34, 0.44), clamp(uHeat, 0.0, 1.0));",
@@ -328,7 +414,8 @@
     "  if (uScanActive > 0.01) {",
     "    float sd = distance(vWorld, uScanOrigin);",
     "    float ring = exp(-pow((sd - uScanRadius) / max(0.08, uScanWidth), 2.0));",
-    "    lit += vec3(0.37, 0.92, 0.83) * ring * uScanActive * 1.45;",
+    "    float echoRing = exp(-pow((sd - (uScanRadius - 0.65)) / 0.16, 2.0)) * 0.45;",
+    "    lit += vec3(0.37, 0.92, 0.83) * (ring + echoRing) * uScanActive * 1.45;",
     "  }",
     "  gl_FragColor = vec4(clamp(lit, 0.0, 1.0), 1.0);",
     "}",
@@ -431,6 +518,7 @@
         uScanRadius: gl.getUniformLocation(pMesh, "uScanRadius"),
         uScanWidth: gl.getUniformLocation(pMesh, "uScanWidth"),
         uScanActive: gl.getUniformLocation(pMesh, "uScanActive"),
+        uTime: gl.getUniformLocation(pMesh, "uTime"),
       },
       pPts: pPts,
       aPtPos: gl.getAttribLocation(pPts, "aPos"),
@@ -612,7 +700,7 @@
     };
   }
 
-  function renderWebGL(stage, drawCtx, eye, vp, camTarget) {
+  function renderWebGL(stage, drawCtx, eye, vp, camTarget, tSec) {
     var gl = stage.gl;
     var r = stage.glRes;
     var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -632,6 +720,7 @@
     gl.uniform1f(r.uMesh.uScanRadius, stage.scanRadius);
     gl.uniform1f(r.uMesh.uScanWidth, 0.52);
     gl.uniform1f(r.uMesh.uScanActive, stage.scanActive);
+    if (r.uMesh.uTime) gl.uniform1f(r.uMesh.uTime, (tSec || 0) % 1000.0);
 
     drawCtx._items.forEach(function (it) {
       var cached = r.meshCache.get(it.geo);
@@ -816,6 +905,9 @@
 
     stage.engine = backend;
     var targetCam = stage.targetCamera || { yaw: -0.45, pitch: 0.42, dist: 5.2, tx: 0, ty: 0.15, tz: 0 };
+    if (stage.state.autoOrbit && !stage.dragging && !prefersReduced()) {
+      targetCam.yaw += dt * 0.42;
+    }
     if (!stage.dragging) {
       stage.cam.yaw += (targetCam.yaw - stage.cam.yaw) * 0.08;
       stage.cam.pitch += (targetCam.pitch - stage.cam.pitch) * 0.08;
@@ -835,8 +927,10 @@
       }
     }
 
-    var yaw = stage.cam.yaw + stage.pointerX * 0.18;
-    var pitch = Math.max(-1.1, Math.min(1.25, stage.cam.pitch + stage.pointerY * 0.12));
+    var scrollYaw = (!stage.dragging && !prefersReduced()) ? ((scrollProgress - 0.5) * 0.22) : 0;
+    var scrollPitch = (!stage.dragging && !prefersReduced()) ? (Math.sin(scrollProgress * Math.PI) * 0.06) : 0;
+    var yaw = stage.cam.yaw + stage.pointerX * 0.22 + scrollYaw;
+    var pitch = Math.max(-1.1, Math.min(1.25, stage.cam.pitch + stage.pointerY * 0.14 + scrollPitch));
     var d = stage.cam.dist;
     var ex = stage.cam.tx + d * Math.cos(pitch) * Math.sin(yaw);
     var ey = stage.cam.ty + d * Math.sin(pitch);
@@ -862,7 +956,7 @@
       });
     }
 
-    if (backend === "webgl") renderWebGL(stage, helper, eye, vp, center);
+    if (backend === "webgl") renderWebGL(stage, helper, eye, vp, center, prefersReduced() ? 0 : tSec);
     else renderCanvas2DFallback(stage, helper, vp);
     frameCounter += 1;
   }
@@ -1089,11 +1183,30 @@
     },
     resetView: function (target) {
       findStages(target).forEach(function (s) {
+        s.state.autoOrbit = false;
         s.targetCamera = { yaw: -0.45, pitch: 0.42, dist: 5.2, tx: 0, ty: 0.15, tz: 0 };
         s.targetPointerX = 0;
         s.targetPointerY = 0;
         drawStageFrame(s, performance.now() / 1000, 0.016);
       });
+    },
+    setCameraPreset: function (target, preset) {
+      var presets = {
+        hero: { yaw: -0.45, pitch: 0.42, dist: 5.2, tx: 0, ty: 0.15, tz: 0 },
+        cad: { yaw: 0.0, pitch: 1.18, dist: 5.8, tx: 0, ty: 0.0, tz: 0 },
+        low: { yaw: 0.55, pitch: 0.12, dist: 4.5, tx: 0, ty: 0.35, tz: 0 },
+      };
+      findStages(target).forEach(function (s) {
+        if (preset === "orbit") {
+          s.state.autoOrbit = !s.state.autoOrbit;
+        } else {
+          s.state.autoOrbit = false;
+          var cam = presets[preset] || presets.hero;
+          s.targetCamera = { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, tx: cam.tx, ty: cam.ty, tz: cam.tz };
+        }
+        drawStageFrame(s, performance.now() / 1000, 0.016);
+      });
+      ensureLoop();
     },
     listScenes: function () { return stages.map(function (s) { return { id: s.id, scene: s.sceneName, engine: s.engine, visible: s.visible }; }); },
     getStats: function () {

@@ -7,7 +7,7 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CSS_PATHS = [ROOT / "styles" / "monograph.css", ROOT / "styles" / "v9_atelier.css", ROOT / "styles" / "v13_apps.css", ROOT / "styles" / "v14_3d_studio.css", ROOT / "styles" / "v15_webgl_3d.css"]
+CSS_PATHS = [ROOT / "styles" / "monograph.css", ROOT / "styles" / "v9_atelier.css", ROOT / "styles" / "v13_apps.css", ROOT / "styles" / "v14_3d_studio.css", ROOT / "styles" / "v15_webgl_3d.css", ROOT / "styles" / "v16_3d_experience.css"]
 TOKENS_CSS_PATH = ROOT / "styles" / "tokens.css"
 TOKENS_JSON_PATH = ROOT / "data" / "tokens.json"
 SNAP_PATH = ROOT / "data" / "repos_snapshot.json"
@@ -97,6 +97,7 @@ REQUIRED_ROOT_FILES = [
     "styles/v13_apps.css",
     "styles/v14_3d_studio.css",
     "styles/v15_webgl_3d.css",
+    "styles/v16_3d_experience.css",
     "scripts/theme-boot.js",
     "scripts/main.js",
     "scripts/v9_kinetic.js",
@@ -106,6 +107,8 @@ REQUIRED_ROOT_FILES = [
     "scripts/v14_3d_studio.js",
     "scripts/v15_webgl_core.js",
     "scripts/v15_scenes.js",
+    "scripts/v16_showcase_3d.js",
+    "scripts/v16_3d_experience.js",
     "scripts/app_scada.js",
     "scripts/app_plc_studio.js",
     "scripts/app_twin.js",

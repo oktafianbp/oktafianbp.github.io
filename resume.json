@@ -214,24 +214,44 @@
       "entity": "PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present"
     },
     {
-      "name": "PT PLN 20 kV PDKB Reliability & 600 Wp Solar PV",
-      "description": "Cut feeder SAIDI >55% and SAIFI 68% across 347 live-line 20 kV maintenance operations serving 908,834 customers (18,143.2 kWh preserved), alongside commissioning 6 off-grid 100 Wp LiFePO4 solar poles reducing unit CAPEX by 87.6%.",
+      "name": "PT PLN 20 kV Distribution Operations & PDKB Live-Line Reliability",
+      "description": "Industrial internship (Kerja Praktik) at PT PLN ULP Kartasura: supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs serving 908,834 customers (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).",
       "highlights": [
         "18,143.2 kWh Saved",
         "Rp 20.57M Protected",
-        "87.6% Solar CAPEX Cut"
+        ">55% SAIDI / 68% SAIFI Cut"
       ],
       "keywords": [
         "IEEE 1366",
         "20 kV Switchgear",
-        "pvlib / pandapower",
-        "LiFePO4 PV"
+        "PUIL 2020",
+        "pandapower"
       ],
-      "url": "https://oktafianbp.github.io/projects/pln-20kv-pdkb-solar/",
+      "url": "https://oktafianbp.github.io/projects/pln-20kv-pdkb/",
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT PLN (Persero) UP3 Surakarta & KKN Gunung Kidul · 2024 - 2026"
+      "entity": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Kerja Praktik) · Oct - Nov 2024"
+    },
+    {
+      "name": "KKN UII: 600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang)",
+      "description": "University community service engineering project (KKN UII Angkatan 70, independent of PT PLN internship): led a 5-member team from geospatial site mapping and BOM procurement to commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights at RTH Cingkrang, cutting unit CAPEX by 87.6% and published in JUPAMU Vol. 1 No. 3 (May 2026).",
+      "highlights": [
+        "6 x 100 Wp Solar Poles",
+        "87.6% Unit CAPEX Cut",
+        "JUPAMU DOI 10.66031"
+      ],
+      "keywords": [
+        "600 Wp Solar PV",
+        "LiFePO4 BESS",
+        "LDR Dusk-to-Dawn",
+        "pvlib LCOE"
+      ],
+      "url": "https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/",
+      "roles": [
+        "Author / Engineer"
+      ],
+      "entity": "KKN Universitas Islam Indonesia (Angkatan 70) · RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul · Jan - Feb 2025"
     },
     {
       "name": "6-Division Enterprise Cost Governance API [DUMMY EXAMPLE]",
@@ -278,7 +298,7 @@
     "version": "13.0.0",
     "track": "master",
     "lastModified": "2026-12-06T00:00:00Z",
-    "manifestDigest": "770b0979530b",
+    "manifestDigest": "ad6fded27730",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "industrialOsApps": 5,

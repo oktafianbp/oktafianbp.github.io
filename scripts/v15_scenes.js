@@ -16,6 +16,10 @@
     torusRing: G.torus(1.0, 0.032, 36, 10),
     sph1: G.sphere(0.5, 16, 12),
     sphLow: G.sphere(0.5, 10, 8),
+    octa: G.octahedron(0.42),
+    cone1: G.cone(0.32, 0.72, 14),
+    scanCone: G.cone(0.24, 0.9, 12),
+    helixCopper: G.helixTube(0.28, 0.88, 4.0, 36, 0.045),
   };
 
   function sampleColor(rgb, n, outC, offset) {
@@ -123,6 +127,47 @@
       metal: 0.35,
     });
 
+    // v16.0 Copper Stator Helical Coil + PM2230 Orbital Telemetry Halo
+    h.addMesh(M.helixCopper, {
+      pos: [-1.55, 0.42, 0.48],
+      rot: [Math.PI * 0.5, spin * 0.35, 0],
+      scl: [0.75, 0.72, 0.75],
+      color: "#D97706",
+      emissive: isFault ? "#78350F" : "#291808",
+      metal: 0.9,
+      heat: isFault ? 0.65 : 0.08,
+    });
+    h.addMesh(M.torusRing, {
+      pos: [1.05, 0.1, -0.18],
+      rot: [Math.PI * 0.46, ctx.t * 0.65, 0],
+      scl: [0.82, 0.82, 0.82],
+      color: "#5EEAD4",
+      emissive: "#0B3B34",
+      metal: 0.75,
+    });
+
+    // v16.0 Exuvia Cursor-Tracking 3D Optical Scanner Turret
+    var px = ctx.stage ? (ctx.stage.pointerX || 0) : 0;
+    var py = ctx.stage ? (ctx.stage.pointerY || 0) : 0;
+    var turretYaw = px * 1.15;
+    var turretPitch = 0.68 + py * 0.55;
+    h.addMesh(M.octa, {
+      pos: [0.05, 0.88, -0.32],
+      rot: [turretPitch * 0.4, turretYaw + ctx.t * 0.35, 0],
+      scl: [0.46, 0.46, 0.46],
+      color: "#5EEAD4",
+      emissive: "#0F766E",
+      metal: 0.8,
+    });
+    h.addMesh(M.scanCone, {
+      pos: [0.05 + px * 0.25, 0.44, -0.15 + py * 0.18],
+      rot: [Math.PI + py * 0.55, 0, -px * 0.9],
+      scl: [0.85, 0.72, 0.85],
+      color: isStop ? "#F43F5E" : "#38BDF8",
+      emissive: isStop ? "#4C0519" : "#075985",
+      metal: 0.25,
+    });
+
     // Glowing Signal Conduits & Animated Packet Streams
     h.addLineSegment([-1.45, 0.25, -0.25], [0.75, 0.25, -0.18], isFault ? "#FDE68A" : "#34D399", 0.78);
     h.addLineSegment([0.75, 0.25, -0.18], [1.95, 0.55, 0.35], isStop ? "#FDA4AF" : "#60A5FA", 0.78);
@@ -203,8 +248,26 @@
     var t = ctx.t;
     h.addGrid(-0.95, 5.8, 10, "#1C2A38", 0.5);
 
-    // Central Core Hub
+    // Central Domain Architecture Core + Outer Torus
     h.addMesh(M.torusRing, { pos: [0, 0.15, 0], rot: [Math.PI * 0.48, t * 0.25, 0], scl: [1.55, 1.55, 1.55], color: "#1E293B", rim: "#5EEAD4", metal: 0.7 });
+    if (preset === "power") {
+      h.addMesh(M.box1, { pos: [0, -0.22, 0], scl: [0.9, 0.65, 0.65], color: "#475569", metal: 0.75 });
+      [-0.25, 0, 0.25].forEach(function (bx) {
+        h.addMesh(M.cone1, { pos: [bx, 0.34, 0], scl: [0.22, 0.5, 0.22], color: "#FDE68A", emissive: "#78350F", metal: 0.45 });
+      });
+    } else if (preset === "automation") {
+      h.addMesh(M.box1, { pos: [-0.25, -0.1, 0], scl: [0.75, 0.72, 0.35], color: "#334155", rim: "#34D399", metal: 0.65 });
+      h.addMesh(M.helixCopper, { pos: [0.32, 0.05, 0], rot: [Math.PI * 0.5, t * 1.4, 0], scl: [0.55, 0.62, 0.55], color: "#D97706", metal: 0.9 });
+    } else if (preset === "datacenter") {
+      [-0.28, 0.28].forEach(function (rx) {
+        h.addMesh(M.box1, { pos: [rx, 0.0, 0], scl: [0.34, 1.05, 0.58], color: "#1E293B", emissive: "#064E3B", rim: "#5EEAD4", metal: 0.7 });
+      });
+    } else if (preset === "software") {
+      h.addMesh(M.octa, { pos: [0, 0.22, 0], rot: [t * 0.35, t * 0.85, 0], scl: [0.85, 0.85, 0.85], color: "#60A5FA", emissive: "#1E3A8A", metal: 0.85 });
+    } else {
+      h.addMesh(M.torusRing, { pos: [0, 0.15, 0], rot: [t * 0.4, -t * 0.5, 0], scl: [0.85, 0.85, 0.85], color: "#A78BFA", emissive: "#4C1D95" });
+      h.addMesh(M.octa, { pos: [0, 0.15, 0], rot: [0, -t * 0.9, 0], scl: [0.58, 0.58, 0.58], color: "#5EEAD4", emissive: "#0B5D4E" });
+    }
 
     TOPO_NODES.forEach(function (nd, idx) {
       var active = Boolean(nd.roles[preset]);
@@ -246,13 +309,18 @@
   /* 4. 4-RING COMPETENCY GYROSCOPE (#skills-matrix) */
   OBP.registerScene("skills-orbital-core", function (h, ctx) {
     var cat = ctx.state.skillCat || "all";
+    var ap = ctx.state.activePillar || "";
+    if (ap === "power" || ap === "ot") cat = "ot";
+    else if (ap === "plc" || ap === "iiot") cat = "iiot";
+    else if (ap === "software" || ap === "security") cat = "software";
     var t = ctx.t;
     var rings = [
       { key: "ot", r: 1.45, col: "#FDE68A", sp: 0.35, tilt: [0.45, 0.2, 0] },
       { key: "iiot", r: 1.15, col: "#34D399", sp: -0.45, tilt: [1.1, -0.3, 0.4] },
       { key: "software", r: 0.86, col: "#60A5FA", sp: 0.62, tilt: [-0.6, 0.5, 0.2] },
     ];
-    h.addMesh(M.sph1, { pos: [0, 0, 0], scl: [0.48, 0.48, 0.48], color: "#5EEAD4", emissive: "#0B5D4E", metal: 0.55 });
+    h.addGrid(-1.1, 4.8, 8, "#162230", 0.4);
+    h.addMesh(M.octa, { pos: [0, 0, 0], rot: [t * 0.4, t * 0.75, 0], scl: [0.68, 0.68, 0.68], color: "#5EEAD4", emissive: "#0B5D4E", metal: 0.8 });
     rings.forEach(function (rg, i) {
       var hi = cat === "all" || cat === rg.key;
       h.addMesh(M.torusRing, {
@@ -527,52 +595,138 @@
   });
 
   /* 11. PROJECT SCROLL-SCRUBBED CUTAWAY + LABS CONSTELLATION + PARAMETRIC 3D LAB SURFACES */
-  OBP.registerScene("project-cutaway-3d", function (h, ctx) {
-    var slug = ctx.stage.param || "motor-scada";
+  /* PT PLN ULP Kartasura internship: 20 kV feeder pole, 3 pin insulators, PDKB insulated bucket, PMT/LBS */
+  function renderPlnFeeder(h, t, x0) {
+    h.addMesh(M.cyl1, { pos: [x0, 0.1, 0], scl: [0.16, 2.0, 0.16], color: "#9CA3AF", metal: 0.2 });
+    h.addMesh(M.box1, { pos: [x0, 0.98, 0], scl: [1.35, 0.07, 0.1], color: "#64748B", metal: 0.7 });
+    var phases = [-0.55, 0, 0.55];
+    phases.forEach(function (dx, i) {
+      h.addMesh(M.cone1, { pos: [x0 + dx, 1.1, 0], scl: [0.16, 0.24, 0.16], color: "#E2E8F0", emissive: "#1E293B", metal: 0.35 });
+      h.addLineSegment([x0 + dx, 1.2, -1.6], [x0 + dx, 1.2, 1.6], "#FDE68A", 0.8);
+      makeStreamParticles(h, "#FDE68A", 6, 0.55 + i * 0.08, t, function (u) {
+        return [x0 + dx, 1.2, -1.6 + u * 3.2];
+      }, 7.5);
+    });
+    // PDKB insulated boom + bucket working live-line (no outage)
+    var sway = Math.sin(t * 0.8) * 0.06;
+    h.addMesh(M.box1, { pos: [x0 + 0.7, -0.62, 0.65], scl: [0.75, 0.35, 0.45], color: "#F8FAFC", rim: "#F59E0B", metal: 0.3 });
+    h.addLineSegment([x0 + 0.7, -0.42, 0.65], [x0 + 0.35 + sway, 0.92, 0.35], "#F59E0B", 0.95);
+    h.addMesh(M.box1, { pos: [x0 + 0.35 + sway, 0.92, 0.35], scl: [0.22, 0.2, 0.22], color: "#F59E0B", emissive: "#78350F", metal: 0.25 });
+    // PMT / LBS cubicles at the pole base
+    h.addMesh(M.box1, { pos: [x0 - 0.55, -0.6, -0.45], scl: [0.4, 0.55, 0.3], color: "#334155", rim: "#5EEAD4", metal: 0.6 });
+    h.addMesh(M.box1, { pos: [x0 - 0.05, -0.65, -0.45], scl: [0.32, 0.45, 0.3], color: "#1E293B", rim: "#5EEAD4", metal: 0.6 });
+  }
+
+  /* KKN UII at RTH Cingkrang, Desa Tepus: 6 poles across stage, garden, and parking zones */
+  var KKN_POLES = [
+    [-0.95, -0.55], [-0.35, -0.75],
+    [0.35, -0.2], [0.95, 0.05],
+    [-0.6, 0.65], [0.55, 0.75],
+  ];
+  function renderKknRthCingkrang(h, t, x0, sc) {
+    var night = 0.5 + 0.5 * Math.sin(t * 0.35);
+    h.addMesh(M.box1, { pos: [x0 - 0.65 * sc, -0.84, -0.65 * sc], scl: [0.9 * sc, 0.1, 0.45 * sc], color: "#475569", metal: 0.4 });
+    h.addMesh(M.box1, { pos: [x0 + 0.65 * sc, -0.88, -0.05 * sc], scl: [0.95 * sc, 0.04, 0.7 * sc], color: "#14532D", metal: 0.05 });
+    h.addMesh(M.box1, { pos: [x0, -0.88, 0.72 * sc], scl: [1.6 * sc, 0.03, 0.42 * sc], color: "#1F2937", metal: 0.1 });
+    KKN_POLES.forEach(function (p, i) {
+      var px = x0 + p[0] * sc, pz = p[1] * sc;
+      h.addMesh(M.cyl1, { pos: [px, -0.3, pz], scl: [0.05, 1.15, 0.05], color: "#CBD5E1", metal: 0.8 });
+      h.addMesh(M.box1, { pos: [px, 0.33, pz], rot: [0.55, 0, 0], scl: [0.32 * sc + 0.08, 0.025, 0.22 * sc + 0.05], color: "#1D4ED8", emissive: "#172554", metal: 0.6 });
+      h.addMesh(M.box1, { pos: [px + 0.08, 0.18, pz], scl: [0.14, 0.04, 0.07], color: "#F8FAFC", emissive: night > 0.5 ? "#FDE68A" : "#1E293B" });
+      h.addMesh(M.box1, { pos: [px, -0.55, pz + 0.05], scl: [0.08, 0.12, 0.05], color: "#10B981", emissive: "#064E3B" });
+      if (night > 0.5) {
+        makeStreamParticles(h, "#FDE68A", 4, 0.6 + i * 0.05, t, function (u) {
+          return [px + 0.08, 0.14 - u * 0.95, pz];
+        }, 6.5);
+      }
+    });
+  }
+
+  function renderProjectModel(h, ctx, slug) {
     var openOffset = 0.18 + ctx.scroll * 0.55;
     var t = ctx.t;
     h.addGrid(-0.92, 6.2, 12, "#1D2A38", 0.5);
 
-    if (slug.indexOf("enterprise") !== -1) {
-      // SHA-256 Hash Chain Blocks & 6-Division Approval Ring
+    if (slug.indexOf("enterprise") !== -1 || slug.indexOf("cost") !== -1) {
       for (var i = 0; i < 6; i += 1) {
-        var bx = -1.65 + i * (0.64 + openOffset * 0.14);
-        h.addMesh(M.box1, {
+        var bx = -1.65 + i * (0.64 + openOffset * 0.12);
+        h.addMesh(i === 5 ? M.octa : M.box1, {
           pos: [bx, Math.sin(t * 1.4 + i) * 0.08, 0],
-          rot: [0, t * 0.3 + i * 0.2, 0],
+          rot: [0, t * 0.35 + i * 0.25, 0],
           scl: [0.46, 0.58, 0.46],
           color: i === 5 ? "#5EEAD4" : "#60A5FA",
           emissive: i === 5 ? "#064E3B" : "#1E3A8A",
-          metal: 0.7,
+          metal: 0.75,
         });
         if (i < 5) h.addLineSegment([bx + 0.23, 0, 0], [bx + 0.45, 0, 0], "#FDE68A", 0.85);
       }
+      makeStreamParticles(h, "#5EEAD4", 12, 0.6, t, function (u) {
+        return [-1.65 + u * 3.25, 0.35 + Math.sin(u * Math.PI * 2) * 0.12, 0.25];
+      }, 9);
+    } else if (slug.indexOf("pln") !== -1 && (slug.indexOf("solar") !== -1 || slug.indexOf("kkn") !== -1)) {
+      // Two separate field engagements shown side by side with a hard divider
+      renderPlnFeeder(h, t, -1.35);
+      renderKknRthCingkrang(h, t, 1.25, 0.62);
+      h.addLineSegment([0.0, -0.9, -1.4], [0.0, -0.9, 1.4], "#F59E0B", 0.9);
+      h.addLineSegment([0.0, -0.9, -1.4], [0.0, 1.2, -1.4], "#F59E0B", 0.5);
     } else if (slug.indexOf("pln") !== -1) {
-      // 20 kV Feeder Tower + Solar Microgrid
-      OBP._reuseGridSolar(h, ctx);
+      renderPlnFeeder(h, t, 0);
+    } else if (slug.indexOf("kkn") !== -1 || slug.indexOf("solar") !== -1) {
+      renderKknRthCingkrang(h, t, 0, 1.0);
     } else if (slug.indexOf("s7-1200") !== -1 || slug.indexOf("plc") !== -1) {
       OBP._reusePlcLine(h, ctx);
+      h.addMesh(M.helixCopper, { pos: [-0.4, 0.05, 0.25], rot: [Math.PI * 0.5, t * 1.2, 0], scl: [0.48, 0.5, 0.48], color: "#D97706", metal: 0.9 });
     } else {
-      // Motor SCADA Cutaway: Upper Housing Lifts on Scroll
       h.addMesh(M.box1, { pos: [0, -0.4, 0], scl: [2.8, 0.22, 1.5], color: "#1E293B", metal: 0.7 });
       h.addMesh(M.cyl1, { pos: [-0.65, 0.05, 0], rot: [0, 0, Math.PI * 0.5], scl: [0.85, 1.25, 0.85], color: "#475569", metal: 0.85 });
+      h.addMesh(M.helixCopper, { pos: [-0.65, 0.05, 0], rot: [0, 0, Math.PI * 0.5], scl: [0.72, 1.05, 0.72], color: "#D97706", metal: 0.92 });
       h.addMesh(M.box1, { pos: [0.85, 0.1, 0], scl: [0.95, 0.55, 0.8], color: "#0F766E", emissive: "#064E3B", metal: 0.5 });
-      // Cutaway Hood Lifts with Scroll
-      h.addMesh(M.box1, { pos: [0, 0.65 + openOffset * 0.45, 0], scl: [2.7, 0.12, 1.45], color: "#334155", rim: "#5EEAD4", metal: 0.8 });
+      h.addMesh(M.box1, { pos: [0, 0.65 + openOffset * 0.35, 0], scl: [2.7, 0.12, 1.45], color: "#334155", rim: "#5EEAD4", metal: 0.8 });
     }
+  }
+
+  OBP.registerScene("project-cutaway-3d", function (h, ctx) {
+    renderProjectModel(h, ctx, ctx.stage.param || "motor-scada");
   });
 
-  OBP.registerScene("labs-hub-3d", function (h, ctx) {
+  /* 14. WORK FLAGSHIP MORPHING 3D DIORAMA (Homepage #work) */
+  OBP.registerScene("work-flagship-diorama", function (h, ctx) {
+    renderProjectModel(h, ctx, ctx.state.activeWork || "motor-scada");
+  });
+
+  function renderLabOrbit(h, ctx, activeIdx) {
     var t = ctx.t;
-    h.addMesh(M.sph1, { pos: [0, 0, 0], scl: [0.46, 0.46, 0.46], color: "#5EEAD4", emissive: "#0B5D4E" });
+    h.addGrid(-0.95, 5.6, 10, "#172230", 0.45);
+    h.addMesh(M.octa, { pos: [0, 0.12, 0], rot: [t * 0.3, t * 0.8, 0], scl: [0.62, 0.62, 0.62], color: "#5EEAD4", emissive: "#0B5D4E", metal: 0.8 });
     for (var i = 0; i < 9; i += 1) {
       var a = (i / 9) * Math.PI * 2 + t * 0.32;
       var rad = 1.45 + (i % 2) * 0.38;
-      var col = i < 2 || i === 5 ? "#FDE68A" : "#60A5FA";
-      var p = [Math.cos(a) * rad, Math.sin(a * 2) * 0.25, Math.sin(a) * rad];
-      h.addMesh(M.sphLow, { pos: p, scl: [0.28, 0.28, 0.28], color: col, emissive: col });
-      h.addLineSegment([0, 0, 0], p, col, 0.4);
+      var isHi = activeIdx ? (i + 1 === activeIdx) : false;
+      var col = isHi ? "#5EEAD4" : (i < 2 || i === 5 ? "#FDE68A" : "#60A5FA");
+      var p = [Math.cos(a) * rad, Math.sin(a * 2) * 0.24, Math.sin(a) * rad];
+      h.addMesh(isHi ? M.octa : M.sphLow, {
+        pos: p,
+        rot: isHi ? [t, t * 1.4, 0] : [0, 0, 0],
+        scl: isHi ? [0.44, 0.44, 0.44] : [0.28, 0.28, 0.28],
+        color: col,
+        emissive: col,
+      });
+      h.addLineSegment([0, 0.12, 0], p, col, isHi ? 0.95 : 0.38);
+      if (isHi) {
+        makeStreamParticles(h, "#5EEAD4", 8, 0.9, t, function (u) {
+          return [p[0] * u, 0.12 + (p[1] - 0.12) * u, p[2] * u];
+        }, 10);
+      }
     }
+  }
+
+  OBP.registerScene("labs-hub-3d", function (h, ctx) {
+    renderLabOrbit(h, ctx, ctx.state.activeLab || 0);
+  });
+
+  /* 15. HOMEPAGE 9-LAB CONSTELLATION & PARAMETRIC ORBIT (#labs-showcase) */
+  OBP.registerScene("labs-constellation-3d", function (h, ctx) {
+    renderLabOrbit(h, ctx, Number(ctx.state.activeLab || 2));
   });
 
   /* Cached Parametric 3D Mesh per Lab Parameter */
@@ -625,6 +779,42 @@
     });
     document.querySelectorAll("[data-3d-reset]").forEach(function (b) {
       b.addEventListener("click", function () { OBP.resetView(b.getAttribute("data-3d-reset")); });
+    });
+    document.querySelectorAll("[data-3d-cam]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var target = b.getAttribute("data-3d-target");
+        var preset = b.getAttribute("data-3d-cam") || "hero";
+        if (typeof OBP.setCameraPreset === "function") OBP.setCameraPreset(target, preset);
+        if (b.parentElement) {
+          b.parentElement.querySelectorAll("[data-3d-cam]").forEach(function (sib) {
+            sib.classList.toggle("is-active", sib === b);
+          });
+        }
+      });
+    });
+    document.querySelectorAll("[data-work-3d]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var slug = b.getAttribute("data-work-3d") || "motor";
+        OBP.setSceneState("work-flagship-diorama", { activeWork: slug });
+        OBP.triggerScan("work-3d-canvas");
+        if (b.parentElement) {
+          b.parentElement.querySelectorAll("[data-work-3d]").forEach(function (sib) {
+            sib.classList.toggle("is-active", sib === b);
+          });
+        }
+      });
+    });
+    document.querySelectorAll("[data-lab-3d]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var num = Number(b.getAttribute("data-lab-3d") || 2);
+        OBP.setSceneState("labs-constellation-3d", { activeLab: num });
+        OBP.triggerScan("home-labs-3d-canvas");
+        if (b.parentElement) {
+          b.parentElement.querySelectorAll("[data-lab-3d]").forEach(function (sib) {
+            sib.classList.toggle("is-active", sib === b);
+          });
+        }
+      });
     });
 
     var heroWrap = document.getElementById("hero-3d-wrap");
