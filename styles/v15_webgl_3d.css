@@ -22,7 +22,16 @@
 }
 
 .hero-3d-wrap.is-3d-live .hero-schematic-img {
-  opacity: 0.14;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero-3d-wrap.is-2d-fallback .hero-schematic-img,
+html[data-3d-mode="eco"] .hero-3d-wrap .hero-schematic-img {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .webgl-3d-canvas {

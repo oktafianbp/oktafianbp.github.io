@@ -1,10 +1,8 @@
 {
   "schema_version": "a2a/1.0",
   "name": "Oktafian Bayu Prakosa Industrial OS & Verified Engineering Agent",
-  "description": "Deterministic, zero-hallucination OT-IT & Power Engineering platform with a Remote MCP Server (5 tools), 5 standalone interactive web apps, grounded 45-chunk EN/ID Q&A, JD matcher, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS anchors.",
-  "url": "https://oktafianbp.github.io/",
-  "edge_mirror_url": "https://oktafianbp-portfolio.pages.dev/",
-  "version": "13.0.0",
+  "version": "18.1.0",
+  "description": "Deterministic, zero-hallucination OT-IT & Power Engineering platform with 21 MPA pages, 7 Blender CAD GLBs, a Remote MCP Server (5 tools), 13 Cloudflare Edge APIs, 5 standalone interactive web apps, grounded 45-chunk EN/ID Q&A, JD matcher, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS anchors.",
   "provider": {
     "organization": "Oktafian Bayu Prakosa, S.T.",
     "url": "https://github.com/oktafianbp",
@@ -25,10 +23,21 @@
     "pushNotifications": false,
     "zeroHallucinationGuardrail": true,
     "remoteMcp": true,
-    "bilingual": ["en", "id"]
+    "bilingual": [
+      "en",
+      "id"
+    ]
   },
-  "defaultInputModes": ["text/plain", "application/json"],
-  "defaultOutputModes": ["application/json", "text/vcard", "text/calendar", "image/svg+xml"],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/vcard",
+    "text/calendar",
+    "image/svg+xml"
+  ],
   "skills": [
     {
       "id": "remote-mcp-server",
@@ -66,5 +75,7 @@
       "description": "Generates privacy-safe RFC 6350 .vcf contact cards and RFC 5545 .ics interview invites.",
       "endpoint": "https://oktafianbp-portfolio.pages.dev/api/vcard"
     }
-  ]
+  ],
+  "url": "https://oktafianbp.github.io/",
+  "edge_mirror_url": "https://oktafianbp-portfolio.pages.dev/"
 }

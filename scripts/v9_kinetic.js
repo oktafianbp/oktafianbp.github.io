@@ -201,7 +201,10 @@
     window.dispatchEvent(new CustomEvent("obp:viewmode", { detail: { mode: valid } }));
     logTrace("VIEW_MODE", "mode=" + valid);
     if (announceChange) {
-      var labels = { overview: "Balanced overview mode.", hr: "Recruiter 10-second executive brief active.", eng: "Principal engineer specification mode active (all technical details expanded)." };
+      var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+      var labels = isId
+        ? { overview: "Mode ringkasan seimbang aktif.", hr: "Ringkasan eksekutif HR 10 detik aktif.", eng: "Mode spesifikasi Principal Engineer aktif (seluruh detail teknis terbuka)." }
+        : { overview: "Balanced overview mode.", hr: "Recruiter 10-second executive brief active.", eng: "Principal engineer specification mode active (all technical details expanded)." };
       toast(labels[valid]);
     }
   }
@@ -607,10 +610,57 @@
     }
     logTrace("GLOBE_FOCUS", btn.getAttribute("data-globe-label") || "");
   }
-  globeBtns.forEach(function (b) { b.addEventListener("click", function () { selectGlobePin(b); }); });
+  function isGlobeAdaptiveDeferred() {
+    var root = document.documentElement;
+    var narrow = (window.innerWidth || 1280) < 1024;
+    var eco = root.getAttribute("data-3d-mode") === "eco";
+    var hr = root.getAttribute("data-visitor-mode") === "hr" || root.getAttribute("data-view-mode") === "hr";
+    var saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    var lowCore = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4;
+    return narrow || eco || hr || saveData || lowCore || prefersReduced();
+  }
 
-  function mountCobeGlobe() {
+  var globeUserOptIn = false;
+  function ensureGlobeOptInBtn() {
+    if (!globeCanvas || !globeCanvas.parentElement || globeInstance || globeUserOptIn) return;
+    var host = globeCanvas.parentElement;
+    var btn = host.querySelector(".obp-globe-optin-btn");
+    if (!isGlobeAdaptiveDeferred()) {
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-outline btn-sm obp-globe-optin-btn";
+      btn.style.cssText = "margin-top:8px;";
+      btn.addEventListener("click", function () {
+        globeUserOptIn = true;
+        btn.hidden = true;
+        mountCobeGlobe(true);
+      });
+      host.appendChild(btn);
+    }
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+    btn.hidden = false;
+    btn.textContent = isId ? "Muat Visual 3D" : "Load 3D Visual";
+  }
+
+  globeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      globeUserOptIn = true;
+      selectGlobePin(b);
+      mountCobeGlobe(true);
+    });
+  });
+
+  function mountCobeGlobe(forceOptIn) {
     if (!globeCanvas || globeInstance) return;
+    if (!forceOptIn && !globeUserOptIn && isGlobeAdaptiveDeferred()) {
+      globeCanvas.setAttribute("data-fallback", "true");
+      ensureGlobeOptInBtn();
+      return;
+    }
     // Detect WebGL gently before instantiating so headless browsers without GPU never throw
     var testGl = null;
     try {
@@ -667,10 +717,11 @@
     var gIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         globeInView = entry.isIntersecting;
-        if (entry.isIntersecting) mountCobeGlobe();
+        if (entry.isIntersecting) mountCobeGlobe(false);
       });
     }, { rootMargin: "160px" });
     gIo.observe(globeCanvas);
+    window.addEventListener("obp:langchange", ensureGlobeOptInBtn);
   }
 
   // 60-Second Guided Recruiter Tour (driver.js, strictly opt-in on click).

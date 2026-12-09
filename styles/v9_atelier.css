@@ -1304,21 +1304,22 @@ dialog[open] {
 }
 
 .hero-plate-v10 .plate-body {
-  background: #F7F7F4;
-  color: #111315;
+  background: #0E151D;
+  color: #E2E8F0;
   margin: 10px;
   border-radius: 8px;
+  border: 1px solid #24303D;
 }
 
 .hero-plate-v10 .plate-caption-bar {
-  background: #ECECE7;
-  color: #111315;
-  border-top: 1px solid #DCDCD6;
+  background: #141C25;
+  color: #CBD5E1;
+  border-top: 1px solid #24303D;
   border-radius: 0 0 8px 8px;
 }
 
 .hero-plate-v10 .plate-caption-bar a {
-  color: #08473B;
+  color: #5EEAD4;
   font-weight: 700;
 }
 

@@ -467,6 +467,9 @@
     renderCompareCard(cmpBefore, sc.before, "cmp-before");
     renderCompareCard(cmpAfter, sc.after, "cmp-after");
     if (cmpDelta) cmpDelta.textContent = sc.delta;
+    if (typeof window.OBP_TRANSLATE_TREE === "function" && cmpStage && cmpStage.parentElement) {
+      window.OBP_TRANSLATE_TREE(cmpStage.parentElement);
+    }
   }
 
   function setCompareSplit(pct) {

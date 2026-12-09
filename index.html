@@ -37,12 +37,12 @@
   <script src="scripts/theme-boot.js?v=13.0.0"></script>
   <link rel="stylesheet" href="styles/tokens.css?v=13.0.0">
   <link rel="stylesheet" href="scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
-  <link rel="stylesheet" href="styles/monograph.css?v=18.0.0">
-  <link rel="stylesheet" href="styles/v9_atelier.css?v=13.0.0">
-  <link rel="stylesheet" href="styles/v13_apps.css?v=14.0.0">
+  <link rel="stylesheet" href="styles/monograph.css?v=18.1.0">
+  <link rel="stylesheet" href="styles/v9_atelier.css?v=18.1.0">
+  <link rel="stylesheet" href="styles/v13_apps.css?v=18.1.0">
   <link rel="stylesheet" href="styles/v14_3d_studio.css?v=14.0.0">
-  <link rel="stylesheet" href="styles/v15_webgl_3d.css?v=18.0.0">
-  <link rel="stylesheet" href="styles/v16_3d_experience.css?v=18.0.0">
+  <link rel="stylesheet" href="styles/v15_webgl_3d.css?v=18.1.0">
+  <link rel="stylesheet" href="styles/v16_3d_experience.css?v=18.1.0">
   
 <script type="application/ld+json">
 {
@@ -113,7 +113,7 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 18.0 · BLENDER CAD PBR OS</span>
+        <span id="status-edge-origin">REV 18.1 · BLENDER CAD PBR OS</span>
       </div>
       <div class="status-telemetry-right">
         <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
@@ -237,7 +237,7 @@
 
     <aside class="hero-plate hero-plate-v10" data-spotlight aria-label="Flagship engineering visual plate">
       <div class="plate-head">
-        <span class="plate-kicker">REV 18.0 · LIVE INSTRUMENT SPECIMEN PLATE</span>
+        <span class="plate-kicker">REV 18.1 · LIVE INSTRUMENT SPECIMEN PLATE</span>
         <div class="plate-tabs" role="tablist" aria-label="Switch hero plate view">
           <button type="button" role="tab" class="plate-tab-btn" id="hero-tab-arch" data-hero-tab="arch" aria-selected="true">System Flow</button>
           <button type="button" role="tab" class="plate-tab-btn" id="hero-tab-plate" data-hero-tab="photo" aria-selected="false">Field Photos</button>
@@ -247,11 +247,11 @@
       <div id="hero-panel-arch" class="plate-body" data-hero-panel="arch">
         <div id="hero-3d-wrap" class="hero-3d-wrap is-3d-live">
           <img src="assets/diagrams/architecture_dualcore_emc.svg" width="860" height="230" fetchpriority="high" decoding="async" alt="Dual-Core ESP32 EMC isolated architecture linking 15 kW motor protection Core 1 with Core 0 Web SCADA" class="hero-schematic-img">
-          <canvas id="hero-3d-canvas" class="webgl-3d-canvas webgl-hero-overlay" data-3d-scene="hero-motor-panel" data-3d-transparent aria-hidden="true"></canvas>
+          <canvas id="hero-3d-canvas" class="webgl-3d-canvas webgl-hero-overlay" data-pbr-scene="pbr-hero-motor" data-pbr-mode="normal" aria-hidden="true"></canvas>
           <div class="hero-3d-toolbar">
-            <button type="button" class="webgl-ctrl-btn is-active" id="hero-3d-toggle" aria-pressed="true">2D CAD</button>
-            <button type="button" class="webgl-ctrl-btn" id="hero-3d-scan">Scan</button>
-            <button type="button" class="webgl-ctrl-btn" data-3d-cam="cad" data-3d-target="hero-3d-canvas">CAD</button>
+            <button type="button" class="webgl-ctrl-btn is-active" id="hero-3d-toggle" aria-pressed="true" data-i18n="hero.btn_2d">2D Schematic</button>
+            <button type="button" class="webgl-ctrl-btn" id="hero-3d-scan" data-i18n="hero.btn_scan">Scan</button>
+            <button type="button" class="webgl-ctrl-btn" id="hero-3d-top" aria-pressed="false" data-i18n="hero.btn_top">Top View</button>
           </div>
         </div>
         <div class="plate-caption-bar">
@@ -361,7 +361,7 @@
 <section id="industrial-os-apps" class="ios-apps-launcher" aria-label="Oktafian Industrial OS standalone web applications">
   <div class="matcher-head" style="margin-bottom:8px;">
     <div>
-      <p class="section-index" data-i18n="apps.kicker">00 / OKTAFIAN INDUSTRIAL OS · 5 STANDALONE FULL-SCREEN WEB APPS + REMOTE MCP</p>
+      <p class="section-index" data-i18n="apps.kicker">00.1 / OKTAFIAN INDUSTRIAL OS · 5 STANDALONE FULL-SCREEN WEB APPS + REMOTE MCP</p>
       <h2 data-i18n="apps.heading">Launch Live Engineering Workspaces (Beyond Static CV Pages)</h2>
     </div>
     <span id="geo-framing-pill" class="telemetry-pill mono" data-state="ok">Edge Geo-Aware · IABEE Washington Accord + ETS TOEFL 590 C1</span>
@@ -442,9 +442,9 @@
 <section id="studio-3d-showcase" class="studio-3d-band" aria-label="3D Studio Concept Mockups, X-Ray Blueprint Reveal, Optical Scan & Exploded 3D OT-IT Stack">
   <div class="studio-3d-head">
     <div>
-      <span class="studio-3d-kicker" data-i18n="studio.kicker">00 · FUNCTIONAL 3D ENGINEERING SHOWCASE · 6 BLENDER CAD SYSTEMS</span>
+      <span class="studio-3d-kicker" data-i18n="studio.kicker">00.2 / FUNCTIONAL 3D ENGINEERING SHOWCASE · 6 BLENDER CAD SYSTEMS</span>
       <h2 class="studio-3d-title" data-i18n="studio.heading">Interactive 3D Systems Built From Verified Project Specs</h2>
-      <p class="studio-3d-sub" data-i18n="studio.sub">Modular Blender hard-surface CAD GLBs (215 KB total, lazy-loaded via IntersectionObserver) with adaptive FPS, 1-click sequential automation demos, 0-100% Explode CAD, and instant real-photo fallback.</p>
+      <p class="studio-3d-sub" data-i18n="studio.sub">Modular Blender hard-surface CAD GLBs (515.4 KB total, lazy-loaded via IntersectionObserver) with adaptive FPS, 1-click sequential automation demos, 0-100% Explode CAD, and instant real-photo fallback.</p>
     </div>
     <div class="studio-3d-toolbar" role="toolbar" aria-label="3D Studio Controls">
       <div class="studio-3d-toolbar" role="tablist" aria-label="Switch between 3D Mockup Gallery and Exploded 3D OT-IT Stack">
@@ -778,7 +778,7 @@
   <div class="matcher-shell">
     <div class="matcher-head">
       <div>
-        <p class="section-index" data-i18n="matcher.kicker">01 / WHY HIRE OKTAFIAN · VERIFIED EXPERIENCE &amp; DAY-1 VALUE BY ROLE</p>
+        <p class="section-index" data-i18n="matcher.kicker">01.1 / WHY HIRE OKTAFIAN · VERIFIED EXPERIENCE &amp; DAY-1 VALUE BY ROLE</p>
         <h2 data-i18n="matcher.heading">What Oktafian Brings to Your Engineering Team on Day 1</h2>
         <p class="matcher-sub" data-i18n="matcher.sub">Choose the role you are hiring for below to see Oktafian's direct field experience, measurable industrial outcomes, matching 2-page CV, and verified project proofs immediately (100% grounded in signed reports, shipped hardware, and automated CI).</p>
       </div>
@@ -892,7 +892,7 @@
 <section id="purdue-section" class="purdue-band" aria-label="Purdue ISA-95 OT-IT architecture layer selector">
   <div class="purdue-top">
     <div>
-      <p class="section-index">01 · OT-IT STACK · PURDUE / ISA-95 MODEL (PLAYABLE)</p>
+      <p class="section-index">01.2 / OT-IT STACK · PURDUE / ISA-95 MODEL (PLAYABLE)</p>
       <h2 class="purdue-h2" data-i18n="purdue.heading">OT-IT Purdue Architecture (L0 Field to L4 Enterprise)</h2>
       <p class="purdue-note">Continuous ownership across physical protection and audited software, aligned with IEC 62443-3-2 and NIST SP 800-82 Rev. 3 segmentation principles.</p>
     </div>
@@ -966,7 +966,7 @@
 <section id="work" class="band-section" aria-label="Selected flagship engineering case studies">
   <div class="band-header">
     <div>
-      <p class="section-index">02 / SELECTED FLAGSHIP SYSTEMS &amp; 11-PROJECT ARCHIVE</p>
+      <p class="section-index">02.1 / SELECTED FLAGSHIP SYSTEMS &amp; 11-PROJECT ARCHIVE</p>
       <h2 data-i18n="work.heading">Engineering Case Studies &amp; Physical Evidence</h2>
     </div>
     <div class="filter-group" role="group" aria-label="Filter flagship case studies by focus area">
@@ -976,10 +976,10 @@
     </div>
   </div>
   <div class="work-3d-shortcut-bar" role="region" aria-label="Unified Blender CAD 3D showcase link">
-    <span data-i18n="work.3d_consolidated">Unified 3D Showcase: All 6 modular Blender CAD GLB models (Motor 15 kW, PLN 20 kV, KKN RTH Cingkrang, PLC S7-1200, Cost Vault, Thesis) live in Section 00 without duplicate GPU canvases.</span>
+    <span data-i18n="work.3d_consolidated">Unified 3D Showcase: All 6 modular Blender CAD GLB models (Motor 15 kW, PLN 20 kV, KKN RTH Cingkrang, PLC S7-1200, Cost Vault, Thesis) live in Section 00.2 without duplicate GPU canvases.</span>
     <a class="btn btn-outline btn-sm" href="#studio-3d-showcase" data-i18n="work.3d_jump">Open 6 Live 3D Systems -&gt;</a>
   </div>
-  <p class="filter-meta" id="filter-status-text">Showing 5 of 5 flagship case studies (paired with 6 live Blender CAD 3D systems above). Click any title for full constraints, ADRs, and build evidence.</p>
+  <p class="filter-meta" id="filter-status-text">Showing 5 of 5 editorial case studies (covering all 6 live Blender CAD 3D systems in Section 00.2). Click any title for full constraints, ADRs, and build evidence.</p>
 
   <div id="work-empty-state" class="empty-state" hidden>
     <p>No projects match the active filter.</p>
@@ -1158,7 +1158,7 @@
   <div id="all-projects" class="archive-block">
     <div class="archive-head">
       <div>
-        <p class="section-index">02 · COMPLETE SHIPPED PORTFOLIO · 100% SYNCED WITH GITHUB, LINKEDIN &amp; NOTION</p>
+        <p class="section-index">02.2 / COMPLETE SHIPPED PORTFOLIO · 100% SYNCED WITH GITHUB, LINKEDIN &amp; NOTION</p>
         <h3>All 11 Verified Engineering Projects &amp; Repositories</h3>
       </div>
       <div class="archive-head-controls">
@@ -1543,7 +1543,7 @@
               <td class="mono num-col">2026</td>
               <td><strong>Dual-Edge OT-IT Portfolio, 7 Cloudflare APIs (D1/Turnstile) &amp; 9 Colab Labs</strong></td>
               <td>Platform / Edge DevSecOps</td>
-              <td>15 MPA pages · 7 Edge Functions · 9 Colab (+2 WASM) · CycloneDX 1.6 SBOM</td>
+              <td>21 MPA pages · 13 Edge APIs · 9 Colab (+2 WASM) · CycloneDX 1.6 SBOM</td>
               <td class="table-links">
                 <a href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">Primary</a>
                  · <a href="labs/">Lab</a>
@@ -1968,7 +1968,7 @@
   <div class="workbench-inner">
     <div class="band-header band-header-dark">
       <div>
-        <p class="section-index section-index-dark">05 / CALIBRATED INSTRUMENTATION BENCH (ANSI/ISA-101)</p>
+        <p class="section-index section-index-dark">05.1 / CALIBRATED INSTRUMENTATION BENCH (ANSI/ISA-101)</p>
         <h2 data-i18n="sim.heading">Interactive SCADA &amp; Digital Twin Workbench</h2>
       </div>
       <div class="bench-utils">
@@ -2325,7 +2325,7 @@
 <section id="labs-showcase" class="band-section" aria-label="Verified Google Colab Pro engineering reports">
   <div class="band-header">
     <div>
-      <p class="section-index">05 · VERIFIED COMPUTATIONAL LAB REPORTS (ZERO LOGIN WALL)</p>
+      <p class="section-index">05.2 / VERIFIED COMPUTATIONAL LAB REPORTS (ZERO LOGIN WALL)</p>
       <h2 data-i18n="labs.heading">Google Colab Pro Simulation Dossiers</h2>
     </div>
     <a class="btn btn-outline btn-sm" href="labs/" data-i18n="labs.all">View All 9 Reports</a>
@@ -2508,7 +2508,7 @@
 <section id="telemetry" class="band-section band-divider" aria-label="Automated repository CI telemetry and engineering standards">
   <div class="band-header">
     <div>
-      <p class="section-index">06 / VERIFIED CODE HYGIENE, 13 EDGE APIS &amp; STANDARDS</p>
+      <p class="section-index">06.1 / VERIFIED CODE HYGIENE, 13 EDGE APIS &amp; STANDARDS</p>
       <h2 data-i18n="telemetry.heading">Live Repository CI Verification</h2>
     </div>
     <div class="telemetry-controls">
@@ -2657,7 +2657,7 @@
           <tr>
             <td><strong>Enterprise Software &amp; OT-IT</strong></td>
             <td>Aligned with ISO 37001 SoD, OWASP Top 10:2025, ASVS 5.0, NIST SP 800-82</td>
-            <td>Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, GitLab/GitHub CI, CycloneDX 1.5</td>
+            <td>Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, GitLab/GitHub CI, CycloneDX 1.6</td>
           </tr>
           
           <tr>
@@ -2675,7 +2675,7 @@
 <section id="about" class="band-section band-divider" aria-label="Experience timeline, leadership stories, coursework and academic verification">
   <div class="band-header">
     <div>
-      <p class="section-index">06 · EXPERIENCE, LEADERSHIP, 3D JAVA MAP &amp; VERIFICATION</p>
+      <p class="section-index">06.2 / EXPERIENCE, LEADERSHIP, 3D JAVA MAP &amp; VERIFICATION</p>
       <h2 data-i18n="about.heading">Field Discipline, STAR Leadership &amp; Academic Foundations</h2>
     </div>
   </div>
@@ -2949,7 +2949,7 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 18.0 · Oktafian Blender CAD PBR OS</span>
+        <span>REV 18.1 · Oktafian Blender CAD PBR OS</span>
         <span>5 Live Apps · 7 Blender CAD GLBs · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
@@ -3238,16 +3238,16 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="scripts/main.js?v=18.0.0" defer></script>
-  <script src="scripts/v9_kinetic.js?v=18.0.0" defer></script>
-  <script src="scripts/v11_flagship.js?v=14.0.0" defer></script>
+  <script src="scripts/main.js?v=18.1.0" defer></script>
+  <script src="scripts/v9_kinetic.js?v=18.1.0" defer></script>
+  <script src="scripts/v11_flagship.js?v=18.1.0" defer></script>
   <script src="scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="scripts/v14_3d_studio.js?v=14.0.0" defer></script>
-  <script src="scripts/v15_webgl_core.js?v=17.0.0" defer></script>
-  <script src="scripts/v15_scenes.js?v=18.0.0" defer></script>
-  <script src="scripts/v17_three_pbr_core.js?v=18.0.0" defer></script>
-  <script src="scripts/v16_3d_experience.js?v=18.0.0" defer></script>
+  <script src="scripts/v15_webgl_core.js?v=18.1.0" defer></script>
+  <script src="scripts/v15_scenes.js?v=18.1.0" defer></script>
+  <script src="scripts/v17_three_pbr_core.js?v=18.1.0" defer></script>
+  <script src="scripts/v16_3d_experience.js?v=18.1.0" defer></script>
   
 <script src="scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="scripts/vendor/metric-roll.js" integrity="sha384-jZiaJIz+7S/uiMgWMvLpHc7cElbSJhLnQRDRATU/e2YTQYz0E3DmK7UVjH5UwXEv" defer></script>

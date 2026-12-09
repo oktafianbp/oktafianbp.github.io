@@ -2,8 +2,9 @@
 (function () {
   "use strict";
 
-  var MAX_GL_CONTEXTS = 4;
+  var MAX_GL_CONTEXTS = 3;
   var STORAGE_KEY = "obp-3d-mode";
+  var SECONDARY_CANVAS_IDS = { "role-3d-canvas": 1, "skills-3d-canvas": 1, "home-labs-3d-canvas": 1 };
   var registries = {};
   var stages = [];
   var activeGlStages = [];
@@ -21,6 +22,47 @@
 
   function prefersReduced() {
     return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function isHrFastMode() {
+    var root = document.documentElement;
+    return root.getAttribute("data-visitor-mode") === "hr"
+      || root.getAttribute("data-view-mode") === "hr"
+      || window.location.search.indexOf("mode=hr") !== -1;
+  }
+
+  function isAdaptiveConstrained() {
+    var narrow = (window.innerWidth || 1280) < 1024;
+    var saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    var lowCore = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4;
+    return narrow || mode === "eco" || isHrFastMode() || saveData || lowCore || prefersReduced();
+  }
+
+  function ensureOptInButton(stage) {
+    if (!stage || !stage.canvas || !stage.canvas.parentElement) return;
+    var host = stage.canvas.parentElement;
+    var btn = host.querySelector(".obp-secondary-3d-optin");
+    if (stage.userOptIn || !isAdaptiveConstrained()) {
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-outline btn-sm obp-secondary-3d-optin";
+      btn.style.cssText = "position:absolute;right:12px;bottom:12px;z-index:5;background:rgba(11,15,20,0.88);color:#5EEAD4;border-color:rgba(94,234,212,0.45);";
+      btn.addEventListener("click", function () {
+        stage.userOptIn = true;
+        btn.hidden = true;
+        if (mode === "eco") setMode("full");
+        drawStageFrame(stage, performance.now() / 1000, 0.016);
+        ensureLoop();
+      });
+      if (getComputedStyle(host).position === "static") host.style.position = "relative";
+      host.appendChild(btn);
+    }
+    btn.hidden = false;
+    btn.textContent = lang() === "id" ? "Muat Visual 3D" : "Load 3D Visual";
   }
 
   function lang() {
@@ -603,6 +645,15 @@
 
   function ensureStageContext(stage) {
     if (mode !== "full") return "eco";
+    var isSecondary = Boolean(SECONDARY_CANVAS_IDS[stage.id]);
+    if (isSecondary && isAdaptiveConstrained() && !stage.userOptIn) {
+      if (stage.gl) releaseStageGl(stage);
+      ensureOptInButton(stage);
+      if (!stage.ctx2d) {
+        try { stage.ctx2d = stage.canvas.getContext("2d"); } catch (_e) { stage.ctx2d = null; }
+      }
+      return stage.ctx2d ? "canvas2d" : "none";
+    }
     if (stage.gl) {
       if (typeof stage.gl.isContextLost === "function" && stage.gl.isContextLost()) {
         releaseStageGl(stage);
@@ -612,13 +663,15 @@
       }
     }
     if (!stage.forceCanvas2d) {
+      // Strict LRU eviction: always release least-recently-used offscreen secondary stage first so main 7-GLB Three.js renderer never loses context
       while (activeGlStages.length >= MAX_GL_CONTEXTS) {
-        var offscreenVictim = null;
-        for (var v = 0; v < activeGlStages.length; v += 1) {
-          if (!activeGlStages[v].visible) { offscreenVictim = activeGlStages[v]; break; }
-        }
-        if (!offscreenVictim) break;
-        releaseStageGl(offscreenVictim);
+        var sorted = activeGlStages.slice().sort(function (a, b) {
+          if (a.visible !== b.visible) return a.visible ? 1 : -1;
+          return (a.lastUsed || 0) - (b.lastUsed || 0);
+        });
+        var victim = sorted[0];
+        if (!victim || victim === stage) break;
+        releaseStageGl(victim);
       }
       if (activeGlStages.length < MAX_GL_CONTEXTS) {
         var gl = null;
@@ -1105,7 +1158,20 @@
     }
     window.addEventListener("scroll", updateScroll, { passive: true });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) ensureLoop(); });
-    window.addEventListener("obp:langchange", updateGlobalModeBtn);
+    window.addEventListener("obp:langchange", function () {
+      updateGlobalModeBtn();
+      stages.forEach(function (s) {
+        if (SECONDARY_CANVAS_IDS[s.id]) ensureOptInButton(s);
+      });
+    });
+    window.addEventListener("obp:viewmode", function () {
+      stages.forEach(function (s) {
+        if (SECONDARY_CANVAS_IDS[s.id] && isAdaptiveConstrained() && !s.userOptIn) {
+          releaseStageGl(s);
+          ensureOptInButton(s);
+        }
+      });
+    });
 
     var nodes = document.querySelectorAll("canvas[data-3d-scene]");
     for (var i = 0; i < nodes.length; i += 1) {

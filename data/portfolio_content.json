@@ -871,7 +871,7 @@
       "year": "2026",
       "title": "Dual-Edge OT-IT Portfolio, 7 Cloudflare APIs (D1/Turnstile) & 9 Colab Labs",
       "discipline": "Platform / Edge DevSecOps",
-      "proof": "15 MPA pages · 7 Edge Functions · 9 Colab (+2 WASM) · CycloneDX 1.6 SBOM",
+      "proof": "21 MPA pages · 13 Edge APIs · 9 Colab (+2 WASM) · CycloneDX 1.6 SBOM",
       "case_url": "https://oktafianbp-portfolio.pages.dev/api/dossier",
       "lab_url": "labs/",
       "repo_url": "https://github.com/oktafianbp/oktafianbp.github.io"
@@ -901,7 +901,7 @@
     {
       "domain": "Enterprise Software & OT-IT",
       "standards": "Aligned with ISO 37001 SoD, OWASP Top 10:2025, ASVS 5.0, NIST SP 800-82",
-      "stack": "Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, GitLab/GitHub CI, CycloneDX 1.5"
+      "stack": "Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, GitLab/GitHub CI, CycloneDX 1.6"
     },
     {
       "domain": "Documentation & Comms",

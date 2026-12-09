@@ -218,6 +218,7 @@ def main() -> int:
                 failures.append(f"Flagship filter unexpected: {vis_soft}")
 
             # 13. v9.0 2-Tier All-Skills & Specialization Matrix (Table | Purdue + search)
+            page.evaluate("() => { const d = document.querySelector('.skill-details-fold'); if (d) d.open = true; }")
             page.click("[data-skill-view='layers']")
             if page.evaluate("() => document.getElementById('skill-view-layers').hidden"):
                 failures.append("Skill matrix Purdue layer view failed.")

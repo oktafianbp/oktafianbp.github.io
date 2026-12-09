@@ -1,10 +1,11 @@
 {
-  "version": "13.0.0",
+  "version": "18.1.0",
   "built_on": "2026-12-06",
-  "manifest_digest": "ad6fded27730",
+  "manifest_digest": "d51339f1f0d1",
   "mpa_pages": 21,
   "apps_count": 5,
   "edge_endpoints": 13,
+  "blender_cad_glbs": 7,
   "wasm_labs": 2,
   "public_labs": 9
 }

@@ -224,7 +224,8 @@
     [/\bAsk Agent\b/g, "Tanya Agen"],
     [/\bCopy Link\b/g, "Salin Tautan"],
     [/\bCopied\b/g, "Tersalin"],
-    [/\bVerified\b/g, "Terverifikasi"],
+    [/\bVerified Outcomes:/g, "Hasil Terverifikasi:"],
+    [/\bVerified Proof\b/g, "Bukti Terverifikasi"],
     [/\bPassed\b/g, "Lolos"],
     [/\bHealthy\b/g, "Sehat"],
     [/\bReady\b/g, "Siap"],
@@ -248,7 +249,7 @@
           if (enTextNodes.has(tn)) tn.nodeValue = enTextNodes.get(tn);
         });
       }
-      var nodes = rootEl.querySelectorAll("h1, h2, h3, h4, h5, p, a, button, span, label, th, td, li, summary, figcaption, dt, dd, strong, small, option");
+      var nodes = rootEl.querySelectorAll("h1, h2, h3, h4, h5, p, a, button, span, label, th, td, li, summary, figcaption, dt, dd, strong, small, option, .spec-proof, .kv-key");
       for (var i = 0; i < nodes.length; i += 1) {
         var el = nodes[i];
         if (el.hasAttribute("data-i18n") || el.closest("[data-no-i18n], pre, code, .code-box") || SKIP_TAGS[el.tagName]) continue;

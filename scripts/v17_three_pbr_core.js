@@ -1,4 +1,10 @@
-/* Oktafian Bayu Prakosa v18.0 - Lazy Adaptive Three.js PBR + 7 Modular Blender CAD GLBs (<220 KB) + Non-Pinning GSAP ScrollTrigger & Demo Otomasi */
+/* Oktafian Bayu Prakosa v18.1 - Precision Industrial CAD Three.js PBR Engine:
+ * - Lazy-loaded Three.js + CSP-safe MeshoptDecoder + GSAP ScrollTrigger (non-pinning)
+ * - ACESFilmicToneMapping (1.15), RoomEnvironment IBL (envMapIntensity 1.35), 3-point lighting, FOV 36 deg
+ * - Soft radial contact-shadow/AO disc + merged CAD EdgesGeometry (35 deg, opacity 0.21) per Explode group (<=20 draw calls)
+ * - Adaptive FPS (60fps active/demo, ~26fps idle, 0fps offscreen/hidden), DPR cap (1.75 desktop / 1.25 mobile)
+ * - Powers Hero GBR. 00 + 6 Showcase CAD GLBs + Java 3D Career Map + 5 Mini App Previews
+ */
 (function () {
   "use strict";
 
@@ -8,6 +14,7 @@
   var gsapLoading = null;
   var sharedRenderer = null;
   var sharedEnvMap = null;
+  var sharedShadowTex = null;
   var rafId = null;
   var lastIdleDrawMs = 0;
   var lastInteractMs = 0;
@@ -18,6 +25,7 @@
   var stRefreshTimer = null;
 
   var MODEL_FILES = {
+    "pbr-hero-motor": "assets/models/motor-15kw-scada.glb",
     "pbr-motor-inka": "assets/models/motor-15kw-scada.glb",
     "pbr-pln-pdkb": "assets/models/pln-20kv-pdkb.glb",
     "pbr-kkn-cingkrang": "assets/models/kkn-rth-cingkrang.glb",
@@ -28,15 +36,18 @@
   };
 
   var DEFAULT_CAMS = {
-    "pbr-motor-inka": { yaw: -0.46, pitch: 0.36, dist: 5.5, tx: 0, ty: 0.05, tz: 0 },
-    "pbr-pln-pdkb": { yaw: -0.52, pitch: 0.34, dist: 5.4, tx: 0, ty: 0.22, tz: 0 },
-    "pbr-kkn-cingkrang": { yaw: -0.56, pitch: 0.48, dist: 6.2, tx: 0, ty: -0.1, tz: 0 },
-    "pbr-plc-s71200": { yaw: -0.46, pitch: 0.38, dist: 5.6, tx: 0, ty: 0.06, tz: 0 },
-    "pbr-enterprise-sha256": { yaw: -0.44, pitch: 0.44, dist: 5.5, tx: 0, ty: 0.05, tz: 0 },
-    "pbr-thesis-paddy": { yaw: -0.45, pitch: 0.34, dist: 5.4, tx: 0, ty: 0.25, tz: 0 },
-    "pbr-java-career-map": { yaw: -0.18, pitch: 0.56, dist: 5.5, tx: 0.1, ty: 0.05, tz: 0 },
+    "pbr-hero-motor": { yaw: -0.44, pitch: 0.34, dist: 5.55, tx: -0.05, ty: -0.18, tz: 0.0 },
+    "pbr-motor-inka": { yaw: -0.42, pitch: 0.36, dist: 5.75, tx: -0.05, ty: -0.18, tz: 0.0 },
+    "pbr-pln-pdkb": { yaw: -0.46, pitch: 0.34, dist: 6.35, tx: 0.0, ty: 0.20, tz: 0.0 },
+    "pbr-kkn-cingkrang": { yaw: -0.56, pitch: 0.48, dist: 6.4, tx: 0, ty: -0.1, tz: 0 },
+    "pbr-plc-s71200": { yaw: -0.42, pitch: 0.38, dist: 6.45, tx: -0.22, ty: 0.06, tz: 0.0 },
+    "pbr-enterprise-sha256": { yaw: -0.44, pitch: 0.44, dist: 5.7, tx: 0, ty: 0.05, tz: 0 },
+    "pbr-thesis-paddy": { yaw: -0.44, pitch: 0.32, dist: 6.15, tx: 0.06, ty: 0.34, tz: 0.0 },
+    "pbr-java-career-map": { yaw: -0.18, pitch: 0.56, dist: 5.7, tx: 0.1, ty: 0.05, tz: 0 },
     "pbr-app-preview": { yaw: -0.42, pitch: 0.34, dist: 3.1, tx: 0, ty: 0, tz: 0 },
   };
+
+  var HERO_TOP_CAM = { yaw: 0.0, pitch: 1.24, dist: 6.15, tx: 0.0, ty: -0.22, tz: 0.0 };
 
   var JAVA_PINS = {
     uii: { name: "UII Yogyakarta", x: -1.15, z: -0.15, col: "#60A5FA", cam: { yaw: -0.35, pitch: 0.54, dist: 4.3, tx: -1.05, ty: 0.1, tz: -0.15 } },
@@ -165,6 +176,38 @@
     return manifestPromise;
   }
 
+  function getContactShadowTexture() {
+    if (sharedShadowTex) return sharedShadowTex;
+    var THREE = window.OBP_THREE.THREE;
+    var c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 256;
+    var ctx = c.getContext("2d");
+    // Combined subtle CAD drafting grid + soft radial AO contact shadow in ONE texture = 1 draw call total!
+    ctx.strokeStyle = "rgba(42, 74, 102, 0.26)";
+    ctx.lineWidth = 1;
+    for (var i = 0; i <= 256; i += 32) {
+      ctx.beginPath(); ctx.moveTo(i + 0.5, 0); ctx.lineTo(i + 0.5, 256); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i + 0.5); ctx.lineTo(256, i + 0.5); ctx.stroke();
+    }
+    var g = ctx.createRadialGradient(128, 128, 18, 128, 128, 118);
+    g.addColorStop(0.0, "rgba(2, 5, 10, 0.68)");
+    g.addColorStop(0.55, "rgba(2, 5, 10, 0.28)");
+    g.addColorStop(1.0, "rgba(2, 5, 10, 0.0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 256);
+    // Feather outer edges so floor blends cleanly into dark backdrop
+    ctx.globalCompositeOperation = "destination-in";
+    var mask = ctx.createRadialGradient(128, 128, 56, 128, 128, 126);
+    mask.addColorStop(0.0, "rgba(0,0,0,1)");
+    mask.addColorStop(1.0, "rgba(0,0,0,0)");
+    ctx.fillStyle = mask;
+    ctx.fillRect(0, 0, 256, 256);
+    sharedShadowTex = new THREE.CanvasTexture(c);
+    sharedShadowTex.needsUpdate = true;
+    return sharedShadowTex;
+  }
+
   function initSharedRenderer() {
     if (sharedRenderer) return true;
     if (!window.OBP_THREE || !window.OBP_THREE.THREE) return false;
@@ -195,41 +238,160 @@
     }
   }
 
-  function createBaseScene(bgHex) {
+  function createBaseScene(bgHex, showGrid) {
     var THREE = window.OBP_THREE.THREE;
     var scene = new THREE.Scene();
     if (sharedEnvMap) scene.environment = sharedEnvMap;
     scene.background = new THREE.Color(bgHex || 0x0b1017);
 
-    var key = new THREE.DirectionalLight(0xf8fafc, 2.05);
-    key.position.set(4.5, 6.2, 4.2);
+    // Calibrated 3-point CAD studio lighting (warm key + cool metallic rim + soft fill)
+    var key = new THREE.DirectionalLight(0xfff5e6, 2.25);
+    key.position.set(4.8, 6.8, 4.4);
     scene.add(key);
 
-    var rim = new THREE.DirectionalLight(0x5eead4, 1.0);
-    rim.position.set(-4.2, 3.0, -3.5);
+    var rim = new THREE.DirectionalLight(0x93c5fd, 1.25);
+    rim.position.set(-4.8, 3.6, -4.0);
     scene.add(rim);
 
-    var amb = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.65);
+    var fill = new THREE.DirectionalLight(0xcbd5e1, 0.65);
+    fill.position.set(-2.5, 2.2, 4.5);
+    scene.add(fill);
+
+    var amb = new THREE.HemisphereLight(0xdbeafe, 0x0b1119, 0.45);
     scene.add(amb);
 
-    var grid = new THREE.GridHelper(6.8, 14, 0x1e3547, 0x131f2b);
-    grid.position.y = -1.04;
-    scene.add(grid);
+    return { scene: scene, key: key, rim: rim, fill: fill, grid: null };
+  }
 
-    return { scene: scene, key: key, rim: rim, grid: grid };
+  function attachContactShadow(baseScene, modelRoot) {
+    var THREE = window.OBP_THREE.THREE;
+    modelRoot.updateMatrixWorld(true);
+    var box = new THREE.Box3().setFromObject(modelRoot);
+    if (!isFinite(box.min.y)) return;
+    var sz = new THREE.Vector3();
+    var cen = new THREE.Vector3();
+    box.getSize(sz);
+    box.getCenter(cen);
+    var plane = new THREE.Mesh(
+      new THREE.PlaneGeometry(Math.max(4.4, sz.x * 1.48), Math.max(3.6, sz.z * 1.56)),
+      new THREE.MeshBasicMaterial({
+        map: getContactShadowTexture(),
+        transparent: true,
+        depthWrite: false,
+        opacity: 0.92,
+      })
+    );
+    plane.rotation.x = -Math.PI * 0.5;
+    plane.position.set(cen.x, box.min.y + 0.004, cen.z);
+    plane.renderOrder = -1;
+    baseScene.scene.add(plane);
+    if (baseScene.grid) {
+      baseScene.grid.position.y = box.min.y - 0.004;
+    }
+  }
+
+  function addMergedCadEdges(gltfScene) {
+    var THREE = window.OBP_THREE.THREE;
+    var mergeGeometries = window.OBP_THREE.mergeGeometries;
+    if (!mergeGeometries) return;
+
+    // Group edges per top-level Explode node so edges move 100% locked with Explode CAD
+    // while keeping total WebGL draw calls strictly <= 20 per scene.
+    gltfScene.updateMatrixWorld(true);
+    var edgeMat = new THREE.LineBasicMaterial({
+      color: 0x94a3b8,
+      transparent: true,
+      opacity: 0.21,
+      depthWrite: false,
+    });
+
+    var explodeRoots = [];
+    gltfScene.traverse(function (o) {
+      if (o.userData && Array.isArray(o.userData.explodeVec)) {
+        explodeRoots.push(o);
+      }
+    });
+    if (!explodeRoots.length) explodeRoots = [gltfScene];
+
+    // Also include static root parts not inside an explodeVec group (e.g. grp_pole_20kv)
+    var covered = new Set();
+    explodeRoots.forEach(function (er) {
+      er.traverse(function (o) { covered.add(o); });
+    });
+    var ungroupedGeos = [];
+    var invSceneMat = new THREE.Matrix4().copy(gltfScene.matrixWorld).invert();
+
+    function extractGroupEdges(groupNode, invGroupMat) {
+      var geos = [];
+      groupNode.traverse(function (o) {
+        if (!o.isMesh || !o.geometry) return;
+        if (/^(led_|fx_|grp_rotor|grp_plunger)/.test(o.name)) return;
+        var mat = Array.isArray(o.material) ? o.material[0] : o.material;
+        if (mat && mat.transparent) return;
+        var relMat = new THREE.Matrix4().multiplyMatrices(invGroupMat, o.matrixWorld);
+        // Threshold 35 deg: clean single-line CAD contours on 1-seg 45 deg chamfers, zero triple-lines on 2-seg 30 deg fillets!
+        var eg = new THREE.EdgesGeometry(o.geometry, 35);
+        if (eg.attributes && eg.attributes.position && eg.attributes.position.count > 0) {
+          eg.applyMatrix4(relMat);
+          geos.push(eg);
+        } else {
+          eg.dispose();
+        }
+      });
+      if (!geos.length) return;
+      var merged = mergeGeometries(geos, false);
+      geos.forEach(function (g) { g.dispose(); });
+      if (merged) {
+        var lines = new THREE.LineSegments(merged, edgeMat);
+        lines.name = "cad_edges_" + (groupNode.name || "grp");
+        lines.frustumCulled = false;
+        groupNode.add(lines);
+      }
+    }
+
+    // Limit merged CAD edges to primary hard-surface housings -> strictly <= 20 draw calls across all 7 models!
+    explodeRoots.forEach(function (er) {
+      if (/^(grp_el817_barrier|grp_contactor_scn2|grp_ct_busbar|grp_crossarm|grp_lamps_all|grp_cones_all|grp_etag_ring|inst_div_\d+|grp_ip_box_door|grp_heater_tank|grp_conveyor|grp_plc_rack)$/.test(er.name)) return;
+      var invMat = new THREE.Matrix4().copy(er.matrixWorld).invert();
+      extractGroupEdges(er, invMat);
+    });
+
+    gltfScene.traverse(function (o) {
+      if (covered.has(o) || !o.isMesh || !o.geometry) return;
+      if (/^(led_|fx_|grp_rotor|grp_plunger|inst_bottle_|b1_)/.test(o.name)) return;
+      if (o.parent && /^(inst_bottle_|grp_bottles)/.test(o.parent.name)) return;
+      var mat = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (mat && mat.transparent) return;
+      var relMat = new THREE.Matrix4().multiplyMatrices(invSceneMat, o.matrixWorld);
+      var eg = new THREE.EdgesGeometry(o.geometry, 35);
+      if (eg.attributes && eg.attributes.position && eg.attributes.position.count > 0) {
+        eg.applyMatrix4(relMat);
+        ungroupedGeos.push(eg);
+      } else {
+        eg.dispose();
+      }
+    });
+    if (ungroupedGeos.length) {
+      var mergedRoot = mergeGeometries(ungroupedGeos, false);
+      ungroupedGeos.forEach(function (g) { g.dispose(); });
+      if (mergedRoot) {
+        var linesRoot = new THREE.LineSegments(mergedRoot, edgeMat);
+        linesRoot.name = "cad_edges_root";
+        gltfScene.add(linesRoot);
+      }
+    }
   }
 
   function buildMiniAppFallback(kind) {
     var THREE = window.OBP_THREE.THREE;
-    var base = createBaseScene(0x0c131c);
-    base.grid.visible = false;
+    var base = createBaseScene(0x0c131c, false);
     var g = new THREE.Group();
     base.scene.add(g);
-    var mIron = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.3 });
+    var mIron = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.3, envMapIntensity: 1.3 });
     var mTeal = new THREE.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x14b8a6, emissiveIntensity: 0.7, metalness: 0.3, roughness: 0.25 });
     var mAmber = new THREE.MeshStandardMaterial({ color: 0xfde68a, emissive: 0xd97706, emissiveIntensity: 0.7, metalness: 0.35, roughness: 0.25 });
     var mBlue = new THREE.MeshStandardMaterial({ color: 0x60a5fa, emissive: 0x1d4ed8, emissiveIntensity: 0.6, metalness: 0.5, roughness: 0.25 });
-    var mCopper = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.9, roughness: 0.22 });
+    var mCopper = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.9, roughness: 0.22, envMapIntensity: 1.35 });
 
     if (kind === "scada") {
       g.add(new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.35, 0.72), mIron));
@@ -265,17 +427,20 @@
     var nodes = {};
     gltfScene.traverse(function (o) {
       if (o.name) nodes[o.name] = o;
+      // Preserve gltf-transform quantize baseScale so runtime scale animations never blow up meshes
+      o.userData.baseScale = o.scale.clone();
       if (o.userData && Array.isArray(o.userData.explodeVec)) {
         o.userData.basePos = o.position.clone();
       }
       if (o.isMesh && o.material) {
-        // Clone emissive/led/fx materials so state transitions stay isolated per slot, and enforce anti-transmission safeguard
         if (/^(led_|fx_|inst_ct_)/.test(o.name)) {
-          o.material = o.material.clone();
+          o.material = Array.isArray(o.material) ? o.material.map(function (mm) { return mm.clone(); }) : o.material.clone();
         }
-        if (o.material.transparent && "transmission" in o.material) {
-          o.material.transmission = 0;
-        }
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach(function (mat) {
+          if ("envMapIntensity" in mat) mat.envMapIntensity = 1.35;
+          if (mat.transparent && "transmission" in mat) mat.transmission = 0;
+        });
       }
     });
     return nodes;
@@ -296,9 +461,12 @@
     if (!obj) return;
     obj.traverse(function (o) {
       if (o.isMesh && o.material) {
-        if (colorHex != null && o.material.color) o.material.color.setHex(colorHex);
-        if (emissiveHex != null && o.material.emissive) o.material.emissive.setHex(emissiveHex);
-        if (intensity != null && "emissiveIntensity" in o.material) o.material.emissiveIntensity = intensity;
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        mats.forEach(function (mat) {
+          if (colorHex != null && mat.color) mat.color.setHex(colorHex);
+          if (emissiveHex != null && mat.emissive) mat.emissive.setHex(emissiveHex);
+          if (intensity != null && "emissiveIntensity" in mat) mat.emissiveIntensity = intensity;
+        });
       }
     });
   }
@@ -317,34 +485,39 @@
 
     applyExplode(slot.modelRoot, slot.explode);
 
-    if (kind === "pbr-motor-inka") {
+    if (kind === "pbr-motor-inka" || kind === "pbr-hero-motor") {
       var mode = st.mode || "normal";
       var isTrip = mode === "trip" || mode === "estop";
       var isInrush = mode === "inrush" || mode === "fault";
       var sp = isTrip ? 0 : (isInrush ? 2.6 : 1.0);
       if (n.grp_rotor_shaft) n.grp_rotor_shaft.rotation.x = isTrip ? 0 : tSec * 4.5 * sp;
-      if (n.fx_halo) n.fx_halo.rotation.y = tSec * 0.9;
-      if (n.grp_plunger) n.grp_plunger.position.y = isTrip ? 0.34 : 0.25;
-      setMatTint(n.led_contactor_plunger, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6), 1.4);
-      setMatTint(n.led_core1, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6), 1.4);
-      setMatTint(n.fx_opto_wall, isTrip ? 0xfda4af : 0x5eead4, null, null);
-      if (n.grp_exuvia_gimbal) {
-        n.grp_exuvia_gimbal.rotation.y = globalPointerX * 0.95;
-        n.grp_exuvia_gimbal.rotation.x = globalPointerY * 0.55;
+      if (n.grp_plunger) {
+        if (n.grp_plunger.userData.baseZ == null) n.grp_plunger.userData.baseZ = n.grp_plunger.position.z;
+        n.grp_plunger.position.z = n.grp_plunger.userData.baseZ + (isTrip ? 0.06 : 0.0);
       }
+      setMatTint(n.led_contactor_plunger, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6), 1.45);
+      setMatTint(n.led_core1, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6), 1.45);
+      setMatTint(n.led_pt100, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6), 1.4);
+      setMatTint(n.fx_opto_wall, isTrip ? 0xfda4af : 0x5eead4, null, null);
     } else if (kind === "pbr-pln-pdkb") {
       var out = st.mode === "outage";
       if (n.grp_pdkb_truck) n.grp_pdkb_truck.visible = !out;
-      if (n.grp_pdkb_bucket) n.grp_pdkb_bucket.position.x = -0.66 + Math.sin(tSec * 1.1) * 0.06;
+      if (n.grp_pdkb_bucket) {
+        if (n.grp_pdkb_bucket.userData.baseX == null) n.grp_pdkb_bucket.userData.baseX = n.grp_pdkb_bucket.position.x;
+        n.grp_pdkb_bucket.position.x = n.grp_pdkb_bucket.userData.baseX + Math.sin(tSec * 1.1) * 0.04;
+      }
       setMatTint(n.led_pmt_status, out ? 0xfda4af : 0x5eead4, out ? 0xe11d48 : 0x14b8a6, 1.5);
+      if (n.fx_wires_20kv) setMatTint(n.fx_wires_20kv, out ? 0x64748b : 0xfde68a, out ? 0x4c0519 : 0xd97706, out ? 0.18 : 1.4);
       for (var w = 0; w < 3; w += 1) {
-        setMatTint(n["fx_wire_" + w], out ? 0x64748b : 0xfde68a, out ? 0x4c0519 : 0xd97706, out ? 0.2 : 1.4);
+        setMatTint(n["fx_wire_" + w], out ? 0x64748b : 0xfde68a, out ? 0x4c0519 : 0xd97706, out ? 0.18 : 1.4);
       }
     } else if (kind === "pbr-kkn-cingkrang") {
       var hr = st.hour != null ? Number(st.hour) : (st.mode === "day" ? 12 : 21);
       var night = hr < 6 || hr >= 18;
-      slot.base.key.intensity = night ? 0.55 : 2.35;
+      slot.base.key.intensity = night ? 0.62 : 2.35;
       slot.base.scene.background.setHex(night ? 0x070d16 : 0x102234);
+      if (n.fx_cones_all) n.fx_cones_all.visible = night;
+      if (n.led_lamps_all) setMatTint(n.led_lamps_all, night ? 0xfef08a : 0x94a3b8, night ? 0xf59e0b : 0x1e293b, night ? 1.65 : 0.05);
       for (var p = 1; p <= 6; p += 1) {
         if (n["fx_cone_" + p]) n["fx_cone_" + p].visible = night;
         setMatTint(n["led_lamp_" + p], night ? 0xfef08a : 0x94a3b8, night ? 0xf59e0b : 0x1e293b, night ? 1.6 : 0.05);
@@ -356,9 +529,9 @@
       var filling = !es && atSens;
       var bx = cyc < 0.35 ? (-1.65 + (cyc / 0.35) * 1.65) : (cyc < 0.68 ? 0 : ((cyc - 0.68) / 0.32) * 1.75);
       if (n.inst_bottle_1) n.inst_bottle_1.position.x = bx;
-      if (n.fx_fill_level) {
+      if (n.fx_fill_level && n.fx_fill_level.userData.baseScale) {
         var fp = cyc < 0.35 ? 0.12 : (cyc < 0.68 ? (0.12 + ((cyc - 0.35) / 0.33) * 0.88) : 1.0);
-        n.fx_fill_level.scale.y = fp;
+        n.fx_fill_level.scale.y = n.fx_fill_level.userData.baseScale.y * fp;
       }
       if (n.fx_fluid_stream) n.fx_fluid_stream.visible = filling;
       setMatTint(n.fx_laser_i02, atSens ? 0xfde68a : 0x5eead4, atSens ? 0xd97706 : 0x14b8a6, 1.3);
@@ -378,9 +551,9 @@
       }
     } else if (kind === "pbr-thesis-paddy") {
       var sc = st.mode === "scan";
-      if (n.fx_rf_ring) {
+      if (n.fx_rf_ring && n.fx_rf_ring.userData.baseScale) {
         var u = (tSec * 0.8) % 1;
-        n.fx_rf_ring.scale.setScalar(0.45 + u * 2.1);
+        n.fx_rf_ring.scale.copy(n.fx_rf_ring.userData.baseScale).multiplyScalar(0.55 + u * 1.15);
       }
       setMatTint(n.led_soil_scan, sc ? 0xfde68a : 0x5eead4, sc ? 0xd97706 : 0x14b8a6, 1.5);
     } else if (kind === "pbr-java-career-map") {
@@ -389,11 +562,13 @@
         var isHi = k === focus;
         var pin = n["led_pin_" + k];
         var ring = n["fx_ring_" + k];
-        if (pin) {
+        if (pin && pin.userData.baseScale) {
           pin.rotation.y = tSec * (isHi ? 2.2 : 0.8);
-          pin.scale.setScalar(isHi ? 1.32 : 0.92);
+          pin.scale.copy(pin.userData.baseScale).multiplyScalar(isHi ? 1.24 : 0.92);
         }
-        if (ring) ring.scale.setScalar(isHi ? 1.2 + Math.sin(tSec * 3) * 0.15 : 0.9);
+        if (ring && ring.userData.baseScale) {
+          ring.scale.copy(ring.userData.baseScale).multiplyScalar(isHi ? (1.14 + Math.sin(tSec * 3) * 0.10) : 0.92);
+        }
       });
     }
   }
@@ -402,56 +577,59 @@
     var st = slot.state;
     var isId = lang() === "id";
     var k = slot.kind;
+    var exp = slot.explode || 0;
+    if (k === "pbr-hero-motor") return [];
     if (k === "pbr-motor-inka") {
       var m0 = st.mode || "normal";
       return [
-        { pos: [-1.45, 0.72, -0.3], text: m0 === "trip" ? "29.49 A TRIP!" : (m0 === "inrush" ? "6x DOL INRUSH (7.0 s)" : "15 kW · 25.64 A"), col: m0 === "trip" ? "#FDA4AF" : (m0 === "inrush" ? "#FDE68A" : "#5EEAD4") },
-        { pos: [0.08, 0.85, 0.4], text: "EL817 5 kV", col: "#5EEAD4" },
-        { pos: [1.3, 0.55, -0.1], text: "CORE 1 (500 ms) · CORE 0 (<10 ms)", col: "#93C5FD" },
+        { pos: [-1.52, 0.88 + exp * 0.28, -0.05], text: m0 === "trip" ? "29.49 A TRIP!" : (m0 === "inrush" ? "6x DOL INRUSH (7.0 s)" : "15 kW · 25.64 A"), col: m0 === "trip" ? "#FDA4AF" : (m0 === "inrush" ? "#FDE68A" : "#5EEAD4") },
+        { pos: [-0.08, 0.72 + exp * 0.68, -0.05], text: "EL817 5 kV", col: "#5EEAD4" },
+        { pos: [1.74, 0.66 + exp * 0.20, -0.35], text: "PM2230 + ESP32 CORE 1/0", col: "#93C5FD" },
       ];
     }
     if (k === "pbr-pln-pdkb") {
       var out = st.mode === "outage";
       return [
-        { pos: [0, 1.68, 0], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : "20 kV PDKB LIVE · 347 JOBS · 0 K3", col: out ? "#FDA4AF" : "#FDE68A" },
-        { pos: [-1.28, 0.08, -0.45], text: out ? "PMT OPEN" : "PMT / LBS CLOSED", col: out ? "#FDA4AF" : "#5EEAD4" },
+        { pos: [-0.28, 2.26 + exp * 0.55, -0.42], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : "20 kV PDKB LIVE · 347 JOBS · 0 K3", col: out ? "#FDA4AF" : "#FDE68A" },
+        { pos: [-1.62, 0.64 + exp * 0.20, -0.35], text: out ? "PMT OPEN" : "PMT / LBS CLOSED", col: out ? "#FDA4AF" : "#5EEAD4" },
       ];
     }
     if (k === "pbr-kkn-cingkrang") {
       var hr = st.hour != null ? Number(st.hour) : (st.mode === "day" ? 12 : 21);
       var ng = hr < 6 || hr >= 18;
       return [
-        { pos: [-1.35, -0.32, -1.12], text: isId ? "PANGGUNG" : "STAGE", col: "#CBD5E1" },
-        { pos: [1.15, -0.32, -0.35], text: isId ? "TAMAN" : "GARDEN", col: "#86EFAC" },
-        { pos: [-0.15, -0.35, 1.25], text: isId ? "PARKIR" : "PARKING", col: "#93C5FD" },
-        { pos: [0, 1.48, 0], text: ng ? "RTH CINGKRANG · LDR ON (6x100 Wp)" : "RTH CINGKRANG · LiFePO4 CHARGE", col: ng ? "#FDE68A" : "#5EEAD4" },
+        { pos: [-1.42, 0.42 + exp * 0.25, -1.04], text: isId ? "PANGGUNG" : "STAGE", col: "#CBD5E1" },
+        { pos: [1.22, 0.38 + exp * 0.20, -0.78], text: isId ? "TAMAN" : "GARDEN", col: "#86EFAC" },
+        { pos: [0.0, -0.15 + exp * 0.14, 1.38], text: isId ? "PARKIR" : "PARKING", col: "#93C5FD" },
+        { pos: [0.0, 1.66 + exp * 0.52, 0.0], text: ng ? "RTH CINGKRANG · LDR ON (6x100 Wp)" : "RTH CINGKRANG · LiFePO4 CHARGE", col: ng ? "#FDE68A" : "#5EEAD4" },
       ];
     }
     if (k === "pbr-plc-s71200") {
       var es = st.mode === "estop";
       return [
-        { pos: [-1.32, 1.0, -1.05], text: es ? "%I0.1 NC E-STOP TRIP!" : "SIEMENS S7-1200 CPU 1214C", col: es ? "#FDA4AF" : "#5EEAD4" },
-        { pos: [0, 1.05, 0.35], text: es ? (isId ? "OUTPUT MATI AMAN" : "FAIL-SAFE HALT") : "I0.2 OPT · Q0.1 5 s · Q0.4 <63 C", col: es ? "#FDA4AF" : "#93C5FD" },
+        { pos: [-1.52, 1.12 + exp * 0.52, -0.96], text: es ? "%I0.1 NC E-STOP TRIP!" : "SIEMENS S7-1200 CPU 1214C", col: es ? "#FDA4AF" : "#5EEAD4" },
+        { pos: [1.15, 1.54 + exp * 0.45, -0.55], text: es ? (isId ? "OUTPUT MATI AMAN" : "FAIL-SAFE HALT") : "I0.2 OPT · Q0.1 5 s · Q0.4 <63 C", col: es ? "#FDA4AF" : "#93C5FD" },
       ];
     }
     if (k === "pbr-enterprise-sha256") {
       var et = st.mode === "etag";
       return [
-        { pos: [0, 1.18, 0], text: et ? "HTTP 304 ETag (-85% PAYLOAD)" : "6 DIVISIONS · ISO 37001 22-ROLE SoD", col: et ? "#5EEAD4" : "#FDE68A" },
-        { pos: [0, -0.78, 1.45], text: "SHA-256 SEAL · 394 TESTS · 6,255 ASSERTS", col: "#93C5FD" },
+        { pos: [0.0, 1.18 + exp * 0.68, 0.0], text: et ? "HTTP 304 ETag (-85% PAYLOAD)" : "6 DIVISIONS · ISO 37001 22-ROLE SoD", col: et ? "#5EEAD4" : "#FDE68A" },
+        { pos: [0.0, -0.68, 1.85 + exp * 0.45], text: "SHA-256 SEAL · 394 TESTS · 6,255 ASSERTS", col: "#93C5FD" },
       ];
     }
     if (k === "pbr-thesis-paddy") {
       var sc = st.mode === "scan";
       return [
-        { pos: [-0.2, 1.9, 0], text: "SIM7000E 4G LTE / NB-IoT · 12V 7Ah", col: "#93C5FD" },
-        { pos: [1.05, -0.25, 0.45], text: sc ? (isId ? "NAIVE BAYES: SUBUR (93,34%)" : "NAIVE BAYES: FERTILE (93.34%)") : "FC-28 (93.34%, n=50) · TCS3200", col: "#FDE68A" },
+        { pos: [-0.28, 2.30 + exp * 0.52, -0.15], text: "SIM7000E 4G LTE / NB-IoT · 12V 7Ah", col: "#93C5FD" },
+        { pos: [1.26, -0.54 + exp * 0.12, 0.72], text: sc ? (isId ? "NAIVE BAYES: SUBUR (93,34%)" : "NAIVE BAYES: FERTILE (93.34%)") : "FC-28 (93.34%, n=50) · TCS3200", col: "#FDE68A" },
       ];
     }
     if (k === "pbr-java-career-map") {
+      var yStagger = { uii: 1.04, pln: 1.38, kkn: 0.72, inka: 1.04 };
       return Object.keys(JAVA_PINS).map(function (pk) {
         var p = JAVA_PINS[pk];
-        return { pos: [p.x, 0.72, p.z], text: p.name, col: p.col };
+        return { pos: [p.x, yStagger[pk] || 0.96, p.z], text: p.name, col: p.col };
       });
     }
     return [];
@@ -466,9 +644,10 @@
       var lb = labels[i];
       var v = new THREE.Vector3(lb.pos[0], lb.pos[1], lb.pos[2]).project(camera);
       if (v.z > 1) continue;
-      var sx = Math.max(76, Math.min(w - 76, (v.x * 0.5 + 0.5) * w));
-      var sy = Math.max(20, Math.min(h - 14, (-v.y * 0.5 + 0.5) * h));
       var tw = ctx.measureText(lb.text).width + 12;
+      var padX = Math.min(w * 0.48, tw * 0.5 + 8);
+      var sx = Math.max(padX, Math.min(w - padX, (v.x * 0.5 + 0.5) * w));
+      var sy = Math.max(20, Math.min(h - 14, (-v.y * 0.5 + 0.5) * h));
       ctx.fillStyle = "rgba(11, 15, 20, 0.86)";
       ctx.fillRect(sx - tw * 0.5, sy - 11, tw, 17);
       ctx.strokeStyle = lb.col || "#5EEAD4";
@@ -481,6 +660,25 @@
     ctx.restore();
   }
 
+  function drawScanOverlay(ctx, w, h, slot) {
+    if (!slot.scanUntilMs) return;
+    var now = performance.now();
+    if (now >= slot.scanUntilMs) {
+      slot.scanUntilMs = 0;
+      return;
+    }
+    var prog = 1 - (slot.scanUntilMs - now) / 1400;
+    var y = Math.round(prog * h);
+    ctx.save();
+    var grad = ctx.createLinearGradient(0, Math.max(0, y - 28), 0, Math.min(h, y + 6));
+    grad.addColorStop(0, "rgba(94, 234, 212, 0.0)");
+    grad.addColorStop(0.82, "rgba(94, 234, 212, 0.24)");
+    grad.addColorStop(1, "rgba(94, 234, 212, 0.85)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, Math.max(0, y - 28), w, 34);
+    ctx.restore();
+  }
+
   function loadSlotModel(slot) {
     if (slot.loading || slot.loaded || isEco()) return;
     slot.loading = true;
@@ -490,7 +688,9 @@
         return;
       }
       var THREE = window.OBP_THREE.THREE;
-      slot.camera = new THREE.PerspectiveCamera(40, 1.5, 0.1, 60);
+      var MeshoptDecoder = window.OBP_THREE.MeshoptDecoder;
+      // Camera FOV strictly 36 deg (industrial CAD telephoto perspective, 34-38 deg range)
+      slot.camera = new THREE.PerspectiveCamera(36, 1.5, 0.1, 60);
 
       if (slot.kind === "pbr-app-preview") {
         var mini = buildMiniAppFallback(slot.param);
@@ -504,27 +704,39 @@
         return;
       }
 
-      loadManifest().then(function (mf) {
-        var rel = (mf && mf.models && mf.models[slot.kind] && mf.models[slot.kind].file) || MODEL_FILES[slot.kind];
+      var decoderReady = (MeshoptDecoder && MeshoptDecoder.ready) ? MeshoptDecoder.ready : Promise.resolve();
+      Promise.all([loadManifest(), decoderReady]).then(function (res) {
+        var mf = res[0];
+        var lookupKey = slot.kind === "pbr-hero-motor" ? "pbr-motor-inka" : slot.kind;
+        var rel = (mf && mf.models && mf.models[lookupKey] && mf.models[lookupKey].file) || MODEL_FILES[slot.kind];
         if (!rel) {
           slot.loading = false;
           return;
         }
         var loader = new window.OBP_THREE.GLTFLoader();
+        if (MeshoptDecoder && typeof loader.setMeshoptDecoder === "function") {
+          loader.setMeshoptDecoder(MeshoptDecoder);
+        }
         loader.load(getRootPrefix() + rel, function (gltf) {
-          slot.base = createBaseScene(slot.kind === "pbr-java-career-map" ? 0x090f17 : 0x0b1017);
+          slot.base = createBaseScene(slot.kind === "pbr-java-career-map" ? 0x090f17 : 0x0b1017, true);
           slot.modelRoot = gltf.scene;
           slot.nodes = indexGlbNodes(gltf.scene);
+          addMergedCadEdges(gltf.scene);
           slot.base.scene.add(slot.modelRoot);
+          attachContactShadow(slot.base, slot.modelRoot);
           slot.loaded = true;
           slot.loading = false;
           bindGsapForSlot(slot);
           kickLoop();
         }, undefined, function () {
-          // Graceful plug-and-play fallback to real field photo
           slot.loading = false;
           var media = slot.canvas.closest(".studio-3d-media");
           if (media) media.classList.add("is-photo-mode");
+          var heroWrap = slot.canvas.closest(".hero-3d-wrap");
+          if (heroWrap) {
+            heroWrap.classList.remove("is-3d-live");
+            heroWrap.classList.add("is-2d-fallback");
+          }
         });
       });
     });
@@ -558,9 +770,9 @@
     }
 
     var tUse = isReduced() ? 0 : tSec;
-    var autoYaw = (slot.dragging || isReduced()) ? 0 : Math.sin(tUse * 0.3 + slot.seed) * 0.1;
+    var autoYaw = (slot.dragging || isReduced() || slot.topViewActive) ? 0 : Math.sin(tUse * 0.3 + slot.seed) * 0.09;
     var yaw = slot.cam.yaw + autoYaw + (slot.scrollYawOffset || 0);
-    var pitch = Math.max(0.08, Math.min(1.25, slot.cam.pitch));
+    var pitch = Math.max(0.08, Math.min(1.38, slot.cam.pitch));
     var d = slot.cam.dist;
 
     slot.camera.aspect = tw / Math.max(1, th);
@@ -575,20 +787,26 @@
     updateSlotAnimation(slot, tUse);
 
     sharedRenderer.setSize(tw, th, false);
+    sharedRenderer.info.reset();
     sharedRenderer.render(slot.base.scene, slot.camera);
+    slot.lastDrawCalls = sharedRenderer.info.render.calls;
+    slot.lastTriangles = sharedRenderer.info.render.triangles;
 
     slot.ctx2d.clearRect(0, 0, tw, th);
     slot.ctx2d.drawImage(sharedRenderer.domElement, 0, 0, tw, th);
 
     drawCallouts(slot.ctx2d, tw, th, slot.camera, getCallouts(slot));
+    drawScanOverlay(slot.ctx2d, tw, th, slot);
     renderedFrames += 1;
   }
 
-  /* Adaptive FPS Loop: 60fps while interacting/demoing, ~26fps idle, 0fps offscreen/hidden */
+  /* Adaptive FPS Loop: 60fps while interacting/demoing/scanning, ~26fps idle, 0fps offscreen/hidden */
   function loop(nowMs) {
     rafId = null;
     if (document.hidden || isEco() || !sharedRenderer) return;
-    var highRate = (nowMs - lastInteractMs) < 1600 || slots.some(function (s) { return s.visible && (s.dragging || s.demoPlaying); });
+    var highRate = (nowMs - lastInteractMs) < 1600 || slots.some(function (s) {
+      return s.visible && (s.dragging || s.demoPlaying || (s.scanUntilMs && nowMs < s.scanUntilMs));
+    });
     if (!highRate && (nowMs - lastIdleDrawMs) < 38) {
       rafId = window.requestAnimationFrame(loop);
       return;
@@ -613,7 +831,7 @@
 
   /* GSAP Non-Pinning ScrollTrigger Choreography (Desktop >= 1024px, Yields Immediately on User Interaction) */
   function bindGsapForSlot(slot) {
-    if (slot.gsapBound || slot.isMini || isMobile() || isEco() || isReduced() || isHrFastMode()) return;
+    if (slot.gsapBound || slot.isMini || slot.kind === "pbr-hero-motor" || isMobile() || isEco() || isReduced() || isHrFastMode()) return;
     ensureGsapLoaded().then(function (ok) {
       if (!ok || !window.OBP_GSAP || slot.gsapBound) return;
       slot.gsapBound = true;
@@ -648,7 +866,6 @@
     }, 180);
   }
 
-  /* 1-Click Sequential "Demo Otomasi Berantai" (Play / Pause / Reset) */
   function applyDemoStep(slot, step) {
     if (!step) return;
     if (step.mode) slot.state.mode = step.mode;
@@ -748,6 +965,8 @@
         explode: 0,
         targetExplode: 0,
         scrollYawOffset: 0,
+        topViewActive: false,
+        scanUntilMs: 0,
         userOverride: false,
         demoPlaying: false,
         demoTimer: null,
@@ -760,12 +979,15 @@
         loading: false,
         loaded: false,
         gsapBound: false,
+        lastDrawCalls: 0,
+        lastTriangles: 0,
         isMini: kind === "pbr-app-preview",
       };
 
       canvas.addEventListener("pointerdown", function (ev) {
         slot.dragging = true;
         slot.userOverride = true;
+        slot.topViewActive = false;
         if (slot.demoPlaying) stopSlotDemo(slot, false);
         slot.lastX = ev.clientX;
         slot.lastY = ev.clientY;
@@ -774,7 +996,7 @@
       window.addEventListener("pointermove", function (ev) {
         if (!slot.dragging) return;
         slot.cam.yaw -= (ev.clientX - slot.lastX) * 0.008;
-        slot.cam.pitch = Math.max(0.08, Math.min(1.25, slot.cam.pitch + (ev.clientY - slot.lastY) * 0.006));
+        slot.cam.pitch = Math.max(0.08, Math.min(1.38, slot.cam.pitch + (ev.clientY - slot.lastY) * 0.006));
         slot.targetCam.yaw = slot.cam.yaw;
         slot.targetCam.pitch = slot.cam.pitch;
         slot.lastX = ev.clientX;
@@ -793,13 +1015,67 @@
               kickLoop();
             }
           });
-        }, { rootMargin: "240px 0px" });
+        }, { rootMargin: kind === "pbr-hero-motor" ? "40px 0px" : "240px 0px" });
         io.observe(canvas);
       } else {
         slot.visible = true;
         loadSlotModel(slot);
       }
       slots.push(slot);
+    });
+
+    // Bind Hero GBR. 00 CAD controls: [Skematik 2D], [Pindai], [Sudut Atas], and AUTO/FAULT/E-STOP bus
+    var heroSlot = slots.filter(function (s) { return s.id === "hero-3d-canvas"; })[0];
+    var heroWrap = document.getElementById("hero-3d-wrap");
+    var heroToggle = document.getElementById("hero-3d-toggle");
+    var heroScan = document.getElementById("hero-3d-scan");
+    var heroTop = document.getElementById("hero-3d-top");
+
+    if (heroToggle && heroWrap) {
+      heroToggle.dataset.pbrHeroHandled = "1";
+      heroToggle.addEventListener("click", function () {
+        var next2d = !heroWrap.classList.contains("is-2d-fallback");
+        heroWrap.classList.toggle("is-2d-fallback", next2d);
+        heroWrap.classList.toggle("is-3d-live", !next2d);
+        heroToggle.setAttribute("aria-pressed", next2d ? "false" : "true");
+        heroToggle.classList.toggle("is-active", !next2d);
+        var isId = lang() === "id";
+        heroToggle.textContent = next2d ? (isId ? "Model 3D" : "3D CAD") : (isId ? "Skematik 2D" : "2D Schematic");
+        if (!next2d && heroSlot) {
+          loadSlotModel(heroSlot);
+          markInteraction();
+          kickLoop();
+        }
+      });
+    }
+    if (heroScan && heroSlot) {
+      heroScan.addEventListener("click", function () {
+        if (heroWrap && heroWrap.classList.contains("is-2d-fallback") && heroToggle) heroToggle.click();
+        heroSlot.scanUntilMs = performance.now() + 1400;
+        markInteraction();
+        kickLoop();
+      });
+    }
+    if (heroTop && heroSlot) {
+      heroTop.addEventListener("click", function () {
+        if (heroWrap && heroWrap.classList.contains("is-2d-fallback") && heroToggle) heroToggle.click();
+        heroSlot.topViewActive = !heroSlot.topViewActive;
+        heroTop.classList.toggle("is-active", heroSlot.topViewActive);
+        heroTop.setAttribute("aria-pressed", heroSlot.topViewActive ? "true" : "false");
+        var dc = heroSlot.topViewActive ? HERO_TOP_CAM : DEFAULT_CAMS["pbr-hero-motor"];
+        heroSlot.targetCam = { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz };
+        markInteraction();
+        kickLoop();
+      });
+    }
+    document.querySelectorAll("[data-bus-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (!heroSlot) return;
+        var m = btn.getAttribute("data-bus-mode") || "auto";
+        heroSlot.state.mode = m === "auto" ? "normal" : m;
+        markInteraction();
+        kickLoop();
+      });
     });
 
     // Bind PBR mode buttons, 0-100% Explode sliders, KKN 24h slider, Demo Otomasi, Photo toggle & Java pins
@@ -924,7 +1200,6 @@
       });
     });
 
-    // Debounced ScrollTrigger refresh on native <details> toggle
     document.querySelectorAll("details").forEach(function (dt) {
       dt.addEventListener("toggle", refreshScrollTriggersDebounced);
     });
@@ -960,15 +1235,83 @@
 
   window.OBP3D_PBR = {
     refreshScrollTriggers: refreshScrollTriggersDebounced,
+    setExplode: function (id, pct) {
+      slots.forEach(function (s) {
+        if (s.id === id) {
+          s.userOverride = true;
+          s.explode = pct / 100;
+          s.targetExplode = pct / 100;
+          renderSlot(s, performance.now() / 1000);
+        }
+      });
+    },
+    auditExplodeCycle: function (id) {
+      var s = slots.find(function (x) { return x.id === id; });
+      if (!s || !s.loaded || !s.modelRoot) return { ok: false, reason: "not_loaded" };
+      var snap = function () {
+        var out = {};
+        s.modelRoot.traverse(function (o) {
+          if (!o.name) return;
+          out[o.name] = {
+            p: [o.position.x, o.position.y, o.position.z],
+            sc: [o.scale.x, o.scale.y, o.scale.z],
+            hasExplode: Boolean(o.userData && Array.isArray(o.userData.explodeVec)),
+            hasBaseScale: Boolean(o.userData && o.userData.baseScale),
+          };
+        });
+        return out;
+      };
+      var tFixed = 1.0;
+      s.userOverride = true;
+      s.explode = 0; s.targetExplode = 0; renderSlot(s, tFixed);
+      var s0 = snap();
+      s.explode = 0.5; s.targetExplode = 0.5; renderSlot(s, tFixed);
+      var s50 = snap();
+      s.explode = 1.0; s.targetExplode = 1.0; renderSlot(s, tFixed);
+      var s100 = snap();
+      s.explode = 0; s.targetExplode = 0; renderSlot(s, tFixed);
+      var sBack = snap();
+      var maxPosDrift = 0;
+      var maxScaleDrift = 0;
+      var movedAt50 = 0;
+      var movedAt100 = 0;
+      Object.keys(s0).forEach(function (k) {
+        var a = s0[k], b = sBack[k], m50 = s50[k], m100 = s100[k];
+        for (var i = 0; i < 3; i += 1) {
+          maxPosDrift = Math.max(maxPosDrift, Math.abs(a.p[i] - b.p[i]));
+          maxScaleDrift = Math.max(maxScaleDrift, Math.abs(a.sc[i] - b.sc[i]));
+        }
+        if (a.hasExplode) {
+          var d50 = Math.hypot(m50.p[0] - a.p[0], m50.p[1] - a.p[1], m50.p[2] - a.p[2]);
+          var d100 = Math.hypot(m100.p[0] - a.p[0], m100.p[1] - a.p[1], m100.p[2] - a.p[2]);
+          if (d50 > 0.05) movedAt50 += 1;
+          if (d100 > d50 + 0.05) movedAt100 += 1;
+        }
+      });
+      return {
+        ok: maxPosDrift < 1e-5 && maxScaleDrift < 1e-5 && movedAt50 > 0 && movedAt100 === movedAt50,
+        nodesChecked: Object.keys(s0).length,
+        explodeGroupsMoved50: movedAt50,
+        explodeGroupsMoved100: movedAt100,
+        maxPosDrift: maxPosDrift,
+        maxScaleDrift: maxScaleDrift,
+      };
+    },
     getStats: function () {
+      var perSlot = {};
+      slots.forEach(function (s) {
+        perSlot[s.id] = { loaded: s.loaded, drawCalls: s.lastDrawCalls, triangles: s.lastTriangles };
+      });
       return {
         threeLoaded: Boolean(window.OBP_THREE && window.OBP_THREE.THREE),
+        meshoptReady: Boolean(window.OBP_THREE && window.OBP_THREE.MeshoptDecoder && window.OBP_THREE.MeshoptDecoder.supported),
         gsapLoaded: Boolean(window.OBP_GSAP && window.OBP_GSAP.gsap),
         rendererReady: Boolean(sharedRenderer),
         slotCount: slots.length,
         loadedSlots: slots.filter(function (s) { return s.loaded; }).length,
         renderedFrames: renderedFrames,
         glErrors: glErrorCount,
+        perSlot: perSlot,
       };
     },
   };

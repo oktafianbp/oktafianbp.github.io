@@ -820,7 +820,8 @@
     var heroWrap = document.getElementById("hero-3d-wrap");
     var heroToggle = document.getElementById("hero-3d-toggle");
     var heroScan = document.getElementById("hero-3d-scan");
-    if (heroToggle && heroWrap) {
+    var heroUsesPbr = Boolean(heroWrap && heroWrap.querySelector("canvas[data-pbr-scene]"));
+    if (heroToggle && heroWrap && !heroUsesPbr) {
       heroToggle.addEventListener("click", function () {
         var next2d = !heroWrap.classList.contains("is-2d-fallback");
         heroWrap.classList.toggle("is-2d-fallback", next2d);
@@ -829,14 +830,16 @@
         heroToggle.textContent = next2d ? "3D Live" : "2D CAD";
       });
     }
-    if (heroScan) {
+    if (heroScan && !heroUsesPbr) {
       heroScan.addEventListener("click", function () { OBP.triggerScan("hero-motor-panel"); });
     }
-    document.querySelectorAll("[data-bus-mode]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        OBP.setSceneState("hero-motor-panel", { mode: btn.getAttribute("data-bus-mode") || "auto" });
+    if (!heroUsesPbr) {
+      document.querySelectorAll("[data-bus-mode]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          OBP.setSceneState("hero-motor-panel", { mode: btn.getAttribute("data-bus-mode") || "auto" });
+        });
       });
-    });
+    }
 
     // Exploded 3D OT-IT Stack Sync
     document.querySelectorAll(".iso3d-layer[data-iso-layer]").forEach(function (btn) {

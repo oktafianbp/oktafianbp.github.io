@@ -1,7 +1,8 @@
-# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer & Oktafian Industrial OS (v13.0)
+# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer & Oktafian Industrial OS (REV 18.1)
 
 > Canonical Web: https://oktafianbp.github.io/
 > Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
+> 3D CAD Assets: 7 Modular Meshopt-Compressed Blender CAD GLBs (lazy-loaded via IntersectionObserver, <= 20 draw calls/scene)
 > Cloudflare Edge Mirror: https://oktafianbp-portfolio.pages.dev/ (13 Live Edge APIs including POST /api/mcp Remote MCP Server and GET /api/calc-motor)
 > A2A Agent Card: https://oktafianbp.github.io/.well-known/agent-card.json
 > OpenAPI 3.1 Spec: https://oktafianbp-portfolio.pages.dev/api/openapi.json
@@ -15,7 +16,7 @@
 - ETS TOEFL ITP Level 1: 590 (Silver, Cert. No. 1507638, 07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
 - Peer-Reviewed Publication: JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297 (600 Wp Solar PV, 87.6% CAPEX cut).
 
-## Primary MPA Routes (20 HTML Pages + 2 Pyodide WASM Labs)
+## Primary MPA Routes (21 HTML Pages + 2 Pyodide WASM Labs)
 - Industrial OS Apps: https://oktafianbp.github.io/scada/ | https://oktafianbp.github.io/plc-studio/ | https://oktafianbp.github.io/twin/ | https://oktafianbp.github.io/design-system/ | https://oktafianbp.github.io/api-docs/
 - Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
 - Engineering Simulation Labs (9 Public + 2 WASM): https://oktafianbp.github.io/labs/
@@ -29,4 +30,4 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): ad6fded27730
+Manifest Digest (SHA-256): d51339f1f0d1

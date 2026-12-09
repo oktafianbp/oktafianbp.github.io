@@ -263,7 +263,7 @@ def main() -> int:
             if "alt=" not in tag:
                 errors.append(f"[{rel_page}] <img> missing alt: {tag[:90]}")
 
-        if 'fetchpriority="high"' not in prose_only:
+        if 'http-equiv="refresh"' not in html and 'fetchpriority="high"' not in prose_only:
             errors.append(f"[{rel_page}] Missing fetchpriority='high' LCP image.")
 
         for a_tag in re.findall(r"<a\b[^>]*>", prose_only, re.I):
@@ -288,7 +288,7 @@ def main() -> int:
             errors.append(f"[{rel_page}] Decorative '=====' separator found.")
 
         tables = re.findall(r"<table\b", prose_only, re.I)
-        table_scroll_divs = re.findall(r'<div\s+class="table-scroll"[^>]*>', prose_only, re.I)
+        table_scroll_divs = re.findall(r'<div\s+class="table-scroll(?:\s+[^"]*)?"[^>]*>', prose_only, re.I)
         if len(table_scroll_divs) < len(tables):
             errors.append(f"[{rel_page}] Unwrapped <table> ({len(tables)} vs {len(table_scroll_divs)}).")
         for ts_tag in table_scroll_divs:

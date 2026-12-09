@@ -5,7 +5,15 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "13.0.0",
+    version: "18.1.0",
+    architecture: {
+      mpa_pages: 21,
+      industrial_os_apps: 5,
+      edge_apis: 13,
+      blender_cad_glbs: 7,
+      colab_labs: 9,
+      pyodide_wasm_labs: 2,
+    },
     candidate: {
       name: "Oktafian Bayu Prakosa, S.T.",
       title: "OT-IT Systems Engineer (Electrical Power, PLC/SCADA & Enterprise Software)",
