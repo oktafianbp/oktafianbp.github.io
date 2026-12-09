@@ -1,0 +1,48 @@
+{
+  "version": "18.0.0",
+  "generator": "blender-cad",
+  "models": {
+    "pbr-motor-inka": {
+      "file": "assets/models/motor-15kw-scada.glb",
+      "size_kb": 52.5,
+      "budget_kb": 160,
+      "optional": true
+    },
+    "pbr-pln-pdkb": {
+      "file": "assets/models/pln-20kv-pdkb.glb",
+      "size_kb": 25.5,
+      "budget_kb": 130,
+      "optional": true
+    },
+    "pbr-kkn-cingkrang": {
+      "file": "assets/models/kkn-rth-cingkrang.glb",
+      "size_kb": 24.4,
+      "budget_kb": 110,
+      "optional": true
+    },
+    "pbr-plc-s71200": {
+      "file": "assets/models/plc-s71200-line.glb",
+      "size_kb": 28.1,
+      "budget_kb": 130,
+      "optional": true
+    },
+    "pbr-enterprise-sha256": {
+      "file": "assets/models/cost-governance-vault.glb",
+      "size_kb": 31.8,
+      "budget_kb": 90,
+      "optional": true
+    },
+    "pbr-thesis-paddy": {
+      "file": "assets/models/skripsi-sawah-4g.glb",
+      "size_kb": 31.6,
+      "budget_kb": 110,
+      "optional": true
+    },
+    "pbr-java-career-map": {
+      "file": "assets/models/peta-jawa-3d.glb",
+      "size_kb": 21.1,
+      "budget_kb": 100,
+      "optional": true
+    }
+  }
+}

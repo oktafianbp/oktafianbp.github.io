@@ -37,12 +37,12 @@
   <script src="../scripts/theme-boot.js?v=13.0.0"></script>
   <link rel="stylesheet" href="../styles/tokens.css?v=13.0.0">
   
-  <link rel="stylesheet" href="../styles/monograph.css?v=13.0.0">
+  <link rel="stylesheet" href="../styles/monograph.css?v=18.0.0">
   <link rel="stylesheet" href="../styles/v9_atelier.css?v=13.0.0">
   <link rel="stylesheet" href="../styles/v13_apps.css?v=14.0.0">
   <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=14.0.0">
-  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=17.0.0">
-  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=17.0.0">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=18.0.0">
+  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=18.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Siemens S7-1200 Ladder + SCL & RS-485 Studio | Oktafian Bayu Prakosa, S.T.", "description": "Live IEC 61131-3 scan-cycle stepper, Modbus RTU CRC-16 ABCD/CDAB decoder, RS-485 bus timing, and 10 commissioning missions.", "url": "https://oktafianbp.github.io/plc-studio/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Siemens S7-1200 Ladder + SCL & RS-485 Studio", "item": "https://oktafianbp.github.io/plc-studio/"}]}]}</script>
 
@@ -61,7 +61,7 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 17.0 · THREE.JS PBR INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 18.0 · BLENDER CAD PBR OS</span>
       </div>
       <div class="status-telemetry-right">
         <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
@@ -122,7 +122,7 @@
       <a href="../twin/" class="mobile-nav-link" data-close-drawer>2.5D Digital Twins (/twin/)</a>
       <a href="../api-docs/" class="mobile-nav-link" data-close-drawer>OpenAPI 3.1 &amp; Remote MCP (/api-docs/)</a>
       <a href="../index.html#role-matcher" class="mobile-nav-link" data-close-drawer>Instant JD Role-Fit Matcher</a>
-      <a href="../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
+      <a href="../index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (5)</a>
       <a href="../labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
       <a href="../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
     </div>
@@ -340,8 +340,8 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 17.0 · Oktafian PBR 3D Industrial OS</span>
-        <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
+        <span>REV 18.0 · Oktafian Blender CAD PBR OS</span>
+        <span>5 Live Apps · 7 Blender CAD GLBs · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
   </footer>
@@ -629,18 +629,16 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=14.0.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=14.0.0" defer></script>
+  <script src="../scripts/main.js?v=18.0.0" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=18.0.0" defer></script>
   <script src="../scripts/v11_flagship.js?v=14.0.0" defer></script>
   <script src="../scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="../scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
   <script src="../scripts/v15_webgl_core.js?v=17.0.0" defer></script>
-  <script src="../scripts/v15_scenes.js?v=17.0.0" defer></script>
-  <script src="../scripts/vendor/three-pbr-bundle.min.js" integrity="sha384-Vz/828dojNtPNoD0m00KYaSihLbPQVI5uf/xgGx0TEPgG/ukxKID9YRPJZnqsBD+" crossorigin="anonymous" defer></script>
-  <script src="../scripts/v17_three_pbr_core.js?v=17.0.0" defer></script>
-  <script src="../scripts/v16_showcase_3d.js?v=17.0.0" defer></script>
-  <script src="../scripts/v16_3d_experience.js?v=17.0.0" defer></script>
+  <script src="../scripts/v15_scenes.js?v=18.0.0" defer></script>
+  <script src="../scripts/v17_three_pbr_core.js?v=18.0.0" defer></script>
+  <script src="../scripts/v16_3d_experience.js?v=18.0.0" defer></script>
   
 <script src="../scripts/app_plc_studio.js?v=13.0.0" defer></script>
 

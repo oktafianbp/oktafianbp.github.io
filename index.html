@@ -37,12 +37,12 @@
   <script src="scripts/theme-boot.js?v=13.0.0"></script>
   <link rel="stylesheet" href="styles/tokens.css?v=13.0.0">
   <link rel="stylesheet" href="scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
-  <link rel="stylesheet" href="styles/monograph.css?v=13.0.0">
+  <link rel="stylesheet" href="styles/monograph.css?v=18.0.0">
   <link rel="stylesheet" href="styles/v9_atelier.css?v=13.0.0">
   <link rel="stylesheet" href="styles/v13_apps.css?v=14.0.0">
   <link rel="stylesheet" href="styles/v14_3d_studio.css?v=14.0.0">
-  <link rel="stylesheet" href="styles/v15_webgl_3d.css?v=17.0.0">
-  <link rel="stylesheet" href="styles/v16_3d_experience.css?v=17.0.0">
+  <link rel="stylesheet" href="styles/v15_webgl_3d.css?v=18.0.0">
+  <link rel="stylesheet" href="styles/v16_3d_experience.css?v=18.0.0">
   
 <script type="application/ld+json">
 {
@@ -113,7 +113,7 @@
       <div class="status-telemetry-left">
         <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
         <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 17.0 · THREE.JS PBR INDUSTRIAL OS</span>
+        <span id="status-edge-origin">REV 18.0 · BLENDER CAD PBR OS</span>
       </div>
       <div class="status-telemetry-right">
         <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
@@ -174,7 +174,7 @@
       <a href="twin/" class="mobile-nav-link" data-close-drawer>2.5D Digital Twins (/twin/)</a>
       <a href="api-docs/" class="mobile-nav-link" data-close-drawer>OpenAPI 3.1 &amp; Remote MCP (/api-docs/)</a>
       <a href="index.html#role-matcher" class="mobile-nav-link" data-close-drawer>Instant JD Role-Fit Matcher</a>
-      <a href="index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (4)</a>
+      <a href="index.html#work" class="mobile-nav-link" data-close-drawer>Selected Flagship Work (5)</a>
       <a href="labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
       <a href="index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
     </div>
@@ -209,6 +209,7 @@
       <button type="button" class="mode-seg-btn" data-visitor-mode="hr" aria-pressed="false" data-i18n="mode.hr">Recruiter 10s</button>
       <button type="button" class="mode-seg-btn" data-visitor-mode="eng" aria-pressed="false" data-i18n="mode.eng">Engineer Spec</button>
     </div>
+    <button type="button" class="details-toggle-btn" id="toggle-all-details-btn" aria-pressed="false" data-i18n="mode.details_expand">Expand All Details</button>
     <button type="button" class="tour-trigger-btn" id="start-tour-btn" data-i18n="mode.tour">Start 60s Tour</button>
   </div>
 
@@ -236,7 +237,7 @@
 
     <aside class="hero-plate hero-plate-v10" data-spotlight aria-label="Flagship engineering visual plate">
       <div class="plate-head">
-        <span class="plate-kicker">REV 12.0 · LIVE INSTRUMENT SPECIMEN PLATE</span>
+        <span class="plate-kicker">REV 18.0 · LIVE INSTRUMENT SPECIMEN PLATE</span>
         <div class="plate-tabs" role="tablist" aria-label="Switch hero plate view">
           <button type="button" role="tab" class="plate-tab-btn" id="hero-tab-arch" data-hero-tab="arch" aria-selected="true">System Flow</button>
           <button type="button" role="tab" class="plate-tab-btn" id="hero-tab-plate" data-hero-tab="photo" aria-selected="false">Field Photos</button>
@@ -360,7 +361,7 @@
 <section id="industrial-os-apps" class="ios-apps-launcher" aria-label="Oktafian Industrial OS standalone web applications">
   <div class="matcher-head" style="margin-bottom:8px;">
     <div>
-      <p class="section-index" data-i18n="apps.kicker">OKTAFIAN INDUSTRIAL OS · 5 STANDALONE FULL-SCREEN WEB APPS + REMOTE MCP</p>
+      <p class="section-index" data-i18n="apps.kicker">00 / OKTAFIAN INDUSTRIAL OS · 5 STANDALONE FULL-SCREEN WEB APPS + REMOTE MCP</p>
       <h2 data-i18n="apps.heading">Launch Live Engineering Workspaces (Beyond Static CV Pages)</h2>
     </div>
     <span id="geo-framing-pill" class="telemetry-pill mono" data-state="ok">Edge Geo-Aware · IABEE Washington Accord + ETS TOEFL 590 C1</span>
@@ -441,9 +442,9 @@
 <section id="studio-3d-showcase" class="studio-3d-band" aria-label="3D Studio Concept Mockups, X-Ray Blueprint Reveal, Optical Scan & Exploded 3D OT-IT Stack">
   <div class="studio-3d-head">
     <div>
-      <span class="studio-3d-kicker" data-i18n="studio.kicker">FUNCTIONAL 3D ENGINEERING SHOWCASE · 6 VERIFIED PROJECTS</span>
+      <span class="studio-3d-kicker" data-i18n="studio.kicker">00 · FUNCTIONAL 3D ENGINEERING SHOWCASE · 6 BLENDER CAD SYSTEMS</span>
       <h2 class="studio-3d-title" data-i18n="studio.heading">Interactive 3D Systems Built From Verified Project Specs</h2>
-      <p class="studio-3d-sub" data-i18n="studio.sub">Every 3D stage is driven by actual project physics and controls (drag to orbit, trigger faults, switch day/night LDR, or toggle to real field photos and charts). Zero generic AI mockups.</p>
+      <p class="studio-3d-sub" data-i18n="studio.sub">Modular Blender hard-surface CAD GLBs (215 KB total, lazy-loaded via IntersectionObserver) with adaptive FPS, 1-click sequential automation demos, 0-100% Explode CAD, and instant real-photo fallback.</p>
     </div>
     <div class="studio-3d-toolbar" role="toolbar" aria-label="3D Studio Controls">
       <div class="studio-3d-toolbar" role="tablist" aria-label="Switch between 3D Mockup Gallery and Exploded 3D OT-IT Stack">
@@ -464,11 +465,16 @@
       </div>
       <div class="studio-3d-body">
         <div class="studio-3d-meta-row">
-          <span class="studio-3d-concept-tag">[THREE.JS PBR + GLB · PT INKA EDC]</span>
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · PT INKA EDC]</span>
           <span class="studio-3d-ratio-tag">AUG 2026 - PRESENT · IEC 60947</span>
         </div>
         <h3 data-i18n="studio.c1_title">15 kW Motor Protection &amp; Dual-Core Web SCADA</h3>
-        <p data-i18n="studio.c1_desc">Hybrid Three.js PBR + custom 3D induction motor mesh &amp; Exuvia cursor-tracking gimbal: 3x 300/5 A copper CTs, Fuji SC-N2 50 A contactor, glass 5 kV EL817 opto barrier, and Dual-Core ESP32. Drag Explode 0-100% or trigger 29.49 A trip.</p>
+        <p data-i18n="studio.c1_desc">Bench-validated 15 kW 3-phase induction motor cabinet with 3x 300/5 A CTs, Fuji SC-N2 50 A contactor, 5 kV EL817 opto isolation, and Dual-Core ESP32 SCADA.</p>
+        <div class="pbr-metric-chips"><span>I_nom 25.64 A</span><span>Trip 29.49 A / 7.0 s</span><span>WS &lt; 10 ms</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-motor" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-motor-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
         <div class="pbr-explode-row">
           <label for="showcase-3d-motor-exp">Explode CAD</label>
           <input id="showcase-3d-motor-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-motor">
@@ -478,6 +484,13 @@
           <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-motor" data-pbr-set-mode="normal">Normal 25.64 A</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-motor" data-pbr-set-mode="inrush">6x DOL Inrush</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-motor" data-pbr-set-mode="trip">Trip 29.49 A</button>
           <button type="button" class="webgl-ctrl-btn" data-sc-photo>Real Bench Photo</button>
         </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; Hardware BOM</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Core 1 Protection:</strong> 500 ms deterministic scan, 7.0 s DOL inrush ride-through, NVS flash trip latch.</span>
+            <span><strong>Hardware:</strong> Schneider PM2230 RS-485, 3x METSECT5MA030 300/5 A Class 0.5 CTs, Fuji SC-N2 50 A (+35% AC-3 margin), PT100 MAX31865, 5 kV EL817 optocouplers.</span>
+          </div>
+        </details>
         <div class="studio-3d-actions">
           <button type="button" class="app-btn-dark" data-open-lightbox="motor" data-i18n="studio.btn_zoom">Inspect Evidence</button>
           <a class="ask-cite-link" href="projects/motor-scada/" data-i18n="studio.c1_cta">Open Case Study -&gt;</a>
@@ -492,11 +505,16 @@
       </div>
       <div class="studio-3d-body">
         <div class="studio-3d-meta-row">
-          <span class="studio-3d-concept-tag">[THREE.JS PBR · KERJA PRAKTIK PLN]</span>
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · KERJA PRAKTIK PLN]</span>
           <span class="studio-3d-ratio-tag">ULP KARTASURA · OCT - NOV 2024</span>
         </div>
         <h3 data-i18n="studio.c3_title">PT PLN Internship: 20 kV PDKB Live-Line Reliability</h3>
-        <p data-i18n="studio.c3_desc">Separate industrial internship at PT PLN ULP Kartasura: 3D concrete 20 kV pole with clearcoat ceramic shed insulators, PDKB insulated boom truck, PMT/LBS cubicles, 347 jobs (&gt;55% SAIDI, 68% SAIFI), 0 K3 during PEPARNAS XVII.</p>
+        <p data-i18n="studio.c3_desc">Separate industrial internship at PT PLN ULP Kartasura: 20 kV concrete feeder pole, insulated PDKB boom truck, and PMT/LBS cubicle reliability audit.</p>
+        <div class="pbr-metric-chips"><span>347 PDKB Jobs</span><span>18,143.2 kWh Saved</span><span>SAIDI &gt;55% · 0 K3</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-pln" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-pln-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
         <div class="pbr-explode-row">
           <label for="showcase-3d-pln-exp">Explode CAD</label>
           <input id="showcase-3d-pln-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-pln">
@@ -506,6 +524,13 @@
           <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-pln" data-pbr-set-mode="pdkb">PDKB Live (0 Outage)</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-pln" data-pbr-set-mode="outage">No PDKB (Blackout)</button>
           <button type="button" class="webgl-ctrl-btn" data-sc-photo>SAIDI Chart 2024</button>
         </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; IEEE 1366 Audit</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Scope (Separate from KKN):</strong> Kerja Praktik PT PLN (Persero) ULP Kartasura, UP3 Surakarta (Oct - Nov 2024), serving 895,550 to 908,834 customers.</span>
+            <span><strong>Verified Outcomes:</strong> 18,143.197 kWh (Rp 20.57M) preserved, SAIFI -68%, 0 K3 incidents during PEPARNAS XVII 20 kV standby.</span>
+          </div>
+        </details>
         <div class="studio-3d-actions">
           <button type="button" class="app-btn-dark" data-open-lightbox="pln" data-i18n="studio.btn_zoom">Inspect Evidence</button>
           <a class="ask-cite-link" href="projects/pln-20kv-pdkb/" data-i18n="studio.c3_cta">Open PLN Study -&gt;</a>
@@ -520,11 +545,16 @@
       </div>
       <div class="studio-3d-body">
         <div class="studio-3d-meta-row">
-          <span class="studio-3d-concept-tag">[THREE.JS PBR · KKN UII ANGKATAN 70]</span>
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · KKN UII ANGKATAN 70]</span>
           <span class="studio-3d-ratio-tag">RTH CINGKRANG · JAN - FEB 2025</span>
         </div>
         <h3 data-i18n="studio.c2_title">KKN UII: 6 Solar Street Lights at RTH Cingkrang</h3>
-        <p data-i18n="studio.c2_desc">Separate university KKN project (5-member team): 3D RTH Cingkrang site with Panggung, Taman, and Parkir zones, 6 x 100 Wp textured solar poles, LiFePO4 packs, 24h sun/LDR lighting (-87.6% CAPEX), JUPAMU DOI.</p>
+        <p data-i18n="studio.c2_desc">Separate university KKN project (5-member team): 6 GPU-instanced 100 Wp LiFePO4 solar poles across Panggung, Taman, and Parkir zones with 24h LDR lighting.</p>
+        <div class="pbr-metric-chips"><span>6 x 100 Wp LiFePO4</span><span>CAPEX -87.6%</span><span>JUPAMU 2026 DOI</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-kkn" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-kkn-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
         <div class="pbr-explode-row">
           <label for="showcase-3d-kkn-exp">Explode CAD</label>
           <input id="showcase-3d-kkn-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-kkn">
@@ -539,6 +569,13 @@
           <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-kkn" data-pbr-set-mode="night">Night LDR Auto-On</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-kkn" data-pbr-set-mode="day">Day Solar Charge</button>
           <button type="button" class="webgl-ctrl-btn" data-sc-photo>RTH Site Map</button>
         </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; JUPAMU Publication</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Scope (Separate from PLN):</strong> KKN UII Angkatan 70 at RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul (Jan - Feb 2025).</span>
+            <span><strong>Verified Economics:</strong> Rp 1,518,000 total vs Rp 12,216,000 grid extension (-87.6% CAPEX), 11-12 h dusk-to-dawn LDR runtime, DOI 10.66031/jupamu.v1i3.297.</span>
+          </div>
+        </details>
         <div class="studio-3d-actions">
           <button type="button" class="app-btn-dark" data-open-lightbox="kkn" data-i18n="studio.btn_zoom">Inspect Evidence</button>
           <a class="ask-cite-link" href="projects/kkn-rth-cingkrang-solar/" data-i18n="studio.c2_cta">Open KKN Study -&gt;</a>
@@ -553,11 +590,16 @@
       </div>
       <div class="studio-3d-body">
         <div class="studio-3d-meta-row">
-          <span class="studio-3d-concept-tag">[THREE.JS PBR · UII AUTOMATION LAB]</span>
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · UII AUTOMATION LAB]</span>
           <span class="studio-3d-ratio-tag">SIEMENS S7-1200 · JAN 2025</span>
         </div>
         <h3 data-i18n="studio.c6_title">Siemens S7-1200 CPU 1214C Automated Filling PLC</h3>
-        <p data-i18n="studio.c6_desc">PBR filling line with refractive glass bottle, CPU 1214C live I/O LEDs, photoelectric laser (%I0.2), 5 s filling dwell (%Q0.1), heated tank (%Q0.4 &lt;63 C), and fail-safe %I0.1 NC E-Stop.</p>
+        <p data-i18n="studio.c6_desc">IEC 61131-3 filling line with CPU 1214C live I/O LEDs, photoelectric sensor (%I0.2), 5 s dwell valve (%Q0.1), heater (%Q0.4), and NC E-Stop (%I0.1).</p>
+        <div class="pbr-metric-chips"><span>10 PLC Modules</span><span>0 Overlaps</span><span>NC %I0.1 Fail-Safe</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-plc" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-plc-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
         <div class="pbr-explode-row">
           <label for="showcase-3d-plc-exp">Explode CAD</label>
           <input id="showcase-3d-plc-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-plc">
@@ -567,6 +609,13 @@
           <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-plc" data-pbr-set-mode="run">Auto Fill Cycle</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-plc" data-pbr-set-mode="estop">Trigger %I0.1 E-Stop</button>
           <button type="button" class="webgl-ctrl-btn" data-sc-photo>Timing Diagram</button>
         </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; I/O Interlock Table</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Interlocks:</strong> Mutual exclusion between %Q0.0 conveyor and %Q0.1 5 s filling valve; %Q0.4 tank heater &lt;63 C; %Q0.6 refill &amp; %Q0.5 alarm &lt;50 L.</span>
+            <span><strong>Verification:</strong> 10 IEC 61131-3 LAD/FBD/SCL modules verified with Python WASM scan fuzzer (0 overlap states).</span>
+          </div>
+        </details>
         <div class="studio-3d-actions">
           <button type="button" class="app-btn-dark" data-open-lightbox="motor" data-i18n="studio.btn_zoom">Inspect Evidence</button>
           <a class="ask-cite-link" href="plc-studio/" data-i18n="studio.c6_cta">Open /plc-studio/ -&gt;</a>
@@ -581,11 +630,16 @@
       </div>
       <div class="studio-3d-body">
         <div class="studio-3d-meta-row">
-          <span class="studio-3d-concept-tag">[THREE.JS PBR · CLEAN-ROOM NDA SAFE]</span>
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · CLEAN-ROOM NDA SAFE]</span>
           <span class="studio-3d-ratio-tag">PT INKA EDC · AUG 2026 - PRESENT</span>
         </div>
         <h3 data-i18n="studio.c5_title">6-Division Cost Governance &amp; SHA-256 Ledger</h3>
-        <p data-i18n="studio.c5_desc">Clean-room Laravel 11 + MySQL 8.0 approval architecture across 6 division towers (22-role ISO 37001 SoD), rotating SHA-256 crystal vault, 394 automated tests, and HTTP 304 ETag (-85% payload).</p>
+        <p data-i18n="studio.c5_desc">Clean-room Laravel 11 + MySQL 8.0 approval architecture across 6 division towers (22-role ISO 37001 SoD), SHA-256 vault, and HTTP 304 ETag caching.</p>
+        <div class="pbr-metric-chips"><span>394 Automated Tests</span><span>6 Div · 22 Roles</span><span>ETag -85% Payload</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-enterprise" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-enterprise-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
         <div class="pbr-explode-row">
           <label for="showcase-3d-enterprise-exp">Explode CAD</label>
           <input id="showcase-3d-enterprise-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-enterprise">
@@ -595,6 +649,13 @@
           <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-enterprise" data-pbr-set-mode="approve">6-Div Approval</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-enterprise" data-pbr-set-mode="etag">HTTP 304 ETag</button>
           <button type="button" class="webgl-ctrl-btn" data-sc-photo>Clean-Room UI</button>
         </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; Security Controls</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Integrity:</strong> Fixed-precision server arithmetic (0 IEEE-754 drift), HTTP 409 OCC, HTTP 422 executive lock, O(1)-memory SHA-256 hash chain.</span>
+            <span><strong>Verification:</strong> 394 automated tests (&gt;6,255 assertions), strict NDA-safe [DUMMY EXAMPLE] public boundary.</span>
+          </div>
+        </details>
         <div class="studio-3d-actions">
           <button type="button" class="app-btn-dark" data-open-lightbox="enterprise" data-i18n="studio.btn_zoom">Inspect Evidence</button>
           <a class="ask-cite-link" href="projects/enterprise-cost-governance/" data-i18n="studio.c5_cta">Open Architecture -&gt;</a>
@@ -609,11 +670,16 @@
       </div>
       <div class="studio-3d-body">
         <div class="studio-3d-meta-row">
-          <span class="studio-3d-concept-tag">[THREE.JS PBR · UII B.ENG THESIS]</span>
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · UII B.ENG THESIS]</span>
           <span class="studio-3d-ratio-tag">DEFENDED JUL 2025 · 4G LTE / NB-IoT</span>
         </div>
         <h3 data-i18n="studio.c4_title">Thesis: Off-Grid Solar Paddy Field Telemetry</h3>
-        <p data-i18n="studio.c4_desc">2.2 m pole with Explode-openable IP enclosure (Arduino Uno + SIM7000E + 12V 7Ah SLA), textured solar array, pulsing 4G LTE uplink rings, FC-28 moisture (93.34%, n=50), and TCS3200 Naive Bayes.</p>
+        <p data-i18n="studio.c4_desc">2.2 m solar telemetry pole with openable IP box (Arduino Uno + SIM7000E + 12V 7Ah SLA), FC-28 moisture probe, and TCS3200 Naive Bayes classifier.</p>
+        <div class="pbr-metric-chips"><span>Accuracy 93.34% (n=50)</span><span>56 B SRAM ML</span><span>Rp 2,302,000 BOM</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-thesis" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-thesis-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
         <div class="pbr-explode-row">
           <label for="showcase-3d-thesis-exp">Explode CAD</label>
           <input id="showcase-3d-thesis-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-thesis">
@@ -623,6 +689,13 @@
           <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-thesis" data-pbr-set-mode="uplink">4G LTE Uplink</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-thesis" data-pbr-set-mode="scan">Soil Naive Bayes</button>
           <button type="button" class="webgl-ctrl-btn" data-sc-photo>Real Field Pole</button>
         </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; UII DSpace Archive</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Power &amp; Telemetry:</strong> 21.41 V open-loop PV regulated to 12.00 V (XL4015 + PWM SCC), SIMCom SIM7000E 4G LTE/NB-IoT uplink.</span>
+            <span><strong>Verification:</strong> Defended Jul 2025, 93.34% field accuracy (n=50), UII DSpace Handle 123456789/58423.</span>
+          </div>
+        </details>
         <div class="studio-3d-actions">
           <button type="button" class="app-btn-dark" data-open-lightbox="thesis" data-i18n="studio.btn_zoom">Inspect Evidence</button>
           <a class="ask-cite-link" href="labs/" data-i18n="studio.c4_cta">Open Labs -&gt;</a>
@@ -705,7 +778,7 @@
   <div class="matcher-shell">
     <div class="matcher-head">
       <div>
-        <p class="section-index" data-i18n="matcher.kicker">00B / WHY HIRE OKTAFIAN · VERIFIED EXPERIENCE &amp; DAY-1 VALUE BY ROLE</p>
+        <p class="section-index" data-i18n="matcher.kicker">01 / WHY HIRE OKTAFIAN · VERIFIED EXPERIENCE &amp; DAY-1 VALUE BY ROLE</p>
         <h2 data-i18n="matcher.heading">What Oktafian Brings to Your Engineering Team on Day 1</h2>
         <p class="matcher-sub" data-i18n="matcher.sub">Choose the role you are hiring for below to see Oktafian's direct field experience, measurable industrial outcomes, matching 2-page CV, and verified project proofs immediately (100% grounded in signed reports, shipped hardware, and automated CI).</p>
       </div>
@@ -819,7 +892,7 @@
 <section id="purdue-section" class="purdue-band" aria-label="Purdue ISA-95 OT-IT architecture layer selector">
   <div class="purdue-top">
     <div>
-      <p class="section-index">OT-IT STACK · PURDUE / ISA-95 MODEL (PLAYABLE)</p>
+      <p class="section-index">01 · OT-IT STACK · PURDUE / ISA-95 MODEL (PLAYABLE)</p>
       <h2 class="purdue-h2" data-i18n="purdue.heading">OT-IT Purdue Architecture (L0 Field to L4 Enterprise)</h2>
       <p class="purdue-note">Continuous ownership across physical protection and audited software, aligned with IEC 62443-3-2 and NIST SP 800-82 Rev. 3 segmentation principles.</p>
     </div>
@@ -893,7 +966,7 @@
 <section id="work" class="band-section" aria-label="Selected flagship engineering case studies">
   <div class="band-header">
     <div>
-      <p class="section-index">01 / SELECTED FLAGSHIP SYSTEMS</p>
+      <p class="section-index">02 / SELECTED FLAGSHIP SYSTEMS &amp; 11-PROJECT ARCHIVE</p>
       <h2 data-i18n="work.heading">Engineering Case Studies &amp; Physical Evidence</h2>
     </div>
     <div class="filter-group" role="group" aria-label="Filter flagship case studies by focus area">
@@ -902,25 +975,11 @@
       <button type="button" class="filter-pill" data-filter-btn="software" aria-pressed="false">IIoT &amp; Software (IT)</button>
     </div>
   </div>
-  <div class="webgl-stage-shell" role="region" aria-label="Live 3D twin of each flagship project">
-    <div class="webgl-stage-head">
-      <div class="webgl-stage-title-group">
-        <span class="webgl-pill">LIVE 3D PROJECT TWIN · SPEC-ACCURATE</span>
-        <p class="webgl-stage-sub">Each model follows the documented hardware: CT and contactor bench, 20 kV pole with PDKB bucket, six KKN poles by zone, PLC line, and SHA-256 chain.</p>
-      </div>
-      <div class="webgl-stage-actions" role="group" aria-label="Select project twin">
-        <button type="button" class="webgl-ctrl-btn is-active" data-work-3d="motor">Motor 15 kW (INKA)</button><button type="button" class="webgl-ctrl-btn" data-work-3d="pln">PLN 20 kV PDKB (Internship)</button><button type="button" class="webgl-ctrl-btn" data-work-3d="kkn">KKN Solar RTH Cingkrang</button><button type="button" class="webgl-ctrl-btn" data-work-3d="plc">S7-1200 PLC</button><button type="button" class="webgl-ctrl-btn" data-work-3d="enterprise">Cost Governance</button>
-      </div>
-    </div>
-    <div class="webgl-stage-viewport is-compact">
-      <canvas id="work-3d-canvas" class="webgl-3d-canvas" data-3d-scene="work-flagship-diorama" aria-hidden="true"></canvas>
-    </div>
-    <div class="webgl-hud-bar">
-      <span class="webgl-hud-status">Drag to orbit · Hover a case card to switch</span>
-      <span class="webgl-stage-actions" role="group" aria-label="Work twin camera"><button type="button" class="webgl-ctrl-btn is-active" data-3d-cam="hero" data-3d-target="work-3d-canvas">Hero</button><button type="button" class="webgl-ctrl-btn" data-3d-cam="cad" data-3d-target="work-3d-canvas">CAD</button><button type="button" class="webgl-ctrl-btn" data-3d-cam="low" data-3d-target="work-3d-canvas">Low</button><button type="button" class="webgl-ctrl-btn" data-3d-scan="work-3d-canvas">Scan</button></span>
-    </div>
+  <div class="work-3d-shortcut-bar" role="region" aria-label="Unified Blender CAD 3D showcase link">
+    <span data-i18n="work.3d_consolidated">Unified 3D Showcase: All 6 modular Blender CAD GLB models (Motor 15 kW, PLN 20 kV, KKN RTH Cingkrang, PLC S7-1200, Cost Vault, Thesis) live in Section 00 without duplicate GPU canvases.</span>
+    <a class="btn btn-outline btn-sm" href="#studio-3d-showcase" data-i18n="work.3d_jump">Open 6 Live 3D Systems -&gt;</a>
   </div>
-  <p class="filter-meta" id="filter-status-text">Showing 5 of 5 flagship systems. Click any title for full constraints, ADRs, and build evidence.</p>
+  <p class="filter-meta" id="filter-status-text">Showing 5 of 5 flagship case studies (paired with 6 live Blender CAD 3D systems above). Click any title for full constraints, ADRs, and build evidence.</p>
 
   <div id="work-empty-state" class="empty-state" hidden>
     <p>No projects match the active filter.</p>
@@ -1099,7 +1158,7 @@
   <div id="all-projects" class="archive-block">
     <div class="archive-head">
       <div>
-        <p class="section-index">02 / COMPLETE SHIPPED PORTFOLIO · 100% SYNCED WITH GITHUB, LINKEDIN &amp; NOTION</p>
+        <p class="section-index">02 · COMPLETE SHIPPED PORTFOLIO · 100% SYNCED WITH GITHUB, LINKEDIN &amp; NOTION</p>
         <h3>All 11 Verified Engineering Projects &amp; Repositories</h3>
       </div>
       <div class="archive-head-controls">
@@ -1339,17 +1398,29 @@
       
     </div>
 
-    <details class="hr-table-details">
-      <summary>Compact HR Scan Table: All 11 Projects in One View</summary>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Complete 11-project engineering archive scan table">
+    <details class="hr-table-details" data-monograph-detail>
+      <summary data-i18n="table.hr_summary">Compact HR Scan Table: All 11 Projects in One View (Searchable)</summary>
+      <div class="table-filter-bar">
+        <label for="hr-proj-search" class="sr-only">Filter 11 verified projects by keyword, standard, or year</label>
+        <input id="hr-proj-search" class="table-search-input" type="search" data-i18n-placeholder="table.hr_placeholder" placeholder="Filter 11 projects (e.g. PLN, KKN, Siemens, Laravel, 2025)...">
+        <span id="hr-proj-count" class="table-filter-count mono">11 / 11 projects shown</span>
+      </div>
+      <div class="table-scroll table-scroll-tall" tabindex="0" role="region" aria-label="Complete 11-project engineering archive scan table">
         <table class="swiss-table">
+          <colgroup>
+            <col style="width: 10%;">
+            <col style="width: 26%;">
+            <col style="width: 17%;">
+            <col style="width: 31%;">
+            <col style="width: 16%;">
+          </colgroup>
           <thead>
-            <tr><th>Year</th><th>Project</th><th>Discipline</th><th>Verified Outcome</th><th>Inspect</th></tr>
+            <tr><th class="num-col">Year</th><th>Project</th><th>Discipline</th><th>Verified Outcome</th><th>Inspect</th></tr>
           </thead>
-          <tbody>
+          <tbody id="hr-proj-tbody">
             
             <tr>
-              <td class="mono">2026</td>
+              <td class="mono num-col">2026</td>
               <td><strong>15 kW 3-Phase Motor Protection &amp; Dual-Core Web SCADA (PT INKA EDC)</strong></td>
               <td>Industrial Power &amp; SCADA</td>
               <td>&lt; 10 ms HMI · 300/5 A CT · 7.0 s DOL debounce · 5 kV EL817 opto</td>
@@ -1361,7 +1432,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2026</td>
+              <td class="mono num-col">2026</td>
               <td><strong>6-Division Manufacturing Cost Governance API [Clean-Room] (PT INKA EDC)</strong></td>
               <td>Enterprise Software / Risk</td>
               <td>Laravel 11 · 394 tests (&gt;6,255 assertions) · SHA-256 chain · -85% ETag</td>
@@ -1373,7 +1444,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2024</td>
+              <td class="mono num-col">2024</td>
               <td><strong>PT PLN 20 kV Distribution Operations &amp; PDKB Live-Line Study</strong></td>
               <td>Utility Power / IEEE 1366</td>
               <td>347 PDKB jobs · 18,143.197 kWh (Rp 20.57M) saved · &gt;55% SAIDI cut · 0 K3</td>
@@ -1385,7 +1456,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2025 - 2026</td>
+              <td class="mono num-col">2025 - 2026</td>
               <td><strong>600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (Peer-Reviewed JUPAMU)</strong></td>
               <td>Renewable Energy / Lead</td>
               <td>87.6% CAPEX cut (6 poles) · DOI 10.66031/jupamu.v1i3.297 · 5-member team</td>
@@ -1397,7 +1468,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2025</td>
+              <td class="mono num-col">2025</td>
               <td><strong>Siemens S7-1200 (TIA Portal) &amp; TwinCAT 3 Automation Suite (10 Modules)</strong></td>
               <td>Industrial PLC / SCADA</td>
               <td>10,000-scan invariant fuzzer · 0 safety overlaps · NC E-Stop · TIA video</td>
@@ -1409,7 +1480,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2024 - 2025</td>
+              <td class="mono num-col">2024 - 2025</td>
               <td><strong>Solar 4G LTE Paddy Telemetry &amp; Gaussian NB Firmware (UII Thesis)</strong></td>
               <td>Embedded IIoT / Edge ML</td>
               <td>93.34% Acc (n = 50) · DSpace 58423 · Rp 2.30M zero variance</td>
@@ -1421,7 +1492,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2024</td>
+              <td class="mono num-col">2024</td>
               <td><strong>Autonomous ESP32 3-Sensor Forest Fire Early Warning Hardware</strong></td>
               <td>Sensor Fusion / C++</td>
               <td>50,000-frame ROC calibration · 97.8% sensitivity · Python CI</td>
@@ -1433,7 +1504,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2024 - 2025</td>
+              <td class="mono num-col">2024 - 2025</td>
               <td><strong>ESP32 Hydroponic Climate &amp; Ultrasonic Reservoir Telemetry</strong></td>
               <td>IIoT / PHP AppSec</td>
               <td>HC-SR04 &lt;= 20.0 cm safety interlock, DHT22, prepared SQLi-safe MySQL portal</td>
@@ -1445,7 +1516,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2024 - 2025</td>
+              <td class="mono num-col">2024 - 2025</td>
               <td><strong>Dual-Controller Smart Parking Occupancy &amp; Thermal Safety Monitor</strong></td>
               <td>Embedded Hardware</td>
               <td>Arduino Uno + ESP8266 9600 bps UART multiplex (TCRT5000, LDR, DHT22, SW-420)</td>
@@ -1457,7 +1528,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2026</td>
+              <td class="mono num-col">2026</td>
               <td><strong>Apply Studio Offline PWA, Career OS CLI &amp; Chrome MV3 Co-Pilot v6.0</strong></td>
               <td>Full-Stack / DevSecOps</td>
               <td>Client PDF/DOCX + 21+ ATS radar + OKLCH APCA 44/44 + HITL Ext v6.0</td>
@@ -1469,7 +1540,7 @@
             </tr>
             
             <tr>
-              <td class="mono">2026</td>
+              <td class="mono num-col">2026</td>
               <td><strong>Dual-Edge OT-IT Portfolio, 7 Cloudflare APIs (D1/Turnstile) &amp; 9 Colab Labs</strong></td>
               <td>Platform / Edge DevSecOps</td>
               <td>15 MPA pages · 7 Edge Functions · 9 Colab (+2 WASM) · CycloneDX 1.6 SBOM</td>
@@ -1490,7 +1561,7 @@
 <section id="fundamentals" class="band-section band-divider" aria-label="Fundamentals-first engineering and field troubleshooting log">
   <div class="band-header">
     <div>
-      <p class="section-index">01B / FUNDAMENTALS-FIRST ENGINEERING &amp; REAL TROUBLESHOOTING (NOT VIBE CODE)</p>
+      <p class="section-index">03 / FUNDAMENTALS-FIRST ENGINEERING &amp; REAL TROUBLESHOOTING (NOT VIBE CODE)</p>
       <h2 data-i18n="fundamentals.heading">First-Principles Diagnostics &amp; Verified Field Fixes</h2>
     </div>
     <div class="filter-group" role="group" aria-label="Filter troubleshooting cases by engineering layer">
@@ -1533,14 +1604,16 @@
         <span class="diag-tag mono">EMC + RTOS + CT SIZING</span>
       </div>
       <h3>Eliminating DOL Startup CT Saturation, EMI Garbling &amp; Wi-Fi Polling Stalls</h3>
-      <dl class="diag-dl">
-        <dt>Physical Trap</dt>
-        <dd>Single-loop Wi-Fi/HTTP calls stall RS-485 Modbus polling by 200-800 ms, 50/5 A CTs saturate at 180 A DOL startup (6x-7x I_nom), and 220 VAC contactor spikes garble RS-485/I2C.</dd>
-        <dt>First-Principles Math</dt>
-        <dd>I_nom = 15 kW / (1.732 x 380 V x 0.85 x 0.90) = 25.64 A; sustained overcurrent trip at 29.49 A (115% I_nom) after a 7.0 s continuous debounce window.</dd>
-        <dt>Engineered Fix</dt>
-        <dd>Sized 300/5 A Class 0.5 CTs (METSECT5MA030), pinned 500 ms protection + NVS latch to ESP32 Core 1, isolated &lt; 10 ms Web SCADA on Core 0, split 220 VAC left vs 3.3 V/5 V right ducts with 5 kV EL817 optocouplers.</dd>
-      </dl>
+      <p class="item-org"><strong>Physical Trap:</strong> Single-loop Wi-Fi/HTTP calls stall RS-485 Modbus polling by 200-800 ms, 50/5 A CTs saturate at 180 A DOL startup (6x-7x I_nom), and 220 VAC contactor spikes garble RS-485/I2C.</p>
+      <details class="diag-details" data-monograph-detail>
+        <summary data-i18n="diag.expand">Inspect First-Principles Math &amp; Engineered Fix</summary>
+        <dl class="diag-dl">
+          <dt>First-Principles Math</dt>
+          <dd>I_nom = 15 kW / (1.732 x 380 V x 0.85 x 0.90) = 25.64 A; sustained overcurrent trip at 29.49 A (115% I_nom) after a 7.0 s continuous debounce window.</dd>
+          <dt>Engineered Fix</dt>
+          <dd>Sized 300/5 A Class 0.5 CTs (METSECT5MA030), pinned 500 ms protection + NVS latch to ESP32 Core 1, isolated &lt; 10 ms Web SCADA on Core 0, split 220 VAC left vs 3.3 V/5 V right ducts with 5 kV EL817 optocouplers.</dd>
+        </dl>
+      </details>
       <div class="diag-links">
         <a class="text-link" href="projects/motor-scada/">Case Study -&gt;</a>
         <a class="text-link" href="labs/02-iec60947-motor-inrush-ct/wasm/">Run Python WASM -&gt;</a>
@@ -1553,14 +1626,16 @@
         <span class="diag-tag mono">ACID + SHA-256 + ETAG</span>
       </div>
       <h3>Preventing Float Rounding Drift &amp; Silent Post-Approval Database Edits</h3>
-      <dl class="diag-dl">
-        <dt>Software Trap</dt>
-        <dd>IEEE-754 floating-point math accumulates rounding drift across up to 2,000 railcar quotations, and plain updated_at columns leave no proof against silent post-approval tampering.</dd>
-        <dt>First-Principles Design</dt>
-        <dd>Enforced ISO 37001 Segregation of Duties across 6 divisions, monotonic Incoterms 2020 stages (EXW to DDP), and concurrent write boundaries.</dd>
-        <dt>Engineered Fix</dt>
-        <dd>Server-side fixed-precision arithmetic, Optimistic Concurrency Control (HTTP 409), HTTP 422 lock under executive review, append-only SHA-256 hash chain verified in O(1) memory, and -85% HTTP 304 ETag payload caching across 394 automated tests (&gt;6,255 assertions).</dd>
-      </dl>
+      <p class="item-org"><strong>Software Trap:</strong> IEEE-754 floating-point math accumulates rounding drift across up to 2,000 railcar quotations, and plain updated_at columns leave no proof against silent post-approval tampering.</p>
+      <details class="diag-details" data-monograph-detail>
+        <summary data-i18n="diag.expand">Inspect First-Principles Math &amp; Engineered Fix</summary>
+        <dl class="diag-dl">
+          <dt>First-Principles Design</dt>
+          <dd>Enforced ISO 37001 Segregation of Duties across 6 divisions, monotonic Incoterms 2020 stages (EXW to DDP), and concurrent write boundaries.</dd>
+          <dt>Engineered Fix</dt>
+          <dd>Server-side fixed-precision arithmetic, Optimistic Concurrency Control (HTTP 409), HTTP 422 lock under executive review, append-only SHA-256 hash chain verified in O(1) memory, and -85% HTTP 304 ETag payload caching across 394 automated tests (&gt;6,255 assertions).</dd>
+        </dl>
+      </details>
       <div class="diag-links">
         <a class="text-link" href="projects/enterprise-cost-governance/">Clean-Room Case Study -&gt;</a>
         <a class="text-link" href="labs/04-cost-governance-var-sha256/">Audit Lab 04 -&gt;</a>
@@ -1573,17 +1648,19 @@
         <span class="diag-tag mono">IEEE 1366 + K3 ZERO-INCIDENT</span>
       </div>
       <h3>Quantifying Live-Line Outage Avoidance Honestly Without Mixing Incomplete Logs</h3>
-      <dl class="diag-dl">
-        <dt>Field &amp; Data Trap</dt>
-        <dd>Scheduled 20 kV feeder shutdowns interrupt hundreds of thousands of customers, while naive spreadsheet totals silently mix incomplete baseline rows with signed utility figures.</dd>
-        <dt>First-Principles Math</dt>
-        <dd>Evaluated E_saved = 1.732 x 20 kV x I_feeder (90-96 A) x 0.85 PF x t across 347 verified PDKB jobs serving 895,550 to 908,834 customers.</dd>
-        <dt>Engineered Fix</dt>
-        <dd>Isolated incomplete baseline rows transparently, confirmed 18,143.197 kWh (Rp 20,566,420.53) preserved, &gt;55% SAIDI &amp; 68% SAIFI reduction with zero K3 incidents, plus 87.6% off-grid 600 Wp Solar PV CAPEX reduction (JUPAMU 2026 DOI).</dd>
-      </dl>
+      <p class="item-org"><strong>Field &amp; Data Trap:</strong> Scheduled 20 kV feeder shutdowns interrupt hundreds of thousands of customers, while naive spreadsheet totals silently mix incomplete baseline rows with signed utility figures.</p>
+      <details class="diag-details" data-monograph-detail>
+        <summary data-i18n="diag.expand">Inspect First-Principles Math &amp; Engineered Fix</summary>
+        <dl class="diag-dl">
+          <dt>First-Principles Math</dt>
+          <dd>Evaluated E_saved = 1.732 x 20 kV x I_feeder (90-96 A) x 0.85 PF x t across 347 verified PDKB jobs serving 895,550 to 908,834 customers.</dd>
+          <dt>Engineered Fix</dt>
+          <dd>Isolated incomplete baseline rows transparently, confirmed 18,143.197 kWh (Rp 20,566,420.53) preserved, &gt;55% SAIDI &amp; 68% SAIFI reduction with zero K3 incidents (separate from KKN UII RTH Cingkrang 600 Wp Solar PV, -87.6% CAPEX, JUPAMU DOI).</dd>
+        </dl>
+      </details>
       <div class="diag-links">
         <a class="text-link" href="projects/pln-20kv-pdkb/">PT PLN 20 kV Study -&gt;</a>
-      <a class="text-link" href="projects/kkn-rth-cingkrang-solar/">KKN Solar Study -&gt;</a>
+        <a class="text-link" href="projects/kkn-rth-cingkrang-solar/">KKN Solar Study -&gt;</a>
         <a class="text-link" href="labs/01-pln-20kv-pdkb-solar-lcoe/">Grid Lab 01 -&gt;</a>
       </div>
     </article>
@@ -1594,14 +1671,16 @@
         <span class="diag-tag mono">FAIL-SAFE NC + EDGE ML</span>
       </div>
       <h3>Fail-Safe Hardware Interlocks &amp; 56-Byte On-Device Inference Under Solar Budgets</h3>
-      <dl class="diag-dl">
-        <dt>Control &amp; Power Trap</dt>
-        <dd>Software NO stop bits fail unsafe on wire break, simultaneous conveyor/valve energization causes spillage, and cloud ML polling drains off-grid rural solar batteries.</dd>
-        <dt>First-Principles Design</dt>
-        <dd>Verified wire-break failure modes in IEC 61131-3 (%I0.1 NC) and measured real 21.41 V open-loop solar charging regulated to 12.00 V (XL4015) for ~2.8-day LiFePO4 autonomy.</dd>
-        <dt>Engineered Fix</dt>
-        <dd>Mutual-exclusion LAD/FBD/SCL interlocks (0 overlap states across 10 modules) plus on-device Gaussian Naive Bayes soil classifier achieving 93.34% field accuracy (n = 50) on a Rp 2,302,000 zero-variance build.</dd>
-      </dl>
+      <p class="item-org"><strong>Control &amp; Power Trap:</strong> Software NO stop bits fail unsafe on wire break, simultaneous conveyor/valve energization causes spillage, and cloud ML polling drains off-grid rural solar batteries.</p>
+      <details class="diag-details" data-monograph-detail>
+        <summary data-i18n="diag.expand">Inspect First-Principles Math &amp; Engineered Fix</summary>
+        <dl class="diag-dl">
+          <dt>First-Principles Design</dt>
+          <dd>Verified wire-break failure modes in IEC 61131-3 (%I0.1 NC) and measured real 21.41 V open-loop solar charging regulated to 12.00 V (XL4015) for ~2.8-day LiFePO4 autonomy.</dd>
+          <dt>Engineered Fix</dt>
+          <dd>Mutual-exclusion LAD/FBD/SCL interlocks (0 overlap states across 10 modules) plus on-device Gaussian Naive Bayes soil classifier achieving 93.34% field accuracy (n = 50) on a Rp 2,302,000 zero-variance build.</dd>
+        </dl>
+      </details>
       <div class="diag-links">
         <a class="text-link" href="projects/s7-1200-plc-edge-iiot/">PLC &amp; IIoT Study -&gt;</a>
         <a class="text-link" href="labs/06-plc-s7-1200-scan-interlock/wasm/">Run PLC WASM -&gt;</a>
@@ -1633,7 +1712,7 @@
 <section id="skills-matrix" class="band-section band-divider" aria-label="Specializations and complete verified skill matrix">
   <div class="band-header">
     <div>
-      <p class="section-index">02B / SPECIALIZATIONS &amp; COMPLETE COMPETENCY MATRIX</p>
+      <p class="section-index">04 / SPECIALIZATIONS &amp; COMPLETE COMPETENCY MATRIX</p>
       <h2 data-i18n="skills.heading">Four Automation Pillars &amp; All Verified Skills</h2>
     </div>
     <div class="filter-group" role="tablist" aria-label="Switch skill matrix display mode">
@@ -1747,7 +1826,7 @@
     
   </div>
 
-  <details class="skill-details-fold" open>
+  <details class="skill-details-fold" data-monograph-detail>
     <summary>
       <span>Expand / Filter Complete Verified Skill Ledger (L0 to L4)</span>
       <span class="mono" id="skill-match-count">100% verified skills · linked to shipped project &amp; lab evidence</span>
@@ -1765,8 +1844,14 @@
       </div>
 
       <div id="skill-view-table">
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Complete tiered engineering skill matrix table">
+        <div class="table-scroll table-scroll-tall" tabindex="0" role="region" aria-label="Complete tiered engineering skill matrix table">
           <table class="swiss-table">
+            <colgroup>
+              <col style="width: 18%;">
+              <col style="width: 30%;">
+              <col style="width: 27%;">
+              <col style="width: 25%;">
+            </colgroup>
             <thead>
               <tr><th>Domain Layer</th><th>Core (Production / Primary)</th><th>Applied (Shipped / Bench)</th><th>Exposure &amp; Tooling</th></tr>
             </thead>
@@ -1883,7 +1968,7 @@
   <div class="workbench-inner">
     <div class="band-header band-header-dark">
       <div>
-        <p class="section-index section-index-dark">03 / CALIBRATED INSTRUMENTATION BENCH (ANSI/ISA-101)</p>
+        <p class="section-index section-index-dark">05 / CALIBRATED INSTRUMENTATION BENCH (ANSI/ISA-101)</p>
         <h2 data-i18n="sim.heading">Interactive SCADA &amp; Digital Twin Workbench</h2>
       </div>
       <div class="bench-utils">
@@ -2240,7 +2325,7 @@
 <section id="labs-showcase" class="band-section" aria-label="Verified Google Colab Pro engineering reports">
   <div class="band-header">
     <div>
-      <p class="section-index">04 / VERIFIED COMPUTATIONAL LAB REPORTS (ZERO LOGIN WALL)</p>
+      <p class="section-index">05 · VERIFIED COMPUTATIONAL LAB REPORTS (ZERO LOGIN WALL)</p>
       <h2 data-i18n="labs.heading">Google Colab Pro Simulation Dossiers</h2>
     </div>
     <a class="btn btn-outline btn-sm" href="labs/" data-i18n="labs.all">View All 9 Reports</a>
@@ -2423,7 +2508,7 @@
 <section id="telemetry" class="band-section band-divider" aria-label="Automated repository CI telemetry and engineering standards">
   <div class="band-header">
     <div>
-      <p class="section-index">05 / VERIFIED CODE HYGIENE &amp; STANDARDS</p>
+      <p class="section-index">06 / VERIFIED CODE HYGIENE, 13 EDGE APIS &amp; STANDARDS</p>
       <h2 data-i18n="telemetry.heading">Live Repository CI Verification</h2>
     </div>
     <div class="telemetry-controls">
@@ -2431,10 +2516,17 @@
       <button type="button" class="hdr-btn" id="telemetry-refresh">Refresh API</button>
     </div>
   </div>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Verified public GitHub repositories and CI workflows">
+  <div class="table-scroll table-scroll-tall" tabindex="0" role="region" aria-label="Verified public GitHub repositories and CI workflows">
     <table class="swiss-table">
+      <colgroup>
+        <col style="width: 30%;">
+        <col style="width: 14%;">
+        <col style="width: 26%;">
+        <col style="width: 12%;">
+        <col style="width: 18%;">
+      </colgroup>
       <thead>
-        <tr><th>Repository</th><th>Language</th><th>CI Workflow</th><th>Status</th><th>Last Push</th></tr>
+        <tr><th>Repository</th><th>Language</th><th>CI Workflow</th><th>Status</th><th class="num-col">Last Push</th></tr>
       </thead>
       <tbody id="telemetry-tbody">
         <tr><td colspan="5">Loading verified repository telemetry from <code>data/repos_snapshot.json</code>...</td></tr>
@@ -2528,6 +2620,11 @@
     <h3>Engineering Standards &amp; Verified Toolchain Matrix</h3>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Engineering standards and industrial software toolchain matrix">
       <table class="swiss-table">
+        <colgroup>
+          <col style="width: 22%;">
+          <col style="width: 36%;">
+          <col style="width: 42%;">
+        </colgroup>
         <thead>
           <tr><th>Domain</th><th>Standards &amp; Methods</th><th>Verified Hardware &amp; Software Stack</th></tr>
         </thead>
@@ -2578,7 +2675,7 @@
 <section id="about" class="band-section band-divider" aria-label="Experience timeline, leadership stories, coursework and academic verification">
   <div class="band-header">
     <div>
-      <p class="section-index">06 / EXPERIENCE, LEADERSHIP &amp; VERIFICATION</p>
+      <p class="section-index">06 · EXPERIENCE, LEADERSHIP, 3D JAVA MAP &amp; VERIFICATION</p>
       <h2 data-i18n="about.heading">Field Discipline, STAR Leadership &amp; Academic Foundations</h2>
     </div>
   </div>
@@ -2691,10 +2788,11 @@
   <div class="java-career-stage" role="region" aria-label="Interactive 3D Java Engineering Career Trajectory Map">
     <div class="webgl-stage-head">
       <div class="webgl-stage-title-group">
-        <span class="webgl-pill">3D JAVA FIELD &amp; CAREER MAP · THREE.JS PBR</span>
-        <p class="webgl-stage-sub">Click any verified site to fly the 3D camera across Central and East Java milestones.</p>
+        <span class="webgl-pill">3D JAVA FIELD &amp; CAREER MAP · BLENDER CAD GLB</span>
+        <p class="webgl-stage-sub">Click any verified site or run Auto Demo to fly the 3D camera across Central and East Java milestones.</p>
       </div>
       <div class="webgl-stage-actions" role="group" aria-label="Select Java career location">
+        <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="java-career-3d-canvas" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
         <button type="button" class="webgl-ctrl-btn is-active" data-java-pin="inka">PT INKA (Madiun)</button>
         <button type="button" class="webgl-ctrl-btn" data-java-pin="pln">PT PLN (Kartasura)</button>
         <button type="button" class="webgl-ctrl-btn" data-java-pin="kkn">KKN RTH Cingkrang</button>
@@ -2703,6 +2801,9 @@
     </div>
     <div class="java-career-viewport">
       <canvas id="java-career-3d-canvas" class="webgl-3d-canvas" data-pbr-scene="pbr-java-career-map" aria-hidden="true"></canvas>
+    </div>
+    <div class="pbr-demo-bar" style="margin:0;border-radius:0;border-width:1px 0 0;">
+      <span id="java-career-3d-canvas-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
     </div>
     <p id="java-career-readout" class="java-career-readout" aria-live="polite">PT INKA (Persero) EDC Madiun (Aug 2026 - Present): 15 kW Motor Protection Dual-Core Web SCADA + 6-Division SHA-256 Cost Governance (394 tests).</p>
   </div>
@@ -2798,14 +2899,14 @@
   </main>
   
 <nav id="section-spy-rail" class="section-spy-rail" aria-label="Quick section progress navigation">
-  <a href="#top" class="spy-dot" data-spy-target="top" aria-label="00 Hero overview" title="00 Hero"><span>00</span></a>
-  <a href="#role-matcher" class="spy-dot" data-spy-target="role-matcher" aria-label="JD Role-Fit Value" title="Value & Fit"><span>JD</span></a>
-  <a href="#work" class="spy-dot" data-spy-target="work" aria-label="01 Flagship Systems" title="01 Work"><span>01</span></a>
-  <a href="#fundamentals" class="spy-dot" data-spy-target="fundamentals" aria-label="1B Fundamentals and Troubleshooting" title="1B Proof"><span>1B</span></a>
-  <a href="#skills-matrix" class="spy-dot" data-spy-target="skills-matrix" aria-label="02 Automation Bento and Skills" title="02 Skills"><span>02</span></a>
-  <a href="#simulators" class="spy-dot" data-spy-target="simulators" aria-label="03 SCADA Workbench" title="03 Bench"><span>03</span></a>
-  <a href="#labs-showcase" class="spy-dot" data-spy-target="labs-showcase" aria-label="04 9 Colab Labs and WASM" title="04 Labs"><span>04</span></a>
-  <a href="#dossier" class="spy-dot" data-spy-target="dossier" aria-label="CV ATS Dossier and Contact" title="CV Dossier"><span>CV</span></a>
+  <a href="#top" class="spy-dot" data-spy-target="top" aria-label="00 Hero and 3D Blender CAD Systems" title="00 Hero & 3D"><span>00</span></a>
+  <a href="#role-matcher" class="spy-dot" data-spy-target="role-matcher" aria-label="01 Day-1 Value and Purdue OT-IT" title="01 Value"><span>01</span></a>
+  <a href="#work" class="spy-dot" data-spy-target="work" aria-label="02 Flagship Case Studies and 11 Projects" title="02 Work"><span>02</span></a>
+  <a href="#fundamentals" class="spy-dot" data-spy-target="fundamentals" aria-label="03 First-Principles Diagnostics" title="03 Proof"><span>03</span></a>
+  <a href="#skills-matrix" class="spy-dot" data-spy-target="skills-matrix" aria-label="04 Specializations and Skill Ledger" title="04 Skills"><span>04</span></a>
+  <a href="#simulators" class="spy-dot" data-spy-target="simulators" aria-label="05 SCADA Workbench and 9 Colab Labs" title="05 Bench"><span>05</span></a>
+  <a href="#telemetry" class="spy-dot" data-spy-target="telemetry" aria-label="06 CI Verification, Standards and Timeline" title="06 CI & Map"><span>06</span></a>
+  <a href="#dossier" class="spy-dot" data-spy-target="dossier" aria-label="07 Role-Tailored ATS CV Dossier" title="07 CV"><span>07</span></a>
 </nav>
 
 
@@ -2848,8 +2949,8 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 17.0 · Oktafian PBR 3D Industrial OS</span>
-        <span>5 Live Apps · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
+        <span>REV 18.0 · Oktafian Blender CAD PBR OS</span>
+        <span>5 Live Apps · 7 Blender CAD GLBs · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
   </footer>
@@ -3137,18 +3238,16 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="scripts/main.js?v=14.0.0" defer></script>
-  <script src="scripts/v9_kinetic.js?v=14.0.0" defer></script>
+  <script src="scripts/main.js?v=18.0.0" defer></script>
+  <script src="scripts/v9_kinetic.js?v=18.0.0" defer></script>
   <script src="scripts/v11_flagship.js?v=14.0.0" defer></script>
   <script src="scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="scripts/v14_3d_studio.js?v=14.0.0" defer></script>
   <script src="scripts/v15_webgl_core.js?v=17.0.0" defer></script>
-  <script src="scripts/v15_scenes.js?v=17.0.0" defer></script>
-  <script src="scripts/vendor/three-pbr-bundle.min.js" integrity="sha384-Vz/828dojNtPNoD0m00KYaSihLbPQVI5uf/xgGx0TEPgG/ukxKID9YRPJZnqsBD+" crossorigin="anonymous" defer></script>
-  <script src="scripts/v17_three_pbr_core.js?v=17.0.0" defer></script>
-  <script src="scripts/v16_showcase_3d.js?v=17.0.0" defer></script>
-  <script src="scripts/v16_3d_experience.js?v=17.0.0" defer></script>
+  <script src="scripts/v15_scenes.js?v=18.0.0" defer></script>
+  <script src="scripts/v17_three_pbr_core.js?v=18.0.0" defer></script>
+  <script src="scripts/v16_3d_experience.js?v=18.0.0" defer></script>
   
 <script src="scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="scripts/vendor/metric-roll.js" integrity="sha384-jZiaJIz+7S/uiMgWMvLpHc7cElbSJhLnQRDRATU/e2YTQYz0E3DmK7UVjH5UwXEv" defer></script>

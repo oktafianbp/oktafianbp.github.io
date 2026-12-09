@@ -337,17 +337,7 @@
         updateHudText();
 
         if (window.OBP3D) {
-          if (card.classList.contains("all-proj-card")) {
-            var href = ((card.getAttribute("href") || "") + " " + card.textContent).toLowerCase();
-            var hasPln = href.indexOf("pln") !== -1;
-            var hasKkn = href.indexOf("kkn") !== -1 || href.indexOf("cingkrang") !== -1;
-            var slug = href.indexOf("enterprise") !== -1 || href.indexOf("cost") !== -1 ? "enterprise" :
-              (hasPln && hasKkn ? "pln-20kv-pdkb-solar" :
-              (hasPln ? "pln" :
-              (hasKkn ? "kkn" :
-              (href.indexOf("s7-1200") !== -1 || href.indexOf("plc") !== -1 ? "plc" : "motor"))));
-            window.OBP3D.setSceneState("work-flagship-diorama", { activeWork: slug });
-          } else if (card.classList.contains("lab-card")) {
+          if (card.classList.contains("lab-card")) {
             var m = (card.textContent || "").match(/0?([1-9])\b/);
             if (m) window.OBP3D.setSceneState("labs-constellation-3d", { activeLab: Number(m[1]) });
           } else if (card.classList.contains("skill-pillar") || card.classList.contains("pillar-card")) {

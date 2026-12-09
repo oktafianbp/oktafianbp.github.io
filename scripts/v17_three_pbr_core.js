@@ -1,18 +1,90 @@
-/* Oktafian Bayu Prakosa v17.0 - Self-Hosted Three.js PBR Single-Renderer Engine, GLB Loader, 0-100% Exploded CAD Dissector & 3D Java Career Map */
+/* Oktafian Bayu Prakosa v18.0 - Lazy Adaptive Three.js PBR + 7 Modular Blender CAD GLBs (<220 KB) + Non-Pinning GSAP ScrollTrigger & Demo Otomasi */
 (function () {
   "use strict";
 
   var slots = [];
-  var glbCache = {};
+  var manifestPromise = null;
+  var threeLoading = null;
+  var gsapLoading = null;
   var sharedRenderer = null;
   var sharedEnvMap = null;
-  var sharedMats = null;
   var rafId = null;
+  var lastIdleDrawMs = 0;
+  var lastInteractMs = 0;
   var globalPointerX = 0;
   var globalPointerY = 0;
-  var scrollNorm = 0;
   var glErrorCount = 0;
   var renderedFrames = 0;
+  var stRefreshTimer = null;
+
+  var MODEL_FILES = {
+    "pbr-motor-inka": "assets/models/motor-15kw-scada.glb",
+    "pbr-pln-pdkb": "assets/models/pln-20kv-pdkb.glb",
+    "pbr-kkn-cingkrang": "assets/models/kkn-rth-cingkrang.glb",
+    "pbr-plc-s71200": "assets/models/plc-s71200-line.glb",
+    "pbr-enterprise-sha256": "assets/models/cost-governance-vault.glb",
+    "pbr-thesis-paddy": "assets/models/skripsi-sawah-4g.glb",
+    "pbr-java-career-map": "assets/models/peta-jawa-3d.glb",
+  };
+
+  var DEFAULT_CAMS = {
+    "pbr-motor-inka": { yaw: -0.46, pitch: 0.36, dist: 5.5, tx: 0, ty: 0.05, tz: 0 },
+    "pbr-pln-pdkb": { yaw: -0.52, pitch: 0.34, dist: 5.4, tx: 0, ty: 0.22, tz: 0 },
+    "pbr-kkn-cingkrang": { yaw: -0.56, pitch: 0.48, dist: 6.2, tx: 0, ty: -0.1, tz: 0 },
+    "pbr-plc-s71200": { yaw: -0.46, pitch: 0.38, dist: 5.6, tx: 0, ty: 0.06, tz: 0 },
+    "pbr-enterprise-sha256": { yaw: -0.44, pitch: 0.44, dist: 5.5, tx: 0, ty: 0.05, tz: 0 },
+    "pbr-thesis-paddy": { yaw: -0.45, pitch: 0.34, dist: 5.4, tx: 0, ty: 0.25, tz: 0 },
+    "pbr-java-career-map": { yaw: -0.18, pitch: 0.56, dist: 5.5, tx: 0.1, ty: 0.05, tz: 0 },
+    "pbr-app-preview": { yaw: -0.42, pitch: 0.34, dist: 3.1, tx: 0, ty: 0, tz: 0 },
+  };
+
+  var JAVA_PINS = {
+    uii: { name: "UII Yogyakarta", x: -1.15, z: -0.15, col: "#60A5FA", cam: { yaw: -0.35, pitch: 0.54, dist: 4.3, tx: -1.05, ty: 0.1, tz: -0.15 } },
+    pln: { name: "PT PLN ULP Kartasura", x: -0.15, z: -0.42, col: "#FDE68A", cam: { yaw: -0.1, pitch: 0.52, dist: 4.2, tx: -0.15, ty: 0.1, tz: -0.38 } },
+    kkn: { name: "KKN RTH Cingkrang", x: -0.55, z: 0.75, col: "#5EEAD4", cam: { yaw: 0.25, pitch: 0.52, dist: 4.3, tx: -0.5, ty: 0.1, tz: 0.68 } },
+    inka: { name: "PT INKA EDC Madiun", x: 1.45, z: -0.1, col: "#5EEAD4", cam: { yaw: 0.52, pitch: 0.48, dist: 4.3, tx: 1.35, ty: 0.15, tz: -0.1 } },
+  };
+
+  var DEMO_SCRIPTS = {
+    "pbr-motor-inka": [
+      { mode: "normal", exp: 0, en: "Step 1/4: Normal Run 25.64 A (Core 1 500 ms)", id: "Tahap 1/4: Normal 25,64 A (Core 1 500 ms)" },
+      { mode: "inrush", exp: 0.25, en: "Step 2/4: DOL Inrush 180 A (7.0 s Debounce)", id: "Tahap 2/4: Arus Start DOL 180 A (Debounce 7,0 dtk)" },
+      { mode: "trip", exp: 0.55, en: "Step 3/4: Trip 29.49 A (NVS Latch + LED Red)", id: "Tahap 3/4: Trip 29,49 A (Pengunci NVS + LED Merah)" },
+      { mode: "normal", exp: 0, en: "Step 4/4: Latch Reset -> Safe Standby", id: "Tahap 4/4: Reset Pengunci -> Siaga Aman" },
+    ],
+    "pbr-pln-pdkb": [
+      { mode: "pdkb", exp: 0, en: "Step 1/3: 20 kV Energized Feeder Online", id: "Tahap 1/3: Penyulang 20 kV Bertegangan Aktif" },
+      { mode: "pdkb", exp: 0.35, en: "Step 2/3: PDKB Boom & Bypass Jumper Live (0 K3)", id: "Tahap 2/3: Boom PDKB & Jumper Bypass Aktif (0 K3)" },
+      { mode: "pdkb", exp: 0, en: "Step 3/3: PMT/LBS Verified (18,143.2 kWh Saved)", id: "Tahap 3/3: PMT/LBS Terjaga (18.143,2 kWh Aman)" },
+    ],
+    "pbr-kkn-cingkrang": [
+      { mode: "day", hour: 11, exp: 0, en: "Step 1/3: 11:00 WIB Solar Charge 600 Wp -> LiFePO4", id: "Tahap 1/3: 11:00 WIB Pengisian Surya 600 Wp -> LiFePO4" },
+      { mode: "night", hour: 18, exp: 0.2, en: "Step 2/3: 18:00 WIB Dusk LDR Trigger", id: "Tahap 2/3: 18:00 WIB Pemicu LDR Senja" },
+      { mode: "night", hour: 21, exp: 0, en: "Step 3/3: 21:00 WIB 6 Instanced Poles Active (-87.6%)", id: "Tahap 3/3: 21:00 WIB 6 Tiang PJU Menyala (-87,6%)" },
+    ],
+    "pbr-plc-s71200": [
+      { mode: "run", exp: 0, en: "Step 1/4: Q0.0 Conveyor Transport -> I0.2 Sensor", id: "Tahap 1/4: Konveyor Q0.0 -> Sensor I0.2" },
+      { mode: "run", exp: 0.28, en: "Step 2/4: Q0.1 5 s Fill Dwell + Q0.4 Heater (<63 C)", id: "Tahap 2/4: Jeda Isi 5 dtk Q0.1 + Pemanas Q0.4 (<63 C)" },
+      { mode: "estop", exp: 0.45, en: "Step 3/4: I0.1 NC E-Stop Fail-Safe Halt", id: "Tahap 3/4: Uji E-Stop NC I0.1 Fail-Safe" },
+      { mode: "run", exp: 0, en: "Step 4/4: E-Stop Cleared -> Auto Cycle Resumed", id: "Tahap 4/4: E-Stop Reset -> Siklus Otomatis Aktif" },
+    ],
+    "pbr-enterprise-sha256": [
+      { mode: "approve", exp: 0.35, en: "Step 1/3: 6-Division ISO 37001 22-Role SoD", id: "Tahap 1/3: Alur 6 Divisi SoD ISO 37001 (22 Peran)" },
+      { mode: "approve", exp: 0.15, en: "Step 2/3: SHA-256 Immutable Ledger Seal", id: "Tahap 2/3: Segel Rantai Kriptografi SHA-256" },
+      { mode: "etag", exp: 0, en: "Step 3/3: HTTP 304 ETag Cache (-85% Payload)", id: "Tahap 3/3: Cache HTTP 304 ETag (-85% Payload)" },
+    ],
+    "pbr-thesis-paddy": [
+      { mode: "scan", exp: 0.42, en: "Step 1/3: FC-28 (93.34%) & TCS3200 Soil Read", id: "Tahap 1/3: Baca Sensor FC-28 (93,34%) & TCS3200" },
+      { mode: "scan", exp: 0.2, en: "Step 2/3: On-Device Naive Bayes Inference (56 B)", id: "Tahap 2/3: Inferensi Naive Bayes On-Device (56 B)" },
+      { mode: "uplink", exp: 0, en: "Step 3/3: SIM7000E 4G LTE / NB-IoT Uplink Burst", id: "Tahap 3/3: Pulsa Uplink SIM7000E 4G LTE / NB-IoT" },
+    ],
+    "pbr-java-career-map": [
+      { pin: "inka", en: "1/4: PT INKA EDC Madiun (Aug 2026 - Now)", id: "1/4: PT INKA EDC Madiun (Agu 2026 - Kini)" },
+      { pin: "pln", en: "2/4: PT PLN ULP Kartasura (Kerja Praktik 2024)", id: "2/4: PT PLN ULP Kartasura (Kerja Praktik 2024)" },
+      { pin: "kkn", en: "3/4: KKN RTH Cingkrang, Gunung Kidul (2025)", id: "3/4: KKN RTH Cingkrang, Gunung Kidul (2025)" },
+      { pin: "uii", en: "4/4: UII Yogyakarta (B.Eng. IABEE 2021-2025)", id: "4/4: UII Yogyakarta (S.T. IABEE 2021-2025)" },
+    ],
+  };
 
   function lang() {
     return typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : (document.documentElement.lang || "en");
@@ -22,8 +94,23 @@
     return document.documentElement.getAttribute("data-3d-mode") === "eco";
   }
 
+  function isHrFastMode() {
+    var root = document.documentElement;
+    return root.getAttribute("data-visitor-mode") === "hr"
+      || root.getAttribute("data-view-mode") === "hr"
+      || window.location.search.indexOf("mode=hr") !== -1;
+  }
+
   function isReduced() {
     return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function isMobile() {
+    return (window.innerWidth || 1280) < 768;
+  }
+
+  function markInteraction() {
+    lastInteractMs = performance.now();
   }
 
   function getRootPrefix() {
@@ -36,20 +123,62 @@
     return "";
   }
 
-  function initSharedThree() {
+  function loadScriptOnce(src, globalCheck) {
+    if (globalCheck()) return Promise.resolve(true);
+    return new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(Boolean(globalCheck())); };
+      s.onerror = function () { resolve(false); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function ensureThreeLoaded() {
+    if (window.OBP_THREE && window.OBP_THREE.THREE) return Promise.resolve(true);
+    if (!threeLoading) {
+      threeLoading = loadScriptOnce(getRootPrefix() + "scripts/vendor/three-pbr-bundle.min.js", function () {
+        return Boolean(window.OBP_THREE && window.OBP_THREE.THREE);
+      });
+    }
+    return threeLoading;
+  }
+
+  function ensureGsapLoaded() {
+    if (isMobile() || isEco() || isReduced() || isHrFastMode()) return Promise.resolve(false);
+    if (window.OBP_GSAP && window.OBP_GSAP.gsap) return Promise.resolve(true);
+    if (!gsapLoading) {
+      gsapLoading = loadScriptOnce(getRootPrefix() + "scripts/vendor/gsap-bundle.min.js", function () {
+        return Boolean(window.OBP_GSAP && window.OBP_GSAP.gsap);
+      });
+    }
+    return gsapLoading;
+  }
+
+  function loadManifest() {
+    if (!manifestPromise) {
+      manifestPromise = fetch(getRootPrefix() + "data/models_manifest.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return manifestPromise;
+  }
+
+  function initSharedRenderer() {
     if (sharedRenderer) return true;
     if (!window.OBP_THREE || !window.OBP_THREE.THREE) return false;
     var THREE = window.OBP_THREE.THREE;
     var RoomEnvironment = window.OBP_THREE.RoomEnvironment;
     try {
       sharedRenderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !isMobile(),
         alpha: true,
         powerPreference: "high-performance",
         preserveDrawingBuffer: true,
       });
       sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      sharedRenderer.toneMappingExposure = 1.16;
+      sharedRenderer.toneMappingExposure = 1.15;
       sharedRenderer.outputColorSpace = THREE.SRGBColorSpace;
       sharedRenderer.setPixelRatio(1);
 
@@ -58,28 +187,6 @@
         sharedEnvMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
         pmrem.dispose();
       }
-
-      sharedMats = {
-        castIron: new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.78, roughness: 0.34 }),
-        darkChassis: new THREE.MeshStandardMaterial({ color: 0x16202c, metalness: 0.65, roughness: 0.42 }),
-        brushedSteel: new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.88, roughness: 0.24 }),
-        copper: new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.92, roughness: 0.22 }),
-        ceramic: new THREE.MeshPhysicalMaterial({ color: 0xe2e8f0, metalness: 0.06, roughness: 0.16, clearcoat: 0.9 }),
-        concrete: new THREE.MeshStandardMaterial({ color: 0x8b95a3, metalness: 0.05, roughness: 0.88 }),
-        tealAccent: new THREE.MeshStandardMaterial({ color: 0x14b8a6, emissive: 0x0b3b34, metalness: 0.55, roughness: 0.28 }),
-        tealGlow: new THREE.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x14b8a6, emissiveIntensity: 0.8, metalness: 0.3, roughness: 0.2 }),
-        amberGlow: new THREE.MeshStandardMaterial({ color: 0xfde68a, emissive: 0xd97706, emissiveIntensity: 0.75, metalness: 0.35, roughness: 0.25 }),
-        roseGlow: new THREE.MeshStandardMaterial({ color: 0xfda4af, emissive: 0xe11d48, emissiveIntensity: 0.9, metalness: 0.3, roughness: 0.25 }),
-        blueAccent: new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.45, metalness: 0.6, roughness: 0.26 }),
-        solarCell: new THREE.MeshPhysicalMaterial({ color: 0x1d4ed8, metalness: 0.55, roughness: 0.18, clearcoat: 0.75 }),
-        pcbGreen: new THREE.MeshStandardMaterial({ color: 0x065f46, metalness: 0.35, roughness: 0.45 }),
-        grassPark: new THREE.MeshStandardMaterial({ color: 0x15803d, metalness: 0.04, roughness: 0.88 }),
-        asphalt: new THREE.MeshStandardMaterial({ color: 0x1f2937, metalness: 0.08, roughness: 0.82 }),
-        glassOpto: new THREE.MeshPhysicalMaterial({ color: 0x5eead4, metalness: 0.1, roughness: 0.08, transparent: true, opacity: 0.42, clearcoat: 1.0 }),
-        glassBottle: new THREE.MeshPhysicalMaterial({ color: 0xcbe8ff, metalness: 0.05, roughness: 0.06, transparent: true, opacity: 0.55, clearcoat: 1.0 }),
-        safetyYellow: new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.32, roughness: 0.38 }),
-        whitePaint: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.15, roughness: 0.35 }),
-      };
       return true;
     } catch (_e) {
       glErrorCount += 1;
@@ -88,877 +195,267 @@
     }
   }
 
-  function makeSolarTexture() {
-    var THREE = window.OBP_THREE.THREE;
-    var c = document.createElement("canvas");
-    c.width = 128; c.height = 128;
-    var ctx = c.getContext("2d");
-    ctx.fillStyle = "#172554";
-    ctx.fillRect(0, 0, 128, 128);
-    ctx.strokeStyle = "rgba(147,197,253,0.45)";
-    ctx.lineWidth = 2;
-    for (var i = 0; i <= 128; i += 16) {
-      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 128); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(128, i); ctx.stroke();
-    }
-    var tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  }
-
-  function loadGlbNormalized(relPath, targetSize, onReady) {
-    if (!window.OBP_THREE || !window.OBP_THREE.GLTFLoader) return;
-    var THREE = window.OBP_THREE.THREE;
-    var url = getRootPrefix() + relPath;
-    if (glbCache[url] && glbCache[url].scene) {
-      onReady(glbCache[url].scene.clone(true));
-      return;
-    }
-    if (!glbCache[url]) {
-      glbCache[url] = { scene: null, cbs: [onReady] };
-      var loader = new window.OBP_THREE.GLTFLoader();
-      loader.load(url, function (gltf) {
-        var root = new THREE.Group();
-        var model = gltf.scene;
-        var box = new THREE.Box3().setFromObject(model);
-        var size = new THREE.Vector3();
-        var center = new THREE.Vector3();
-        box.getSize(size);
-        box.getCenter(center);
-        var maxDim = Math.max(size.x, size.y, size.z, 0.001);
-        var sc = targetSize / maxDim;
-        model.position.sub(center);
-        model.scale.setScalar(sc);
-        model.traverse(function (o) {
-          if (o.isMesh && o.material) {
-            if (typeof o.material.metalness === "number") o.material.metalness = Math.max(o.material.metalness, 0.35);
-            if (typeof o.material.roughness === "number") o.material.roughness = Math.min(o.material.roughness, 0.65);
-          }
-        });
-        root.add(model);
-        glbCache[url].scene = root;
-        glbCache[url].cbs.forEach(function (fn) { fn(root.clone(true)); });
-        glbCache[url].cbs = [];
-      }, undefined, function () {
-        glbCache[url].cbs = [];
-      });
-    } else {
-      glbCache[url].cbs.push(onReady);
-    }
-  }
-
-  function makeBaseScene(bgHex) {
+  function createBaseScene(bgHex) {
     var THREE = window.OBP_THREE.THREE;
     var scene = new THREE.Scene();
     if (sharedEnvMap) scene.environment = sharedEnvMap;
-    if (bgHex != null) scene.background = new THREE.Color(bgHex);
+    scene.background = new THREE.Color(bgHex || 0x0b1017);
 
-    var key = new THREE.DirectionalLight(0xf8fafc, 2.1);
-    key.position.set(4.5, 6.5, 4.2);
+    var key = new THREE.DirectionalLight(0xf8fafc, 2.05);
+    key.position.set(4.5, 6.2, 4.2);
     scene.add(key);
 
-    var rim = new THREE.DirectionalLight(0x5eead4, 1.05);
+    var rim = new THREE.DirectionalLight(0x5eead4, 1.0);
     rim.position.set(-4.2, 3.0, -3.5);
     scene.add(rim);
-
-    var warm = new THREE.PointLight(0xf59e0b, 1.1, 14);
-    warm.position.set(2.5, 1.8, -2.5);
-    scene.add(warm);
 
     var amb = new THREE.HemisphereLight(0xdbeafe, 0x0f172a, 0.65);
     scene.add(amb);
 
-    return { scene: scene, key: key, warm: warm, rim: rim };
+    var grid = new THREE.GridHelper(6.8, 14, 0x1e3547, 0x131f2b);
+    grid.position.y = -1.04;
+    scene.add(grid);
+
+    return { scene: scene, key: key, rim: rim, grid: grid };
   }
 
-  function tagExplode(obj, dx, dy, dz) {
-    obj.userData.basePos = obj.position.clone();
-    obj.userData.explodeVec = { x: dx, y: dy, z: dz };
-    return obj;
+  function buildMiniAppFallback(kind) {
+    var THREE = window.OBP_THREE.THREE;
+    var base = createBaseScene(0x0c131c);
+    base.grid.visible = false;
+    var g = new THREE.Group();
+    base.scene.add(g);
+    var mIron = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.3 });
+    var mTeal = new THREE.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x14b8a6, emissiveIntensity: 0.7, metalness: 0.3, roughness: 0.25 });
+    var mAmber = new THREE.MeshStandardMaterial({ color: 0xfde68a, emissive: 0xd97706, emissiveIntensity: 0.7, metalness: 0.35, roughness: 0.25 });
+    var mBlue = new THREE.MeshStandardMaterial({ color: 0x60a5fa, emissive: 0x1d4ed8, emissiveIntensity: 0.6, metalness: 0.5, roughness: 0.25 });
+    var mCopper = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.9, roughness: 0.22 });
+
+    if (kind === "scada") {
+      g.add(new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.35, 0.72), mIron));
+      var led = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.14, 0.08), mTeal);
+      led.position.set(0, 0.35, 0.39);
+      g.add(led);
+    } else if (kind === "plc") {
+      g.add(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.85, 0.45), mIron));
+      [-0.4, 0, 0.4].forEach(function (x) {
+        var d = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.08), mAmber);
+        d.position.set(x, 0.18, 0.25);
+        g.add(d);
+      });
+    } else if (kind === "design") {
+      g.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.72, 0), mTeal));
+      var rg = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.04, 10, 32), mBlue);
+      rg.rotation.x = Math.PI * 0.42;
+      g.add(rg);
+    } else if (kind === "api") {
+      g.add(new THREE.Mesh(new THREE.TorusKnotGeometry(0.5, 0.14, 40, 8), mBlue));
+    } else {
+      var st = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 1.0, 16), mCopper);
+      st.rotation.z = Math.PI * 0.5;
+      g.add(st);
+      var sh = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 1.5, 10), mIron);
+      sh.rotation.z = Math.PI * 0.5;
+      g.add(sh);
+    }
+    return { base: base, root: g, nodes: {}, isMini: true };
+  }
+
+  function indexGlbNodes(gltfScene) {
+    var nodes = {};
+    gltfScene.traverse(function (o) {
+      if (o.name) nodes[o.name] = o;
+      if (o.userData && Array.isArray(o.userData.explodeVec)) {
+        o.userData.basePos = o.position.clone();
+      }
+      if (o.isMesh && o.material) {
+        // Clone emissive/led/fx materials so state transitions stay isolated per slot, and enforce anti-transmission safeguard
+        if (/^(led_|fx_|inst_ct_)/.test(o.name)) {
+          o.material = o.material.clone();
+        }
+        if (o.material.transparent && "transmission" in o.material) {
+          o.material.transmission = 0;
+        }
+      }
+    });
+    return nodes;
   }
 
   function applyExplode(root, amount) {
+    if (!root) return;
     root.traverse(function (o) {
-      if (o.userData && o.userData.basePos && o.userData.explodeVec) {
+      if (o.userData && o.userData.basePos && Array.isArray(o.userData.explodeVec)) {
         var b = o.userData.basePos;
         var v = o.userData.explodeVec;
-        o.position.set(b.x + v.x * amount, b.y + v.y * amount, b.z + v.z * amount);
+        o.position.set(b.x + v[0] * amount, b.y + v[1] * amount, b.z + v[2] * amount);
       }
     });
   }
 
-  /* 1. PT INKA EDC - 15 kW 3-Phase Motor Protection + Dual-Core Web SCADA (Hybrid GLB + Parametric CAD) */
-  function buildMotorInkaScene() {
-    var THREE = window.OBP_THREE.THREE;
-    var m = sharedMats;
-    var base = makeBaseScene(0x0b1017);
-    var root = new THREE.Group();
-    base.scene.add(root);
-
-    var grid = new THREE.GridHelper(7.5, 15, 0x1e3a4c, 0x142230);
-    grid.position.y = -1.05;
-    root.add(grid);
-
-    // Baseplate & DIN Rail
-    var chassis = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.16, 2.5), m.darkChassis);
-    chassis.position.set(0, -0.92, 0);
-    root.add(tagExplode(chassis, 0, -0.45, 0));
-
-    var dinRail = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.08, 0.24), m.brushedSteel);
-    dinRail.position.set(0, -0.68, -0.42);
-    root.add(tagExplode(dinRail, 0, -0.15, -0.35));
-
-    // Real 3D AI Studio GLB Induction Motor on Left-Rear (+ procedural finned stator fallback)
-    var motorHolder = new THREE.Group();
-    motorHolder.position.set(-1.55, -0.22, -0.35);
-    tagExplode(motorHolder, -0.85, 0.25, -0.45);
-    root.add(motorHolder);
-
-    var procMotor = new THREE.Group();
-    var bodyCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 1.12, 24), m.castIron);
-    bodyCyl.rotation.z = Math.PI * 0.5;
-    procMotor.add(bodyCyl);
-    for (var fi = 0; fi < 10; fi += 1) {
-      var ang = (fi / 10) * Math.PI * 2;
-      var fin = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.04, 0.09), m.castIron);
-      fin.position.set(0, Math.cos(ang) * 0.49, Math.sin(ang) * 0.49);
-      fin.rotation.x = ang;
-      procMotor.add(fin);
-    }
-    var termBox = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.22, 0.36), m.copper);
-    termBox.position.set(0, 0.54, 0);
-    procMotor.add(termBox);
-    var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.65, 16), m.brushedSteel);
-    shaft.rotation.z = Math.PI * 0.5;
-    shaft.position.set(0.75, 0, 0);
-    procMotor.add(shaft);
-    motorHolder.add(procMotor);
-
-    loadGlbNormalized("assets/models/motor_15kw_inka.glb", 1.55, function (glbModel) {
-      procMotor.visible = false;
-      motorHolder.add(glbModel);
-    });
-
-    // 3x Copper-Wound 300/5 A Class 0.5 Toroidal CTs + R/S/T Busbars
-    var ctGroup = new THREE.Group();
-    var ctMeshes = [];
-    var ctOrbs = [];
-    [-1.45, -0.95, -0.45].forEach(function (bx, idx) {
-      var tor = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.055, 16, 28), m.copper.clone());
-      tor.position.set(bx, -0.18, 0.48);
-      ctGroup.add(tor);
-      ctMeshes.push(tor);
-      var bus = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.95, 12), m.copper);
-      bus.rotation.x = Math.PI * 0.5;
-      bus.position.set(bx, -0.18, 0.48);
-      ctGroup.add(bus);
-      var orb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), m.tealGlow.clone());
-      orb.position.set(bx, -0.18, 0.15);
-      ctGroup.add(orb);
-      ctOrbs.push({ mesh: orb, bx: bx, phase: idx * 0.33 });
-    });
-    root.add(tagExplode(ctGroup, -0.4, 0.45, 0.65));
-
-    // Fuji SC-N2 50 A Contactor + Animated Mechanical Plunger
-    var contactorGrp = new THREE.Group();
-    contactorGrp.position.set(-0.95, -0.58, 0.55);
-    contactorGrp.add(new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.46, 0.62), m.castIron));
-    var plunger = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.34), m.tealGlow.clone());
-    plunger.position.set(0, 0.25, 0);
-    contactorGrp.add(plunger);
-    root.add(tagExplode(contactorGrp, -0.35, -0.1, 0.8));
-
-    // 5 kV EL817 Physical Glass Optocoupler Barrier Wall
-    var optoWall = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.38, 2.2), m.glassOpto.clone());
-    optoWall.position.set(0.08, -0.1, 0);
-    root.add(tagExplode(optoWall, 0, 0.85, 0));
-
-    // Right: Schneider PM2230 + Dual-Core ESP32 PCB (Core 1 500 ms + Core 0 <10 ms)
-    var lvGroup = new THREE.Group();
-    lvGroup.position.set(1.28, -0.45, -0.12);
-    lvGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.48, 1.15), m.pcbGreen));
-    var core1 = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.16, 0.56), m.tealGlow.clone());
-    core1.position.set(-0.36, 0.3, 0);
-    lvGroup.add(core1);
-    var core0 = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.16, 0.56), m.blueAccent.clone());
-    core0.position.set(0.36, 0.3, 0);
-    lvGroup.add(core0);
-    var halo = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.024, 12, 48), m.tealGlow);
-    halo.rotation.x = Math.PI * 0.48;
-    halo.position.set(0, 0.55, 0);
-    lvGroup.add(halo);
-    root.add(tagExplode(lvGroup, 0.8, 0.3, 0.15));
-
-    // Exuvia Cursor-Tracking GLB Optical Scanner Gimbal above barrier
-    var gimbalHolder = new THREE.Group();
-    gimbalHolder.position.set(0.08, 1.05, -0.35);
-    tagExplode(gimbalHolder, 0, 1.25, -0.3);
-    root.add(gimbalHolder);
-
-    var procGimbal = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), m.tealGlow);
-    gimbalHolder.add(procGimbal);
-    loadGlbNormalized("assets/models/exuvia_gimbal.glb", 0.78, function (glbModel) {
-      procGimbal.visible = false;
-      gimbalHolder.add(glbModel);
-    });
-
-    // Packet Orbs bridging RS-485 & WebSocket
-    var packets = [];
-    for (var pi = 0; pi < 6; pi += 1) {
-      var pk = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), m.tealGlow);
-      root.add(pk);
-      packets.push({ mesh: pk, off: pi / 6 });
-    }
-
-    return {
-      scene: base.scene,
-      root: root,
-      defaultCam: { yaw: -0.42, pitch: 0.36, dist: 5.5, ty: 0.05 },
-      update: function (t, st, exp, px, py) {
-        applyExplode(root, exp);
-        var mode = st.mode || "normal";
-        var isTrip = mode === "trip" || mode === "estop";
-        var isInrush = mode === "inrush" || mode === "fault";
-        var speed = isTrip ? 0 : (isInrush ? 2.6 : 1.0);
-
-        shaft.rotation.x = isTrip ? 0 : t * 4.5 * speed;
-        halo.rotation.z = t * 0.85;
-        plunger.position.y = isTrip ? 0.34 : 0.22;
-        plunger.material.color.setHex(isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4));
-        plunger.material.emissive.setHex(isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6));
-        core1.material.color.setHex(isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4));
-        core1.material.emissive.setHex(isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6));
-        optoWall.material.color.setHex(isTrip ? 0xfda4af : 0x5eead4);
-
-        ctMeshes.forEach(function (tm) {
-          tm.material.emissive.setHex(isTrip ? 0x991b1b : (isInrush ? 0x92400e : 0x000000));
-          tm.material.emissiveIntensity = isTrip ? 0.85 : (isInrush ? 0.55 : 0);
-        });
-        ctOrbs.forEach(function (co) {
-          co.mesh.visible = !isTrip;
-          var u = (t * 0.75 * speed + co.phase) % 1;
-          co.mesh.position.z = 0.05 + u * 0.88;
-          co.mesh.material.color.setHex(isInrush ? 0xfde68a : 0x5eead4);
-        });
-        packets.forEach(function (p) {
-          var u = (t * 0.65 + p.off) % 1;
-          p.mesh.position.set(-0.45 + u * 1.9, 0.25 + Math.sin(u * Math.PI) * 0.25, 0.35 - u * 0.45);
-        });
-
-        gimbalHolder.rotation.y = px * 0.95;
-        gimbalHolder.rotation.x = py * 0.55;
-      },
-      labels: function (st, isId) {
-        var m0 = st.mode || "normal";
-        return [
-          { pos: [-1.55, 0.65, -0.35], text: m0 === "trip" ? "29.49 A TRIP!" : (m0 === "inrush" ? "6x DOL INRUSH (7.0 s)" : "15 kW · 25.64 A"), col: m0 === "trip" ? "#FDA4AF" : (m0 === "inrush" ? "#FDE68A" : "#5EEAD4") },
-          { pos: [0.08, 0.82, 0.5], text: "EL817 5 kV", col: "#5EEAD4" },
-          { pos: [1.3, 0.55, -0.1], text: isId ? "CORE 1 (500 ms) · CORE 0 (<10 ms)" : "CORE 1 (500 ms) · CORE 0 (<10 ms)", col: "#93C5FD" },
-        ];
-      },
-    };
-  }
-
-  /* 2. Kerja Praktik PT PLN ULP Kartasura - 20 kV Distribution Pole + Ceramic Shed Insulators + PDKB Live-Line Truck */
-  function buildPlnPdkbScene() {
-    var THREE = window.OBP_THREE.THREE;
-    var m = sharedMats;
-    var base = makeBaseScene(0x0b1017);
-    var root = new THREE.Group();
-    base.scene.add(root);
-    root.add(new THREE.GridHelper(7.0, 14, 0x3b2f1c, 0x161d26)).position.y = -1.05;
-
-    // Concrete 20 kV tapered pole + steel crossarm + angled braces
-    var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 2.35, 16), m.concrete);
-    pole.position.set(0, 0.12, 0);
-    root.add(pole);
-
-    var xarmGrp = new THREE.Group();
-    xarmGrp.position.set(0, 1.02, 0);
-    xarmGrp.add(new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.09, 0.12), m.brushedSteel));
-    [-0.55, 0.55].forEach(function (bx) {
-      var brace = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.04, 0.04), m.brushedSteel);
-      brace.position.set(bx * 0.55, -0.22, 0);
-      brace.rotation.z = bx > 0 ? 0.65 : -0.65;
-      xarmGrp.add(brace);
-    });
-    // 3 multi-shed ceramic 20 kV pin insulators + conductors
-    var wireMeshes = [];
-    var pulseOrbs = [];
-    [-0.88, 0, 0.88].forEach(function (ix, idx) {
-      for (var sh = 0; sh < 3; sh += 1) {
-        var shed = new THREE.Mesh(new THREE.CylinderGeometry(0.07 + sh * 0.025, 0.11 + sh * 0.02, 0.06, 16), m.ceramic);
-        shed.position.set(ix, 0.09 + sh * 0.07, 0);
-        xarmGrp.add(shed);
+  function setMatTint(obj, colorHex, emissiveHex, intensity) {
+    if (!obj) return;
+    obj.traverse(function (o) {
+      if (o.isMesh && o.material) {
+        if (colorHex != null && o.material.color) o.material.color.setHex(colorHex);
+        if (emissiveHex != null && o.material.emissive) o.material.emissive.setHex(emissiveHex);
+        if (intensity != null && "emissiveIntensity" in o.material) o.material.emissiveIntensity = intensity;
       }
-      var wire = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 4.2, 8), m.amberGlow.clone());
-      wire.rotation.x = Math.PI * 0.5;
-      wire.position.set(ix, 0.31, 0);
-      xarmGrp.add(wire);
-      wireMeshes.push(wire);
-
-      var orb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), m.amberGlow.clone());
-      orb.position.set(ix, 0.31, -1.8);
-      xarmGrp.add(orb);
-      pulseOrbs.push({ mesh: orb, phase: idx * 0.33 });
     });
-    root.add(tagExplode(xarmGrp, 0, 0.72, 0));
-
-    // PDKB Insulated Boom Truck & Live-Line Crew Bucket
-    var pdkbGrp = new THREE.Group();
-    pdkbGrp.position.set(1.25, -0.78, 0.85);
-    pdkbGrp.add(new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.42, 0.62), m.whitePaint));
-    var cab = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.58), m.safetyYellow);
-    cab.position.set(-0.42, 0.08, 0);
-    pdkbGrp.add(cab);
-    var boom = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.85, 0.09), m.safetyYellow);
-    boom.position.set(-0.22, 0.95, -0.25);
-    boom.rotation.z = 0.46;
-    boom.rotation.x = -0.25;
-    pdkbGrp.add(boom);
-    var bucket = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32), m.safetyYellow);
-    bucket.position.set(-0.68, 1.72, -0.48);
-    pdkbGrp.add(bucket);
-    root.add(tagExplode(pdkbGrp, 0.85, 0.15, 0.65));
-
-    // PMT / LBS / DS Switchgear Cubicles
-    var cubGrp = new THREE.Group();
-    cubGrp.position.set(-1.3, -0.62, -0.45);
-    cubGrp.add(new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.82, 0.52), m.castIron));
-    var pmtLed = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.06), m.tealGlow.clone());
-    pmtLed.position.set(0, 0.25, 0.27);
-    cubGrp.add(pmtLed);
-    root.add(tagExplode(cubGrp, -0.8, 0.1, -0.4));
-
-    return {
-      scene: base.scene,
-      root: root,
-      defaultCam: { yaw: -0.52, pitch: 0.34, dist: 5.4, ty: 0.22 },
-      update: function (t, st, exp) {
-        applyExplode(root, exp);
-        var outage = st.mode === "outage";
-        pdkbGrp.visible = !outage;
-        bucket.position.x = -0.68 + Math.sin(t * 1.1) * 0.06;
-        pmtLed.material.color.setHex(outage ? 0xfda4af : 0x5eead4);
-        pmtLed.material.emissive.setHex(outage ? 0xe11d48 : 0x14b8a6);
-        wireMeshes.forEach(function (w) {
-          w.material.color.setHex(outage ? 0x64748b : 0xfde68a);
-          w.material.emissive.setHex(outage ? 0x4c0519 : 0xd97706);
-        });
-        pulseOrbs.forEach(function (po) {
-          po.mesh.visible = !outage;
-          var u = (t * 0.65 + po.phase) % 1;
-          po.mesh.position.z = -2.0 + u * 4.0;
-        });
-      },
-      labels: function (st, isId) {
-        var out = st.mode === "outage";
-        return [
-          { pos: [0, 1.65, 0], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : "20 kV PDKB LIVE · 347 JOBS · 0 K3", col: out ? "#FDA4AF" : "#FDE68A" },
-          { pos: [-1.3, 0.05, -0.45], text: out ? "PMT OPEN" : "PMT / LBS CLOSED", col: out ? "#FDA4AF" : "#5EEAD4" },
-        ];
-      },
-    };
   }
 
-  /* 3. KKN UII Angkatan 70 - RTH Cingkrang 6 x 100 Wp Solar PV Street Lighting (3 Zones, 24h LDR Cycle) */
-  function buildKknCingkrangScene() {
-    var THREE = window.OBP_THREE.THREE;
-    var m = sharedMats;
-    var base = makeBaseScene(0x091019);
-    var root = new THREE.Group();
-    base.scene.add(root);
+  function updateSlotAnimation(slot, tSec) {
+    if (!slot.loaded) return;
+    var n = slot.nodes;
+    var st = slot.state;
+    var kind = slot.kind;
 
-    var solarTex = makeSolarTexture();
-    var pvMat = new THREE.MeshPhysicalMaterial({ map: solarTex, metalness: 0.45, roughness: 0.18, clearcoat: 0.75 });
-
-    // Terrain base + 3 documented zones: Panggung (Stage), Taman (Garden), Parkir (Parking)
-    var ground = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.16, 4.2), m.darkChassis);
-    ground.position.set(0, -0.96, 0);
-    root.add(ground);
-
-    var stageZone = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.24, 1.15), m.castIron);
-    stageZone.position.set(-1.35, -0.78, -1.15);
-    root.add(tagExplode(stageZone, -0.45, 0.15, -0.45));
-
-    var gardenZone = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.12, 1.65), m.grassPark);
-    gardenZone.position.set(1.15, -0.84, -0.35);
-    root.add(tagExplode(gardenZone, 0.45, 0.1, -0.25));
-
-    var parkZone = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.08, 1.05), m.asphalt);
-    parkZone.position.set(-0.15, -0.86, 1.25);
-    root.add(tagExplode(parkZone, 0, 0.05, 0.55));
-
-    // 6 Commissioned Poles (Lampu 1 - 6): 100 Wp Panel + LiFePO4 Box + 128-LED + Volumetric Light Cone
-    var coords = [[-1.85, -1.05], [-0.72, -1.35], [0.72, -0.75], [1.75, 0.05], [-1.15, 1.15], [1.05, 1.22]];
-    var cones = [];
-    var leds = [];
-    var poleGrp = new THREE.Group();
-    var coneMat = new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.18, depthWrite: false });
-
-    coords.forEach(function (c, i) {
-      var pg = new THREE.Group();
-      pg.position.set(c[0], -0.86, c[1]);
-      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.042, 1.48, 10), m.brushedSteel);
-      post.position.y = 0.74;
-      pg.add(post);
-
-      var panel = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.035, 0.34), pvMat);
-      panel.position.set(0, 1.52, 0);
-      panel.rotation.x = 0.36;
-      pg.add(panel);
-
-      var arm = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.03, 0.04), m.brushedSteel);
-      arm.position.set(0.13, 1.32, 0);
-      pg.add(arm);
-
-      var led = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.045, 0.1), m.amberGlow.clone());
-      led.position.set(0.24, 1.29, 0);
-      pg.add(led);
-      leds.push(led);
-
-      var batt = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 0.1), m.pcbGreen);
-      batt.position.set(0, 0.42, 0.07);
-      pg.add(batt);
-
-      var cone = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.28, 18, 1, true), coneMat);
-      cone.position.set(0.24, 0.64, 0);
-      pg.add(cone);
-      cones.push(cone);
-
-      tagExplode(pg, c[0] * 0.25, 0.55 + (i % 2) * 0.2, c[1] * 0.25);
-      poleGrp.add(pg);
-    });
-    root.add(poleGrp);
-
-    // Orbiting Sun / Moon Indicator
-    var sunMesh = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), m.amberGlow.clone());
-    root.add(sunMesh);
-
-    return {
-      scene: base.scene,
-      root: root,
-      defaultCam: { yaw: -0.58, pitch: 0.48, dist: 6.2, ty: -0.1 },
-      update: function (t, st, exp) {
-        applyExplode(root, exp);
-        var night = st.mode !== "day";
-        var hr = st.hour != null ? Number(st.hour) : (night ? 21 : 12);
-        var isNightNow = hr < 6 || hr >= 18;
-        var sunAng = ((hr - 6) / 12) * Math.PI;
-        sunMesh.position.set(Math.cos(sunAng) * 2.6, Math.sin(sunAng) * 1.9 + 0.35, -1.6);
-        sunMesh.visible = !isNightNow;
-        base.key.intensity = isNightNow ? 0.55 : 2.35;
-        base.scene.background.setHex(isNightNow ? 0x070d16 : 0x102032);
-        cones.forEach(function (cn) { cn.visible = isNightNow; });
-        leds.forEach(function (ld) {
-          ld.material.emissiveIntensity = isNightNow ? 1.4 : 0.05;
-          ld.material.color.setHex(isNightNow ? 0xfef08a : 0x94a3b8);
-        });
-      },
-      labels: function (st, isId) {
-        var hr = st.hour != null ? Number(st.hour) : (st.mode === "day" ? 12 : 21);
-        var night = hr < 6 || hr >= 18;
-        return [
-          { pos: [-1.35, -0.35, -1.15], text: isId ? "PANGGUNG" : "STAGE", col: "#CBD5E1" },
-          { pos: [1.15, -0.35, -0.35], text: isId ? "TAMAN" : "GARDEN", col: "#86EFAC" },
-          { pos: [-0.15, -0.4, 1.25], text: isId ? "PARKIR" : "PARKING", col: "#93C5FD" },
-          { pos: [0, 1.45, 0], text: night ? "RTH CINGKRANG · LDR ON (6x100 Wp · -87.6%)" : "RTH CINGKRANG · LiFePO4 CHARGE", col: night ? "#FDE68A" : "#5EEAD4" },
-        ];
-      },
-    };
-  }
-
-  /* 4. UII Automation Lab - Siemens S7-1200 CPU 1214C Automated Filling & Heating PLC */
-  function buildPlcS71200Scene() {
-    var THREE = window.OBP_THREE.THREE;
-    var m = sharedMats;
-    var base = makeBaseScene(0x0b1017);
-    var root = new THREE.Group();
-    base.scene.add(root);
-    root.add(new THREE.GridHelper(7.0, 14, 0x1c3147, 0x131d28)).position.y = -1.0;
-
-    // Siemens S7-1200 CPU 1214C DIN Rack
-    var plcGrp = new THREE.Group();
-    plcGrp.position.set(-1.35, 0.25, -1.05);
-    plcGrp.add(new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.96, 0.42), m.castIron));
-    var plcLeds = [];
-    for (var li = 0; li < 5; li += 1) {
-      var led = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.06), m.tealGlow.clone());
-      led.position.set(-0.56 + li * 0.28, 0.24, 0.23);
-      plcGrp.add(led);
-      plcLeds.push(led);
-    }
-    root.add(tagExplode(plcGrp, -0.55, 0.65, -0.6));
-
-    // Conveyor frame & belt + photoelectric laser %I0.2
-    var convGrp = new THREE.Group();
-    convGrp.position.set(0, -0.68, 0.35);
-    convGrp.add(new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.34, 0.95), m.darkChassis));
-    var laser = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.05, 8), m.amberGlow.clone());
-    laser.rotation.x = Math.PI * 0.5;
-    laser.position.set(0, 0.36, 0);
-    convGrp.add(laser);
-    root.add(tagExplode(convGrp, 0, -0.35, 0.45));
-
-    // Heated Tank (<63 C) + Filling Nozzle %Q0.1 + Fluid Stream
-    var tankGrp = new THREE.Group();
-    tankGrp.position.set(1.05, 0.32, -0.82);
-    tankGrp.add(new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.15, 22), m.brushedSteel));
-    var heaterBand = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.22, 22), m.amberGlow);
-    heaterBand.position.y = -0.22;
-    tankGrp.add(heaterBand);
-    root.add(tagExplode(tankGrp, 0.75, 0.55, -0.45));
-
-    var nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.06, 0.52, 14), m.brushedSteel);
-    nozzle.position.set(0, 0.55, 0.35);
-    root.add(tagExplode(nozzle, 0, 0.75, 0.25));
-
-    var stream = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.72, 10), m.blueAccent);
-    stream.position.set(0, -0.02, 0.35);
-    root.add(stream);
-
-    // Physical Glass Bottle moving on conveyor
-    var bottle = new THREE.Group();
-    var bBody = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.48, 18), m.glassBottle);
-    var bNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.14, 0.14, 16), m.glassBottle);
-    bNeck.position.y = 0.3;
-    var bFill = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.14, 0.38, 16), m.blueAccent);
-    bFill.position.y = -0.04;
-    bottle.add(bBody, bNeck, bFill);
-    bottle.position.set(-1.6, -0.26, 0.35);
-    root.add(bottle);
-
-    return {
-      scene: base.scene,
-      root: root,
-      defaultCam: { yaw: -0.46, pitch: 0.38, dist: 5.5, ty: 0.08 },
-      update: function (t, st, exp) {
-        applyExplode(root, exp);
-        var estop = st.mode === "estop";
-        var cyc = estop ? 0.48 : (t * 0.24) % 1;
-        var atSensor = cyc > 0.35 && cyc < 0.68;
-        var filling = !estop && atSensor;
-        var bx = cyc < 0.35 ? (-1.75 + (cyc / 0.35) * 1.75) : (cyc < 0.68 ? 0 : ((cyc - 0.68) / 0.32) * 1.85);
-        bottle.position.x = bx;
-        var fillPct = cyc < 0.35 ? 0.12 : (cyc < 0.68 ? (0.12 + ((cyc - 0.35) / 0.33) * 0.88) : 1.0);
-        bFill.scale.y = fillPct;
-        bFill.position.y = -0.22 + fillPct * 0.19;
-        stream.visible = filling;
-        laser.material.color.setHex(atSensor ? 0xfde68a : 0x5eead4);
-
-        // LED indicators: I0.1 E-Stop, I0.2 Sensor, Q0.0 Conv, Q0.1 Fill, Q0.4 Heater
-        plcLeds[0].material.color.setHex(estop ? 0xfda4af : 0x5eead4);
-        plcLeds[0].material.emissive.setHex(estop ? 0xe11d48 : 0x14b8a6);
-        plcLeds[1].material.emissiveIntensity = atSensor ? 1.2 : 0.05;
-        plcLeds[2].material.emissiveIntensity = (!estop && !filling) ? 1.1 : 0.05;
-        plcLeds[3].material.emissiveIntensity = filling ? 1.3 : 0.05;
-        plcLeds[4].material.emissiveIntensity = !estop ? 0.9 : 0.05;
-      },
-      labels: function (st, isId) {
-        var es = st.mode === "estop";
-        return [
-          { pos: [-1.35, 0.98, -1.05], text: es ? "%I0.1 NC E-STOP TRIP!" : "SIEMENS S7-1200 CPU 1214C", col: es ? "#FDA4AF" : "#5EEAD4" },
-          { pos: [0, 1.02, 0.35], text: es ? (isId ? "SEMUA OUTPUT MATI AMAN" : "FAIL-SAFE HALT") : "I0.2 OPT · Q0.1 5 s · Q0.4 <63 C", col: es ? "#FDA4AF" : "#93C5FD" },
-        ];
-      },
-    };
-  }
-
-  /* 5. PT INKA EDC Clean-Room - 6-Division Cost Governance & SHA-256 Crystal Vault */
-  function buildEnterpriseShaScene() {
-    var THREE = window.OBP_THREE.THREE;
-    var m = sharedMats;
-    var base = makeBaseScene(0x0b1017);
-    var root = new THREE.Group();
-    base.scene.add(root);
-    root.add(new THREE.GridHelper(6.8, 14, 0x1b334f, 0x121c29)).position.y = -1.0;
-
-    var towers = [];
-    var packets = [];
-    for (var i = 0; i < 6; i += 1) {
-      var a = (i / 6) * Math.PI * 2;
-      var px = Math.cos(a) * 1.65, pz = Math.sin(a) * 1.45;
-      var tw = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.95, 0.52), m.blueAccent.clone());
-      tw.position.set(px, -0.45, pz);
-      tagExplode(tw, Math.cos(a) * 0.9, 0.25, Math.sin(a) * 0.9);
-      root.add(tw);
-      towers.push(tw);
-
-      var pk = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), m.amberGlow.clone());
-      root.add(pk);
-      packets.push({ mesh: pk, x: px, z: pz, idx: i });
+    if (slot.isMini) {
+      slot.modelRoot.rotation.y = tSec * 0.85;
+      slot.modelRoot.rotation.x = Math.sin(tSec * 0.6) * 0.14;
+      return;
     }
 
-    var vault = new THREE.Mesh(new THREE.OctahedronGeometry(0.58, 0), m.tealGlow);
-    vault.position.set(0, 0.22, 0);
-    root.add(tagExplode(vault, 0, 0.85, 0));
+    applyExplode(slot.modelRoot, slot.explode);
 
-    var ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.03, 12, 48), m.tealGlow);
-    ring1.rotation.x = Math.PI * 0.45;
-    ring1.position.y = 0.22;
-    root.add(tagExplode(ring1, 0, 0.45, 0));
-
-    return {
-      scene: base.scene,
-      root: root,
-      defaultCam: { yaw: -0.45, pitch: 0.44, dist: 5.6, ty: 0.05 },
-      update: function (t, st, exp) {
-        applyExplode(root, exp);
-        var etag = st.mode === "etag";
-        var hi = Math.floor(t * 1.5) % 6;
-        vault.rotation.y = t * (etag ? 1.8 : 0.75);
-        vault.rotation.x = Math.sin(t * 0.9) * 0.22;
-        ring1.rotation.z = -t * (etag ? 1.6 : 0.6);
-        towers.forEach(function (tw, idx) {
-          var active = idx === hi || etag;
-          tw.material.color.setHex(active ? 0x5eead4 : 0x3b82f6);
-          tw.material.emissiveIntensity = active ? 0.85 : 0.25;
-        });
-        packets.forEach(function (p) {
-          var u = (t * (etag ? 1.6 : 0.85) + p.idx / 6) % 1;
-          p.mesh.position.set(p.x * (1 - u), -0.05 + Math.sin(u * Math.PI) * 0.45, p.z * (1 - u));
-          p.mesh.material.color.setHex(etag ? 0x5eead4 : 0xfde68a);
-        });
-      },
-      labels: function (st) {
-        var et = st.mode === "etag";
-        return [
-          { pos: [0, 1.18, 0], text: et ? "HTTP 304 ETag (-85% PAYLOAD)" : "6 DIVISIONS · ISO 37001 22-ROLE SoD", col: et ? "#5EEAD4" : "#FDE68A" },
-          { pos: [0, -0.78, 1.5], text: "SHA-256 SEAL · 394 TESTS · 6,255 ASSERTS", col: "#93C5FD" },
-        ];
-      },
-    };
-  }
-
-  /* 6. UII Final Thesis - 2.2 m Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry & On-Device Naive Bayes */
-  function buildThesisPaddyScene() {
-    var THREE = window.OBP_THREE.THREE;
-    var m = sharedMats;
-    var base = makeBaseScene(0x091117);
-    var root = new THREE.Group();
-    base.scene.add(root);
-
-    var solarTex = makeSolarTexture();
-    var pvMat = new THREE.MeshPhysicalMaterial({ map: solarTex, metalness: 0.45, roughness: 0.18, clearcoat: 0.75 });
-
-    // Paddy soil bed
-    var soil = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.22, 3.2), m.grassPark);
-    soil.position.set(0, -0.95, 0);
-    root.add(soil);
-
-    // 2.2 m Galvanized Pole
-    var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 2.25, 14), m.brushedSteel);
-    pole.position.set(-0.3, 0.15, -0.15);
-    root.add(pole);
-
-    // 20x30x40 cm Outdoor IP Enclosure + Internal Electronics (visible on Explode!)
-    var ipBox = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.74, 0.4), m.whitePaint);
-    ipBox.position.set(-0.3, 0.08, 0.08);
-    root.add(tagExplode(ipBox, -0.65, 0.05, 0.55));
-
-    var pcbCore = new THREE.Group();
-    pcbCore.position.set(-0.3, 0.08, 0.05);
-    pcbCore.add(new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.12), m.pcbGreen));
-    var sla = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.24, 0.22), m.darkChassis);
-    sla.position.y = -0.22;
-    pcbCore.add(sla);
-    root.add(tagExplode(pcbCore, 0.45, 0.05, 0.35));
-
-    // Tilted Solar Array
-    var panel = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.05, 0.75), pvMat);
-    panel.position.set(-0.3, 1.32, -0.15);
-    panel.rotation.x = 0.42;
-    root.add(tagExplode(panel, 0, 0.65, -0.2));
-
-    // 4G LTE / NB-IoT Antenna + Pulsing RF Rings
-    var ant = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.85, 8), m.tealGlow);
-    ant.position.set(0.05, 1.45, 0.05);
-    root.add(ant);
-    var rings = [];
-    for (var ri = 0; ri < 3; ri += 1) {
-      var rg = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.018, 8, 32), m.blueAccent.clone());
-      rg.rotation.x = Math.PI * 0.5;
-      rg.position.set(0.05, 1.72, 0.05);
-      root.add(rg);
-      rings.push({ mesh: rg, off: ri / 3 });
-    }
-
-    // Soil Probes (FC-28 Moisture 93.34% & TCS3200 RGB Naive Bayes)
-    var probe = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.26), m.tealGlow.clone());
-    probe.position.set(1.05, -0.72, 0.45);
-    root.add(tagExplode(probe, 0.55, 0.35, 0.35));
-
-    return {
-      scene: base.scene,
-      root: root,
-      defaultCam: { yaw: -0.45, pitch: 0.34, dist: 5.4, ty: 0.28 },
-      update: function (t, st, exp) {
-        applyExplode(root, exp);
-        var scan = st.mode === "scan";
-        rings.forEach(function (r) {
-          var u = (t * 0.75 + r.off) % 1;
-          r.mesh.scale.setScalar(0.35 + u * 2.4);
-          r.mesh.material.opacity = 1 - u;
-          r.mesh.material.transparent = true;
-        });
-        probe.material.color.setHex(scan ? 0xfde68a : 0x5eead4);
-        probe.material.emissive.setHex(scan ? 0xd97706 : 0x14b8a6);
-      },
-      labels: function (st, isId) {
-        var sc = st.mode === "scan";
-        return [
-          { pos: [-0.2, 1.88, 0], text: "SIM7000E 4G LTE / NB-IoT · 12V 7Ah", col: "#93C5FD" },
-          { pos: [1.05, -0.25, 0.45], text: sc ? (isId ? "NAIVE BAYES: SUBUR (93,34%)" : "NAIVE BAYES: FERTILE (93.34%)") : "FC-28 (93.34%, n=50) · TCS3200", col: "#FDE68A" },
-        ];
-      },
-    };
-  }
-
-  /* 7. Interactive 3D Java Career & Field Map (#about) - UII, PT PLN Kartasura, KKN RTH Cingkrang, PT INKA Madiun */
-  var JAVA_PINS = [
-    { key: "uii", name: "UII Yogyakarta", x: -1.15, z: -0.15, col: 0x60a5fa, cam: { yaw: -0.35, pitch: 0.55, dist: 4.4, tx: -1.0, ty: 0.1, tz: -0.1 } },
-    { key: "pln", name: "PT PLN ULP Kartasura", x: -0.15, z: -0.42, col: 0xfde68a, cam: { yaw: -0.1, pitch: 0.52, dist: 4.3, tx: -0.15, ty: 0.1, tz: -0.35 } },
-    { key: "kkn", name: "KKN RTH Cingkrang", x: -0.55, z: 0.75, col: 0x34d399, cam: { yaw: 0.25, pitch: 0.52, dist: 4.4, tx: -0.5, ty: 0.1, tz: 0.65 } },
-    { key: "inka", name: "PT INKA EDC Madiun", x: 1.45, z: -0.1, col: 0x5eead4, cam: { yaw: 0.52, pitch: 0.48, dist: 4.4, tx: 1.35, ty: 0.15, tz: -0.1 } },
-  ];
-
-  function buildJavaCareerMapScene() {
-    var THREE = window.OBP_THREE.THREE;
-    var m = sharedMats;
-    var base = makeBaseScene(0x090f17);
-    var root = new THREE.Group();
-    base.scene.add(root);
-    root.add(new THREE.GridHelper(7.4, 16, 0x1b3446, 0x111e2a)).position.y = -0.65;
-
-    // Stylized extruded Central-East Java relief slab
-    var island = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.22, 1.95), m.darkChassis);
-    island.position.set(0.1, -0.45, 0.08);
-    root.add(island);
-    var ridge = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.48, 6), m.castIron);
-    ridge.position.set(-0.65, -0.12, -0.55);
-    root.add(ridge);
-
-    var pinObjs = [];
-    JAVA_PINS.forEach(function (p) {
-      var pg = new THREE.Group();
-      pg.position.set(p.x, -0.34, p.z);
-      var stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.65, 10), m.brushedSteel);
-      stem.position.y = 0.32;
-      pg.add(stem);
-      var beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), new THREE.MeshStandardMaterial({ color: p.col, emissive: p.col, emissiveIntensity: 0.75, metalness: 0.4, roughness: 0.2 }));
-      beacon.position.y = 0.75;
-      pg.add(beacon);
-      var ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.018, 8, 28), new THREE.MeshBasicMaterial({ color: p.col }));
-      ring.rotation.x = Math.PI * 0.5;
-      ring.position.y = 0.04;
-      pg.add(ring);
-      root.add(pg);
-      pinObjs.push({ key: p.key, beacon: beacon, ring: ring });
-    });
-
-    // Parabolic Career Arc Orbs connecting UII -> PLN -> KKN -> INKA
-    var arcs = [[0, 1], [1, 2], [2, 3], [0, 3]];
-    var arcOrbs = [];
-    arcs.forEach(function (pair, idx) {
-      var a = JAVA_PINS[pair[0]], b = JAVA_PINS[pair[1]];
-      var pts = [];
-      for (var s = 0; s <= 18; s += 1) {
-        var u = s / 18;
-        pts.push(new THREE.Vector3(a.x + (b.x - a.x) * u, -0.1 + Math.sin(u * Math.PI) * 0.72, a.z + (b.z - a.z) * u));
+    if (kind === "pbr-motor-inka") {
+      var mode = st.mode || "normal";
+      var isTrip = mode === "trip" || mode === "estop";
+      var isInrush = mode === "inrush" || mode === "fault";
+      var sp = isTrip ? 0 : (isInrush ? 2.6 : 1.0);
+      if (n.grp_rotor_shaft) n.grp_rotor_shaft.rotation.x = isTrip ? 0 : tSec * 4.5 * sp;
+      if (n.fx_halo) n.fx_halo.rotation.y = tSec * 0.9;
+      if (n.grp_plunger) n.grp_plunger.position.y = isTrip ? 0.34 : 0.25;
+      setMatTint(n.led_contactor_plunger, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6), 1.4);
+      setMatTint(n.led_core1, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6), 1.4);
+      setMatTint(n.fx_opto_wall, isTrip ? 0xfda4af : 0x5eead4, null, null);
+      if (n.grp_exuvia_gimbal) {
+        n.grp_exuvia_gimbal.rotation.y = globalPointerX * 0.95;
+        n.grp_exuvia_gimbal.rotation.x = globalPointerY * 0.55;
       }
-      var curveGeo = new THREE.BufferGeometry().setFromPoints(pts);
-      root.add(new THREE.Line(curveGeo, new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.6 })));
-      var orb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), m.tealGlow);
-      root.add(orb);
-      arcOrbs.push({ mesh: orb, a: a, b: b, off: idx * 0.25 });
-    });
-
-    return {
-      scene: base.scene,
-      root: root,
-      defaultCam: { yaw: -0.18, pitch: 0.56, dist: 5.6, ty: 0.05 },
-      update: function (t, st) {
-        var focus = st.activePin || "inka";
-        pinObjs.forEach(function (po) {
-          var isHi = po.key === focus;
-          po.beacon.rotation.y = t * (isHi ? 2.2 : 0.8);
-          po.beacon.scale.setScalar(isHi ? 1.32 : 0.92);
-          po.ring.scale.setScalar(isHi ? 1.25 + Math.sin(t * 3) * 0.14 : 0.9);
-        });
-        arcOrbs.forEach(function (ao) {
-          var u = (t * 0.42 + ao.off) % 1;
-          ao.mesh.position.set(ao.a.x + (ao.b.x - ao.a.x) * u, -0.1 + Math.sin(u * Math.PI) * 0.72, ao.a.z + (ao.b.z - ao.a.z) * u);
-        });
-      },
-      labels: function () {
-        return JAVA_PINS.map(function (p) {
-          return { pos: [p.x, 0.75, p.z], text: p.name, col: "#" + p.col.toString(16).padStart(6, "0") };
-        });
-      },
-    };
-  }
-
-  /* 8. 5 Unique Domain Mini-3D Previews on Interactive Apps Launcher */
-  function buildAppPreviewScene(kind) {
-    var THREE = window.OBP_THREE.THREE;
-    var m = sharedMats;
-    var base = makeBaseScene(0x0c131c);
-    var root = new THREE.Group();
-    base.scene.add(root);
-
-    var spinGroup = new THREE.Group();
-    root.add(spinGroup);
-
-    if (kind === "scada") {
-      spinGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.35, 0.75), m.castIron));
-      var bar = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.14, 0.1), m.tealGlow);
-      bar.position.set(0, 0.35, 0.4);
-      spinGroup.add(bar);
-    } else if (kind === "plc") {
-      spinGroup.add(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.85, 0.45), m.castIron));
-      [-0.4, 0, 0.4].forEach(function (x) {
-        var d = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.08), m.amberGlow);
-        d.position.set(x, 0.18, 0.25);
-        spinGroup.add(d);
+    } else if (kind === "pbr-pln-pdkb") {
+      var out = st.mode === "outage";
+      if (n.grp_pdkb_truck) n.grp_pdkb_truck.visible = !out;
+      if (n.grp_pdkb_bucket) n.grp_pdkb_bucket.position.x = -0.66 + Math.sin(tSec * 1.1) * 0.06;
+      setMatTint(n.led_pmt_status, out ? 0xfda4af : 0x5eead4, out ? 0xe11d48 : 0x14b8a6, 1.5);
+      for (var w = 0; w < 3; w += 1) {
+        setMatTint(n["fx_wire_" + w], out ? 0x64748b : 0xfde68a, out ? 0x4c0519 : 0xd97706, out ? 0.2 : 1.4);
+      }
+    } else if (kind === "pbr-kkn-cingkrang") {
+      var hr = st.hour != null ? Number(st.hour) : (st.mode === "day" ? 12 : 21);
+      var night = hr < 6 || hr >= 18;
+      slot.base.key.intensity = night ? 0.55 : 2.35;
+      slot.base.scene.background.setHex(night ? 0x070d16 : 0x102234);
+      for (var p = 1; p <= 6; p += 1) {
+        if (n["fx_cone_" + p]) n["fx_cone_" + p].visible = night;
+        setMatTint(n["led_lamp_" + p], night ? 0xfef08a : 0x94a3b8, night ? 0xf59e0b : 0x1e293b, night ? 1.6 : 0.05);
+      }
+    } else if (kind === "pbr-plc-s71200") {
+      var es = st.mode === "estop";
+      var cyc = es ? 0.48 : (tSec * 0.24) % 1;
+      var atSens = cyc > 0.35 && cyc < 0.68;
+      var filling = !es && atSens;
+      var bx = cyc < 0.35 ? (-1.65 + (cyc / 0.35) * 1.65) : (cyc < 0.68 ? 0 : ((cyc - 0.68) / 0.32) * 1.75);
+      if (n.inst_bottle_1) n.inst_bottle_1.position.x = bx;
+      if (n.fx_fill_level) {
+        var fp = cyc < 0.35 ? 0.12 : (cyc < 0.68 ? (0.12 + ((cyc - 0.35) / 0.33) * 0.88) : 1.0);
+        n.fx_fill_level.scale.y = fp;
+      }
+      if (n.fx_fluid_stream) n.fx_fluid_stream.visible = filling;
+      setMatTint(n.fx_laser_i02, atSens ? 0xfde68a : 0x5eead4, atSens ? 0xd97706 : 0x14b8a6, 1.3);
+      setMatTint(n.led_i01_estop, es ? 0xfda4af : 0x5eead4, es ? 0xe11d48 : 0x14b8a6, 1.5);
+      setMatTint(n.led_i02_sensor, atSens ? 0xfde68a : 0x334155, atSens ? 0xd97706 : 0x000000, atSens ? 1.4 : 0.1);
+      setMatTint(n.led_q00_conv, (!es && !filling) ? 0x5eead4 : 0x334155, (!es && !filling) ? 0x14b8a6 : 0x000000, (!es && !filling) ? 1.3 : 0.1);
+      setMatTint(n.led_q01_fill, filling ? 0x60a5fa : 0x334155, filling ? 0x2563eb : 0x000000, filling ? 1.5 : 0.1);
+      setMatTint(n.led_q04_heat, !es ? 0xfde68a : 0x334155, !es ? 0xd97706 : 0x000000, !es ? 1.1 : 0.1);
+    } else if (kind === "pbr-enterprise-sha256") {
+      var etag = st.mode === "etag";
+      var hi = (Math.floor(tSec * 1.5) % 6) + 1;
+      if (n.grp_sha256_vault) n.grp_sha256_vault.rotation.y = tSec * (etag ? 1.9 : 0.75);
+      if (n.grp_etag_ring) n.grp_etag_ring.rotation.y = -tSec * (etag ? 1.7 : 0.6);
+      for (var d = 1; d <= 6; d += 1) {
+        var act = d === hi || etag;
+        setMatTint(n["led_div_" + d], act ? 0x5eead4 : 0x3b82f6, act ? 0x14b8a6 : 0x1d4ed8, act ? 1.5 : 0.35);
+      }
+    } else if (kind === "pbr-thesis-paddy") {
+      var sc = st.mode === "scan";
+      if (n.fx_rf_ring) {
+        var u = (tSec * 0.8) % 1;
+        n.fx_rf_ring.scale.setScalar(0.45 + u * 2.1);
+      }
+      setMatTint(n.led_soil_scan, sc ? 0xfde68a : 0x5eead4, sc ? 0xd97706 : 0x14b8a6, 1.5);
+    } else if (kind === "pbr-java-career-map") {
+      var focus = st.activePin || "inka";
+      Object.keys(JAVA_PINS).forEach(function (k) {
+        var isHi = k === focus;
+        var pin = n["led_pin_" + k];
+        var ring = n["fx_ring_" + k];
+        if (pin) {
+          pin.rotation.y = tSec * (isHi ? 2.2 : 0.8);
+          pin.scale.setScalar(isHi ? 1.32 : 0.92);
+        }
+        if (ring) ring.scale.setScalar(isHi ? 1.2 + Math.sin(tSec * 3) * 0.15 : 0.9);
       });
-    } else if (kind === "design") {
-      spinGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.72, 0), m.tealGlow));
-      var rg = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.04, 12, 36), m.blueAccent);
-      rg.rotation.x = Math.PI * 0.42;
-      spinGroup.add(rg);
-    } else if (kind === "api") {
-      spinGroup.add(new THREE.Mesh(new THREE.TorusKnotGeometry(0.52, 0.14, 48, 10), m.blueAccent));
-    } else {
-      var st = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.05, 18), m.copper);
-      st.rotation.z = Math.PI * 0.5;
-      spinGroup.add(st);
-      var sh = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.55, 12), m.brushedSteel);
-      sh.rotation.z = Math.PI * 0.5;
-      spinGroup.add(sh);
     }
-
-    return {
-      scene: base.scene,
-      root: root,
-      defaultCam: { yaw: -0.4, pitch: 0.32, dist: 3.1, ty: 0 },
-      update: function (t) {
-        spinGroup.rotation.y = t * 0.85;
-        spinGroup.rotation.x = Math.sin(t * 0.6) * 0.15;
-      },
-      labels: function () { return []; },
-    };
   }
 
-  var BUILDERS = {
-    "pbr-motor-inka": buildMotorInkaScene,
-    "pbr-pln-pdkb": buildPlnPdkbScene,
-    "pbr-kkn-cingkrang": buildKknCingkrangScene,
-    "pbr-plc-s71200": buildPlcS71200Scene,
-    "pbr-enterprise-sha256": buildEnterpriseShaScene,
-    "pbr-thesis-paddy": buildThesisPaddyScene,
-    "pbr-java-career-map": buildJavaCareerMapScene,
-    "pbr-app-preview": buildAppPreviewScene,
-  };
+  function getCallouts(slot) {
+    var st = slot.state;
+    var isId = lang() === "id";
+    var k = slot.kind;
+    if (k === "pbr-motor-inka") {
+      var m0 = st.mode || "normal";
+      return [
+        { pos: [-1.45, 0.72, -0.3], text: m0 === "trip" ? "29.49 A TRIP!" : (m0 === "inrush" ? "6x DOL INRUSH (7.0 s)" : "15 kW · 25.64 A"), col: m0 === "trip" ? "#FDA4AF" : (m0 === "inrush" ? "#FDE68A" : "#5EEAD4") },
+        { pos: [0.08, 0.85, 0.4], text: "EL817 5 kV", col: "#5EEAD4" },
+        { pos: [1.3, 0.55, -0.1], text: "CORE 1 (500 ms) · CORE 0 (<10 ms)", col: "#93C5FD" },
+      ];
+    }
+    if (k === "pbr-pln-pdkb") {
+      var out = st.mode === "outage";
+      return [
+        { pos: [0, 1.68, 0], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : "20 kV PDKB LIVE · 347 JOBS · 0 K3", col: out ? "#FDA4AF" : "#FDE68A" },
+        { pos: [-1.28, 0.08, -0.45], text: out ? "PMT OPEN" : "PMT / LBS CLOSED", col: out ? "#FDA4AF" : "#5EEAD4" },
+      ];
+    }
+    if (k === "pbr-kkn-cingkrang") {
+      var hr = st.hour != null ? Number(st.hour) : (st.mode === "day" ? 12 : 21);
+      var ng = hr < 6 || hr >= 18;
+      return [
+        { pos: [-1.35, -0.32, -1.12], text: isId ? "PANGGUNG" : "STAGE", col: "#CBD5E1" },
+        { pos: [1.15, -0.32, -0.35], text: isId ? "TAMAN" : "GARDEN", col: "#86EFAC" },
+        { pos: [-0.15, -0.35, 1.25], text: isId ? "PARKIR" : "PARKING", col: "#93C5FD" },
+        { pos: [0, 1.48, 0], text: ng ? "RTH CINGKRANG · LDR ON (6x100 Wp)" : "RTH CINGKRANG · LiFePO4 CHARGE", col: ng ? "#FDE68A" : "#5EEAD4" },
+      ];
+    }
+    if (k === "pbr-plc-s71200") {
+      var es = st.mode === "estop";
+      return [
+        { pos: [-1.32, 1.0, -1.05], text: es ? "%I0.1 NC E-STOP TRIP!" : "SIEMENS S7-1200 CPU 1214C", col: es ? "#FDA4AF" : "#5EEAD4" },
+        { pos: [0, 1.05, 0.35], text: es ? (isId ? "OUTPUT MATI AMAN" : "FAIL-SAFE HALT") : "I0.2 OPT · Q0.1 5 s · Q0.4 <63 C", col: es ? "#FDA4AF" : "#93C5FD" },
+      ];
+    }
+    if (k === "pbr-enterprise-sha256") {
+      var et = st.mode === "etag";
+      return [
+        { pos: [0, 1.18, 0], text: et ? "HTTP 304 ETag (-85% PAYLOAD)" : "6 DIVISIONS · ISO 37001 22-ROLE SoD", col: et ? "#5EEAD4" : "#FDE68A" },
+        { pos: [0, -0.78, 1.45], text: "SHA-256 SEAL · 394 TESTS · 6,255 ASSERTS", col: "#93C5FD" },
+      ];
+    }
+    if (k === "pbr-thesis-paddy") {
+      var sc = st.mode === "scan";
+      return [
+        { pos: [-0.2, 1.9, 0], text: "SIM7000E 4G LTE / NB-IoT · 12V 7Ah", col: "#93C5FD" },
+        { pos: [1.05, -0.25, 0.45], text: sc ? (isId ? "NAIVE BAYES: SUBUR (93,34%)" : "NAIVE BAYES: FERTILE (93.34%)") : "FC-28 (93.34%, n=50) · TCS3200", col: "#FDE68A" },
+      ];
+    }
+    if (k === "pbr-java-career-map") {
+      return Object.keys(JAVA_PINS).map(function (pk) {
+        var p = JAVA_PINS[pk];
+        return { pos: [p.x, 0.72, p.z], text: p.name, col: p.col };
+      });
+    }
+    return [];
+  }
 
   function drawCallouts(ctx, w, h, camera, labels) {
     if (!labels || !labels.length) return;
@@ -969,7 +466,7 @@
       var lb = labels[i];
       var v = new THREE.Vector3(lb.pos[0], lb.pos[1], lb.pos[2]).project(camera);
       if (v.z > 1) continue;
-      var sx = Math.max(72, Math.min(w - 72, (v.x * 0.5 + 0.5) * w));
+      var sx = Math.max(76, Math.min(w - 76, (v.x * 0.5 + 0.5) * w));
       var sy = Math.max(20, Math.min(h - 14, (-v.y * 0.5 + 0.5) * h));
       var tw = ctx.measureText(lb.text).width + 12;
       ctx.fillStyle = "rgba(11, 15, 20, 0.86)";
@@ -984,15 +481,65 @@
     ctx.restore();
   }
 
+  function loadSlotModel(slot) {
+    if (slot.loading || slot.loaded || isEco()) return;
+    slot.loading = true;
+    ensureThreeLoaded().then(function (ok) {
+      if (!ok || !initSharedRenderer()) {
+        slot.loading = false;
+        return;
+      }
+      var THREE = window.OBP_THREE.THREE;
+      slot.camera = new THREE.PerspectiveCamera(40, 1.5, 0.1, 60);
+
+      if (slot.kind === "pbr-app-preview") {
+        var mini = buildMiniAppFallback(slot.param);
+        slot.base = mini.base;
+        slot.modelRoot = mini.root;
+        slot.nodes = mini.nodes;
+        slot.isMini = true;
+        slot.loaded = true;
+        slot.loading = false;
+        kickLoop();
+        return;
+      }
+
+      loadManifest().then(function (mf) {
+        var rel = (mf && mf.models && mf.models[slot.kind] && mf.models[slot.kind].file) || MODEL_FILES[slot.kind];
+        if (!rel) {
+          slot.loading = false;
+          return;
+        }
+        var loader = new window.OBP_THREE.GLTFLoader();
+        loader.load(getRootPrefix() + rel, function (gltf) {
+          slot.base = createBaseScene(slot.kind === "pbr-java-career-map" ? 0x090f17 : 0x0b1017);
+          slot.modelRoot = gltf.scene;
+          slot.nodes = indexGlbNodes(gltf.scene);
+          slot.base.scene.add(slot.modelRoot);
+          slot.loaded = true;
+          slot.loading = false;
+          bindGsapForSlot(slot);
+          kickLoop();
+        }, undefined, function () {
+          // Graceful plug-and-play fallback to real field photo
+          slot.loading = false;
+          var media = slot.canvas.closest(".studio-3d-media");
+          if (media) media.classList.add("is-photo-mode");
+        });
+      });
+    });
+  }
+
   function renderSlot(slot, tSec) {
-    if (!slot.visible || !sharedRenderer || !slot.ctx2d || isEco()) return;
+    if (!slot.visible || !slot.loaded || !sharedRenderer || !slot.ctx2d || isEco()) return;
     var parent = slot.canvas.parentElement;
     if (!parent) return;
     var cw = parent.clientWidth || 320;
-    var ch = parent.clientHeight || 220;
+    var ch = parent.clientHeight || 200;
     if (cw < 20 || ch < 20) return;
 
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var dprCap = isMobile() ? 1.25 : 1.75;
+    var dpr = Math.min(window.devicePixelRatio || 1, dprCap);
     var tw = Math.min(960, Math.round(cw * dpr));
     var th = Math.min(540, Math.round(ch * dpr));
     if (slot.canvas.width !== tw || slot.canvas.height !== th) {
@@ -1011,8 +558,8 @@
     }
 
     var tUse = isReduced() ? 0 : tSec;
-    var autoYaw = (slot.dragging || isReduced()) ? 0 : Math.sin(tUse * 0.32 + slot.seed) * 0.12 + (scrollNorm - 0.5) * 0.14;
-    var yaw = slot.cam.yaw + autoYaw;
+    var autoYaw = (slot.dragging || isReduced()) ? 0 : Math.sin(tUse * 0.3 + slot.seed) * 0.1;
+    var yaw = slot.cam.yaw + autoYaw + (slot.scrollYawOffset || 0);
     var pitch = Math.max(0.08, Math.min(1.25, slot.cam.pitch));
     var d = slot.cam.dist;
 
@@ -1025,26 +572,33 @@
     slot.camera.lookAt(slot.cam.tx, slot.cam.ty, slot.cam.tz);
     slot.camera.updateProjectionMatrix();
 
-    slot.built.update(tUse, slot.state, slot.explode, globalPointerX, globalPointerY);
+    updateSlotAnimation(slot, tUse);
 
     sharedRenderer.setSize(tw, th, false);
-    sharedRenderer.render(slot.built.scene, slot.camera);
+    sharedRenderer.render(slot.base.scene, slot.camera);
 
     slot.ctx2d.clearRect(0, 0, tw, th);
     slot.ctx2d.drawImage(sharedRenderer.domElement, 0, 0, tw, th);
 
-    var lbs = slot.built.labels ? slot.built.labels(slot.state, lang() === "id") : [];
-    drawCallouts(slot.ctx2d, tw, th, slot.camera, lbs);
+    drawCallouts(slot.ctx2d, tw, th, slot.camera, getCallouts(slot));
     renderedFrames += 1;
   }
 
+  /* Adaptive FPS Loop: 60fps while interacting/demoing, ~26fps idle, 0fps offscreen/hidden */
   function loop(nowMs) {
     rafId = null;
-    if (document.hidden || isEco()) return;
+    if (document.hidden || isEco() || !sharedRenderer) return;
+    var highRate = (nowMs - lastInteractMs) < 1600 || slots.some(function (s) { return s.visible && (s.dragging || s.demoPlaying); });
+    if (!highRate && (nowMs - lastIdleDrawMs) < 38) {
+      rafId = window.requestAnimationFrame(loop);
+      return;
+    }
+    lastIdleDrawMs = nowMs;
+
     var tSec = (nowMs || 0) / 1000;
     var anyVis = false;
     for (var i = 0; i < slots.length; i += 1) {
-      if (slots[i].visible) {
+      if (slots[i].visible && slots[i].loaded) {
         anyVis = true;
         renderSlot(slots[i], tSec);
       }
@@ -1052,47 +606,170 @@
     if (anyVis && !isReduced()) rafId = window.requestAnimationFrame(loop);
   }
 
-  function kick() {
-    if (document.hidden || isEco() || !sharedRenderer) return;
+  function kickLoop() {
+    if (document.hidden || isEco()) return;
     if (!rafId) rafId = window.requestAnimationFrame(loop);
   }
 
-  function mountPbrCanvases() {
-    if (!initSharedThree()) return;
-    var THREE = window.OBP_THREE.THREE;
+  /* GSAP Non-Pinning ScrollTrigger Choreography (Desktop >= 1024px, Yields Immediately on User Interaction) */
+  function bindGsapForSlot(slot) {
+    if (slot.gsapBound || slot.isMini || isMobile() || isEco() || isReduced() || isHrFastMode()) return;
+    ensureGsapLoaded().then(function (ok) {
+      if (!ok || !window.OBP_GSAP || slot.gsapBound) return;
+      slot.gsapBound = true;
+      var gsap = window.OBP_GSAP.gsap;
+      var ScrollTrigger = window.OBP_GSAP.ScrollTrigger;
+      var mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", function () {
+        var triggerEl = slot.canvas.closest(".studio-3d-card, .java-career-stage") || slot.canvas;
+        var st = ScrollTrigger.create({
+          trigger: triggerEl,
+          start: "top 85%",
+          end: "bottom 15%",
+          scrub: 0.6,
+          pin: false,
+          onUpdate: function (self) {
+            if (slot.userOverride || slot.demoPlaying || isEco() || isHrFastMode()) return;
+            markInteraction();
+            slot.scrollYawOffset = (self.progress - 0.5) * 0.28;
+            kickLoop();
+          },
+        });
+        return function () { st.kill(); };
+      });
+    });
+  }
+
+  function refreshScrollTriggersDebounced() {
+    if (!window.OBP_GSAP || !window.OBP_GSAP.ScrollTrigger) return;
+    if (stRefreshTimer) window.clearTimeout(stRefreshTimer);
+    stRefreshTimer = window.setTimeout(function () {
+      try { window.OBP_GSAP.ScrollTrigger.refresh(); } catch (_e) {}
+    }, 180);
+  }
+
+  /* 1-Click Sequential "Demo Otomasi Berantai" (Play / Pause / Reset) */
+  function applyDemoStep(slot, step) {
+    if (!step) return;
+    if (step.mode) slot.state.mode = step.mode;
+    if (step.hour != null) {
+      slot.state.hour = step.hour;
+      var hl = document.getElementById("kkn-solar-hour-val");
+      var hi = document.getElementById("kkn-solar-hour-range");
+      if (hl) hl.textContent = String(step.hour).padStart(2, "0") + ":00 WIB";
+      if (hi) hi.value = String(step.hour);
+    }
+    if (step.exp != null) {
+      slot.targetExplode = step.exp;
+      var er = document.getElementById(slot.id + "-exp");
+      var ev = document.getElementById(slot.id + "-exp-val");
+      if (er) er.value = String(Math.round(step.exp * 100));
+      if (ev) ev.textContent = Math.round(step.exp * 100) + "%";
+    }
+    if (step.pin && JAVA_PINS[step.pin]) {
+      var p = JAVA_PINS[step.pin];
+      slot.state.activePin = step.pin;
+      slot.targetCam = { yaw: p.cam.yaw, pitch: p.cam.pitch, dist: p.cam.dist, tx: p.cam.tx, ty: p.cam.ty, tz: p.cam.tz };
+    }
+    var badge = document.getElementById(slot.id + "-demo-badge");
+    if (badge) badge.textContent = lang() === "id" ? step.id : step.en;
+    markInteraction();
+    kickLoop();
+  }
+
+  function stopSlotDemo(slot, resetUi) {
+    slot.demoPlaying = false;
+    if (slot.demoTimer) {
+      window.clearInterval(slot.demoTimer);
+      slot.demoTimer = null;
+    }
+    var btn = document.querySelector('[data-pbr-demo="' + slot.id + '"]');
+    if (btn) {
+      btn.setAttribute("aria-pressed", "false");
+      btn.classList.remove("is-active");
+      btn.textContent = lang() === "id" ? "Demo Otomasi" : "Auto Demo";
+    }
+    if (resetUi) {
+      var badge = document.getElementById(slot.id + "-demo-badge");
+      if (badge) badge.textContent = lang() === "id" ? "Siap (Interaktif)" : "Ready (Interactive)";
+    }
+  }
+
+  function toggleSlotDemo(slot) {
+    if (slot.demoPlaying) {
+      stopSlotDemo(slot, false);
+      return;
+    }
+    var seq = DEMO_SCRIPTS[slot.kind];
+    if (!seq || !seq.length) return;
+    slot.userOverride = false;
+    slot.demoPlaying = true;
+    slot.demoStepIdx = 0;
+    var card = slot.canvas.closest(".studio-3d-card");
+    if (card) {
+      var media = card.querySelector(".studio-3d-media");
+      if (media) media.classList.remove("is-photo-mode");
+    }
+    var btn = document.querySelector('[data-pbr-demo="' + slot.id + '"]');
+    if (btn) {
+      btn.setAttribute("aria-pressed", "true");
+      btn.classList.add("is-active");
+      btn.textContent = lang() === "id" ? "Jeda Demo" : "Pause Demo";
+    }
+    loadSlotModel(slot);
+    applyDemoStep(slot, seq[0]);
+    slot.demoTimer = window.setInterval(function () {
+      if (!slot.demoPlaying || document.hidden || isEco()) return;
+      slot.demoStepIdx = (slot.demoStepIdx + 1) % seq.length;
+      applyDemoStep(slot, seq[slot.demoStepIdx]);
+    }, 2400);
+  }
+
+  function boot() {
     var nodes = document.querySelectorAll("canvas[data-pbr-scene]");
     nodes.forEach(function (canvas, idx) {
       if (canvas.dataset.pbrBound) return;
       canvas.dataset.pbrBound = "1";
       var kind = canvas.getAttribute("data-pbr-scene");
-      var param = canvas.getAttribute("data-pbr-param") || "";
-      var fn = BUILDERS[kind];
-      if (!fn) return;
-      var built = fn(param);
-      var dc = built.defaultCam || { yaw: -0.45, pitch: 0.38, dist: 5.4, ty: 0 };
+      var dc = DEFAULT_CAMS[kind] || DEFAULT_CAMS["pbr-motor-inka"];
       var slot = {
         id: canvas.id || ("pbr-" + idx),
         canvas: canvas,
         ctx2d: canvas.getContext("2d"),
         kind: kind,
-        built: built,
-        camera: new THREE.PerspectiveCamera(40, 1.5, 0.1, 60),
-        cam: { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx || 0, ty: dc.ty || 0, tz: dc.tz || 0 },
-        targetCam: { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx || 0, ty: dc.ty || 0, tz: dc.tz || 0 },
+        param: canvas.getAttribute("data-pbr-param") || "",
+        base: null,
+        modelRoot: null,
+        nodes: {},
+        camera: null,
+        cam: { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz },
+        targetCam: { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz },
         state: { mode: canvas.getAttribute("data-pbr-mode") || "normal", activePin: "inka" },
         explode: 0,
         targetExplode: 0,
+        scrollYawOffset: 0,
+        userOverride: false,
+        demoPlaying: false,
+        demoTimer: null,
+        demoStepIdx: 0,
         dragging: false,
         lastX: 0,
         lastY: 0,
-        seed: idx * 0.9,
-        visible: true,
+        seed: idx * 0.85,
+        visible: false,
+        loading: false,
+        loaded: false,
+        gsapBound: false,
+        isMini: kind === "pbr-app-preview",
       };
 
       canvas.addEventListener("pointerdown", function (ev) {
         slot.dragging = true;
+        slot.userOverride = true;
+        if (slot.demoPlaying) stopSlotDemo(slot, false);
         slot.lastX = ev.clientX;
         slot.lastY = ev.clientY;
+        markInteraction();
       });
       window.addEventListener("pointermove", function (ev) {
         if (!slot.dragging) return;
@@ -1102,6 +779,7 @@
         slot.targetCam.pitch = slot.cam.pitch;
         slot.lastX = ev.clientX;
         slot.lastY = ev.clientY;
+        markInteraction();
         renderSlot(slot, performance.now() / 1000);
       });
       window.addEventListener("pointerup", function () { slot.dragging = false; });
@@ -1110,21 +788,29 @@
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (ent) {
             slot.visible = ent.isIntersecting;
-            if (slot.visible) kick();
+            if (slot.visible) {
+              if (!slot.loaded && !slot.loading) loadSlotModel(slot);
+              kickLoop();
+            }
           });
-        }, { rootMargin: "160px 0px" });
+        }, { rootMargin: "240px 0px" });
         io.observe(canvas);
+      } else {
+        slot.visible = true;
+        loadSlotModel(slot);
       }
       slots.push(slot);
     });
 
-    // Bind PBR mode buttons, 0-100% Explode sliders, KKN 24h hour slider, Java Map pins & photo toggles
+    // Bind PBR mode buttons, 0-100% Explode sliders, KKN 24h slider, Demo Otomasi, Photo toggle & Java pins
     document.querySelectorAll("[data-pbr-target][data-pbr-set-mode]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var tid = btn.getAttribute("data-pbr-target");
         var md = btn.getAttribute("data-pbr-set-mode");
         slots.forEach(function (s) {
           if (s.id === tid) {
+            s.userOverride = true;
+            if (s.demoPlaying) stopSlotDemo(s, true);
             s.state.mode = md;
             if (md === "day") s.state.hour = 12;
             if (md === "night") s.state.hour = 21;
@@ -1133,6 +819,8 @@
               var media = card.querySelector(".studio-3d-media");
               if (media) media.classList.remove("is-photo-mode");
             }
+            loadSlotModel(s);
+            markInteraction();
             renderSlot(s, performance.now() / 1000);
           }
         });
@@ -1141,7 +829,7 @@
             sib.classList.toggle("is-active", sib === btn);
           });
         }
-        kick();
+        kickLoop();
       });
     });
 
@@ -1153,11 +841,33 @@
         if (out) out.textContent = Math.round(val * 100) + "%";
         slots.forEach(function (s) {
           if (s.id === tid) {
+            s.userOverride = true;
+            if (s.demoPlaying) stopSlotDemo(s, false);
             s.targetExplode = val;
+            markInteraction();
             renderSlot(s, performance.now() / 1000);
           }
         });
-        kick();
+        kickLoop();
+      });
+    });
+
+    document.querySelectorAll("[data-pbr-demo]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-pbr-demo");
+        slots.forEach(function (s) { if (s.id === tid) toggleSlotDemo(s); });
+      });
+    });
+
+    document.querySelectorAll("[data-sc-photo]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = btn.closest(".studio-3d-card");
+        if (!card) return;
+        var media = card.querySelector(".studio-3d-media");
+        if (!media) return;
+        var showPhoto = !media.classList.contains("is-photo-mode");
+        media.classList.toggle("is-photo-mode", showPhoto);
+        btn.classList.toggle("is-active", showPhoto);
       });
     });
 
@@ -1169,22 +879,28 @@
         if (lbl) lbl.textContent = String(h).padStart(2, "0") + ":00 WIB";
         slots.forEach(function (s) {
           if (s.id === "showcase-3d-kkn") {
+            s.userOverride = true;
+            if (s.demoPlaying) stopSlotDemo(s, false);
             s.state.hour = h;
+            markInteraction();
             renderSlot(s, performance.now() / 1000);
           }
         });
-        kick();
+        kickLoop();
       });
     }
 
     document.querySelectorAll("[data-java-pin]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-java-pin");
-        var found = JAVA_PINS.find(function (p) { return p.key === key; });
+        var p = JAVA_PINS[key];
         slots.forEach(function (s) {
-          if (s.id === "java-career-3d-canvas" && found) {
+          if (s.id === "java-career-3d-canvas" && p) {
+            s.userOverride = true;
+            if (s.demoPlaying) stopSlotDemo(s, false);
             s.state.activePin = key;
-            s.targetCam = { yaw: found.cam.yaw, pitch: found.cam.pitch, dist: found.cam.dist, tx: found.cam.tx, ty: found.cam.ty, tz: found.cam.tz };
+            s.targetCam = { yaw: p.cam.yaw, pitch: p.cam.pitch, dist: p.cam.dist, tx: p.cam.tx, ty: p.cam.ty, tz: p.cam.tz };
+            markInteraction();
             renderSlot(s, performance.now() / 1000);
           }
         });
@@ -1204,38 +920,53 @@
           };
           infoEl.textContent = desc[key] || desc.inka;
         }
-        kick();
+        kickLoop();
       });
+    });
+
+    // Debounced ScrollTrigger refresh on native <details> toggle
+    document.querySelectorAll("details").forEach(function (dt) {
+      dt.addEventListener("toggle", refreshScrollTriggersDebounced);
     });
 
     window.addEventListener("pointermove", function (ev) {
       globalPointerX = (ev.clientX / Math.max(1, window.innerWidth || 1)) - 0.5;
       globalPointerY = (ev.clientY / Math.max(1, window.innerHeight || 1)) - 0.5;
     }, { passive: true });
-    window.addEventListener("scroll", function () {
-      var dh = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      scrollNorm = Math.max(0, Math.min(1, (window.scrollY || 0) / dh));
-    }, { passive: true });
-    window.addEventListener("obp:langchange", function () { slots.forEach(function (s) { renderSlot(s, performance.now() / 1000); }); var act = document.querySelector("[data-java-pin].is-active"); if (act) act.click(); });
-    document.addEventListener("visibilitychange", kick);
+    window.addEventListener("obp:langchange", function () {
+      slots.forEach(function (s) {
+        if (s.loaded) renderSlot(s, performance.now() / 1000);
+        if (!s.demoPlaying) stopSlotDemo(s, true);
+      });
+      var act = document.querySelector("[data-java-pin].is-active");
+      if (act) act.click();
+    });
+    window.addEventListener("obp:viewmode", refreshScrollTriggersDebounced);
+    document.addEventListener("visibilitychange", kickLoop);
     var modeBtn = document.getElementById("engine3d-mode-btn");
-    if (modeBtn) modeBtn.addEventListener("click", function () { window.setTimeout(kick, 40); });
-
-    kick();
+    if (modeBtn) modeBtn.addEventListener("click", function () {
+      window.setTimeout(function () {
+        if (!isEco()) slots.forEach(function (s) { if (s.visible && !s.loaded) loadSlotModel(s); });
+        kickLoop();
+      }, 40);
+    });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mountPbrCanvases);
+    document.addEventListener("DOMContentLoaded", boot);
   } else {
-    mountPbrCanvases();
+    boot();
   }
 
   window.OBP3D_PBR = {
+    refreshScrollTriggers: refreshScrollTriggersDebounced,
     getStats: function () {
       return {
         threeLoaded: Boolean(window.OBP_THREE && window.OBP_THREE.THREE),
+        gsapLoaded: Boolean(window.OBP_GSAP && window.OBP_GSAP.gsap),
         rendererReady: Boolean(sharedRenderer),
         slotCount: slots.length,
+        loadedSlots: slots.filter(function (s) { return s.loaded; }).length,
         renderedFrames: renderedFrames,
         glErrors: glErrorCount,
       };

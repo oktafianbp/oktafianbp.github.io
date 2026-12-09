@@ -162,18 +162,33 @@
         })
         .catch(function () {
           if (timer) window.clearTimeout(timer);
-          edgeLabel.textContent = "ORIGIN: CF PAGES · STATIC";
+          edgeLabel.textContent = "REV 18.0 · CF PAGES";
         });
     } else if (host === "oktafianbp.github.io") {
-      edgeLabel.textContent = "ORIGIN: GITHUB PAGES · STATIC";
+      edgeLabel.textContent = "REV 18.0 · GITHUB PAGES";
     } else {
-      edgeLabel.textContent = "ORIGIN: LOCAL PREVIEW · v12.0";
+      edgeLabel.textContent = "REV 18.0 · LOCAL PREVIEW";
     }
   }
 
-  // Dual-Mode Visitor Switch (Overview | Recruiter 10s | Engineer Spec + ?mode=hr).
+  // Dual-Mode Visitor Switch (Overview | Recruiter 10s | Engineer Spec + ?mode=hr) + 2-Layer Monograph Details Sync.
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-visitor-mode]"));
   var hrSummaryBand = byId("recruiter-brief-strip");
+  var detailsToggleBtn = byId("toggle-all-details-btn");
+  var detailsExpanded = false;
+
+  function setMonographDetails(openState) {
+    detailsExpanded = Boolean(openState);
+    var list = document.querySelectorAll("details[data-monograph-detail]");
+    list.forEach(function (dt) { dt.open = detailsExpanded; });
+    if (detailsToggleBtn) {
+      detailsToggleBtn.setAttribute("aria-pressed", detailsExpanded ? "true" : "false");
+      var isId = (document.documentElement.lang || "en") === "id";
+      detailsToggleBtn.textContent = detailsExpanded
+        ? (isId ? "Tutup Semua Detail" : "Collapse All Details")
+        : (isId ? "Buka Semua Detail" : "Expand All Details");
+    }
+  }
 
   function applyVisitorMode(mode, announceChange) {
     var valid = (mode === "hr" || mode === "eng") ? mode : "overview";
@@ -182,9 +197,11 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-visitor-mode") === valid ? "true" : "false");
     });
     if (hrSummaryBand) hrSummaryBand.hidden = (valid !== "hr");
+    setMonographDetails(valid === "eng");
+    window.dispatchEvent(new CustomEvent("obp:viewmode", { detail: { mode: valid } }));
     logTrace("VIEW_MODE", "mode=" + valid);
     if (announceChange) {
-      var labels = { overview: "Balanced overview mode.", hr: "Recruiter 10-second executive brief active.", eng: "Principal engineer specification mode active." };
+      var labels = { overview: "Balanced overview mode.", hr: "Recruiter 10-second executive brief active.", eng: "Principal engineer specification mode active (all technical details expanded)." };
       toast(labels[valid]);
     }
   }
@@ -193,11 +210,59 @@
       applyVisitorMode(b.getAttribute("data-visitor-mode") || "overview", true);
     });
   });
+  if (detailsToggleBtn) {
+    detailsToggleBtn.addEventListener("click", function () {
+      setMonographDetails(!detailsExpanded);
+      window.dispatchEvent(new CustomEvent("obp:viewmode", { detail: { expanded: detailsExpanded } }));
+    });
+  }
+  window.addEventListener("obp:langchange", function () {
+    if (detailsToggleBtn) {
+      var isId = (document.documentElement.lang || "en") === "id";
+      detailsToggleBtn.textContent = detailsExpanded
+        ? (isId ? "Tutup Semua Detail" : "Collapse All Details")
+        : (isId ? "Buka Semua Detail" : "Expand All Details");
+    }
+  });
+  var prePrintDetailState = [];
+  window.addEventListener("beforeprint", function () {
+    prePrintDetailState = Array.prototype.slice.call(document.querySelectorAll("details")).map(function (dt) {
+      var wasOpen = dt.open;
+      dt.open = true;
+      return { el: dt, open: wasOpen };
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    prePrintDetailState.forEach(function (item) { item.el.open = item.open; });
+    prePrintDetailState = [];
+  });
   try {
     var qMode = (new URLSearchParams(window.location.search).get("mode") || "").toLowerCase();
     if (qMode === "hr") applyVisitorMode("hr", false);
     else if (qMode === "eng" || qMode === "engineer") applyVisitorMode("eng", false);
   } catch (_e) {}
+
+  // Compact HR 11-Project Quick-Scan Table Live Search Filter (Zero External Libraries).
+  var hrSearch = byId("hr-proj-search");
+  var hrCount = byId("hr-proj-count");
+  var hrRows = Array.prototype.slice.call(document.querySelectorAll("#hr-proj-tbody tr"));
+  if (hrSearch && hrRows.length) {
+    hrSearch.addEventListener("input", function () {
+      var q = hrSearch.value.trim().toLowerCase();
+      var shown = 0;
+      hrRows.forEach(function (tr) {
+        var hit = !q || (tr.textContent || "").toLowerCase().indexOf(q) !== -1;
+        tr.hidden = !hit;
+        if (hit) shown += 1;
+      });
+      if (hrCount) {
+        var isId = (document.documentElement.lang || "en") === "id";
+        hrCount.textContent = isId
+          ? (shown + " / " + hrRows.length + " proyek cocok")
+          : (shown + " / " + hrRows.length + " projects shown");
+      }
+    });
+  }
 
   // Hero Live OT-IT Sequence Bus (anime.js v4 lazy packet choreography + E-STOP).
   var busSvg = byId("hero-bus-svg");

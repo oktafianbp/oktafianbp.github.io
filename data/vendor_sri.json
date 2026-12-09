@@ -12,5 +12,6 @@
   "rough-notation.iife.js": "sha384-IW2mAEaBUcGJfuKi7uhlzpZGhnDDnjI9NLtADxl9xKV6VJPzuuIqhIKyLwiAuRmu",
   "uPlot.iife.min.js": "sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c",
   "uPlot.min.css": "sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE",
-  "scripts/vendor/three-pbr-bundle.min.js": "sha384-Vz/828dojNtPNoD0m00KYaSihLbPQVI5uf/xgGx0TEPgG/ukxKID9YRPJZnqsBD+"
+  "scripts/vendor/three-pbr-bundle.min.js": "sha384-Vz/828dojNtPNoD0m00KYaSihLbPQVI5uf/xgGx0TEPgG/ukxKID9YRPJZnqsBD+",
+  "scripts/vendor/gsap-bundle.min.js": "sha384-bqffruc5lJLOJB2UN5L0ztaWxTqs4bw5u/3cDc2TcB2FEIWfOtBQFmQJRixAluS3"
 }

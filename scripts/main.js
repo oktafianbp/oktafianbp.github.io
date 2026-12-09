@@ -144,7 +144,7 @@
     });
     if (workEmpty) workEmpty.hidden = shown > 0;
     if (filterMeta) {
-      filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " flagship systems. Click any title for constraints, ADRs, and field evidence.";
+      filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " flagship case studies (paired with 6 live Blender CAD 3D systems above). Click any title for constraints, ADRs, and field evidence.";
     }
   }
   filterBtns.forEach(function (btn) {
@@ -694,7 +694,7 @@
       tdSt.className = "mono";
       tdSt.textContent = concl === "success" ? "PASS" : concl.toUpperCase();
       var tdPush = document.createElement("td");
-      tdPush.className = "mono";
+      tdPush.className = "mono num-col";
       tdPush.textContent = (repo.pushed_at || "").slice(0, 10) || "Verified";
       tr.appendChild(tdName);
       tr.appendChild(tdLang);
