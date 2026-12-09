@@ -321,10 +321,11 @@ def main() -> int:
                 if "Systems Engineer" not in h1t and "Oktafian" not in h1t:
                     failures.append(f"Offline SW reload failed: {h1t}")
 
-            # 23. Zero broken images on index
-            page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
-            page.wait_for_timeout(300)
-            broken_idx = page.evaluate("() => Array.from(document.images).filter(i => !i.closest('[hidden]') && (!i.complete || i.naturalWidth === 0)).map(i => i.src)")
+            # 23. Zero broken images on index (online check after SW offline reload)
+            page.goto(base_url + "/index.html", wait_until="networkidle")
+            page.evaluate("() => { document.querySelectorAll('img[loading=\"lazy\"]').forEach(i => { i.loading = 'eager'; }); window.scrollTo(0, document.body.scrollHeight); }")
+            page.wait_for_timeout(450)
+            broken_idx = page.evaluate("() => Array.from(document.images).filter(i => !i.closest('[hidden]') && getComputedStyle(i).display !== 'none' && getComputedStyle(i).visibility !== 'hidden' && (!i.complete || i.naturalWidth === 0)).map(i => i.src)")
             if broken_idx:
                 failures.append(f"Broken images on index: {broken_idx}")
 
