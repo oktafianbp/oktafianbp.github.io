@@ -41,6 +41,8 @@ DESKTOP_COLLISION_VIEWPORTS = [
 
 class ThreadingHTTPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     daemon_threads = True
+    allow_reuse_address = True
+    request_queue_size = 64
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -442,6 +444,8 @@ def main() -> int:
                 failures.append(f"Broken images on index: {broken_idx}")
 
             # 23b. REV 18.2 Feature & Control Gates on index.html
+            page.wait_for_timeout(300)
+            page.wait_for_load_state("networkidle")
             page.goto(base_url + "/index.html", wait_until="networkidle")
             if not page.evaluate("() => document.getElementById('personalize-popover')?.hidden === true"):
                 failures.append("#personalize-popover must be hidden by default.")
@@ -531,6 +535,8 @@ def main() -> int:
             ctx_adm.close()
 
             # 24. Case Study subpage (/projects/motor-scada/) + Panzoom + axe + mobile
+            page.wait_for_timeout(300)
+            page.wait_for_load_state("networkidle")
             page.goto(base_url + "/projects/motor-scada/index.html", wait_until="networkidle")
             for w, h in [(1440, 900), (768, 1024), (375, 812), (320, 568)]:
                 page.set_viewport_size({"width": w, "height": h})
