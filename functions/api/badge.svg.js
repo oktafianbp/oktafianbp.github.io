@@ -49,7 +49,7 @@ export async function onRequestGet(context) {
     accent = "#1D4ED8";
   } else if (metric === "edge") {
     label = "Edge APIs";
-    value = "13 Live · v13.0";
+    value = "13 Live · REV 18.2";
     accent = "#0B5D4E";
   } else if (metric === "apps") {
     label = "Industrial OS";

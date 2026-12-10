@@ -37,14 +37,14 @@
   <script src="../scripts/theme-boot.js?v=13.0.0"></script>
   <link rel="stylesheet" href="../styles/tokens.css?v=13.0.0">
   
-  <link rel="stylesheet" href="../styles/monograph.css?v=18.1.0">
-  <link rel="stylesheet" href="../styles/v9_atelier.css?v=18.1.0">
-  <link rel="stylesheet" href="../styles/v13_apps.css?v=18.1.0">
+  <link rel="stylesheet" href="../styles/monograph.css?v=18.2.0">
+  <link rel="stylesheet" href="../styles/v9_atelier.css?v=18.2.0">
+  <link rel="stylesheet" href="../styles/v13_apps.css?v=18.2.0">
   <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=14.0.0">
-  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=18.1.0">
-  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=18.1.0">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=18.2.0">
+  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=18.2.0">
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "2.5D Isometric Vector Digital Twins | Oktafian Bayu Prakosa, S.T.", "description": "Multi-scene vector twins for PT PLN 20 kV PDKB, JUPAMU 600 Wp Solar PV, and UII Thesis Gaussian Naive Bayes classifier.", "url": "https://oktafianbp.github.io/twin/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "2.5D Isometric Vector Digital Twins", "item": "https://oktafianbp.github.io/twin/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "2.5D Isometric Vector Digital Twins | Oktafian Bayu Prakosa, S.T.", "description": "Multi-scene vector twins for PT PLN 20 kV PDKB, JUPAMU 600 Wp Solar PV, and UII Thesis Gaussian Naive Bayes classifier.", "url": "https://oktafianbp.github.io/twin/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "2.5D Isometric Vector Digital Twins", "item": "https://oktafianbp.github.io/twin/"}]}]}</script>
 
 </head>
 <body data-root="../">
@@ -59,18 +59,35 @@
   <div class="status-telemetry-bar" role="region" aria-label="Live availability and edge origin telemetry">
     <div class="status-telemetry-inner">
       <div class="status-telemetry-left">
-        <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
-        <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 18.1 · BLENDER CAD PBR OS</span>
+        <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span><span data-i18n="top.avail">AVAILABLE · GLOBAL READY</span></span>
+        <span aria-hidden="true">·</span>
+        <span id="status-wib-clock">--:-- WIB</span>
+        <span aria-hidden="true">·</span>
+        <span id="status-edge-origin">REV 18.2 · OKTAFIAN OS</span>
       </div>
       <div class="status-telemetry-right">
-        <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
-        <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
-        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
-        <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" title="Open Live HR Interview Scorecard">SCORECARD</button>
-        <button type="button" class="status-mini-btn" id="grid-toggle-btn" aria-pressed="false" title="Toggle CAD 12-column blueprint grid (key G)">GRID [G]</button>
-        <button type="button" class="status-mini-btn" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" title="Toggle read-only SCADA event trace (key S)">TRACE [S]</button>
-      <a class="status-mini-btn" href="../resume.json">resume.json</a>
+        <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" data-i18n="top.engine3d" title="Cycle 3D detail: Full / Eco / Off" aria-label="3D: FULL - Cycle 3D detail (Full / Eco)">3D: FULL</button>
+        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Verify 7 external cryptographic and academic proof anchors">7 Proofs</button>
+        <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" data-i18n="top.scorecard" title="Open Live HR Interview Scorecard">HR Score</button>
+        <div class="tools-popover-wrap">
+          <button id="tools-popover-btn" type="button" class="status-mini-btn status-chip-btn" aria-expanded="false" aria-controls="tools-popover"><span data-i18n="top.tools">Tools</span> <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div id="tools-popover" class="tools-popover" role="region" aria-label="Workspace Tools and Telemetry" hidden>
+            <div class="tools-pop-list">
+              <button type="button" class="tools-pop-item" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" data-i18n="tools.deck">Interview Deck [P]</button>
+              <button type="button" class="tools-pop-item" id="grid-toggle-btn" aria-pressed="false" data-i18n="tools.grid">Design Grid [G]</button>
+              <button type="button" class="tools-pop-item" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" data-i18n="tools.blueprint">Blueprint Mode [S]</button>
+              <a class="tools-pop-item" href="../resume.json" target="_blank" rel="noopener noreferrer">resume.json</a>
+              <a class="tools-pop-item" href="../llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+            </div>
+            <div id="tools-telemetry" class="tools-telemetry">
+              <div class="tel-row"><span data-i18n="tel.origin">Origin</span><code id="tel-origin">--</code></div>
+              <div class="tel-row"><span data-i18n="tel.health">/api/health</span><code id="tel-health" data-i18n="tel.pending">Checking...</code></div>
+              <div class="tel-row"><span data-i18n="tel.webgl">WebGL Slots</span><code id="tel-webgl">0/4</code></div>
+              <div class="tel-row"><span data-i18n="tel.assets">3D Assets</span><code id="tel-glb">7 GLB · 515.4 KB</code></div>
+              <div class="tel-row"><span data-i18n="tel.sw">SW Cache</span><code id="tel-sw">obp-workspace-v18-2-0</code></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -109,7 +126,7 @@
         <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog" data-i18n="nav.contact">Hire / Contact</button>
         <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <span id="mobile-nav-label">Menu</span>
+          <span id="mobile-nav-label" data-i18n="nav.menu">Menu</span>
         </button>
       </div>
     </div>
@@ -145,31 +162,33 @@
     
 <article class="case-article" aria-label="2.5D Isometric Engineering Digital Twins">
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <a href="../index.html">Industrial OS</a>
+    <a href="../index.html" data-i18n="app.bc_home">Industrial OS</a>
     <span aria-hidden="true">/</span>
-    <span>2.5D Digital Twins</span>
+    <span data-i18n="twin.bc">2.5D Digital Twins</span>
   </nav>
 
   <section class="app-hero-strip" aria-label="Digital Twin Header">
     <div class="app-hero-id">
       <img src="../assets/favicon.svg" width="28" height="28" fetchpriority="high" alt="Oktafian Industrial OS Mark">
       <div>
-        <h1>2.5D Isometric Engineering Digital Twin</h1>
-        <p class="app-hero-sub">Crisp Vector Multi-Scene Sandbox (&lt; 45 KB, Zero WebGL Bloat) · PT PLN 20 kV PDKB · JUPAMU 600 Wp Solar · UII TinyML Node</p>
+        <h1 data-i18n="twin.h1">2.5D Isometric Engineering Digital Twin</h1>
+        <p class="app-hero-sub" data-i18n="twin.sub">Crisp Vector Multi-Scene Sandbox (&lt; 45 KB, Zero WebGL Bloat) · PT PLN 20 kV PDKB · JUPAMU 600 Wp Solar · UII TinyML Node</p>
       </div>
     </div>
     <div class="app-hero-tools">
       <span class="app-tag-sim">[SIMULATED DIGITAL TWIN]</span>
-      <button type="button" class="app-btn-dark" id="twin-flow-btn" aria-pressed="false">Pause Flow</button>
+      <button type="button" class="app-btn-dark" id="twin-flow-btn" aria-pressed="false" data-i18n="twin.btn_flow">Pause Flow</button>
       <button type="button" class="app-btn-dark" id="twin-view-3d-mockup" aria-pressed="false" data-i18n="twin.diorama_btn">KKN Site Map Preview</button>
     </div>
   </section>
 
   <section class="app-canvas" style="margin-bottom:16px;" aria-label="Scene Switcher and Isometric Viewport">
-    <div class="chaos-toolbar" role="tablist" aria-label="Select digital twin scene" style="margin-top:0;margin-bottom:12px;">
-      <button type="button" role="tab" class="app-btn-dark is-active" data-twin-scene="pdkb" aria-selected="true">Scene A: PT PLN 20 kV PDKB Corridor</button>
-      <button type="button" role="tab" class="app-btn-dark" data-twin-scene="solar" aria-selected="false">Scene B: JUPAMU 600 Wp Solar PV Streetlight</button>
-      <button type="button" role="tab" class="app-btn-dark" data-twin-scene="paddy" aria-selected="false">Scene C: UII 4G LTE TinyML Paddy Pole</button>
+    <div class="chaos-toolbar" style="margin-top:0;margin-bottom:12px;">
+      <div class="twin-tablist" role="tablist" aria-label="Select digital twin scene">
+        <button type="button" role="tab" class="app-btn-dark is-active" data-twin-scene="pdkb" aria-selected="true" data-i18n="twin.scene_a">Scene A: PT PLN 20 kV PDKB Corridor</button>
+        <button type="button" role="tab" class="app-btn-dark" data-twin-scene="solar" aria-selected="false" data-i18n="twin.scene_b">Scene B: JUPAMU 600 Wp Solar PV Streetlight</button>
+        <button type="button" role="tab" class="app-btn-dark" data-twin-scene="paddy" aria-selected="false" data-i18n="twin.scene_c">Scene C: UII 4G LTE TinyML Paddy Pole</button>
+      </div>
       <label class="mono" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;color:#F3F5F7;">
         <span>3D Tilt: <strong id="twin-3d-tilt-lbl">12 deg</strong></span>
         <input id="twin-3d-tilt" type="range" min="0" max="26" value="12" style="width:96px;accent-color:#5EEAD4;">
@@ -183,7 +202,7 @@
       </div>
       <div class="project-3d-plate-bar">
         <span><span class="studio-3d-concept-tag">[KKN UII · FIELD MAP]</span> RTH Cingkrang, Desa Tepus: 6 x 100 Wp LiFePO4 solar poles (stage, garden, parking zones)</span>
-        <button type="button" class="app-btn-dark" data-open-lightbox="kkn">Zoom 3D</button>
+        <button type="button" class="app-btn-dark" data-open-lightbox="kkn" data-i18n="studio.btn_zoom">Zoom 3D</button>
       </div>
     </div>
 
@@ -191,11 +210,11 @@
     <div class="webgl-stage-head">
       <div class="webgl-stage-title-group">
         <span class="webgl-pill">LIVE 3D WEBGL DIGITAL TWIN · SYNCHRONIZED WITH PHYSICS SLIDERS</span>
-        <p class="webgl-stage-sub">Drag to orbit in 3D space. Switches dynamically between 20 kV Grid + 600 Wp Solar PV, 15 kW Induction Motor, and S7-1200 Conveyor.</p>
+        <p class="webgl-stage-sub" data-i18n="twin.3d_sub">Drag to orbit in 3D space. Switches dynamically between 20 kV Grid + 600 Wp Solar PV, 15 kW Induction Motor, and S7-1200 Conveyor.</p>
       </div>
       <div class="webgl-stage-actions">
-        <button type="button" class="webgl-ctrl-btn" data-3d-scan="twin-3d-canvas">Scan Pulse</button>
-        <button type="button" class="webgl-ctrl-btn" data-3d-reset="twin-3d-canvas">Reset 3D</button>
+        <button type="button" class="webgl-ctrl-btn" data-3d-scan="twin-3d-canvas" data-i18n="app.scan_pulse">Scan Pulse</button>
+        <button type="button" class="webgl-ctrl-btn" data-3d-reset="twin-3d-canvas" data-i18n="app.reset_3d">Reset 3D</button>
       </div>
     </div>
     <div class="webgl-stage-viewport">
@@ -308,7 +327,7 @@
           <div class="footer-brand-name">Oktafian Bayu Prakosa, S.T.</div>
           <p class="footer-brand-meta">Madiun &amp; Yogyakarta, Indonesia · <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a></p>
           <span class="footer-avail-pill mono">Open to Global Relocation · Available Immediately</span>
-          <p class="footer-keys-hint mono">Shortcuts: [G] Grid · [S] Trace · [?] Ask · [P] Deck · [Ctrl+K] Jump</p>
+          <p class="footer-keys-hint mono" data-i18n="footer.shortcuts">Shortcuts: [G] Grid · [S] Blueprint · [?] Ask · [P] Slide · [Ctrl+K] Jump</p>
         </div>
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_apps">Interactive Apps</p>
@@ -340,7 +359,7 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 18.1 · Oktafian Blender CAD PBR OS</span>
+        <span>REV 18.2 · Oktafian Blender CAD PBR OS</span>
         <span>5 Live Apps · 7 Blender CAD GLBs · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
@@ -370,14 +389,14 @@
   </nav>
 
   <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-labelledby="cmd-heading">
-    <h2 id="cmd-heading" class="sr-only">Workspace Quick Jump Fuzzy Search</h2>
+    <h2 id="cmd-heading" class="sr-only" data-i18n="cmd.heading">Workspace Quick Jump Fuzzy Search</h2>
     <div class="cmd-head">
       <label for="cmd-input" class="sr-only">Fuzzy search case studies, interactive labs, simulators, and CV tracks</label>
-      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" data-i18n-placeholder="cmd.placeholder" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
       <button type="button" class="hdr-btn" id="cmd-close" aria-label="Esc close quick jump dialog">Esc</button>
     </div>
     <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available quick jump targets"></ul>
-    <p id="cmd-empty" class="cmd-empty" hidden>No matching command found.</p>
+    <p id="cmd-empty" class="cmd-empty" data-i18n="cmd.empty" hidden>No matching command found.</p>
     <div class="cmd-foot">
       <span><kbd>Up</kbd>/<kbd>Down</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
       <span>Powered by Fuse.js (Offline)</span>
@@ -386,16 +405,16 @@
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
-      <button type="button" class="hdr-btn" id="adr-close">Close (Esc)</button>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
   </dialog>
 
   <dialog id="contact-dialog" class="modal-dialog contact-dialog" aria-labelledby="contact-heading">
     <div class="modal-bar">
-      <h2 id="contact-heading">Interview Packet &amp; Multi-Channel Contact</h2>
-      <button type="button" class="hdr-btn" id="contact-close">Close (Esc)</button>
+      <h2 id="contact-heading" data-i18n="contact.heading">Interview Packet &amp; Multi-Channel Contact</h2>
+      <button type="button" class="hdr-btn" id="contact-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <p class="item-org">Zero-friction outreach keeping a permanent copy in your Sent folder. Choose a role track to prefill Gmail, LinkedIn InMail, an RFC 5545 calendar invite, and the matching 2-page ATS PDF.</p>
     <div class="contact-form-grid">
@@ -526,9 +545,9 @@
       </div>
       <div class="deck-controls">
         <span id="deck-counter" class="mono">1 / 6</span>
-        <button type="button" class="hdr-btn" id="deck-prev-btn" aria-label="Previous slide">Prev</button>
-        <button type="button" class="hdr-btn" id="deck-next-btn" aria-label="Next slide">Next</button>
-        <button type="button" class="hdr-btn" id="deck-close-btn">Close (Esc)</button>
+        <button type="button" class="hdr-btn" id="deck-prev-btn" data-i18n="lb.prev" aria-label="Previous slide">Prev</button>
+        <button type="button" class="hdr-btn" id="deck-next-btn" data-i18n="lb.next" aria-label="Next slide">Next</button>
+        <button type="button" class="hdr-btn" id="deck-close-btn" data-i18n="ask.close">Close (Esc)</button>
       </div>
     </div>
     <div id="deck-stage" class="deck-stage" data-spotlight tabindex="0" aria-live="polite"></div>
@@ -541,9 +560,9 @@
         <span class="ask-badge mono">THIRD-PARTY &amp; CRYPTOGRAPHIC AUTHENTICITY LEDGER</span>
         <h2 id="verify-heading" data-i18n="verify.heading">Verify External Evidence Anchors (7 Proofs)</h2>
       </div>
-      <button type="button" class="hdr-btn" id="verify-close-btn">Close (Esc)</button>
+      <button type="button" class="hdr-btn" id="verify-close-btn" data-i18n="ask.close">Close (Esc)</button>
     </div>
-    <p class="item-org">Every headline figure in this dossier links to an independently verifiable publisher DOI, university repository, ETS credential, or live automated CI/SBOM pipeline.</p>
+    <p class="item-org" data-i18n="verify.sub">Every headline figure in this dossier links to an independently verifiable publisher DOI, university repository, ETS credential, or live automated CI/SBOM pipeline.</p>
     <div class="verify-list">
       <div class="verify-row">
         <div><strong>01 · Peer-Reviewed Solar PV Publication (JUPAMU DOI)</strong><span>600 Wp off-grid LiFePO4 street lighting, 87.6% CAPEX cut, Vol. 1 No. 3 May 2026 · DOI: <code>10.66031/jupamu.v1i3.297</code></span></div>
@@ -570,7 +589,7 @@
         <a class="btn btn-outline btn-sm" href="../index.html#telemetry">Inspect CI Table -&gt;</a>
       </div>
       <div class="verify-row">
-        <div><strong>07 · Dual-Origin Edge Telemetry &amp; Machine-Readable Dossier</strong><span>Live GitHub Pages + Cloudflare Pages D1/Turnstile + 11 Edge APIs + OpenAPI 3.1 + A2A Agent Card + JSON Resume v1.0</span></div>
+        <div><strong>07 · Dual-Origin Edge Telemetry &amp; Machine-Readable Dossier</strong><span>Live GitHub Pages + Cloudflare Pages D1/Turnstile + 13 Edge APIs + OpenAPI 3.1 + A2A Agent Card + JSON Resume v1.0</span></div>
         <a class="btn btn-outline btn-sm" href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">Inspect API -&gt;</a>
       </div>
     </div>
@@ -580,10 +599,11 @@
     <div class="modal-bar">
       <div>
         <span class="ask-badge mono">STUDIO 3D CONCEPT MOCKUP // VITORA GALLERY VIEW</span>
-        <h2 id="mockup-lb-title">3D Concept Mockup Plate</h2>
+        <h2 id="mockup-lb-title" data-i18n="lb.title">3D Concept Mockup Plate</h2>
       </div>
       <div class="deck-controls">
         <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
         <button type="button" class="hdr-btn" id="mockup-lb-close" data-i18n="ask.close">Close (Esc)</button>
@@ -593,7 +613,7 @@
       <img id="mockup-lb-img" src="../assets/media/solar_map.webp" width="713" height="477" alt="Field evidence viewer">
     </div>
     <div class="mockup-lightbox-meta">
-      <span id="mockup-lb-spec" class="mono" style="font-size:0.78rem;color:#A6B1BC;">Ultra-wide ISA-101 Monitor + Field Tablet</span>
+      <span id="mockup-lb-spec" class="mono">Ultra-wide ISA-101 Monitor + Field Tablet</span>
       <a class="btn btn-primary btn-sm" id="mockup-lb-cta" href="../scada/">Open Workbench -&gt;</a>
     </div>
   </dialog>
@@ -604,13 +624,13 @@
         <span class="ask-badge mono">STRUCTURED HIRING RUBRIC · ATS &amp; PANEL EXPORT</span>
         <h2 id="scorecard-heading" data-i18n="scorecard.heading">Live HR &amp; Engineering Evaluation Scorecard</h2>
       </div>
-      <button type="button" class="hdr-btn" id="scorecard-close-btn">Close (Esc)</button>
+      <button type="button" class="hdr-btn" id="scorecard-close-btn" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <p class="item-org" data-i18n="scorecard.sub">Check verified competencies during screening or interviews and copy a clean evaluation packet formatted for ATS notes, Slack, or hiring panels (stored locally in sessionStorage only).</p>
     <div class="scorecard-summary-bar">
       <span id="scorecard-score-pill" class="matcher-verdict-pill mono">6 / 6 VERIFIED</span>
       <button type="button" class="btn btn-primary btn-sm" id="scorecard-copy-btn" data-i18n="scorecard.copy">Copy ATS Evaluation Packet</button>
-      <button type="button" class="hdr-btn" id="scorecard-reset-btn">Reset All</button>
+      <button type="button" class="hdr-btn" id="scorecard-reset-btn" data-i18n="scorecard.reset">Reset All</button>
     </div>
     <div id="scorecard-list" class="scorecard-list">
       <label class="scorecard-item"><input type="checkbox" class="sc-check" value="20 kV Power &amp; PDKB Reliability (PT PLN ULP Kartasura Kerja Praktik, 347 jobs, 18,143.2 kWh preserved, 0 K3 incidents)" checked><span><strong>Power &amp; 20 kV Protection:</strong> PT PLN ULP Kartasura Kerja Praktik, 347 PDKB jobs, &gt;55% SAIDI cut, 18,143.2 kWh saved, 0 K3 (<a href="../projects/pln-20kv-pdkb/">PLN Study</a> &middot; <a href="../projects/kkn-rth-cingkrang-solar/">KKN Solar</a>)</span></label>
@@ -629,16 +649,16 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=18.1.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=18.1.0" defer></script>
-  <script src="../scripts/v11_flagship.js?v=18.1.0" defer></script>
+  <script src="../scripts/main.js?v=18.2.0" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=18.2.0" defer></script>
+  <script src="../scripts/v11_flagship.js?v=18.2.0" defer></script>
   <script src="../scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="../scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
-  <script src="../scripts/v15_webgl_core.js?v=18.1.0" defer></script>
-  <script src="../scripts/v15_scenes.js?v=18.1.0" defer></script>
-  <script src="../scripts/v17_three_pbr_core.js?v=18.1.0" defer></script>
-  <script src="../scripts/v16_3d_experience.js?v=18.1.0" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=18.2.0" defer></script>
+  <script src="../scripts/v15_scenes.js?v=18.2.0" defer></script>
+  <script src="../scripts/v17_three_pbr_core.js?v=18.2.0" defer></script>
+  <script src="../scripts/v16_3d_experience.js?v=18.2.0" defer></script>
   
 <script src="../scripts/app_twin.js?v=13.0.0" defer></script>
 

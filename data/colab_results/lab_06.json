@@ -31,7 +31,7 @@
     "title": "Bottling & Pasteurizer PLC Scan Response: Valve Command vs Thermal Safety Floor",
     "x_label": "Scan Sample Window (50 ms steps)",
     "series_labels": [
-      "Temperature (C)",
+      "Temperature (°C)",
       "Tank Fill (%)",
       "Valve Permissive (0/100)"
     ],
@@ -146,10 +146,10 @@
     "fuzz_cycles": 10000,
     "safety_violations": 0
   },
-  "code_excerpt": "#@title 3. Export 300 DPI Digital Logic Timing Waveform SVG\ntdf = pd.DataFrame(trace)\nfig, ax = plt.subplots(figsize=(11.2, 4.4), dpi=130)\nfig.patch.set_facecolor('#FFFFFF')\n\nsignals = [\n    ('i0_1_estop', '%I0.1 E-Stop (NC)', '#B91C1C', 6.0),\n    ('i0_2_sensor', '%I0.2 Bottle Sensor', '#4A525A', 4.8),\n    ('q0_0_conv', '%Q0.0 Conveyor Drive', '#0B5D4E', 3.6),\n    ('q0_1_valve', '%Q0.1 Filling Valve (5s)', '#1D4ED8', 2.4),\n    ('q0_4_heat', '%Q0.4 Heater (<63 C)', '#A14B08', 1.2),\n    ('q0_6_refill', '%Q0.6 Refill (<50 L)', '#1D4ED8', 0.0),\n]\nfor col, lbl, colr, offset in signals:\n    y_sig = tdf[col].to_numpy() * 0.72 + offset\n    ax.step(tdf['t_s'], y_sig, where='post', color=colr, linewidth=2.0)\n    ax.fill_between(tdf['t_s'], offset, y_sig, step='post', color=colr, alpha=0.14)\nax.set_yticks([off + 0.36 for _, _, _, off in signals])\nax.set_yticklabels([lbl for _, lbl, _, _ in signals], fontsize=8.5, fontweight='bold')\nax.set_xlabel('PLC Elapsed Simulation Time (s) | E-Stop Drop @ t=15.0s', fontsize=9)\nax.set_title(f'Siemens S7-1200 IEC 61131-3 Timing & Interlock Trace ({fuzz_cycles:,}-Scan Fuzz: 0 Violations)', fontsize=10, fontweight='bold', color='#111315')\nax.grid(axis='x', linestyle='--', alpha=0.35, color='#DCDCD6')\nax.spines['top'].set_visible(False)\nax.spines['right'].set_visible(False)\n\nplt.tight_layout()\nfig.savefig(doc_dir / 'colab_06_plc_scan_cycle_timing.svg', format='svg', bbox_inches='tight')\nplt.show()\nprint('NB06_EXPORT_OK')\n",
+  "code_excerpt": "#@title 3. Export 300 DPI Digital Logic Timing Waveform SVG\ntdf = pd.DataFrame(trace)\nfig, ax = plt.subplots(figsize=(11.2, 4.4), dpi=130)\nfig.patch.set_facecolor('#FFFFFF')\n\nsignals = [\n    ('i0_1_estop', '%I0.1 E-Stop (NC)', '#B91C1C', 6.0),\n    ('i0_2_sensor', '%I0.2 Bottle Sensor', '#4A525A', 4.8),\n    ('q0_0_conv', '%Q0.0 Conveyor Drive', '#0B5D4E', 3.6),\n    ('q0_1_valve', '%Q0.1 Filling Valve (5s)', '#1D4ED8', 2.4),\n    ('q0_4_heat', '%Q0.4 Heater (< 63 °C)', '#A14B08', 1.2),\n    ('q0_6_refill', '%Q0.6 Refill (<50 L)', '#1D4ED8', 0.0),\n]\nfor col, lbl, colr, offset in signals:\n    y_sig = tdf[col].to_numpy() * 0.72 + offset\n    ax.step(tdf['t_s'], y_sig, where='post', color=colr, linewidth=2.0)\n    ax.fill_between(tdf['t_s'], offset, y_sig, step='post', color=colr, alpha=0.14)\nax.set_yticks([off + 0.36 for _, _, _, off in signals])\nax.set_yticklabels([lbl for _, lbl, _, _ in signals], fontsize=8.5, fontweight='bold')\nax.set_xlabel('PLC Elapsed Simulation Time (s) | E-Stop Drop @ t=15.0s', fontsize=9)\nax.set_title(f'Siemens S7-1200 IEC 61131-3 Timing & Interlock Trace ({fuzz_cycles:,}-Scan Fuzz: 0 Violations)', fontsize=10, fontweight='bold', color='#111315')\nax.grid(axis='x', linestyle='--', alpha=0.35, color='#DCDCD6')\nax.spines['top'].set_visible(False)\nax.spines['right'].set_visible(False)\n\nplt.tight_layout()\nfig.savefig(doc_dir / 'colab_06_plc_scan_cycle_timing.svg', format='svg', bbox_inches='tight')\nplt.show()\nprint('NB06_EXPORT_OK')\n",
   "palette_version": "9.0.0",
   "svg_bytes": 146099,
-  "console_log": "TON=5.0s | Pasteur<63.0C | MinTank=50.0L | Fuzz=10,000 scans\n10,000-scan property fuzzer complete: safety_violations=0\nNB06_EXPORT_OK",
+  "console_log": "TON=5.0s | Pasteur < 63.0 °C | MinTank=50.0L | Fuzz=10,000 scans\n10,000-scan property fuzzer complete: safety_violations=0\nNB06_EXPORT_OK",
   "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)",
   "sweep": {
     "param_label": "PLC Bottle Fill Dwell Timer (s)",

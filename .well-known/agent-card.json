@@ -1,7 +1,7 @@
 {
   "schema_version": "a2a/1.0",
   "name": "Oktafian Bayu Prakosa Industrial OS & Verified Engineering Agent",
-  "version": "18.1.0",
+  "version": "18.2.0",
   "description": "Deterministic, zero-hallucination OT-IT & Power Engineering platform with 21 MPA pages, 7 Blender CAD GLBs, a Remote MCP Server (5 tools), 13 Cloudflare Edge APIs, 5 standalone interactive web apps, grounded 45-chunk EN/ID Q&A, JD matcher, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS anchors.",
   "provider": {
     "organization": "Oktafian Bayu Prakosa, S.T.",

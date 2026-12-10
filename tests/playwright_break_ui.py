@@ -19,14 +19,28 @@ VIEWPORT_MATRIX = [
     (1440, 900),
     (1366, 768),
     (1280, 800),
+    (1200, 800),
     (1024, 768),
     (768, 1024),
     (414, 896),
     (375, 812),
+    (360, 800),
     (320, 568),
     (1309, 818),  # 110% effective zoom
     (720, 450),   # 200% effective zoom
 ]
+
+DESKTOP_COLLISION_VIEWPORTS = [
+    (1024, 768),
+    (1200, 800),
+    (1280, 800),
+    (1366, 768),
+    (1440, 900),
+]
+
+
+class ThreadingHTTPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    daemon_threads = True
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -36,11 +50,79 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def start_server():
     handler = functools.partial(QuietHandler, directory=str(ROOT))
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     port = httpd.server_address[1]
     t = threading.Thread(target=httpd.serve_forever, daemon=True)
     t.start()
     return httpd, f"http://127.0.0.1:{port}"
+
+
+def _check_header_collisions(page, lang: str, w: int, h: int, failures: list[str]) -> None:
+    issues = page.evaluate("""() => {
+        const problems = [];
+        const isVis = (el) => {
+            if (!el || el.closest('[hidden]')) return false;
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+            const r = el.getBoundingClientRect();
+            return r.width > 0.5 && r.height > 0.5;
+        };
+        const checkRow = (label, container, items) => {
+            if (!container || !isVis(container)) return;
+            const cr = container.getBoundingClientRect();
+            const rects = items.filter(isVis).map(el => ({
+                tag: el.tagName + (el.id ? '#' + el.id : ''),
+                r: el.getBoundingClientRect()
+            })).sort((a, b) => a.r.left - b.r.left);
+            for (const it of rects) {
+                if (it.r.left < cr.left - 1.5 || it.r.right > cr.right + 1.5) {
+                    problems.push(`${label}: ${it.tag} clipped [${Math.round(it.r.left)}..${Math.round(it.r.right)}] outside [${Math.round(cr.left)}..${Math.round(cr.right)}]`);
+                }
+            }
+            for (let i = 0; i < rects.length - 1; i++) {
+                const a = rects[i], b = rects[i + 1];
+                if (a.r.right > b.r.left + 1 && !(a.r.bottom <= b.r.top + 1 || b.r.bottom <= a.r.top + 1)) {
+                    problems.push(`${label}: overlap ${a.tag} (right=${Math.round(a.r.right)}) vs ${b.tag} (left=${Math.round(b.r.left)})`);
+                }
+            }
+        };
+        const telInner = document.querySelector('.status-telemetry-inner');
+        if (telInner && isVis(telInner)) {
+            const tr = telInner.getBoundingClientRect();
+            if (tr.height > 44) {
+                problems.push(`.status-telemetry-inner height=${Math.round(tr.height)}px > 44px`);
+            }
+            checkRow('status-telemetry-inner', telInner, Array.from(telInner.children));
+            const telLeft = telInner.querySelector('.status-telemetry-left');
+            if (telLeft) checkRow('status-telemetry-left', telLeft, Array.from(telLeft.children));
+            const telRight = telInner.querySelector('.status-telemetry-right');
+            if (telRight) checkRow('status-telemetry-right', telRight, Array.from(telRight.children));
+        }
+        const hdrInner = document.querySelector('.header-inner');
+        if (hdrInner && isVis(hdrInner)) {
+            checkRow('header-inner', hdrInner, Array.from(hdrInner.children));
+            const nav = hdrInner.querySelector('.primary-nav');
+            if (nav && isVis(nav)) checkRow('primary-nav', nav, Array.from(nav.children));
+            const acts = hdrInner.querySelector('.header-actions');
+            if (acts && isVis(acts)) checkRow('header-actions', acts, Array.from(acts.children));
+        }
+        return problems;
+    }""")
+    for iss in issues:
+        failures.append(f"Header/TopBar collision [{lang} {w}x{h}]: {iss}")
+
+
+def _list_mpa_routes() -> list[str]:
+    routes: list[str] = []
+    for p in sorted(ROOT.rglob("*.html")):
+        if p.name == "404.html" or "vendor" in p.parts or "wasm" in p.parts:
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        if 'http-equiv="refresh"' in txt:
+            continue
+        rel = str(p.relative_to(ROOT)).replace("\\", "/")
+        routes.append("/" + rel)
+    return routes
 
 
 def _run_axe(page, label: str, failures: list[str]) -> int:
@@ -77,7 +159,7 @@ def main() -> int:
             if page.evaluate("() => document.documentElement.dataset.theme") != "light":
                 failures.append("Default theme is not 'light'.")
 
-            # 2. 11-viewport x 2-theme (light/dark) zero-overflow reflow matrix
+            # 2. 13-viewport x 2-theme (light/dark) x 2-lang (en/id) zero-overflow reflow matrix
             for theme in ("light", "dark"):
                 page.evaluate("(t) => document.documentElement.dataset.theme = t", theme)
                 for w, h in VIEWPORT_MATRIX:
@@ -85,8 +167,37 @@ def main() -> int:
                     page.wait_for_timeout(30)
                     ov = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
                     if ov > 1:
-                        failures.append(f"index.html overflow {ov}px at {w}x{h} ({theme})")
+                        failures.append(f"index.html overflow {ov}px at {w}x{h} (en/{theme})")
             page.evaluate("() => document.documentElement.dataset.theme = 'light'")
+
+            # 2b. Desktop navbar & top-bar collision check in EN & ID + ID-mode viewport overflow check
+            page.set_viewport_size({"width": 1440, "height": 900})
+            for w, h in DESKTOP_COLLISION_VIEWPORTS:
+                page.set_viewport_size({"width": w, "height": h})
+                page.wait_for_timeout(30)
+                _check_header_collisions(page, "en", w, h, failures)
+
+            page.set_viewport_size({"width": 1440, "height": 900})
+            page.click("#lang-toggle")
+            page.wait_for_timeout(180)
+            if page.evaluate("() => document.documentElement.lang") != "id":
+                failures.append("EN/ID language switch before matrix failed.")
+            for w, h in DESKTOP_COLLISION_VIEWPORTS:
+                page.set_viewport_size({"width": w, "height": h})
+                page.wait_for_timeout(30)
+                _check_header_collisions(page, "id", w, h, failures)
+            for theme in ("light", "dark"):
+                page.evaluate("(t) => document.documentElement.dataset.theme = t", theme)
+                for w, h in VIEWPORT_MATRIX:
+                    page.set_viewport_size({"width": w, "height": h})
+                    page.wait_for_timeout(30)
+                    ov = page.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                    if ov > 1:
+                        failures.append(f"index.html overflow {ov}px at {w}x{h} (id/{theme})")
+            page.evaluate("() => document.documentElement.dataset.theme = 'light'")
+            page.set_viewport_size({"width": 1440, "height": 900})
+            page.click("#lang-toggle")
+            page.wait_for_timeout(120)
 
             # 3. Above-the-Fold Gate at 1366x768
             page.set_viewport_size({"width": 1366, "height": 768})
@@ -324,10 +435,100 @@ def main() -> int:
             # 23. Zero broken images on index (online check after SW offline reload)
             page.goto(base_url + "/index.html", wait_until="networkidle")
             page.evaluate("() => { document.querySelectorAll('img[loading=\"lazy\"]').forEach(i => { i.loading = 'eager'; }); window.scrollTo(0, document.body.scrollHeight); }")
-            page.wait_for_timeout(450)
+            page.wait_for_timeout(900)
+            page.wait_for_load_state("networkidle")
             broken_idx = page.evaluate("() => Array.from(document.images).filter(i => !i.closest('[hidden]') && getComputedStyle(i).display !== 'none' && getComputedStyle(i).visibility !== 'hidden' && (!i.complete || i.naturalWidth === 0)).map(i => i.src)")
             if broken_idx:
                 failures.append(f"Broken images on index: {broken_idx}")
+
+            # 23b. REV 18.2 Feature & Control Gates on index.html
+            page.goto(base_url + "/index.html", wait_until="networkidle")
+            if not page.evaluate("() => document.getElementById('personalize-popover')?.hidden === true"):
+                failures.append("#personalize-popover must be hidden by default.")
+            hero_bus_txt = page.text_content("#hero-bus-state") or ""
+            if "K1=CLOSED" not in hero_bus_txt or "%Q0.0=1" in hero_bus_txt:
+                failures.append(f"#hero-bus-state expected K1=CLOSED without %Q0.0=1, got: {hero_bus_txt!r}")
+            if not page.locator("#verify-open-btn").is_visible() or not page.locator("#scorecard-open-btn").is_visible():
+                failures.append("#verify-open-btn and #scorecard-open-btn must be directly visible on Top Bar.")
+            page.click("#tools-popover-btn")
+            page.wait_for_timeout(40)
+            if page.evaluate("() => document.getElementById('tools-popover')?.hidden !== false"):
+                failures.append("#tools-popover did not open on #tools-popover-btn click.")
+            for tid in ("#deck-open-btn", "#grid-toggle-btn", "#trace-toggle-btn", "#tel-sw"):
+                if not page.locator(tid).is_visible():
+                    failures.append(f"Expected {tid} visible inside #tools-popover.")
+            if "obp-workspace-v18-2-0" not in (page.text_content("#tel-sw") or ""):
+                failures.append(f"#tel-sw missing obp-workspace-v18-2-0: {page.text_content('#tel-sw')!r}")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(40)
+            if not page.evaluate("() => document.getElementById('tools-popover')?.hidden === true"):
+                failures.append("#tools-popover did not close on Escape.")
+
+            # 06.1 Edge API 10-card grid + #edge-aux-details
+            edge_cards = page.locator("#edge-automation-panel .edge-api-grid:not(.edge-aux-grid) .edge-api-card").count()
+            if edge_cards != 10:
+                failures.append(f"06.1 expected 10 main edge cards, found {edge_cards}.")
+            if page.locator("#edge-aux-details").count() != 1 or page.locator("#edge-aux-details .edge-api-card").count() != 3:
+                failures.append("06.1 #edge-aux-details must contain 3 additional endpoints.")
+
+            # 05.1 IEC 60947-4-1 offline calculator
+            init_inom = (page.text_content("#iec-inom") or "").strip()
+            page.fill("#iec-kw", "22")
+            page.wait_for_timeout(30)
+            new_inom = (page.text_content("#iec-inom") or "").strip()
+            if not new_inom or new_inom == init_inom or "41.51" not in new_inom:
+                failures.append(f"05.1 #iec60947-calc-box offline calculation failed: {init_inom} -> {new_inom}")
+            page.fill("#iec-kw", "15")
+
+            # 00.2 Lightbox zoom toggle (1x/2x) + Escape close
+            page.locator("[data-open-lightbox='motor']").first.click()
+            page.wait_for_timeout(50)
+            if not page.evaluate("() => document.getElementById('mockup-lightbox')?.open"):
+                failures.append("00.2 #mockup-lightbox failed to open.")
+            z0 = (page.text_content("#mockup-lb-zoom") or "").strip()
+            page.click("#mockup-lb-zoom")
+            z1 = (page.text_content("#mockup-lb-zoom") or "").strip()
+            if z0 == z1 or page.get_attribute("#mockup-lb-zoom", "aria-pressed") != "true":
+                failures.append(f"00.2 Lightbox zoom toggle failed: {z0} -> {z1}")
+            page.click("#mockup-lb-zoom")
+            if page.get_attribute("#mockup-lb-zoom", "aria-pressed") != "false":
+                failures.append("00.2 Lightbox zoom reset to 1x failed.")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(40)
+            if page.evaluate("() => document.getElementById('mockup-lightbox')?.open"):
+                failures.append("00.2 #mockup-lightbox did not close on Escape.")
+
+            # Hero Role Lens -> ★ relevant badges & #role-lens-pill
+            page.evaluate("() => window.scrollTo(0, 0)")
+            page.wait_for_timeout(50)
+            page.click(".hero-lens-pill[data-jd-preset='automation']")
+            page.wait_for_timeout(60)
+            badge_cnt = page.locator("[data-role-badge]").count()
+            first_badge = page.locator("[data-role-badge]").first.text_content() if badge_cnt else ""
+            if badge_cnt < 1 or "\u2605" not in (first_badge or ""):
+                failures.append(f"Hero Role Lens did not apply star relevant badges (count={badge_cnt}, first={first_badge!r}).")
+            page.evaluate("() => window.scrollTo(0, 1200)")
+            page.wait_for_timeout(120)
+            if page.evaluate("() => document.getElementById('role-lens-pill')?.hidden !== false"):
+                failures.append("#role-lens-pill stayed hidden after scrolling past hero.")
+            page.click("#role-lens-dismiss")
+            page.wait_for_timeout(900)
+            page.wait_for_load_state("networkidle")
+
+            # ?admin=1 reveals #personalize-popover; ?company=Siemens&role=power&mode=hr reveals #company-brief-banner
+            ctx_adm = browser.new_context(viewport={"width": 1280, "height": 800})
+            p_adm = ctx_adm.new_page()
+            p_adm.goto(base_url + "/index.html?admin=1", wait_until="domcontentloaded")
+            p_adm.wait_for_timeout(120)
+            if p_adm.evaluate("() => document.getElementById('personalize-popover')?.hidden !== false"):
+                failures.append("?admin=1 did not reveal #personalize-popover.")
+            p_adm.goto(base_url + "/index.html?company=Siemens&role=power&mode=hr", wait_until="domcontentloaded")
+            p_adm.wait_for_timeout(120)
+            if p_adm.evaluate("() => document.getElementById('company-brief-banner')?.hidden !== false"):
+                failures.append("?company=Siemens&role=power&mode=hr did not reveal #company-brief-banner.")
+            if "Siemens" not in (p_adm.text_content("#company-brief-title") or ""):
+                failures.append("#company-brief-title missing Siemens company context.")
+            ctx_adm.close()
 
             # 24. Case Study subpage (/projects/motor-scada/) + Panzoom + axe + mobile
             page.goto(base_url + "/projects/motor-scada/index.html", wait_until="networkidle")
@@ -404,10 +605,40 @@ def main() -> int:
             if page.locator("#sbom-tbody tr").count() < 10:
                 failures.append("/design-system/ SBOM table did not populate.")
 
+            page.goto(f"{base_url}/api-docs/index.html", wait_until="networkidle")
+            api_sub2a = page.locator(".api-subgroup-block").nth(0)
+            api_sub2b = page.locator(".api-subgroup-block").nth(1)
+            if "2A." not in (api_sub2a.text_content() or "") or api_sub2a.locator("button").count() != 8:
+                failures.append("/api-docs/ missing Sub-group 2A with 8 endpoint testers.")
+            if "2B." not in (api_sub2b.text_content() or "") or api_sub2b.locator(".kv-box").count() != 5:
+                failures.append("/api-docs/ missing Sub-group 2B with 5 endpoint items.")
+
             page.goto(f"{base_url}/labs/04-cost-governance-var-sha256/index.html", wait_until="networkidle")
             page.click("#l4-tamper-btn")
             if "TAMPER DETECTED" not in (page.text_content("#l4-hash-out") or ""):
                 failures.append("Lab 04 Web Crypto SHA-256 tamper detection failed.")
+
+            # 27c. Heading semantics audit across all 21 built MPA pages (h1 == 1 and zero skipped heading levels)
+            mpa_routes = _list_mpa_routes()
+            if len(mpa_routes) != 21:
+                failures.append(f"Expected 21 built MPA routes for heading audit, found {len(mpa_routes)}.")
+            ctx_h = browser.new_context(viewport={"width": 1280, "height": 800})
+            p_h = ctx_h.new_page()
+            for route in mpa_routes:
+                p_h.goto(base_url + route, wait_until="networkidle")
+                p_h.wait_for_timeout(50)
+                h_err = p_h.evaluate("""() => {
+                    const hs = Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6')).map(h => parseInt(h.tagName.slice(1), 10));
+                    const h1Count = hs.filter(n => n === 1).length;
+                    const skips = [];
+                    for (let i = 0; i < hs.length - 1; i++) {
+                        if (hs[i + 1] - hs[i] > 1) skips.push(`h${hs[i]}->h${hs[i + 1]}`);
+                    }
+                    return { h1Count, first: hs[0] || 0, skips };
+                }""")
+                if h_err["h1Count"] != 1 or h_err["first"] != 1 or h_err["skips"]:
+                    failures.append(f"Heading semantics error on {route}: {h_err}")
+            ctx_h.close()
 
             # 28. Zero runtime console/page/request errors
             if console_errors or page_errors or failed_requests:

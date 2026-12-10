@@ -1044,8 +1044,10 @@
     var btn = document.getElementById("engine3d-mode-btn");
     if (btn) {
       var isId = lang() === "id";
+      var label = mode === "full" ? (isId ? "3D: PENUH" : "3D: FULL") : "3D: ECO";
       btn.setAttribute("aria-pressed", mode === "full" ? "true" : "false");
-      btn.textContent = mode === "full" ? (isId ? "3D: PENUH" : "3D: FULL") : "3D: ECO";
+      btn.textContent = label;
+      btn.setAttribute("aria-label", label + " - " + (isId ? "Ubah mode detail 3D (Penuh / Eco)" : "Cycle 3D detail (Full / Eco)"));
     }
   }
 

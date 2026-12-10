@@ -9,13 +9,13 @@
   "kpis": [
     {
       "label": "Interlock Threshold",
-      "value": "20.0",
-      "unit": "cm Ullage"
+      "value": "20.0 cm",
+      "unit": "HC-SR04 Ullage"
     },
     {
       "label": "Scan Period",
-      "value": "2.0",
-      "unit": "s Poll"
+      "value": "2.0 s",
+      "unit": "ESP32 Poll"
     },
     {
       "label": "Temp-Drift Max",
@@ -34,7 +34,7 @@
     "series_labels": [
       "Ullage Distance (cm)",
       "Water Depth (cm)",
-      "DHT22 Temp (C)"
+      "DHT22 Temp (°C)"
     ],
     "x": [
       0,
@@ -206,5 +206,5 @@
   },
   "summary": "Deterministic verification of the ESP32 HC-SR04 ultrasonic time-of-flight reservoir interlock (distance = duration * 0.034 / 2, >= 20.0 cm low-water alert), thermal speed-of-sound drift analysis via DHT22, and PHP/MySQLi FILTER_VALIDATE_FLOAT injection rejection.",
   "code_excerpt": "# HC-SR04 Ultrasonic Time-of-Flight & Thermal Compensation\ndef hcsr04_distance_cm(echo_us: float, temp_c: float = 25.0) -> tuple[float, float]:\n    raw_cm = (echo_us * 0.034) / 2.0\n    c_air_cm_us = (331.3 + 0.606 * temp_c) / 10000.0\n    comp_cm = (echo_us * c_air_cm_us) / 2.0\n    return round(raw_cm, 2), round(comp_cm, 2)\n",
-  "console_log": "[NB08] 24h Ultrasonic Simulation Complete | seed=42 | scan=2.0s\n[NB08] Refill Interlock Trips (>= 20.0 cm): 1\n[NB08] Max HC-SR04 Temp-Drift Error (vs 0.034 cm/us): 0.475 cm\n[NB08] Peak Greenhouse Temp: 29.92 C | Min RH: 63.1%\n[NB08] Ingestion Sanitization: accepted=3 rejected=4 (100% SQLi/XSS blocked)\n[NB08] Saved colab_08_hydroponic_interlock.svg & colab_08_summary.json"
+  "console_log": "[NB08] 24h Ultrasonic Simulation Complete | seed=42 | scan=2.0s\n[NB08] Refill Interlock Trips (>= 20.0 cm): 1\n[NB08] Max HC-SR04 Temp-Drift Error (vs 0.034 cm/us): 0.475 cm\n[NB08] Peak Greenhouse Temp: 29.92 °C | Min RH: 63.1%\n[NB08] Ingestion Sanitization: accepted=3 rejected=4 (100% SQLi/XSS blocked)\n[NB08] Saved colab_08_hydroponic_interlock.svg & colab_08_summary.json"
 }

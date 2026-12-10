@@ -1,4 +1,4 @@
-# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer & Oktafian Industrial OS (REV 18.1)
+# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer & Oktafian Industrial OS (REV 18.2)
 
 > Canonical Web: https://oktafianbp.github.io/
 > Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
@@ -30,4 +30,4 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): d51339f1f0d1
+Manifest Digest (SHA-256): 1a64aa176eb1

@@ -202,8 +202,8 @@
       ],
       "q_en": "What is verified in the Siemens S7-1200 & Beckhoff TwinCAT 3 PLC work?",
       "q_id": "Apa bukti pengalaman PLC Siemens S7-1200 dan TwinCAT 3?",
-      "a_en": "Oktafian programmed 10 industrial LAD/FBD/SCL modules in Siemens TIA Portal (CPU 1214 DC/DC/DC) plus Beckhoff TwinCAT 3 Structured Text. The flagship automated milk-filling line enforces hardwired Normally Closed E-Stop (%I0.1, fail-safe on wire break), mutual-exclusion interlocks between Conveyor (%Q0.0) and Fill Valve (%Q0.1) with 0 overlap states verified across 10,000 simulated scans, heater loop (%Q0.4 < 63 C), and low-level refill/alarm (%Q0.6/%Q0.5 < 50 L).",
-      "a_id": "Oktafian memprogram 10 modul LAD/FBD/SCL pada Siemens TIA Portal (CPU 1214) dan Beckhoff TwinCAT 3 Structured Text. Lini pengisian botol otomatisnya menerapkan E-Stop Normally Closed (%I0.1 fail-safe bila kabel putus), interlock mutual-exclusion Konveyor (%Q0.0) vs Katup Isi (%Q0.1) dengan 0 overlap di 10.000 scan, pemanas < 63 C, dan alarm level < 50 L.",
+      "a_en": "Oktafian programmed 10 industrial LAD/FBD/SCL modules in Siemens TIA Portal (CPU 1214 DC/DC/DC) plus Beckhoff TwinCAT 3 Structured Text. The flagship automated milk-filling line enforces hardwired Normally Closed E-Stop (%I0.1, fail-safe on wire break), mutual-exclusion interlocks between Conveyor (%Q0.0) and Fill Valve (%Q0.1) with 0 overlap states verified across 10,000 simulated scans, heater loop (%Q0.4 < 63 °C), and low-level refill/alarm (%Q0.6/%Q0.5 < 50 L).",
+      "a_id": "Oktafian memprogram 10 modul LAD/FBD/SCL pada Siemens TIA Portal (CPU 1214) dan Beckhoff TwinCAT 3 Structured Text. Lini pengisian botol otomatisnya menerapkan E-Stop Normally Closed (%I0.1 fail-safe bila kabel putus), interlock mutual-exclusion Konveyor (%Q0.0) vs Katup Isi (%Q0.1) dengan 0 overlap di 10.000 scan, pemanas < 63 °C, dan alarm level < 50 L.",
       "citations": [
         {
           "label": "PLC Case Study",
@@ -335,8 +335,8 @@
       ],
       "q_en": "What additional embedded IIoT hardware builds exist in the 11 repos?",
       "q_id": "Apa saja proyek hardware IIoT lain di antara 11 repositori GitHub?",
-      "a_en": "Beyond the 15 kW SCADA and 4G LTE Thesis pole, Oktafian built 3 more documented hardware systems: (1) ESP32 3-Sensor Forest Fire Early Warning fusing IR Flame (< 2000), DHT11 (>= 30 C), and MQ-135 (> 1800) with OLED alerts and 97.8% sensitivity across 50k ROC frames (Lab 05); (2) ESP32 Hydroponic Telemetry with HC-SR04 (<= 20.0 cm) interlock and prepared-SQLi-safe PHP/MySQL portal (Lab 08 + YouTube demos); (3) Dual-MCU Arduino Uno + ESP8266 9600 bps UART Smart Parking safety monitor (Lab 09).",
-      "a_id": "Selain SCADA 15 kW dan Skripsi 4G LTE, terdapat 3 proyek hardware terdokumentasi lainnya: (1) Detektor Kebakaran Hutan ESP32 fusi 3 sensor (IR Flame, DHT11 >= 30 C, MQ-135, sensitivitas 97,8% pada 50 ribu frame ROC, Lab 05); (2) Hidroponik ESP32 + HC-SR04 <= 20 cm dengan portal PHP/MySQL anti-SQLi (Lab 08); (3) Smart Parking Dual-MCU Arduino Uno + ESP8266 UART 9600 bps (Lab 09).",
+      "a_en": "Beyond the 15 kW SCADA and 4G LTE Thesis pole, Oktafian built 3 more documented hardware systems: (1) ESP32 3-Sensor Forest Fire Early Warning fusing IR Flame (< 2000), DHT11 (>= 30 °C), and MQ-135 (> 1800) with OLED alerts and 97.8% sensitivity across 50k ROC frames (Lab 05); (2) ESP32 Hydroponic Telemetry with HC-SR04 (<= 20.0 cm) interlock and prepared-SQLi-safe PHP/MySQL portal (Lab 08 + YouTube demos); (3) Dual-MCU Arduino Uno + ESP8266 9600 bps UART Smart Parking safety monitor (Lab 09).",
+      "a_id": "Selain SCADA 15 kW dan Skripsi 4G LTE, terdapat 3 proyek hardware terdokumentasi lainnya: (1) Detektor Kebakaran Hutan ESP32 fusi 3 sensor (IR Flame, DHT11 >= 30 °C, MQ-135, sensitivitas 97,8% pada 50 ribu frame ROC, Lab 05); (2) Hidroponik ESP32 + HC-SR04 <= 20 cm dengan portal PHP/MySQL anti-SQLi (Lab 08); (3) Smart Parking Dual-MCU Arduino Uno + ESP8266 UART 9600 bps (Lab 09).",
       "citations": [
         {
           "label": "All 11 Projects Catalog",
@@ -886,8 +886,8 @@
       ],
       "q_en": "ADR-0006: How did multi-sensor fusion cut forest-fire false alarms by 89%?",
       "q_id": "ADR-0006: Bagaimana fusi 3 sensor menekan alarm palsu kebakaran hingga 89%?",
-      "a_en": "Single MQ-135 gas sensors drift violently with ambient humidity and dust. Fusing IR Flame (< 2000), DHT11 temperature (>= 30 C with RoC rise), and MQ-135 (> 1800) with majority/weighted gating achieved 97.8% true-positive sensitivity and -89% false-positive rate across 50,000 simulated noise/drift frames (verified in Lab 05 ROC analyzer).",
-      "a_id": "Sensor gas tunggal MQ-135 rentan drift akibat kelembapan dan debu. Menggabungkan IR Flame (< 2000), suhu DHT11 (>= 30 C + laju naik RoC), dan MQ-135 (> 1800) meningkatkan sensitivitas deteksi menjadi 97,8% sekaligus memangkas alarm palsu 89% pada 50.000 frame uji ROC (Lab 05).",
+      "a_en": "Single MQ-135 gas sensors drift violently with ambient humidity and dust. Fusing IR Flame (< 2000), DHT11 temperature (>= 30 °C with RoC rise), and MQ-135 (> 1800) with majority/weighted gating achieved 97.8% true-positive sensitivity and -89% false-positive rate across 50,000 simulated noise/drift frames (verified in Lab 05 ROC analyzer).",
+      "a_id": "Sensor gas tunggal MQ-135 rentan drift akibat kelembapan dan debu. Menggabungkan IR Flame (< 2000), suhu DHT11 (>= 30 °C + laju naik RoC), dan MQ-135 (> 1800) meningkatkan sensitivitas deteksi menjadi 97,8% sekaligus memangkas alarm palsu 89% pada 50.000 frame uji ROC (Lab 05).",
       "citations": [
         {
           "label": "Interactive Fire ROC Lab 05",
@@ -1050,8 +1050,8 @@
       ],
       "q_en": "How does PT100 / MAX31865 filtering separate real stator heat from EMI spikes?",
       "q_id": "Bagaimana filter PT100 / MAX31865 membedakan panas stator nyata dari lonjakan EMI?",
-      "a_en": "Contactor switching radiates broadband EMI that can cause single-sample RTD glitches. Paired with shielded 3-wire PT100 compensation on the MAX31865 SPI converter and clean low/high-voltage duct separation, a 2nd-order Butterworth IIR filter attenuates transient spikes so genuine stator/bearing overheating (>= 100 C) triggers alarms without phantom trips.",
-      "a_id": "Proses switching kontaktor menimbulkan EMI sesaat pada kabel sensor. Melalui kompensasi RTD 3-kawat MAX31865 via SPI, pemisahan kanal kabel daya vs sinyal, dan filter IIR Butterworth orde-2, lonjakan sesaat diredam sehingga hanya pemanasan nyata (>= 100 C) yang memicu proteksi.",
+      "a_en": "Contactor switching radiates broadband EMI that can cause single-sample RTD glitches. Paired with shielded 3-wire PT100 compensation on the MAX31865 SPI converter and clean low/high-voltage duct separation, a 2nd-order Butterworth IIR filter attenuates transient spikes so genuine stator/bearing overheating (>= 100 °C) triggers alarms without phantom trips.",
+      "a_id": "Proses switching kontaktor menimbulkan EMI sesaat pada kabel sensor. Melalui kompensasi RTD 3-kawat MAX31865 via SPI, pemisahan kanal kabel daya vs sinyal, dan filter IIR Butterworth orde-2, lonjakan sesaat diredam sehingga hanya pemanasan nyata (>= 100 °C) yang memicu proteksi.",
       "citations": [
         {
           "label": "Motor SCADA Case Study",

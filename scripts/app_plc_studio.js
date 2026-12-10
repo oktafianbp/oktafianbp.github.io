@@ -203,9 +203,9 @@
     missions.forEach(function (m, idx) {
       var card = document.createElement("div");
       card.className = "drill-card";
-      var h4 = document.createElement("h4");
-      h4.textContent = m.q;
-      card.appendChild(h4);
+      var h3 = document.createElement("h3");
+      h3.textContent = m.q;
+      card.appendChild(h3);
 
       var optsWrap = document.createElement("div");
       optsWrap.className = "drill-options";

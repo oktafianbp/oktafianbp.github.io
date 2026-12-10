@@ -37,7 +37,7 @@
     "systems-en": [
       "00-12s: On the OT-IT and Enterprise Software track, Oktafian combines ESP32 FreeRTOS firmware, TinyML, and audited Laravel 11 backends.",
       "12-26s: At PT INKA EDC, he co-architected a 6-division cost governance API with ISO 37001 SoD (22 personas), SHA-256 chains, and -85% ETag 304 cuts.",
-      "26-42s: Clean-room patterns are validated by 394 tests (>6,255 assertions), HTTP 409 OCC locks, CycloneDX 1.6 SBOM (0 CVEs), and 11 Edge APIs.",
+      "26-42s: Clean-room patterns are validated by 394 tests (>6,255 assertions), HTTP 409 OCC locks, CycloneDX 1.6 SBOM (0 CVEs), and 13 Edge APIs.",
       "42-60s: Defended his UII Solar 4G LTE + Gaussian Naive Bayes thesis at 93.34% field accuracy (n=50). Explore /api-docs/ or POST /api/mcp.",
     ],
     "systems-id": [
@@ -311,31 +311,31 @@
       states: [
         {
           id: "fill",
-          label: "Bottle Arrival (I0.2)",
+          label: "Bottle Arrives (Photoelectric)",
           badge: "SCAN <= 2 MS · 5 S FILL DWELL ACTIVE",
           tone: "#5EEAD4",
           lineColor: "#5EEAD4",
           kpis: [
-            { l: "Conveyor Q0.0", v: "HOLD (0)" },
-            { l: "Solenoid Q0.1", v: "OPEN (1)" },
-            { l: "Tank Thermal", v: "Q0.4 < 63 C" },
+            { l: "Conveyor Drive", v: "HOLD (OFF)" },
+            { l: "Fill Valve (5 s)", v: "OPEN (ON)" },
+            { l: "Tank Heater", v: "ON (< 63 \u00b0C)" },
           ],
-          nodes: ["I0.1 NC OK", "S7-1200 CPU", "Q0.1 Filling"],
-          flow: "Photoelectric I0.2 pauses Q0.0 conveyor and opens Q0.1 fill valve inside 1 deterministic scan cycle.",
+          nodes: ["NC E-Stop OK", "S7-1200 CPU", "Fill Valve ON"],
+          flow: "Photoelectric sensor pauses Conveyor Drive and opens the 5 s Fill Valve inside 1 deterministic scan cycle.",
         },
         {
           id: "estop",
-          label: "Break NC E-Stop (I0.1)",
+          label: "Break Hardwired NC E-Stop",
           badge: "WIRE-BREAK DETECTED · SAFE HALT LATCHED",
           tone: "#FCA5A5",
           lineColor: "#FCA5A5",
           kpis: [
-            { l: "Conveyor Q0.0", v: "SAFE OFF (0)" },
-            { l: "Solenoid Q0.1", v: "SAFE OFF (0)" },
-            { l: "Alarm Q0.5", v: "STROBE ON (1)" },
+            { l: "Conveyor Drive", v: "SAFE OFF" },
+            { l: "Fill Valve", v: "SAFE OFF" },
+            { l: "Fault Beacon", v: "STROBE ON" },
           ],
-          nodes: ["I0.1 NC = 0", "OB1 Halts All", "Q0.5 Fault"],
-          flow: "Break-to-open NC E-Stop clears Q0.0 + Q0.1 before latch evaluation and latches fault beacon Q0.5.",
+          nodes: ["NC E-Stop Open", "OB1 Halts All", "Fault Beacon"],
+          flow: "Break-to-open hardwired NC E-Stop drops Conveyor Drive and Fill Valve before latch evaluation and latches the fault beacon.",
         },
       ],
     },
@@ -352,7 +352,7 @@
           lineColor: "#5EEAD4",
           kpis: [
             { l: "Line Current", v: "25.64 A (I_n)" },
-            { l: "PT100 Stator", v: "68.4 C < 100 C" },
+            { l: "PT100 Stator", v: "68.4 \u00b0C < 100.0 \u00b0C" },
             { l: "Web HMI", v: "< 10 ms Push" },
           ],
           nodes: ["PM2230 RS485", "Core 1 Guard", "Core 0 <10ms"],
@@ -610,25 +610,8 @@
       });
     });
 
-    window.addEventListener("obp:langchange", function (ev) {
-      var nextL = (ev && ev.detail && ev.detail.lang) || document.documentElement.lang || "en";
-      audioLang = nextL === "id" ? "id" : "en";
-      document.querySelectorAll("[data-audio-lang]").forEach(function (b) {
-        b.classList.toggle("is-active", b.getAttribute("data-audio-lang") === audioLang);
-      });
-      var playBtn = byId("audio-play-btn");
-      if (playBtn) {
-        playBtn.textContent = audioPlaying
-          ? (audioLang === "id" ? "Jeda Ringkasan" : "Pause Brief")
-          : (audioLang === "id" ? "Putar Ringkasan 60d" : "Play 60s Brief");
-      }
-      renderAudioCues();
+    window.addEventListener("obp:langchange", function () {
       render();
-      var grillOut = byId("grill-out");
-      if (grillOut && byId("grill-panel-box") && !byId("grill-panel-box").hidden) {
-        renderGrillQuestion((byId("grill-persona-select") && byId("grill-persona-select").value) || "pln");
-        if (window.OBP_TRANSLATE_TREE) window.OBP_TRANSLATE_TREE(grillOut);
-      }
     });
 
     var activePreset = document.querySelector('[data-jd-preset][aria-pressed="true"]');
@@ -639,4 +622,24 @@
   }
 
   initRoleLiveDemo();
+
+  window.addEventListener("obp:langchange", function (ev) {
+    var nextL = (ev && ev.detail && ev.detail.lang) || document.documentElement.lang || "en";
+    audioLang = nextL === "id" ? "id" : "en";
+    document.querySelectorAll("[data-audio-lang]").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-audio-lang") === audioLang);
+    });
+    var playBtn = byId("audio-play-btn");
+    if (playBtn) {
+      playBtn.textContent = audioPlaying
+        ? (audioLang === "id" ? "Jeda Ringkasan" : "Pause Brief")
+        : (audioLang === "id" ? "Putar Ringkasan 60d" : "Play 60s Brief");
+    }
+    renderAudioCues();
+    var grillOut = byId("grill-out");
+    if (grillOut && byId("grill-panel-box") && !byId("grill-panel-box").hidden) {
+      renderGrillQuestion((byId("grill-persona-select") && byId("grill-persona-select").value) || "pln");
+      if (window.OBP_TRANSLATE_TREE) window.OBP_TRANSLATE_TREE(grillOut);
+    }
+  });
 })();

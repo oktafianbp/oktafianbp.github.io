@@ -63,7 +63,7 @@
     }
   }
   window.OBPTraceLog = logTrace;
-  logTrace("SYS_BOOT", "oktafianbp v10.1 Atelier Automaton Ultimate ready");
+  logTrace("SYS_BOOT", "oktafianbp v18.2 Atelier Automaton ready");
 
   function setTraceOpen(open) {
     if (!traceDrawer) return;
@@ -85,7 +85,7 @@
       if (!raw) return;
       logTrace("CLI>", raw);
       if (raw === "help") logTrace("OUT", "commands: status | stack | labs | pdf | contact | grid | resume | fat | plc | probe | clear");
-      else if (raw === "status") logTrace("OUT", "AVAILABLE · Madiun ID (UTC+7) · Open to Global Relocation · 11/11 CI PASS · 7 Edge APIs");
+      else if (raw === "status") logTrace("OUT", "AVAILABLE · Madiun ID (UTC+7) · Open to Global Relocation · 11/11 CI PASS · 13 Edge APIs");
       else if (raw === "stack") logTrace("OUT", "L0: 20kV/IEC60947 | L1: S7-1200/ESP32 | L2: Modbus/MQTT | L3: Laravel 11 | L4: Python/CF Edge");
       else if (raw === "labs") { logTrace("OUT", "navigating -> labs/ (9 public + 2 WASM)"); window.location.href = ROOT + "labs/"; }
       else if (raw === "resume") { logTrace("OUT", "opening -> resume.json (JSON Resume v1.0.0)"); window.open(ROOT + "resume.json", "_blank", "noopener,noreferrer"); }
@@ -94,7 +94,7 @@
       else if (raw === "grid") { toggleBlueprintGrid(); }
       else if (raw === "fat") { var fb = byId("motor-btn-auto-fat"); if (fb) { fb.click(); logTrace("OUT", "Triggered Motor SCADA Auto-FAT"); } }
       else if (raw === "plc") { var pb = byId("plc-btn-autocycle"); if (pb) { pb.click(); logTrace("OUT", "Toggled S7-1200 PLC Auto-Cycle"); } }
-      else if (raw === "probe") { var eb = byId("edge-probe-all-btn"); if (eb) { eb.click(); logTrace("OUT", "Probing 7 Cloudflare Edge APIs"); } }
+      else if (raw === "probe") { var eb = byId("edge-probe-all-btn"); if (eb) { eb.click(); logTrace("OUT", "Probing safe read-only Cloudflare Edge APIs"); } }
       else if (raw === "clear") { traceEntries = []; if (traceLogEl) traceLogEl.textContent = ""; }
       else logTrace("ERR", "unknown command '" + raw + "' (try 'help')");
     });
@@ -162,12 +162,12 @@
         })
         .catch(function () {
           if (timer) window.clearTimeout(timer);
-          edgeLabel.textContent = "REV 18.0 · CF PAGES";
+          edgeLabel.textContent = "REV 18.2 · CF PAGES";
         });
     } else if (host === "oktafianbp.github.io") {
-      edgeLabel.textContent = "REV 18.0 · GITHUB PAGES";
+      edgeLabel.textContent = "REV 18.2 · GITHUB PAGES";
     } else {
-      edgeLabel.textContent = "REV 18.0 · LOCAL PREVIEW";
+      edgeLabel.textContent = "REV 18.2 · LOCAL PREVIEW";
     }
   }
 
@@ -278,13 +278,15 @@
 
   function renderBusReadout() {
     if (!busStateEl) return;
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
     var base = busMode === "auto"
-      ? "AUTO RUN · %Q0.0=1 · 25.64 A · < 10 ms"
+      ? (isId ? "AUTO · KONTAKTOR K1: ON · 25,64 A · < 10 ms" : "AUTO RUN · K1=CLOSED · 25.64 A · < 10 ms")
       : (busMode === "fault"
-        ? "FAULT 31.5 A · TRIP LATCH · K1 OPEN"
-        : "E-STOP NC (%I0.1=0) · ALL COILS DROPPED");
-    busStateEl.textContent = busPaused ? base + " · PAUSED" : base;
+        ? (isId ? "FAULT 31,5 A · PENGUNCI TRIP · K1 TERBUKA" : "FAULT 31.5 A · TRIP LATCH · K1 OPEN")
+        : (isId ? "E-STOP NC · SEMUA KOIL MATI AMAN" : "E-STOP NC · ALL COILS DROPPED"));
+    busStateEl.textContent = busPaused ? base + (isId ? " · JEDA" : " · PAUSED") : base;
   }
+  window.addEventListener("obp:langchange", renderBusReadout);
 
   function setBusMode(mode) {
     busMode = mode;
@@ -329,9 +331,10 @@
         var api = window.anime;
         if (!api || typeof api.animate !== "function") return;
         var pkts = [
-          { id: "#pkt-01", x1: 112, x2: 186, delay: 0 },
-          { id: "#pkt-02", x1: 288, x2: 362, delay: 380 },
-          { id: "#pkt-03", x1: 464, x2: 538, delay: 760 },
+          { id: "#pkt-01", x1: 110, x2: 152, delay: 0 },
+          { id: "#pkt-02", x1: 258, x2: 300, delay: 320 },
+          { id: "#pkt-03", x1: 406, x2: 448, delay: 640 },
+          { id: "#pkt-04", x1: 560, x2: 602, delay: 960 },
         ];
         pkts.forEach(function (cfg) {
           var node = busSvg.querySelector(cfg.id);
@@ -393,7 +396,7 @@
   var dfEditor = null;
   var DF_META = {
     1: { code: "L0 · FIELD PROCESS", title: "20 kV Grid, CTs, PT100 & Sensors", proto: "Analog 4-20 mA / PT100 3-Wire / 300:5 A CT", std: "IEC 60947-4-1, IEC 60751, PUIL 2020", proof: "347 PT PLN PDKB jobs (18,143.2 kWh saved) + 600 Wp LiFePO4 Solar PV", href: "projects/pln-20kv-pdkb/", colab: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" },
-    2: { code: "L1 · BASIC CONTROL", title: "Siemens S7-1200 & ESP32 Core 1", proto: "IEC 61131-3 LAD/FBD/SCL · 500 ms FreeRTOS Loop", std: "IEC 61131-3, Hardwired NC E-Stop (%I0.1)", proof: "10 PLC modules + 7.0 s DOL debounce + Fuji SC-N2 contactor latch", href: "projects/s7-1200-plc-edge-iiot/", colab: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb", wasm: "labs/06-plc-s7-1200-scan-interlock/wasm/" },
+    2: { code: "L1 · BASIC CONTROL", title: "Siemens S7-1200 & ESP32 Core 1", proto: "IEC 61131-3 LAD/FBD/SCL · 500 ms FreeRTOS Loop", std: "IEC 61131-3, Hardwired NC E-Stop", proof: "10 PLC modules + 7.0 s DOL debounce + Fuji SC-N2 contactor latch", href: "projects/s7-1200-plc-edge-iiot/", colab: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb", wasm: "labs/06-plc-s7-1200-scan-interlock/wasm/" },
     3: { code: "L2 · AREA SUPERVISORY", title: "Modbus RS-485, Web SCADA & MQTT", proto: "EIA/TIA-485-A (FC 0x03) · WebSocket · Sparkplug B", std: "ANSI/ISA-101 (IEC 63303), ISA-18.2", proof: "< 10 ms Core 0 Web SCADA HMI + SIM7000E 4G LTE / NB-IoT uplink", href: "projects/motor-scada/", colab: "https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb", wasm: "labs/02-iec60947-motor-inrush-ct/wasm/" },
     4: { code: "L3 · ENTERPRISE / MES", title: "6-Division Cost API & SHA-256 Chain", proto: "REST OpenAPI 3.1 · SSE · ETag · InnoDB", std: "OWASP Top 10:2025, ASVS 5.0, ISO 37001", proof: "394 tests (>6,255 assertions), -85% ETag cut [DUMMY EXAMPLE]", href: "projects/enterprise-cost-governance/", colab: "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" },
     5: { code: "L4 · CLOUD & AI ANALYTICS", title: "9 Colab Pro Labs + Cloudflare Edge", proto: "Python NumPy/SciPy/pandapower · Pyodide WASM · Workers", std: "ISO 24495-1, JSON Resume v1.0, CycloneDX 1.6", proof: "9 zero-login reports + 2 live WASM labs + /api/edge-telemetry", href: "labs/", colab: "https://drive.google.com/drive/folders/13OV6KaH694IMKn8PABqcTNGs_1F2qb9l" },
@@ -408,7 +411,7 @@
     if (!dfInspector) return;
     dfInspector.innerHTML = "";
     var k = document.createElement("span"); k.className = "item-kicker"; k.textContent = m.code;
-    var h = document.createElement("h4"); h.textContent = m.title;
+    var h = document.createElement("h3"); h.textContent = m.title;
     var p1 = document.createElement("p"); p1.innerHTML = "<strong>" + (isId ? "Protokol / Sinyal:" : "Protocol / Signal:") + "</strong> "; p1.appendChild(document.createTextNode(m.proto));
     var p2 = document.createElement("p"); p2.innerHTML = "<strong>" + (isId ? "Standar:" : "Standards:") + "</strong> "; p2.appendChild(document.createTextNode(m.std));
     var p3 = document.createElement("p"); p3.innerHTML = "<strong>" + (isId ? "Bukti Terverifikasi:" : "Verified Proof:") + "</strong> "; p3.appendChild(document.createTextNode(m.proof));
@@ -486,7 +489,7 @@
       renderDfInspect(Number(b.getAttribute("data-df-select")));
     });
   });
-  var purdueLayerToDf = { l0: 1, l1: 2, l2: 3, l3: 4 };
+  var purdueLayerToDf = { l0: 1, l1: 2, l2: 3, l3: 4, l4: 5 };
   Array.prototype.slice.call(document.querySelectorAll("[data-purdue-layer]")).forEach(function (b) {
     b.addEventListener("click", function () {
       var lyr = b.getAttribute("data-purdue-layer");
@@ -964,7 +967,7 @@
     automation: {
       headline: "Hands-on IEC 61131-3 PLC interlocks, Modbus RTU RS-485 fieldbus, and deterministic < 10 ms Web SCADA engineering.",
       bullets: [
-        { lead: "Siemens S7-1200 & TwinCAT 3:", body: "Programmed an automated milk-bottling line (hardwired %I0.1 NC E-Stop, 5 s dwell, mutual-exclusion %Q0.0/%Q0.1 interlock with 0 overlap states, < 63 C thermal & < 50 L refill) plus 10 TIA Portal modules." },
+        { lead: "Siemens S7-1200 & TwinCAT 3:", body: "Programmed an automated milk-bottling line (hardwired NC Emergency Stop, photoelectric bottle sensor, 5 s fill valve, conveyor mutual-exclusion interlock with 0 overlap states, tank heater < 63 \u00b0C & refill < 50 L) plus 10 TIA Portal modules." },
         { lead: "Dual-Core FreeRTOS SCADA:", body: "Pinned 500 ms Modbus RTU RS-485 + SPI PT100 protection & NVS fault latch to ESP32 Core 1 while serving sub-10 ms Web SCADA HMI on Core 0 across 5 kV EL817 optocouplers." },
         { lead: "Physical EMC & ISA-101 Discipline:", body: "Split 220 VAC left vs 3.3 V/5 V right panel ducts to eliminate contactor EMI garbling, plus ISA-18.2 alarm acknowledge & Select-Before-Operate (SBO) fault resets." }
       ]
@@ -973,7 +976,7 @@
       headline: "Combines 20 kV critical-uptime standby discipline, 380 VAC thermal/current protection, and C1 English listening readiness.",
       bullets: [
         { lead: "Zero-Outage Standby & K3 Record:", body: "Supported live 20 kV distribution switchgear operations at PT PLN during PEPARNAS XVII national event standby with zero outages and zero K3 safety incidents." },
-        { lead: "BMS / SCADA Thermal & Power Telemetry:", body: "Built Schneider PM2230 Modbus RS-485 metering (300/5 A Class 0.5 CTs) + 3-wire PT100 stator temperature monitoring (+/-0.5 C) with Sparkplug B stale-quality NDEATH detection." },
+        { lead: "BMS / SCADA Thermal & Power Telemetry:", body: "Built Schneider PM2230 Modbus RS-485 metering (300/5 A Class 0.5 CTs) + 3-wire PT100 stator temperature monitoring (+/-0.5 \u00b0C) with Sparkplug B stale-quality NDEATH detection." },
         { lead: "Shift & Global Team Ready:", body: "Immediately available for 24/7 shift operations and nationwide/global relocation, backed by IABEE Washington Accord degree & ETS TOEFL ITP 590 (Listening 63/68 C1)." }
       ]
     },
@@ -982,7 +985,7 @@
       bullets: [
         { lead: "PT INKA 6-Division Cost API:", body: "Co-architected Laravel 11 / PHP 8.3 / MySQL 8.0 manufacturing tender platform passing 394 automated tests (>6,255 assertions, 100% pass) with -85% HTTP 304 ETag payload savings and SHA-256 audit chains." },
         { lead: "Edge IIoT & On-Device ML:", body: "Shipped 4G LTE solar paddy telemetry (93.34% Naive Bayes accuracy, 56 B SRAM, UII DSpace), 3-sensor ESP32 forest fire EWS (97.8% sensitivity), hydroponic PHP/MySQL, and dual-MCU smart parking." },
-        { lead: "DevSecOps & Full-Stack Automation:", body: "Built Apply Studio offline PWA, Chrome MV3 Co-Pilot v6.0, 7 Cloudflare Pages Functions (D1 + Turnstile), 9 Google Colab labs (+2 Pyodide WASM), and 11/11 SHA-pinned CI workflows." }
+        { lead: "DevSecOps & Full-Stack Automation:", body: "Built Apply Studio offline PWA, Chrome MV3 Co-Pilot v6.0, 13 Cloudflare Pages Functions (D1 + Turnstile + Remote MCP), 9 Google Colab labs (+2 Pyodide WASM), and 11/11 SHA-pinned CI workflows." }
       ]
     },
     risk: {
@@ -1008,7 +1011,7 @@
     automation: {
       headline: "Berpengalaman membangun interlock PLC IEC 61131-3, bus RS-485 Modbus RTU, dan HMI Web SCADA < 10 ms.",
       bullets: [
-        { lead: "Siemens S7-1200 & TwinCAT 3:", body: "Memprogram lini pengisian otomatis berbasis E-Stop NC (%I0.1), jeda konveyor 5 dtk, interlock eksklusi %Q0.0/%Q0.1 (0 kondisi tumpang-tindih), kontrol pemanas < 63 C & isi ulang < 50 L, plus 10 modul praktikum TIA Portal." },
+        { lead: "Siemens S7-1200 & TwinCAT 3:", body: "Memprogram lini pengisian otomatis berbasis tombol E-Stop NC keras, sensor fotolistrik botol, jeda katup isi 5 dtk, interlock saling kunci konveyor/katup (0 kondisi tumpang-tindih), kontrol pemanas tangki < 63 \u00b0C & pengisian ulang < 50 L, plus 10 modul praktikum TIA Portal." },
         { lead: "SCADA FreeRTOS Dual-Core:", body: "Mengisolasi task proteksi Modbus RTU 500 ms + PT100 + latch NVS pada ESP32 Core 1 sementara Core 0 melayani HMI WebSocket < 10 ms melewati optocoupler 5 kV EL817." },
         { lead: "Disiplin EMC & ISA-101:", body: "Memisahkan jalur kabel 220 VAC kiri dari sinyal 3,3 V/5 V kanan agar bebas noise EMI kontaktor, lengkap dengan konfirmasi alarm ISA-18.2 dan reset fault Select-Before-Operate (SBO)." }
       ]
@@ -1017,7 +1020,7 @@
       headline: "Memadukan disiplin operasi kritis 20 kV, proteksi termal/arus 380 VAC, serta kesiapan Bahasa Inggris Listening C1.",
       bullets: [
         { lead: "Rekam Jejak Siaga K3 Tanpa Padam:", body: "Mendukung operasional switchgear distribusi 20 kV bertegangan di PT PLN pada siaga PEPARNAS XVII dengan nol pemadaman dan nol kecelakaan K3." },
-        { lead: "Telemetri Daya & Termal BMS/SCADA:", body: "Membangun metering Schneider PM2230 Modbus RS-485 (CT 300/5 A Kelas 0,5) + pemantauan suhu stator PT100 3-kawat (+/-0,5 C) dengan deteksi komunikasi terputus Sparkplug B NDEATH." },
+        { lead: "Telemetri Daya & Termal BMS/SCADA:", body: "Membangun metering Schneider PM2230 Modbus RS-485 (CT 300/5 A Kelas 0,5) + pemantauan suhu stator PT100 3-kawat (+/-0,5 \u00b0C) dengan deteksi komunikasi terputus Sparkplug B NDEATH." },
         { lead: "Siap Shift 24/7 & Penempatan Global:", body: "Siap bekerja segera dalam sistem shift 24/7 dan relokasi nasional/global, ditopang akreditasi IABEE Washington Accord & ETS TOEFL ITP 590 (Listening 63/68 C1)." }
       ]
     },
@@ -1193,6 +1196,237 @@
     },
   };
 
+  // Gate #personalize-popover strictly behind ?admin=1.
+  var personalizePopover = byId("personalize-popover");
+  if (personalizePopover) {
+    var isAdminMode = false;
+    try { isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1"; } catch (_e) {}
+    personalizePopover.hidden = !isAdminMode;
+  }
+
+  // Dynamic Lensa Peran: Relevance Badges + Dismissible Floating Pill (#role-lens-pill).
+  var ROLE_LENS_LABELS = {
+    power: { en: "20 kV Power & Grid", id: "Daya 20 kV & Jaringan" },
+    automation: { en: "PLC / SCADA", id: "PLC / SCADA" },
+    datacenter: { en: "Data Center Controls", id: "Kontrol Data Center" },
+    software: { en: "IIoT & Fullstack", id: "IIoT & Fullstack" },
+    risk: { en: "Big 4 OT Risk", id: "Risiko OT & Tata Kelola" },
+    hybrid: { en: "OT-IT Systems", id: "Sistem OT-IT" }
+  };
+
+  var ROLE_MATCH_RULES = {
+    power: {
+      workIds: ["work-pln-20kv-pdkb", "work-kkn-rth-cingkrang-solar", "work-motor-scada"],
+      projCats: ["power"],
+      projTitles: ["15 kW 3-Phase Motor"],
+      labSlugs: ["01-pln-20kv-pdkb-solar-lcoe", "02-iec60947-motor-inrush-ct"],
+      cvId: "cv-link-track-a"
+    },
+    automation: {
+      workIds: ["work-motor-scada", "work-s7-1200-plc-edge-iiot"],
+      projCats: ["plc"],
+      projTitles: ["Dual-Controller Smart Parking"],
+      labSlugs: ["02-iec60947-motor-inrush-ct", "06-plc-s7-1200-scan-interlock"],
+      cvId: "cv-link-track-a"
+    },
+    datacenter: {
+      workIds: ["work-motor-scada", "work-pln-20kv-pdkb"],
+      projCats: ["power", "plc"],
+      projTitles: [],
+      labSlugs: ["01-pln-20kv-pdkb-solar-lcoe", "02-iec60947-motor-inrush-ct", "06-plc-s7-1200-scan-interlock"],
+      cvId: "cv-link-track-a"
+    },
+    software: {
+      workIds: ["work-enterprise-cost-governance", "work-motor-scada", "work-s7-1200-plc-edge-iiot"],
+      projCats: ["software"],
+      projTitles: ["Solar 4G LTE", "Hydroponic"],
+      labSlugs: ["03-edge-tinyml-emlearn-quantization", "04-cost-governance-var-sha256", "07-design-system-oklch-apca", "08-hydroponic-reservoir-telemetry"],
+      cvId: "cv-link-track-b"
+    },
+    risk: {
+      workIds: ["work-enterprise-cost-governance", "work-pln-20kv-pdkb", "work-motor-scada"],
+      projCats: [],
+      projTitles: ["6-Division", "PT PLN 20 kV", "Dual-Edge OT-IT"],
+      labSlugs: ["04-cost-governance-var-sha256", "01-pln-20kv-pdkb-solar-lcoe", "06-plc-s7-1200-scan-interlock"],
+      cvId: "cv-link-master"
+    }
+  };
+
+  var roleLensActive = false;
+  var roleLensDismissed = false;
+  var roleLensCycleIdx = 0;
+  var roleLensPill = null;
+  var heroPastThreshold = false;
+
+  function ensureRoleLensPill() {
+    if (roleLensPill) return roleLensPill;
+    var existing = byId("role-lens-pill");
+    if (existing) {
+      roleLensPill = existing;
+      return roleLensPill;
+    }
+    var pill = document.createElement("aside");
+    pill.id = "role-lens-pill";
+    pill.className = "role-lens-pill";
+    pill.setAttribute("aria-label", "Active role lens navigation");
+    pill.hidden = true;
+
+    var lbl = document.createElement("span");
+    lbl.id = "role-lens-label";
+    lbl.className = "role-lens-pill-label mono";
+
+    var nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.id = "role-lens-next";
+    nextBtn.className = "role-lens-pill-btn role-lens-pill-primary";
+
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.id = "role-lens-copy";
+    copyBtn.className = "role-lens-pill-btn";
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.id = "role-lens-dismiss";
+    closeBtn.className = "role-lens-pill-close";
+    closeBtn.textContent = "x";
+    closeBtn.setAttribute("aria-label", "Dismiss role lens bar");
+
+    nextBtn.addEventListener("click", function () {
+      var hits = Array.prototype.slice.call(document.querySelectorAll('[data-role-relevant="true"]'));
+      if (!hits.length) return;
+      var target = hits[roleLensCycleIdx % hits.length];
+      roleLensCycleIdx = (roleLensCycleIdx + 1) % hits.length;
+      if (target && typeof target.scrollIntoView === "function") {
+        target.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "center" });
+      }
+    });
+
+    copyBtn.addEventListener("click", function () {
+      var isId = document.documentElement.lang === "id";
+      var msg = isId ? "Ringkasan jalur aktif berhasil disalin." : "Copied active track brief to clipboard.";
+      if (typeof window.OBPCopyText === "function") {
+        window.OBPCopyText(lastJdIntro, msg);
+      } else {
+        copyStr(lastJdIntro, msg);
+      }
+    });
+
+    closeBtn.addEventListener("click", function () {
+      roleLensDismissed = true;
+      pill.hidden = true;
+    });
+
+    pill.appendChild(lbl);
+    pill.appendChild(nextBtn);
+    pill.appendChild(copyBtn);
+    pill.appendChild(closeBtn);
+    document.body.appendChild(pill);
+    roleLensPill = pill;
+    return pill;
+  }
+
+  function syncRoleLensPill() {
+    var pill = ensureRoleLensPill();
+    var isId = document.documentElement.lang === "id";
+    var roleMeta = ROLE_LENS_LABELS[lastExplicitRole] || ROLE_LENS_LABELS.power;
+    var lbl = byId("role-lens-label");
+    var nextBtn = byId("role-lens-next");
+    var copyBtn = byId("role-lens-copy");
+    var closeBtn = byId("role-lens-dismiss");
+    if (lbl) lbl.textContent = (isId ? "Lensa: " : "Role: ") + (isId ? roleMeta.id : roleMeta.en);
+    if (nextBtn) nextBtn.textContent = isId ? "Bukti Relevan Berikutnya" : "Next Relevant Proof";
+    if (copyBtn) copyBtn.textContent = isId ? "Salin Ringkasan Jalur Aktif" : "Copy Active Track Brief";
+    if (closeBtn) closeBtn.setAttribute("aria-label", isId ? "Tutup bilah lensa peran" : "Dismiss role lens bar");
+    pill.hidden = !(roleLensActive && !roleLensDismissed && heroPastThreshold);
+  }
+
+  function markRelevantCard(el, badgeText) {
+    if (!el) return;
+    el.setAttribute("data-role-relevant", "true");
+    var existing = el.querySelector("[data-role-badge]");
+    if (existing) {
+      existing.textContent = badgeText;
+      return;
+    }
+    var badge = document.createElement("span");
+    badge.className = "role-relevant-badge mono";
+    badge.setAttribute("data-role-badge", "1");
+    badge.textContent = badgeText;
+    var targetContainer = el.querySelector(".flagship-body, .all-proj-top, .lab-card-actions") || el;
+    if (el.classList.contains("cv-card")) {
+      el.insertBefore(badge, el.firstChild);
+    } else if (targetContainer.classList.contains("all-proj-top")) {
+      targetContainer.appendChild(badge);
+    } else if (targetContainer.classList.contains("lab-card-actions")) {
+      el.insertBefore(badge, el.firstChild);
+    } else {
+      targetContainer.insertBefore(badge, targetContainer.firstChild);
+    }
+  }
+
+  function applyRoleRelevance(roleKey) {
+    var key = ROLE_MATCH_RULES[roleKey] ? roleKey : "power";
+    var rules = ROLE_MATCH_RULES[key];
+    var isId = document.documentElement.lang === "id";
+    var badgeText = isId ? "\u2605 Relevan" : "\u2605 Relevant";
+
+    Array.prototype.slice.call(document.querySelectorAll('[data-role-relevant="true"]')).forEach(function (el) {
+      el.removeAttribute("data-role-relevant");
+    });
+    Array.prototype.slice.call(document.querySelectorAll("[data-role-badge]")).forEach(function (b) {
+      if (b.parentNode) b.parentNode.removeChild(b);
+    });
+
+    if (!roleLensActive) {
+      syncRoleLensPill();
+      return;
+    }
+
+    (rules.workIds || []).forEach(function (id) {
+      markRelevantCard(byId(id), badgeText);
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll("#all-projects .all-proj-card")).forEach(function (card) {
+      var cat = card.getAttribute("data-proj-item") || "";
+      var h4 = card.querySelector("h4");
+      var title = h4 ? h4.textContent : "";
+      var hit = (rules.projCats || []).indexOf(cat) !== -1 ||
+        (rules.projTitles || []).some(function (t) { return title.indexOf(t) !== -1; });
+      if (hit) markRelevantCard(card, badgeText);
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll("#labs-showcase .lab-card")).forEach(function (card) {
+      var lnk = card.querySelector('a[href*="labs/"]');
+      var href = lnk ? (lnk.getAttribute("href") || "") : "";
+      var hit = (rules.labSlugs || []).some(function (slug) { return href.indexOf(slug) !== -1; });
+      if (hit) markRelevantCard(card, badgeText);
+    });
+
+    if (rules.cvId) {
+      markRelevantCard(byId(rules.cvId), badgeText);
+    }
+    roleLensCycleIdx = 0;
+    syncRoleLensPill();
+  }
+
+  var heroSectionEl = byId("top");
+  if (heroSectionEl && "IntersectionObserver" in window) {
+    var heroLensIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        heroPastThreshold = !en.isIntersecting && en.boundingClientRect.bottom < 80;
+        syncRoleLensPill();
+      });
+    }, { threshold: 0.05 });
+    heroLensIo.observe(heroSectionEl);
+  } else {
+    window.addEventListener("scroll", function () {
+      if (!heroSectionEl) return;
+      heroPastThreshold = heroSectionEl.getBoundingClientRect().bottom < 80;
+      syncRoleLensPill();
+    }, { passive: true });
+  }
+
   var lastJdIntro = JD_TRACK_META.power.intro;
   var lastExplicitRole = "power";
 
@@ -1200,7 +1434,6 @@
     if (!jdChipsEl || !jdProofsEl) return;
     lastExplicitRole = explicitRoleKey || lastExplicitRole || "power";
     var isId = document.documentElement.lang === "id";
-    var t0 = typeof performance !== "undefined" ? performance.now() : 0;
     var low = (" " + (rawText || "").toLowerCase() + " ");
     var matchedTags = [];
     var proofScores = { motor: 0, pln: 0, plc: 0, cost: 0, iiot: 0, labs: 0 };
@@ -1225,6 +1458,8 @@
       proofScores.motor = 3; proofScores.pln = 2; proofScores.cost = 1;
     }
 
+    var cappedTags = matchedTags.slice(0, 5);
+
     var winTrack = "hybrid";
     if (trackScores.risk >= 2 && trackScores.risk >= trackScores.power && trackScores.risk >= trackScores.systems) winTrack = "risk";
     else if (trackScores.power > trackScores.systems + 1) winTrack = "power";
@@ -1241,10 +1476,10 @@
       .slice(0, 3);
 
     if (jdTrackEl) jdTrackEl.textContent = isId ? metaId.badge : meta.badge;
-    if (jdCountEl) jdCountEl.textContent = matchedTags.length + (isId ? " kompetensi terverifikasi cocok" : " verified competencies matched");
+    if (jdCountEl) jdCountEl.textContent = cappedTags.length + (isId ? " kompetensi terverifikasi cocok" : " verified competencies matched");
     if (jdIntroPreview) jdIntroPreview.textContent = isId ? metaId.intro : meta.intro;
     if (jdVerdictEl) {
-      var realHits = (rawText || "").trim() ? matchedTags.length : 0;
+      var realHits = (rawText || "").trim() ? cappedTags.length : 0;
       if (isId) {
         jdVerdictEl.textContent = realHits >= 4
           ? "SANGAT COCOK · " + realHits + " BUKTI TERVERIFIKASI"
@@ -1266,7 +1501,7 @@
     if (jdContactBtn) jdContactBtn.setAttribute("data-open-contact", winTrack);
 
     jdChipsEl.innerHTML = "";
-    matchedTags.forEach(function (tag) {
+    cappedTags.forEach(function (tag) {
       var sp = document.createElement("span");
       sp.className = "matcher-hit-chip";
       sp.textContent = tag;
@@ -1295,24 +1530,38 @@
     });
     if (isId && window.OBP_TRANSLATE_TREE) window.OBP_TRANSLATE_TREE(jdProofsEl);
 
-    if (jdLatencyEl && t0) {
-      var ms = Math.max(0.2, performance.now() - t0).toFixed(1);
-      jdLatencyEl.textContent = (isId ? "Dicocokkan dalam " : "Matched in ") + ms + (isId ? " ms · 0 biaya API" : " ms · 0 API cost");
+    if (jdLatencyEl) {
+      jdLatencyEl.textContent = isId
+        ? "Pencocokan instan di browser (privat, tanpa kirim data ke server)"
+        : "Instant browser-side matching (private, zero data sent to server)";
     }
-    logTrace("JD_MATCH", "track=" + winTrack + " hits=" + matchedTags.length);
+    applyRoleRelevance(rolePropKey);
+    logTrace("JD_MATCH", "track=" + winTrack + " hits=" + cappedTags.length);
   }
 
   window.addEventListener("obp:langchange", function () {
     renderDfInspect(activeDfId);
-    if (jdInput) evaluateJdText(jdInput.value, lastExplicitRole);
+    var activeSource = (jdInput && jdInput.value.trim()) ? jdInput.value : (JD_PRESETS[lastExplicitRole] || JD_PRESETS.power);
+    evaluateJdText(activeSource, lastExplicitRole);
   });
 
-  if (jdInput) {
+  var jdOpenCustomBtn = byId("jd-open-custom-btn");
+  var jdCustomDetails = byId("jd-custom-details");
+  if (jdOpenCustomBtn && jdCustomDetails) {
+    jdOpenCustomBtn.addEventListener("click", function () {
+      jdCustomDetails.open = true;
+      jdCustomDetails.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "nearest" });
+      if (jdInput) jdInput.focus();
+    });
+  }
+
+  if (jdChipsEl && jdProofsEl) {
     jdPresetBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-jd-preset") || "power";
         var txt = JD_PRESETS[key] || JD_PRESETS.power;
-        jdInput.value = txt;
+        roleLensActive = true;
+        roleLensDismissed = false;
         jdPresetBtns.forEach(function (x) {
           x.setAttribute("aria-pressed", x.getAttribute("data-jd-preset") === key ? "true" : "false");
         });
@@ -1323,11 +1572,11 @@
         }
       });
     });
-    if (jdRunBtn) jdRunBtn.addEventListener("click", function () { evaluateJdText(jdInput.value); });
-    if (jdClearBtn) {
+    if (jdRunBtn && jdInput) jdRunBtn.addEventListener("click", function () { evaluateJdText(jdInput.value); });
+    if (jdClearBtn && jdInput) {
       jdClearBtn.addEventListener("click", function () {
         jdInput.value = "";
-        evaluateJdText("");
+        evaluateJdText(JD_PRESETS[lastExplicitRole] || JD_PRESETS.power, lastExplicitRole);
         jdInput.focus();
       });
     }
@@ -1342,8 +1591,33 @@
         }
       });
     }
-    jdInput.value = JD_PRESETS.power;
-    evaluateJdText(JD_PRESETS.power, "power");
+    try {
+      var spLens = new URLSearchParams(window.location.search);
+      var qTrack = (spLens.get("track") || "").toLowerCase();
+      var qRoleParam = (spLens.get("role") || "").toLowerCase();
+      if (qRoleParam === "plc") qRoleParam = "automation";
+      var initRole = "power";
+      if (JD_PRESETS[qRoleParam]) {
+        initRole = qRoleParam;
+        roleLensActive = true;
+      } else if (qTrack === "power") {
+        initRole = "power";
+        roleLensActive = true;
+      } else if (qTrack === "systems" || qTrack === "software") {
+        initRole = "software";
+        roleLensActive = true;
+      }
+      if (roleLensActive) {
+        jdPresetBtns.forEach(function (x) {
+          x.setAttribute("aria-pressed", x.getAttribute("data-jd-preset") === initRole ? "true" : "false");
+        });
+      }
+      if (jdInput) jdInput.value = "";
+      evaluateJdText(JD_PRESETS[initRole] || JD_PRESETS.power, initRole);
+    } catch (_e) {
+      if (jdInput) jdInput.value = "";
+      evaluateJdText(JD_PRESETS.power, "power");
+    }
   }
 
   // Filter complete All-11 shipped engineering projects catalog (#all-projects).
@@ -1412,13 +1686,19 @@
   if (edgeProbeBtn && edgeCards.length) {
     edgeProbeBtn.addEventListener("click", function () {
       var base = window.location.hostname.indexOf("pages.dev") !== -1 ? "" : "https://oktafianbp-portfolio.pages.dev";
+      var safeCards = edgeCards.filter(function (card) {
+        var ep = card.getAttribute("data-edge-endpoint") || "";
+        var method = (card.getAttribute("data-edge-method") || "GET").toUpperCase();
+        return ep && ep.indexOf("/api/contact") === -1 && method === "GET";
+      });
+      if (!safeCards.length) return;
       if (edgeProbeSummary) {
         edgeProbeSummary.setAttribute("data-state", "loading");
-        edgeProbeSummary.textContent = "Probing 6 live read-only Cloudflare Edge APIs...";
+        edgeProbeSummary.textContent = "Probing " + safeCards.length + " safe read-only Cloudflare Edge APIs (of 13)...";
       }
       var passed = 0;
       var done = 0;
-      edgeCards.forEach(function (card) {
+      safeCards.forEach(function (card) {
         var ep = card.getAttribute("data-edge-endpoint");
         var stEl = card.querySelector("[data-edge-status]");
         var t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
@@ -1438,9 +1718,9 @@
           })
           .finally(function () {
             done += 1;
-            if (done === edgeCards.length && edgeProbeSummary) {
-              edgeProbeSummary.setAttribute("data-state", passed === edgeCards.length ? "ok" : "stale");
-              edgeProbeSummary.textContent = passed + "/" + edgeCards.length + " Edge APIs live (+ POST /api/contact)";
+            if (done === safeCards.length && edgeProbeSummary) {
+              edgeProbeSummary.setAttribute("data-state", passed === safeCards.length ? "ok" : "stale");
+              edgeProbeSummary.textContent = passed + "/" + safeCards.length + " safe Edge APIs live (13 total incl. Turnstile POST /api/contact)";
             }
           });
       });

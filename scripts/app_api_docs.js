@@ -1,10 +1,14 @@
-/* Oktafian Bayu Prakosa v13.0 - /api-docs/ OpenAPI 3.1 & Remote MCP Server Live Playground */
+/* Oktafian Bayu Prakosa REV 18.2 - /api-docs/ OpenAPI 3.1 & Remote MCP Server Live Playground */
 (function () {
   "use strict";
 
   var byId = function (id) { return document.getElementById(id); };
   if (!byId("api-live-output")) return;
   var EDGE_BASE = "https://oktafianbp-portfolio.pages.dev";
+
+  function clearOutputI18n(out) {
+    if (out && out.hasAttribute("data-i18n")) out.removeAttribute("data-i18n");
+  }
 
   if (byId("mcp-copy-cfg")) {
     byId("mcp-copy-cfg").addEventListener("click", function () {
@@ -16,6 +20,7 @@
   async function runRequest(label, url, opts) {
     var pill = byId("api-status-pill");
     var out = byId("api-live-output");
+    clearOutputI18n(out);
     if (pill) {
       pill.className = "alarm-badge alarm-normal mono";
       pill.textContent = "FETCHING...";
@@ -45,6 +50,45 @@
       var url = EDGE_BASE + path;
       if (byId("api-active-curl")) byId("api-active-curl").textContent = "curl -s \"" + url + "\"";
       runRequest("GET " + url, url, { method: "GET" });
+    });
+  });
+
+  document.querySelectorAll("[data-api-preview], [data-api-download]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var path = el.getAttribute("data-api-preview") || el.getAttribute("data-api-download");
+      var url = EDGE_BASE + path;
+      if (byId("api-active-curl")) byId("api-active-curl").textContent = "curl -s \"" + url + "\"";
+    });
+  });
+
+  document.querySelectorAll("[data-api-curl]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-api-curl");
+      var cmd = "curl -s \"" + EDGE_BASE + path + "\"";
+      if (byId("api-active-curl")) byId("api-active-curl").textContent = cmd;
+      if (typeof window.OBPCopyText === "function") window.OBPCopyText(cmd, "curl command copied.");
+    });
+  });
+
+  document.querySelectorAll("[data-api-curl-post]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var path = btn.getAttribute("data-api-curl-post");
+      var url = EDGE_BASE + path;
+      var schemaEl = byId("api-contact-payload-schema");
+      var payload = schemaEl ? schemaEl.textContent.replace(/\s+/g, " ").trim() : "{\"name\":\"Hiring Manager\",\"email\":\"recruiter@company.com\",\"track\":\"hybrid\",\"message\":\"OT-IT inquiry\",\"turnstile_token\":\"<token>\"}";
+      var cmd = "curl -s -X POST \"" + url + "\" -H \"Content-Type: application/json\" -d '" + payload + "'";
+      if (byId("api-active-curl")) byId("api-active-curl").textContent = cmd;
+      var out = byId("api-live-output");
+      var pill = byId("api-status-pill");
+      if (out) {
+        clearOutputI18n(out);
+        out.textContent = "POST " + url + " (Turnstile Protected / Fail-Closed)\nNo unauthenticated POST fired from /api-docs/. Submit via the Contact modal with a live Turnstile challenge, or copy the curl command above.\n\nExpected schema:\n" + (schemaEl ? schemaEl.textContent : payload);
+      }
+      if (pill) {
+        pill.className = "alarm-badge alarm-latched mono";
+        pill.textContent = "TURNSTILE GATED";
+      }
+      if (typeof window.OBPCopyText === "function") window.OBPCopyText(cmd, "POST curl template copied.");
     });
   });
 

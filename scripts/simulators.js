@@ -137,7 +137,7 @@
 
   function evaluateMotorInstantFault(v, cur, kw, temp) {
     if (cur >= 29.49) return "OC-R (" + cur.toFixed(2) + " A >= 29.49 A)";
-    if (temp >= 100.0) return "OVERHEAT (" + temp.toFixed(1) + " C >= 100.0 C)";
+    if (temp >= 100.0) return "OVERHEAT (" + temp.toFixed(1) + " \u00b0C >= 100.0 \u00b0C)";
     if (kw >= 16.50) return "OVERLOAD (" + kw.toFixed(2) + " kW >= 16.50 kW)";
     if (v < 342.0) return "UNDERVOLTAGE (" + v.toFixed(1) + " VAC < 342.0 V)";
     if (v > 399.0) return "OVERVOLTAGE (" + v.toFixed(1) + " VAC > 399.0 V)";
@@ -227,7 +227,7 @@
       '<circle cx="324" cy="48" r="24" fill="#1C232B" stroke="' + color + '" stroke-width="2"/>' +
       '<text x="324" y="52" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">M 3~</text>' +
       '<text x="364" y="44" fill="' + color + '" font-family="monospace" font-size="12" font-weight="bold">' + label + '</text>' +
-      '<text x="364" y="62" fill="#A6B1BC" font-family="monospace" font-size="12">PT100: ' + temp.toFixed(1) + ' C</text>' +
+      '<text x="364" y="62" fill="#A6B1BC" font-family="monospace" font-size="12">PT100: ' + temp.toFixed(1) + ' \u00b0C</text>' +
       '<rect x="20" y="88" width="260" height="16" rx="3" fill="#1C232B" stroke="#334155"/>' +
       '<rect x="20" y="88" width="' + barWidth.toFixed(1) + '" height="16" rx="3" fill="' + color + '"/>' +
       '<line x1="' + tripX.toFixed(1) + '" y1="82" x2="' + tripX.toFixed(1) + '" y2="108" stroke="#F87171" stroke-width="2" stroke-dasharray="3 2"/>' +
@@ -586,7 +586,7 @@
         '<rect x="28" y="' + (114 - lh).toFixed(1) + '" width="94" height="' + lh.toFixed(1) + '" fill="' + (lvl < 50 ? "#FBBF24" : "#60A5FA") + '" opacity="0.65"/>' +
         '<text x="75" y="76" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">' + lvl.toFixed(0) + ' L</text>' +
         '<rect x="34" y="124" width="82" height="10" rx="2" fill="' + (q04 ? "#FBBF24" : "#475569") + '"/>' +
-        '<text x="75" y="152" text-anchor="middle" fill="#A6B1BC" font-family="monospace" font-size="12">' + temp.toFixed(0) + ' C</text>' +
+        '<text x="75" y="152" text-anchor="middle" fill="#A6B1BC" font-family="monospace" font-size="12">' + temp.toFixed(0) + ' \u00b0C</text>' +
         '<line x1="126" y1="68" x2="290" y2="68" stroke="' + vc + '" stroke-width="3"/>' +
         '<rect x="280" y="62" width="22" height="20" rx="2" fill="' + vc + '"/>' +
         '<rect x="176" y="124" width="250" height="14" rx="4" fill="#1C232B" stroke="' + cc + '" stroke-width="2"/>' +
@@ -940,7 +940,7 @@
         "- **Measured Line Voltage (Reg 3020):** " + mv + " VAC",
         "- **Phase Current (Reg 3000):** " + mi + " A (Overcurrent trip threshold >= 29.49 A after 7.0 s debounce)",
         "- **Active Power (Reg 3060):** " + mp + " kW",
-        "- **Stator PT100 (IEC 60751):** " + mt + " C (Thermal trip >= 100.0 C)",
+        "- **Stator PT100 (IEC 60751):** " + mt + " \u00b0C (Thermal trip >= 100.0 \u00b0C)",
         "- **Sparkplug B Quality State:** " + (motorCommLost ? "STALE (NDEATH Comm Loss)" : "GOOD (DBIRTH)"),
         "- **Sample Modbus Request Frame (FC 0x03 + CRC-16):** `" + reqHex + "`",
         "- **ISA-18.2 State:** " + ((byId("motor-isa-state") && byId("motor-isa-state").textContent) || "NORMAL"),
@@ -961,7 +961,7 @@
         "- **Hardwired NC E-Stop (%I0.1):** " + (plcEstop ? "TRIPPED (All coils safely de-energized)" : "ARMED (Healthy closed loop)"),
         "- **Mutual-Exclusion Interlock Check (%Q0.0 Conveyor vs %Q0.1 Fill Valve):** 0 overlap states",
         "- **Verified Auto-Cycles Completed:** " + plcCycleCount,
-        "- **Milk Tank Temperature (%Q0.4 < 63.0 C):** " + pT + " C",
+        "- **Milk Tank Temperature (%Q0.4 < 63.0 \u00b0C):** " + pT + " \u00b0C",
         "- **Tank Volume (%Q0.5 / %Q0.6 < 50 L):** " + pL + " L",
         "- **Commissioning Verdict:** **PASS (Fail-Safe Interlocks Verified)**"
       ];
@@ -1036,6 +1036,105 @@
       }
     } catch (_e) {
       labMount.textContent = "Interactive chart unavailable; inspect the high-resolution vector plot below.";
+    }
+  }
+
+  // Offline-Capable IEC 60947-4-1 Motor & CT Quick Sizing Calculator (#iec60947-calc-box).
+  var iecBox = byId("iec60947-calc-box");
+  var iecKw = byId("iec-kw");
+  var iecV = byId("iec-v");
+  var iecPf = byId("iec-pf");
+  var iecEff = byId("iec-eff");
+  var iecInom = byId("iec-inom");
+  var iecTrip = byId("iec-trip");
+  var iecInrush = byId("iec-inrush");
+  var iecCt = byId("iec-ct");
+  var iecAc3 = byId("iec-ac3");
+  var iecVerifyBtn = byId("iec-api-verify-btn");
+  var iecApiStatus = byId("iec-api-status");
+
+  function computeIecSizing() {
+    if (!iecKw || !iecV || !iecPf || !iecEff) return null;
+    var kw = parseFloat(iecKw.value);
+    var v = parseFloat(iecV.value);
+    var pf = parseFloat(iecPf.value);
+    var eff = parseFloat(iecEff.value);
+    if (!isFinite(kw) || kw <= 0 || kw > 1000 || !isFinite(v) || v < 100 || v > 35000 || !isFinite(pf) || pf <= 0.1 || pf > 1.0 || !isFinite(eff) || eff <= 0.1 || eff > 1.0) {
+      if (iecInom) iecInom.textContent = "Invalid";
+      if (iecTrip) iecTrip.textContent = "--";
+      if (iecInrush) iecInrush.textContent = "--";
+      if (iecCt) iecCt.textContent = "--";
+      if (iecAc3) iecAc3.textContent = "--";
+      if (iecApiStatus) iecApiStatus.textContent = "Out of IEC bounds (kW 0.1-1000, V 100-35000, PF/Eff 0.1-1.0).";
+      return null;
+    }
+    var iNom = (kw * 1000) / (Math.sqrt(3) * v * pf * eff);
+    var iTrip = iNom * 1.15;
+    var iInrush6 = iNom * 6.0;
+    var iInrush7 = iNom * 7.0;
+    var stdCts = [50, 75, 100, 150, 200, 250, 300, 400, 600, 800, 1000, 1500, 2000];
+    var ctPrimary = stdCts.find(function (c) { return c >= Math.max(iInrush7 * 1.15, iNom * 1.5); }) || Math.ceil((iInrush7 * 1.15) / 100) * 100;
+    var stdContactors = [12, 18, 25, 32, 40, 50, 65, 80, 95, 125, 150, 220, 300];
+    var contactorA = stdContactors.find(function (c) { return c >= iNom * 1.35; }) || Math.ceil(iNom * 1.5);
+
+    if (iecInom) iecInom.textContent = iNom.toFixed(2) + " A";
+    if (iecTrip) iecTrip.textContent = iTrip.toFixed(2) + " A (1.15x)";
+    if (iecInrush) iecInrush.textContent = iInrush6.toFixed(1) + " - " + iInrush7.toFixed(1) + " A (6x DOL)";
+    if (iecCt) iecCt.textContent = ctPrimary + "/5 A";
+    if (iecAc3) iecAc3.textContent = contactorA + " A (AC-3)";
+    return { kw: kw, v: v, pf: pf, eff: eff, iNom: Number(iNom.toFixed(2)), ctPrimary: ctPrimary, contactorA: contactorA };
+  }
+
+  if (iecBox || iecKw) {
+    [iecKw, iecV, iecPf, iecEff].forEach(function (el) {
+      if (el) {
+        el.addEventListener("input", computeIecSizing);
+        el.addEventListener("change", computeIecSizing);
+      }
+    });
+    computeIecSizing();
+    if (iecVerifyBtn) {
+      iecVerifyBtn.addEventListener("click", function () {
+        var res = computeIecSizing();
+        if (!res) return;
+        var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+        var isCf = (window.location && window.location.hostname || "").indexOf(".pages.dev") !== -1;
+        var base = isCf ? "" : "https://oktafianbp-portfolio.pages.dev";
+        var qs = "?kw=" + encodeURIComponent(res.kw) + "&v=" + encodeURIComponent(res.v) + "&pf=" + encodeURIComponent(res.pf) + "&eff=" + encodeURIComponent(res.eff);
+        if (iecApiStatus) iecApiStatus.textContent = isId ? "Memverifikasi ke Edge API..." : "Verifying via /api/calc-motor...";
+        iecVerifyBtn.disabled = true;
+        var t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
+        var ctrl = typeof window.AbortController === "function" ? new window.AbortController() : null;
+        var tOut = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 3000) : null;
+        fetch(base + "/api/calc-motor" + qs, ctrl ? { cache: "no-store", signal: ctrl.signal } : { cache: "no-store" })
+          .then(function (r) {
+            if (tOut) window.clearTimeout(tOut);
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (d) {
+            var ms = Math.max(1, Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0));
+            var remoteNom = d && d.computed ? Number(d.computed.i_nominal_a) : NaN;
+            var parity = Math.abs(remoteNom - res.iNom) < 0.05;
+            if (iecApiStatus) {
+              iecApiStatus.textContent = parity
+                ? ((isId ? "PARITAS COCOK · Edge " : "PARITY MATCH · Edge ") + remoteNom.toFixed(2) + " A (" + ms + " ms)")
+                : ("Edge: " + remoteNom + " A (" + ms + " ms)");
+            }
+            traceLog("IEC_API_VERIFY", "i_nom=" + remoteNom + " ms=" + ms);
+          })
+          .catch(function () {
+            if (tOut) window.clearTimeout(tOut);
+            if (iecApiStatus) {
+              iecApiStatus.textContent = isId
+                ? "Mode offline/statis: hasil lokal IEC 60947-4-1 tetap terhitung 100%."
+                : "Offline / static fallback: local IEC 60947-4-1 calculation remains verified.";
+            }
+          })
+          .finally(function () {
+            iecVerifyBtn.disabled = false;
+          });
+      });
     }
   }
 

@@ -5,7 +5,7 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "18.1.0",
+    version: "18.2.0",
     architecture: {
       mpa_pages: 21,
       industrial_os_apps: 5,

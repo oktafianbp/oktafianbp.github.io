@@ -37,14 +37,14 @@
   <script src="../scripts/theme-boot.js?v=13.0.0"></script>
   <link rel="stylesheet" href="../styles/tokens.css?v=13.0.0">
   <link rel="stylesheet" href="../scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
-  <link rel="stylesheet" href="../styles/monograph.css?v=18.1.0">
-  <link rel="stylesheet" href="../styles/v9_atelier.css?v=18.1.0">
-  <link rel="stylesheet" href="../styles/v13_apps.css?v=18.1.0">
+  <link rel="stylesheet" href="../styles/monograph.css?v=18.2.0">
+  <link rel="stylesheet" href="../styles/v9_atelier.css?v=18.2.0">
+  <link rel="stylesheet" href="../styles/v13_apps.css?v=18.2.0">
   <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=14.0.0">
-  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=18.1.0">
-  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=18.1.0">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=18.2.0">
+  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=18.2.0">
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ISA-101 SCADA Control Room & 7-State Alarm Matrix | Oktafian Bayu Prakosa, S.T.", "description": "Interactive IEC 60617 20 kV + 15 kW Motor Protection Control Room with Select-Before-Operate and Sparkplug B quality.", "url": "https://oktafianbp.github.io/scada/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ISA-101 SCADA Control Room & 7-State Alarm Matrix", "item": "https://oktafianbp.github.io/scada/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ISA-101 SCADA Control Room & 7-State Alarm Matrix | Oktafian Bayu Prakosa, S.T.", "description": "Interactive IEC 60617 20 kV + 15 kW Motor Protection Control Room with Select-Before-Operate and Sparkplug B quality.", "url": "https://oktafianbp.github.io/scada/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-09"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Industrial OS", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "ISA-101 SCADA Control Room & 7-State Alarm Matrix", "item": "https://oktafianbp.github.io/scada/"}]}]}</script>
 
 </head>
 <body data-root="../">
@@ -59,18 +59,35 @@
   <div class="status-telemetry-bar" role="region" aria-label="Live availability and edge origin telemetry">
     <div class="status-telemetry-inner">
       <div class="status-telemetry-left">
-        <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span>AVAILABLE · GLOBAL RELOCATION</span>
-        <span id="status-wib-clock">UTC+7 WIB</span>
-        <span id="status-edge-origin">REV 18.1 · BLENDER CAD PBR OS</span>
+        <span class="status-pill-inline"><span class="status-led" aria-hidden="true"></span><span data-i18n="top.avail">AVAILABLE · GLOBAL READY</span></span>
+        <span aria-hidden="true">·</span>
+        <span id="status-wib-clock">--:-- WIB</span>
+        <span aria-hidden="true">·</span>
+        <span id="status-edge-origin">REV 18.2 · OKTAFIAN OS</span>
       </div>
       <div class="status-telemetry-right">
-        <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" title="Toggle WebGL 3D Engine Full or Eco 2D fallback">3D: FULL</button>
-        <button type="button" class="status-mini-btn" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" title="Open Live Interview Screen-Share Deck (key P)">DECK [P]</button>
-        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" title="Verify 7 external cryptographic and academic proof anchors">PROOFS</button>
-        <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" title="Open Live HR Interview Scorecard">SCORECARD</button>
-        <button type="button" class="status-mini-btn" id="grid-toggle-btn" aria-pressed="false" title="Toggle CAD 12-column blueprint grid (key G)">GRID [G]</button>
-        <button type="button" class="status-mini-btn" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" title="Toggle read-only SCADA event trace (key S)">TRACE [S]</button>
-      <a class="status-mini-btn" href="../resume.json">resume.json</a>
+        <button type="button" class="status-mini-btn" id="engine3d-mode-btn" aria-pressed="true" data-i18n="top.engine3d" title="Cycle 3D detail: Full / Eco / Off" aria-label="3D: FULL - Cycle 3D detail (Full / Eco)">3D: FULL</button>
+        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Verify 7 external cryptographic and academic proof anchors">7 Proofs</button>
+        <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" data-i18n="top.scorecard" title="Open Live HR Interview Scorecard">HR Score</button>
+        <div class="tools-popover-wrap">
+          <button id="tools-popover-btn" type="button" class="status-mini-btn status-chip-btn" aria-expanded="false" aria-controls="tools-popover"><span data-i18n="top.tools">Tools</span> <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5L5 6.5L8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <div id="tools-popover" class="tools-popover" role="region" aria-label="Workspace Tools and Telemetry" hidden>
+            <div class="tools-pop-list">
+              <button type="button" class="tools-pop-item" id="deck-open-btn" aria-haspopup="dialog" aria-controls="deck-dialog" data-i18n="tools.deck">Interview Deck [P]</button>
+              <button type="button" class="tools-pop-item" id="grid-toggle-btn" aria-pressed="false" data-i18n="tools.grid">Design Grid [G]</button>
+              <button type="button" class="tools-pop-item" id="trace-toggle-btn" aria-expanded="false" aria-controls="scada-trace-drawer" data-i18n="tools.blueprint">Blueprint Mode [S]</button>
+              <a class="tools-pop-item" href="../resume.json" target="_blank" rel="noopener noreferrer">resume.json</a>
+              <a class="tools-pop-item" href="../llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+            </div>
+            <div id="tools-telemetry" class="tools-telemetry">
+              <div class="tel-row"><span data-i18n="tel.origin">Origin</span><code id="tel-origin">--</code></div>
+              <div class="tel-row"><span data-i18n="tel.health">/api/health</span><code id="tel-health" data-i18n="tel.pending">Checking...</code></div>
+              <div class="tel-row"><span data-i18n="tel.webgl">WebGL Slots</span><code id="tel-webgl">0/4</code></div>
+              <div class="tel-row"><span data-i18n="tel.assets">3D Assets</span><code id="tel-glb">7 GLB · 515.4 KB</code></div>
+              <div class="tel-row"><span data-i18n="tel.sw">SW Cache</span><code id="tel-sw">obp-workspace-v18-2-0</code></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -109,7 +126,7 @@
         <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog" data-i18n="nav.contact">Hire / Contact</button>
         <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <span id="mobile-nav-label">Menu</span>
+          <span id="mobile-nav-label" data-i18n="nav.menu">Menu</span>
         </button>
       </div>
     </div>
@@ -145,25 +162,25 @@
     
 <article class="case-article" aria-label="ISA-101 SCADA Control Room">
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-    <a href="../index.html">Industrial OS</a>
+    <a href="../index.html" data-i18n="app.bc_home">Industrial OS</a>
     <span aria-hidden="true">/</span>
-    <span>SCADA Control Room</span>
+    <span data-i18n="scada.bc">SCADA Control Room</span>
   </nav>
 
   <section class="app-hero-strip" aria-label="Control Room Header">
     <div class="app-hero-id">
       <img src="../assets/favicon.svg" width="28" height="28" fetchpriority="high" alt="Oktafian Industrial OS Mark">
       <div>
-        <h1>ISA-101 SCADA Control Room &amp; ISA-18.2 Alarm Matrix</h1>
-        <p class="app-hero-sub">20 kV Feeder PMT-201 + 15 kW Compressor Motor Protection · Select-Before-Operate (SBO) &amp; MQTT Sparkplug B Quality</p>
+        <h1 data-i18n="scada.h1">ISA-101 SCADA Control Room &amp; ISA-18.2 Alarm Matrix</h1>
+        <p class="app-hero-sub" data-i18n="scada.sub">20 kV Feeder PMT-201 + 15 kW Compressor Motor Protection · Select-Before-Operate (SBO) &amp; MQTT Sparkplug B Quality</p>
       </div>
     </div>
     <div class="app-hero-tools">
       <span class="app-tag-sim">[SIMULATED / CLEAN-ROOM HMI]</span>
-      <button type="button" class="app-btn-dark" id="scada-flow-btn" aria-pressed="false">Pause Flow</button>
-      <button type="button" class="app-btn-dark" id="scada-audio-btn" aria-pressed="false">Sound: Muted</button>
-      <button type="button" class="app-btn-dark" id="scada-export-soe">Export SOE CSV</button>
-      <button type="button" class="app-btn-dark" id="scada-export-fat">Signed FAT (.md)</button>
+      <button type="button" class="app-btn-dark" id="scada-flow-btn" aria-pressed="false" data-i18n="scada.btn_flow">Pause Flow</button>
+      <button type="button" class="app-btn-dark" id="scada-audio-btn" aria-pressed="false" data-i18n="scada.btn_audio">Sound: Muted</button>
+      <button type="button" class="app-btn-dark" id="scada-export-soe" data-i18n="scada.btn_soe">Export SOE CSV</button>
+      <button type="button" class="app-btn-dark" id="scada-export-fat" data-i18n="scada.btn_fat">Signed FAT (.md)</button>
     </div>
   </section>
 
@@ -199,19 +216,19 @@
 
     <section class="app-canvas" aria-label="Active SCADA Canvas">
       <div class="app-panel-title">
-        <span id="scada-view-heading">L2 · 20 kV / 400 V Substation &amp; 15 kW Motor Protection SLD</span>
+        <h2 id="scada-view-heading" data-i18n="scada.view_h2">L2 · 20 kV / 400 V Substation &amp; 15 kW Motor Protection SLD</h2>
         <span id="scada-sys-badge" class="alarm-badge alarm-normal mono">SYS NORMAL · 25.64 A</span>
       </div>
 
       <div id="scada-view-l2-sld" data-scada-panel>
         <div class="scada-sld-stage" id="scada-sld-stage">
-          <svg viewBox="0 0 760 270" role="img" aria-label="Interactive IEC 60617 Single-Line Diagram for 20 kV Bus and 15 kW Motor">
+          <svg viewBox="0 0 760 270" role="group" aria-label="Interactive IEC 60617 Single-Line Diagram for 20 kV Bus and 15 kW Motor">
             <rect x="0" y="0" width="760" height="270" fill="#090D11" rx="6"/>
             <line x1="30" y1="36" x2="730" y2="36" stroke="#34D399" stroke-width="3"/>
             <text x="32" y="25" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">20 kV BUS A (UP3 SURAKARTA / PDKB REF)</text>
 
             <line x1="170" y1="36" x2="170" y2="70" stroke="#34D399" stroke-width="2.5"/>
-            <g class="iec-device" id="sld-pmt" tabindex="0" role="button" aria-label="PMT-201 20 kV Circuit Breaker. Click to open SBO faceplate">
+            <g class="iec-device" id="sld-pmt" tabindex="0" role="button" aria-label="PMT-201 CLOSED - 20 kV Circuit Breaker. Click to open SBO faceplate">
               <rect x="148" y="70" width="44" height="36" rx="4" fill="#14332D" stroke="#34D399" stroke-width="2"/>
               <path d="M162 80l16 16M178 80l-16 16" stroke="#F3F5F7" stroke-width="2"/>
               <text x="198" y="85" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">PMT-201</text>
@@ -219,7 +236,7 @@
             </g>
 
             <line id="sld-line-1" class="flow-pulse" x1="170" y1="106" x2="170" y2="142" stroke="#34D399" stroke-width="2.5"/>
-            <g class="iec-device" id="sld-lbs" tabindex="0" role="button" aria-label="LBS-202 Load Break Switch. Click to open SBO faceplate">
+            <g class="iec-device" id="sld-lbs" tabindex="0" role="button" aria-label="LBS-202 / DS-203 - Load Break Switch. Click to open SBO faceplate">
               <circle cx="170" cy="148" r="6" fill="#090D11" stroke="#34D399" stroke-width="2"/>
               <line id="sld-lbs-blade" x1="170" y1="148" x2="170" y2="178" stroke="#34D399" stroke-width="2.5"/>
               <circle cx="170" cy="182" r="5" fill="#090D11" stroke="#34D399" stroke-width="2"/>
@@ -234,7 +251,7 @@
             </g>
 
             <line id="sld-line-3" class="flow-pulse" x1="372" y1="187" x2="470" y2="187" stroke="#34D399" stroke-width="2.5"/>
-            <g class="iec-device" id="sld-km1" tabindex="0" role="button" aria-label="KM1 Fuji SC-N2 50 A Contactor. Click for Select-Before-Operate">
+            <g class="iec-device" id="sld-km1" tabindex="0" role="button" aria-label="KM1 RUN - Fuji SC-N2 50 A Contactor. Click for Select-Before-Operate">
               <rect x="470" y="167" width="70" height="40" rx="5" fill="#14332D" stroke="#34D399" stroke-width="2"/>
               <text x="505" y="184" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">KM1</text>
               <text id="sld-km1-txt" x="505" y="199" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="11">RUN</text>
@@ -245,11 +262,11 @@
               <line x1="574" y1="177" x2="574" y2="128" stroke="#FDE68A" stroke-width="1.5" stroke-dasharray="3 3"/>
               <rect x="520" y="72" width="180" height="56" rx="6" fill="#18212A" stroke="#3B82F6" stroke-width="1.5"/>
               <text x="530" y="91" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="11" font-weight="700">PM2230 RS-485 + MAX31865</text>
-              <text id="sld-telemetry-txt" x="530" y="111" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="11.5">25.64 A · 380.0 V · 62.4 C</text>
+              <text id="sld-telemetry-txt" x="530" y="111" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="11.5">25.64 A · 380.0 V · 62.4 &deg;C</text>
             </g>
 
             <line id="sld-line-4" class="flow-pulse" x1="540" y1="187" x2="646" y2="187" stroke="#34D399" stroke-width="2.5"/>
-            <g class="iec-device" id="sld-motor" tabindex="0" role="button" aria-label="M1 15 kW 3-Phase Induction Motor. Click for faceplate">
+            <g class="iec-device" id="sld-motor" tabindex="0" role="button" aria-label="M 3~ 15 kW · TT-101 - M1 3-Phase Induction Motor. Click for faceplate">
               <circle cx="678" cy="187" r="30" fill="#14332D" stroke="#34D399" stroke-width="2.5"/>
               <path class="rotor-spin" id="sld-rotor-glyph" d="M678 164v8M678 202v8M655 187h8M693 187h8" stroke="#5EEAD4" stroke-width="2"/>
               <text x="678" y="191" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="13" font-weight="700">M 3~</text>
@@ -262,7 +279,7 @@
           <button type="button" class="app-btn-dark is-active" data-chaos="nominal">Nominal (25.64 A)</button>
           <button type="button" class="app-btn-dark app-btn-warn" data-chaos="inrush">DOL Start (180 A / 4.2s)</button>
           <button type="button" class="app-btn-dark app-btn-danger" data-chaos="overcurrent">Inject Locked Rotor (34.8 A)</button>
-          <button type="button" class="app-btn-dark app-btn-danger" data-chaos="pt100">Inject PT100 Overheat (108 C)</button>
+          <button type="button" class="app-btn-dark app-btn-danger" data-chaos="pt100">Inject PT100 Overheat (108 &deg;C)</button>
           <button type="button" class="app-btn-dark app-btn-warn" data-chaos="sag">Inject Grid Sag (332 V)</button>
           <button type="button" class="app-btn-dark app-btn-danger" data-chaos="ndeath">Simulate Sparkplug NDEATH</button>
         </div>
@@ -274,8 +291,8 @@
               <p class="webgl-stage-sub">Synchronizes live with Select-Before-Operate switching and ISA-18.2 alarm states.</p>
             </div>
             <div class="webgl-stage-actions">
-              <button type="button" class="webgl-ctrl-btn" data-3d-scan="scada-3d-canvas">Scan Pulse</button>
-              <button type="button" class="webgl-ctrl-btn" data-3d-reset="scada-3d-canvas">Reset 3D</button>
+              <button type="button" class="webgl-ctrl-btn" data-3d-scan="scada-3d-canvas" data-i18n="app.scan_pulse">Scan Pulse</button>
+              <button type="button" class="webgl-ctrl-btn" data-3d-reset="scada-3d-canvas" data-i18n="app.reset_3d">Reset 3D</button>
             </div>
           </div>
           <div class="webgl-stage-viewport is-compact">
@@ -288,7 +305,7 @@
         <div class="kv-grid">
           <div class="kv-box"><div class="kv-key">Line Current (I_avg)</div><div class="kv-val mono" id="scada-k-i">25.64 A</div></div>
           <div class="kv-box"><div class="kv-key">Line Voltage (V_LL)</div><div class="kv-val mono" id="scada-k-v">380.0 V</div></div>
-          <div class="kv-box"><div class="kv-key">Bearing RTD (TT-101)</div><div class="kv-val mono" id="scada-k-t">62.4 C</div></div>
+          <div class="kv-box"><div class="kv-key">Bearing RTD (TT-101)</div><div class="kv-val mono" id="scada-k-t">62.4 &deg;C</div></div>
           <div class="kv-box"><div class="kv-key">Core 1 Scan / Core 0 HMI</div><div class="kv-val mono">500 ms / &lt;10 ms</div></div>
           <div class="kv-box"><div class="kv-key">Trip / DOL Debounce</div><div class="kv-val mono">&gt;= 29.49 A / 7.0 s</div></div>
           <div class="kv-box"><div class="kv-key">20 kV PDKB Context</div><div class="kv-val mono">347 jobs · 0 K3</div></div>
@@ -318,11 +335,11 @@
         </div>
       </div>
 
-      <h2 style="margin:14px 0 8px;font-size:0.95rem;color:#F3F5F7;">ISA-18.2 / IEC 62682 Seven-State Alarm Annunciator</h2>
+      <h2 style="margin:14px 0 8px;font-size:0.95rem;color:#F3F5F7;" data-i18n="scada.isa18_h2">ISA-18.2 / IEC 62682 Seven-State Alarm Annunciator</h2>
       <div class="app-hero-tools" style="margin-bottom:8px;">
-        <button type="button" class="app-btn-dark" id="scada-ack-all">Acknowledge All</button>
-        <button type="button" class="app-btn-dark" id="scada-shelve-btn">Shelve Non-Trip 60s</button>
-        <button type="button" class="app-btn-dark" id="scada-reset-latch">Reset NVS Latch</button>
+        <button type="button" class="app-btn-dark" id="scada-ack-all" data-i18n="scada.btn_ack_all">Acknowledge All</button>
+        <button type="button" class="app-btn-dark" id="scada-shelve-btn" data-i18n="scada.btn_shelve">Shelve Non-Trip 60s</button>
+        <button type="button" class="app-btn-dark" id="scada-reset-latch" data-i18n="scada.btn_reset_latch">Reset NVS Latch</button>
       </div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="ISA-18.2 Seven-State Alarm Annunciator">
         <table class="app-dark-table">
@@ -336,7 +353,7 @@
 
     <aside class="app-inspector" aria-label="L4 Select-Before-Operate Faceplate">
       <div class="app-panel-title">
-        <span>L4 Device Faceplate</span>
+        <h2 data-i18n="scada.faceplate_h2">L4 Device Faceplate</h2>
         <span class="mono" id="sbo-device-id" style="font-size:0.78rem;color:#5EEAD4;">KM1 · 50A AC-3</span>
       </div>
       <p id="sbo-device-desc" style="margin:0;font-size:0.8rem;color:#A6B1BC;">Select equipment on the SLD to operate via 2-step Select-Before-Operate (Escape cancels).</p>
@@ -371,7 +388,7 @@
           <div class="footer-brand-name">Oktafian Bayu Prakosa, S.T.</div>
           <p class="footer-brand-meta">Madiun &amp; Yogyakarta, Indonesia · <a href="mailto:ooktafian77@gmail.com">ooktafian77@gmail.com</a></p>
           <span class="footer-avail-pill mono">Open to Global Relocation · Available Immediately</span>
-          <p class="footer-keys-hint mono">Shortcuts: [G] Grid · [S] Trace · [?] Ask · [P] Deck · [Ctrl+K] Jump</p>
+          <p class="footer-keys-hint mono" data-i18n="footer.shortcuts">Shortcuts: [G] Grid · [S] Blueprint · [?] Ask · [P] Slide · [Ctrl+K] Jump</p>
         </div>
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_apps">Interactive Apps</p>
@@ -403,7 +420,7 @@
         </div>
       </div>
       <div class="footer-bottom-bar mono">
-        <span>REV 18.1 · Oktafian Blender CAD PBR OS</span>
+        <span>REV 18.2 · Oktafian Blender CAD PBR OS</span>
         <span>5 Live Apps · 7 Blender CAD GLBs · Remote MCP · OpenAPI 3.1 · A2A · ISO 24495-1 · PUIL 2020 · WCAG 2.2 AA / APCA</span>
       </div>
     </div>
@@ -433,14 +450,14 @@
   </nav>
 
   <dialog id="cmd-dialog" class="modal-dialog cmd-dialog" aria-labelledby="cmd-heading">
-    <h2 id="cmd-heading" class="sr-only">Workspace Quick Jump Fuzzy Search</h2>
+    <h2 id="cmd-heading" class="sr-only" data-i18n="cmd.heading">Workspace Quick Jump Fuzzy Search</h2>
     <div class="cmd-head">
       <label for="cmd-input" class="sr-only">Fuzzy search case studies, interactive labs, simulators, and CV tracks</label>
-      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
+      <input id="cmd-input" class="cmd-input" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" data-i18n-placeholder="cmd.placeholder" placeholder="Fuzzy search case studies, labs, Siemens, Modbus, CV PDF...">
       <button type="button" class="hdr-btn" id="cmd-close" aria-label="Esc close quick jump dialog">Esc</button>
     </div>
     <ul id="cmd-list" class="cmd-list" role="listbox" aria-label="Available quick jump targets"></ul>
-    <p id="cmd-empty" class="cmd-empty" hidden>No matching command found.</p>
+    <p id="cmd-empty" class="cmd-empty" data-i18n="cmd.empty" hidden>No matching command found.</p>
     <div class="cmd-foot">
       <span><kbd>Up</kbd>/<kbd>Down</kbd> navigate · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span>
       <span>Powered by Fuse.js (Offline)</span>
@@ -449,16 +466,16 @@
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
-      <button type="button" class="hdr-btn" id="adr-close">Close (Esc)</button>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
   </dialog>
 
   <dialog id="contact-dialog" class="modal-dialog contact-dialog" aria-labelledby="contact-heading">
     <div class="modal-bar">
-      <h2 id="contact-heading">Interview Packet &amp; Multi-Channel Contact</h2>
-      <button type="button" class="hdr-btn" id="contact-close">Close (Esc)</button>
+      <h2 id="contact-heading" data-i18n="contact.heading">Interview Packet &amp; Multi-Channel Contact</h2>
+      <button type="button" class="hdr-btn" id="contact-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <p class="item-org">Zero-friction outreach keeping a permanent copy in your Sent folder. Choose a role track to prefill Gmail, LinkedIn InMail, an RFC 5545 calendar invite, and the matching 2-page ATS PDF.</p>
     <div class="contact-form-grid">
@@ -589,9 +606,9 @@
       </div>
       <div class="deck-controls">
         <span id="deck-counter" class="mono">1 / 6</span>
-        <button type="button" class="hdr-btn" id="deck-prev-btn" aria-label="Previous slide">Prev</button>
-        <button type="button" class="hdr-btn" id="deck-next-btn" aria-label="Next slide">Next</button>
-        <button type="button" class="hdr-btn" id="deck-close-btn">Close (Esc)</button>
+        <button type="button" class="hdr-btn" id="deck-prev-btn" data-i18n="lb.prev" aria-label="Previous slide">Prev</button>
+        <button type="button" class="hdr-btn" id="deck-next-btn" data-i18n="lb.next" aria-label="Next slide">Next</button>
+        <button type="button" class="hdr-btn" id="deck-close-btn" data-i18n="ask.close">Close (Esc)</button>
       </div>
     </div>
     <div id="deck-stage" class="deck-stage" data-spotlight tabindex="0" aria-live="polite"></div>
@@ -604,9 +621,9 @@
         <span class="ask-badge mono">THIRD-PARTY &amp; CRYPTOGRAPHIC AUTHENTICITY LEDGER</span>
         <h2 id="verify-heading" data-i18n="verify.heading">Verify External Evidence Anchors (7 Proofs)</h2>
       </div>
-      <button type="button" class="hdr-btn" id="verify-close-btn">Close (Esc)</button>
+      <button type="button" class="hdr-btn" id="verify-close-btn" data-i18n="ask.close">Close (Esc)</button>
     </div>
-    <p class="item-org">Every headline figure in this dossier links to an independently verifiable publisher DOI, university repository, ETS credential, or live automated CI/SBOM pipeline.</p>
+    <p class="item-org" data-i18n="verify.sub">Every headline figure in this dossier links to an independently verifiable publisher DOI, university repository, ETS credential, or live automated CI/SBOM pipeline.</p>
     <div class="verify-list">
       <div class="verify-row">
         <div><strong>01 · Peer-Reviewed Solar PV Publication (JUPAMU DOI)</strong><span>600 Wp off-grid LiFePO4 street lighting, 87.6% CAPEX cut, Vol. 1 No. 3 May 2026 · DOI: <code>10.66031/jupamu.v1i3.297</code></span></div>
@@ -633,7 +650,7 @@
         <a class="btn btn-outline btn-sm" href="../index.html#telemetry">Inspect CI Table -&gt;</a>
       </div>
       <div class="verify-row">
-        <div><strong>07 · Dual-Origin Edge Telemetry &amp; Machine-Readable Dossier</strong><span>Live GitHub Pages + Cloudflare Pages D1/Turnstile + 11 Edge APIs + OpenAPI 3.1 + A2A Agent Card + JSON Resume v1.0</span></div>
+        <div><strong>07 · Dual-Origin Edge Telemetry &amp; Machine-Readable Dossier</strong><span>Live GitHub Pages + Cloudflare Pages D1/Turnstile + 13 Edge APIs + OpenAPI 3.1 + A2A Agent Card + JSON Resume v1.0</span></div>
         <a class="btn btn-outline btn-sm" href="https://oktafianbp-portfolio.pages.dev/api/dossier" target="_blank" rel="noopener noreferrer">Inspect API -&gt;</a>
       </div>
     </div>
@@ -643,10 +660,11 @@
     <div class="modal-bar">
       <div>
         <span class="ask-badge mono">STUDIO 3D CONCEPT MOCKUP // VITORA GALLERY VIEW</span>
-        <h2 id="mockup-lb-title">3D Concept Mockup Plate</h2>
+        <h2 id="mockup-lb-title" data-i18n="lb.title">3D Concept Mockup Plate</h2>
       </div>
       <div class="deck-controls">
         <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
         <button type="button" class="hdr-btn" id="mockup-lb-close" data-i18n="ask.close">Close (Esc)</button>
@@ -656,7 +674,7 @@
       <img id="mockup-lb-img" src="../assets/media/solar_map.webp" width="713" height="477" alt="Field evidence viewer">
     </div>
     <div class="mockup-lightbox-meta">
-      <span id="mockup-lb-spec" class="mono" style="font-size:0.78rem;color:#A6B1BC;">Ultra-wide ISA-101 Monitor + Field Tablet</span>
+      <span id="mockup-lb-spec" class="mono">Ultra-wide ISA-101 Monitor + Field Tablet</span>
       <a class="btn btn-primary btn-sm" id="mockup-lb-cta" href="../scada/">Open Workbench -&gt;</a>
     </div>
   </dialog>
@@ -667,13 +685,13 @@
         <span class="ask-badge mono">STRUCTURED HIRING RUBRIC · ATS &amp; PANEL EXPORT</span>
         <h2 id="scorecard-heading" data-i18n="scorecard.heading">Live HR &amp; Engineering Evaluation Scorecard</h2>
       </div>
-      <button type="button" class="hdr-btn" id="scorecard-close-btn">Close (Esc)</button>
+      <button type="button" class="hdr-btn" id="scorecard-close-btn" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <p class="item-org" data-i18n="scorecard.sub">Check verified competencies during screening or interviews and copy a clean evaluation packet formatted for ATS notes, Slack, or hiring panels (stored locally in sessionStorage only).</p>
     <div class="scorecard-summary-bar">
       <span id="scorecard-score-pill" class="matcher-verdict-pill mono">6 / 6 VERIFIED</span>
       <button type="button" class="btn btn-primary btn-sm" id="scorecard-copy-btn" data-i18n="scorecard.copy">Copy ATS Evaluation Packet</button>
-      <button type="button" class="hdr-btn" id="scorecard-reset-btn">Reset All</button>
+      <button type="button" class="hdr-btn" id="scorecard-reset-btn" data-i18n="scorecard.reset">Reset All</button>
     </div>
     <div id="scorecard-list" class="scorecard-list">
       <label class="scorecard-item"><input type="checkbox" class="sc-check" value="20 kV Power &amp; PDKB Reliability (PT PLN ULP Kartasura Kerja Praktik, 347 jobs, 18,143.2 kWh preserved, 0 K3 incidents)" checked><span><strong>Power &amp; 20 kV Protection:</strong> PT PLN ULP Kartasura Kerja Praktik, 347 PDKB jobs, &gt;55% SAIDI cut, 18,143.2 kWh saved, 0 K3 (<a href="../projects/pln-20kv-pdkb/">PLN Study</a> &middot; <a href="../projects/kkn-rth-cingkrang-solar/">KKN Solar</a>)</span></label>
@@ -692,16 +710,16 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=18.1.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=18.1.0" defer></script>
-  <script src="../scripts/v11_flagship.js?v=18.1.0" defer></script>
+  <script src="../scripts/main.js?v=18.2.0" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=18.2.0" defer></script>
+  <script src="../scripts/v11_flagship.js?v=18.2.0" defer></script>
   <script src="../scripts/v12_copilot.js?v=14.0.0" defer></script>
   <script src="../scripts/v13_os.js?v=14.0.0" defer></script>
   <script src="../scripts/v14_3d_studio.js?v=14.0.0" defer></script>
-  <script src="../scripts/v15_webgl_core.js?v=18.1.0" defer></script>
-  <script src="../scripts/v15_scenes.js?v=18.1.0" defer></script>
-  <script src="../scripts/v17_three_pbr_core.js?v=18.1.0" defer></script>
-  <script src="../scripts/v16_3d_experience.js?v=18.1.0" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=18.2.0" defer></script>
+  <script src="../scripts/v15_scenes.js?v=18.2.0" defer></script>
+  <script src="../scripts/v17_three_pbr_core.js?v=18.2.0" defer></script>
+  <script src="../scripts/v16_3d_experience.js?v=18.2.0" defer></script>
   
 <script src="../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../scripts/app_scada.js?v=13.0.0" defer></script>

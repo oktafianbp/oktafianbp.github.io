@@ -461,6 +461,7 @@
   gap: 6px;
 }
 
+.iso3d-inspector-box h3,
 .iso3d-inspector-box h4 {
   margin: 0;
   font-size: 0.96rem;
@@ -530,6 +531,20 @@
   overflow: hidden;
   background: #070A0E;
   border: 1px solid #24303D;
+  cursor: zoom-in;
+}
+
+.mockup-lightbox-stage:focus-visible {
+  outline: 2px solid #5EEAD4;
+  outline-offset: 2px;
+}
+
+.mockup-lightbox-stage.is-zoomed {
+  cursor: grab;
+}
+
+.mockup-lightbox-stage.is-panning {
+  cursor: grabbing;
 }
 
 .mockup-lightbox-stage img {
@@ -537,6 +552,15 @@
   max-height: 58vh;
   object-fit: contain;
   display: block;
+  transform-origin: center center;
+  transform: translate3d(var(--lb-x, 0px), var(--lb-y, 0px), 0) scale(var(--lb-scale, 1));
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+}
+
+#mockup-lb-spec {
+  font-size: 0.78rem;
+  color: #B8C3CE;
 }
 
 .mockup-lightbox-meta {
@@ -559,9 +583,13 @@
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .studio-3d-card,
   .saltmere-dial,
-  .twin-3d-viewport {
+  .twin-3d-viewport,
+  .mockup-lightbox-stage img {
     transform: none;
     transition: none;
+  }
+  .mockup-lightbox-stage.is-zoomed img {
+    transform: translate3d(var(--lb-x, 0px), var(--lb-y, 0px), 0) scale(var(--lb-scale, 1));
   }
   .scan-beam {
     display: none;

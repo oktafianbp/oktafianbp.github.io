@@ -1,6 +1,6 @@
 /**
  * GET /api/openapi.json
- * Live OpenAPI 3.1.0 specification covering all 13 Cloudflare Edge API endpoints (v13.0.0).
+ * Live OpenAPI 3.1.0 specification covering all 13 Cloudflare Edge API endpoints (18.2.0).
  */
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -13,7 +13,7 @@ const SPEC = {
   openapi: "3.1.0",
   info: {
     title: "Oktafian Bayu Prakosa, S.T. - Industrial OS & Dossier Edge API",
-    version: "13.0.0",
+    version: "18.2.0",
     summary: "Zero-login Cloudflare Pages Functions API featuring a Remote MCP JSON-RPC 2.0 server, IEC 60947-4-1 motor solver, 45-chunk BM25 RAG Q&A, JD matcher, vCard/ICS exports, SVG cards, and Turnstile-gated D1 contact intake.",
     contact: {
       name: "Oktafian Bayu Prakosa, S.T.",
@@ -26,7 +26,7 @@ const SPEC = {
     { url: "https://oktafianbp-portfolio.pages.dev", description: "Cloudflare Pages Global Edge" },
   ],
   paths: {
-    "/api/health": { get: { summary: "Edge runtime health & 13-endpoint inventory", responses: { "200": { description: "Healthy v13.0.0 manifest" } } } },
+    "/api/health": { get: { summary: "Edge runtime health & 13-endpoint inventory", responses: { "200": { description: "Healthy 18.2.0 manifest" } } } },
     "/api/edge-telemetry": { get: { summary: "Cloudflare PoP, TLS, HTTP protocol, geo-framing & repo CI telemetry", responses: { "200": { description: "Live Cloudflare request metadata" } } } },
     "/api/mcp": {
       get: { summary: "Remote MCP server metadata & client config snippet", responses: { "200": { description: "MCP 2025-03-26 discovery JSON" } } },
@@ -53,9 +53,9 @@ const SPEC = {
       post: { summary: "POST natural-language question payload { q, mode }", responses: { "200": { description: "Grounded dossier response" } } },
     },
     "/api/dossier": { get: { summary: "Structured machine-readable candidate summary, apps & external proof anchors", responses: { "200": { description: "Dossier JSON" } } } },
-    "/api/interview-ics": { get: { summary: "Download RFC 5545 iCalendar interview invite", parameters: [{ name: "track", in: "query", schema: { type: "string", enum: ["power", "systems", "master"] } }], responses: { "200": { description: "text/calendar .ics download" } } } },
+    "/api/interview-ics": { get: { summary: "Download RFC 5545 iCalendar interview invite", parameters: [{ name: "track", in: "query", schema: { type: "string", enum: ["power", "systems", "risk", "hybrid"] } }], responses: { "200": { description: "text/calendar .ics download" } } } },
     "/api/vcard": { get: { summary: "Download privacy-safe RFC 6350 vCard contact (.vcf)", responses: { "200": { description: "text/vcard download without private phone PII" } } } },
-    "/api/badge.svg": { get: { summary: "Dynamic SVG telemetry badge", parameters: [{ name: "metric", in: "query", schema: { type: "string", enum: ["ci", "edge", "sbom", "toefl", "pdkb", "tests", "apps"] } }], responses: { "200": { description: "image/svg+xml badge" } } } },
+    "/api/badge.svg": { get: { summary: "Dynamic SVG telemetry badge", parameters: [{ name: "metric", in: "query", schema: { type: "string", enum: ["ci", "availability", "labs", "edge", "apps", "repos"] } }], responses: { "200": { description: "image/svg+xml badge" } } } },
     "/api/card.svg": { get: { summary: "Dynamic Swiss-Industrial SVG Engineering Proof Card", parameters: [{ name: "track", in: "query", schema: { type: "string", enum: ["power", "systems", "master"] } }], responses: { "200": { description: "640x210 image/svg+xml proof card" } } } },
     "/api/openapi.json": { get: { summary: "This OpenAPI 3.1.0 specification document", responses: { "200": { description: "application/openapi+json document" } } } },
     "/api/contact": {

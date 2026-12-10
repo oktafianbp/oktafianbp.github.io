@@ -14,8 +14,8 @@
     },
     {
       "label": "UART Burst Latency",
-      "value": "25.0",
-      "unit": "ms @ 9600"
+      "value": "25.0 ms",
+      "unit": "UART @ 9600"
     },
     {
       "label": "Auto-Light Duty",
@@ -24,8 +24,8 @@
     },
     {
       "label": "Thermal Alert",
-      "value": "32.0",
-      "unit": "deg C DHT22"
+      "value": "32.0 °C",
+      "unit": "DHT22 Alert"
     }
   ],
   "chart": {
@@ -34,7 +34,7 @@
     "series_labels": [
       "LDR ADC (V0)",
       "TCRT5000 ADC (V1)",
-      "DHT22 Temp (C)"
+      "DHT22 Temp (°C)"
     ],
     "x": [
       0,

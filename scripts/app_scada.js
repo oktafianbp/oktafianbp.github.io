@@ -24,7 +24,7 @@
 
   var alarms = [
     { id: "ALM_OC", prio: "P1 CRIT", tag: "I_AVG_OC", desc: "Motor Overcurrent >= 29.49 A (> 7.0 s)", state: "Normal" },
-    { id: "ALM_TH", prio: "P1 CRIT", tag: "TT_101_HI", desc: "Stator / Bearing Temp >= 100.0 C", state: "Normal" },
+    { id: "ALM_TH", prio: "P1 CRIT", tag: "TT_101_HI", desc: "Stator / Bearing Temp >= 100.0 \u00b0C", state: "Normal" },
     { id: "ALM_SG", prio: "P2 WARN", tag: "V_BUS_SAG", desc: "Bus Undervoltage < 342.0 VAC", state: "Normal" },
     { id: "ALM_CM", prio: "P3 INFO", tag: "SPB_NDEATH", desc: "Sparkplug B RTU Heartbeat Stale", state: "Normal" },
   ];
@@ -195,15 +195,21 @@
     recomputeAlarms();
     renderAlarms();
 
+    var pmtState = state.pmtClosed ? "CLOSED" : "OPEN";
     var pmtTxt = byId("sld-pmt-txt");
-    if (pmtTxt) pmtTxt.textContent = state.pmtClosed ? "CLOSED" : "OPEN";
+    if (pmtTxt) pmtTxt.textContent = pmtState;
+    var pmtNode = byId("sld-pmt");
+    if (pmtNode) pmtNode.setAttribute("aria-label", "PMT-201 " + pmtState + " - 20 kV Circuit Breaker. Click to open SBO faceplate");
     var lbsBlade = byId("sld-lbs-blade");
     if (lbsBlade) {
       lbsBlade.setAttribute("x2", state.lbsClosed ? "170" : "188");
       lbsBlade.setAttribute("y2", state.lbsClosed ? "178" : "172");
     }
+    var km1State = state.nvsLatched ? "TRIPPED" : (state.km1Closed && state.pmtClosed && state.lbsClosed ? "RUN" : "OPEN");
     var km1Txt = byId("sld-km1-txt");
-    if (km1Txt) km1Txt.textContent = state.nvsLatched ? "TRIPPED" : (state.km1Closed && state.pmtClosed && state.lbsClosed ? "RUN" : "OPEN");
+    if (km1Txt) km1Txt.textContent = km1State;
+    var km1Node = byId("sld-km1");
+    if (km1Node) km1Node.setAttribute("aria-label", "KM1 " + km1State + " - Fuji SC-N2 50 A Contactor. Click for Select-Before-Operate");
 
     var energized = state.pmtClosed && state.lbsClosed && state.km1Closed && !state.nvsLatched;
     var rotor = byId("sld-rotor-glyph");
@@ -212,8 +218,8 @@
     var tel = byId("sld-telemetry-txt");
     if (tel) {
       tel.textContent = state.ndeath
-        ? "STALE (NDEATH) · COMM_ERR · --- C"
-        : ((energized ? state.iAvg.toFixed(2) : "0.00") + " A · " + state.vLine.toFixed(1) + " V · " + state.tempC.toFixed(1) + " C");
+        ? "STALE (NDEATH) · COMM_ERR · --- \u00b0C"
+        : ((energized ? state.iAvg.toFixed(2) : "0.00") + " A · " + state.vLine.toFixed(1) + " V · " + state.tempC.toFixed(1) + " \u00b0C");
     }
 
     var sysBadge = byId("scada-sys-badge");
@@ -232,7 +238,7 @@
 
     if (byId("scada-k-i")) byId("scada-k-i").textContent = (energized ? state.iAvg.toFixed(2) : "0.00") + " A";
     if (byId("scada-k-v")) byId("scada-k-v").textContent = state.vLine.toFixed(1) + " V";
-    if (byId("scada-k-t")) byId("scada-k-t").textContent = state.tempC.toFixed(1) + " C";
+    if (byId("scada-k-t")) byId("scada-k-t").textContent = state.tempC.toFixed(1) + " \u00b0C";
 
     var unsBox = byId("scada-uns-box");
     var unsQ = byId("scada-uns-quality");
@@ -353,7 +359,7 @@
         pushSoe("I_AVG_OC", "Sustained 34.80 A >= 29.49 A trip latched to NVS", "P1 CRIT");
       } else if (mode === "pt100") {
         state.tempC = 108.0; state.km1Closed = true;
-        pushSoe("TT_101", "Bearing overheat 108.0 C >= 100.0 C latched", "P1 CRIT");
+        pushSoe("TT_101", "Bearing overheat 108.0 \u00b0C >= 100.0 \u00b0C latched", "P1 CRIT");
       } else if (mode === "sag") {
         state.vLine = 332.0;
         pushSoe("V_BUS_SAG", "Undervoltage bus sag 332.0 VAC < 342.0 V", "P2 WARN");
@@ -431,7 +437,7 @@
         "# Signed SCADA FAT Snapshot [SIMULATED / CLEAN-ROOM]",
         "Timestamp: " + new Date().toISOString(),
         "PMT-201: " + (state.pmtClosed ? "CLOSED" : "OPEN") + " | LBS-202: " + (state.lbsClosed ? "CLOSED" : "OPEN") + " | KM1: " + (state.km1Closed ? "CLOSED" : "OPEN"),
-        "I_avg: " + state.iAvg.toFixed(2) + " A | V_LL: " + state.vLine.toFixed(1) + " VAC | TT-101: " + state.tempC.toFixed(1) + " C",
+        "I_avg: " + state.iAvg.toFixed(2) + " A | V_LL: " + state.vLine.toFixed(1) + " VAC | TT-101: " + state.tempC.toFixed(1) + " \u00b0C",
         "NVS Latch: " + (state.nvsLatched ? "TRIPPED" : "CLEAR") + " | Sparkplug NDEATH: " + (state.ndeath ? "BAD_COMM_FAILURE" : "GOOD"),
       ].join("\n");
       var hex = "webcrypto-unavailable";

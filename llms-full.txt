@@ -1,4 +1,4 @@
-# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer & Oktafian Industrial OS (REV 18.1)
+# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer & Oktafian Industrial OS (REV 18.2)
 
 > Canonical Web: https://oktafianbp.github.io/
 > Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
@@ -30,7 +30,7 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): d51339f1f0d1
+Manifest Digest (SHA-256): 1a64aa176eb1
 
 ---
 
@@ -75,7 +75,7 @@ Manifest Digest (SHA-256): d51339f1f0d1
 
 ## 9 Verified Computational Colab Pro Labs (Zero-Login Reports)
 - **Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)**: https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/
-  - KPIs: Live-Line Jobs: 347 PDKB Ops, Energy Saved: 18,143.2 kWh, Revenue Protected: Rp 20.57M PLN Tariff, SAIDI / SAIFI Cut: >55% / 68% IEEE 1366
+  - KPIs: Live-Line Jobs: 347 PDKB Ops, Energy Saved: 18,143.2 kWh PT PLN PDKB, Revenue Protected: Rp 20.57M PLN Tariff, SAIDI / SAIFI Cut: >55% / 68% IEEE 1366
   - Provenance: verified 2026-12-06, seed=2024, samples=25000, sha256=29ebc97f7b39986d
 - **Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination**: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/ | Live WASM: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/wasm/
   - KPIs: Nominal Current: 25.64 A 15 kW 400V, IEC Trip Threshold: >= 29.49 A 1.15x In, DOL Inrush Peak: 180.0 A 0-4.5 s, Trip Latch Speed: < 10 ms FreeRTOS Core 1
@@ -96,10 +96,10 @@ Manifest Digest (SHA-256): d51339f1f0d1
   - KPIs: DTCG Contrast Audit: 10/12 PASS WCAG 2.2 + APCA, Light / Dark Mode: 17.35:1 Primary Ink, Lockout Defense: HTTP 429 5 tries / 15m, PWA Lighthouse: 100 / 100 Offline Ready
   - Provenance: verified 2026-12-06, seed=202510, samples=44, sha256=eaf06a0b2638adff
 - **Lab 08: ESP32 Hydroponic Ultrasonic Interlock & DHT22 Telemetry**: https://oktafianbp.github.io/labs/08-hydroponic-reservoir-telemetry/
-  - KPIs: Interlock Threshold: 20.0 cm Ullage, Scan Period: 2.0 s Poll, Temp-Drift Max: 0.47 cm Error, SQLi/XSS Blocked: 100% Prepared SQL
+  - KPIs: Interlock Threshold: 20.0 cm HC-SR04 Ullage, Scan Period: 2.0 s ESP32 Poll, Temp-Drift Max: 0.47 cm Error, SQLi/XSS Blocked: 100% Prepared SQL
   - Provenance: verified 2026-12-06, seed=42, samples=43200, sha256=484a1e98a740a185
 - **Lab 09: Dual-MCU Smart Parking UART Multiplex & Safety Baselines**: https://oktafianbp.github.io/labs/09-smart-parking-safety-telemetry/
-  - KPIs: IR Bay Separation: 100.00% 10k Trials, UART Burst Latency: 25.0 ms @ 9600, Auto-Light Duty: 14 h LDR >= 600, Thermal Alert: 32.0 deg C DHT22
+  - KPIs: IR Bay Separation: 100.00% 10k Trials, UART Burst Latency: 25.0 ms UART @ 9600, Auto-Light Duty: 14 h LDR >= 600, Thermal Alert: 32.0 °C DHT22 Alert
   - Provenance: verified 2026-12-06, seed=77, samples=10000, sha256=414fed20cba3c283
 
 ---

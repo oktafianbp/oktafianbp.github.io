@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v18.1 - Precision Industrial CAD Three.js PBR Engine:
+/* Oktafian Bayu Prakosa v18.2 - Precision Industrial CAD Three.js PBR Engine:
  * - Lazy-loaded Three.js + CSP-safe MeshoptDecoder + GSAP ScrollTrigger (non-pinning)
  * - ACESFilmicToneMapping (1.15), RoomEnvironment IBL (envMapIntensity 1.35), 3-point lighting, FOV 36 deg
  * - Soft radial contact-shadow/AO disc + merged CAD EdgesGeometry (35 deg, opacity 0.21) per Explode group (<=20 draw calls)
@@ -75,7 +75,7 @@
     ],
     "pbr-plc-s71200": [
       { mode: "run", exp: 0, en: "Step 1/4: Q0.0 Conveyor Transport -> I0.2 Sensor", id: "Tahap 1/4: Konveyor Q0.0 -> Sensor I0.2" },
-      { mode: "run", exp: 0.28, en: "Step 2/4: Q0.1 5 s Fill Dwell + Q0.4 Heater (<63 C)", id: "Tahap 2/4: Jeda Isi 5 dtk Q0.1 + Pemanas Q0.4 (<63 C)" },
+      { mode: "run", exp: 0.28, en: "Step 2/4: Q0.1 5 s Fill Dwell + Q0.4 Heater (<63 \u00b0C)", id: "Tahap 2/4: Jeda Isi 5 dtk Q0.1 + Pemanas Q0.4 (<63 \u00b0C)" },
       { mode: "estop", exp: 0.45, en: "Step 3/4: I0.1 NC E-Stop Fail-Safe Halt", id: "Tahap 3/4: Uji E-Stop NC I0.1 Fail-Safe" },
       { mode: "run", exp: 0, en: "Step 4/4: E-Stop Cleared -> Auto Cycle Resumed", id: "Tahap 4/4: E-Stop Reset -> Siklus Otomatis Aktif" },
     ],
@@ -607,8 +607,8 @@
     if (k === "pbr-plc-s71200") {
       var es = st.mode === "estop";
       return [
-        { pos: [-1.52, 1.12 + exp * 0.52, -0.96], text: es ? "%I0.1 NC E-STOP TRIP!" : "SIEMENS S7-1200 CPU 1214C", col: es ? "#FDA4AF" : "#5EEAD4" },
-        { pos: [1.15, 1.54 + exp * 0.45, -0.55], text: es ? (isId ? "OUTPUT MATI AMAN" : "FAIL-SAFE HALT") : "I0.2 OPT · Q0.1 5 s · Q0.4 <63 C", col: es ? "#FDA4AF" : "#93C5FD" },
+        { pos: [-1.52, 1.12 + exp * 0.52, -0.96], text: es ? (isId ? "E-STOP NC TERPUTUS!" : "E-STOP NC TRIPPED!") : "SIEMENS S7-1200 · Photoelectric + Valve", col: es ? "#FDA4AF" : "#5EEAD4" },
+        { pos: [1.15, 1.54 + exp * 0.45, -0.55], text: es ? (isId ? "OUTPUT MATI AMAN" : "FAIL-SAFE HALT") : (isId ? "Pemanas < 63 \u00b0C · E-Stop NC" : "Heater < 63 \u00b0C · E-Stop NC"), col: es ? "#FDA4AF" : "#93C5FD" },
       ];
     }
     if (k === "pbr-enterprise-sha256") {
@@ -635,27 +635,69 @@
     return [];
   }
 
+  function splitCalloutLines(text, ctx, maxInnerW) {
+    var parts = text.split(" · ");
+    if (parts.length >= 2) {
+      var mid = Math.ceil(parts.length / 2);
+      var l1 = parts.slice(0, mid).join(" · ");
+      var l2 = parts.slice(mid).join(" · ");
+      if (ctx.measureText(l1).width <= maxInnerW && ctx.measureText(l2).width <= maxInnerW) {
+        return [l1, l2];
+      }
+    }
+    var words = text.split(/\s+/);
+    if (words.length >= 2) {
+      var best = Math.ceil(words.length / 2);
+      return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+    }
+    return [text];
+  }
+
   function drawCallouts(ctx, w, h, camera, labels) {
     if (!labels || !labels.length) return;
     var THREE = window.OBP_THREE.THREE;
+    var maxW = Math.max(120, w - 16);
     ctx.save();
-    ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
     for (var i = 0; i < labels.length; i += 1) {
       var lb = labels[i];
       var v = new THREE.Vector3(lb.pos[0], lb.pos[1], lb.pos[2]).project(camera);
       if (v.z > 1) continue;
+      var fontSize = 11;
+      ctx.font = "600 " + fontSize + "px ui-monospace, SFMono-Regular, Menlo, monospace";
       var tw = ctx.measureText(lb.text).width + 12;
-      var padX = Math.min(w * 0.48, tw * 0.5 + 8);
-      var sx = Math.max(padX, Math.min(w - padX, (v.x * 0.5 + 0.5) * w));
-      var sy = Math.max(20, Math.min(h - 14, (-v.y * 0.5 + 0.5) * h));
+      while (tw > maxW && fontSize > 8.5) {
+        fontSize -= 0.5;
+        ctx.font = "600 " + fontSize + "px ui-monospace, SFMono-Regular, Menlo, monospace";
+        tw = ctx.measureText(lb.text).width + 12;
+      }
+      var lines = [lb.text];
+      if (tw > maxW) {
+        lines = splitCalloutLines(lb.text, ctx, maxW - 12);
+        var longest = lines.reduce(function (m, s) { return Math.max(m, ctx.measureText(s).width); }, 0);
+        tw = Math.min(maxW, longest + 12);
+      } else {
+        tw = Math.min(maxW, tw);
+      }
+      var boxH = lines.length > 1 ? 28 : 17;
+      var half = tw * 0.5;
+      var rawX = (v.x * 0.5 + 0.5) * w;
+      var sx = Math.max(half + 6, Math.min(w - half - 6, rawX));
+      var sy = Math.max(20, Math.min(h - boxH, (-v.y * 0.5 + 0.5) * h));
+      var x0 = sx - half;
+      var y0 = sy - 11;
       ctx.fillStyle = "rgba(11, 15, 20, 0.86)";
-      ctx.fillRect(sx - tw * 0.5, sy - 11, tw, 17);
+      ctx.fillRect(x0, y0, tw, boxH);
       ctx.strokeStyle = lb.col || "#5EEAD4";
       ctx.lineWidth = 1;
-      ctx.strokeRect(sx - tw * 0.5, sy - 11, tw, 17);
+      ctx.strokeRect(x0, y0, tw, boxH);
       ctx.fillStyle = lb.col || "#5EEAD4";
       ctx.textAlign = "center";
-      ctx.fillText(lb.text, sx, sy + 1);
+      if (lines.length > 1) {
+        ctx.fillText(lines[0], sx, sy + 1, tw - 8);
+        ctx.fillText(lines[1], sx, sy + 12, tw - 8);
+      } else {
+        ctx.fillText(lines[0], sx, sy + 1, tw - 8);
+      }
     }
     ctx.restore();
   }

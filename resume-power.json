@@ -278,10 +278,10 @@
     }
   ],
   "meta": {
-    "version": "18.1.0",
+    "version": "18.2.0",
     "track": "power",
-    "lastModified": "2026-12-06T00:00:00Z",
-    "manifestDigest": "d51339f1f0d1",
+    "lastModified": "2026-12-09T00:00:00Z",
+    "manifestDigest": "1a64aa176eb1",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "industrialOsApps": 5,

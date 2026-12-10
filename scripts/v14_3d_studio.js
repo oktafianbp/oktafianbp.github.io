@@ -75,15 +75,15 @@
       tag: "L0 · FIELD OT",
       name_en: "20 kV Feeders, CTs & PT100",
       name_id: "Jaringan 20 kV, CT & Sensor PT100",
-      sub: "300/5 A CT · +/-0.5 C · 5 kV EL817",
-      proto_en: "3-wire PT100 SPI, 300/5 A CT burden scaling, hardwired NC %I0.1 E-Stop",
-      proto_id: "PT100 3-kawat SPI, rasio CT 300/5 A, rangkaian E-Stop NC keras %I0.1",
+      sub: "300/5 A CT · +/-0.5 \u00b0C · 5 kV EL817",
+      proto_en: "3-wire PT100 SPI, 300/5 A CT burden scaling, hardwired NC E-Stop",
+      proto_id: "PT100 3-kawat SPI, rasio CT 300/5 A, rangkaian E-Stop NC keras",
       proof_en: "347 PDKB live-line points (18,143.197 kWh saved) + 600 Wp Solar PV (-87.6% CAPEX)",
       proof_id: "347 titik PDKB bertegangan (18.143,197 kWh hemat) + PJU Solar 600 Wp (-87,6% CAPEX)",
       dials: [
         { lbl_en: "Feeder Voltage", lbl_id: "Tegangan", val: "20.0 kV", angle: 42 },
         { lbl_en: "CT Burden", lbl_id: "Rasio CT", val: "300/5 A", angle: 28 },
-        { lbl_en: "RTD Error", lbl_id: "Akurasi RTD", val: "+/-0.5 C", angle: -18 },
+        { lbl_en: "RTD Error", lbl_id: "Akurasi RTD", val: "+/-0.5 \u00b0C", angle: -18 },
       ],
     },
     {
@@ -99,7 +99,7 @@
       dials: [
         { lbl_en: "Nominal Current", lbl_id: "Arus Nominal", val: "25.64 A", angle: 16 },
         { lbl_en: "DOL Debounce", lbl_id: "Debounce DOL", val: "7.0 s", angle: 34 },
-        { lbl_en: "Stator Temp", lbl_id: "Suhu Stator", val: "68.4 C", angle: -10 },
+        { lbl_en: "Stator Temp", lbl_id: "Suhu Stator", val: "68.4 \u00b0C", angle: -10 },
       ],
     },
     {
@@ -347,7 +347,7 @@
       k.className = "studio-3d-kicker";
       k.style.marginBottom = "0";
       k.textContent = data.tag;
-      var h = document.createElement("h4");
+      var h = document.createElement("h3");
       h.textContent = isId ? data.name_id : data.name_en;
       var p1 = document.createElement("p");
       p1.textContent = (isId ? "Protokol / Mekanisme: " : "Protocol / Mechanics: ") + (isId ? data.proto_id : data.proto_en);
@@ -510,11 +510,28 @@
     renderIso3DInspector();
   }
 
-  /* 4. Vitora Click-to-Zoom Studio Lightbox */
+  /* 4. Vitora Click-to-Zoom & Pan Evidence Lightbox */
+  var lbZoom = 1, lbPanX = 0, lbPanY = 0, lbLastFocus = null;
+
+  function syncLbView() {
+    var img = byId("mockup-lb-img"), st = img && img.parentElement, z = byId("mockup-lb-zoom");
+    if (img) {
+      img.style.setProperty("--lb-scale", String(lbZoom));
+      img.style.setProperty("--lb-x", lbPanX + "px");
+      img.style.setProperty("--lb-y", lbPanY + "px");
+    }
+    if (st) st.classList.toggle("is-zoomed", lbZoom > 1);
+    if (z) {
+      z.setAttribute("aria-pressed", lbZoom > 1 ? "true" : "false");
+      z.textContent = lbZoom > 1 ? "Reset 1x" : (lang() === "id" ? "Perbesar 2x" : "Zoom 2x");
+    }
+  }
+
+  function resetLbView() { lbZoom = 1; lbPanX = 0; lbPanY = 0; syncLbView(); }
+
   function renderLightbox() {
     var root = (document.body && document.body.getAttribute("data-root")) || "";
-    var item = MOCKUP_CATALOG[lightboxIdx] || MOCKUP_CATALOG[0];
-    var isId = lang() === "id";
+    var item = MOCKUP_CATALOG[lightboxIdx] || MOCKUP_CATALOG[0], isId = lang() === "id";
     if (byId("mockup-lb-img")) {
       byId("mockup-lb-img").src = root + item.img;
       byId("mockup-lb-img").alt = isId ? item.title_id : item.title_en;
@@ -526,46 +543,85 @@
       byId("mockup-lb-cta").href = root + item.href;
       byId("mockup-lb-cta").textContent = isId ? item.cta_id : item.cta_en;
     }
+    resetLbView();
   }
 
   function initLightbox() {
     var dlg = byId("mockup-lightbox");
     if (!dlg) return;
+    var lbImg = byId("mockup-lb-img"), lbStage = lbImg && lbImg.parentElement;
+    var bar = dlg.querySelector(".deck-controls"), closeBtn = byId("mockup-lb-close");
+    var toggleZoom = function () { lbZoom = lbZoom > 1 ? 1 : 2; if (lbZoom === 1) { lbPanX = 0; lbPanY = 0; } syncLbView(); };
+    var closeLb = function () {
+      resetLbView();
+      if (typeof dlg.close === "function" && dlg.open) dlg.close(); else dlg.removeAttribute("open");
+      if (lbLastFocus && typeof lbLastFocus.focus === "function") lbLastFocus.focus();
+    };
+    var cycleLb = function (d) { lightboxIdx = (lightboxIdx + d + MOCKUP_CATALOG.length) % MOCKUP_CATALOG.length; renderLightbox(); };
+
+    var zBtn = byId("mockup-lb-zoom");
+    if (!zBtn && bar) {
+      zBtn = document.createElement("button");
+      zBtn.type = "button"; zBtn.id = "mockup-lb-zoom"; zBtn.className = "hdr-btn";
+      zBtn.setAttribute("aria-pressed", "false");
+      zBtn.textContent = lang() === "id" ? "Perbesar 2x" : "Zoom 2x";
+      if (closeBtn && closeBtn.parentNode === bar) bar.insertBefore(zBtn, closeBtn); else bar.appendChild(zBtn);
+    }
+    if (zBtn) zBtn.addEventListener("click", toggleZoom);
+
+    if (lbStage) {
+      lbStage.setAttribute("tabindex", "0");
+      lbStage.setAttribute("aria-label", "Evidence viewport: click to zoom 2x, drag or arrow keys to pan");
+      var drag = false, moved = false, sx = 0, sy = 0;
+      var pan = function (dx, dy) {
+        lbPanX = Math.max(-220, Math.min(220, lbPanX + dx));
+        lbPanY = Math.max(-180, Math.min(180, lbPanY + dy));
+        syncLbView();
+      };
+      lbStage.addEventListener("pointerdown", function (ev) {
+        if (lbZoom <= 1) return;
+        drag = true; moved = false; sx = ev.clientX; sy = ev.clientY; lbStage.classList.add("is-panning");
+      });
+      window.addEventListener("pointermove", function (ev) {
+        if (!drag) return;
+        var dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+        sx = ev.clientX; sy = ev.clientY; pan(dx, dy);
+      });
+      window.addEventListener("pointerup", function () { if (drag) { drag = false; lbStage.classList.remove("is-panning"); } });
+      if (lbImg) lbImg.addEventListener("click", function () { if (moved) { moved = false; return; } toggleZoom(); });
+    }
 
     Array.prototype.slice.call(document.querySelectorAll("[data-open-lightbox]")).forEach(function (btn) {
       btn.addEventListener("click", function () {
+        lbLastFocus = document.activeElement;
         var key = btn.getAttribute("data-open-lightbox");
         var found = MOCKUP_CATALOG.findIndex(function (m) { return m.id === key; });
         lightboxIdx = found >= 0 ? found : 0;
         renderLightbox();
-        if (typeof dlg.showModal === "function") dlg.showModal();
-        else dlg.setAttribute("open", "open");
+        if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal(); else dlg.setAttribute("open", "open");
+        if (closeBtn) closeBtn.focus();
       });
     });
 
-    if (byId("mockup-lb-prev")) {
-      byId("mockup-lb-prev").addEventListener("click", function () {
-        lightboxIdx = (lightboxIdx - 1 + MOCKUP_CATALOG.length) % MOCKUP_CATALOG.length;
-        renderLightbox();
-      });
-    }
-    if (byId("mockup-lb-next")) {
-      byId("mockup-lb-next").addEventListener("click", function () {
-        lightboxIdx = (lightboxIdx + 1) % MOCKUP_CATALOG.length;
-        renderLightbox();
-      });
-    }
-    if (byId("mockup-lb-close")) {
-      byId("mockup-lb-close").addEventListener("click", function () {
-        if (typeof dlg.close === "function") dlg.close();
-        else dlg.removeAttribute("open");
-      });
-    }
-    dlg.addEventListener("click", function (ev) {
-      if (ev.target === dlg) {
-        if (typeof dlg.close === "function") dlg.close();
-        else dlg.removeAttribute("open");
+    if (byId("mockup-lb-prev")) byId("mockup-lb-prev").addEventListener("click", function () { cycleLb(-1); });
+    if (byId("mockup-lb-next")) byId("mockup-lb-next").addEventListener("click", function () { cycleLb(1); });
+    if (closeBtn) closeBtn.addEventListener("click", closeLb);
+    dlg.addEventListener("click", function (ev) { if (ev.target === dlg) closeLb(); });
+    dlg.addEventListener("cancel", function (ev) { ev.preventDefault(); closeLb(); });
+    dlg.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { ev.preventDefault(); closeLb(); return; }
+      var panMap = { ArrowLeft: [36, 0], ArrowRight: [-36, 0], ArrowUp: [0, 36], ArrowDown: [0, -36] };
+      if (lbZoom > 1 && document.activeElement === lbStage && panMap[ev.key]) {
+        ev.preventDefault();
+        var d = panMap[ev.key];
+        lbPanX = Math.max(-220, Math.min(220, lbPanX + d[0]));
+        lbPanY = Math.max(-180, Math.min(180, lbPanY + d[1]));
+        syncLbView();
+        return;
       }
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); cycleLb(-1); }
+      else if (ev.key === "ArrowRight") { ev.preventDefault(); cycleLb(1); }
     });
   }
 

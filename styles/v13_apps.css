@@ -346,6 +346,114 @@
   gap: 8px;
 }
 
+.app-panel-title h2 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #F3F5F7;
+}
+
+/* /api-docs/ Sub-group 2A/2B & Turnstile Protected Badges */
+.api-subgroup {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #090D11;
+  border: 1px solid #26313D;
+  display: grid;
+  gap: 10px;
+}
+
+.api-subgroup-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.api-subgroup-title,
+.edge-subgroup-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #F3F5F7;
+}
+
+.api-badge-safe {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #14332D;
+  color: #5EEAD4;
+  border: 1px solid #34D399;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.api-badge-protected,
+.edge-turnstile-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #2E2009;
+  color: #FDE68A;
+  border: 1px solid #B45309;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.edge-aux-details {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+}
+
+.edge-aux-details summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.edge-aux-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.api-endpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+.api-endpoint-card {
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #11161C;
+  border: 1px solid #2A3744;
+  display: grid;
+  gap: 6px;
+}
+
+.api-endpoint-meta {
+  font-size: 0.76rem;
+  color: #B8C3CE;
+  line-height: 1.4;
+}
+
 .scada-sld-stage {
   border-radius: 8px;
   background: #090D11;
@@ -404,7 +512,7 @@ html.motion-paused .rotor-spin {
 
 @keyframes isa-blink {
   0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0.45; }
+  50%, 100% { opacity: 1; background-color: #4C1422; border-color: #FECDD3; }
 }
 
 /* ISA-18.2 Seven-State Alarm Badges */
@@ -468,6 +576,12 @@ html.motion-paused .rotor-spin {
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 10px;
+}
+
+.twin-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* PLC Studio Dual-Pane Ladder + SCL & RS-485 Timing */
@@ -746,5 +860,176 @@ html.motion-paused .rotor-spin {
   }
   .app-shell.is-rail-collapsed .rail-label {
     display: inline;
+  }
+}
+
+/* Offline IEC 60947 Motor & CT Quick Sizing Box (05.1) */
+.iec-calc-box {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #11161C;
+  border: 1px solid #2A3744;
+  display: grid;
+  gap: 10px;
+}
+
+.iec-calc-grid,
+.iec-calc-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.iec-calc-inputs label {
+  display: grid;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #B8C3CE;
+}
+
+.iec-calc-inputs input {
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 1px solid #334155;
+  background: #090D11;
+  color: #F3F5F7;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.iec-calc-field {
+  display: grid;
+  gap: 4px;
+}
+
+.iec-calc-field label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #B8C3CE;
+}
+
+.iec-calc-field input {
+  width: 100%;
+  min-height: 36px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 1px solid #334155;
+  background: #090D11;
+  color: #F3F5F7;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.iec-calc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.iec-calc-status {
+  font-size: 0.74rem;
+  color: #B8C3CE;
+}
+
+/* Dynamic Role Lens Relevance Badge & Dismissible Floating Pill */
+.role-relevant-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  margin-bottom: 6px;
+  border-radius: 4px;
+  background: #0B5D4E;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  width: fit-content;
+}
+
+[data-theme="dark"] .role-relevant-badge {
+  background: #14332D;
+  color: #5EEAD4;
+  border: 1px solid #34D399;
+}
+
+[data-role-relevant="true"] {
+  border-color: var(--accent-emerald);
+}
+
+.role-lens-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #11161C;
+  color: #F3F5F7;
+  border: 1px solid #5EEAD4;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.role-lens-pill[hidden] {
+  display: none;
+}
+
+.role-lens-pill-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #5EEAD4;
+}
+
+.role-lens-pill-btn {
+  appearance: none;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid #334155;
+  background: #18212A;
+  color: #F3F5F7;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.role-lens-pill-primary {
+  background: #0B5D4E;
+  border-color: #34D399;
+  color: #FFFFFF;
+}
+
+.role-lens-pill-close {
+  appearance: none;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid #334155;
+  background: #18212A;
+  color: #F3F5F7;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 53.99rem) {
+  .role-lens-pill {
+    left: 12px;
+    right: 12px;
+    bottom: 76px;
+    max-width: calc(100vw - 24px);
+    justify-content: space-between;
   }
 }

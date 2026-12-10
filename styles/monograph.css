@@ -216,8 +216,6 @@ h4 {
   font-size: 0.96rem;
   letter-spacing: -0.015em;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .primary-nav,
@@ -2135,66 +2133,17 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
   .btn-sm {
     min-height: 38px;
   }
+  .mobile-menu-btn,
+  .mobile-drawer .mobile-util-btn {
+    min-height: 44px;
+  }
   .scada-select {
     font-size: 0.84rem;
   }
 }
 
-/* STATE 2.5: Desktop Navigation Activation (>= 54rem / 864px) */
+/* STATE 2.5: Wide Tablet & Small Laptop Layout Grids (>= 54rem / 864px) */
 @media (min-width: 54rem) {
-  .site-header {
-    height: 64px;
-  }
-  html {
-    scroll-padding-top: 84px;
-  }
-  .brand-name {
-    font-size: clamp(0.92rem, 1vw, 1.04rem);
-  }
-  .primary-nav {
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: clamp(10px, 1.35vw, 22px);
-    min-width: 0;
-  }
-  .nav-link {
-    color: var(--ink-muted);
-    text-decoration: none;
-    font-size: clamp(0.83rem, 0.92vw, 0.92rem);
-    font-weight: 600;
-    padding: 6px 2px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: color var(--dur-hover) var(--ease-out-quart);
-  }
-  .nav-link:hover {
-    color: var(--ink-primary);
-  }
-  .header-actions {
-    gap: 6px;
-  }
-  .header-actions .hdr-btn,
-  .header-actions .btn {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .header-actions .hdr-desktop-only {
-    display: inline-flex;
-  }
-  @media (max-width: 72rem) {
-    .header-actions .hdr-btn kbd {
-      display: none;
-    }
-    .header-actions .hdr-btn {
-      padding: 6px 8px;
-      min-width: 38px;
-    }
-  }
-  .mobile-menu-btn,
-  .mobile-drawer {
-    display: none !important;
-  }
   .purdue-top {
     flex-direction: row;
     align-items: flex-end;
@@ -2222,6 +2171,80 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
   }
   .flagship-row-alt .flagship-media {
     order: 2;
+  }
+}
+
+/* STATE 2.8: Desktop Navigation Activation (>= 73.8125rem / 1181px, zero <=1180px collision) */
+@media (min-width: 73.8125rem) {
+  .site-header {
+    height: 60px;
+  }
+  html {
+    scroll-padding-top: 80px;
+  }
+  .brand-mark {
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-size: clamp(0.92rem, 0.98vw, 1.04rem);
+  }
+  .primary-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(10px, 1.15vw, 20px);
+    min-width: 0;
+  }
+  .nav-link {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: clamp(0.82rem, 0.88vw, 0.92rem);
+    font-weight: 600;
+    padding: 6px 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color var(--dur-hover) var(--ease-out-quart);
+  }
+  .nav-link:hover {
+    color: var(--ink-primary);
+  }
+  .header-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .header-actions .hdr-btn,
+  .header-actions .btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .header-actions .hdr-desktop-only {
+    display: inline-flex;
+  }
+  .mobile-menu-btn,
+  .mobile-drawer {
+    display: none !important;
+  }
+}
+
+@media (min-width: 73.8125rem) and (max-width: 86.25rem) {
+  .primary-nav {
+    gap: clamp(8px, 0.95vw, 15px);
+  }
+  .nav-link {
+    font-size: clamp(0.8rem, 0.84vw, 0.88rem);
+  }
+  .header-actions .hdr-btn {
+    padding: 6px 9px;
+    min-width: 38px;
+  }
+  .header-actions .btn-sm {
+    padding: 7px 11px;
+  }
+}
+
+@media (min-width: 73.8125rem) and (max-width: 81.25rem) {
+  .header-actions .hdr-btn kbd {
+    display: none;
   }
 }
 

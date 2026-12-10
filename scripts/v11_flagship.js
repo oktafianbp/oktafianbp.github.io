@@ -292,7 +292,7 @@
       headline: "Cetak Biru Onboarding Rekayasa 90 Hari (PLC / SCADA & Otomasi)",
       steps: [
         { lead: "Hari 1-30 (Tabel I/O & Interlock):", body: "Mengaudit peta alamat I/O PLC, jalur pengaman hardware E-Stop NC, peta register Modbus RS-485, serta prioritas alarm HMI." },
-        { lead: "Hari 31-60 (Logika & FAT):", body: "Memprogram sekuens LAD/FBD/SCL deterministik, menguji interlock eksklusi timbal-balik (0 tumpang-tindih), dan memisahkan jalur kabel daya/sinyal." },
+        { lead: "Hari 31-60 (Logika & FAT):", body: "Memprogram sekuens LAD/FBD/SCL deterministik, menguji interlock saling kunci / mutual exclusion (0 tumpang-tindih), dan memisahkan jalur kabel daya/sinyal." },
         { lead: "Hari 61-90 (SAT & Operator):", body: "Menuntaskan Factory/Site Acceptance Tests, rasionalisasi alarm ISA-18.2, dan panduan troubleshooting shift operator." }
       ]
     },
@@ -638,7 +638,7 @@
       title: "Why Hiring Oktafian Delivers Value From Day 1",
       summary: "Disciplined engineer who masters physics, safety interlocks, and verification gates instead of blind vibe-coding.",
       stats: [
-        "Dual-Origin Cloudflare Pages + 9 Edge APIs (D1 + Turnstile) + 40-char SHA CI + 0 CVEs",
+        "Dual-Origin Cloudflare Pages + 13 Edge APIs (D1 + Turnstile + Remote MCP) + 40-char SHA CI + 0 CVEs",
         "100% honest records backed by external DOI, DSpace, ETS TOEFL, and live CI proofs",
         "Immediately available · Shift-ready · Indonesia Nationwide & Global Relocation"
       ],
@@ -724,7 +724,12 @@
   function closeDeckModal() {
     if (!deckDialog) return;
     if (typeof deckDialog.close === "function" && deckDialog.open) deckDialog.close();
-    if (deckLastFocus && typeof deckLastFocus.focus === "function") deckLastFocus.focus();
+    if (deckLastFocus && typeof deckLastFocus.focus === "function" && !deckLastFocus.closest("[hidden]")) {
+      deckLastFocus.focus();
+    } else {
+      var toolsBtn = byId("tools-popover-btn");
+      if (toolsBtn && typeof toolsBtn.focus === "function") toolsBtn.focus();
+    }
   }
 
   Array.prototype.slice.call(document.querySelectorAll("[data-open-deck], #deck-open-btn, #mobile-deck-trigger")).forEach(function (btn) {

@@ -37,7 +37,7 @@ const TRACK_CARDS = {
     footer: "OWASP Top 10:2025 · -85% ETag · 40-char SHA CI · oktafianbp.github.io/?track=systems",
   },
   master: {
-    kicker: "MASTER HYBRID // OT-IT SYSTEMS ARCHITECT (v13.0)",
+    kicker: "MASTER HYBRID // OT-IT SYSTEMS ARCHITECT (REV 18.2)",
     m1Label: "PT PLN 20 kV PDKB",
     m1Val: "18,143.2 kWh",
     m1Sub: "347 jobs · 87.6% PV",
@@ -71,7 +71,7 @@ export async function onRequestGet(context) {
     '  <rect x="0.5" y="0.5" width="639" height="209" rx="12" fill="#11161C" stroke="#2D3B48"/>',
     '  <rect x="1" y="1" width="638" height="3" rx="2" fill="#34D399"/>',
     '  <text x="22" y="30" fill="#5EEAD4" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">' + esc(c.kicker) + '</text>',
-    '  <text x="618" y="30" text-anchor="end" fill="#A3B1C2" font-family="ui-monospace,monospace" font-size="10.5">CF ' + esc(colo) + ' · v13.0</text>',
+    '  <text x="618" y="30" text-anchor="end" fill="#A3B1C2" font-family="ui-monospace,monospace" font-size="10.5">CF ' + esc(colo) + ' · REV 18.2</text>',
     '  <text x="22" y="56" fill="#F3F5F7" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="19" font-weight="700">Oktafian Bayu Prakosa, S.T.</text>',
     '  <rect x="22" y="72" width="190" height="88" rx="8" fill="#18212A" stroke="#2A3744"/>',
     '  <text x="34" y="92" fill="#A3B1C2" font-family="ui-monospace,monospace" font-size="10" font-weight="700">' + esc(c.m1Label) + '</text>',

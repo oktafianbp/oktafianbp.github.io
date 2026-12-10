@@ -42,6 +42,7 @@
   var companyTitle = byId("company-brief-title");
   var companyBadge = byId("company-brief-badge");
   var companyClearBtn = byId("company-brief-clear");
+  var personalizeBox = byId("personalize-popover");
   var pCompanyInput = byId("personalize-company-input");
   var pPreviewUrl = byId("personalize-preview-url");
   var pCopyBtn = byId("personalize-copy-btn");
@@ -56,7 +57,7 @@
   }
 
   function refreshPersonalizePreview() {
-    if (!pPreviewUrl) return;
+    if (!pPreviewUrl || (personalizeBox && personalizeBox.hidden)) return;
     pPreviewUrl.textContent = buildShareUrl(activeRoleKey, pCompanyInput ? pCompanyInput.value : "");
   }
 
@@ -67,8 +68,10 @@
     });
   });
 
-  if (pCompanyInput) pCompanyInput.addEventListener("input", refreshPersonalizePreview);
-  if (pCopyBtn) {
+  if (pCompanyInput && personalizeBox && !personalizeBox.hidden) {
+    pCompanyInput.addEventListener("input", refreshPersonalizePreview);
+  }
+  if (pCopyBtn && personalizeBox && !personalizeBox.hidden) {
     pCopyBtn.addEventListener("click", function () {
       var shareUrl = buildShareUrl(activeRoleKey, pCompanyInput ? pCompanyInput.value : "");
       copyStr(shareUrl, "Copied company-personalized portfolio URL.");
@@ -79,6 +82,7 @@
   try {
     var sp = new URLSearchParams(window.location.search);
     var qRole = (sp.get("role") || "").toLowerCase();
+    if (qRole === "plc") qRole = "automation";
     var qCompany = String(sp.get("company") || "").replace(/[\u0000-\u001F\u007F<>]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
     if (ROLE_LABELS[qRole]) {
       activeRoleKey = qRole;
@@ -89,7 +93,7 @@
       if (companyBadge) companyBadge.textContent = "TAILORED FOR " + qCompany.toUpperCase();
       companyTitle.textContent = "Prepared for " + qCompany + " · " + (ROLE_LABELS[activeRoleKey] || "OT-IT Engineering") + " Lens";
       companyBanner.hidden = false;
-      if (pCompanyInput) pCompanyInput.value = qCompany;
+      if (pCompanyInput && personalizeBox && !personalizeBox.hidden) pCompanyInput.value = qCompany;
       refreshPersonalizePreview();
       trace("COMPANY_LENS", "company=" + qCompany + " role=" + activeRoleKey);
     }

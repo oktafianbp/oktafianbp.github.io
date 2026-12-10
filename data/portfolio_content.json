@@ -104,6 +104,13 @@
       "title": "Governance APIs & DevSecOps",
       "desc": "Laravel 11 ISO 37001 SoD, SHA-256 audit chain (394 tests), offline PWA, SHA-pinned CI/CD & SBOM.",
       "jump": "projects/enterprise-cost-governance/"
+    },
+    {
+      "key": "l4",
+      "code": "L4 · CLOUD & EDGE",
+      "title": "Colab Simulation, Edge APIs & CI",
+      "desc": "9 zero-login Colab Pro labs (+2 Pyodide WASM), 13 Cloudflare Edge APIs + Remote MCP, and SHA-pinned CI/CD.",
+      "jump": "#telemetry"
     }
   ],
   "flagships": [
@@ -633,7 +640,7 @@
       "badge": "SIEMENS TIA PORTAL & TWINCAT 3",
       "title": "Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite",
       "org": "Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025",
-      "summary": "Programmed an automated milk-bottling production line (photoelectric indexing, 5 s conveyor dwell, mutual-exclusion fill valve, < 63 C thermal loop, < 50 L refill, NC E-Stop) plus 10 industrial LAD/FBD/SCL modules.",
+      "summary": "Programmed an automated milk-bottling production line (photoelectric indexing, 5 s conveyor dwell, mutual-exclusion fill valve, < 63 °C thermal loop, < 50 L refill, NC E-Stop) plus 10 industrial LAD/FBD/SCL modules.",
       "metrics": "10 PLC modules · 10,000-scan fuzzer · 0 interlock overlaps · TIA video demo",
       "stack": [
         "Siemens S7-1200",
@@ -677,7 +684,7 @@
       "badge": "SENSOR FUSION HARDWARE · ESP32",
       "title": "Autonomous ESP32 3-Sensor Forest Fire Early Warning Node",
       "org": "UII Disaster Mitigation Systems · Dec 2024",
-      "summary": "Soldered standalone ESP32 early-warning hardware fusing IR Flame (< 2000), DHT11 temperature (>= 30.0 C), and MQ-135 gas (> 1800) into a 3-stage LED/buzzer escalation state machine with SSD1306 OLED live readout.",
+      "summary": "Soldered standalone ESP32 early-warning hardware fusing IR Flame (< 2000), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800) into a 3-stage LED/buzzer escalation state machine with SSD1306 OLED live readout.",
       "metrics": "50,000-frame ROC calibration · 97.8% sensitivity · zero single-sensor false alarms",
       "stack": [
         "ESP32 C++",
@@ -685,10 +692,10 @@
         "SSD1306 OLED",
         "SciPy ROC"
       ],
-      "primary_url": "projects/s7-1200-plc-edge-iiot/",
-      "primary_label": "Case Study",
-      "lab_url": "labs/05-fire-multisensor-roc-calibration/",
-      "lab_label": "ROC Lab 05",
+      "primary_url": "labs/05-fire-multisensor-roc-calibration/",
+      "primary_label": "ROC Lab 05",
+      "lab_url": "https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb",
+      "lab_label": "Colab Lab 05",
       "repo_url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning"
     },
     {
@@ -719,7 +726,7 @@
       "badge": "DUAL-MCU EMBEDDED HARDWARE",
       "title": "Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor",
       "org": "UII Embedded Systems · 2024 - 2025",
-      "summary": "Bench-tested Arduino Uno + ESP8266 9600 bps UART bridge multiplexing TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration detection, and DHT22 thermal fire alerts (>= 32 C) to Blynk mobile telemetry.",
+      "summary": "Bench-tested Arduino Uno + ESP8266 9600 bps UART bridge multiplexing TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration detection, and DHT22 thermal fire alerts (>= 32 °C) to Blynk mobile telemetry.",
       "metrics": "9600 bps UART multiplex · 4 sensor modalities · bench-calibrated thresholds",
       "stack": [
         "Arduino Uno",
@@ -729,8 +736,8 @@
       ],
       "primary_url": "labs/09-smart-parking-safety-telemetry/",
       "primary_label": "Lab 09 Report",
-      "lab_url": "projects/s7-1200-plc-edge-iiot/",
-      "lab_label": "IIoT Case Study",
+      "lab_url": "https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb",
+      "lab_label": "Colab Lab 09",
       "repo_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry"
     },
     {
@@ -759,9 +766,9 @@
       "year": "2026",
       "cat": "software",
       "badge": "DUAL-EDGE CLOUDFLARE + 9 COLAB LABS",
-      "title": "Dual-Edge OT-IT Portfolio, 7 Cloudflare Edge APIs (D1/Turnstile) & 9 Colab Labs",
+      "title": "Dual-Edge OT-IT Portfolio, 13 Cloudflare Edge APIs (D1/Turnstile) & 9 Colab Labs",
       "org": "Independent Platform & DevSecOps Engineering · 2026",
-      "summary": "15-page MPA engineering monograph deployed across GitHub Pages and Cloudflare Pages with 7 serverless Edge APIs (/api/jd-match, /api/dossier, /api/contact D1+Turnstile, /api/interview-ics), 5 digital twins, and 9 Colab labs (+2 Pyodide WASM).",
+      "summary": "21-page MPA engineering monograph deployed across GitHub Pages and Cloudflare Pages with 13 serverless Edge APIs (/api/jd-match, /api/dossier, /api/contact D1+Turnstile, /api/interview-ics, /api/mcp), 5 digital twins, and 9 Colab labs (+2 Pyodide WASM).",
       "metrics": "11/11 CI green · 28/28 Playwright + axe-core · CycloneDX 1.6 SBOM (178 pkgs)",
       "stack": [
         "Cloudflare Pages/D1",
@@ -827,7 +834,7 @@
       "title": "Solar 4G LTE Paddy Telemetry & Gaussian NB Firmware (UII Thesis)",
       "discipline": "Embedded IIoT / Edge ML",
       "proof": "93.34% Acc (n = 50) · DSpace 58423 · Rp 2.30M zero variance",
-      "case_url": "projects/kkn-rth-cingkrang-solar/",
+      "case_url": "https://dspace.uii.ac.id/handle/123456789/58423",
       "lab_url": "labs/03-edge-tinyml-emlearn-quantization/",
       "repo_url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry"
     },
@@ -836,7 +843,7 @@
       "title": "Autonomous ESP32 3-Sensor Forest Fire Early Warning Hardware",
       "discipline": "Sensor Fusion / C++",
       "proof": "50,000-frame ROC calibration · 97.8% sensitivity · Python CI",
-      "case_url": "projects/s7-1200-plc-edge-iiot/",
+      "case_url": "https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb",
       "lab_url": "labs/05-fire-multisensor-roc-calibration/",
       "repo_url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning"
     },
@@ -854,8 +861,8 @@
       "title": "Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor",
       "discipline": "Embedded Hardware",
       "proof": "Arduino Uno + ESP8266 9600 bps UART multiplex (TCRT5000, LDR, DHT22, SW-420)",
-      "case_url": "labs/09-smart-parking-safety-telemetry/",
-      "lab_url": "projects/s7-1200-plc-edge-iiot/",
+      "case_url": "https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb",
+      "lab_url": "labs/09-smart-parking-safety-telemetry/",
       "repo_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry"
     },
     {
@@ -869,7 +876,7 @@
     },
     {
       "year": "2026",
-      "title": "Dual-Edge OT-IT Portfolio, 7 Cloudflare APIs (D1/Turnstile) & 9 Colab Labs",
+      "title": "Dual-Edge OT-IT Portfolio, 13 Cloudflare Edge APIs (D1/Turnstile) & 9 Colab Labs",
       "discipline": "Platform / Edge DevSecOps",
       "proof": "21 MPA pages · 13 Edge APIs · 9 Colab (+2 WASM) · CycloneDX 1.6 SBOM",
       "case_url": "https://oktafianbp-portfolio.pages.dev/api/dossier",
