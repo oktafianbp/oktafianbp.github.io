@@ -5,6 +5,7 @@ import pathlib
 import socketserver
 import sys
 import threading
+import time
 from playwright.sync_api import sync_playwright
 
 try:
@@ -139,6 +140,20 @@ def _run_axe(page, label: str, failures: list[str]) -> int:
     return len(bad)
 
 
+def _settle_network(page, active_reqs: set, min_wait_ms: int = 1200, max_wait_s: float = 15.0) -> None:
+    if min_wait_ms > 0:
+        page.wait_for_timeout(min_wait_ms)
+    page.wait_for_load_state("networkidle")
+    deadline = time.monotonic() + max_wait_s
+    while active_reqs and time.monotonic() < deadline:
+        page.wait_for_timeout(200)
+        page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(300)
+    while active_reqs and time.monotonic() < deadline:
+        page.wait_for_timeout(200)
+        page.wait_for_load_state("networkidle")
+
+
 def main() -> int:
     httpd, base_url = start_server()
     failures: list[str] = []
@@ -148,12 +163,15 @@ def main() -> int:
             console_errors: list[str] = []
             page_errors: list[str] = []
             failed_requests: list[str] = []
+            active_reqs: set = set()
 
             ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             page = ctx.new_page()
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
-            page.on("requestfailed", lambda r: failed_requests.append(r.url) if "127.0.0.1" in r.url else None)
+            page.on("request", lambda r: active_reqs.add(r) if "127.0.0.1" in r.url else None)
+            page.on("requestfinished", lambda r: active_reqs.discard(r))
+            page.on("requestfailed", lambda r: (active_reqs.discard(r), failed_requests.append(r.url) if "127.0.0.1" in r.url else None))
 
             page.goto(base_url + "/index.html", wait_until="networkidle")
 
@@ -276,6 +294,7 @@ def main() -> int:
                 failures.append(f"3x title stress overflow: {ov_stress}px")
 
             # Reload fresh at desktop
+            _settle_network(page, active_reqs, min_wait_ms=600)
             page.set_viewport_size({"width": 1440, "height": 900})
             page.goto(base_url + "/index.html", wait_until="networkidle")
 
@@ -435,17 +454,16 @@ def main() -> int:
                     failures.append(f"Offline SW reload failed: {h1t}")
 
             # 23. Zero broken images on index (online check after SW offline reload)
+            _settle_network(page, active_reqs, min_wait_ms=400)
             page.goto(base_url + "/index.html", wait_until="networkidle")
             page.evaluate("() => { document.querySelectorAll('img[loading=\"lazy\"]').forEach(i => { i.loading = 'eager'; }); window.scrollTo(0, document.body.scrollHeight); }")
-            page.wait_for_timeout(900)
-            page.wait_for_load_state("networkidle")
+            _settle_network(page, active_reqs, min_wait_ms=1500)
             broken_idx = page.evaluate("() => Array.from(document.images).filter(i => !i.closest('[hidden]') && getComputedStyle(i).display !== 'none' && getComputedStyle(i).visibility !== 'hidden' && (!i.complete || i.naturalWidth === 0)).map(i => i.src)")
             if broken_idx:
                 failures.append(f"Broken images on index: {broken_idx}")
 
             # 23b. REV 18.2 Feature & Control Gates on index.html
-            page.wait_for_timeout(300)
-            page.wait_for_load_state("networkidle")
+            _settle_network(page, active_reqs, min_wait_ms=300)
             page.goto(base_url + "/index.html", wait_until="networkidle")
             if not page.evaluate("() => document.getElementById('personalize-popover')?.hidden === true"):
                 failures.append("#personalize-popover must be hidden by default.")
@@ -535,8 +553,7 @@ def main() -> int:
             ctx_adm.close()
 
             # 24. Case Study subpage (/projects/motor-scada/) + Panzoom + axe + mobile
-            page.wait_for_timeout(300)
-            page.wait_for_load_state("networkidle")
+            _settle_network(page, active_reqs, min_wait_ms=1500)
             page.goto(base_url + "/projects/motor-scada/index.html", wait_until="networkidle")
             for w, h in [(1440, 900), (768, 1024), (375, 812), (320, 568)]:
                 page.set_viewport_size({"width": w, "height": h})
