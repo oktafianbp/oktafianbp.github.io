@@ -49,18 +49,30 @@ const SPEC = {
       post: { summary: "Evaluate custom English/Indonesian Job Description text", responses: { "200": { description: "Matched competencies, proofs, and 2-page CV link" } } },
     },
     "/api/ask": {
-      get: { summary: "Query grounded 45-chunk 0%-hallucination candidate dossier Q&A", parameters: [{ name: "q", in: "query", schema: { type: "string" } }], responses: { "200": { description: "Bilingual EN/ID answer with citation URLs and follow-up suggestions" } } },
+      get: { summary: "Query source-grounded bilingual engineering dossier Q&A", parameters: [{ name: "q", in: "query", schema: { type: "string" } }], responses: { "200": { description: "Bilingual EN/ID answer with citation URLs and follow-up suggestions" } } },
       post: { summary: "POST natural-language question payload { q, mode }", responses: { "200": { description: "Grounded dossier response" } } },
     },
     "/api/dossier": { get: { summary: "Structured machine-readable candidate summary, apps & external proof anchors", responses: { "200": { description: "Dossier JSON" } } } },
-    "/api/interview-ics": { get: { summary: "Download RFC 5545 iCalendar interview invite", parameters: [{ name: "track", in: "query", schema: { type: "string", enum: ["power", "systems", "risk", "hybrid"] } }], responses: { "200": { description: "text/calendar .ics download" } } } },
-    "/api/vcard": { get: { summary: "Download privacy-safe RFC 6350 vCard contact (.vcf)", responses: { "200": { description: "text/vcard download without private phone PII" } } } },
+    "/api/interview-ics": { get: { summary: "Download iCalendar interview invite (.ics)", parameters: [{ name: "track", in: "query", schema: { type: "string", enum: ["power", "systems", "risk", "hybrid"] } }], responses: { "200": { description: "text/calendar .ics download" } } } },
+    "/api/vcard": { get: { summary: "Download privacy-safe vCard contact (.vcf)", responses: { "200": { description: "text/vcard download without private phone PII" } } } },
     "/api/badge.svg": { get: { summary: "Dynamic SVG telemetry badge", parameters: [{ name: "metric", in: "query", schema: { type: "string", enum: ["ci", "availability", "labs", "edge", "apps", "repos"] } }], responses: { "200": { description: "image/svg+xml badge" } } } },
     "/api/card.svg": { get: { summary: "Dynamic Swiss-Industrial SVG Engineering Proof Card", parameters: [{ name: "track", in: "query", schema: { type: "string", enum: ["power", "systems", "master"] } }], responses: { "200": { description: "640x210 image/svg+xml proof card" } } } },
     "/api/openapi.json": { get: { summary: "This OpenAPI 3.1.0 specification document", responses: { "200": { description: "application/openapi+json document" } } } },
     "/api/contact": {
       options: { summary: "CORS preflight for inquiry form", responses: { "204": { description: "No Content" } } },
-      post: { summary: "Turnstile-verified recruiter inquiry persisted to Cloudflare D1", responses: { "201": { description: "Inquiry stored safely" }, "400": { description: "RFC 9457 validation error" }, "403": { description: "Turnstile verification failed" } } },
+      post: {
+        summary: "Turnstile-verified recruiter inquiry persisted to Cloudflare D1 with SHA-256 non-PII rate limit",
+        responses: {
+          "201": { description: "Inquiry stored safely in D1" },
+          "202": { description: "Honeypot submission silently accepted" },
+          "400": { description: "Malformed JSON (ProblemDetails)" },
+          "403": { description: "Turnstile verification required or failed (ProblemDetails)" },
+          "413": { description: "Payload exceeds 4 KB limit (ProblemDetails)" },
+          "422": { description: "Field validation error with per-field errors array (ProblemDetails)" },
+          "429": { description: "Sliding-window rate limit exceeded (Retry-After + X-RateLimit-*)" },
+          "501": { description: "Direct inbox binding inactive (fallback email returned)" },
+        },
+      },
     },
   },
   components: {
@@ -69,9 +81,21 @@ const SPEC = {
         type: "object",
         properties: {
           type: { type: "string" },
+          code: { type: "string" },
           title: { type: "string" },
           status: { type: "integer" },
           detail: { type: "string" },
+          errors: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                field: { type: "string" },
+                code: { type: "string" },
+                message: { type: "string" },
+              },
+            },
+          },
         },
       },
     },

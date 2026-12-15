@@ -526,23 +526,25 @@ def main() -> int:
                 failures.append(f"05.1 #iec60947-calc-box offline calculation failed: {init_inom} -> {new_inom}")
             page.fill("#iec-kw", "15")
 
-            # 00.2 Lightbox zoom toggle (1x/2x) + Escape close
+            # 00.2 Lightbox zoom toggle (1x/2x) + Escape close on dedicated /3d-showcase/
+            page.goto(f"{base_url}/3d-showcase/index.html", wait_until="networkidle")
             page.locator("[data-open-lightbox='motor']").first.click()
             page.wait_for_timeout(50)
             if not page.evaluate("() => document.getElementById('mockup-lightbox')?.open"):
-                failures.append("00.2 #mockup-lightbox failed to open.")
+                failures.append("3d-showcase #mockup-lightbox failed to open.")
             z0 = (page.text_content("#mockup-lb-zoom") or "").strip()
             page.click("#mockup-lb-zoom")
             z1 = (page.text_content("#mockup-lb-zoom") or "").strip()
             if z0 == z1 or page.get_attribute("#mockup-lb-zoom", "aria-pressed") != "true":
-                failures.append(f"00.2 Lightbox zoom toggle failed: {z0} -> {z1}")
+                failures.append(f"3d-showcase Lightbox zoom toggle failed: {z0} -> {z1}")
             page.click("#mockup-lb-zoom")
             if page.get_attribute("#mockup-lb-zoom", "aria-pressed") != "false":
-                failures.append("00.2 Lightbox zoom reset to 1x failed.")
+                failures.append("3d-showcase Lightbox zoom reset to 1x failed.")
             page.keyboard.press("Escape")
             page.wait_for_timeout(40)
             if page.evaluate("() => document.getElementById('mockup-lightbox')?.open"):
-                failures.append("00.2 #mockup-lightbox did not close on Escape.")
+                failures.append("3d-showcase #mockup-lightbox did not close on Escape.")
+            page.goto(f"{base_url}/index.html", wait_until="networkidle")
 
             # Hero Role Lens -> ★ relevant badges & #role-lens-pill
             page.evaluate("() => window.scrollTo(0, 0)")
@@ -690,10 +692,10 @@ def main() -> int:
             if "TAMPER DETECTED" not in (page.text_content("#l4-hash-out") or ""):
                 failures.append("Lab 04 Web Crypto SHA-256 tamper detection failed.")
 
-            # 27c. Heading semantics audit across all 21 built MPA pages (h1 == 1 and zero skipped heading levels)
+            # 27c. Heading semantics audit across all 28 built MPA pages (h1 == 1 and zero skipped heading levels)
             mpa_routes = _list_mpa_routes()
-            if len(mpa_routes) != 21:
-                failures.append(f"Expected 21 built MPA routes for heading audit, found {len(mpa_routes)}.")
+            if len(mpa_routes) != 28:
+                failures.append(f"Expected 28 built MPA routes for heading audit, found {len(mpa_routes)}.")
             ctx_h = browser.new_context(viewport={"width": 1280, "height": 800})
             p_h = ctx_h.new_page()
             for route in mpa_routes:
@@ -711,6 +713,186 @@ def main() -> int:
                 if h_err["h1Count"] != 1 or h_err["first"] != 1 or h_err["skips"]:
                     failures.append(f"Heading semantics error on {route}: {h_err}")
             ctx_h.close()
+
+            # 27d. REV 19.2 Deterministic HRD-First, Modal, Hero 2D/3D, & Live ID Sweep Gates
+            ctx_r192 = browser.new_context(viewport={"width": 1280, "height": 800})
+            p_r = ctx_r192.new_page()
+            p_r.goto(f"{base_url}/index.html", wait_until="networkidle")
+            p_r.wait_for_timeout(150)
+
+            # (1) Zero #obp-exuvia-hud
+            if p_r.evaluate("() => document.getElementById('obp-exuvia-hud') !== null"):
+                failures.append("REV 19.2: #obp-exuvia-hud must not exist in public DOM.")
+
+            # (2) Relocated #engine3d-mode-btn inside .hero-plate + WCAG 2.5.3 Label in Name
+            eng_chk = p_r.evaluate("""() => {
+                const btn = document.getElementById('engine3d-mode-btn');
+                if (!btn) return { ok: false, reason: 'missing' };
+                const inHero = Boolean(btn.closest('.hero-plate'));
+                const inTop = Boolean(btn.closest('.status-telemetry-bar'));
+                const txt = (btn.textContent || '').trim();
+                const aria = (btn.getAttribute('aria-label') || '').trim();
+                return { ok: inHero && !inTop && aria.toLowerCase().startsWith(txt.toLowerCase()), inHero, inTop, txt, aria };
+            }""")
+            if not eng_chk.get("ok"):
+                failures.append(f"REV 19.2: #engine3d-mode-btn placement/WCAG 2.5.3 failed: {eng_chk}")
+            p_r.click("#engine3d-mode-btn")
+            p_r.wait_for_timeout(80)
+            if p_r.evaluate("() => document.documentElement.getAttribute('data-3d-mode')") != "eco":
+                failures.append("REV 19.2: #engine3d-mode-btn failed to switch to eco mode.")
+            p_r.click("#engine3d-mode-btn")
+            p_r.wait_for_timeout(80)
+            if p_r.evaluate("() => document.documentElement.getAttribute('data-3d-mode')") != "full":
+                failures.append("REV 19.2: #engine3d-mode-btn failed to switch back to full mode.")
+
+            # (3) 2D Schematic object-fit: contain & non-overlapping toolbar
+            p_r.click("#hero-3d-toggle")
+            p_r.wait_for_timeout(80)
+            sch_chk = p_r.evaluate("""() => {
+                const img = document.querySelector('#hero-3d-wrap .hero-schematic-img');
+                const tb = document.querySelector('#hero-3d-wrap .hero-3d-toolbar');
+                if (!img || !tb) return { ok: false };
+                const fit = getComputedStyle(img).objectFit;
+                const tr = tb.getBoundingClientRect();
+                const ir = img.getBoundingClientRect();
+                return { ok: fit === 'contain' && tr.bottom <= ir.top + 1.5, fit, tbBottom: tr.bottom, imgTop: ir.top };
+            }""")
+            if not sch_chk.get("ok"):
+                failures.append(f"REV 19.2: Hero 2D schematic contain/non-overlap failed: {sch_chk}")
+
+            # (4) Sticky Modal & 5+2 Proof Ledger (#verify-dialog)
+            p_r.click("#verify-open-btn")
+            p_r.wait_for_timeout(100)
+            ver_chk = p_r.evaluate("""() => {
+                const dlg = document.getElementById('verify-dialog');
+                const mainRows = dlg.querySelectorAll('.modal-scroll-body > .verify-list > .verify-row').length;
+                const fold = dlg.querySelector('details.verify-tech-fold');
+                const body = dlg.querySelector('.modal-scroll-body');
+                const bar = dlg.querySelector('.modal-bar');
+                body.scrollTop = body.scrollHeight;
+                const br = bar.getBoundingClientRect();
+                const dr = dlg.getBoundingClientRect();
+                return { mainRows, foldClosed: Boolean(fold && !fold.open), barSticky: br.top >= dr.top - 1 && br.bottom <= dr.bottom };
+            }""")
+            if ver_chk["mainRows"] != 5 or not ver_chk["foldClosed"] or not ver_chk["barSticky"]:
+                failures.append(f"REV 19.2: #verify-dialog 5+2/sticky check failed: {ver_chk}")
+            p_r.click("#verify-close-btn")
+
+            # (5) 2-Tier Contact Modal (#contact-dialog)
+            p_r.click("button[data-open-contact='hybrid']")
+            p_r.wait_for_timeout(100)
+            ct_chk = p_r.evaluate("""() => {
+                const dlg = document.getElementById('contact-dialog');
+                const txt = dlg.textContent || '';
+                const body = dlg.querySelector('.modal-scroll-body');
+                const bar = dlg.querySelector('.modal-bar');
+                body.scrollTop = body.scrollHeight;
+                const br = bar.getBoundingClientRect();
+                const dr = dlg.getBoundingClientRect();
+                return {
+                    noRfc: !txt.includes('RFC 5545'),
+                    noJsonRes: !txt.includes('JSON Resume'),
+                    pri: dlg.querySelectorAll('.contact-actions-primary .btn').length,
+                    sec: dlg.querySelectorAll('.contact-actions-secondary .hdr-btn').length,
+                    barSticky: br.top >= dr.top - 1 && br.bottom <= dr.bottom
+                };
+            }""")
+            if not (ct_chk["noRfc"] and ct_chk["noJsonRes"] and ct_chk["pri"] == 2 and ct_chk["sec"] == 4 and ct_chk["barSticky"]):
+                failures.append(f"REV 19.2: #contact-dialog 2-tier/sticky check failed: {ct_chk}")
+            p_r.click("#contact-close")
+
+            # (6) Live ID Mode Sweep
+            p_r.click("#lang-toggle")
+            p_r.wait_for_timeout(250)
+            id_sweep = p_r.evaluate("""() => {
+                const bodyTxt = document.body.innerText || '';
+                const s002 = (document.getElementById('studio-3d-showcase')?.innerText || '');
+                const s002H1 = document.querySelectorAll('#studio-3d-showcase h1').length;
+                const verifyTxt = document.getElementById('verify-dialog')?.textContent || '';
+                const aiTxt = document.getElementById('ai-readiness-details')?.textContent || '';
+                const aboutTxt = document.getElementById('about')?.innerText || '';
+                const dossierTxt = document.getElementById('dossier')?.innerText || '';
+                const labsTxt = (document.getElementById('labs')?.innerText || bodyTxt);
+                const uLegend = Array.from(document.querySelectorAll('.u-legend .u-series .u-label')).map(e => e.textContent).join(' | ');
+                const standalone0K3 = /\\b0 K3\\b(?!\\s+insiden)/.test(s002);
+                const engTxt = (document.getElementById('engine3d-mode-btn')?.textContent || '').trim();
+                return {
+                    s002H1,
+                    noMutualEn: !s002.includes('Mutual exclusion between'),
+                    standalone0K3,
+                    noL4En: !bodyTxt.includes('9 zero-login Colab Pro labs'),
+                    hasGbr01: bodyTxt.includes('GBR. 01'),
+                    noFig0: !/\\bFIG\\.\\s*0[1-5]\\b/.test(bodyTxt),
+                    hasTripId: uLegend.includes('Trip 29,49 A'),
+                    hasLab03Id: labsTxt.includes('56 B / 4,8 KB'),
+                    hasLab07Id: labsTxt.includes('Audit Desain Aksesibel'),
+                    noAiEn: !aiTxt.includes('Hiring teams using ATS'),
+                    has5Bukti: aiTxt.includes('5 Bukti Utama'),
+                    noVerifyEn: !verifyTxt.includes('Inspect APIs') && !verifyTxt.includes('live technical endpoints'),
+                    hasDatesId: aboutTxt.includes('Agu 2026 - Kini') && aboutTxt.includes('Okt - Nov 2024') && aboutTxt.includes('Sep 2021 - Okt 2025'),
+                    hasEmailIcs: dossierTxt.includes('Email / Undangan .ics') && !dossierTxt.includes('Gmail / Undangan .ics'),
+                    engTxt
+                };
+            }""")
+            bad_id = {k: v for k, v in id_sweep.items() if (k == "s002H1" and v != 0) or (k == "standalone0K3" and v) or (k == "engTxt" and v != "3D: Penuh") or (k not in ("s002H1", "standalone0K3", "engTxt") and not v)}
+            if bad_id:
+                failures.append(f"REV 19.2 ID sweep failed: {bad_id}")
+
+            # Mobile drawer ID check at 390px
+            p_r.set_viewport_size({"width": 390, "height": 844})
+            p_r.wait_for_timeout(100)
+            p_r.click("#mobile-nav-btn")
+            p_r.wait_for_timeout(100)
+            dr_chk = p_r.evaluate("""() => {
+                const lbl = (document.getElementById('mobile-nav-label')?.textContent || '').trim();
+                const dtxt = document.getElementById('mobile-drawer')?.innerText || '';
+                return {
+                    lbl,
+                    hasRole: dtxt.includes('Kecocokan Peran & Nilai Hari-1'),
+                    hasProj: dtxt.includes('Proyek Rekayasa Terverifikasi (9)'),
+                    hasEmail: dtxt.includes('Kontak / Email')
+                };
+            }""")
+            if dr_chk["lbl"] != "Tutup" or not (dr_chk["hasRole"] and dr_chk["hasProj"] and dr_chk["hasEmail"]):
+                failures.append(f"REV 19.2 mobile drawer ID check failed: {dr_chk}")
+
+            # (7) Wave 1+ Quality Gates: ID filter parity (#work & #all-projects), <title> ID, 0 [DUMMY], form attrs, /labs/ KPI ID
+            p_r.set_viewport_size({"width": 1280, "height": 800})
+            p_r.wait_for_timeout(80)
+            p_r.click("[data-filter-btn='power']")
+            p_r.wait_for_timeout(60)
+            p_r.click("[data-proj-cat='power']")
+            p_r.wait_for_timeout(60)
+            w1_chk = p_r.evaluate("""() => {
+                const workMeta = document.getElementById('filter-status-text')?.textContent || '';
+                const projMeta = document.getElementById('all-proj-status')?.textContent || '';
+                const bodyTxt = document.body.innerText || '';
+                const emailEl = document.getElementById('d1-email');
+                return {
+                    workIdOk: workMeta.includes('Menampilkan') && !workMeta.includes('Showing'),
+                    projIdOk: projMeta.includes('Menampilkan') && !projMeta.includes('Showing'),
+                    titleIdOk: document.title.includes('Engineer Sistem OT-IT'),
+                    noDummyUi: !bodyTxt.includes('[DUMMY EXAMPLE]') && !bodyTxt.includes('[Dummy]'),
+                    emailAttrsOk: Boolean(emailEl && emailEl.getAttribute('autocomplete') === 'email' && emailEl.getAttribute('spellcheck') === 'false')
+                };
+            }""")
+            bad_w1 = {k: v for k, v in w1_chk.items() if not v}
+            if bad_w1:
+                failures.append(f"REV 19.2+ Wave 1 quality gate failed: {bad_w1}")
+
+            p_r.goto(f"{base_url}/labs/index.html", wait_until="networkidle")
+            p_r.wait_for_timeout(150)
+            labs_id_chk = p_r.evaluate("""() => {
+                const t = document.body.innerText || '';
+                return {
+                    titleId: document.title.includes('Laporan Simulasi Rekayasa'),
+                    hasEnergi: t.includes('Energi Terselamatkan'),
+                    hasUart: t.includes('Latensi Burst UART')
+                };
+            }""")
+            if not (labs_id_chk["titleId"] and labs_id_chk["hasEnergi"] and labs_id_chk["hasUart"]):
+                failures.append(f"REV 19.2+ /labs/ ID parity check failed: {labs_id_chk}")
+            ctx_r192.close()
 
             # 28. Zero runtime console/page/request errors
             if console_errors or page_errors or failed_requests:

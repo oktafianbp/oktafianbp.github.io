@@ -1,8 +1,7 @@
-/* Oktafian Bayu Prakosa v16.0 - Spatial 3D Horizon, Exuvia Optical HUD, Folvra X-Ray Lens & All-Card Physics */
+/* Ambient spatial background, waveform strips, spec lens, and card tilt */
 (function () {
   "use strict";
 
-  var STORAGE_HUD_KEY = "obp-exuvia-collapsed";
   var spatialCanvas = null;
   var spatialCtx = null;
   var waveList = [];
@@ -10,9 +9,8 @@
   var pointerX = 0.5;
   var pointerY = 0.5;
   var scrollNorm = 0;
-  var activeLock = "HERO OT-IT PANEL";
   var tiltCards = [];
-  var folvraCount = 0;
+  var lensCount = 0;
   var appEmblemCount = 0;
 
   var TILT_SELECTOR = [
@@ -220,8 +218,8 @@
     });
   }
 
-  /* 4. Folvra Cursor X-Ray Blueprint Lens + Saltmere Micro-Telemetry */
-  function mountFolvraLenses() {
+  /* Cursor inspection blueprint lens and gauge needle micro-motion */
+  function mountSpecLenses() {
     var mediaFrames = document.querySelectorAll(".studio-3d-media");
     mediaFrames.forEach(function (frame) {
       if (!frame.querySelector(".folvra-lens-overlay")) {
@@ -231,7 +229,7 @@
         ov.innerHTML = '<span class="folvra-lens-badge">' + (lang() === "id" ? "LENSA SPESIFIKASI" : "SPEC LENS") + "</span>";
         frame.appendChild(ov);
       }
-      folvraCount += 1;
+      lensCount += 1;
       frame.addEventListener("pointermove", function (ev) {
         if (isEco() || isReduced()) return;
         var r = frame.getBoundingClientRect();
@@ -245,7 +243,7 @@
     });
   }
 
-  function animateSaltmereDials(tSec) {
+  function animateGaugeDials(tSec) {
     if (isEco() || isReduced()) return;
     var dials = document.querySelectorAll("#saltmere-gauges .saltmere-needle");
     for (var i = 0; i < dials.length; i += 1) {
@@ -261,65 +259,7 @@
     }
   }
 
-  /* 5. Universal Card Spring 3D Tilt + Exuvia Focus Sync + Work/Lab Diorama Hover Sync */
-  function readCardLabel(el) {
-    var h = el.querySelector("h2, h3, h4, .ios-app-name, .studio-3d-name, .cv-title, strong");
-    return h ? h.textContent.trim().slice(0, 32) : "INDUSTRIAL MODULE";
-  }
-
-  function updateHudText() {
-    var titleEl = document.getElementById("exuvia-hud-title");
-    var lockEl = document.getElementById("exuvia-hud-lock");
-    var coordEl = document.getElementById("exuvia-hud-coords");
-    var togEl = document.getElementById("exuvia-hud-toggle");
-    var isId = lang() === "id";
-    if (titleEl) titleEl.textContent = isId ? "PEMINDAI 3D EXUVIA" : "EXUVIA 3D SCANNER";
-    if (lockEl) lockEl.textContent = (isId ? "Fokus: " : "Lock: ") + activeLock;
-    if (coordEl) {
-      coordEl.textContent = "X:" + Math.round(pointerX * 100) + "%  Y:" + Math.round(pointerY * 100) + "%  Z:" + Math.round(scrollNorm * 100) + "%";
-    }
-    if (togEl) {
-      var hud = document.getElementById("obp-exuvia-hud");
-      var col = hud && hud.getAttribute("data-collapsed") === "true";
-      togEl.textContent = col ? (isId ? "Buka" : "Open") : (isId ? "Lipat" : "Min");
-    }
-  }
-
-  function mountExuviaHud() {
-    if (document.getElementById("obp-exuvia-hud")) return;
-    var hud = document.createElement("aside");
-    hud.id = "obp-exuvia-hud";
-    hud.setAttribute("aria-label", "3D Optical Telemetry Inspector");
-    var collapsed = false;
-    try { collapsed = localStorage.getItem(STORAGE_HUD_KEY) === "1"; } catch (_e) {}
-    if (collapsed) hud.setAttribute("data-collapsed", "true");
-
-    hud.innerHTML =
-      '<div class="exuvia-hud-head">' +
-        '<span class="exuvia-hud-title">' +
-          '<span class="exuvia-reticle" id="exuvia-reticle" aria-hidden="true"></span>' +
-          '<span id="exuvia-hud-title">EXUVIA 3D SCANNER</span>' +
-        "</span>" +
-        '<button type="button" class="exuvia-hud-toggle" id="exuvia-hud-toggle">Min</button>' +
-      "</div>" +
-      '<div class="exuvia-hud-body">' +
-        '<div class="exuvia-hud-target" id="exuvia-hud-lock">Lock: HERO OT-IT PANEL</div>' +
-        '<div class="exuvia-hud-coords" id="exuvia-hud-coords">X:50%  Y:50%  Z:0%</div>' +
-      "</div>";
-
-    document.body.appendChild(hud);
-    var togBtn = document.getElementById("exuvia-hud-toggle");
-    if (togBtn) {
-      togBtn.addEventListener("click", function () {
-        var next = hud.getAttribute("data-collapsed") !== "true";
-        hud.setAttribute("data-collapsed", next ? "true" : "false");
-        try { localStorage.setItem(STORAGE_HUD_KEY, next ? "1" : "0"); } catch (_e) {}
-        updateHudText();
-      });
-    }
-    updateHudText();
-  }
-
+  /* Card 3D tilt and diorama hover sync */
   function mountTiltAndHoverSync() {
     var nodes = document.querySelectorAll(TILT_SELECTOR);
     var fine = Boolean(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
@@ -333,9 +273,6 @@
       tiltCards.push(card);
 
       card.addEventListener("pointerenter", function () {
-        activeLock = readCardLabel(card);
-        updateHudText();
-
         if (window.OBP3D) {
           if (card.classList.contains("lab-card")) {
             var m = (card.textContent || "").match(/0?([1-9])\b/);
@@ -372,14 +309,14 @@
     });
   }
 
-  /* 6. Shared Bounded Animation Loop */
+  /* Shared bounded animation loop */
   function frameLoop(nowMs) {
     rafId = null;
     if (document.hidden || isEco() || isReduced()) return;
     var tSec = (nowMs || 0) / 1000;
     drawSpatialFrame(tSec);
     drawWaveforms(tSec);
-    animateSaltmereDials(tSec);
+    animateGaugeDials(tSec);
     rafId = window.requestAnimationFrame(frameLoop);
   }
 
@@ -392,29 +329,20 @@
     mountSpatialBg();
     mountDiagnosticsWaveforms();
     mountAppEmblems();
-    mountFolvraLenses();
-    mountExuviaHud();
+    mountSpecLenses();
     mountTiltAndHoverSync();
 
     window.addEventListener("resize", resizeSpatial, { passive: true });
     window.addEventListener("scroll", function () {
       var dh = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       scrollNorm = Math.max(0, Math.min(1, (window.scrollY || 0) / dh));
-      updateHudText();
     }, { passive: true });
 
     window.addEventListener("pointermove", function (ev) {
       pointerX = Math.max(0, Math.min(1, ev.clientX / Math.max(1, window.innerWidth || 1)));
       pointerY = Math.max(0, Math.min(1, ev.clientY / Math.max(1, window.innerHeight || 1)));
-      var ret = document.getElementById("exuvia-reticle");
-      if (ret) {
-        ret.style.setProperty("--gx", Math.round((0.5 - pointerY) * 28) + "deg");
-        ret.style.setProperty("--gy", Math.round((pointerX - 0.5) * 28) + "deg");
-      }
-      updateHudText();
     }, { passive: true });
 
-    window.addEventListener("obp:langchange", updateHudText);
     var modeBtn = document.getElementById("engine3d-mode-btn");
     if (modeBtn) modeBtn.addEventListener("click", function () { window.setTimeout(kickLoop, 40); });
     document.addEventListener("visibilitychange", kickLoop);
@@ -433,8 +361,7 @@
       return {
         spatialActive: Boolean(spatialCanvas && spatialCtx),
         tiltCardsCount: tiltCards.length,
-        exuviaActive: Boolean(document.getElementById("obp-exuvia-hud")),
-        folvraLenses: folvraCount,
+        specLenses: lensCount,
         waveformCanvases: waveList.length,
         appEmblems: appEmblemCount,
         mode: isEco() ? "eco" : "full",

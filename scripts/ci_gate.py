@@ -137,7 +137,6 @@ REQUIRED_ROOT_FILES = [
     "scripts/vendor/phenomenon.mjs",
     "scripts/vendor/rough-notation.iife.js",
     "scripts/vendor/three-pbr-bundle.min.js",
-    "scripts/vendor/gsap-bundle.min.js",
     "functions/_middleware.js",
     "functions/api/health.js",
     "functions/api/edge-telemetry.js",
@@ -308,6 +307,11 @@ def main() -> int:
             'id="scada-trace-drawer"',
             'id="tools-popover"',
             "total {kb}",
+            "EXUVIA",
+            "FOLVRA",
+            "SALTMERE",
+            "PROD_PM2230_V19",
+            "RFC 5545",
         )
         for leak in PUBLIC_LEAK_TOKENS:
             if leak in html:
@@ -449,6 +453,16 @@ def main() -> int:
     ):
         if colab_svg not in ref_corpus or not (ROOT / colab_svg).exists():
             errors.append(f"Missing v9.0 Colab SVG: {colab_svg}")
+
+    # Verify Cloudflare Pages _headers CSS preload versions match built index.html (zero double-download)
+    headers_path = ROOT / "_headers"
+    index_html_path = ROOT / "index.html"
+    if headers_path.is_file() and index_html_path.is_file():
+        hdr_txt = headers_path.read_text(encoding="utf-8")
+        idx_txt = index_html_path.read_text(encoding="utf-8")
+        for css_ref in sorted(set(re.findall(r"</(styles/[^>]+\.css\?v=[^>]+)>", hdr_txt))):
+            if css_ref not in idx_txt:
+                errors.append(f"_headers CSS preload mismatch (double-download risk): {css_ref}")
 
     if errors:
         print(f"CI GATE v9.0 FAILED ({len(errors)} issue(s)):")

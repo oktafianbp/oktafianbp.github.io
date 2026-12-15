@@ -203,6 +203,11 @@
     } else {
       var titleNode = mount.querySelector(".u-title");
       if (titleNode) titleNode.textContent = plotTitle;
+      var seriesLabels = mount.querySelectorAll(".u-legend .u-series .u-label");
+      if (seriesLabels.length >= 3) {
+        seriesLabels[0].textContent = isIdLang() ? "t (dtk)" : "t (s)";
+        seriesLabels[2].textContent = isIdLang() ? "Trip 29,49 A" : "Trip 29.49 A";
+      }
       motorPlot.setData([xs, ia, trip]);
     }
   }

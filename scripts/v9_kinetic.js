@@ -1189,7 +1189,7 @@
     automation: { en: "PLC / SCADA", id: "PLC / SCADA" },
     datacenter: { en: "Data Center Controls", id: "Kontrol Data Center" },
     software: { en: "IIoT & Fullstack", id: "IIoT & Fullstack" },
-    risk: { en: "Big 4 OT Risk", id: "Risiko OT & Tata Kelola" },
+    risk: { en: "OT Governance & Risk", id: "Tata Kelola & Risiko OT" },
     hybrid: { en: "OT-IT Systems", id: "Sistem OT-IT" }
   };
 
@@ -1599,14 +1599,23 @@
     }
   }
 
-  // Filter complete All-11 shipped engineering projects catalog (#all-projects).
   var projCatBtns = Array.prototype.slice.call(document.querySelectorAll("[data-proj-cat]"));
   var projCards = Array.prototype.slice.call(document.querySelectorAll("[data-proj-item]"));
   var projStatus = byId("all-proj-status");
+  var activeProjCat = "all";
+  function renderProjFilterStatus(visible) {
+    if (!projStatus) return;
+    if (document.documentElement.lang === "id") {
+      projStatus.textContent = "Menampilkan " + visible + " dari " + projCards.length + " proyek rekayasa & repositori GitHub terverifikasi.";
+    } else {
+      projStatus.textContent = "Showing " + visible + " of " + projCards.length + " verified shipped engineering projects & GitHub repositories.";
+    }
+  }
   if (projCatBtns.length && projCards.length) {
     projCatBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var cat = btn.getAttribute("data-proj-cat") || "all";
+        activeProjCat = cat;
         var visible = 0;
         projCatBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
         projCards.forEach(function (card) {
@@ -1614,11 +1623,15 @@
           card.hidden = hide;
           if (!hide) visible += 1;
         });
-        if (projStatus) {
-          projStatus.textContent = "Showing " + visible + " of " + projCards.length + " verified shipped engineering projects & GitHub repositories.";
-        }
+        renderProjFilterStatus(visible);
         logTrace("PROJ_FILTER", "cat=" + cat + " shown=" + visible);
       });
+    });
+    window.addEventListener("obp:langchange", function () {
+      if (activeProjCat !== "all") {
+        var vis = projCards.filter(function (c) { return !c.hidden; }).length;
+        renderProjFilterStatus(vis);
+      }
     });
   }
 

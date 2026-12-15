@@ -181,12 +181,17 @@
           { stroke: "#A6B1BC", grid: { stroke: "#222B35" }, font: "12px monospace" },
         ],
         series: [
-          { label: "t (s)" },
+          { label: (document.documentElement.lang === "id") ? "t (dtk)" : "t (s)" },
           { label: "I_avg (A)", stroke: "#34D399", width: 2.2 },
-          { label: "Trip 29.49 A", stroke: "#FDA4AF", width: 1.5, dash: [5, 4] },
+          { label: (document.documentElement.lang === "id") ? "Trip 29,49 A" : "Trip 29.49 A", stroke: "#FDA4AF", width: 1.5, dash: [5, 4] },
         ],
       }, [xs, ia, trip], mount);
     } else {
+      var sLabels = mount.querySelectorAll(".u-legend .u-series .u-label");
+      if (sLabels.length >= 3) {
+        sLabels[0].textContent = (document.documentElement.lang === "id") ? "t (dtk)" : "t (s)";
+        sLabels[2].textContent = (document.documentElement.lang === "id") ? "Trip 29,49 A" : "Trip 29.49 A";
+      }
       state.plot.setData([xs, ia, trip]);
     }
   }

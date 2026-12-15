@@ -1,12 +1,9 @@
-/**
- * POST /api/contact - Turnstile-verified Cloudflare D1 inquiry inbox (REV 19.1).
- * Enforces canonical Siteverify (success + action === "contact" + strict hostname allowlist + 10s timeout),
- * stateless SHA-256 non-PII ip_hash sliding-window rate limit (max 5 / 15 min),
- * strict 4 KB payload cap, honeypot drop, and CORS allowlist for oktafianbp.github.io & pages.dev.
- */
+/* POST /api/contact: Turnstile-verified Cloudflare D1 inquiry inbox with RFC 9457 Problem Details */
 const ALLOWED_ORIGINS = new Set([
   "https://oktafianbp.github.io",
   "https://oktafianbp-portfolio.pages.dev",
+  "https://oktafian.minutes.my.id",
+  "https://api.minutes.my.id",
 ]);
 
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -24,10 +21,11 @@ function corsFor(request) {
   };
 }
 
-function problem(request, status, title, detail, extra, extraHeaders) {
+function problem(request, status, code, title, detail, extra, extraHeaders) {
   return new Response(
     JSON.stringify(Object.assign({
       type: `https://oktafianbp.github.io/problems/${status}`,
+      code,
       title,
       status,
       detail,
@@ -59,18 +57,18 @@ export async function onRequestPost(context) {
   const req = context.request;
   const len = Number(req.headers.get("content-length") || "0");
   if (len > 4096) {
-    return problem(req, 413, "Payload Too Large", "Inquiry payload must not exceed 4 KB.");
+    return problem(req, 413, "PAYLOAD_TOO_LARGE", "Payload Too Large", "Inquiry payload must not exceed 4 KB.");
   }
 
   let body;
   try {
     const raw = await req.text();
     if (raw.length > 4096) {
-      return problem(req, 413, "Payload Too Large", "Inquiry payload must not exceed 4 KB.");
+      return problem(req, 413, "PAYLOAD_TOO_LARGE", "Payload Too Large", "Inquiry payload must not exceed 4 KB.");
     }
     body = JSON.parse(raw);
   } catch (_e) {
-    return problem(req, 400, "Malformed JSON", "Request body must be valid JSON.");
+    return problem(req, 400, "INVALID_JSON", "Malformed JSON", "Request body must be valid JSON.");
   }
 
   if (body.website || body.honeypot) {
@@ -84,8 +82,13 @@ export async function onRequestPost(context) {
   const email = String(body.email || "").trim().slice(0, 160);
   const track = String(body.track || "hybrid").trim().slice(0, 32);
   const message = String(body.message || "").trim().slice(0, 1800);
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
-    return problem(req, 422, "Validation Failed", "Provide a valid name, email address, and message (>= 10 characters).");
+
+  const fieldErrors = [];
+  if (!name) fieldErrors.push({ field: "name", code: "REQUIRED", message: "Provide your name." });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fieldErrors.push({ field: "email", code: "INVALID_EMAIL", message: "Provide a valid email address." });
+  if (message.length < 10) fieldErrors.push({ field: "message", code: "TOO_SHORT", message: "Message must be at least 10 characters." });
+  if (fieldErrors.length > 0) {
+    return problem(req, 422, "VALIDATION_ERROR", "Validation Failed", "Provide a valid name, email address, and message (>= 10 characters).", { errors: fieldErrors });
   }
 
   const secret = context.env && context.env.TURNSTILE_SECRET_KEY;
@@ -93,6 +96,7 @@ export async function onRequestPost(context) {
     return problem(
       req,
       501,
+      "INBOX_UNCONFIGURED",
       "Direct Inbox Binding Inactive",
       "Use the prefilled Gmail Compose, mailto:, or LinkedIn InMail actions to send directly with a Sent-folder copy.",
       { mode: "direct-compose" }
@@ -101,22 +105,23 @@ export async function onRequestPost(context) {
 
   const token = String(body.turnstile_token || "").trim();
   if (!token || token.length > 2048) {
-    return problem(req, 403, "Verification Required", "Complete the Cloudflare Turnstile check before submitting.");
+    return problem(req, 403, "TURNSTILE_REQUIRED", "Verification Required", "Complete the Cloudflare Turnstile check before submitting.");
   }
 
   const allowedHosts = new Set(
-    String((context.env && context.env.TURNSTILE_HOSTNAMES) || "oktafianbp-portfolio.pages.dev,oktafianbp.github.io")
+    String((context.env && context.env.TURNSTILE_HOSTNAMES) || "oktafianbp-portfolio.pages.dev,oktafianbp.github.io,oktafian.minutes.my.id,api.minutes.my.id")
       .split(",")
       .map((h) => h.trim().toLowerCase())
       .filter(Boolean)
   );
   if (allowedHosts.size === 0) {
-    return problem(req, 403, "Verification Misconfigured", "Allowed hostnames are not configured.");
+    return problem(req, 403, "TURNSTILE_FAILED", "Verification Misconfigured", "Allowed hostnames are not configured.");
   }
 
   const rawIp = req.headers.get("CF-Connecting-IP") || "";
   const salt = String((context.env && context.env.IP_HASH_SALT) || "obp-contact-rl-v1");
   const ipHash = rawIp ? await sha256Hex(`${salt}:${rawIp}`) : "anonymous";
+  let recentCount = 0;
 
   if (context.env && context.env.CONTACT_DB && rawIp) {
     try {
@@ -126,18 +131,24 @@ export async function onRequestPost(context) {
       )
         .bind(ipHash, windowStart)
         .first();
-      if (rlRow && Number(rlRow.cnt || 0) >= RATE_LIMIT_MAX_REQUESTS) {
+      recentCount = Number((rlRow && rlRow.cnt) || 0);
+      if (recentCount >= RATE_LIMIT_MAX_REQUESTS) {
         return problem(
           req,
           429,
+          "RATE_LIMITED",
           "Too Many Requests",
           "Submission rate limit reached. Please wait 15 minutes or use Gmail Compose.",
           null,
-          { "Retry-After": "900" }
+          {
+            "Retry-After": "900",
+            "X-RateLimit-Limit": String(RATE_LIMIT_MAX_REQUESTS),
+            "X-RateLimit-Remaining": "0",
+          }
         );
       }
     } catch (_rlErr) {
-      // If ip_hash column migration is pending, continue safely to Turnstile Siteverify.
+      // Allow Siteverify to proceed if ip_hash index is not yet migrated in a preview DB.
     }
   }
 
@@ -155,18 +166,18 @@ export async function onRequestPost(context) {
       body: verifyForm,
     });
     if (!verifyRes.ok) {
-      return problem(req, 403, "Verification Unavailable", "Turnstile verification failed. Please retry or use Gmail Compose.");
+      return problem(req, 403, "TURNSTILE_FAILED", "Verification Unavailable", "Turnstile verification failed. Please retry or use Gmail Compose.");
     }
     outcome = await verifyRes.json();
   } catch (_e) {
-    return problem(req, 403, "Verification Error", "Could not verify Turnstile token. Please retry or use Gmail Compose.");
+    return problem(req, 403, "TURNSTILE_FAILED", "Verification Error", "Could not verify Turnstile token. Please retry or use Gmail Compose.");
   }
 
   const returnedHost = String(outcome.hostname || "").trim().toLowerCase();
   const hostOk = Boolean(returnedHost) && allowedHosts.has(returnedHost);
   const actionOk = !outcome.action || outcome.action === "contact";
   if (!outcome.success || !hostOk || !actionOk) {
-    return problem(req, 403, "Verification Failed", "Turnstile check did not validate for this page. Please retry or use Gmail Compose.");
+    return problem(req, 403, "TURNSTILE_FAILED", "Verification Failed", "Turnstile check did not validate for this page. Please retry or use Gmail Compose.");
   }
 
   if (context.env && context.env.CONTACT_DB) {
@@ -185,11 +196,31 @@ export async function onRequestPost(context) {
         .bind(inquiryId, nowIso, name, email, track, message)
         .run();
     }
+    // Optional non-blocking Cloudflare Email Sending notification (gracefully skipped if binding is not enabled)
+    if (context.env && context.env.EMAIL && typeof context.env.EMAIL.send === "function") {
+      try {
+        await context.env.EMAIL.send({
+          from: "noreply@minutes.my.id",
+          to: "ooktafian77@gmail.com",
+          replyTo: email,
+          subject: `[Portfolio Inquiry - ${track}] ${name}`,
+          text: `Inquiry ID: ${inquiryId}\nTime: ${nowIso}\nFrom: ${name} <${email}>\nTrack: ${track}\n\n${message}`,
+        });
+      } catch (_mailErr) {
+        // Non-blocking: D1 row is already committed durably.
+      }
+    }
+    const remaining = Math.max(0, RATE_LIMIT_MAX_REQUESTS - recentCount - 1);
     return new Response(JSON.stringify({ ok: true, stored: "d1", inquiry_id: inquiryId }), {
       status: 201,
-      headers: Object.assign({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }, corsFor(req)),
+      headers: Object.assign({
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-RateLimit-Limit": String(RATE_LIMIT_MAX_REQUESTS),
+        "X-RateLimit-Remaining": String(remaining),
+      }, corsFor(req)),
     });
   }
 
-  return problem(req, 501, "Storage Binding Inactive", "Use the prefilled Gmail Compose link directly.");
+  return problem(req, 501, "INBOX_UNCONFIGURED", "Storage Binding Inactive", "Use the prefilled Gmail Compose link directly.");
 }

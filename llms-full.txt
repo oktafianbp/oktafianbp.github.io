@@ -1,8 +1,9 @@
-# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer (19.0.0)
+# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer (20.0.0)
 
 > Canonical Web: https://oktafianbp.github.io/
 > Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
-> 3D CAD Assets: 7 Modular Meshopt-Compressed Blender CAD GLBs (lazy-loaded via IntersectionObserver, <= 20 draw calls/scene)
+> Curated Hubs: /3d-showcase/ (6 Blender CAD GLBs) | /projects/ (9 Projects Archive) | /notes/ (4 Engineering Field Notes)
+> 3D CAD Assets: 7 Modular Meshopt-Compressed Blender CAD GLBs (lazy-loaded via IntersectionObserver, 0 GSAP, <= 20 draw calls/scene)
 > Cloudflare Edge Mirror: https://oktafianbp-portfolio.pages.dev/ (13 Live Edge APIs including POST /api/mcp Remote MCP Server and GET /api/calc-motor)
 > A2A Agent Card: https://oktafianbp.github.io/.well-known/agent-card.json
 > OpenAPI 3.1 Spec: https://oktafianbp-portfolio.pages.dev/api/openapi.json
@@ -16,8 +17,9 @@
 - ETS TOEFL ITP Level 1: 590 (Silver, Cert. No. 1507638, 07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
 - Peer-Reviewed Publication: JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297 (600 Wp Solar PV, 87.6% CAPEX cut).
 
-## Primary MPA Routes (21 HTML Pages + 2 Pyodide WASM Labs)
+## Primary MPA Routes (28 HTML Pages + 2 Pyodide WASM Labs)
 - Interactive Workspaces: https://oktafianbp.github.io/scada/ | https://oktafianbp.github.io/plc-studio/ | https://oktafianbp.github.io/twin/ | https://oktafianbp.github.io/design-system/ | https://oktafianbp.github.io/api-docs/
+- Dedicated Hubs: https://oktafianbp.github.io/3d-showcase/ | https://oktafianbp.github.io/projects/ | https://oktafianbp.github.io/notes/
 - Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
 - Engineering Simulation Labs (9 Public + 2 WASM): https://oktafianbp.github.io/labs/
 - Public Notion Portfolio: https://bit.ly/oktafianbp-portfolio
@@ -29,7 +31,7 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): 79c39052e6cd
+Manifest Digest (SHA-256): 461a726ab12a
 
 ---
 
@@ -56,7 +58,7 @@ Manifest Digest (SHA-256): 79c39052e6cd
 - Stack: 600 Wp Solar PV, LiFePO4 BESS, LDR Dusk-to-Dawn, pvlib LCOE
 - Decision (ADR): Led a 5-member multidisciplinary KKN UII team to design, discharge-test, and commission six standalone 100 Wp + 128-LED + LiFePO4 solar poles with automatic LDR dusk-to-dawn switching instead of extending grid wiring.
 
-### 04 - 6-Division Enterprise Cost Governance API [DUMMY EXAMPLE] (PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data))
+### 04 - 6-Division Enterprise Cost Governance API [NDA-Sanitized Reference] (PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data))
 - URL: https://oktafianbp.github.io/projects/enterprise-cost-governance/ | Repo: https://github.com/oktafianbp/enterprise-manufacturing-cost-governance
 - Summary: Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.
 - Metrics: 394 PHPUnit Tests | -85% ETag Payload | SHA-256 + ISO 37001 SoD
@@ -72,6 +74,18 @@ Manifest Digest (SHA-256): 79c39052e6cd
 
 ---
 
+## Engineering Field Notes (4 Technical Monographs)
+- **Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce**: https://oktafianbp.github.io/notes/ct-300-5-inrush-iec60947/ (IEC 60947-4-1 · MOTOR PROTECTION)
+  - Summary: Field sizing tradeoffs from the PT INKA EDC 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.
+- **Dual-Core ESP32 Partitioning and 5 kV EMC Isolation for Sub-10 ms Web SCADA**: https://oktafianbp.github.io/notes/esp32-dualcore-emc-isolation/ (EMBEDDED RTOS · EMC HARDENING)
+  - Summary: How isolating Wi-Fi/WebSocket networking on Core 0 from deterministic RS-485 Modbus RTU and trip logic on Core 1 eliminates jitter and prevents brownout resets next to 380 VAC contactors.
+- **Quantifying 20 kV Live-Line PDKB Reliability Gains with IEEE 1366 SAIDI and SAIFI**: https://oktafianbp.github.io/notes/pln-20kv-pdkb-ieee1366-saidi/ (20 KV UTILITY POWER · IEEE 1366)
+  - Summary: Lessons from evaluating 347 energized 20 kV live-line maintenance jobs at PT PLN (Persero) UP3 Surakarta - ULP Kartasura across 908,834 customers with 18,143.2 kWh saved and 0 K3 incidents.
+- **Enforcing ISO 37001 Segregation of Duties with SHA-256 Hash Chains and HTTP 409 Locks**: https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/ (ENTERPRISE GOVERNANCE · DEVSECOPS)
+  - Summary: Clean-room architectural patterns from a 6-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.
+
+---
+
 ## 9 Verified Computational Colab Pro Labs (Zero-Login Reports)
 - **Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)**: https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/
   - KPIs: Live-Line Jobs: 347 PDKB Ops, Energy Saved: 18,143.2 kWh PT PLN PDKB, Revenue Protected: Rp 20.57M PLN Tariff, SAIDI / SAIFI Cut: >55% / 68% IEEE 1366
@@ -82,7 +96,7 @@ Manifest Digest (SHA-256): 79c39052e6cd
 - **Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)**: https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/
   - KPIs: 10-Fold Accuracy: 93.34% Gaussian NB, C99 Footprint: 56 B / 4.8 KB NB / RF emlearn, MCU Inference: 0.14 ms ESP32 @ 240MHz, Solar Telemetry: 4G LTE + LiFePO4 Field Tested
   - Provenance: verified 2026-12-06, seed=2025, samples=5000, sha256=ab0fdbe95f828289
-- **Lab 04: [DUMMY EXAMPLE] 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics**: https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/
+- **Lab 04: 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics [NDA-Sanitized]**: https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/
   - KPIs: Monte Carlo Trials: 100,000 CIF / FOB FX, Automated Verification: 394 Tests 6,255 Assertions, Concurrency Guard: HTTP 409 (63/64) lockForUpdate(), Payload Optimization: -85% HTTP ETag 304
   - Provenance: verified 2026-12-06, seed=37001, samples=100000, sha256=b3a41a149300ae9b
 - **Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)**: https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/

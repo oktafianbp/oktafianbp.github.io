@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v16.0 - Full-Spectrum 3D Spatial Atmosphere, Exuvia HUD, Folvra Cursor Lens & Card Physics */
+/* Ambient spatial background, interactive card tilt, and spec lens styles */
 
 #obp-spatial-3d-bg {
   position: fixed;
@@ -17,7 +17,6 @@ footer.site-footer {
 }
 
 html[data-3d-mode="eco"] #obp-spatial-3d-bg,
-html[data-3d-mode="eco"] #obp-exuvia-hud,
 html[data-3d-mode="eco"] .folvra-lens-overlay,
 html[data-3d-mode="eco"] .diag-wave-canvas {
   display: none;
@@ -119,7 +118,7 @@ html[data-theme="dark"] .ios-cube-face {
   100% { transform: rotateX(-24deg) rotateY(360deg); }
 }
 
-/* Folvra Cursor X-Ray Blueprint Lens Overlay */
+/* Cursor blueprint inspection lens overlay */
 .folvra-lens-overlay {
   position: absolute;
   inset: 0;
@@ -458,150 +457,8 @@ html[data-3d-mode="eco"] .ios-app-pbr-box {
   border: 1px solid #24303D;
 }
 
-/* Exuvia Floating 3D Optical Telemetry Inspector HUD (Desktop >= 1240px Top-Level Aside) */
-#obp-exuvia-hud {
-  display: none;
-}
-
-@media (min-width: 1240px) {
-  #obp-exuvia-hud {
-    display: block;
-    position: fixed;
-    left: 14px;
-    bottom: 14px;
-    z-index: 40;
-    width: 244px;
-    max-width: 244px;
-    border-radius: 10px;
-    padding: 10px 12px;
-    background: #FFFFFF;
-    color: #0F172A;
-    border: 1px solid #CBD5E1;
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    line-height: 1.35;
-  }
-
-  html[data-theme="dark"] #obp-exuvia-hud {
-    background: #0E151D;
-    color: #F3F5F7;
-    border-color: #2A3744;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52);
-  }
-
-  #obp-exuvia-hud[data-collapsed="true"] .exuvia-hud-body {
-    display: none;
-  }
-
-  #obp-exuvia-hud[data-collapsed="true"] {
-    width: auto;
-  }
-}
-
-.exuvia-hud-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.exuvia-hud-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 700;
-  color: #0F766E;
-  letter-spacing: 0.04em;
-}
-
-html[data-theme="dark"] .exuvia-hud-title {
-  color: #5EEAD4;
-}
-
-.exuvia-reticle {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transform: perspective(120px) rotateX(var(--gx, 0deg)) rotateY(var(--gy, 0deg));
-  transition: transform 90ms linear;
-}
-
-.exuvia-reticle::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.exuvia-hud-toggle {
-  border: 1px solid #CBD5E1;
-  background: #F8FAFC;
-  color: #0F172A;
-  border-radius: 5px;
-  padding: 2px 7px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-html[data-theme="dark"] .exuvia-hud-toggle {
-  border-color: #334155;
-  background: #141B23;
-  color: #F3F5F7;
-}
-
-.exuvia-hud-toggle:focus-visible {
-  outline: 2px solid #0F766E;
-  outline-offset: 2px;
-}
-
-html[data-theme="dark"] .exuvia-hud-toggle:focus-visible {
-  outline-color: #5EEAD4;
-}
-
-.exuvia-hud-body {
-  margin-top: 7px;
-  padding-top: 7px;
-  border-top: 1px solid #E2E8F0;
-  display: grid;
-  gap: 3px;
-}
-
-html[data-theme="dark"] .exuvia-hud-body {
-  border-top-color: #24303D;
-}
-
-.exuvia-hud-target {
-  color: #334155;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-html[data-theme="dark"] .exuvia-hud-target {
-  color: #CBD5E1;
-}
-
-.exuvia-hud-coords {
-  color: #0F766E;
-  font-weight: 600;
-}
-
-html[data-theme="dark"] .exuvia-hud-coords {
-  color: #5EEAD4;
-}
-
 @media (prefers-reduced-motion: reduce) {
   #obp-spatial-3d-bg,
-  #obp-exuvia-hud,
   .folvra-lens-overlay,
   .diag-wave-canvas {
     display: none;
@@ -610,8 +467,7 @@ html[data-theme="dark"] .exuvia-hud-coords {
     animation: none;
   }
   .obp-tilt-3d,
-  .obp-tilt-3d::after,
-  .exuvia-reticle {
+  .obp-tilt-3d::after {
     transition: none;
   }
 }

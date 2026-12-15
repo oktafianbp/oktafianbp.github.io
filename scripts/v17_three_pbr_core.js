@@ -1,5 +1,5 @@
-/* Oktafian Bayu Prakosa v18.2 - Precision Industrial CAD Three.js PBR Engine:
- * - Lazy-loaded Three.js + CSP-safe MeshoptDecoder + GSAP ScrollTrigger (non-pinning)
+/* Oktafian Bayu Prakosa v20.0 - Precision Industrial CAD Three.js PBR Engine:
+ * - Lazy-loaded Three.js + CSP-safe MeshoptDecoder + native passive scroll parallax (0 GSAP)
  * - ACESFilmicToneMapping (1.15), RoomEnvironment IBL (envMapIntensity 1.35), 3-point lighting, FOV 36 deg
  * - Soft radial contact-shadow/AO disc + merged CAD EdgesGeometry (35 deg, opacity 0.21) per Explode group (<=20 draw calls)
  * - Adaptive FPS (60fps active/demo, ~26fps idle, 0fps offscreen/hidden), DPR cap (1.75 desktop / 1.25 mobile)
@@ -11,7 +11,8 @@
   var slots = [];
   var manifestPromise = null;
   var threeLoading = null;
-  var gsapLoading = null;
+  var scrollParallaxBound = false;
+  var scrollParallaxRaf = 0;
   var sharedRenderer = null;
   var sharedEnvMap = null;
   var sharedShadowTex = null;
@@ -22,7 +23,6 @@
   var globalPointerY = 0;
   var glErrorCount = 0;
   var renderedFrames = 0;
-  var stRefreshTimer = null;
 
   var MODEL_FILES = {
     "pbr-hero-motor": "assets/models/motor-15kw-scada.glb",
@@ -65,7 +65,7 @@
     ],
     "pbr-pln-pdkb": [
       { mode: "pdkb", exp: 0, en: "Step 1/3: 20 kV Energized Feeder Online", id: "Tahap 1/3: Penyulang 20 kV Bertegangan Aktif" },
-      { mode: "pdkb", exp: 0.35, en: "Step 2/3: PDKB Boom & Bypass Jumper Live (0 K3)", id: "Tahap 2/3: Boom PDKB & Jumper Bypass Aktif (0 K3)" },
+      { mode: "pdkb", exp: 0.35, en: "Step 2/3: PDKB Boom & Bypass Jumper Live (0 K3 incidents)", id: "Tahap 2/3: Boom PDKB & Jumper Bypass Aktif (0 insiden K3)" },
       { mode: "pdkb", exp: 0, en: "Step 3/3: PMT/LBS Verified (18,143.2 kWh Saved)", id: "Tahap 3/3: PMT/LBS Terjaga (18.143,2 kWh Aman)" },
     ],
     "pbr-kkn-cingkrang": [
@@ -154,17 +154,6 @@
       });
     }
     return threeLoading;
-  }
-
-  function ensureGsapLoaded() {
-    if (isMobile() || isEco() || isReduced() || isHrFastMode()) return Promise.resolve(false);
-    if (window.OBP_GSAP && window.OBP_GSAP.gsap) return Promise.resolve(true);
-    if (!gsapLoading) {
-      gsapLoading = loadScriptOnce(getRootPrefix() + "scripts/vendor/gsap-bundle.min.js", function () {
-        return Boolean(window.OBP_GSAP && window.OBP_GSAP.gsap);
-      });
-    }
-    return gsapLoading;
   }
 
   function loadManifest() {
@@ -590,7 +579,7 @@
     if (k === "pbr-pln-pdkb") {
       var out = st.mode === "outage";
       return [
-        { pos: [-0.28, 2.26 + exp * 0.55, -0.42], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : "20 kV PDKB LIVE · 347 JOBS · 0 K3", col: out ? "#FDA4AF" : "#FDE68A" },
+        { pos: [-0.28, 2.26 + exp * 0.55, -0.42], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : (isId ? "20 kV PDKB AKTIF · 347 TITIK · 0 INSIDEN K3" : "20 kV PDKB LIVE · 347 JOBS · 0 K3 INCIDENTS"), col: out ? "#FDA4AF" : "#FDE68A" },
         { pos: [-1.62, 0.64 + exp * 0.20, -0.35], text: out ? "PMT OPEN" : "PMT / LBS CLOSED", col: out ? "#FDA4AF" : "#5EEAD4" },
       ];
     }
@@ -768,7 +757,7 @@
           attachContactShadow(slot.base, slot.modelRoot);
           slot.loaded = true;
           slot.loading = false;
-          bindGsapForSlot(slot);
+          bindScrollParallaxForSlot(slot);
           kickLoop();
         }, undefined, function () {
           slot.loading = false;
@@ -871,41 +860,51 @@
     if (!rafId) rafId = window.requestAnimationFrame(loop);
   }
 
-  /* GSAP Non-Pinning ScrollTrigger Choreography (Desktop >= 1024px, Yields Immediately on User Interaction) */
-  function bindGsapForSlot(slot) {
-    if (slot.gsapBound || slot.isMini || slot.kind === "pbr-hero-motor" || isMobile() || isEco() || isReduced() || isHrFastMode()) return;
-    ensureGsapLoaded().then(function (ok) {
-      if (!ok || !window.OBP_GSAP || slot.gsapBound) return;
-      slot.gsapBound = true;
-      var gsap = window.OBP_GSAP.gsap;
-      var ScrollTrigger = window.OBP_GSAP.ScrollTrigger;
-      var mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", function () {
-        var triggerEl = slot.canvas.closest(".studio-3d-card, .java-career-stage") || slot.canvas;
-        var st = ScrollTrigger.create({
-          trigger: triggerEl,
-          start: "top 85%",
-          end: "bottom 15%",
-          scrub: 0.6,
-          pin: false,
-          onUpdate: function (self) {
-            if (slot.userOverride || slot.demoPlaying || isEco() || isHrFastMode()) return;
-            markInteraction();
-            slot.scrollYawOffset = (self.progress - 0.5) * 0.28;
-            kickLoop();
-          },
-        });
-        return function () { st.kill(); };
-      });
-    });
+  /* Native Passive Scroll Parallax (Desktop >= 1024px, Zero GSAP, Yields Immediately on User Interaction) */
+  function updateScrollParallax() {
+    scrollParallaxRaf = 0;
+    if ((window.innerWidth || 0) < 1024 || isEco() || isReduced() || isHrFastMode()) return;
+    var vh = window.innerHeight || 800;
+    var updated = false;
+    for (var i = 0; i < slots.length; i++) {
+      var slot = slots[i];
+      if (!slot.scrollBound || !slot.loaded || !slot.visible || slot.userOverride || slot.demoPlaying) continue;
+      var el = slot.parallaxEl || slot.canvas;
+      var rect = el.getBoundingClientRect();
+      var span = vh * 0.70 + rect.height;
+      if (span <= 0) continue;
+      var raw = (vh * 0.85 - rect.top) / span;
+      var progress = Math.max(0, Math.min(1, raw));
+      var nextOffset = (progress - 0.5) * 0.28;
+      if (Math.abs((slot.scrollYawOffset || 0) - nextOffset) > 0.002) {
+        slot.scrollYawOffset = nextOffset;
+        updated = true;
+      }
+    }
+    if (updated) {
+      markInteraction();
+      kickLoop();
+    }
+  }
+
+  function bindScrollParallaxForSlot(slot) {
+    if (slot.scrollBound || slot.isMini || slot.kind === "pbr-hero-motor" || isMobile() || isEco() || isReduced() || isHrFastMode()) return;
+    slot.scrollBound = true;
+    slot.parallaxEl = slot.canvas.closest(".studio-3d-card, .java-career-stage") || slot.canvas;
+    if (!scrollParallaxBound) {
+      scrollParallaxBound = true;
+      window.addEventListener("scroll", function () {
+        if (!scrollParallaxRaf) {
+          scrollParallaxRaf = window.requestAnimationFrame(updateScrollParallax);
+        }
+      }, { passive: true });
+    }
   }
 
   function refreshScrollTriggersDebounced() {
-    if (!window.OBP_GSAP || !window.OBP_GSAP.ScrollTrigger) return;
-    if (stRefreshTimer) window.clearTimeout(stRefreshTimer);
-    stRefreshTimer = window.setTimeout(function () {
-      try { window.OBP_GSAP.ScrollTrigger.refresh(); } catch (_e) {}
-    }, 180);
+    if (!scrollParallaxRaf && scrollParallaxBound) {
+      scrollParallaxRaf = window.requestAnimationFrame(updateScrollParallax);
+    }
   }
 
   function applyDemoStep(slot, step) {
@@ -1020,7 +1019,7 @@
         visible: false,
         loading: false,
         loaded: false,
-        gsapBound: false,
+        scrollBound: false,
         lastDrawCalls: 0,
         lastTriangles: 0,
         isMini: kind === "pbr-app-preview",
@@ -1347,7 +1346,7 @@
       return {
         threeLoaded: Boolean(window.OBP_THREE && window.OBP_THREE.THREE),
         meshoptReady: Boolean(window.OBP_THREE && window.OBP_THREE.MeshoptDecoder && window.OBP_THREE.MeshoptDecoder.supported),
-        gsapLoaded: Boolean(window.OBP_GSAP && window.OBP_GSAP.gsap),
+        gsapLoaded: false,
         rendererReady: Boolean(sharedRenderer),
         slotCount: slots.length,
         loadedSlots: slots.filter(function (s) { return s.loaded; }).length,

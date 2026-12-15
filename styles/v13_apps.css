@@ -1033,3 +1033,39 @@ html.motion-paused .rotor-spin {
     justify-content: space-between;
   }
 }
+
+/* REV 20.0 Standalone App Quick-Start Strip (High-Contrast Calm Craft) */
+.app-quickstart-bar {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle, #D6DADF);
+  border-left: 3px solid var(--accent-emerald, #065F46);
+  background: var(--bg-surface-2, #F1F5F3);
+  color: var(--text-primary, #11161B);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+}
+
+.app-quickstart-bar strong {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  color: var(--accent-emerald, #065F46);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .app-quickstart-bar {
+  background: #111820;
+  border-color: rgba(255, 255, 255, 0.12);
+  border-left-color: #5EEAD4;
+  color: #E2E8F0;
+}
+
+[data-theme="dark"] .app-quickstart-bar strong {
+  color: #5EEAD4;
+}

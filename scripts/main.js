@@ -81,16 +81,23 @@
     });
   }
 
-  // Mobile Navigation Drawer (< 864px) with explicit Menu/Close label.
+  // Mobile Navigation Drawer (< 864px) with explicit bilingual Menu/Close label.
   var mobileBtn = byId("mobile-nav-btn");
   var mobileLabel = byId("mobile-nav-label");
   var mobileDrawer = byId("mobile-drawer");
+  function syncMobileDrawerLabel() {
+    if (!mobileBtn || !mobileDrawer) return;
+    var open = !mobileDrawer.hidden;
+    var isId = (document.documentElement.lang || "en") === "id";
+    var label = open ? (isId ? "Tutup" : "Close") : "Menu";
+    mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    mobileBtn.setAttribute("aria-label", label + " - " + (open ? (isId ? "Tutup menu navigasi" : "Close navigation menu") : (isId ? "Buka menu navigasi" : "Open navigation menu")));
+    if (mobileLabel) mobileLabel.textContent = label;
+  }
   function setMobileDrawer(open) {
     if (!mobileBtn || !mobileDrawer) return;
     mobileDrawer.hidden = !open;
-    mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    mobileBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-    if (mobileLabel) mobileLabel.textContent = open ? "Close" : "Menu";
+    syncMobileDrawerLabel();
   }
   if (mobileBtn && mobileDrawer) {
     mobileBtn.addEventListener("click", function () {
@@ -99,6 +106,7 @@
     Array.prototype.slice.call(mobileDrawer.querySelectorAll("[data-close-drawer]")).forEach(function (lnk) {
       lnk.addEventListener("click", function () { setMobileDrawer(false); });
     });
+    window.addEventListener("obp:langchange", syncMobileDrawerLabel);
   }
 
   // Hero Visual Plate 2-Tab Switcher (System Flow vs Field Hardware).
@@ -131,22 +139,32 @@
   var workEmpty = byId("work-empty-state");
   var resetFilterBtn = byId("work-reset-filter");
 
+  var activeWorkCat = "all";
+
   function applyFilter(cat) {
+    activeWorkCat = cat || "all";
     var shown = 0;
     workRows.forEach(function (row) {
       var cats = (row.getAttribute("data-work-cats") || "").split(/\s+/);
-      var match = cat === "all" || cats.indexOf(cat) !== -1;
+      var match = activeWorkCat === "all" || cats.indexOf(activeWorkCat) !== -1;
       row.hidden = !match;
       if (match) shown += 1;
     });
     filterBtns.forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-filter-btn") === cat ? "true" : "false");
+      b.setAttribute("aria-pressed", b.getAttribute("data-filter-btn") === activeWorkCat ? "true" : "false");
     });
     if (workEmpty) workEmpty.hidden = shown > 0;
     if (filterMeta) {
-      filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " flagship case studies (paired with 6 live Blender CAD 3D systems above). Click any title for constraints, ADRs, and field evidence.";
+      if (document.documentElement.lang === "id") {
+        filterMeta.textContent = "Menampilkan " + shown + " dari " + workRows.length + " studi kasus unggulan (berpasangan dengan 6 sistem 3D Blender CAD di atas). Klik judul mana pun untuk melihat batasan, ADR, dan bukti lapangan.";
+      } else {
+        filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " flagship case studies (paired with 6 live Blender CAD 3D systems above). Click any title for constraints, ADRs, and field evidence.";
+      }
     }
   }
+  window.addEventListener("obp:langchange", function () {
+    if (filterMeta && workRows.length) applyFilter(activeWorkCat);
+  });
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       applyFilter(btn.getAttribute("data-filter-btn") || "all");
@@ -225,6 +243,14 @@
 
   var i18nTranslating = false;
   var DYNAMIC_ID_RULES = [
+    [/\bFIG\.\s*(\d{2})\b/g, "GBR. $1"],
+    [/\bAUG 2026 - PRESENT\b/g, "AGU 2026 - KINI"],
+    [/\bAug 2026 - Present\b/g, "Agu 2026 - Kini"],
+    [/\bOCT - NOV 2024\b/g, "OKT - NOV 2024"],
+    [/\bOct - Nov 2024\b/g, "Okt - Nov 2024"],
+    [/\bSep 2021 - Oct 2025\b/g, "Sep 2021 - Okt 2025"],
+    [/\b0 K3 incidents\b/g, "0 insiden K3"],
+    [/\b0 K3\b(?!\s+insiden)/g, "0 insiden K3"],
     [/\bSystem Normal\b/g, "Sistem Normal"],
     [/\bRunning Normal\b/g, "Berjalan Normal"],
     [/\bFault Latched\b/g, "Gangguan Terkunci"],
@@ -275,7 +301,7 @@
           if (enTextNodes.has(tn)) tn.nodeValue = enTextNodes.get(tn);
         });
       }
-      var nodes = rootEl.querySelectorAll("h1, h2, h3, h4, h5, p, a, button, span, label, th, td, li, summary, figcaption, dt, dd, strong, small, option, .spec-proof, .kv-key");
+      var nodes = rootEl.querySelectorAll("h1, h2, h3, h4, h5, p, a, button, span, label, th, td, li, summary, figcaption, dt, dd, strong, small, option, .spec-proof, .kv-key, .timeline-period, .fig-coord");
       for (var i = 0; i < nodes.length; i += 1) {
         var el = nodes[i];
         if (el.hasAttribute("data-i18n") || el.closest("[data-no-i18n], pre, code, .code-box") || SKIP_TAGS[el.tagName]) continue;
@@ -361,6 +387,25 @@
     i18nMo.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
+  var origDocTitle = document.title;
+  function syncDocumentTitle(next) {
+    if (next !== "id") {
+      document.title = origDocTitle;
+      return;
+    }
+    var p = (window.location.pathname || "").toLowerCase();
+    if (p.indexOf("/scada/") !== -1) document.title = "Ruang Kontrol SCADA ISA-101 | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/plc-studio/") !== -1) document.title = "Studio PLC Siemens S7-1200 & Modbus | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/twin/") !== -1) document.title = "Kembaran Digital 2.5D | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/design-system/") !== -1) document.title = "Sistem Desain, Kontras APCA & SBOM | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/api-docs/") !== -1) document.title = "Dokumentasi OpenAPI 3.1 & Server MCP | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/3d-showcase/") !== -1) document.title = "Galeri 3D Blender CAD (6 Sistem) | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/notes/") !== -1) document.title = "Catatan Lapangan Rekayasa | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/labs/") !== -1) document.title = "Laporan Simulasi Rekayasa (9 Lab) | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/projects/") !== -1) document.title = "Studi Kasus Rekayasa | Oktafian Bayu Prakosa, S.T.";
+    else document.title = "Oktafian Bayu Prakosa, S.T. - Engineer Sistem OT-IT, Kelistrikan & PLC/SCADA";
+  }
+
   function applyLanguage(lang, announce) {
     var next = lang === "id" ? "id" : "en";
     if (next === "id" && (!i18nId || !i18nPhrasesId)) {
@@ -380,6 +425,7 @@
     }
     curLang = next;
     document.documentElement.lang = next;
+    syncDocumentTitle(next);
     var map = next === "id" ? i18nId : i18nEn;
     var kbFormatted = formatModelsKb(next);
     Array.prototype.slice.call(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
@@ -522,7 +568,7 @@
     { label: "Launch /api-docs/ OpenAPI 3.1 & Verification APIs", meta: "Docs", keys: "api docs openapi mcp remote server json-rpc", run: function () { navTo("api-docs/"); } },
     { label: "Ask Project Details & Availability [?] (EN / ID)", meta: "Q&A", keys: "ask q&a availability pln inka toefl iabee question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
     { label: "Open Recruiter Evaluation Checklist (5-Line Brief)", meta: "HR", keys: "checklist recruiter hr evaluation summary brief copy", run: function () { var b = document.querySelector("[data-open-scorecard]"); if (b) b.click(); } },
-    { label: "Verify 7 External Proof Anchors (DOI, DSpace, ETS, SBOM)", meta: "Verify", keys: "verify ledger proof doi dspace toefl sbom authenticity", run: function () { var b = byId("verify-open-btn") || document.querySelector("[data-open-verify]"); if (b) b.click(); } },
+    { label: "Verify 5 Core External Proofs (DOI, DSpace, ETS, PLN/INKA)", meta: "Verify", keys: "verify ledger proof doi dspace toefl sbom authenticity", run: function () { var b = byId("verify-open-btn") || document.querySelector("[data-open-verify]"); if (b) b.click(); } },
     { label: "Start 30-Second Fundamentals Check (#fundamentals)", meta: "Check", keys: "troubleshoot drill quiz physics iec ct emc e-stop", run: function () { navTo("index.html#troubleshoot-drill"); } },
     { label: "Run Live Edge Self-Test (13 Cloudflare Edge APIs)", meta: "Edge", keys: "cloudflare edge self-test openapi card health latency 13", run: function () { var b = byId("btn-edge-selftest"); if (b) { b.scrollIntoView({ behavior: "smooth" }); b.click(); } } },
     { label: "Download Contact vCard (.vcf)", meta: "Export", keys: "vcard vcf contact outlook save", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/vcard", "_blank", "noopener,noreferrer"); } },
@@ -872,6 +918,25 @@
           if (cachedSnap) renderTelRows(cachedSnap, "STALE (" + err.message + ") · Verified snapshot retained", "stale");
         });
     });
+  }
+
+  // Hero 1-Min HR Brief / Full Technical Mode switch
+  var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-view-mode-btn]"));
+  if (modeBtns.length) {
+    function setReadingMode(m) {
+      var mode = m === "hr" ? "hr" : "full";
+      if (mode === "hr") document.documentElement.setAttribute("data-view-mode", "hr");
+      else document.documentElement.removeAttribute("data-view-mode");
+      modeBtns.forEach(function (b) {
+        var active = b.getAttribute("data-view-mode-btn") === mode;
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+        b.classList.toggle("is-active", active);
+      });
+    }
+    modeBtns.forEach(function (b) {
+      b.addEventListener("click", function () { setReadingMode(b.getAttribute("data-view-mode-btn")); });
+    });
+    if ((window.location.search || "").indexOf("mode=hr") !== -1) setReadingMode("hr");
   }
 
   // Strictly lazy-load private presenter module ONLY when ?admin=1 is explicitly active.

@@ -64,6 +64,16 @@ kbd,
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+a,
+button,
+summary,
+select,
+input,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
 a {
   color: var(--accent-emerald);
   text-underline-offset: 3px;
@@ -1949,17 +1959,55 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
 .modal-dialog {
   width: min(680px, 94vw);
   max-height: 86dvh;
-  padding: 16px;
+  padding: 0;
+  overflow: hidden;
   border-radius: var(--r-card);
   border: 1px solid var(--border-strong);
   background: var(--bg-white);
   color: var(--ink-primary);
 }
 
+.modal-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-dialog:not(:has(.modal-scroll-body)) {
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.modal-dialog:has(.modal-scroll-body) > .modal-bar {
+  flex-shrink: 0;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-white);
+}
+
+.modal-scroll-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 12px;
+  padding: 16px 18px 22px;
+}
+
 @starting-style {
   .modal-dialog[open] {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+@media (min-width: 1181px) and (max-width: 1380px) {
+  .header-inner {
+    gap: 10px;
+  }
+  .primary-nav {
+    gap: 2px;
+  }
+  .header-actions {
+    gap: 6px;
   }
 }
 
@@ -2294,17 +2342,160 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
   }
 }
 
+/* REV 20.0 Calm Craft: Executive 3D Preview Grid, Projects Hub, Hero 2-Mode Switch & @container */
+.hero-mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.hero-mode-btn {
+  appearance: none;
+  padding: 5px 11px;
+  min-height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-mode-btn.is-active,
+.hero-mode-btn[aria-pressed="true"] {
+  background: var(--accent-emerald);
+  border-color: var(--accent-emerald);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .hero-mode-btn.is-active,
+[data-theme="dark"] .hero-mode-btn[aria-pressed="true"] {
+  background: #0F766E;
+  border-color: #5EEAD4;
+  color: #ffffff;
+}
+
+/* 1-Min HR Brief reading mode trims heavy interactive lab/simulator bands cleanly */
+[data-view-mode="hr"] #simulators,
+[data-view-mode="hr"] #fundamentals,
+[data-view-mode="hr"] #purdue-section {
+  display: none !important;
+}
+
+.studio-3d-preview-band {
+  container-type: inline-size;
+}
+
+.studio-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@container (max-width: 820px) {
+  .studio-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 520px) {
+  .studio-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.studio-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #121820;
+  color: #F3F5F7;
+  text-decoration: none;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.studio-preview-card:hover {
+  border-color: #5EEAD4;
+  transform: translateY(-1px);
+}
+
+.studio-preview-tag {
+  font-size: 0.7rem;
+  color: #5EEAD4;
+  letter-spacing: 0.04em;
+}
+
+.studio-preview-card strong {
+  font-size: 0.94rem;
+  line-height: 1.35;
+  color: #FFFFFF;
+}
+
+.studio-preview-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #CBD5E1;
+}
+
+.projects-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.projects-hub-card {
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.projects-hub-card h2,
+.projects-hub-card h3 {
+  margin: 2px 0 0;
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.projects-hub-card h2 a,
+.projects-hub-card h3 a {
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.projects-hub-card h2 a:hover,
+.projects-hub-card h3 a:hover {
+  color: var(--accent-emerald);
+  text-decoration: underline;
+}
+
 @media print {
   body {
     background: #ffffff;
     background-image: none;
     color: #000000;
   }
+  .status-telemetry-bar,
   .site-header,
   .mobile-drawer,
+  .mobile-sticky-dock,
   .scroll-progress,
   .workbench-band,
+  .studio-3d-band,
   .hero-ctas,
+  .hero-lens-row,
+  .hero-mode-switch,
+  .hero-3d-toolbar,
   .filter-group,
   .bench-utils,
   .recruiter-share-bar,
@@ -2312,7 +2503,8 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
   .pbr-demo-bar,
   .pbr-explode-row,
   .showcase-mode-row,
-  .toast-region {
+  .toast-region,
+  .section-spy {
     display: none !important;
   }
   .table-scroll,

@@ -341,8 +341,8 @@
       "num": "04",
       "fig_code": "FIG. 04 / ISO 37001",
       "cats": "software",
-      "badge": "ENTERPRISE BACKEND & TECH RISK [DUMMY EXAMPLE]",
-      "title": "6-Division Enterprise Cost Governance API [DUMMY EXAMPLE]",
+      "badge": "ENTERPRISE BACKEND & TECH RISK [NDA-SANITIZED]",
+      "title": "6-Division Enterprise Cost Governance API [NDA-Sanitized Reference]",
       "org": "PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data)",
       "summary": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.",
       "metrics": [
@@ -365,7 +365,7 @@
       "repo_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
       "context": "Multi-division manufacturing cost estimation relies on sequential sign-offs across Engineering, Logistics, Finance, and Executive committees. Shared spreadsheets introduced floating-point rounding drift, concurrent overwrites, and weak post-approval audit trails.",
       "constraints": [
-        "Strictly zero proprietary company pricing or internal schemas exposed in public portfolio artifacts ([DUMMY EXAMPLE] integers only).",
+        "Strictly zero proprietary company pricing or internal schemas exposed in public portfolio artifacts (NDA-sanitized synthetic integers only).",
         "Prevent race conditions when multiple divisions revise the same BOM quotation simultaneously.",
         "Guarantee cryptographic tamper detection if any database record changes outside API controls."
       ],
@@ -384,7 +384,7 @@
           "src": "assets/media/p2_portal_concept.webp",
           "w": 1088,
           "h": 771,
-          "caption": "Clean-room 6-division cost estimation workflow concept ([DUMMY EXAMPLE])",
+          "caption": "Clean-room 6-division cost estimation workflow concept (NDA-sanitized synthetic data)",
           "alt": "Conceptual 6-division portal navigation boundary diagram"
         }
       ],
@@ -393,21 +393,21 @@
           "src": "assets/diagrams/conceptual_cost_flow_dummy.svg",
           "w": 760,
           "h": 220,
-          "caption": "[DUMMY] 6-Division Sequential Approval & RBAC State Machine",
-          "alt": "Clean-room dummy example multi-division cost approval flow"
+          "caption": "[NDA-Sanitized] 6-Division Sequential Approval & RBAC State Machine",
+          "alt": "NDA-sanitized multi-division cost approval flow diagram"
         },
         {
           "src": "assets/diagrams/sha256_audit_lock_dummy.svg",
           "w": 760,
           "h": 220,
-          "caption": "[DUMMY] SHA-256 Hash Chain & HTTP 422 Upstream Write Lock",
-          "alt": "Clean-room dummy example SHA-256 hash chain and lock architecture"
+          "caption": "[NDA-Sanitized] SHA-256 Hash Chain & HTTP 422 Upstream Write Lock",
+          "alt": "NDA-sanitized SHA-256 hash chain and lock architecture diagram"
         },
         {
           "src": "assets/diagrams/colab_04_cost_var_sha256_audit.svg",
           "w": 800,
           "h": 302,
-          "caption": "Colab Verification: 100k FX Risk VaR Monte Carlo [DUMMY]",
+          "caption": "Colab Verification: 100k FX Risk VaR Monte Carlo [NDA-Sanitized]",
           "alt": "Colab simulation plot of 100k FX shock VaR and Incoterms waterfall"
         }
       ],

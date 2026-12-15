@@ -270,13 +270,13 @@
     var lines = isId ? [
       "Kandidat: Oktafian Bayu Prakosa, S.T. (S1 Teknik Elektro UII IABEE, IPK 3,20/4,00, TOEFL ITP 590 Listening C1)",
       "Kesesuaian Lowongan (" + selected.length + "/" + scChecks.length + "): " + matchedText,
-      "Bukti Utama: PT PLN 20 kV (347 proyek PDKB, 18.143,2 kWh, 0 K3) | PT INKA 15 kW SCADA & API Biaya (394 tes) | JUPAMU DOI",
+      "Bukti Utama: PT PLN 20 kV (347 proyek PDKB, 18.143,2 kWh, 0 insiden K3) | PT INKA 15 kW SCADA & API Biaya (394 tes) | JUPAMU DOI",
       "Ketersediaan: Siap bergabung segera, siap shift/relokasi Indonesia & global" + (noteStr ? " | Catatan: " + noteStr : ""),
       "Portofolio & CV: https://oktafianbp.github.io/ | CV PDF: " + cvInfo.url
     ] : [
       "Candidate: Oktafian Bayu Prakosa, S.T. (B.Eng. Electrical UII IABEE, GPA 3.20/4.00, ETS TOEFL ITP 590 Listening C1)",
       "Role Fit (" + selected.length + "/" + scChecks.length + "): " + matchedText,
-      "Verified Proof: PT PLN 20 kV (347 PDKB jobs, 18,143.2 kWh, 0 K3) | PT INKA 15 kW SCADA & Cost API (394 tests) | JUPAMU DOI",
+      "Verified Proof: PT PLN 20 kV (347 PDKB jobs, 18,143.2 kWh, 0 K3 incidents) | PT INKA 15 kW SCADA & Cost API (394 tests) | JUPAMU DOI",
       "Availability: Immediate start, shift & nationwide/global relocation ready" + (noteStr ? " | Notes: " + noteStr : ""),
       "Portfolio & CV: https://oktafianbp.github.io/ | Matching CV PDF: " + cvInfo.url
     ];

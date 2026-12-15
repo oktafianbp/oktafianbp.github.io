@@ -1,8 +1,4 @@
-/**
- * POST /api/mcp | GET /api/mcp - Stateless JSON-RPC 2.0 Remote MCP Server (MCP 2025-03-26).
- * Connects IDE / desktop MCP clients directly to Oktafian's verified engineering dossier,
- * IEC 60947-4-1 motor protection calculator, deterministic JD matcher, 45-chunk Q&A, and CycloneDX SBOM.
- */
+/* POST /api/mcp | GET /api/mcp: Stateless JSON-RPC 2.0 Remote MCP Server (MCP 2025-03-26) */
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -19,7 +15,7 @@ const SERVER_INFO = {
 const TOOLS = [
   {
     name: "get_candidate_dossier",
-    description: "Retrieve Oktafian Bayu Prakosa's verified machine-readable CV / engineering dossier tailored to a role track (master, power, or systems), including interactive Industrial OS app routes and third-party anchors.",
+    description: "Retrieve Oktafian Bayu Prakosa's verified machine-readable CV / engineering dossier tailored to a role track (master, power, or systems), including interactive engineering app routes and third-party anchors.",
     inputSchema: {
       type: "object",
       properties: {
@@ -49,7 +45,7 @@ const TOOLS = [
   },
   {
     name: "query_verified_evidence",
-    description: "Query the zero-hallucination 45-chunk bilingual (EN/ID) engineering knowledge base covering PT PLN 20 kV PDKB, JUPAMU 600 Wp Solar PV, 15 kW Motor SCADA, Siemens S7-1200, Laravel SHA-256 governance, UII TinyML thesis, MADR ADRs, and STAR stories.",
+    description: "Query the source-grounded bilingual engineering dossier (EN/ID) covering PT PLN 20 kV PDKB, JUPAMU 600 Wp Solar PV, 15 kW Motor SCADA, Siemens S7-1200, Laravel SHA-256 governance, UII TinyML thesis, MADR ADRs, and STAR stories.",
     inputSchema: {
       type: "object",
       properties: {
@@ -100,7 +96,7 @@ const RESOURCES = [
   },
   {
     uri: "dossier://labs/index",
-    name: "Oktafian Industrial OS Apps & Labs Directory",
+    name: "Engineering Portfolio Apps & Labs Directory",
     mimeType: "application/json",
     description: "Direct routes to /scada/, /plc-studio/, /twin/, /design-system/, /api-docs/, and 9 Colab + 2 WASM labs.",
   },

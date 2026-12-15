@@ -1044,10 +1044,11 @@
     var btn = document.getElementById("engine3d-mode-btn");
     if (btn) {
       var isId = lang() === "id";
-      var label = mode === "full" ? (isId ? "3D: PENUH" : "3D: FULL") : "3D: ECO";
+      var label = mode === "full" ? (isId ? "3D: Penuh" : "3D: Full") : (isId ? "3D: Hemat" : "3D: Eco");
       btn.setAttribute("aria-pressed", mode === "full" ? "true" : "false");
+      btn.classList.toggle("is-active", mode === "full");
       btn.textContent = label;
-      btn.setAttribute("aria-label", label + " - " + (isId ? "Ubah mode detail 3D (Penuh / Eco)" : "Cycle 3D detail (Full / Eco)"));
+      btn.setAttribute("aria-label", label + " - " + (isId ? "Ubah detail grafis 3D (Penuh / Hemat)" : "Switch 3D graphics detail (Full / Eco)"));
     }
   }
 

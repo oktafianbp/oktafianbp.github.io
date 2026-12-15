@@ -1,14 +1,34 @@
 /* Oktafian Bayu Prakosa v15.0 - Procedural WebGL + GLSL 3D Stages Across All 20 MPA Pages */
 
 .hero-3d-wrap {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 230px;
-  max-height: 230px;
   border-radius: 8px;
   overflow: hidden;
   background: #0B0F14;
   border: 1px solid #24303D;
+}
+
+.hero-3d-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: #0E151D;
+  border-bottom: 1px solid #24303D;
+}
+
+.hero-3d-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 210px;
+  max-height: 250px;
+  overflow: hidden;
+  background: #0B0F14;
 }
 
 .hero-3d-wrap .hero-schematic-img {
@@ -16,7 +36,9 @@
   z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: #F7F7F4;
+  padding: 6px;
   display: block;
   transition: opacity 220ms ease;
 }
@@ -56,17 +78,6 @@ html[data-3d-mode="eco"] .hero-3d-wrap .hero-schematic-img {
 .hero-3d-wrap.is-2d-fallback .webgl-hero-overlay {
   opacity: 0;
   pointer-events: none;
-}
-
-.hero-3d-toolbar {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
 }
 
 .webgl-stage-shell {

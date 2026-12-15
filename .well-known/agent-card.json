@@ -1,7 +1,7 @@
 {
   "schema_version": "a2a/1.0",
   "name": "Oktafian Bayu Prakosa Verified Engineering Portfolio Agent",
-  "version": "19.0.0",
+  "version": "19.2.0",
   "description": "Deterministic OT-IT & Power Engineering portfolio with 21 MPA pages, 9 verified engineering projects, 7 Blender CAD GLBs, a Remote MCP Server (5 tools), 13 Cloudflare Edge APIs, 5 interactive engineering workspaces, bilingual EN/ID Q&A, JD matcher, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS anchors.",
   "provider": {
     "organization": "Oktafian Bayu Prakosa, S.T.",
@@ -47,7 +47,7 @@
     },
     {
       "id": "grounded-dossier-qa",
-      "name": "Grounded 45-Chunk Dossier Q&A",
+      "name": "Source-Grounded Bilingual Dossier Q&A",
       "description": "Answers technical, ADRs, STAR behavioral, PT PLN 20 kV PDKB, PT INKA 15 kW Motor SCADA, Siemens S7-1200, Laravel 394-test governance, UII thesis, and HR readiness questions strictly from verified records.",
       "endpoint": "https://oktafianbp-portfolio.pages.dev/api/ask"
     },
@@ -72,7 +72,7 @@
     {
       "id": "recruiter-artifacts",
       "name": "vCard & iCalendar Export",
-      "description": "Generates privacy-safe RFC 6350 .vcf contact cards and RFC 5545 .ics interview invites.",
+      "description": "Generates privacy-safe vCard (.vcf) contact cards and iCalendar (.ics) interview invites.",
       "endpoint": "https://oktafianbp-portfolio.pages.dev/api/vcard"
     }
   ],

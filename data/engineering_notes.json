@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "ct-300-5-inrush-iec60947",
+    "num": "NOTE 01",
+    "date": "2026-11-18",
+    "read_min": 4,
+    "domain": "IEC 60947-4-1 · MOTOR PROTECTION",
+    "title": "Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce",
+    "summary": "Field sizing tradeoffs from the PT INKA EDC 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.",
+    "related_project": "projects/motor-scada/",
+    "related_lab": "labs/02-iec60947-motor-inrush-ct/",
+    "tags": ["IEC 60947-4-1", "300/5 A CT", "DOL Inrush", "Schneider PM2230", "Fuji SC-N2"],
+    "sections": [
+      {
+        "heading": "1. The Real-World Failure Mode: Undersized CTs During DOL Startup",
+        "body": "For a 15 kW 3-phase 380 VAC induction motor operating at 0.85 power factor and 0.90 efficiency, nominal full-load current is I_nom = 15000 / (sqrt(3) * 380 * 0.85 * 0.90) = 25.64 A. Many junior engineers instinctively select a 50/5 A or 100/5 A current transformer because it matches steady-state running current. On a Direct-On-Line (DOL) starter, however, locked-rotor inrush peaks between 6x and 8x I_nom (154 A to 205 A, modeled at 180 A nominal). A 50/5 A metering CT saturates hard into its knee point during the first 100 ms, clipping the waveform delivered to the Schneider PM2230 meter and distorting true RMS overcurrent telemetry."
+      },
+      {
+        "heading": "2. Sizing the 300/5 A Class 0.5 CT and 50 A AC-3 Contactor Margin",
+        "body": "Selecting a 300/5 A Class 0.5 current transformer provides a 60:1 ratio with linear headroom well above the 180 A DOL inrush transient while maintaining Class 0.5 metering precision at the 25.64 A running point. On the switching path, the Fuji Electric SC-N2 50 A AC-3 contactor delivers a +95% nominal thermal margin and satisfies IEC 60947-4-1 utilization category AC-3 breaking duty (minimum +35% recommended design margin, >= 34.6 A). Every discrete command and feedback line crosses 5 kV EL817 optocouplers so inductive coil kickback cannot reset the logic controller."
+      },
+      {
+        "heading": "3. Deterministic 115% Trip Threshold and 7.0 s Inrush Debounce",
+        "body": "Thermal overload trip is set at 115% of nominal current (29.49 A). Without time-delay discrimination, a 180 A DOL startup would immediately latch an overcurrent fault. Implementing a deterministic 7.0 s startup debounce window inside the Core 1 FreeRTOS protection task allows the rotor to accelerate past slip without nuisance trips, while any sustained overload >= 29.49 A beyond the window triggers an immediate NVS-persisted trip latch, opens contactor K1, and requires an explicit operator reset after inspection."
+      }
+    ]
+  },
+  {
+    "slug": "esp32-dualcore-emc-isolation",
+    "num": "NOTE 02",
+    "date": "2026-11-24",
+    "read_min": 4,
+    "domain": "EMBEDDED RTOS · EMC HARDENING",
+    "title": "Dual-Core ESP32 Partitioning and 5 kV EMC Isolation for Sub-10 ms Web SCADA",
+    "summary": "How isolating Wi-Fi/WebSocket networking on Core 0 from deterministic RS-485 Modbus RTU and trip logic on Core 1 eliminates jitter and prevents brownout resets next to 380 VAC contactors.",
+    "related_project": "projects/motor-scada/",
+    "related_lab": "labs/02-iec60947-motor-inrush-ct/",
+    "tags": ["ESP32 FreeRTOS", "Core 0 / Core 1", "RS-485 Modbus RTU", "EL817 5 kV", "NVS Latch"],
+    "sections": [
+      {
+        "heading": "1. Why Single-Loop Microcontrollers Drop Industrial Protection Deadlines",
+        "body": "Combining TCP/IP Wi-Fi stacks, WebSocket frame serialization, and Modbus RTU polling inside a single Arduino loop() creates unbounded latency spikes whenever a browser client disconnects or Wi-Fi RSSI fluctuates. In a motor protection panel, a 400 ms network stall can delay overcurrent trip actuation or corrupt a 9600 bps RS-485 half-duplex frame boundary."
+      },
+      {
+        "heading": "2. Asymmetric Core Pinning with Lock-Free Telemetry Snapshots",
+        "body": "On the dual-core ESP32, Core 1 is pinned exclusively to hard real-time OT duties: 500 ms Modbus RTU register polling from the Schneider PM2230, PT100 RTD temperature acquisition, 29.49 A overcurrent state-machine evaluation, and K1 contactor coil control. Core 0 handles the lwIP Wi-Fi stack, HTTP static asset serving, and binary/JSON WebSocket telemetry broadcast (< 10 ms UI update cadence). The two cores communicate through a double-buffered telemetry struct guarded by a short FreeRTOS critical section so a stalled Wi-Fi socket can never block Core 1 protection."
+      },
+      {
+        "heading": "3. Physical EMC Countermeasures Inside a 380 VAC Cabinet",
+        "body": "Software architecture fails if contactor arcing resets the MCU. The bench panel separates 380 VAC power wiring from 5 VDC / 3.3 VDC control traces, terminates the RS-485 twisted pair with a 120 Ohm resistor and TVS transient suppression, isolates every discrete I/O channel via 5 kV EL817 optocouplers, and stores active fault latches in non-volatile NVS flash so a momentary brownout cannot auto-restart a faulted 15 kW motor."
+      }
+    ]
+  },
+  {
+    "slug": "pln-20kv-pdkb-ieee1366-saidi",
+    "num": "NOTE 03",
+    "date": "2026-10-12",
+    "read_min": 4,
+    "domain": "20 KV UTILITY POWER · IEEE 1366",
+    "title": "Quantifying 20 kV Live-Line PDKB Reliability Gains with IEEE 1366 SAIDI and SAIFI",
+    "summary": "Lessons from evaluating 347 energized 20 kV live-line maintenance jobs at PT PLN (Persero) UP3 Surakarta - ULP Kartasura across 908,834 customers with 18,143.2 kWh saved and 0 K3 incidents.",
+    "related_project": "projects/pln-20kv-pdkb/",
+    "related_lab": "labs/01-pln-20kv-pdkb-solar-lcoe/",
+    "tags": ["PT PLN 20 kV", "PDKB Live-Line", "IEEE 1366", "SAIDI / SAIFI", "K3 Safety"],
+    "sections": [
+      {
+        "heading": "1. The Operational Cost of De-Energized 20 kV Maintenance",
+        "body": "When a medium-voltage 20 kV feeder must be switched off via PMT or LBS to replace an insulator, tighten a jumper, or prune encroachment near energized conductors, every downstream distribution transformer loses service. Across a 908,834-customer service area at UP3 Surakarta, even routine 60-to-120 minute planned outages accumulate rapidly in IEEE 1366 SAIDI (System Average Interruption Duration Index) and SAIFI (System Average Interruption Frequency Index), directly reducing Energy Not Supplied (ENS) recovery."
+      },
+      {
+        "heading": "2. Field Audit of 347 PDKB Jobs and Revenue Preserved",
+        "body": "Auditing 347 live-line PDKB (Pekerjaan Dalam Keadaan Bertegangan) maintenance records at ULP Kartasura demonstrated 18,143.197 kWh of electricity continuously delivered instead of shed, protecting Rp 20,566,420.53 in utility revenue while cutting monthly planned SAIDI by > 55% and SAIFI by 68%. During PEPARNAS national standby operations, energized bypass protocols maintained 0 customer interruptions and 0 K3 safety incidents."
+      },
+      {
+        "heading": "3. Reproducing Feeder Voltage Drop in pandapower",
+        "body": "To validate voltage profile stability during temporary bypass jumper rerouting, the open-source companion notebook (Lab 01) models a 20 kV radial feeder in pandapower, sweeping load factors and verifying bus voltages stay within SPLN / PUIL +/- 5% bounds while quantifying ENS savings deterministically."
+      }
+    ]
+  },
+  {
+    "slug": "iso37001-sha256-ledger-laravel",
+    "num": "NOTE 04",
+    "date": "2026-12-01",
+    "read_min": 4,
+    "domain": "ENTERPRISE GOVERNANCE · DEVSECOPS",
+    "title": "Enforcing ISO 37001 Segregation of Duties with SHA-256 Hash Chains and HTTP 409 Locks",
+    "summary": "Clean-room architectural patterns from a 6-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.",
+    "related_project": "projects/enterprise-cost-governance/",
+    "related_lab": "labs/04-cost-governance-var-sha256/",
+    "tags": ["Laravel 11", "ISO 37001 SoD", "SHA-256 Chain", "HTTP 409 Lock", "394 Tests"],
+    "sections": [
+      {
+        "heading": "1. Eliminating Silent Tampering and Mid-Approval Race Conditions",
+        "body": "Multi-division engineering bids combine bill-of-materials estimates across Engineering, Supply Chain, Production, Quality, Finance, and Commercial teams. Two subtle defects regularly undermine ERP spreadsheets and naive web portals: (1) a single user approving their own cost revision (violating ISO 37001 Segregation of Duties), and (2) two concurrent writers overwriting a shared tender version without conflict detection."
+      },
+      {
+        "heading": "2. Append-Only SHA-256 Audit Ledger and Pessimistic/Optimistic Locking",
+        "body": "Every state transition appends an immutable audit row whose chain_hash equals SHA-256(seq | actor | action | request_id | canonical_json | prev_hash). Modifying even a single Rupiah digit in historical rows breaks downstream verification immediately. Concurrently, versioned tender rows enforce strict lock checks: under a 64-writer concurrency stress test (Lab 04), exactly 1 writer commits HTTP 200 while 63 conflicting writes receive deterministic HTTP 409 Conflict responses."
+      },
+      {
+        "heading": "3. Bandwidth Efficiency and Clean-Room Verification",
+        "body": "Pairing strong SHA-256 ETags with HTTP 304 Not Modified cuts repeated read payload bandwidth by 85% for executive dashboards, while integer minor-unit arithmetic eliminates floating-point rounding drift across multi-currency CIF/FOB calculations. The clean-room reference repository ships with 394 automated tests (>6,255 assertions, 100% pass) and strictly synthetic NDA-sanitized data."
+      }
+    ]
+  }
+]
