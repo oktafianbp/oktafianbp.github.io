@@ -428,52 +428,341 @@
   </div>
 </section>
 
-<section id="studio-3d-showcase" class="studio-3d-band studio-3d-preview-band" aria-label="Interactive 3D Blender CAD Systems Preview">
+<section id="studio-3d-showcase" class="studio-3d-band" aria-label="3D Studio Concept Mockups, X-Ray Blueprint Reveal, Optical Scan & Exploded 3D OT-IT Stack">
   <div class="studio-3d-head">
     <div>
       <span class="studio-3d-kicker" data-i18n="studio.kicker">00.2 / FUNCTIONAL 3D ENGINEERING SHOWCASE · 6 BLENDER CAD SYSTEMS</span>
       <h2 class="studio-3d-title" data-i18n="studio.heading">Interactive 3D Systems Built From Verified Project Specs</h2>
       <p class="studio-3d-sub" data-i18n="studio.sub" data-models-kb="515.4">6 BLENDER CAD SYSTEMS (+1 3D Java Map = 7 GLBs, 515.4 KB total, lazy-loaded via IntersectionObserver) with adaptive FPS, 1-click sequential automation demos, 0-100% Explode CAD, and instant real-photo fallback.</p>
     </div>
-    <div class="studio-3d-toolbar">
-      <a class="btn btn-primary btn-sm" href="3d-showcase/" data-i18n="studio.preview_cta">Open Full 3D CAD Gallery (6 Systems) -&gt;</a>
-      <a class="btn btn-outline btn-sm" href="notes/" data-i18n="notes.cta">Read 4 Engineering Field Notes -&gt;</a>
+    <div class="studio-3d-toolbar" role="toolbar" aria-label="3D Studio Controls">
+      <div class="studio-3d-toolbar" role="tablist" aria-label="Switch between 3D Mockup Gallery and Exploded 3D OT-IT Stack">
+        <button type="button" role="tab" class="app-btn-dark is-active" id="studio-mode-gallery" aria-selected="true" data-i18n="studio.tab_gallery">Live 3D Systems (6 Projects)</button>
+        <button type="button" role="tab" class="app-btn-dark" id="studio-mode-stack" aria-selected="false" data-i18n="studio.tab_stack">Exploded 3D OT-IT Stack</button>
+      </div>
+      <button type="button" class="app-btn-dark" id="studio-scan-btn" aria-pressed="false" data-i18n="studio.btn_scan">Optical Scan UI</button>
+      <span id="scan-hud-readout" class="scan-hud">Reticle Ready · Move pointer over plates</span>
     </div>
   </div>
 
-  <div class="studio-preview-grid" role="list" aria-label="6 Modular Blender CAD Systems Summary">
-    <a class="studio-preview-card" role="listitem" href="3d-showcase/#motor-3d">
-      <span class="mono studio-preview-tag">01 · PT INKA EDC · IEC 60947</span>
-      <strong data-i18n="studio.c1_title">15 kW Motor Protection &amp; Dual-Core Web SCADA</strong>
-      <span class="studio-preview-meta">I_nom 25.64 A · Trip 29.49 A / 7.0 s · WS &lt; 10 ms</span>
-    </a>
-    <a class="studio-preview-card" role="listitem" href="3d-showcase/#pln-3d">
-      <span class="mono studio-preview-tag">02 · PT PLN ULP KARTASURA · IEEE 1366</span>
-      <strong data-i18n="studio.c2_title">20 kV Live-Line PDKB Maintenance &amp; SAIDI Study</strong>
-      <span class="studio-preview-meta">347 PDKB Jobs · 18,143.2 kWh Saved · 0 K3 Incidents</span>
-    </a>
-    <a class="studio-preview-card" role="listitem" href="3d-showcase/#solar-3d">
-      <span class="mono studio-preview-tag">03 · KKN UII · JUPAMU DOI</span>
-      <strong data-i18n="studio.c3_title">600 Wp Off-Grid Solar PV Street Lighting (6 Poles)</strong>
-      <span class="studio-preview-meta">6x 100 Wp LiFePO4 · -87.6% CAPEX · RTH Cingkrang</span>
-    </a>
-    <a class="studio-preview-card" role="listitem" href="3d-showcase/#plc-3d">
-      <span class="mono studio-preview-tag">04 · UII LAB · IEC 61131-3</span>
-      <strong data-i18n="studio.c4_title">Siemens S7-1200 Bottling &amp; Safety Interlock Line</strong>
-      <span class="studio-preview-meta">10 LAD/FBD/SCL Modules · NC E-Stop · 0 Fuzzer Faults</span>
-    </a>
-    <a class="studio-preview-card" role="listitem" href="3d-showcase/#vault-3d">
-      <span class="mono studio-preview-tag">05 · CLEAN-ROOM · ISO 37001</span>
-      <strong data-i18n="studio.c5_title">6-Division Enterprise Cost Governance &amp; SHA-256 Ledger</strong>
-      <span class="studio-preview-meta">394 Tests (6,255 Asserts) · HTTP 304 ETag (-85%)</span>
-    </a>
-    <a class="studio-preview-card" role="listitem" href="3d-showcase/#thesis-3d">
-      <span class="mono studio-preview-tag">06 · B.ENG. THESIS · 4G LTE TINYML</span>
-      <strong data-i18n="studio.c6_title">Solar 4G LTE Paddy Telemetry &amp; On-Device Naive Bayes</strong>
-      <span class="studio-preview-meta">56 B Payload · 4.8 KB Flash · 93.34% Calibration</span>
-    </a>
+  <div id="studio-3d-gallery-panel" class="studio-3d-grid is-evidence-grid">
+    <article class="studio-3d-card is-hero-plate tilt-3d-card" id="motor-3d" data-evidence="motor">
+      <div class="chamfer-frame studio-3d-media is-evidence-contain">
+        <img class="studio-3d-img" src="assets/media/motor_rs485.webp" width="269" height="665" loading="lazy" decoding="async" alt="Real RS-485 Schneider PM2230 wiring on the 15 kW motor protection bench">
+        <canvas id="showcase-3d-motor" class="showcase-3d-canvas" data-pbr-scene="pbr-motor-inka" data-pbr-mode="normal" aria-hidden="true"></canvas>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · PT INKA EDC]</span>
+          <span class="studio-3d-ratio-tag">AUG 2026 - PRESENT · IEC 60947</span>
+        </div>
+        <h3 data-i18n="studio.c1_title">15 kW Motor Protection &amp; Dual-Core Web SCADA</h3>
+        <p data-i18n="studio.c1_desc">Bench-validated 15 kW 3-phase induction motor cabinet with 3x 300/5 A CTs, Fuji SC-N2 50 A contactor, 5 kV EL817 opto isolation, and Dual-Core ESP32 SCADA.</p>
+        <div class="pbr-metric-chips"><span>I_nom 25.64 A</span><span>Trip 29.49 A / 7.0 s</span><span>WS &lt; 10 ms</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-motor" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-motor-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
+        <div class="pbr-explode-row">
+          <label for="showcase-3d-motor-exp">Explode CAD</label>
+          <input id="showcase-3d-motor-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-motor">
+          <strong id="showcase-3d-motor-exp-val">0%</strong>
+        </div>
+        <div class="showcase-mode-row" role="group" aria-label="Interactive PBR 3D simulation modes">
+          <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-motor" data-pbr-set-mode="normal">Normal 25.64 A</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-motor" data-pbr-set-mode="inrush">6x DOL Inrush</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-motor" data-pbr-set-mode="trip">Trip 29.49 A</button>
+          <button type="button" class="webgl-ctrl-btn" data-sc-photo>Real Bench Photo</button>
+        </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; Hardware BOM</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Core 1 Protection:</strong> 500 ms deterministic scan, 7.0 s DOL inrush ride-through, NVS flash trip latch.</span>
+            <span><strong>Hardware:</strong> Schneider PM2230 RS-485, 3x METSECT5MA030 300/5 A Class 0.5 CTs, Fuji SC-N2 50 A (+35% AC-3 margin), PT100 MAX31865, 5 kV EL817 optocouplers.</span>
+          </div>
+        </details>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-open-lightbox="motor" data-i18n="studio.btn_zoom">Inspect Evidence</button>
+          <a class="ask-cite-link" href="projects/motor-scada/" data-i18n="studio.c1_cta">Open Case Study -&gt;</a>
+        </div>
+      </div>
+    </article>
+    <article class="studio-3d-card tilt-3d-card" id="pln-3d" data-evidence="pln">
+      <div class="chamfer-frame studio-3d-media is-evidence-contain is-evidence-light">
+        <img class="studio-3d-img" src="assets/diagrams/saidi_comparison_2024.svg" width="820" height="230" loading="lazy" decoding="async" alt="PT PLN UP3 Surakarta 2024 monthly SAIDI comparison with and without PDKB">
+        <canvas id="showcase-3d-pln" class="showcase-3d-canvas" data-pbr-scene="pbr-pln-pdkb" data-pbr-mode="pdkb" aria-hidden="true"></canvas>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · KERJA PRAKTIK PLN]</span>
+          <span class="studio-3d-ratio-tag">ULP KARTASURA · OCT - NOV 2024</span>
+        </div>
+        <h3 data-i18n="studio.c3_title">PT PLN Internship: 20 kV PDKB Live-Line Reliability</h3>
+        <p data-i18n="studio.c3_desc">Separate industrial internship at PT PLN ULP Kartasura: 20 kV concrete feeder pole, insulated PDKB boom truck, and PMT/LBS cubicle reliability audit.</p>
+        <div class="pbr-metric-chips"><span>347 PDKB Jobs</span><span>18,143.2 kWh Saved</span><span>SAIDI &gt;55% · 0 K3 incidents</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-pln" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-pln-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
+        <div class="pbr-explode-row">
+          <label for="showcase-3d-pln-exp">Explode CAD</label>
+          <input id="showcase-3d-pln-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-pln">
+          <strong id="showcase-3d-pln-exp-val">0%</strong>
+        </div>
+        <div class="showcase-mode-row" role="group" aria-label="Interactive PBR 3D simulation modes">
+          <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-pln" data-pbr-set-mode="pdkb">PDKB Live (0 Outage)</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-pln" data-pbr-set-mode="outage">No PDKB (Blackout)</button>
+          <button type="button" class="webgl-ctrl-btn" data-sc-photo>SAIDI Chart 2024</button>
+        </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; IEEE 1366 Audit</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Scope (Separate from KKN):</strong> Kerja Praktik PT PLN (Persero) ULP Kartasura, UP3 Surakarta (Oct - Nov 2024), serving 895,550 to 908,834 customers.</span>
+            <span><strong>Verified Outcomes:</strong> 18,143.197 kWh (Rp 20.57M) preserved, SAIFI -68%, 0 K3 incidents during PEPARNAS XVII 20 kV standby.</span>
+          </div>
+        </details>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-open-lightbox="pln" data-i18n="studio.btn_zoom">Inspect Evidence</button>
+          <a class="ask-cite-link" href="projects/pln-20kv-pdkb/" data-i18n="studio.c3_cta">Open PLN Study -&gt;</a>
+        </div>
+      </div>
+    </article>
+    <article class="studio-3d-card tilt-3d-card" id="solar-3d" data-evidence="kkn">
+      <div class="chamfer-frame studio-3d-media">
+        <img class="studio-3d-img" src="assets/media/solar_map.webp" width="713" height="477" loading="lazy" decoding="async" alt="Geospatial layout of 6 solar street light poles at RTH Cingkrang, Desa Tepus, Gunung Kidul">
+        <canvas id="showcase-3d-kkn" class="showcase-3d-canvas" data-pbr-scene="pbr-kkn-cingkrang" data-pbr-mode="night" aria-hidden="true"></canvas>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · KKN UII ANGKATAN 70]</span>
+          <span class="studio-3d-ratio-tag">RTH CINGKRANG · JAN - FEB 2025</span>
+        </div>
+        <h3 data-i18n="studio.c2_title">KKN UII: 6 Solar Street Lights at RTH Cingkrang</h3>
+        <p data-i18n="studio.c2_desc">Separate university KKN project (5-member team): 6 GPU-instanced 100 Wp LiFePO4 solar poles across Panggung, Taman, and Parkir zones with 24h LDR lighting.</p>
+        <div class="pbr-metric-chips"><span>6 x 100 Wp LiFePO4</span><span>CAPEX -87.6%</span><span>JUPAMU 2026 DOI</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-kkn" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-kkn-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
+        <div class="pbr-explode-row">
+          <label for="showcase-3d-kkn-exp">Explode CAD</label>
+          <input id="showcase-3d-kkn-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-kkn">
+          <strong id="showcase-3d-kkn-exp-val">0%</strong>
+        </div>
+        <div class="pbr-explode-row">
+          <label for="kkn-solar-hour-range">Sun / LDR Cycle</label>
+          <input id="kkn-solar-hour-range" type="range" min="6" max="23" value="21">
+          <strong id="kkn-solar-hour-val">21:00 WIB</strong>
+        </div>
+        <div class="showcase-mode-row" role="group" aria-label="Interactive PBR 3D simulation modes">
+          <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-kkn" data-pbr-set-mode="night">Night LDR Auto-On</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-kkn" data-pbr-set-mode="day">Day Solar Charge</button>
+          <button type="button" class="webgl-ctrl-btn" data-sc-photo>RTH Site Map</button>
+        </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; JUPAMU Publication</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Scope (Separate from PLN):</strong> KKN UII Angkatan 70 at RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul (Jan - Feb 2025).</span>
+            <span><strong>Verified Economics:</strong> Rp 1,518,000 total vs Rp 12,216,000 grid extension (-87.6% CAPEX), 11-12 h dusk-to-dawn LDR runtime, DOI 10.66031/jupamu.v1i3.297.</span>
+          </div>
+        </details>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-open-lightbox="kkn" data-i18n="studio.btn_zoom">Inspect Evidence</button>
+          <a class="ask-cite-link" href="projects/kkn-rth-cingkrang-solar/" data-i18n="studio.c2_cta">Open KKN Study -&gt;</a>
+        </div>
+      </div>
+    </article>
+    <article class="studio-3d-card tilt-3d-card" id="plc-3d" data-evidence="motor">
+      <div class="chamfer-frame studio-3d-media is-evidence-contain is-evidence-light">
+        <img class="studio-3d-img" src="assets/diagrams/milk_filling_timing_diagram.svg" width="820" height="240" loading="lazy" decoding="async" alt="Siemens S7-1200 CPU 1214C automated bottle filling timing diagram">
+        <canvas id="showcase-3d-plc" class="showcase-3d-canvas" data-pbr-scene="pbr-plc-s71200" data-pbr-mode="run" aria-hidden="true"></canvas>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · UII AUTOMATION LAB]</span>
+          <span class="studio-3d-ratio-tag">SIEMENS S7-1200 · JAN 2025</span>
+        </div>
+        <h3 data-i18n="studio.c6_title">Siemens S7-1200 CPU 1214C Automated Filling PLC</h3>
+        <p data-i18n="studio.c6_desc">IEC 61131-3 filling line with CPU 1214C live I/O LEDs, Photoelectric Sensor, 5 s Fill Valve, Tank Heater &lt; 63 &deg;C, and E-Stop NC Fail-Safe.</p>
+        <div class="pbr-metric-chips"><span>Photoelectric Sensor</span><span>5 s Fill Valve</span><span>Tank Heater &lt; 63 &deg;C</span><span>E-Stop NC Fail-Safe</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-plc" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-plc-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
+        <div class="pbr-explode-row">
+          <label for="showcase-3d-plc-exp">Explode CAD</label>
+          <input id="showcase-3d-plc-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-plc">
+          <strong id="showcase-3d-plc-exp-val">0%</strong>
+        </div>
+        <div class="showcase-mode-row" role="group" aria-label="Interactive PBR 3D simulation modes">
+          <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-plc" data-pbr-set-mode="run">Auto Fill Cycle</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-plc" data-pbr-set-mode="estop">E-Stop NC Fail-Safe</button>
+          <button type="button" class="webgl-ctrl-btn" data-sc-photo>Timing Diagram</button>
+        </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; I/O Interlock Table</summary>
+          <div class="pbr-spec-body">
+            <span><strong data-i18n="pbr.plc_io_lbl">I/O Address Table:</strong> <span data-i18n="pbr.plc_io_val">%I0.1 E-Stop NC · %I0.2 Photoelectric Sensor · %Q0.0 Conveyor Drive · %Q0.1 5 s Fill Valve · %Q0.4 Tank Heater (&lt; 63 &deg;C) · %Q0.5 Low-Level Alarm (&lt; 50 L) · %Q0.6 Refill Pump.</span></span>
+            <span><strong data-i18n="pbr.plc_int_lbl">Interlocks &amp; Verification:</strong> <span data-i18n="pbr.plc_int_val">Mutual exclusion between %Q0.0 conveyor and %Q0.1 5 s fill valve; 10 IEC 61131-3 LAD/FBD/SCL modules verified with Python WASM scan fuzzer (0 overlap states).</span></span>
+          </div>
+        </details>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-open-lightbox="motor" data-i18n="studio.btn_zoom">Inspect Evidence</button>
+          <a class="ask-cite-link" href="plc-studio/" data-i18n="studio.c6_cta">Open /plc-studio/ -&gt;</a>
+        </div>
+      </div>
+    </article>
+    <article class="studio-3d-card tilt-3d-card" id="vault-3d" data-evidence="enterprise">
+      <div class="chamfer-frame studio-3d-media">
+        <img class="studio-3d-img" src="assets/media/p2_portal_concept.webp" width="1088" height="771" loading="lazy" decoding="async" alt="Clean-room concept screen of the 6-division cost governance portal">
+        <canvas id="showcase-3d-enterprise" class="showcase-3d-canvas" data-pbr-scene="pbr-enterprise-sha256" data-pbr-mode="approve" aria-hidden="true"></canvas>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · CLEAN-ROOM NDA SAFE]</span>
+          <span class="studio-3d-ratio-tag">PT INKA EDC · AUG 2026 - PRESENT</span>
+        </div>
+        <h3 data-i18n="studio.c5_title">6-Division Cost Governance &amp; SHA-256 Ledger</h3>
+        <p data-i18n="studio.c5_desc">Clean-room Laravel 11 + MySQL 8.0 approval architecture across 6 division towers (22-role ISO 37001 SoD), SHA-256 vault, and HTTP 304 ETag caching.</p>
+        <div class="pbr-metric-chips"><span>394 Automated Tests</span><span>6 Div · 22 Roles</span><span>ETag -85% Payload</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-enterprise" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-enterprise-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
+        <div class="pbr-explode-row">
+          <label for="showcase-3d-enterprise-exp">Explode CAD</label>
+          <input id="showcase-3d-enterprise-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-enterprise">
+          <strong id="showcase-3d-enterprise-exp-val">0%</strong>
+        </div>
+        <div class="showcase-mode-row" role="group" aria-label="Interactive PBR 3D simulation modes">
+          <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-enterprise" data-pbr-set-mode="approve">6-Div Approval</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-enterprise" data-pbr-set-mode="etag">HTTP 304 ETag</button>
+          <button type="button" class="webgl-ctrl-btn" data-sc-photo>Clean-Room UI</button>
+        </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; Security Controls</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Integrity:</strong> Fixed-precision server arithmetic (0 IEEE-754 drift), HTTP 409 OCC, HTTP 422 executive lock, O(1)-memory SHA-256 hash chain.</span>
+            <span><strong>Verification:</strong> 394 automated tests (&gt;6,255 assertions), strict NDA-sanitized public reference boundary (synthetic data only).</span>
+          </div>
+        </details>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-open-lightbox="enterprise" data-i18n="studio.btn_zoom">Inspect Evidence</button>
+          <a class="ask-cite-link" href="projects/enterprise-cost-governance/" data-i18n="studio.c5_cta">Open Architecture -&gt;</a>
+        </div>
+      </div>
+    </article>
+    <article class="studio-3d-card tilt-3d-card" id="thesis-3d" data-evidence="thesis">
+      <div class="chamfer-frame studio-3d-media is-evidence-contain">
+        <img class="studio-3d-img" src="assets/media/paddy_field.webp" width="911" height="1094" loading="lazy" decoding="async" alt="Commissioned 2.2 m solar paddy field telemetry pole from the UII thesis">
+        <canvas id="showcase-3d-thesis" class="showcase-3d-canvas" data-pbr-scene="pbr-thesis-paddy" data-pbr-mode="uplink" aria-hidden="true"></canvas>
+        <div class="scan-beam" aria-hidden="true"></div>
+      </div>
+      <div class="studio-3d-body">
+        <div class="studio-3d-meta-row">
+          <span class="studio-3d-concept-tag">[BLENDER CAD GLB · UII B.ENG THESIS]</span>
+          <span class="studio-3d-ratio-tag">DEFENDED JUL 2025 · 4G LTE / NB-IoT</span>
+        </div>
+        <h3 data-i18n="studio.c4_title">Thesis: Off-Grid Solar Paddy Field Telemetry</h3>
+        <p data-i18n="studio.c4_desc">2.2 m solar telemetry pole with openable IP box (Arduino Uno + SIM7000E + 12V 7Ah SLA), FC-28 moisture probe, and TCS3200 Naive Bayes classifier.</p>
+        <div class="pbr-metric-chips"><span>Accuracy 93.34% (n=50)</span><span>56 B SRAM ML</span><span>Rp 2,302,000 BOM</span></div>
+        <div class="pbr-demo-bar">
+          <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-thesis" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
+          <span id="showcase-3d-thesis-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
+        </div>
+        <div class="pbr-explode-row">
+          <label for="showcase-3d-thesis-exp">Explode CAD</label>
+          <input id="showcase-3d-thesis-exp" type="range" min="0" max="100" value="0" data-pbr-explode="showcase-3d-thesis">
+          <strong id="showcase-3d-thesis-exp-val">0%</strong>
+        </div>
+        <div class="showcase-mode-row" role="group" aria-label="Interactive PBR 3D simulation modes">
+          <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-thesis" data-pbr-set-mode="uplink">4G LTE Uplink</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-thesis" data-pbr-set-mode="scan">Soil Naive Bayes</button>
+          <button type="button" class="webgl-ctrl-btn" data-sc-photo>Real Field Pole</button>
+        </div>
+        <details class="pbr-spec-details" data-monograph-detail>
+          <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; UII DSpace Archive</summary>
+          <div class="pbr-spec-body">
+            <span><strong>Power &amp; Telemetry:</strong> 21.41 V open-loop PV regulated to 12.00 V (XL4015 + PWM SCC), SIMCom SIM7000E 4G LTE/NB-IoT uplink.</span>
+            <span><strong>Verification:</strong> Defended Jul 2025, 93.34% field accuracy (n=50), UII DSpace Handle 123456789/58423.</span>
+          </div>
+        </details>
+        <div class="studio-3d-actions">
+          <button type="button" class="app-btn-dark" data-open-lightbox="thesis" data-i18n="studio.btn_zoom">Inspect Evidence</button>
+          <a class="ask-cite-link" href="labs/" data-i18n="studio.c4_cta">Open Labs -&gt;</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div id="studio-3d-stack-panel" class="iso3d-wrap" hidden>
+    <div id="iso3d-viewport" class="iso3d-viewport">
+      <div class="studio-3d-meta-row">
+        <span class="studio-3d-kicker" style="margin-bottom:0;" data-i18n="iso.hint">DRAG OR CLICK LAYERS · REAL GPU CSS 3D ISOMETRIC STACK</span>
+        <div class="webgl-stage-actions">
+          <button type="button" class="app-btn-dark" id="iso3d-scan-btn">Survey Scan</button>
+          <button type="button" class="app-btn-dark" id="iso3d-reset" data-i18n="iso.reset">Reset 3D View</button>
+        </div>
+      </div>
+      <div class="iso3d-gl-backdrop" role="region" aria-label="360-degree WebGL Purdue OT-IT Core Stage">
+        <canvas id="iso3d-webgl-canvas" class="webgl-3d-canvas" data-3d-scene="purdue-tower-3d" aria-hidden="true"></canvas>
+      </div>
+      <div class="iso3d-stage">
+        <div id="iso3d-stack" class="iso3d-stack">
+          <button type="button" class="iso3d-layer" style="--layer-idx:0;" data-iso-layer="0" aria-pressed="false">
+            <span class="iso3d-layer-tag">L0 · FIELD OT</span>
+            <strong>20 kV Feeders &amp; CTs</strong>
+            <small>300/5 A · PT100 · PDKB</small>
+          </button>
+          <button type="button" class="iso3d-layer is-selected" style="--layer-idx:1;" data-iso-layer="1" aria-pressed="true">
+            <span class="iso3d-layer-tag">L1 · CONTROL CORE 1</span>
+            <strong>S7-1200 &amp; ESP32 Guard</strong>
+            <small>500 ms · 7.0 s DOL · NC I0.1</small>
+          </button>
+          <button type="button" class="iso3d-layer" style="--layer-idx:2;" data-iso-layer="2" aria-pressed="false">
+            <span class="iso3d-layer-tag">L2 · WEB SCADA</span>
+            <strong>Core 0 HMI &amp; Modbus</strong>
+            <small>&lt;10 ms WS · ISA-101 · MQTT</small>
+          </button>
+          <button type="button" class="iso3d-layer" style="--layer-idx:3;" data-iso-layer="3" aria-pressed="false">
+            <span class="iso3d-layer-tag">L3 · ENTERPRISE</span>
+            <strong>Laravel 11 &amp; SHA-256</strong>
+            <small>394 Tests · -85% ETag · SoD</small>
+          </button>
+          <button type="button" class="iso3d-layer" style="--layer-idx:4;" data-iso-layer="4" aria-pressed="false">
+            <span class="iso3d-layer-tag">L4 · EDGE &amp; MCP</span>
+            <strong>Cloudflare Edge &amp; WASM</strong>
+            <small>13 APIs · 5 MCP Tools · 0 CVE</small>
+          </button>
+        </div>
+      </div>
+      <div class="mono" style="font-size:0.74rem;color:#A6B1BC;" data-i18n="iso.caption">Select L0-L4 or drag to inspect every hardware-to-cloud architectural boundary.</div>
+    </div>
+
+    <aside class="iso3d-sidebar" aria-label="Exploded 3D camera controls and telemetry">
+      <div class="iso3d-controls-grid">
+        <div class="iso3d-slider-row">
+          <label for="iso3d-spread"><span data-i18n="iso.spread">Explode Z Separation</span><strong id="iso3d-spread-lbl">62 px</strong></label>
+          <input id="iso3d-spread" type="range" min="40" max="82" value="62">
+        </div>
+        <div class="iso3d-slider-row">
+          <label for="iso3d-yaw"><span data-i18n="iso.yaw">Orbit Yaw</span><strong id="iso3d-yaw-lbl">-22 deg</strong></label>
+          <input id="iso3d-yaw" type="range" min="-70" max="20" value="-22">
+        </div>
+        <div class="iso3d-slider-row">
+          <label for="iso3d-pitch"><span data-i18n="iso.pitch">Camera Pitch</span><strong id="iso3d-pitch-lbl">58 deg</strong></label>
+          <input id="iso3d-pitch" type="range" min="36" max="72" value="58">
+        </div>
+      </div>
+
+      <div>
+        <span class="studio-3d-kicker" data-i18n="iso.instruments">3D INSTRUMENT BEZELS (ACTIVE LAYER TELEMETRY)</span>
+        <div id="saltmere-gauges" class="saltmere-gauges"></div>
+      </div>
+
+      <div id="iso3d-inspector" class="iso3d-inspector-box" aria-live="polite"></div>
+    </aside>
   </div>
 </section>
+
 <section id="role-matcher" class="matcher-band" aria-label="Candidate executive value proposition and verified experience by target role">
   <div class="matcher-shell">
     <div class="matcher-head">
@@ -646,8 +935,8 @@
     </div>
   </div>
   <div class="work-3d-shortcut-bar" role="region" aria-label="Unified Blender CAD 3D showcase link">
-    <span data-i18n="work.3d_consolidated">Unified 3D Showcase: All 6 modular Blender CAD GLB models (Motor 15 kW, PLN 20 kV, KKN RTH Cingkrang, PLC S7-1200, Cost Vault, Thesis) live in the dedicated 3D CAD gallery without slowing the main page.</span>
-    <a class="btn btn-outline btn-sm" href="3d-showcase/" data-i18n="work.3d_jump">Open 6 Live 3D Systems -&gt;</a>
+    <span data-i18n="work.3d_consolidated">Unified 3D Showcase: All 6 modular Blender CAD GLB models (Motor 15 kW, PLN 20 kV, KKN RTH Cingkrang, PLC S7-1200, Cost Vault, Thesis) live in Section 00.2 (and standalone at /3d-showcase/) without duplicate GPU canvases.</span>
+    <a class="btn btn-outline btn-sm" href="#studio-3d-showcase" data-i18n="work.3d_jump">Open 6 Live 3D Systems -&gt;</a>
   </div>
   <p class="filter-meta" id="filter-status-text">Showing 5 of 5 editorial case studies (covering all 6 live Blender CAD 3D systems in Section 00.2). Click any title for full constraints, ADRs, and build evidence.</p>
 
