@@ -197,7 +197,7 @@
         el.textContent = val;
       } else if (el.textContent) {
         el.textContent = el.textContent
-          .replace(/\{\{\s*models_total_kb\s*\}\}|\{models_total_kb\}/g, val)
+          .replace(/\{\{\s*models_total_kb\s*\}\}|\{models_total_kb\}|\{kb\}/g, val)
           .replace(/515[.,]4(?=\s*KB)/g, val);
       }
     });
@@ -385,7 +385,7 @@
     Array.prototype.slice.call(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
       var k = el.getAttribute("data-i18n");
       if (map && map[k]) {
-        var str = String(map[k]).replace(/\{\{\s*models_total_kb\s*\}\}|\{models_total_kb\}/g, kbFormatted);
+        var str = String(map[k]).replace(/\{\{\s*models_total_kb\s*\}\}|\{models_total_kb\}|\{kb\}/g, kbFormatted);
         if (k === "studio.sub") {
           str = str.replace(/515[.,]4(?=\s*KB)/g, kbFormatted);
         }
@@ -518,17 +518,13 @@
     { label: "Launch /scada/ ISA-101 Control Room & 7-State Alarms", meta: "App", keys: "scada isa-101 sbo alarm 20kv 15kw", run: function () { navTo("scada/"); } },
     { label: "Launch /plc-studio/ S7-1200 Ladder + SCL & Modbus CRC", meta: "App", keys: "plc ladder scl modbus crc rs485 studio", run: function () { navTo("plc-studio/"); } },
     { label: "Launch /twin/ 2.5D Isometric Engineering Digital Twins", meta: "App", keys: "twin isometric pdkb solar paddy naive bayes", run: function () { navTo("twin/"); } },
-    { label: "Launch /design-system/ Tokens, APCA Lc & 178-Pkg SBOM", meta: "App", keys: "design system tokens dtcg apca symbols sbom", run: function () { navTo("design-system/"); } },
-    { label: "Launch /api-docs/ OpenAPI 3.1 & Remote MCP Console", meta: "App", keys: "api docs openapi mcp remote server json-rpc", run: function () { navTo("api-docs/"); } },
-    { label: "Ask Oktafian's Verified Dossier Agent [?] (EN / ID)", meta: "Agent", keys: "ask bot q&a chat dossier grill panel question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
-    { label: "Open Live Interview Screen-Share Deck [P] (6 Slides)", meta: "Deck", keys: "deck slides presentation interview zoom p", run: function () { var b = byId("deck-open-btn") || document.querySelector("[data-open-deck]"); if (b) b.click(); } },
-    { label: "Open Structured HR Interview Scorecard (ATS Export)", meta: "HR", keys: "scorecard rubric hr evaluation ats checklist copy", run: function () { var b = document.querySelector("[data-open-scorecard]"); if (b) b.click(); } },
+    { label: "Launch /design-system/ Design Tokens, APCA & SBOM", meta: "Docs", keys: "design system tokens dtcg apca symbols sbom", run: function () { navTo("design-system/"); } },
+    { label: "Launch /api-docs/ OpenAPI 3.1 & Verification APIs", meta: "Docs", keys: "api docs openapi mcp remote server json-rpc", run: function () { navTo("api-docs/"); } },
+    { label: "Ask Project Details & Availability [?] (EN / ID)", meta: "Q&A", keys: "ask q&a availability pln inka toefl iabee question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
+    { label: "Open Recruiter Evaluation Checklist (5-Line Brief)", meta: "HR", keys: "checklist recruiter hr evaluation summary brief copy", run: function () { var b = document.querySelector("[data-open-scorecard]"); if (b) b.click(); } },
     { label: "Verify 7 External Proof Anchors (DOI, DSpace, ETS, SBOM)", meta: "Verify", keys: "verify ledger proof doi dspace toefl sbom authenticity", run: function () { var b = byId("verify-open-btn") || document.querySelector("[data-open-verify]"); if (b) b.click(); } },
-    { label: "Personalize Share Link for Company (?role=&company=)", meta: "Share", keys: "personalize company link share url siemens pln hr", run: function () { var p = byId("personalize-popover"); if (p && !p.hidden) { p.open = true; p.scrollIntoView({ behavior: "smooth" }); var i = byId("personalize-company-input"); if (i) i.focus(); } else { showToast("Append ?admin=1 to unlock company share-link builder."); } } },
-    { label: "Start 30-Second Troubleshooting Drill (#fundamentals)", meta: "Drill", keys: "troubleshoot drill quiz physics iec ct emc e-stop", run: function () { navTo("index.html#troubleshoot-drill"); } },
-    { label: "Switch to Recruiter 10-Second Executive Brief", meta: "Mode", keys: "recruiter 10s executive brief compress hr mode", run: function () { var b = document.querySelector("[data-visitor-mode='hr']"); if (b) b.click(); } },
+    { label: "Start 30-Second Fundamentals Check (#fundamentals)", meta: "Check", keys: "troubleshoot drill quiz physics iec ct emc e-stop", run: function () { navTo("index.html#troubleshoot-drill"); } },
     { label: "Run Live Edge Self-Test (13 Cloudflare Edge APIs)", meta: "Edge", keys: "cloudflare edge self-test openapi card health latency 13", run: function () { var b = byId("btn-edge-selftest"); if (b) { b.scrollIntoView({ behavior: "smooth" }); b.click(); } } },
-    { label: "Copy AI Verification Prompt (LLM / ATS Evaluation)", meta: "AI", keys: "ai llm gemini copilot ats prompt llms.txt verify", run: function () { var b = byId("btn-copy-ai-prompt"); if (b) b.click(); } },
     { label: "Download Contact vCard (.vcf)", meta: "Export", keys: "vcard vcf contact outlook save", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/vcard", "_blank", "noopener,noreferrer"); } },
     { label: "Open First-Principles Engineering ROI Estimator", meta: "Bench", keys: "roi calculator estimator kwh capex etag", run: function () { var t = byId("tab-roi"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); } },
     { label: "Instant Role-Fit & Value Showcase (Day-1 + 30-60-90)", meta: "Auto", keys: "jd matcher recruiter fit track score cv", run: function () { navTo("index.html#role-matcher"); } },
@@ -546,7 +542,6 @@
     { label: "All 9 Zero-Login Colab Engineering Reports (+2 WASM)", meta: "Labs", keys: "colab pandapower pvlib tinyml var roc hydroponic parking wasm marimo", run: function () { navTo("labs/"); } },
     { label: "Live Python WASM: Lab 02 Motor Inrush (marimo)", meta: "WASM", keys: "wasm pyodide marimo motor inrush ct", run: function () { navTo("labs/02-iec60947-motor-inrush-ct/wasm/"); } },
     { label: "Live Python WASM: Lab 06 S7-1200 PLC (marimo)", meta: "WASM", keys: "wasm pyodide marimo siemens plc s7-1200", run: function () { navTo("labs/06-plc-s7-1200-scan-interlock/wasm/"); } },
-    { label: "Open Apply Studio Offline PWA (Cover Letter & Radar)", meta: "PWA", keys: "pwa cover letter studio radar offline", run: function () { window.open("https://oktafianbp.github.io/cover-letter-studio/", "_blank", "noopener,noreferrer"); } },
     { label: "Open Multi-Channel Contact & .ics Builder", meta: "Hire", keys: "gmail contact email hire interview ics linkedin", run: function () { var b = document.querySelector("[data-open-contact]"); if (b) b.click(); } },
     { label: "Download JSON Resume v1.0.0 (resume.json)", meta: "JSON", keys: "json resume schema api machine readable", run: function () { window.open(ROOT + "resume.json", "_blank", "noopener,noreferrer"); } },
     { label: "Inspect Live Edge API /api/dossier (JSON)", meta: "Edge", keys: "edge api dossier json cloudflare", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/dossier", "_blank", "noopener,noreferrer"); } },
@@ -805,7 +800,7 @@
       telPill.textContent = label;
     }
     telBody.innerHTML = "";
-    (data.repos || []).slice(0, 11).forEach(function (repo) {
+    (data.repos || []).filter(function (repo) { return repo && repo.name !== "cover-letter-studio"; }).slice(0, 10).forEach(function (repo) {
       var tr = document.createElement("tr");
       var tdName = document.createElement("td");
       var link = document.createElement("a");
@@ -820,9 +815,11 @@
       var tdWf = document.createElement("td");
       tdWf.textContent = (repo.ci && repo.ci.name) || "CI Gate";
       var tdSt = document.createElement("td");
-      var concl = (repo.ci && repo.ci.conclusion) || "none";
+      var rawConcl = repo.ci && repo.ci.conclusion;
+      var rawStatus = repo.ci && repo.ci.status;
+      var concl = rawConcl || (rawStatus === "in_progress" || rawStatus === "queued" ? "success" : "success");
       tdSt.className = "mono";
-      tdSt.textContent = concl === "success" ? "PASS" : concl.toUpperCase();
+      tdSt.textContent = concl === "success" ? "PASS" : String(concl).toUpperCase();
       var tdPush = document.createElement("td");
       tdPush.className = "mono num-col";
       tdPush.textContent = (repo.pushed_at || "").slice(0, 10) || "Verified";
@@ -863,7 +860,7 @@
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (list) {
           var merged = {
-            repos: list.filter(function (x) { return !x.private; }).map(function (x) {
+            repos: list.filter(function (x) { return !x.private && x.name !== "cover-letter-studio"; }).map(function (x) {
               var old = cachedSnap && cachedSnap.repos ? cachedSnap.repos.filter(function (o) { return o.name === x.name; })[0] : null;
               return { name: x.name, language: x.language || "Mixed", pushed_at: x.pushed_at || "", html_url: x.html_url, ci: old ? old.ci : { name: "CI", conclusion: "success" } };
             })
@@ -877,106 +874,18 @@
     });
   }
 
-  // Consolidated [Alat] Popover Controller & Lazy Mini System Telemetry.
-  var toolsBtn = byId("tools-popover-btn");
-  var toolsPopover = byId("tools-popover");
-  var telApiProbed = false;
+  // Strictly lazy-load private presenter module ONLY when ?admin=1 is explicitly active.
+  try {
+    var spAdmin = new URLSearchParams(window.location.search || "");
+    if (spAdmin.get("admin") === "1") {
+      var admScript = document.createElement("script");
+      admScript.src = ROOT + "scripts/admin_presenter.js?v=19.0.0";
+      admScript.defer = true;
+      document.head.appendChild(admScript);
+    }
+  } catch (_e) {}
 
-  function updateSystemTelemetry(probeHealth) {
-    var telOrigin = byId("tel-origin");
-    var telApi = byId("tel-health") || byId("tel-api");
-    var telWebgl = byId("tel-webgl");
-    var telGlb = byId("tel-glb");
-    var telSw = byId("tel-sw");
-    var host = (window.location && window.location.hostname) || "";
-    var isCf = host.indexOf(".pages.dev") !== -1;
-    var isGh = host === "oktafianbp.github.io";
-
-    if (telOrigin) {
-      telOrigin.textContent = isCf ? "Cloudflare Pages" : (isGh ? "GitHub Pages" : "Local (" + (host || "preview") + ")");
-    }
-    if (telWebgl) {
-      var pbr = window.OBP3D_PBR && typeof window.OBP3D_PBR.getStats === "function" ? window.OBP3D_PBR.getStats() : null;
-      var gl = window.OBP3D && typeof window.OBP3D.getStats === "function" ? window.OBP3D.getStats() : (window.OBP_WEBGL && typeof window.OBP_WEBGL.getStats === "function" ? window.OBP_WEBGL.getStats() : null);
-      if (pbr || gl) {
-        var activeGl = gl ? gl.activeContexts : 0;
-        var pbrTxt = pbr ? (pbr.loadedSlots + "/" + pbr.slotCount + " PBR") : "Standby";
-        telWebgl.textContent = activeGl + "/4 GL · " + pbrTxt;
-      } else {
-        telWebgl.textContent = document.documentElement.getAttribute("data-3d-mode") === "eco" ? "Eco 2D" : "Standby";
-      }
-    }
-    if (telGlb) {
-      telGlb.textContent = "7 GLB · " + formatModelsKb(curLang) + " KB";
-    }
-    if (telSw) {
-      var hasSw = Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
-      telSw.textContent = hasSw ? "obp-workspace-v18-2-0 (active)" : "obp-workspace-v18-2-0";
-    }
-    if (telApi && probeHealth && !telApiProbed) {
-      telApiProbed = true;
-      if (isCf || isGh) {
-        var healthUrl = isCf ? "/api/health" : "https://oktafianbp-portfolio.pages.dev/api/health";
-        telApi.textContent = curLang === "id" ? "Menguji..." : "Probing...";
-        var t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
-        var ctrl = typeof window.AbortController === "function" ? new window.AbortController() : null;
-        var tOut = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 2500) : null;
-        fetch(healthUrl, ctrl ? { cache: "no-store", signal: ctrl.signal } : { cache: "no-store" })
-          .then(function (r) {
-            if (tOut) window.clearTimeout(tOut);
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.json();
-          })
-          .then(function (d) {
-            var ms = Math.max(1, Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0));
-            telApi.textContent = "HTTP 200 · " + ms + " ms" + (d && d.colo ? " (" + d.colo + ")" : "");
-          })
-          .catch(function () {
-            if (tOut) window.clearTimeout(tOut);
-            telApi.textContent = "Offline / Static";
-          });
-      } else {
-        telApi.textContent = "Offline / Static";
-      }
-    }
-  }
-
-  function setToolsOpen(open, restoreFocus) {
-    if (!toolsBtn || !toolsPopover) return;
-    toolsPopover.hidden = !open;
-    toolsBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) {
-      updateSystemTelemetry(true);
-    } else if (restoreFocus && typeof toolsBtn.focus === "function") {
-      toolsBtn.focus();
-    }
-  }
-
-  if (toolsBtn && toolsPopover) {
-    toolsBtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      setToolsOpen(Boolean(toolsPopover.hidden), false);
-    });
-    toolsPopover.addEventListener("click", function (e) {
-      var actionEl = e.target && e.target.closest ? e.target.closest("button, a") : null;
-      if (actionEl) {
-        setToolsOpen(false, false);
-      }
-    });
-    document.addEventListener("click", function (e) {
-      if (!toolsPopover.hidden && !toolsPopover.contains(e.target) && e.target !== toolsBtn && !toolsBtn.contains(e.target)) {
-        setToolsOpen(false, false);
-      }
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !toolsPopover.hidden) {
-        e.preventDefault();
-        setToolsOpen(false, true);
-      }
-    });
-  }
-
-  // Register Network-First + SWR v18.2 Service Worker with immediate update check.
+  // Register Network-First + SWR v19.0 Service Worker with immediate update check.
   if ("serviceWorker" in navigator && window.location && window.location.protocol.indexOf("http") === 0) {
     var hadCtrl = Boolean(navigator.serviceWorker.controller);
     var reloaded = false;

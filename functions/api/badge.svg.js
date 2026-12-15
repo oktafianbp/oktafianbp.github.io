@@ -36,7 +36,7 @@ export async function onRequestGet(context) {
   const metric = (url.searchParams.get("metric") || "ci").toLowerCase();
 
   let label = "CI Status";
-  let value = "11/11 PASS";
+  let value = "10/10 PASS";
   let accent = "#0B5D4E";
 
   if (metric === "availability") {
@@ -49,34 +49,34 @@ export async function onRequestGet(context) {
     accent = "#1D4ED8";
   } else if (metric === "edge") {
     label = "Edge APIs";
-    value = "13 Live · REV 18.2";
+    value = "13 Live · v19.0";
     accent = "#0B5D4E";
   } else if (metric === "apps") {
-    label = "Industrial OS";
+    label = "Engineering Apps";
     value = "5 Live Web Apps";
     accent = "#1D4ED8";
   } else if (metric === "repos") {
     try {
       const snapRes = await context.env.ASSETS.fetch(new Request(new URL("/data/repos_snapshot.json", url.origin).toString()));
       const snap = snapRes.ok ? await snapRes.json() : null;
-      const cnt = snap && Array.isArray(snap.repos) ? snap.repos.length : 11;
+      const cnt = snap && Array.isArray(snap.repos) ? snap.repos.length : 10;
       label = "Public Repos";
       value = `${cnt} Verified`;
       accent = "#0B5D4E";
     } catch (_e) {
       label = "Public Repos";
-      value = "11 Verified";
+      value = "10 Verified";
     }
   } else if (metric === "ci") {
     try {
       const snapRes = await context.env.ASSETS.fetch(new Request(new URL("/data/repos_snapshot.json", url.origin).toString()));
       const snap = snapRes.ok ? await snapRes.json() : null;
       const s = (snap && snap.summary) || {};
-      const pass = s.workflows_passing || 11;
-      const tot = s.active_workflows || 11;
+      const pass = s.workflows_passing || 10;
+      const tot = s.active_workflows || 10;
       value = `${pass}/${tot} PASS`;
     } catch (_e) {
-      value = "11/11 PASS";
+      value = "10/10 PASS";
     }
   }
 

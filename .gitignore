@@ -1,5 +1,30 @@
+# Python / OS / CI Cache
 __pycache__/
 *.pyc
 .DS_Store
 .lighthouseci/
 scratch/
+
+# PII & Private Tool Safety Guards (NEVER publish to public GitHub Pages)
+.env
+*.env
+SKCK*
+Ijazah*
+Transkrip*
+foto3x4*
+TOEFL_Oktafian*
+215240*
+*-Signed-*
+*_KIT*.md
+INTERVIEW_BRIEF_SHEET.md
+docs/archive/
+.agents/
+.claude/
+.windsurf/
+.cursor/
+.gemini/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+SKILL.md
+skills-lock.json

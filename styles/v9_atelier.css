@@ -3777,6 +3777,164 @@ html[data-visitor-mode="hr"] #all-projects {
   gap: 8px;
 }
 
+.ios-launcher-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .ios-launcher-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ios-secondary-docs {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+.ios-secondary-docs-label {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.ios-secondary-docs-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.audio-compact-wrap {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.audio-compact-panel {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-dark, #131920);
+  color: #E2E8F0;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.scorecard-preview-box {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-soft);
+}
+
+.scorecard-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.scorecard-preview-text {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.scorecard-rec-cv.is-highlighted {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ai-readiness-details {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-soft);
+  padding: 8px 12px;
+}
+
+.ai-readiness-details > summary {
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  list-style: none;
+}
+
+.ai-readiness-details > summary::before {
+  content: "+ ";
+  color: var(--accent);
+}
+
+.ai-readiness-details[open] > summary::before {
+  content: "- ";
+}
+
+.admin-presenter-bar {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 950;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 1px solid #334155;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.admin-presenter-bar button,
+.admin-presenter-bar a {
+  background: #1E293B;
+  color: #F8FAFC;
+  border: 1px solid #475569;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-presenter-bar button:hover,
+.admin-presenter-bar a:hover {
+  background: #0B5D4E;
+  border-color: #5EEAD4;
+}
+
 @media print {
   .status-telemetry-bar,
   .visitor-mode-row,
@@ -3784,6 +3942,13 @@ html[data-visitor-mode="hr"] #all-projects {
   .hero-bus-wrap,
   .hero-lens-row,
   .hero-actions,
+  .hero-3d-toolbar,
+  .webgl-3d-canvas,
+  .ios-app-pbr-canvas,
+  .ios-apps-launcher,
+  .studio-3d-band,
+  .audio-compact-wrap,
+  .audio-compact-panel,
   .hdr-nav,
   .hdr-actions,
   .matcher-band,
@@ -3793,7 +3958,10 @@ html[data-visitor-mode="hr"] #all-projects {
   .troubleshoot-drill,
   .hr-table-details,
   .bench-colab-bar,
+  .workbench-band,
+  .iec-calc-box,
   .ai-verify-bar,
+  .ai-readiness-details,
   .edge-api-panel,
   .section-spy-rail,
   .mobile-bottom-dock,
@@ -3801,7 +3969,10 @@ html[data-visitor-mode="hr"] #all-projects {
   .scada-trace-drawer,
   .globe-panel,
   #role-lens-pill,
+  #admin-presenter-bar,
+  .admin-presenter-bar,
   .tools-popover,
+  .direct-contact-bar,
   dialog {
     display: none !important;
   }

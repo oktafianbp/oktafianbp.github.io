@@ -72,7 +72,7 @@ const PROOFS = {
   labs: {
     id: "labs",
     title: "9 Verified Google Colab Labs + 2 Pyodide WASM Apps + Cloudflare Edge",
-    org: "11/11 GitHub CI Green · CycloneDX 1.6 SBOM",
+    org: "10/10 GitHub CI Green · CycloneDX 1.6 SBOM",
     case_study: "https://oktafianbp.github.io/labs/",
     colab: "https://oktafianbp.github.io/resume.json",
   },

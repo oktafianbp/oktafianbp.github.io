@@ -1,23 +1,18 @@
-/* Oktafian Bayu Prakosa v13.0 "Oktafian Industrial OS" - 60s Audio Brief, Geo-Framing & Grill-Me Technical Panel */
+/* Oktafian Bayu Prakosa - 60s Bilingual Executive Audio Brief Controller */
 (function () {
   "use strict";
 
   var byId = function (id) { return document.getElementById(id); };
 
-  /* 1. Geo-Smart Edge Framing Pill (Cloudflare request.cf.country) */
-  var geoPill = byId("geo-framing-pill");
-  if (geoPill) {
-    var apiBase = (window.location && window.location.hostname.indexOf(".pages.dev") !== -1)
-      ? ""
-      : "https://oktafianbp-portfolio.pages.dev";
-    fetch(apiBase + "/api/edge-telemetry")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || !d.geo_framing) return;
-        var isId = document.documentElement.lang === "id";
-        geoPill.textContent = (d.colo ? "CF " + d.colo + " · " : "") + (isId ? d.geo_framing.badge_id : d.geo_framing.badge_en);
-      })
-      .catch(function () { /* keep static fallback */ });
+  /* 1. Compact Optional 60s Audio Toggle */
+  var audioExpandBtn = byId("audio-expand-btn");
+  var audioBriefBar = byId("audio-brief-bar");
+  if (audioExpandBtn && audioBriefBar) {
+    audioExpandBtn.addEventListener("click", function () {
+      var willOpen = audioBriefBar.hidden;
+      audioBriefBar.hidden = !willOpen;
+      audioExpandBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
   }
 
   /* 2. 60-Second Dual-Language Audio Executive Brief Player (Mute-by-Default + Synced Transcript) */

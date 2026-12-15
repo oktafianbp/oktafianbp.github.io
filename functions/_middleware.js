@@ -16,6 +16,9 @@ export async function onRequest(context) {
     out.headers.set("X-Frame-Options", "DENY");
     out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     out.headers.set("Server-Timing", `edge;dur=${dur};desc="Cloudflare Pages Function"`);
+    if (url.hostname.endsWith(".pages.dev")) {
+      out.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     if (!out.headers.has("Cross-Origin-Resource-Policy")) {
       out.headers.set("Cross-Origin-Resource-Policy", "same-origin");
     }

@@ -147,28 +147,7 @@
   window.setInterval(tickWib, 30000);
 
   if (edgeLabel) {
-    var host = (window.location && window.location.hostname) || "";
-    var isCf = host.indexOf(".pages.dev") !== -1;
-    if (isCf && typeof window.fetch === "function") {
-      var ctrl = typeof window.AbortController === "function" ? new window.AbortController() : null;
-      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 1800) : null;
-      fetch("/api/health", ctrl ? { signal: ctrl.signal } : {})
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (d) {
-          if (timer) window.clearTimeout(timer);
-          edgeLabel.textContent = "EDGE: CF " + (d.colo || "GLOBAL") + " · " + (d.tls || "TLSv1.3");
-          edgeLabel.setAttribute("data-edge", "cloudflare");
-          logTrace("EDGE_OK", "Cloudflare colo=" + (d.colo || "EDGE") + " http=" + (d.http || "H2"));
-        })
-        .catch(function () {
-          if (timer) window.clearTimeout(timer);
-          edgeLabel.textContent = "REV 18.2 · CF PAGES";
-        });
-    } else if (host === "oktafianbp.github.io") {
-      edgeLabel.textContent = "REV 18.2 · GITHUB PAGES";
-    } else {
-      edgeLabel.textContent = "REV 18.2 · LOCAL PREVIEW";
-    }
+    edgeLabel.textContent = "";
   }
 
   // Dual-Mode Visitor Switch (Overview | Recruiter 10s | Engineer Spec + ?mode=hr) + 2-Layer Monograph Details Sync.
@@ -985,7 +964,7 @@
       bullets: [
         { lead: "PT INKA 6-Division Cost API:", body: "Co-architected Laravel 11 / PHP 8.3 / MySQL 8.0 manufacturing tender platform passing 394 automated tests (>6,255 assertions, 100% pass) with -85% HTTP 304 ETag payload savings and SHA-256 audit chains." },
         { lead: "Edge IIoT & On-Device ML:", body: "Shipped 4G LTE solar paddy telemetry (93.34% Naive Bayes accuracy, 56 B SRAM, UII DSpace), 3-sensor ESP32 forest fire EWS (97.8% sensitivity), hydroponic PHP/MySQL, and dual-MCU smart parking." },
-        { lead: "DevSecOps & Full-Stack Automation:", body: "Built Apply Studio offline PWA, Chrome MV3 Co-Pilot v6.0, 13 Cloudflare Pages Functions (D1 + Turnstile + Remote MCP), 9 Google Colab labs (+2 Pyodide WASM), and 11/11 SHA-pinned CI workflows." }
+        { lead: "DevSecOps & Full-Stack Verification:", body: "Built 13 Cloudflare Pages Functions (OpenAPI 3.1 + Remote MCP), 9 Google Colab labs (+2 Pyodide WASM), and 10/10 SHA-pinned CI workflows with 0 CVEs." }
       ]
     },
     risk: {
@@ -1029,7 +1008,7 @@
       bullets: [
         { lead: "Platform Biaya 6 Divisi PT INKA:", body: "Merancang platform tender manufaktur Laravel 11 / PHP 8.3 / MySQL 8.0 yang lolos 394 tes otomatis (>6.255 asersi, 100% lulus) dengan penghematan payload HTTP 304 ETag 85% serta rantai audit SHA-256." },
         { lead: "Edge IIoT & Machine Learning Lokal:", body: "Merilis telemetri sawah Solar 4G LTE (akurasi Naive Bayes 93,34%, 56 B SRAM, DSpace UII), deteksi dini kebakaran ESP32 3-sensor, hidroponik PHP/MySQL, serta monitor parkir dual-MCU." },
-        { lead: "Otomasi DevSecOps & Full-Stack:", body: "Membangun Apply Studio PWA offline, Chrome Co-Pilot MV3, 13 Cloudflare Pages Functions + Remote MCP, 9 Lab Colab (+2 WASM), dan 11/11 workflow CI bertanda SHA." }
+        { lead: "Verifikasi DevSecOps & Full-Stack:", body: "Membangun 13 Cloudflare Pages Functions (OpenAPI 3.1 + Remote MCP), 9 Lab Colab (+2 WASM), dan 10/10 workflow CI bertanda SHA dengan 0 CVE." }
       ]
     },
     risk: {
@@ -1246,7 +1225,7 @@
     risk: {
       workIds: ["work-enterprise-cost-governance", "work-pln-20kv-pdkb", "work-motor-scada"],
       projCats: [],
-      projTitles: ["6-Division", "PT PLN 20 kV", "Dual-Edge OT-IT"],
+      projTitles: ["6-Division", "PT PLN 20 kV", "15 kW 3-Phase Motor"],
       labSlugs: ["04-cost-governance-var-sha256", "01-pln-20kv-pdkb-solar-lcoe", "06-plc-s7-1200-scan-interlock"],
       cvId: "cv-link-master"
     }
@@ -1796,11 +1775,11 @@
         return;
       }
       if (!tsToken) {
-        if (d1Status) d1Status.textContent = "Complete the Cloudflare Turnstile check first.";
+        if (d1Status) d1Status.textContent = "Complete the verification check first.";
         return;
       }
       d1Submit.disabled = true;
-      if (d1Status) d1Status.textContent = "Sending to Cloudflare D1 inbox...";
+      if (d1Status) d1Status.textContent = "Sending message...";
       var apiUrl = (window.location.hostname.indexOf("pages.dev") !== -1 ? "" : "https://oktafianbp-portfolio.pages.dev") + "/api/contact";
       fetch(apiUrl, {
         method: "POST",
@@ -1810,9 +1789,9 @@
         .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
         .then(function (res) {
           if (res.status === 201 && res.body && res.body.ok) {
-            if (d1Status) d1Status.textContent = "Delivered to verified D1 inbox (Ref " + String(res.body.inquiry_id || "").slice(0, 8) + ").";
-            toast("Verified inquiry delivered to Oktafian's D1 inbox.");
-            logTrace("D1_INQUIRY", "HTTP 201 stored track=" + track);
+            if (d1Status) d1Status.textContent = "Message sent (Ref " + String(res.body.inquiry_id || "").slice(0, 8) + ").";
+            toast("Message delivered to Oktafian's inbox.");
+            logTrace("CONTACT_SENT", "HTTP 201 stored track=" + track);
             tsToken = "";
             if (byId("d1-message")) byId("d1-message").value = "";
             if (window.turnstile && tsWidgetId !== null) { try { window.turnstile.reset(tsWidgetId); } catch (_e) {} }
@@ -1828,21 +1807,4 @@
         });
     });
   }
-
-  // Global keyboard shortcuts ('G' toggles CAD grid, 'S' toggles read-only SCADA trace).
-  document.addEventListener("keydown", function (e) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    var tag = ((document.activeElement && document.activeElement.tagName) || "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || tag === "select") return;
-    var anyModal = document.querySelector("dialog[open]");
-    if (anyModal) return;
-    var k = (e.key || "").toLowerCase();
-    if (k === "g") {
-      e.preventDefault();
-      toggleBlueprintGrid();
-    } else if (k === "s" && traceDrawer) {
-      e.preventDefault();
-      setTraceOpen(traceDrawer.hidden);
-    }
-  });
 })();

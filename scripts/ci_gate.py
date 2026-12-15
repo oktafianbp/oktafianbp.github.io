@@ -287,6 +287,32 @@ def main() -> int:
         if re.search(r"={5,}", html):
             errors.append(f"[{rel_page}] Decorative '=====' separator found.")
 
+        # REV 19.0 HRD-First Public Leakage Gate across all 21 MPA HTML pages
+        PUBLIC_LEAK_TOKENS = (
+            "VITORA",
+            "OKTAFIAN OS",
+            "OKTAFIAN INDUSTRIAL OS",
+            "REV 18",
+            "REV 19",
+            "obp-contact-inquiries",
+            "Ask 45-Chunk",
+            "0% HALLUCINATION",
+            "VIBE CODE",
+            "VIBE-CODING",
+            "COBE 5 KB",
+            "cover-letter-studio",
+            "Apply Studio",
+            'id="personalize-popover"',
+            'id="deck-dialog"',
+            'id="cad-grid-overlay"',
+            'id="scada-trace-drawer"',
+            'id="tools-popover"',
+            "total {kb}",
+        )
+        for leak in PUBLIC_LEAK_TOKENS:
+            if leak in html:
+                errors.append(f"[{rel_page}] Public internal/debug leak detected: {leak!r}")
+
         tables = re.findall(r"<table\b", prose_only, re.I)
         table_scroll_divs = re.findall(r'<div\s+class="table-scroll(?:\s+[^"]*)?"[^>]*>', prose_only, re.I)
         if len(table_scroll_divs) < len(tables):

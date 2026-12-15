@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v14.0 - ThreeUI Folvra Ink-on-Hover, Exuvia Scan UI, Saltmere 3D Gauges, GPU Exploded 3D Stack & Vitora Lightbox */
+/* Oktafian Bayu Prakosa - 3D Studio Hover Reveal, Optical Scan, 3D Gauges, Exploded OT-IT Stack & Evidence Lightbox */
 (function () {
   "use strict";
 
@@ -510,7 +510,7 @@
     renderIso3DInspector();
   }
 
-  /* 4. Vitora Click-to-Zoom & Pan Evidence Lightbox */
+  /* 4. Click-to-Zoom & Pan Evidence Lightbox */
   var lbZoom = 1, lbPanX = 0, lbPanY = 0, lbLastFocus = null;
 
   function syncLbView() {

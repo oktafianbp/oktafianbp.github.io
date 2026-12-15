@@ -5,10 +5,12 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "18.2.0",
+    version: "19.0.0",
     architecture: {
       mpa_pages: 21,
-      industrial_os_apps: 5,
+      engineering_projects: 9,
+      public_repos: 10,
+      interactive_apps: 5,
       edge_apis: 13,
       blender_cad_glbs: 7,
       colab_labs: 9,
@@ -27,7 +29,6 @@ export async function onRequestGet(context) {
       portfolio_edge: "https://oktafianbp-portfolio.pages.dev/",
       json_resume: "https://oktafianbp.github.io/resume.json",
       llms_txt: "https://oktafianbp.github.io/llms.txt",
-      apply_studio_pwa: "https://oktafianbp.github.io/cover-letter-studio/",
       notion_public: "https://bit.ly/oktafianbp-portfolio",
       github: "https://github.com/oktafianbp",
       linkedin: "https://www.linkedin.com/in/oktafianbp/",

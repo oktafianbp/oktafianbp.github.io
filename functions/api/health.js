@@ -5,8 +5,8 @@ export async function onRequestGet(context) {
   const cf = context.request.cf || {};
   const payload = {
     status: "ok",
-    service: "oktafianbp-industrial-os-edge",
-    version: "18.2.0",
+    service: "oktafianbp-portfolio-edge",
+    version: "19.0.0",
     origin: "cloudflare-pages",
     colo: cf.colo || "EDGE",
     country: cf.country || "XX",

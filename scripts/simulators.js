@@ -18,9 +18,26 @@
     if (typeof window.OBPTraceLog === "function") window.OBPTraceLog(code, detail);
   }
 
+  function isIdLang() {
+    return (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+  }
+
+  function fmtNum(val, decimals) {
+    var s = Number(val).toFixed(decimals);
+    return isIdLang() ? s.replace(".", ",") : s;
+  }
+
+  function parseLocaleNum(raw) {
+    if (raw === null || raw === undefined) return NaN;
+    var cleaned = String(raw).trim().replace(",", ".");
+    return parseFloat(cleaned);
+  }
+
   function setNumericText(el, val, decimals, suffix) {
     if (!el) return;
-    if (window.OBPMetricRoll && typeof window.OBPMetricRoll.roll === "function") {
+    if (isIdLang()) {
+      el.textContent = fmtNum(val, decimals) + suffix;
+    } else if (window.OBPMetricRoll && typeof window.OBPMetricRoll.roll === "function") {
       window.OBPMetricRoll.roll(el, val, { decimals: decimals, suffix: suffix });
     } else {
       el.textContent = Number(val).toFixed(decimals) + suffix;
@@ -161,12 +178,15 @@
       trip.push(29.49);
     }
     var width = Math.max(260, Math.min(540, (mount.clientWidth || 460) - 20));
+    var plotTitle = isIdLang()
+      ? "Grafik Arus Fasa vs Trip IEC 60947 (29,49 A)"
+      : "Phase Current Trace vs IEC 60947 Trip (29.49 A)";
     if (!motorPlot) {
       mount.innerHTML = "";
       motorPlot = new window.uPlot({
         width: width,
         height: 150,
-        title: "Phase Current Trace vs IEC 60947 Trip (29.49 A)",
+        title: plotTitle,
         cursor: { drag: { x: false, y: false } },
         legend: { show: true },
         scales: { x: { time: false } },
@@ -175,12 +195,14 @@
           { stroke: "#A6B1BC", grid: { stroke: "#222B35" }, font: "12px monospace" }
         ],
         series: [
-          { label: "t (s)" },
+          { label: isIdLang() ? "t (dtk)" : "t (s)" },
           { label: "I_avg (A)", stroke: "#34D399", width: 2.2 },
-          { label: "Trip 29.49 A", stroke: "#F87171", width: 1.5, dash: [5, 4] }
+          { label: isIdLang() ? "Trip 29,49 A" : "Trip 29.49 A", stroke: "#F87171", width: 1.5, dash: [5, 4] }
         ]
       }, [xs, ia, trip], mount);
     } else {
+      var titleNode = mount.querySelector(".u-title");
+      if (titleNode) titleNode.textContent = plotTitle;
       motorPlot.setData([xs, ia, trip]);
     }
   }
@@ -205,15 +227,21 @@
   function renderMotorMimicSvg(stateMode, v, dispCur, temp) {
     var svg = byId("motor-svg-mimic");
     if (!svg) return;
+    var idMode = isIdLang();
     var color = stateMode === "fault" ? "#F87171" : (stateMode === "warn" ? "#FBBF24" : "#34D399");
-    var label = stateMode === "fault" ? "K1 OPEN (TRIP)" : (stateMode === "warn" ? "7.0 s DEBOUNCE" : "K1 CLOSED");
+    var label = stateMode === "fault"
+      ? (idMode ? "K1 TERBUKA (TRIP)" : "K1 OPEN (TRIP)")
+      : (stateMode === "warn" ? (idMode ? "DEBOUNCE 7,0 dtk" : "7.0 s DEBOUNCE") : (idMode ? "K1 TERTUTUP" : "K1 CLOSED"));
     var bladeEndX = stateMode === "fault" ? 228 : 254;
     var bladeEndY = stateMode === "fault" ? 30 : 48;
     var barWidth = Math.min(260, Math.max(10, (dispCur / 45.0) * 220));
     var tripX = 20 + (29.49 / 45.0) * 220;
+    var hdr = idMode ? "DIAGRAM GARIS TUNGGAL 380 VAC K1 &amp; PROTEKSI TRIP" : "380 VAC K1 SINGLE-LINE MIMIC &amp; TRIP GUARD";
+    var tripTxt = idMode ? "29,49 A" : "29.49 A";
+    var nomTxt = idMode ? "Nom 25,6 A" : "Nom 25.6 A";
 
     svg.innerHTML =
-      '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">380 VAC K1 SINGLE-LINE MIMIC &amp; TRIP GUARD</text>' +
+      '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">' + hdr + '</text>' +
       '<rect x="14" y="34" width="74" height="28" rx="4" fill="#1C232B" stroke="#60A5FA" stroke-width="1.5"/>' +
       '<text x="51" y="52" text-anchor="middle" fill="#60A5FA" font-family="monospace" font-size="12">' + v.toFixed(0) + ' V</text>' +
       '<line x1="88" y1="48" x2="118" y2="48" stroke="' + color + '" stroke-width="2.5"/>' +
@@ -227,12 +255,12 @@
       '<circle cx="324" cy="48" r="24" fill="#1C232B" stroke="' + color + '" stroke-width="2"/>' +
       '<text x="324" y="52" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">M 3~</text>' +
       '<text x="364" y="44" fill="' + color + '" font-family="monospace" font-size="12" font-weight="bold">' + label + '</text>' +
-      '<text x="364" y="62" fill="#A6B1BC" font-family="monospace" font-size="12">PT100: ' + temp.toFixed(1) + ' \u00b0C</text>' +
+      '<text x="364" y="62" fill="#A6B1BC" font-family="monospace" font-size="12">PT100: ' + fmtNum(temp, 1) + ' \u00b0C</text>' +
       '<rect x="20" y="88" width="260" height="16" rx="3" fill="#1C232B" stroke="#334155"/>' +
       '<rect x="20" y="88" width="' + barWidth.toFixed(1) + '" height="16" rx="3" fill="' + color + '"/>' +
       '<line x1="' + tripX.toFixed(1) + '" y1="82" x2="' + tripX.toFixed(1) + '" y2="108" stroke="#F87171" stroke-width="2" stroke-dasharray="3 2"/>' +
-      '<text x="' + tripX.toFixed(1) + '" y="123" text-anchor="middle" fill="#F87171" font-family="monospace" font-size="12">29.49 A</text>' +
-      '<text x="294" y="101" fill="#F3F5F7" font-family="monospace" font-size="12">I = ' + dispCur.toFixed(1) + ' A (Nom 25.6 A)</text>';
+      '<text x="' + tripX.toFixed(1) + '" y="123" text-anchor="middle" fill="#F87171" font-family="monospace" font-size="12">' + tripTxt + '</text>' +
+      '<text x="294" y="101" fill="#F3F5F7" font-family="monospace" font-size="12">I = ' + fmtNum(dispCur, 1) + ' A (' + nomTxt + ')</text>';
   }
 
   function syncSboButton() {
@@ -303,10 +331,13 @@
       debounceEl.textContent = "Armed (0.0 - 7.0 s)";
       mode = "warn";
     } else {
+      var idM = isIdLang();
       banner.className = "status-banner status-ok";
-      banner.textContent = "STATE: NORMAL | 3-PHASE PROTECTION HEALTHY (Core 1 = 500 ms)";
-      contactorEl.textContent = "CLOSED (K1 Energized)";
-      debounceEl.textContent = "Idle (0.0 s)";
+      banner.textContent = idM
+        ? "STATUS: NORMAL | PROTEKSI 3-FASA SEHAT (Core 1 = 500 ms)"
+        : "STATE: NORMAL | 3-PHASE PROTECTION HEALTHY (Core 1 = 500 ms)";
+      contactorEl.textContent = idM ? "TERTUTUP (K1 Aktif)" : "CLOSED (K1 Energized)";
+      debounceEl.textContent = idM ? "Siaga (0,0 dtk)" : "Idle (0.0 s)";
       mode = "ok";
     }
 
@@ -1055,17 +1086,19 @@
 
   function computeIecSizing() {
     if (!iecKw || !iecV || !iecPf || !iecEff) return null;
-    var kw = parseFloat(iecKw.value);
-    var v = parseFloat(iecV.value);
-    var pf = parseFloat(iecPf.value);
-    var eff = parseFloat(iecEff.value);
+    var kw = parseLocaleNum(iecKw.value);
+    var v = parseLocaleNum(iecV.value);
+    var pf = parseLocaleNum(iecPf.value);
+    var eff = parseLocaleNum(iecEff.value);
     if (!isFinite(kw) || kw <= 0 || kw > 1000 || !isFinite(v) || v < 100 || v > 35000 || !isFinite(pf) || pf <= 0.1 || pf > 1.0 || !isFinite(eff) || eff <= 0.1 || eff > 1.0) {
-      if (iecInom) iecInom.textContent = "Invalid";
+      if (iecInom) iecInom.textContent = isIdLang() ? "Tidak valid" : "Invalid";
       if (iecTrip) iecTrip.textContent = "--";
       if (iecInrush) iecInrush.textContent = "--";
       if (iecCt) iecCt.textContent = "--";
       if (iecAc3) iecAc3.textContent = "--";
-      if (iecApiStatus) iecApiStatus.textContent = "Out of IEC bounds (kW 0.1-1000, V 100-35000, PF/Eff 0.1-1.0).";
+      if (iecApiStatus) iecApiStatus.textContent = isIdLang()
+        ? "Di luar batas IEC (kW 0,1-1000, V 100-35000, PF/Eff 0,1-1,0)."
+        : "Out of IEC bounds (kW 0.1-1000, V 100-35000, PF/Eff 0.1-1.0).";
       return null;
     }
     var iNom = (kw * 1000) / (Math.sqrt(3) * v * pf * eff);
@@ -1073,17 +1106,22 @@
     var iInrush6 = iNom * 6.0;
     var iInrush7 = iNom * 7.0;
     var stdCts = [50, 75, 100, 150, 200, 250, 300, 400, 600, 800, 1000, 1500, 2000];
-    var ctPrimary = stdCts.find(function (c) { return c >= Math.max(iInrush7 * 1.15, iNom * 1.5); }) || Math.ceil((iInrush7 * 1.15) / 100) * 100;
+    var ctPrimary = stdCts.find(function (c) { return c >= Math.max(iInrush7 * 1.4, iNom * 1.5); }) || Math.ceil((iInrush7 * 1.4) / 100) * 100;
     var stdContactors = [12, 18, 25, 32, 40, 50, 65, 80, 95, 125, 150, 220, 300];
-    var contactorA = stdContactors.find(function (c) { return c >= iNom * 1.35; }) || Math.ceil(iNom * 1.5);
+    var contactorA = stdContactors.find(function (c) { return c >= iNom * 1.6; }) || Math.ceil(iNom * 1.6);
 
-    if (iecInom) iecInom.textContent = iNom.toFixed(2) + " A";
-    if (iecTrip) iecTrip.textContent = iTrip.toFixed(2) + " A (1.15x)";
-    if (iecInrush) iecInrush.textContent = iInrush6.toFixed(1) + " - " + iInrush7.toFixed(1) + " A (6x DOL)";
+    if (iecInom) iecInom.textContent = fmtNum(iNom, 2) + " A";
+    if (iecTrip) iecTrip.textContent = fmtNum(iTrip, 2) + " A (" + fmtNum(1.15, 2) + "x)";
+    if (iecInrush) iecInrush.textContent = fmtNum(iInrush6, 1) + " - " + fmtNum(iInrush7, 1) + " A (DOL)";
     if (iecCt) iecCt.textContent = ctPrimary + "/5 A";
     if (iecAc3) iecAc3.textContent = contactorA + " A (AC-3)";
     return { kw: kw, v: v, pf: pf, eff: eff, iNom: Number(iNom.toFixed(2)), ctPrimary: ctPrimary, contactorA: contactorA };
   }
+
+  window.addEventListener("obp:langchange", function () {
+    if (motorV) renderMotorState();
+    if (iecKw) computeIecSizing();
+  });
 
   if (iecBox || iecKw) {
     [iecKw, iecV, iecPf, iecEff].forEach(function (el) {

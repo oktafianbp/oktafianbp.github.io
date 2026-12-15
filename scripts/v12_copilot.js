@@ -214,27 +214,88 @@
     updateDrillBadge();
   }
 
-  // 4. Live Structured HR & Engineering Scorecard Modal (#scorecard-dialog).
+  // 4. Neutral Recruiter Evaluation Checklist Modal (#scorecard-dialog) with Live 5-Line Preview & CV Match.
   var scDialog = byId("scorecard-dialog");
   var scCloseBtn = byId("scorecard-close-btn");
   var scCopyBtn = byId("scorecard-copy-btn");
   var scResetBtn = byId("scorecard-reset-btn");
   var scScorePill = byId("scorecard-score-pill");
   var scNotes = byId("scorecard-notes");
+  var scPreviewText = byId("scorecard-preview-text");
+  var scRecCv = byId("scorecard-rec-cv");
   var scChecks = Array.prototype.slice.call(document.querySelectorAll(".sc-check"));
   var scLastFocus = null;
-  var SC_KEY = "obp-v12-scorecard";
+  var SC_KEY = "obp-v19-checklist";
+  var CV_TRACKS = {
+    power: {
+      url: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
+      en: "Recommended CV: Track A Power & PLC (2p PDF) ->",
+      id: "CV Paling Cocok: Jalur A Daya & PLC (PDF 2 Hal) ->"
+    },
+    systems: {
+      url: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
+      en: "Recommended CV: Track B Software & IIoT (2p PDF) ->",
+      id: "CV Paling Cocok: Jalur B Software & IIoT (PDF 2 Hal) ->"
+    },
+    hybrid: {
+      url: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
+      en: "Recommended CV: Master Hybrid OT-IT (2p PDF) ->",
+      id: "CV Paling Cocok: Master Hybrid OT-IT (PDF 2 Hal) ->"
+    }
+  };
 
-  function syncScorecardState(saveState) {
-    var checkedCount = 0;
-    var vals = [];
-    scChecks.forEach(function (c, idx) {
+  function buildFiveLineBrief() {
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+    var selected = [];
+    var powerScore = 0;
+    var sysScore = 0;
+    scChecks.forEach(function (c) {
       if (c.checked) {
-        checkedCount++;
-        vals.push(idx);
+        selected.push(c.value);
+        var tr = c.getAttribute("data-track") || "hybrid";
+        if (tr === "power") powerScore += 1;
+        else if (tr === "systems") sysScore += 1;
       }
     });
-    if (scScorePill) scScorePill.textContent = checkedCount + " / " + scChecks.length + " VERIFIED";
+    var bestTrack = "hybrid";
+    if (powerScore > 0 && sysScore === 0) bestTrack = "power";
+    else if (sysScore > 0 && powerScore === 0) bestTrack = "systems";
+
+    var cvInfo = CV_TRACKS[bestTrack];
+    var noteStr = (scNotes && scNotes.value.trim()) ? scNotes.value.trim() : "";
+    var matchedText = selected.length
+      ? selected.slice(0, 3).join("; ") + (selected.length > 3 ? (isId ? " (+" + (selected.length - 3) + " lainnya)" : " (+" + (selected.length - 3) + " more)") : "")
+      : (isId ? "Belum ada kriteria dipilih (centang syarat lowongan di atas)" : "No criteria selected yet (check role requirements above)");
+
+    var lines = isId ? [
+      "Kandidat: Oktafian Bayu Prakosa, S.T. (S1 Teknik Elektro UII IABEE, IPK 3,20/4,00, TOEFL ITP 590 Listening C1)",
+      "Kesesuaian Lowongan (" + selected.length + "/" + scChecks.length + "): " + matchedText,
+      "Bukti Utama: PT PLN 20 kV (347 proyek PDKB, 18.143,2 kWh, 0 K3) | PT INKA 15 kW SCADA & API Biaya (394 tes) | JUPAMU DOI",
+      "Ketersediaan: Siap bergabung segera, siap shift/relokasi Indonesia & global" + (noteStr ? " | Catatan: " + noteStr : ""),
+      "Portofolio & CV: https://oktafianbp.github.io/ | CV PDF: " + cvInfo.url
+    ] : [
+      "Candidate: Oktafian Bayu Prakosa, S.T. (B.Eng. Electrical UII IABEE, GPA 3.20/4.00, ETS TOEFL ITP 590 Listening C1)",
+      "Role Fit (" + selected.length + "/" + scChecks.length + "): " + matchedText,
+      "Verified Proof: PT PLN 20 kV (347 PDKB jobs, 18,143.2 kWh, 0 K3) | PT INKA 15 kW SCADA & Cost API (394 tests) | JUPAMU DOI",
+      "Availability: Immediate start, shift & nationwide/global relocation ready" + (noteStr ? " | Notes: " + noteStr : ""),
+      "Portfolio & CV: https://oktafianbp.github.io/ | Matching CV PDF: " + cvInfo.url
+    ];
+    return { text: lines.join("\n"), count: selected.length, bestTrack: bestTrack, cvInfo: cvInfo, isId: isId };
+  }
+
+  function syncScorecardState(saveState) {
+    var vals = [];
+    scChecks.forEach(function (c, idx) { if (c.checked) vals.push(idx); });
+    var brief = buildFiveLineBrief();
+    if (scScorePill) {
+      scScorePill.textContent = brief.count + " / " + scChecks.length + (brief.isId ? " DIPILIH" : " SELECTED");
+    }
+    if (scPreviewText) scPreviewText.textContent = brief.text;
+    if (scRecCv) {
+      scRecCv.href = brief.cvInfo.url;
+      scRecCv.textContent = brief.isId ? brief.cvInfo.id : brief.cvInfo.en;
+      scRecCv.classList.toggle("is-highlighted", brief.count > 0);
+    }
     if (saveState) {
       try {
         sessionStorage.setItem(SC_KEY, JSON.stringify({
@@ -259,6 +320,7 @@
 
   scChecks.forEach(function (c) { c.addEventListener("change", function () { syncScorecardState(true); }); });
   if (scNotes) scNotes.addEventListener("input", function () { syncScorecardState(true); });
+  window.addEventListener("obp:langchange", function () { syncScorecardState(false); });
 
   function openScorecardModal() {
     if (!scDialog) return;
@@ -266,7 +328,7 @@
     syncScorecardState(false);
     if (typeof scDialog.showModal === "function" && !scDialog.open) scDialog.showModal();
     if (scCopyBtn) scCopyBtn.focus();
-    trace("SCORECARD_OPEN", "Opened ATS rubric modal");
+    trace("CHECKLIST_OPEN", "Opened neutral recruiter checklist modal");
   }
   function closeScorecardModal() {
     if (!scDialog) return;
@@ -284,27 +346,18 @@
   }
   if (scResetBtn) {
     scResetBtn.addEventListener("click", function () {
-      scChecks.forEach(function (c) { c.checked = true; });
+      scChecks.forEach(function (c) { c.checked = false; });
       if (scNotes) scNotes.value = "";
       syncScorecardState(true);
-      toast("Reset scorecard criteria.");
+      var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+      toast(isId ? "Checklist dikosongkan." : "Cleared checklist criteria.");
     });
   }
   if (scCopyBtn) {
     scCopyBtn.addEventListener("click", function () {
-      var lines = [
-        "=== CANDIDATE SCREENING SCORECARD: OKTAFIAN BAYU PRAKOSA, S.T. ===",
-        "Education: B.Eng. Electrical Engineering, UII (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00)",
-        "English: ETS TOEFL ITP 590 (Silver Cert. 1507638, Overall CEFR B2, Listening 63/68 C1)",
-        "Verified Checks (" + (scScorePill ? scScorePill.textContent : "") + "):"
-      ];
-      scChecks.forEach(function (c) {
-        lines.push((c.checked ? "[x] " : "[ ] ") + c.value);
-      });
-      if (scNotes && scNotes.value.trim()) lines.push("Panel Notes: " + scNotes.value.trim());
-      lines.push("Portfolio: https://oktafianbp.github.io/ | Dossier JSON: https://oktafianbp-portfolio.pages.dev/api/dossier | vCard: https://oktafianbp-portfolio.pages.dev/api/vcard");
-      copyStr(lines.join("\n"), "Copied structured ATS / HR Scorecard summary.");
-      trace("SCORECARD_COPY", "Copied ATS rubric summary");
+      var brief = buildFiveLineBrief();
+      copyStr(brief.text, brief.isId ? "Ringkasan 5 baris untuk Hiring Manager disalin." : "Copied 5-line summary for Hiring Manager.");
+      trace("CHECKLIST_COPY", "Copied 5-line hiring manager brief");
     });
   }
 

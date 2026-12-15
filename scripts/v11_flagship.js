@@ -451,6 +451,26 @@
   var cmpDelta = byId("compare-delta-badge");
   var cmpBtns = Array.prototype.slice.call(document.querySelectorAll("[data-cmp-case]"));
 
+  var activeCompareKey = "motor";
+  function localizeCmpSvg(svgStr) {
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+    if (!isId) return svgStr;
+    return svgStr
+      .replace("BLOCKING HTTP + MODBUS LOOP", "LOOP HTTP + MODBUS MEMBLOKIR")
+      .replace("180 A INRUSH -> CT CLIPPED + FALSE TRIP", "INRUSH 180 A -> CT JENUH + TRIP PALSU")
+      .replace("CLEAN 25.64 A STEADY · TRIP @ 29.49 A", "STABIL 25,64 A BERSIH · TRIP @ 29,49 A")
+      .replace("SAIDI NO-PDKB: 14.00 min/cust", "SAIDI TANPA PDKB: 14,00 mnt/plg")
+      .replace("SAIFI NO-PDKB: 1.38 interruptions", "SAIFI TANPA PDKB: 1,38 gangguan")
+      .replace("PLANNED DE-ENERGIZED BLACKOUT", "PEMADAMAN TERJADWAL TANPA PDKB")
+      .replace("PDKB: 5.36 min (-62%)", "PDKB: 5,36 mnt (-62%)")
+      .replace("SAIFI: 0.38 (-72%)", "SAIFI: 0,38 (-72%)")
+      .replace("347 PDKB JOBS · ZERO K3 INCIDENTS", "347 PROYEK PDKB · 0 INSIDEN K3")
+      .replace("UNHASHED ROW -> SILENT MUTATION", "BARIS TANPA HASH -> MUTASI SENYAP")
+      .replace("NO ISO 37001 SEGREGATION LOCK", "TANPA KUNCI PEMISAHAN ISO 37001")
+      .replace("0.0001 FLOAT DRIFT X 2,000 UNITS", "DRIFT FLOAT 0,0001 X 2.000 UNIT")
+      .replace("394 PHPUNIT TESTS (&gt;6,255 ASSERTS)", "394 TES PHPUNIT (&gt;6.255 ASERSI)");
+  }
+
   function renderCompareCard(layerEl, data, sideClass) {
     if (!layerEl) return;
     layerEl.innerHTML =
@@ -458,12 +478,13 @@
         '<span class="cmp-tag mono">' + data.tag + '</span>' +
         '<h4>' + data.title + '</h4>' +
         '<div class="cmp-stats mono">' + data.stats.map(function (s) { return "<span>" + s + "</span>"; }).join("") + '</div>' +
-        '<svg class="cmp-svg" viewBox="0 0 264 140" role="img" aria-label="' + data.title + '">' + data.svg + '</svg>' +
+        '<svg class="cmp-svg" viewBox="0 0 264 140" role="img" aria-label="' + data.title + '">' + localizeCmpSvg(data.svg) + '</svg>' +
       '</div>';
   }
 
   function loadCompareCase(key) {
-    var sc = COMPARE_SCENARIOS[key] || COMPARE_SCENARIOS.motor;
+    activeCompareKey = key || "motor";
+    var sc = COMPARE_SCENARIOS[activeCompareKey] || COMPARE_SCENARIOS.motor;
     renderCompareCard(cmpBefore, sc.before, "cmp-before");
     renderCompareCard(cmpAfter, sc.after, "cmp-after");
     if (cmpDelta) cmpDelta.textContent = sc.delta;
@@ -471,6 +492,9 @@
       window.OBP_TRANSLATE_TREE(cmpStage.parentElement);
     }
   }
+  window.addEventListener("obp:langchange", function () {
+    if (cmpStage) loadCompareCase(activeCompareKey);
+  });
 
   function setCompareSplit(pct) {
     var v = Math.max(5, Math.min(95, Number(pct) || 52));
@@ -636,7 +660,7 @@
     {
       kicker: "SLIDE 06 · FIRST PRINCIPLES & NEXT STEPS",
       title: "Why Hiring Oktafian Delivers Value From Day 1",
-      summary: "Disciplined engineer who masters physics, safety interlocks, and verification gates instead of blind vibe-coding.",
+      summary: "Disciplined engineer who masters physics, safety interlocks, and deterministic IEC/IEEE verification gates.",
       stats: [
         "Dual-Origin Cloudflare Pages + 13 Edge APIs (D1 + Turnstile + Remote MCP) + 40-char SHA CI + 0 CVEs",
         "100% honest records backed by external DOI, DSpace, ETS TOEFL, and live CI proofs",
@@ -792,7 +816,7 @@
     });
   }
 
-  // Global keyboard shortcuts ('?' opens Ask Dossier Bot, 'P' opens Interview Screen-Share Deck).
+  // Global keyboard shortcut ('?' opens Ask Project Details modal).
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var tag = ((document.activeElement && document.activeElement.tagName) || "").toLowerCase();
@@ -801,9 +825,6 @@
     if (e.key === "?") {
       e.preventDefault();
       openAskModal();
-    } else if ((e.key || "").toLowerCase() === "p") {
-      e.preventDefault();
-      openDeckModal();
     }
   });
 })();

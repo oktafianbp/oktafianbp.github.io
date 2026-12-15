@@ -1,14 +1,14 @@
 {
   "slug": "07-design-system-oklch-apca",
-  "title": "Lab 07: W3C DTCG OKLCH/APCA Perceptual Contrast & Rate-Limit Security Lab",
+  "title": "Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) & Web Security Lab",
   "track": "Track B: Frontend Engineering & DevSecOps",
-  "colab_url": "https://colab.research.google.com/github/oktafianbp/cover-letter-studio/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb",
-  "github_url": "https://github.com/oktafianbp/cover-letter-studio",
+  "colab_url": "https://colab.research.google.com/github/oktafianbp/oktafianbp.github.io/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb",
+  "github_url": "https://github.com/oktafianbp/oktafianbp.github.io",
   "diagram": "assets/diagrams/colab_07_oklch_apca_matrix.svg",
   "kpis": [
     {
       "label": "DTCG Contrast Audit",
-      "value": "10/12 PASS",
+      "value": "11/12 PASS",
       "unit": "WCAG 2.2 + APCA"
     },
     {
@@ -22,9 +22,9 @@
       "unit": "5 tries / 15m"
     },
     {
-      "label": "PWA Lighthouse",
+      "label": "Web Lighthouse",
       "value": "100 / 100",
-      "unit": "Offline Ready"
+      "unit": "Accessible & Fast"
     }
   ],
   "chart": {
@@ -80,7 +80,7 @@
     ]
   },
   "raw_metrics": {
-    "pairs_passed": 10,
+    "pairs_passed": 11,
     "total_pairs": 12,
     "lockout_blocked_requests": 20,
     "pairs": [
@@ -225,9 +225,9 @@
     "runtime": "Python 3.13 / nbclient 0.11.0 (Colab-ready Form Mode)",
     "seed": 202510,
     "sample_count": 44,
-    "wall_seconds": 2.4,
-    "sha256_inputs": "eaf06a0b2638adff",
-    "verified_on": "2026-12-06",
-    "ccu_cost": "0 CCU (CPU verified; GPU L4/T4 scale-ready)"
+    "wall_seconds": 11.3,
+    "sha256_inputs": "06dc6070142acbdf",
+    "verified_on": "2026-12-15",
+    "ccu_cost": "0 CCU (Local nbclient CPU verified; Colab Form Mode ready)"
   }
 }

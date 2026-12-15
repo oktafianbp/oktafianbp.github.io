@@ -142,8 +142,7 @@
         "SHA-256 Append-Only Audit",
         "RBAC & SoD Write-Locks",
         "ETag Caching & SSE",
-        "W3C DTCG OKLCH & WCAG 2.2 AA",
-        "PWA & Service Workers (SWR)"
+        "W3C DTCG OKLCH & WCAG 2.2 AA"
       ]
     },
     {
@@ -278,10 +277,10 @@
     }
   ],
   "meta": {
-    "version": "18.2.0",
+    "version": "19.0.0",
     "track": "systems",
     "lastModified": "2026-12-09T00:00:00Z",
-    "manifestDigest": "1a64aa176eb1",
+    "manifestDigest": "79c39052e6cd",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "industrialOsApps": 5,

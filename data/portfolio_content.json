@@ -12,7 +12,6 @@
     "gitlab_url": "https://gitlab.com/oktafianbp",
     "linkedin_url": "https://www.linkedin.com/in/oktafianbp",
     "notion_url": "https://bit.ly/oktafianbp-portfolio",
-    "pwa_url": "https://oktafianbp.github.io/cover-letter-studio/",
     "toefl_pdf": "assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf",
     "resumes": {
       "track_a": {
@@ -102,7 +101,7 @@
       "key": "l3",
       "code": "L3 · ENTERPRISE",
       "title": "Governance APIs & DevSecOps",
-      "desc": "Laravel 11 ISO 37001 SoD, SHA-256 audit chain (394 tests), offline PWA, SHA-pinned CI/CD & SBOM.",
+      "desc": "Laravel 11 ISO 37001 SoD, SHA-256 audit chain (394 tests), SHA-pinned CI/CD & SBOM.",
       "jump": "projects/enterprise-cost-governance/"
     },
     {
@@ -739,48 +738,6 @@
       "lab_url": "https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb",
       "lab_label": "Colab Lab 09",
       "repo_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry"
-    },
-    {
-      "num": "10",
-      "year": "2026",
-      "cat": "software",
-      "badge": "OFFLINE PWA + CAREER OS AUTOMATION",
-      "title": "Apply Studio Offline PWA, Career OS CLI & Chrome MV3 Co-Pilot v6.0",
-      "org": "Independent Full-Stack & DevSecOps · 2026",
-      "summary": "Zero-quota offline-first PWA generating 1-page A4 PDF/DOCX cover letters paired with a 21+ ATS radar, HITL Chrome MV3 Co-Pilot (v6.0, 16 verified rules), automated Gmail Drafts, and 2-way Google Sheets CRM sync.",
-      "metrics": "W3C DTCG OKLCH/APCA 44/44 PASS · 33/33 pytest · zero auto-submit HITL",
-      "stack": [
-        "PWA / Service Worker",
-        "Chrome MV3",
-        "Python CLI",
-        "W3C DTCG"
-      ],
-      "primary_url": "https://oktafianbp.github.io/cover-letter-studio/",
-      "primary_label": "Launch PWA",
-      "lab_url": "labs/07-design-system-oklch-apca/",
-      "lab_label": "Token Lab 07",
-      "repo_url": "https://github.com/oktafianbp/cover-letter-studio"
-    },
-    {
-      "num": "11",
-      "year": "2026",
-      "cat": "software",
-      "badge": "DUAL-EDGE CLOUDFLARE + 9 COLAB LABS",
-      "title": "Dual-Edge OT-IT Portfolio, 13 Cloudflare Edge APIs (D1/Turnstile) & 9 Colab Labs",
-      "org": "Independent Platform & DevSecOps Engineering · 2026",
-      "summary": "21-page MPA engineering monograph deployed across GitHub Pages and Cloudflare Pages with 13 serverless Edge APIs (/api/jd-match, /api/dossier, /api/contact D1+Turnstile, /api/interview-ics, /api/mcp), 5 digital twins, and 9 Colab labs (+2 Pyodide WASM).",
-      "metrics": "11/11 CI green · 28/28 Playwright + axe-core · CycloneDX 1.6 SBOM (178 pkgs)",
-      "stack": [
-        "Cloudflare Pages/D1",
-        "Turnstile",
-        "Playwright/LHCI",
-        "Pyodide WASM"
-      ],
-      "primary_url": "https://oktafianbp-portfolio.pages.dev/api/dossier",
-      "primary_label": "Edge Dossier API",
-      "lab_url": "labs/",
-      "lab_label": "All 9 Labs",
-      "repo_url": "https://github.com/oktafianbp/oktafianbp.github.io"
     }
   ],
   "archive_index": [
@@ -864,24 +821,6 @@
       "case_url": "https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb",
       "lab_url": "labs/09-smart-parking-safety-telemetry/",
       "repo_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry"
-    },
-    {
-      "year": "2026",
-      "title": "Apply Studio Offline PWA, Career OS CLI & Chrome MV3 Co-Pilot v6.0",
-      "discipline": "Full-Stack / DevSecOps",
-      "proof": "Client PDF/DOCX + 21+ ATS radar + OKLCH APCA 44/44 + HITL Ext v6.0",
-      "case_url": "https://oktafianbp.github.io/cover-letter-studio/",
-      "lab_url": "labs/07-design-system-oklch-apca/",
-      "repo_url": "https://github.com/oktafianbp/cover-letter-studio"
-    },
-    {
-      "year": "2026",
-      "title": "Dual-Edge OT-IT Portfolio, 13 Cloudflare Edge APIs (D1/Turnstile) & 9 Colab Labs",
-      "discipline": "Platform / Edge DevSecOps",
-      "proof": "21 MPA pages · 13 Edge APIs · 9 Colab (+2 WASM) · CycloneDX 1.6 SBOM",
-      "case_url": "https://oktafianbp-portfolio.pages.dev/api/dossier",
-      "lab_url": "labs/",
-      "repo_url": "https://github.com/oktafianbp/oktafianbp.github.io"
     }
   ],
   "standards_matrix": [
@@ -1036,7 +975,7 @@
       "code": "SPEC 04 · SOFTWARE",
       "title": "Enterprise Fullstack, DevSecOps & AI Ops",
       "focus": "Clean-room audited APIs, SHA-256 tamper-evident workflows, Cloudflare Edge functions, Python simulation suites, and CI/CD gates.",
-      "proof": "394 tests (>6,255 assertions) · -85% ETag · 11/11 CI green",
+      "proof": "394 tests (>6,255 assertions) · -85% ETag · 10/10 CI green",
       "tools": [
         "Laravel 11 / PHP 8.3",
         "MySQL 8.0",
@@ -1340,11 +1279,6 @@
           "name": "W3C DTCG OKLCH & WCAG 2.2 AA",
           "count": 2,
           "href": "labs/07-design-system-oklch-apca/"
-        },
-        {
-          "name": "PWA & Service Workers (SWR)",
-          "count": 2,
-          "href": "#dossier"
         }
       ],
       "exposure": [
@@ -1359,9 +1293,9 @@
           "href": "#telemetry"
         },
         {
-          "name": "Google Apps Script / Chrome MV3",
-          "count": 2,
-          "href": "#work"
+          "name": "OpenAPI 3.1 & Edge API Contracts",
+          "count": 1,
+          "href": "api-docs/"
         }
       ]
     },
@@ -1377,7 +1311,7 @@
         },
         {
           "name": "GitHub Actions CI/CD (SHA-Pinned)",
-          "count": 11,
+          "count": 10,
           "href": "#telemetry"
         },
         {
@@ -1434,11 +1368,6 @@
         }
       ],
       "exposure": [
-        {
-          "name": "BAAI/bge-m3 Semantic Matching",
-          "count": 1,
-          "href": "labs/"
-        },
         {
           "name": "MATLAB / Simulink",
           "count": 1,

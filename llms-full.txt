@@ -1,4 +1,4 @@
-# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer & Oktafian Industrial OS (REV 18.2)
+# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer (19.0.0)
 
 > Canonical Web: https://oktafianbp.github.io/
 > Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
@@ -17,10 +17,9 @@
 - Peer-Reviewed Publication: JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297 (600 Wp Solar PV, 87.6% CAPEX cut).
 
 ## Primary MPA Routes (21 HTML Pages + 2 Pyodide WASM Labs)
-- Industrial OS Apps: https://oktafianbp.github.io/scada/ | https://oktafianbp.github.io/plc-studio/ | https://oktafianbp.github.io/twin/ | https://oktafianbp.github.io/design-system/ | https://oktafianbp.github.io/api-docs/
+- Interactive Workspaces: https://oktafianbp.github.io/scada/ | https://oktafianbp.github.io/plc-studio/ | https://oktafianbp.github.io/twin/ | https://oktafianbp.github.io/design-system/ | https://oktafianbp.github.io/api-docs/
 - Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
 - Engineering Simulation Labs (9 Public + 2 WASM): https://oktafianbp.github.io/labs/
-- Apply Studio Offline PWA: https://oktafianbp.github.io/cover-letter-studio/
 - Public Notion Portfolio: https://bit.ly/oktafianbp-portfolio
 - GitHub (Canonical): https://github.com/oktafianbp | GitLab (Mirror): https://gitlab.com/oktafianbp | LinkedIn: https://www.linkedin.com/in/oktafianbp
 
@@ -30,7 +29,7 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): 1a64aa176eb1
+Manifest Digest (SHA-256): 79c39052e6cd
 
 ---
 
@@ -92,9 +91,9 @@ Manifest Digest (SHA-256): 1a64aa176eb1
 - **Lab 06: Siemens S7-1200 IEC 61131-3 Scan Cycle & 10,000-Step Safety Fuzzer**: https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/ | Live WASM: https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/wasm/
   - KPIs: OB1 Scan Cycle: 10 ms Deterministic, Invariant Fuzzer: 10,000 Scans 0 Safety Violations, Library Scope: 10 Modules S7-1200 + TwinCAT 3, Interlock Guard: E-Stop / Pasteur IEC 61131-3
   - Provenance: verified 2026-12-06, seed=61131, samples=5000, sha256=20f9b0e322d894af
-- **Lab 07: W3C DTCG OKLCH/APCA Perceptual Contrast & Rate-Limit Security Lab**: https://oktafianbp.github.io/labs/07-design-system-oklch-apca/
-  - KPIs: DTCG Contrast Audit: 10/12 PASS WCAG 2.2 + APCA, Light / Dark Mode: 17.35:1 Primary Ink, Lockout Defense: HTTP 429 5 tries / 15m, PWA Lighthouse: 100 / 100 Offline Ready
-  - Provenance: verified 2026-12-06, seed=202510, samples=44, sha256=eaf06a0b2638adff
+- **Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) & Web Security Lab**: https://oktafianbp.github.io/labs/07-design-system-oklch-apca/
+  - KPIs: DTCG Contrast Audit: 11/12 PASS WCAG 2.2 + APCA, Light / Dark Mode: 17.35:1 Primary Ink, Lockout Defense: HTTP 429 5 tries / 15m, Web Lighthouse: 100 / 100 Accessible & Fast
+  - Provenance: verified 2026-12-15, seed=202510, samples=44, sha256=06dc6070142acbdf
 - **Lab 08: ESP32 Hydroponic Ultrasonic Interlock & DHT22 Telemetry**: https://oktafianbp.github.io/labs/08-hydroponic-reservoir-telemetry/
   - KPIs: Interlock Threshold: 20.0 cm HC-SR04 Ullage, Scan Period: 2.0 s ESP32 Poll, Temp-Drift Max: 0.47 cm Error, SQLi/XSS Blocked: 100% Prepared SQL
   - Provenance: verified 2026-12-06, seed=42, samples=43200, sha256=484a1e98a740a185
@@ -108,5 +107,5 @@ Manifest Digest (SHA-256): 1a64aa176eb1
 - **L0 / Field Power & Protection** | Core: IEC 60947-4-1 Motor Panels, 20 kV Distribution & PDKB, 300/5 A CT & Schneider PM2230, 3-Wire PT100 & MAX31865, EL817 5 kV Opto-Isolation, Off-Grid LiFePO4 Solar PV | Applied: PUIL 2020 (SNI 0225:2020), K3 Live-Line Safety Audit, Fuji SC-N2 AC-3 Contactors, PWM SCC & XL4015 Buck DC-DC, AutoCAD Electrical | Exposure: ETAP Load-Flow / Protection, LTspice & Proteus, Blender 3D IP Enclosures
 - **L1 / PLC & Embedded Control** | Core: Siemens SIMATIC S7-1200, TIA Portal (LAD / FBD / SCL), IEC 61131-3 Safety Interlocks, ESP32 Dual-Core FreeRTOS, Arduino C/C++ Firmware | Applied: Beckhoff TwinCAT 3 (ST), S7-PLCSIM Validation, NVS Flash Fault Latching, HC-SR04 / TCRT5000 / DHT22, MQ-135 / IR Flame / SSD1306 | Exposure: TwinSAFE & Scope View, ESP8266 Dual-MCU UART, PID Thermal & Level Loops
 - **L2 / Fieldbus, SCADA & IIoT** | Core: Modbus RTU (EIA/TIA-485-A), WebSocket HMI (< 10 ms), ANSI/ISA-101 / IEC 63303 HMI, ANSI/ISA-18.2 Alarm Tiers, SIM7000E 4G LTE / NB-IoT | Applied: MQTT & Sparkplug B Tags, MikroTik VLAN / Routing (UKK), Wireshark Packet Diagnostics, Blynk Cloud & SMS Push, 9600 bps UART Multiplexing | Exposure: IEC 62443-3-2 Segmentation, NIST SP 800-82 Rev. 3, OPC UA Concepts
-- **L3 / Enterprise Fullstack & AppSec** | Core: Laravel 11 / PHP 8.3, MySQL 8.0 (InnoDB / SQL), REST API (OpenAPI 3.1), HTML5 / Modern CSS / Vanilla JS, PHPUnit & Pytest (394+ Tests) | Applied: OWASP Top 10:2025 / ASVS 5.0, SHA-256 Append-Only Audit, RBAC & SoD Write-Locks, ETag Caching & SSE, W3C DTCG OKLCH & WCAG 2.2 AA, PWA & Service Workers (SWR) | Exposure: ISO 37001 Governance Controls, RFC 7807 Problem JSON, Google Apps Script / Chrome MV3
-- **L4 / Edge Cloud, Data & AI Automation** | Core: Python (NumPy / SciPy / Matplotlib), GitHub Actions CI/CD (SHA-Pinned), GitLab CI/CD & Dual-Forge, Google Colab Pro Notebooks, Gaussian Naive Bayes / TinyML | Applied: pandapower & pvlib, emlearn C99 Quantization, Monte Carlo VaR (100k Trials), Cloudflare Pages Functions, Playwright + axe-core QA, Docker & Linux CLI, marimo Pyodide WASM | Exposure: BAAI/bge-m3 Semantic Matching, MATLAB / Simulink, CycloneDX 1.6 SBOM & Gitleaks, Docs-as-Code (Jinja2 / PDF/A)
+- **L3 / Enterprise Fullstack & AppSec** | Core: Laravel 11 / PHP 8.3, MySQL 8.0 (InnoDB / SQL), REST API (OpenAPI 3.1), HTML5 / Modern CSS / Vanilla JS, PHPUnit & Pytest (394+ Tests) | Applied: OWASP Top 10:2025 / ASVS 5.0, SHA-256 Append-Only Audit, RBAC & SoD Write-Locks, ETag Caching & SSE, W3C DTCG OKLCH & WCAG 2.2 AA | Exposure: ISO 37001 Governance Controls, RFC 7807 Problem JSON, OpenAPI 3.1 & Edge API Contracts
+- **L4 / Edge Cloud, Data & AI Automation** | Core: Python (NumPy / SciPy / Matplotlib), GitHub Actions CI/CD (SHA-Pinned), GitLab CI/CD & Dual-Forge, Google Colab Pro Notebooks, Gaussian Naive Bayes / TinyML | Applied: pandapower & pvlib, emlearn C99 Quantization, Monte Carlo VaR (100k Trials), Cloudflare Pages Functions, Playwright + axe-core QA, Docker & Linux CLI, marimo Pyodide WASM | Exposure: MATLAB / Simulink, CycloneDX 1.6 SBOM & Gitleaks, Docs-as-Code (Jinja2 / PDF/A)

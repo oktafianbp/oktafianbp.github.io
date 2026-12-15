@@ -318,12 +318,13 @@ def main() -> int:
             if page.get_attribute("#hero-bus-pause", "aria-pressed") != "true":
                 failures.append("Hero bus Pause button failed.")
 
-            # 9. v9.0 Dual-Mode Visitor Switch (Overview / Recruiter 10s)
-            page.click("[data-visitor-mode='hr']")
-            page.wait_for_timeout(40)
-            if page.evaluate("() => document.getElementById('recruiter-brief-strip').hidden"):
-                failures.append("Recruiter 10s brief strip stayed hidden.")
-            page.click("[data-visitor-mode='overview']")
+            # 9. Neutral Recruiter Evaluation Checklist & Compact Audio Toggle
+            if not page.evaluate("() => document.getElementById('audio-brief-bar')?.hidden === true"):
+                failures.append("#audio-brief-bar should start collapsed behind #audio-expand-btn.")
+            page.click("#audio-expand-btn")
+            if page.evaluate("() => document.getElementById('audio-brief-bar')?.hidden !== false"):
+                failures.append("#audio-expand-btn did not expand #audio-brief-bar.")
+            page.click("#audio-expand-btn")
 
             # 10. Hero Plate Tab Switcher
             page.click("#hero-tab-plate")
@@ -360,11 +361,16 @@ def main() -> int:
             page.fill("#skill-search-input", "")
             page.click("[data-skill-view='table']")
 
-            # 14. Fuse.js fuzzy Ctrl+K palette ("simens" -> S7-1200 + Escape close)
+            # 14. Fuse.js fuzzy Ctrl+K palette ("simens" -> S7-1200 + 0 Apply Studio/Deck leaks + Escape close)
             page.click("#cmd-trigger")
             page.fill("#cmd-input", "simens")
             if "s7-1200" not in (page.text_content("#cmd-list") or "").lower():
                 failures.append("Fuse.js fuzzy 'simens' failed.")
+            for banned_q in ("apply studio", "interview deck", "personalize"):
+                page.fill("#cmd-input", banned_q)
+                cmd_txt = (page.text_content("#cmd-list") or "").lower()
+                if "apply studio" in cmd_txt or "interview screen-share deck" in cmd_txt or "personalize share link" in cmd_txt:
+                    failures.append(f"Public Ctrl+K leaked internal item for {banned_q!r}.")
             page.keyboard.press("Escape")
             if page.evaluate("() => document.getElementById('cmd-dialog').open"):
                 failures.append("Escape failed to close Ctrl+K dialog.")
@@ -379,17 +385,12 @@ def main() -> int:
             if page.evaluate("() => document.getElementById('contact-dialog').open"):
                 failures.append("Contact modal failed to close on Escape.")
 
-            # 16. v9.0 Easter Eggs: 'G' CAD Grid & 'S' SCADA Trace Drawer
-            page.keyboard.press("g")
-            if not page.evaluate("() => document.documentElement.classList.contains('cad-grid-on')"):
-                failures.append("CAD Grid [G] shortcut failed.")
+            # 16. REV 19.0 Public Shortcut Isolation: 'G', 'S', 'P' must be inactive in public mode
             page.keyboard.press("g")
             page.keyboard.press("s")
-            page.fill("#trace-cmd-input", "status")
-            page.keyboard.press("Enter")
-            if "AVAILABLE" not in (page.text_content("#scada-trace-log") or ""):
-                failures.append("SCADA Trace [S] CLI 'status' failed.")
-            page.keyboard.press("Escape")
+            page.keyboard.press("p")
+            if page.evaluate("() => document.documentElement.classList.contains('cad-grid-on') || Boolean(document.getElementById('scada-trace-drawer')) || Boolean(document.getElementById('deck-dialog'))"):
+                failures.append("Public mode must NOT activate G/S/P presenter shortcuts.")
 
             # 17. uPlot canvas + Sparkplug B NDEATH + SBO Escape cancel
             if page.locator("#motor-uplot canvas").count() < 1:
@@ -412,12 +413,20 @@ def main() -> int:
                 failures.append("ADR dialog missing >= 6 items.")
             page.keyboard.press("Escape")
 
-            # 19. Bilingual EN/ID switch
+            # 19. Bilingual EN/ID switch + REV 19.0 ID parity ({kb}, Checklist, IEC comma format)
             page.click("#lang-toggle")
-            page.wait_for_timeout(180)
+            page.wait_for_timeout(200)
             if page.evaluate("() => document.documentElement.lang") != "id":
                 failures.append("EN/ID language switch failed.")
+            studio_sub_id = page.text_content("[data-i18n='studio.sub']") or ""
+            if "{kb}" in studio_sub_id or "515,4 KB" not in studio_sub_id:
+                failures.append(f"ID studio.sub missing dynamic 515,4 KB or leaked {{kb}}: {studio_sub_id[:120]!r}")
+            if "Checklist Rekruter" not in (page.text_content("#scorecard-open-btn") or ""):
+                failures.append(f"ID top.scorecard expected Checklist Rekruter, got: {page.text_content('#scorecard-open-btn')!r}")
+            if "25,64 A" not in (page.text_content("#iec-inom") or ""):
+                failures.append(f"ID #iec-inom expected comma decimal 25,64 A, got: {page.text_content('#iec-inom')!r}")
             page.click("#lang-toggle")
+            page.wait_for_timeout(120)
 
             # 20. ?mode=hr deep-link boot & corrupt snapshot fallback
             ctx2 = browser.new_context(viewport={"width": 1280, "height": 800})
@@ -462,43 +471,58 @@ def main() -> int:
             if broken_idx:
                 failures.append(f"Broken images on index: {broken_idx}")
 
-            # 23b. REV 18.2 Feature & Control Gates on index.html
+            # 23b. REV 19.0 Dual-Mode HRD-First Public & ?admin=1 Gates on index.html
             _settle_network(page, active_reqs, min_wait_ms=300)
             page.goto(base_url + "/index.html", wait_until="networkidle")
-            if not page.evaluate("() => document.getElementById('personalize-popover')?.hidden === true"):
-                failures.append("#personalize-popover must be hidden by default.")
+            for forbidden_id in ("personalize-popover", "deck-dialog", "cad-grid-overlay", "scada-trace-drawer", "tools-popover", "admin-presenter-bar"):
+                if page.evaluate(f"() => Boolean(document.getElementById('{forbidden_id}'))"):
+                    failures.append(f"Public DOM must NOT contain #{forbidden_id}.")
             hero_bus_txt = page.text_content("#hero-bus-state") or ""
             if "K1=CLOSED" not in hero_bus_txt or "%Q0.0=1" in hero_bus_txt:
                 failures.append(f"#hero-bus-state expected K1=CLOSED without %Q0.0=1, got: {hero_bus_txt!r}")
             if not page.locator("#verify-open-btn").is_visible() or not page.locator("#scorecard-open-btn").is_visible():
                 failures.append("#verify-open-btn and #scorecard-open-btn must be directly visible on Top Bar.")
-            page.click("#tools-popover-btn")
+
+            # Neutral Recruiter Evaluation Checklist (0/6 default, live 5-line preview, CV highlight)
+            page.click("#scorecard-open-btn")
+            page.wait_for_timeout(50)
+            if "0 / 6" not in (page.text_content("#scorecard-score-pill") or ""):
+                failures.append(f"Recruiter Checklist must start neutral 0 / 6, got: {page.text_content('#scorecard-score-pill')!r}")
+            page.locator(".sc-check[data-track='power']").first.check()
             page.wait_for_timeout(40)
-            if page.evaluate("() => document.getElementById('tools-popover')?.hidden !== false"):
-                failures.append("#tools-popover did not open on #tools-popover-btn click.")
-            for tid in ("#deck-open-btn", "#grid-toggle-btn", "#trace-toggle-btn", "#tel-sw"):
-                if not page.locator(tid).is_visible():
-                    failures.append(f"Expected {tid} visible inside #tools-popover.")
-            if "obp-workspace-v18-2-0" not in (page.text_content("#tel-sw") or ""):
-                failures.append(f"#tel-sw missing obp-workspace-v18-2-0: {page.text_content('#tel-sw')!r}")
+            if "1 / 6" not in (page.text_content("#scorecard-score-pill") or ""):
+                failures.append("Recruiter Checklist did not update count on check.")
+            if "Track A" not in (page.text_content("#scorecard-rec-cv") or ""):
+                failures.append(f"Recruiter Checklist did not recommend Track A CV: {page.text_content('#scorecard-rec-cv')!r}")
+            if "Oktafian" not in (page.text_content("#scorecard-preview-text") or ""):
+                failures.append("Recruiter Checklist live 5-line preview missing candidate summary.")
+            page.click("#scorecard-reset-btn")
             page.keyboard.press("Escape")
             page.wait_for_timeout(40)
-            if not page.evaluate("() => document.getElementById('tools-popover')?.hidden === true"):
-                failures.append("#tools-popover did not close on Escape.")
 
-            # 06.1 Edge API 10-card grid + #edge-aux-details
+            # CI Table 06.1: 0 NONE status & 0 cover-letter-studio rows
+            tel_txt = page.text_content("#telemetry-tbody") or ""
+            if "NONE" in tel_txt or "cover-letter-studio" in tel_txt:
+                failures.append(f"06.1 CI Table leaked NONE or cover-letter-studio: {tel_txt[:160]!r}")
+
+            # 06.1 Edge API 10-card grid + #edge-aux-details + collapsed AI readiness details
             edge_cards = page.locator("#edge-automation-panel .edge-api-grid:not(.edge-aux-grid) .edge-api-card").count()
             if edge_cards != 10:
                 failures.append(f"06.1 expected 10 main edge cards, found {edge_cards}.")
             if page.locator("#edge-aux-details").count() != 1 or page.locator("#edge-aux-details .edge-api-card").count() != 3:
                 failures.append("06.1 #edge-aux-details must contain 3 additional endpoints.")
+            if page.evaluate("() => document.getElementById('ai-readiness-details')?.open === true"):
+                failures.append("06.1 #ai-readiness-details must be collapsed by default.")
 
-            # 05.1 IEC 60947-4-1 offline calculator
+            # 05.1 IEC 60947-4-1 offline calculator (default 380 V -> 25.64 A, 300/5 A, 50 A)
             init_inom = (page.text_content("#iec-inom") or "").strip()
+            init_ct = (page.text_content("#iec-ct") or "").strip()
+            if "25.64" not in init_inom or "300/5" not in init_ct:
+                failures.append(f"05.1 IEC default 380 V mismatch: inom={init_inom!r}, ct={init_ct!r}")
             page.fill("#iec-kw", "22")
             page.wait_for_timeout(30)
             new_inom = (page.text_content("#iec-inom") or "").strip()
-            if not new_inom or new_inom == init_inom or "41.51" not in new_inom:
+            if not new_inom or new_inom == init_inom or "37.60" not in new_inom:
                 failures.append(f"05.1 #iec60947-calc-box offline calculation failed: {init_inom} -> {new_inom}")
             page.fill("#iec-kw", "15")
 
@@ -537,19 +561,44 @@ def main() -> int:
             page.wait_for_timeout(900)
             page.wait_for_load_state("networkidle")
 
-            # ?admin=1 reveals #personalize-popover; ?company=Siemens&role=power&mode=hr reveals #company-brief-banner
+            # Dual-Mode Gate: ?admin=1 dynamically loads admin_presenter.js with 0 console errors;
+            # ?company=Siemens&role=power&mode=hr shows #company-brief-banner cleanly without edit form.
             ctx_adm = browser.new_context(viewport={"width": 1280, "height": 800})
             p_adm = ctx_adm.new_page()
-            p_adm.goto(base_url + "/index.html?admin=1", wait_until="domcontentloaded")
-            p_adm.wait_for_timeout(120)
-            if p_adm.evaluate("() => document.getElementById('personalize-popover')?.hidden !== false"):
-                failures.append("?admin=1 did not reveal #personalize-popover.")
+            adm_errs = []
+            p_adm.on("pageerror", lambda err: adm_errs.append(str(err)))
+            p_adm.on("console", lambda msg: adm_errs.append(msg.text) if msg.type == "error" else None)
+            p_adm.goto(base_url + "/index.html?admin=1", wait_until="networkidle")
+            p_adm.wait_for_timeout(180)
+            if not p_adm.locator("#admin-presenter-bar").is_visible():
+                failures.append("?admin=1 did not load #admin-presenter-bar.")
+            p_adm.click("#deck-open-btn")
+            if not p_adm.evaluate("() => document.getElementById('deck-dialog')?.open"):
+                failures.append("?admin=1 #deck-dialog failed to open.")
+            p_adm.keyboard.press("Escape")
+            p_adm.click("#admin-link-btn")
+            if not p_adm.evaluate("() => document.getElementById('personalize-popover')?.open"):
+                failures.append("?admin=1 #personalize-popover failed to open.")
+            p_adm.keyboard.press("Escape")
+            p_adm.keyboard.press("g")
+            if not p_adm.evaluate("() => document.documentElement.classList.contains('cad-grid-on')"):
+                failures.append("?admin=1 CAD Grid [G] shortcut failed.")
+            p_adm.keyboard.press("g")
+            p_adm.keyboard.press("s")
+            if p_adm.evaluate("() => document.getElementById('scada-trace-drawer')?.hidden !== false"):
+                failures.append("?admin=1 Session Trace [S] shortcut failed.")
+            p_adm.keyboard.press("s")
+            if adm_errs:
+                failures.append(f"?admin=1 console/page errors: {adm_errs}")
+
             p_adm.goto(base_url + "/index.html?company=Siemens&role=power&mode=hr", wait_until="domcontentloaded")
-            p_adm.wait_for_timeout(120)
+            p_adm.wait_for_timeout(150)
             if p_adm.evaluate("() => document.getElementById('company-brief-banner')?.hidden !== false"):
                 failures.append("?company=Siemens&role=power&mode=hr did not reveal #company-brief-banner.")
             if "Siemens" not in (p_adm.text_content("#company-brief-title") or ""):
                 failures.append("#company-brief-title missing Siemens company context.")
+            if p_adm.evaluate("() => Boolean(document.getElementById('personalize-popover'))"):
+                failures.append("?company=... URL without ?admin=1 must NOT inject #personalize-popover.")
             ctx_adm.close()
 
             # 24. Case Study subpage (/projects/motor-scada/) + Panzoom + axe + mobile
