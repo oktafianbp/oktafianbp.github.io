@@ -325,6 +325,13 @@ def main() -> int:
     if total_table_scrolls < 4:
         errors.append(f"Expected >= 4 accessible .table-scroll wrappers, found {total_table_scrolls}.")
 
+    f404 = ROOT / "404.html"
+    if f404.is_file():
+        h404 = f404.read_text(encoding="utf-8")
+        for leak in ("cover-letter-studio", "Apply Studio", "REV 18", "REV 19", "OKTAFIAN OS", "VITORA"):
+            if leak in h404:
+                errors.append(f"[404.html] Public internal/debug leak detected: {leak!r}")
+
     for page_path in html_pages:
         rel_page = str(page_path.relative_to(ROOT)).replace("\\", "/")
         prose = re.sub(r"<script\b[^>]*>.*?</script>", "", page_path.read_text(encoding="utf-8"), flags=re.S | re.I)

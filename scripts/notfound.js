@@ -16,8 +16,8 @@
     { rx: /(cost|laravel|sha256|rbac|governance|audit)/, title: "Enterprise Cost Governance Study", href: "/projects/enterprise-cost-governance/" },
     { rx: /(lab|colab|wasm|sim|notebook|thesis|fire|hydro|park)/, title: "9 Engineering Colab & WASM Labs", href: "/labs/" },
     { rx: /(cv|resume|pdf|hire|contact|vcard|ics)/, title: "Download 2p ATS CVs & Contact", href: "/#dossier" },
-    { rx: /(ask|bot|qa|question)/, title: "Ask Verified Dossier Agent [?]", href: "/?open=ask" },
-    { rx: /(deck|slide|interview|scorecard)/, title: "Executive Screen-Share Deck [P]", href: "/?open=deck" }
+    { rx: /(ask|bot|qa|question)/, title: "Ask Project Details & Availability", href: "/?open=ask" },
+    { rx: /(scorecard|checklist|recruiter)/, title: "Recruiter Checklist & Summary", href: "/#dossier" }
   ];
   var match = routes.find(function (r) { return r.rx.test(path); });
   if (!match) return;
