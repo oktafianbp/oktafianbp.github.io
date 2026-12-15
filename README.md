@@ -1,8 +1,8 @@
-# Oktafian Bayu Prakosa, S.T. - Oktafian Industrial OS & Dossier (v13.0)
+# Oktafian Bayu Prakosa, S.T. - Interactive Engineering Portfolio & Digital Twins
 
 [![Verified Engineering Card](https://oktafianbp-portfolio.pages.dev/api/card.svg?track=master)](https://oktafianbp.github.io/)
 
-Live dual-origin Multi-App Engineering Platform hosted at **[https://oktafianbp.github.io/](https://oktafianbp.github.io/)** and mirrored globally on Cloudflare Pages at **[https://oktafianbp-portfolio.pages.dev/](https://oktafianbp-portfolio.pages.dev/)**, shipping **5 dedicated standalone engineering web applications**, **13 Live Cloudflare Edge APIs** (including a stateless **Remote MCP Server** at `POST /api/mcp`), **45-chunk grounded Q&A**, **9 Colab Pro + 2 Pyodide WASM labs** (4 upgraded with interactive browser calculation workbenches), **12 MADR v4 Architecture Decision Records** across 4 flagship repos, and full **20-page MPA** coverage with `WCAG 2.2 AA / APCA` contrast and `0`-CVE `CycloneDX 1.6` governance.
+Live dual-origin Engineering Portfolio hosted at **[https://oktafianbp.github.io/](https://oktafianbp.github.io/)** and mirrored on Cloudflare Pages at **[https://oktafianbp-portfolio.pages.dev/](https://oktafianbp-portfolio.pages.dev/)** (`X-Robots-Tag: noindex, nofollow`), featuring **5 standalone engineering web applications**, **13 Live Cloudflare Edge APIs** (including a stateless **Remote MCP Server** at `POST /api/mcp`), **9 Colab Pro + 2 Pyodide WASM labs**, **12 MADR v4 Architecture Decision Records**, and full **21-page MPA** coverage with `WCAG 2.2 AA / APCA` contrast and `0`-CVE `CycloneDX 1.6` governance.
 
 ## 5 Standalone Full-Screen Engineering Web Apps
 
@@ -16,7 +16,7 @@ Live dual-origin Multi-App Engineering Platform hosted at **[https://oktafianbp.
 
 - **Cloudflare Global Edge Mirror & MCP Endpoint:** [https://oktafianbp-portfolio.pages.dev/](https://oktafianbp-portfolio.pages.dev/) · `https://oktafianbp-portfolio.pages.dev/api/mcp`
 - **Live OpenAPI 3.1 Spec & A2A Agent Card:** [OpenAPI 3.1](https://oktafianbp-portfolio.pages.dev/api/openapi.json) · [Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json)
-- **Apply Studio Offline PWA (with Live ATS Keyword Diff):** [https://oktafianbp.github.io/cover-letter-studio/](https://oktafianbp.github.io/cover-letter-studio/)
+- **9 Engineering Colab & WASM Labs:** [https://oktafianbp.github.io/labs/](https://oktafianbp.github.io/labs/)
 - **GitHub Canonical Profile:** [https://github.com/oktafianbp](https://github.com/oktafianbp) · **GitLab Mirror:** [https://gitlab.com/oktafianbp](https://gitlab.com/oktafianbp)
 - **Notion Engineering Wiki (Relational DBs):** [https://bit.ly/oktafianbp-portfolio](https://bit.ly/oktafianbp-portfolio)
 - **LinkedIn:** [https://www.linkedin.com/in/oktafianbp](https://www.linkedin.com/in/oktafianbp)
