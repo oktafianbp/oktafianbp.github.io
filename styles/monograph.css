@@ -2378,10 +2378,15 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
   color: #ffffff;
 }
 
-/* 1-Min HR Brief reading mode trims heavy interactive lab/simulator bands cleanly */
+/* 1-Min HR Brief reading mode trims heavy interactive 3D/lab/simulator bands cleanly while keeping #about & #skills-matrix */
 [data-view-mode="hr"] #simulators,
 [data-view-mode="hr"] #fundamentals,
-[data-view-mode="hr"] #purdue-section {
+[data-view-mode="hr"] #purdue-section,
+[data-view-mode="hr"] #labs-showcase,
+[data-view-mode="hr"] #telemetry,
+[data-view-mode="hr"] #all-projects,
+[data-view-mode="hr"] #industrial-os-apps,
+[data-view-mode="hr"] #studio-3d-showcase {
   display: none !important;
 }
 

@@ -177,6 +177,17 @@
     if (track === "power") applyFilter("power");
     else if (track === "systems" || track === "software") applyFilter("software");
     else applyFilter("all");
+    var normTrack = (track === "systems" || track === "software") ? "systems" : (track === "power" ? "power" : "");
+    if (normTrack) {
+      Array.prototype.slice.call(document.querySelectorAll("[data-track-btn], [data-track-toggle], [data-cv-track]")).forEach(function (btn) {
+        var bVal = (btn.getAttribute("data-track-btn") || btn.getAttribute("data-track-toggle") || btn.getAttribute("data-cv-track") || "").toLowerCase();
+        var isMatch = (normTrack === "systems" && (bVal === "systems" || bVal === "software" || bVal === "b")) ||
+          (normTrack === "power" && (bVal === "power" || bVal === "a"));
+        btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        btn.classList.toggle("is-active", isMatch);
+        btn.classList.toggle("active", isMatch);
+      });
+    }
     if (announceChange) announce("Filtered flagship works for " + track + " track.");
   }
   try {

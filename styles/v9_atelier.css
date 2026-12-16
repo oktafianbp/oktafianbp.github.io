@@ -3340,15 +3340,15 @@ dialog[open] {
   }
 }
 
-/* v12.0 Recruiter 10s Executive Fast-Track Compression (>60% vertical height reduction) */
+/* v12.0+ Recruiter 1-Min Executive Fast-Track: keep #about (GPA/IABEE/TOEFL) & #skills-matrix, hide heavy 3D/labs */
 html[data-visitor-mode="hr"] #purdue-section,
 html[data-visitor-mode="hr"] #fundamentals,
-html[data-visitor-mode="hr"] #skills-matrix,
 html[data-visitor-mode="hr"] #simulators,
 html[data-visitor-mode="hr"] #labs-showcase,
 html[data-visitor-mode="hr"] #telemetry,
-html[data-visitor-mode="hr"] #about,
-html[data-visitor-mode="hr"] #all-projects {
+html[data-visitor-mode="hr"] #all-projects,
+html[data-visitor-mode="hr"] #industrial-os-apps,
+html[data-visitor-mode="hr"] #studio-3d-showcase {
   display: none !important;
 }
 
