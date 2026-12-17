@@ -196,19 +196,30 @@ export async function onRequestPost(context) {
         .bind(inquiryId, nowIso, name, email, track, message)
         .run();
     }
-    // Optional non-blocking Cloudflare Email Sending notification (gracefully skipped if binding is not enabled)
-    if (context.env && context.env.EMAIL && typeof context.env.EMAIL.send === "function") {
-      try {
-        await context.env.EMAIL.send({
-          from: "noreply@minutes.my.id",
-          to: "ooktafian77@gmail.com",
-          replyTo: email,
-          subject: `[Portfolio Inquiry - ${track}] ${name}`,
-          text: `Inquiry ID: ${inquiryId}\nTime: ${nowIso}\nFrom: ${name} <${email}>\nTrack: ${track}\n\n${message}`,
-        });
-      } catch (_mailErr) {
-        // Non-blocking: D1 row is already committed durably.
-      }
+    // Opsi A: Optional non-blocking real-time Gmail notification via Apps Script Bridge
+    // Runs strictly after Turnstile verification + D1 commit, guarded by CONTACT_WEBHOOK_SECRET, 100% fail-open.
+    const webhookUrl = context.env && String(context.env.CONTACT_WEBHOOK_URL || "").trim();
+    const webhookSecret = context.env && String(context.env.CONTACT_WEBHOOK_SECRET || "").trim();
+    if (webhookUrl && webhookSecret && typeof context.waitUntil === "function") {
+      context.waitUntil(
+        fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          signal: AbortSignal.timeout(5000),
+          body: JSON.stringify({
+            action: "contact_webhook",
+            secret: webhookSecret,
+            inquiry_id: inquiryId,
+            received_at: nowIso,
+            name,
+            email,
+            track,
+            message,
+          }),
+        }).catch(() => {
+          // Fail-open: D1 row is already durably committed.
+        })
+      );
     }
     const remaining = Math.max(0, RATE_LIMIT_MAX_REQUESTS - recentCount - 1);
     return new Response(JSON.stringify({ ok: true, stored: "d1", inquiry_id: inquiryId }), {

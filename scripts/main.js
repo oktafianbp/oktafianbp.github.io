@@ -174,25 +174,56 @@
     resetFilterBtn.addEventListener("click", function () { applyFilter("all"); });
   }
   function applyTrackLens(track, announceChange) {
-    if (track === "power") applyFilter("power");
-    else if (track === "systems" || track === "software") applyFilter("software");
+    var tLow = String(track || "").toLowerCase();
+    if (tLow === "power" || tLow === "datacenter") applyFilter("power");
+    else if (tLow === "systems" || tLow === "software") applyFilter("software");
     else applyFilter("all");
-    var normTrack = (track === "systems" || track === "software") ? "systems" : (track === "power" ? "power" : "");
+    var normTrack = (tLow === "systems" || tLow === "software") ? "systems" : ((tLow === "power" || tLow === "datacenter") ? tLow : "");
     if (normTrack) {
       Array.prototype.slice.call(document.querySelectorAll("[data-track-btn], [data-track-toggle], [data-cv-track]")).forEach(function (btn) {
         var bVal = (btn.getAttribute("data-track-btn") || btn.getAttribute("data-track-toggle") || btn.getAttribute("data-cv-track") || "").toLowerCase();
         var isMatch = (normTrack === "systems" && (bVal === "systems" || bVal === "software" || bVal === "b")) ||
-          (normTrack === "power" && (bVal === "power" || bVal === "a"));
+          ((normTrack === "power" || normTrack === "datacenter") && (bVal === "power" || bVal === "a" || bVal === "datacenter"));
         btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
         btn.classList.toggle("is-active", isMatch);
         btn.classList.toggle("active", isMatch);
       });
+      // Adapt primary Hero CV CTA & dossier card highlight to exact role track
+      var heroCta = document.querySelector(".hero-ctas .btn-primary");
+      var cvA = byId("cv-link-track-a");
+      var cvB = byId("cv-link-track-b");
+      var cvM = byId("cv-link-master");
+      if (cvM) cvM.classList.remove("cv-card-primary");
+      if (cvA) cvA.classList.toggle("cv-card-primary", normTrack === "power" || normTrack === "datacenter");
+      if (cvB) cvB.classList.toggle("cv-card-primary", normTrack === "systems");
+      if (heroCta) {
+        if (normTrack === "systems" && cvB) {
+          heroCta.setAttribute("href", "#cv-link-track-b");
+          heroCta.textContent = "Download Track B CV (PDF)";
+        } else if ((normTrack === "power" || normTrack === "datacenter") && cvA) {
+          heroCta.setAttribute("href", "#cv-link-track-a");
+          heroCta.textContent = "Download Track A CV (PDF)";
+        }
+      }
+      // Prioritize 20 kV reliability & 15 kW motor protection first for datacenter track
+      if (normTrack === "datacenter") {
+        var listWrap = document.querySelector("#work .flagship-list");
+        if (listWrap) {
+          var rows = Array.prototype.slice.call(listWrap.querySelectorAll(".flagship-row"));
+          rows.sort(function (a, b) {
+            var pa = /20 kV|Motor Protection/i.test(a.textContent || "") ? 0 : 1;
+            var pb = /20 kV|Motor Protection/i.test(b.textContent || "") ? 0 : 1;
+            return pa - pb;
+          });
+          rows.forEach(function (r) { listWrap.appendChild(r); });
+        }
+      }
     }
     if (announceChange) announce("Filtered flagship works for " + track + " track.");
   }
   try {
     var qsTrack = (new URLSearchParams(window.location.search).get("track") || "").toLowerCase();
-    if (qsTrack === "power") applyTrackLens("power", false);
+    if (qsTrack === "power" || qsTrack === "datacenter") applyTrackLens(qsTrack, false);
     else if (qsTrack === "systems" || qsTrack === "software") applyTrackLens("systems", false);
   } catch (_e) {}
 
