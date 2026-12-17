@@ -197,7 +197,7 @@ def main() -> int:
 
     html_pages = sorted(
         p for p in ROOT.rglob("*.html")
-        if p.name != "404.html" and "vendor" not in p.parts and "wasm" not in p.parts
+        if p.name != "404.html" and not p.name.startswith("google") and "vendor" not in p.parts and "wasm" not in p.parts
     )
     if len(html_pages) < 20:
         errors.append(f"Expected >= 20 MPA HTML pages, found {len(html_pages)}.")
