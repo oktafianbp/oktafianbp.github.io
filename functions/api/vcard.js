@@ -15,7 +15,7 @@ export async function onRequestGet() {
     "URL:https://oktafianbp.github.io/",
     "URL:https://www.linkedin.com/in/oktafianbp/",
     "URL:https://github.com/oktafianbp",
-    "NOTE:IABEE Washington Accord B.Eng. | ETS TOEFL ITP 590 (Listening C1) | PT PLN 20 kV PDKB & PT INKA EDC 15 kW SCADA & 394-test Laravel governance.",
+    "NOTE:IABEE Washington Accord B.Eng. | ETS TOEFL ITP 590 (Listening C1) | PT PLN 20 kV PDKB & PT INKA (Persero) 15 kW SCADA & 394-test Laravel governance.",
     "REV:2026-12-07T06:00:00Z",
     "END:VCARD",
     "",

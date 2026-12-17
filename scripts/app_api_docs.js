@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa REV 18.2 - /api-docs/ OpenAPI 3.1 & Remote MCP Server Live Playground */
+/* Oktafian Bayu Prakosa API v2.0 - /api-docs/ OpenAPI 3.1 & Remote MCP Server Live Playground */
 (function () {
   "use strict";
 

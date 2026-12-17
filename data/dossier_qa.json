@@ -1,6 +1,6 @@
 {
   "version": "13.0.0",
-  "policy": "Zero hallucination, zero private PII, zero per-course letter grades. Every fact traces verbatim to CV, LinkedIn, PT INKA EDC, PT PLN UP3 Surakarta, UII Thesis, MADR ADRs, and JUPAMU DOI.",
+  "policy": "Zero hallucination, zero private PII, zero per-course letter grades. Every fact traces verbatim to CV, LinkedIn, PT INKA (Persero), PT PLN (Persero), UII Thesis, MADR ADRs, and JUPAMU DOI.",
   "intents": [
     {
       "id": "ct_300_5a_inrush",
@@ -117,8 +117,8 @@
       ],
       "q_en": "What were the verified PT PLN 20 kV PDKB & PEPARNAS XVII results?",
       "q_id": "Apa hasil terukur magang PT PLN 20 kV PDKB dan siaga PEPARNAS XVII?",
-      "a_en": "At PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Oct-Nov 2024), Oktafian assisted K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. In a management-approved report covering 347 PDKB live-line jobs across 895,550 to 908,834 customers, PDKB cut SAIDI >55% and SAIFI 68%, preserving 18,143.197 kWh and Rp 20,566,420.53 (isolating incomplete baseline rows honestly).",
-      "a_id": "Di PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Analisis laporan resmi atas 347 pekerjaan PDKB (908.834 pelanggan) membuktikan penurunan SAIDI >55% dan SAIFI 68%, menyelamatkan 18.143,197 kWh senilai Rp 20.566.420,53.",
+      "a_en": "At PT PLN (Persero) (Oct-Nov 2024), Oktafian assisted K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. In a management-approved report covering 347 PDKB live-line jobs across 895,550 to regional 20 kV distribution network, PDKB cut SAIDI >55% and SAIFI 68%, preserving 18,143.197 kWh (isolating incomplete baseline rows honestly).",
+      "a_id": "Di PT PLN (Persero) (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Analisis laporan resmi atas 347 pekerjaan PDKB (jaringan distribusi 20 kV regional) membuktikan penurunan SAIDI >55% dan SAIFI 68%, menyelamatkan 18.143,197 kWh senilai energi utilitas terselamatkan.",
       "citations": [
         {
           "label": "20 kV & Solar Case Study",
@@ -248,8 +248,8 @@
       ],
       "q_en": "What software engineering & security depth is proved in the Laravel platform?",
       "q_id": "Bagaimana pembuktian rekayasa perangkat lunak Laravel, keamanan, & 394 tes?",
-      "a_en": "At PT INKA EDC, Oktafian co-architected a 6-division rolling stock cost-estimation and tiered executive approval platform (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) supporting 2,000-unit BOMs, monotonic Incoterms 2020 stages, ISO 37001 Segregation of Duties (22 personas), fixed-precision integer arithmetic, HTTP 409 OCC, HTTP 422 upstream locks, append-only SHA-256 hash chains verified in O(1) memory, -85% HTTP 304 ETag payload savings, and 394 automated tests (>6,255 assertions). Public demos strictly use clean-room [DUMMY EXAMPLE] integers to respect NDA.",
-      "a_id": "Di PT INKA EDC, Oktafian turut merancang platform estimasi biaya manufaktur 6 divisi (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) dengan ISO 37001 Segregation of Duties (22 persona), aritmetika presisi tetap (tanpa drift float), kunci konkurensi HTTP 409/422, rantai audit SHA-256 O(1), penghematan payload -85% HTTP 304 ETag, dan 394 tes otomatis (>6.255 asersi). Demo publik memakai angka [DUMMY EXAMPLE] demi mematuhi NDA.",
+      "a_en": "At PT INKA (Persero), Oktafian co-architected a multi-division enterprise manufacturing cost-estimation and tiered executive approval platform (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) supporting 2,000-unit BOMs, monotonic Incoterms 2020 stages, role-based Segregation of Duties (RBAC), fixed-precision integer arithmetic, HTTP 409 OCC, HTTP 422 upstream locks, append-only SHA-256 hash chains verified in O(1) memory, -85% HTTP 304 ETag payload savings, and 394 automated tests (>6,255 assertions). Public demos strictly use clean-room [ANONYMIZED SAMPLE] integers to respect NDA.",
+      "a_id": "Di PT INKA (Persero), Oktafian turut merancang platform estimasi biaya manufaktur multi-divisi (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) dengan role-based Segregation of Duties (RBAC) (peran berjenjang), aritmetika presisi tetap (tanpa drift float), kunci konkurensi HTTP 409/422, rantai audit SHA-256 O(1), penghematan payload -85% HTTP 304 ETag, dan 394 tes otomatis (>6.255 asersi). Demo publik memakai angka [ANONYMIZED SAMPLE] demi mematuhi NDA.",
       "citations": [
         {
           "label": "Cost Governance Case Study",
@@ -513,8 +513,8 @@
       ],
       "q_en": "Why is Oktafian suited for Big 4 Technology Risk, OT Security, or ESG?",
       "q_id": "Mengapa cocok untuk Big 4 Technology Risk, OT Security, atau ESG?",
-      "a_en": "He pairs hands-on Purdue L0-L2 OT safety (20 kV PT PLN live switchgear, 5 kV EL817 opto-isolation, hardwired NC PLC interlocks) with enterprise controls: ISO 37001 Segregation of Duties across 22 personas, OWASP Top 10:2025, append-only SHA-256 tamper detection verified by 394 tests, CycloneDX 1.6 SBOM governance, plus quantified Scope-2 reliability (18,143.2 kWh) and 87.6% off-grid Solar PV ESG economics.",
-      "a_id": "Ia memadukan penguasaan OT lapangan Purdue L0-L2 (20 kV PLN, opto-isolasi 5 kV, interlock PLC NC) dengan tata kelola TI: ISO 37001 Segregation of Duties 22 persona, OWASP Top 10:2025, audit SHA-256 anti-ubah (394 tes), CycloneDX 1.6 SBOM, serta kuantifikasi ESG kelistrikan 18.143,2 kWh dan efisiensi PLTS 87,6%.",
+      "a_en": "He pairs hands-on Purdue L0-L2 OT safety (20 kV PT PLN live switchgear, 5 kV EL817 opto-isolation, hardwired NC PLC interlocks) with enterprise controls: role-based Segregation of Duties (RBAC) across multi-tier roles, OWASP Top 10:2025, append-only SHA-256 tamper detection verified by 394 tests, CycloneDX 1.6 SBOM governance, plus quantified Scope-2 reliability (18,143.2 kWh) and 87.6% off-grid Solar PV ESG economics.",
+      "a_id": "Ia memadukan penguasaan OT lapangan Purdue L0-L2 (20 kV PLN, opto-isolasi 5 kV, interlock PLC NC) dengan tata kelola TI: role-based Segregation of Duties (RBAC) peran berjenjang, OWASP Top 10:2025, audit SHA-256 anti-ubah (394 tes), CycloneDX 1.6 SBOM, serta kuantifikasi ESG kelistrikan 18.143,2 kWh dan efisiensi PLTS 87,6%.",
       "citations": [
         {
           "label": "Cost Governance Study",
@@ -548,7 +548,7 @@
       ],
       "q_en": "How does his experience map to Data Center Electrical / BMS Controls?",
       "q_id": "Sejauh mana kecocokan untuk Data Center Electrical & BMS/Controls?",
-      "a_en": "Direct transfer across 4 pillars: (1) 20 kV utility switchgear & zero-outage PEPARNAS XVII standby discipline (0 K3 incidents); (2) 380 VAC 3-phase motor protection + Schneider PM2230 Modbus RS-485 metering & 300/5 A Class 0.5 CT sizing; (3) PT100 thermal telemetry & Sparkplug B stale-quality NDEATH fault detection so silent zeros never mask failures; (4) ETS TOEFL ITP 590 (Listening 63/68 C1) for global operations.",
+      "a_en": "Direct transfer across 4 pillars: (1) 20 kV utility switchgear & zero-outage PEPARNAS XVII standby discipline (0 HSE/K3 incidents); (2) 380 VAC 3-phase motor protection + Schneider PM2230 Modbus RS-485 metering & 300/5 A Class 0.5 CT sizing; (3) PT100 thermal telemetry & Sparkplug B stale-quality NDEATH fault detection so silent zeros never mask failures; (4) ETS TOEFL ITP 590 (Listening 63/68 C1) for global operations.",
       "a_id": "Keahlian langsung relevan di 4 pilar: (1) switchgear 20 kV & siaga nol-padam PEPARNAS XVII (0 insiden K3); (2) panel proteksi motor 380 VAC + Schneider PM2230 Modbus RS-485 & CT 300/5 A; (3) telemetri suhu PT100 + deteksi kualitas basi Sparkplug B NDEATH; (4) TOEFL ITP 590 (Listening C1) siap shift operasional global.",
       "citations": [
         {
@@ -564,42 +564,6 @@
         "sparkplug_b_ndeath",
         "sbo_select_before_operate",
         "pln_pdkb_results"
-      ]
-    },
-    {
-      "id": "automation_edge_ecosystem",
-      "keywords": [
-        "edge",
-        "cloudflare",
-        "d1",
-        "turnstile",
-        "pwa",
-        "extension",
-        "chrome",
-        "colab",
-        "wasm",
-        "api",
-        "ics",
-        "vcard"
-      ],
-      "q_en": "What full-stack automations power this portfolio & Career OS?",
-      "q_id": "Apa saja fitur otomasi modern yang berjalan di portofolio dan Career OS ini?",
-      "a_en": "Oktafian Industrial OS v13.0 runs dual-origin on GitHub Pages + Cloudflare Pages with 13 live Edge APIs (including a Remote MCP Server at /api/mcp, IEC 60947 solver /api/calc-motor, 45-chunk RAG /api/ask, /api/jd-match, /api/card.svg, /api/openapi.json, /api/vcard, /api/interview-ics, and /api/contact), 5 dedicated standalone web apps (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/), 9 Colab notebooks (+2 WASM labs), Apply Studio PWA, and Chrome MV3 HITL Co-Pilot.",
-      "a_id": "Oktafian Industrial OS v13.0 berjalan dual-origin di GitHub Pages + Cloudflare Pages dengan 13 Edge API aktif (termasuk Remote MCP Server /api/mcp, kalkulator IEC /api/calc-motor, RAG /api/ask 45 chunk, OpenAPI 3.1, SVG proof card, dan contact inbox), 5 aplikasi web penuh (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/), 9 lab Colab (+2 WASM), dan Apply Studio PWA.",
-      "citations": [
-        {
-          "label": "Interactive API Playground",
-          "href": "api-docs/"
-        },
-        {
-          "label": "Cloudflare Edge Panel",
-          "href": "index.html#edge-automation-panel"
-        }
-      ],
-      "followups": [
-        "remote_mcp_server",
-        "industrial_os_apps",
-        "career_os_sniper_workflow"
       ]
     },
     {
@@ -708,7 +672,6 @@
         }
       ],
       "followups": [
-        "automation_edge_ecosystem",
         "ai_fundamentals_discipline",
         "industrial_os_apps"
       ]
@@ -753,13 +716,13 @@
         "append only",
         "immutable",
         "segregation of duties",
-        "22 personas",
+        "multi-tier roles",
         "tamper"
       ],
-      "q_en": "ADR-0002: Why build an append-only SHA-256 chain alongside ISO 37001 SoD?",
+      "q_en": "ADR-0002: Why build an append-only SHA-256 chain alongside RBAC Segregation of Duties?",
       "q_id": "ADR-0002: Mengapa membangun rantai SHA-256 append-only selain RBAC?",
-      "a_en": "Mutable database timestamps like updated_at cannot prove that an approved quotation was never modified directly in SQL after sign-off. ADR-0002 chains every approval step with SHA-256(prev_hash || canonical_payload || actor_role || utc_ts), enforces 22-persona Segregation of Duties across 6 divisions plus HTTP 422 write-locks on UNDER_REVIEW/APPROVED records, and verifies O(1)-memory chain integrity in automated tests.",
-      "a_id": "Kolom timestamp biasa (updated_at) tidak mampu membuktikan suatu persetujuan biaya tidak pernah diubah langsung di database. ADR-0002 merangkai setiap transisi status dengan SHA-256(prev_hash || payload || peran || waktu), menerapkan Segregation of Duties 22 persona + kunci HTTP 422, serta memverifikasi rantai dalam memori O(1).",
+      "a_en": "Mutable database timestamps like updated_at cannot prove that an approved quotation was never modified directly in SQL after sign-off. ADR-0002 chains every approval step with SHA-256(prev_hash || canonical_payload || actor_role || utc_ts), enforces 22-persona Segregation of Duties across multi-divisions plus HTTP 422 write-locks on UNDER_REVIEW/APPROVED records, and verifies O(1)-memory chain integrity in automated tests.",
+      "a_id": "Kolom timestamp biasa (updated_at) tidak mampu membuktikan suatu persetujuan biaya tidak pernah diubah langsung di database. ADR-0002 merangkai setiap transisi status dengan SHA-256(prev_hash || payload || peran || waktu), menerapkan Segregation of Duties peran berjenjang + kunci HTTP 422, serta memverifikasi rantai dalam memori O(1).",
       "citations": [
         {
           "label": "Cost Governance Case Study",
@@ -917,7 +880,7 @@
       "q_en": "Why prioritize indexed MySQL 8.0, lockForUpdate(), and prepared queries over heavy abstractions?",
       "q_id": "Mengapa memprioritaskan query SQL terindeks, lockForUpdate(), & prepared statements?",
       "a_en": "In 2,000-line BOM cost rollups and multi-approver concurrent requests, naive ORM lazy loading (N+1) and floating-point drift distort totals and allow double-approvals. Using foreign-key composite indexes, pessimistic MySQL InnoDB row locks (lockForUpdate() preventing 63/64 race conflicts via HTTP 409), fixed-point integer arithmetic, and parameterized queries protects both latency and ACID integrity.",
-      "a_id": "Pada BOM 2.000 baris dan persetujuan konkuren 6 divisi, ORM N+1 query memperlambat respon sementara float membuat selisih pembulatan. Pemakaian indeks FK, row-locking InnoDB lockForUpdate() (menahan 63/64 race request dengan HTTP 409), aritmetika integer presisi tetap, dan prepared statement menjaga performa serta integritas ACID.",
+      "a_id": "Pada BOM 2.000 baris dan persetujuan konkuren multi-divisi, ORM N+1 query memperlambat respon sementara float membuat selisih pembulatan. Pemakaian indeks FK, row-locking InnoDB lockForUpdate() (menahan 63/64 race request dengan HTTP 409), aritmetika integer presisi tetap, dan prepared statement menjaga performa serta integritas ACID.",
       "citations": [
         {
           "label": "Cost Governance Case Study",
@@ -964,8 +927,7 @@
       ],
       "followups": [
         "industrial_os_apps",
-        "tradeoff_uplot_svg_vs_webgl",
-        "automation_edge_ecosystem"
+        "tradeoff_uplot_svg_vs_webgl"
       ]
     },
     {
@@ -1051,7 +1013,7 @@
       "q_en": "How does PT100 / MAX31865 filtering separate real stator heat from EMI spikes?",
       "q_id": "Bagaimana filter PT100 / MAX31865 membedakan panas stator nyata dari lonjakan EMI?",
       "a_en": "Contactor switching radiates broadband EMI that can cause single-sample RTD glitches. Paired with shielded 3-wire PT100 compensation on the MAX31865 SPI converter and clean low/high-voltage duct separation, a 2nd-order Butterworth IIR filter attenuates transient spikes so genuine stator/bearing overheating (>= 100 °C) triggers alarms without phantom trips.",
-      "a_id": "Proses switching kontaktor menimbulkan EMI sesaat pada kabel sensor. Melalui kompensasi RTD 3-kawat MAX31865 via SPI, pemisahan kanal kabel daya vs sinyal, dan filter IIR Butterworth orde-2, lonjakan sesaat diredam sehingga hanya pemanasan nyata (>= 100 °C) yang memicu proteksi.",
+      "a_id": "Proses switching kontaktor menimbulkan EMI sesaat pada kabel sensor. Melalui kompensasi RTD 3 kawat MAX31865 via SPI, pemisahan kanal kabel daya vs sinyal, dan filter IIR Butterworth orde-2, lonjakan sesaat diredam sehingga hanya pemanasan nyata (>= 100 °C) yang memicu proteksi.",
       "citations": [
         {
           "label": "Motor SCADA Case Study",
@@ -1201,8 +1163,8 @@
       ],
       "q_en": "STAR Story: Keeping 20 kV Distribution Reliable Under High-Stakes Event Standby",
       "q_id": "Cerita STAR: Siaga Andal Jaringan 20 kV PT PLN Saat Event Nasional PEPARNAS XVII",
-      "a_en": "Situation: During PT PLN UP3 Surakarta ULP Kartasura internship & PEPARNAS XVII multi-venue national standby, feeder reliability was mission-critical. Task: Assist K3-governed energized 20 kV inspections and analyze 347 PDKB jobs across ~908k customers. Action: Checked MV transformers, PMT/LBS/DS switches, protection relays, and audited incomplete PDKB baseline rows transparently rather than inflating results. Result: Zero safety incidents, zero outages, and >55% SAIDI / 18,143.197 kWh savings verified.",
-      "a_id": "Situasi: Siaga event nasional PEPARNAS XVII di PT PLN UP3 Surakarta - ULP Kartasura menuntut nol gangguan pasokan. Tugas: Mendampingi inspeksi jaringan 20 kV bertegangan K3 dan menganalisis 347 pekerjaan PDKB (~908 ribu pelanggan). Aksi: Memeriksa trafo, PMT/LBS/DS, relai proteksi, dan memisahkan baris baseline tak lengkap secara jujur. Hasil: 0 insiden K3, 0 padam, SAIDI turun >55% (18.143,197 kWh terselamatkan).",
+      "a_en": "Situation: During PT PLN (Persero) utility distribution operations internship & PEPARNAS XVII multi-venue national standby, feeder reliability was mission-critical. Task: Assist K3-governed energized 20 kV inspections and analyze 347 PDKB jobs across ~908k customers. Action: Checked MV transformers, PMT/LBS/DS switches, protection relays, and audited incomplete PDKB baseline rows transparently rather than inflating results. Result: Zero safety incidents, zero outages, and >55% SAIDI / 18,143.197 kWh savings verified.",
+      "a_id": "Situasi: Siaga event nasional PEPARNAS XVII di PT PLN (Persero) menuntut nol gangguan pasokan. Tugas: Mendampingi inspeksi jaringan 20 kV bertegangan K3 dan menganalisis 347 pekerjaan PDKB (~908 ribu pelanggan). Aksi: Memeriksa trafo, PMT/LBS/DS, relai proteksi, dan memisahkan baris baseline tak lengkap secara jujur. Hasil: 0 insiden K3, 0 padam, SAIDI turun >55% (18.143,197 kWh terselamatkan).",
       "citations": [
         {
           "label": "PT PLN Case Study",
@@ -1232,7 +1194,7 @@
         "hmi"
       ],
       "q_en": "STAR Story: Fixing Nuisance Startup Trips & WebSocket Stalls on 15 kW Motor SCADA",
-      "q_id": "Cerita STAR: Mengatasi False Trip Start Motor 15 kW & Lag Web SCADA di PT INKA EDC",
+      "q_id": "Cerita STAR: Mengatasi False Trip Start Motor 15 kW & Lag Web SCADA di PT INKA (Persero)",
       "a_en": "Situation: Prototyping a 15 kW compressor SCADA bench exposed false overcurrent trips during DOL inrush plus 200-800 ms UI freezes when Wi-Fi polled alongside Modbus. Task: Guarantee safe protection without nuisance shutdowns and deliver smooth HMI telemetry. Action: Replaced 50/5 A CTs with 300/5 A Class 0.5, calibrated a 7.0 s DOL debounce before 29.49 A trip, split Core 1 protection from Core 0 HMI, and added 5 kV EL817 isolation. Result: Deterministic 500 ms protection + < 10 ms WebSocket HMI.",
       "a_id": "Situasi: Purwarupa SCADA kompresor 15 kW sempat mengalami false trip saat inrush DOL serta jeda Modbus 200-800 ms akibat Wi-Fi. Tugas: Menjamin proteksi aman sekaligus HMI responsif. Aksi: Mengganti CT ke 300/5 A Class 0.5, menyetel debounce 7,0 detik sebelum trip 29,49 A, memisahkan FreeRTOS Core 1 vs Core 0, dan memasang optocoupler 5 kV. Hasil: Siklus proteksi deterministik 500 ms dan HMI < 10 ms.",
       "citations": [
@@ -1265,8 +1227,8 @@
       ],
       "q_en": "STAR Story: Eliminating Approval Race Conditions & Audit Blind Spots in Cost API",
       "q_id": "Cerita STAR: Mencegah Race Condition Persetujuan & Drift Perhitungan di Platform Biaya",
-      "a_en": "Situation: A 6-division 2,000-unit BOM estimation workflow needed tamper-evident sign-offs and zero concurrent approval corruption. Task: Secure state transitions and validate all business invariants under automated CI. Action: Designed 22-persona ISO 37001 SoD, InnoDB lockForUpdate() + HTTP 409 OCC, fixed-precision integer money math, O(1) SHA-256 hash chaining, -85% ETag 304 caching, and 394 tests (>6,255 assertions). Result: 63/64 concurrent race writes safely rejected; clean-room patterns published.",
-      "a_id": "Situasi: Alur estimasi BOM 2.000 baris lintas 6 divisi membutuhkan bukti audit anti-manipulasi dan konsistensi saat disetujui bersamaan. Tugas: Mengamankan transisi status dan pembuktian otomatis. Aksi: Menerapkan SoD 22 peran, lockForUpdate() + HTTP 409, aritmetika integer, rantai SHA-256 O(1), ETag 304 (-85%), serta 394 tes (>6.255 asersi). Hasil: 63/64 race request ditolak aman dan terverifikasi 100%.",
+      "a_en": "Situation: A multi-division 2,000-unit BOM estimation workflow needed tamper-evident sign-offs and zero concurrent approval corruption. Task: Secure state transitions and validate all business invariants under automated CI. Action: Designed 22-persona RBAC Segregation of Duties, InnoDB lockForUpdate() + HTTP 409 OCC, fixed-precision integer money math, O(1) SHA-256 hash chaining, -85% ETag 304 caching, and 394 tests (>6,255 assertions). Result: 63/64 concurrent race writes safely rejected; clean-room patterns published.",
+      "a_id": "Situasi: Alur estimasi BOM 2.000 baris lintas multi-divisi membutuhkan bukti audit anti-manipulasi dan konsistensi saat disetujui bersamaan. Tugas: Mengamankan transisi status dan pembuktian otomatis. Aksi: Menerapkan SoD 22 peran, lockForUpdate() + HTTP 409, aritmetika integer, rantai SHA-256 O(1), ETag 304 (-85%), serta 394 tes (>6.255 asersi). Hasil: 63/64 race request ditolak aman dan terverifikasi 100%.",
       "citations": [
         {
           "label": "Cost Governance Case Study",
@@ -1332,8 +1294,8 @@
       ],
       "q_en": "How were IEEE 1366 SAIDI/SAIFI & incomplete utility rows handled honestly?",
       "q_id": "Bagaimana perhitungan IEEE 1366 SAIDI/SAIFI dan pemisahan data baseline PLN?",
-      "a_en": "SAIDI measures customer minutes interrupted divided by total customers served (895,550 to 908,834 across UP3 Surakarta), while SAIFI tracks interruption frequency. Rather than fabricating missing feeder outage durations in older baseline logs, Oktafian explicitly quarantined incomplete rows in the Python verification dataset while confirming 18,143.197 kWh energy saved and Rp 20,566,420.53 tariff revenue preserved across 347 PDKB operations.",
-      "a_id": "SAIDI mengukur total menit padam dibagi jumlah pelanggan (895.550-908.834 pelanggan di UP3 Surakarta), sedangkan SAIFI mengukur frekuensi padam. Alih-alih mengarang data baseline lama yang tidak lengkap, Oktafian mengisolasi baris rumpang tersebut di skrip Python sambil membuktikan 18.143,197 kWh dan Rp 20.566.420,53 terselamatkan dari 347 operasi PDKB.",
+      "a_en": "SAIDI measures customer minutes interrupted divided by total customers served (895,550 to regional network across utility distribution operations), while SAIFI tracks interruption frequency. Rather than fabricating missing feeder outage durations in older baseline logs, Oktafian explicitly quarantined incomplete rows in the Python verification dataset while confirming 18,143.197 kWh energy saved tariff revenue preserved across 347 PDKB operations.",
+      "a_id": "SAIDI mengukur total menit padam dibagi jumlah pelanggan (895.550-jaringan distribusi 20 kV regional di utility distribution operations), sedangkan SAIFI mengukur frekuensi padam. Alih-alih mengarang data baseline lama yang tidak lengkap, Oktafian mengisolasi baris rumpang tersebut di skrip Python sambil membuktikan 18.143,197 kWh terselamatkan dari 347 operasi PDKB.",
       "citations": [
         {
           "label": "Grid & Solar Lab 01",
@@ -1364,8 +1326,8 @@
       ],
       "q_en": "How does Oktafian showcase enterprise work without breaching employer NDA?",
       "q_id": "Bagaimana Oktafian menampilkan proyek perusahaan tanpa melanggar NDA?",
-      "a_en": "Every industrial/enterprise showcase strictly applies Clean-Room separation: internal proprietary schematics, class names, employee usernames, and real pricing matrices are excluded and quarantined from public repos. Public reference repositories, interactive simulators, and Case Studies replace financial quantities with labeled [DUMMY EXAMPLE] synthetic integers while verifying architectural mechanics via independent tests and CI.",
-      "a_id": "Seluruh publikasi proyek industri menerapkan prinsip Clean-Room: skema internal rahasia, nama kelas/endpoint asli, identitas karyawan, dan angka komersial tidak pernah dipublikasikan. Contoh kode dan simulator publik memakai label [DUMMY EXAMPLE] sintetis sementara mekanik arsitekturnya dibuktikan oleh tes terisolasi.",
+      "a_en": "Every industrial/enterprise showcase strictly applies Clean-Room separation: internal proprietary schematics, class names, employee usernames, and real pricing matrices are excluded and quarantined from public repos. Public reference repositories, interactive simulators, and Case Studies replace financial quantities with labeled [ANONYMIZED SAMPLE] synthetic integers while verifying architectural mechanics via independent tests and CI.",
+      "a_id": "Seluruh publikasi proyek industri menerapkan prinsip Clean-Room: skema internal rahasia, nama kelas/endpoint asli, identitas karyawan, dan angka komersial tidak pernah dipublikasikan. Contoh kode dan simulator publik memakai label [ANONYMIZED SAMPLE] sintetis sementara mekanik arsitekturnya dibuktikan oleh tes terisolasi.",
       "citations": [
         {
           "label": "Clean-Room Governance Case",
@@ -1512,39 +1474,6 @@
       ]
     },
     {
-      "id": "career_os_sniper_workflow",
-      "keywords": [
-        "sniper",
-        "apply studio",
-        "cover letter",
-        "job radar",
-        "crm",
-        "hitl",
-        "human in the loop",
-        "draft"
-      ],
-      "q_en": "How does the local Career OS & Apply Studio PWA tailor applications ethically?",
-      "q_id": "Bagaimana cara kerja Career OS & Apply Studio PWA menyusun lamaran secara etis (HITL)?",
-      "a_en": "Instead of blind auto-apply bots, the Python Career OS parses target job descriptions, picks the optimal verified CV track (Track A, Track B, or Master Hybrid), generates a personalized portfolio URL (?company=...&role=&track=...), runs ATS keyword coverage analysis inside the offline Apply Studio PWA, and creates an explicit human-reviewed Gmail Draft via HITL controls before any message leaves.",
-      "a_id": "Alih-alih spam auto-apply, Career OS Python menganalisis JD lowongan, memilih varian CV terbaik (Track A, Track B, atau Master), menghasilkan tautan portofolio terpersonalisasi (?company=...&role=...), mengecek cakupan kata kunci ATS di Apply Studio PWA offline, dan menyusun Gmail Draft untuk review manual manusia sebelum dikirim.",
-      "citations": [
-        {
-          "label": "Launch Apply Studio PWA",
-          "href": "https://oktafianbp.github.io/cover-letter-studio/",
-          "ext": true
-        },
-        {
-          "label": "Interactive /api-docs/",
-          "href": "api-docs/"
-        }
-      ],
-      "followups": [
-        "automation_edge_ecosystem",
-        "cv_downloads_contact",
-        "big4_risk_governance"
-      ]
-    },
-    {
       "id": "standards_honesty_guardrail",
       "keywords": [
         "certified",
@@ -1559,8 +1488,8 @@
       ],
       "q_en": "Which industrial standards are implemented vs formally certified?",
       "q_id": "Standar industri mana yang diterapkan secara desain vs diklaim sebagai sertifikasi resmi?",
-      "a_en": "Strict honesty rule: Oktafian holds formal accredited credentials for his B.Eng. UII degree (BAN-PT Unggul & IABEE Washington Accord), ETS TOEFL ITP 590 (Cert. 1507638), and SMK Telkom x MikroTik UKK (SRK/479). Engineering deliverables follow design principles of IEC 60947-4-1, IEC 61131-3, IEEE 1366, ANSI/ISA-101, ISA-18.2, PUIL 2020, ISO 37001, and OWASP ASVS without ever claiming third-party personal EN 50126 or IEC 62443 certification.",
-      "a_id": "Prinsip kejujuran ketat: kredensial tersertifikasi resmi adalah S.T. UII (BAN-PT Unggul & IABEE Washington Accord), ETS TOEFL ITP 590 (1507638), dan UKK MikroTik (SRK/479). Adapun proyek memakai prinsip rekayasa IEC 60947-4-1, IEC 61131-3, IEEE 1366, ISA-101/18.2, PUIL 2020, ISO 37001, dan OWASP ASVS tanpa pernah mengklaim sertifikasi pribadi pihak ketiga yang belum diambil.",
+      "a_en": "Strict honesty rule: Oktafian holds formal accredited credentials for his B.Eng. UII degree (BAN-PT Unggul & IABEE Washington Accord), ETS TOEFL ITP 590 (Cert. 1507638), and SMK Telkom x MikroTik UKK (SRK/479). Engineering deliverables follow design principles of IEC 60947-4-1, IEC 61131-3, IEEE 1366, ANSI/ISA-101, ISA-18.2, PUIL 2020, RBAC governance, and OWASP ASVS without ever claiming third-party personal EN 50126 or IEC 62443 certification.",
+      "a_id": "Prinsip kejujuran ketat: kredensial tersertifikasi resmi adalah S.T. UII (BAN-PT Unggul & IABEE Washington Accord), ETS TOEFL ITP 590 (1507638), dan UKK MikroTik (SRK/479). Adapun proyek memakai prinsip rekayasa IEC 60947-4-1, IEC 61131-3, IEEE 1366, ISA-101/18.2, PUIL 2020, RBAC governance, dan OWASP ASVS tanpa pernah mengklaim sertifikasi pribadi pihak ketiga yang belum diambil.",
       "citations": [
         {
           "label": "Verify 7 Proof Anchors",

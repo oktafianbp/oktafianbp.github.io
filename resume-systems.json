@@ -5,7 +5,7 @@
     "label": "IIoT, Embedded Firmware & Enterprise Fullstack Software Engineer",
     "email": "ooktafian77@gmail.com",
     "url": "https://oktafianbp.github.io/",
-    "summary": "Oktafian Bayu Prakosa, S.T. bridges 20 kV utility reliability and IEC 60947 motor protection panels with CI-verified web software. Validated across PT PLN UP3 Surakarta (18,143.2 kWh preserved, zero K3 incidents) and PT INKA EDC (15 kW motor SCADA, 394 automated tests).",
+    "summary": "Oktafian Bayu Prakosa, S.T. (B.Eng. UII, IABEE Washington Accord, TOEFL ITP 590) designs and validates 15 kW 3-phase motor protection panels, PLC/SCADA controls, and 20 kV distribution reliability studies. Across industrial placements and field deployments, his work spans 347 live-line PDKB jobs (18,143.2 kWh avoided, 0 HSE/K3 incidents) and production web software backed by 394 automated tests.",
     "location": {
       "city": "Madiun",
       "region": "East Java",
@@ -26,34 +26,29 @@
         "network": "LinkedIn",
         "username": "oktafianbp",
         "url": "https://www.linkedin.com/in/oktafianbp"
-      },
-      {
-        "network": "Notion",
-        "username": "oktafianbp",
-        "url": "https://bit.ly/oktafianbp-portfolio"
       }
     ]
   },
   "work": [
     {
-      "name": "PT Industri Kereta Api (Persero) - Engineering Development Center",
-      "position": "Electrical & Industrial Systems Engineer (Intern / Project Role)",
+      "name": "PT Industri Kereta Api (Persero)",
+      "position": "Engineering Intern",
       "startDate": "2026-08",
-      "summary": "Commissioned bench 15 kW 3-phase motor protection & Dual-Core ESP32 Web SCADA panel and co-architected a 6-division rolling stock cost-estimation & approval platform.",
+      "summary": "Wired and bench-tested a 15 kW 3-phase motor protection & Dual-Core ESP32 Web SCADA panel and helped build a multi-division manufacturing cost-estimation web platform.",
       "highlights": [
         "15 kW 380 VAC motor protection controller (Schneider PM2230 RS-485, 300/5 A CT, PT100, < 10 ms Web SCADA, 29.49 A trip, 7.0 s DOL debounce).",
-        "Clean-room Laravel 11 / PHP 8.3 reference engine: 394 automated tests (>6,255 assertions, 100% pass), 85% ETag payload cut, SHA-256 append-only audit chain."
+        "Multi-division Laravel 11 / PHP 8.3 manufacturing cost platform: 394 automated tests (> 6,255 assertions, 100% pass), 85% ETag payload cut, RBAC, and tamper-evident cryptographic audit logs."
       ]
     },
     {
-      "name": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura",
-      "position": "Power Distribution Field Engineer (Intern)",
+      "name": "PT PLN (Persero)",
+      "position": "Electrical Distribution Engineer Intern",
       "startDate": "2024-10",
       "endDate": "2024-11",
-      "summary": "Assisted live 20 kV medium-voltage utility inspections and authored signed IEEE 1366 PDKB live-line reliability study across 908,834 customers.",
+      "summary": "Joined live 20 kV medium-voltage utility inspections and completed an IEEE 1366 PDKB live-line reliability study across 347 operations.",
       "highlights": [
-        "Evaluated 347 live-line PDKB maintenance jobs preserving 18,143.197 kWh (Rp 20,566,420.53), reducing monthly SAIDI > 55% and SAIFI by 68%.",
-        "Zero K3 incidents and zero customer outages during PEPARNAS national standby."
+        "Evaluated 347 live-line PDKB maintenance operations avoiding 18,143.2 kWh of outage energy, reducing monthly SAIDI > 55% and SAIFI by 68%.",
+        "Zero HSE/K3 safety incidents and zero outages during PEPARNAS national standby."
       ]
     }
   ],
@@ -193,14 +188,14 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present"
+      "entity": "PT Industri Kereta Api (Persero) · Aug 2026 - Present"
     },
     {
-      "name": "PT PLN 20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "description": "Industrial internship (Kerja Praktik) at PT PLN ULP Kartasura: supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs serving 908,834 customers (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).",
+      "name": "20 kV Distribution Operations & PDKB Live-Line Reliability",
+      "description": "Industrial internship (Kerja Praktik) at PT PLN (Persero): supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs on an active 20 kV distribution network (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).",
       "highlights": [
         "18,143.2 kWh Saved",
-        "Rp 20.57M Protected",
+        "verified utility energy avoided Protected",
         ">55% SAIDI / 68% SAIFI Cut"
       ],
       "keywords": [
@@ -213,7 +208,7 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Kerja Praktik) · Oct - Nov 2024"
+      "entity": "PT PLN (Persero) (Kerja Praktik) · Oct - Nov 2024"
     },
     {
       "name": "KKN UII: 600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang)",
@@ -236,12 +231,12 @@
       "entity": "KKN Universitas Islam Indonesia (Angkatan 70) · RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul · Jan - Feb 2025"
     },
     {
-      "name": "6-Division Enterprise Cost Governance API [NDA-Sanitized Reference]",
-      "description": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.",
+      "name": "Multi-Division Enterprise Cost Governance API (Reference Architecture)",
+      "description": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing role-based Segregation of Duties (RBAC), HTTP 409/422 write locks, and a SHA-256 audit chain.",
       "highlights": [
         "394 PHPUnit Tests",
         "-85% ETag Payload",
-        "SHA-256 + ISO 37001 SoD"
+        "SHA-256 + RBAC Segregation of Duties"
       ],
       "keywords": [
         "Laravel 11 / PHP 8.3",
@@ -253,7 +248,7 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data)"
+      "entity": "PT INKA (Persero) · Clean-Room Architecture Only (Zero Proprietary Data)"
     },
     {
       "name": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
@@ -280,7 +275,7 @@
     "version": "20.0.0",
     "track": "systems",
     "lastModified": "2026-12-15T00:00:00Z",
-    "manifestDigest": "461a726ab12a",
+    "manifestDigest": "264f66c1dfd1",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "industrialOsApps": 5,

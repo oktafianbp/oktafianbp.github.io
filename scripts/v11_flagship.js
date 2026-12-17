@@ -135,8 +135,8 @@
 
       if (!best || bestScore < 3) {
         var fallbackTxt = isId
-          ? "Topik tersebut berada di luar data terverifikasi (CV, PT PLN, PT INKA EDC, Skripsi UII, DOI JUPAMU). Agar tidak mengarang fakta, silakan hubungi ooktafian77@gmail.com langsung atau pilih pertanyaan teknis di atas."
-          : "That topic is outside Oktafian's verified CV, PT PLN, PT INKA EDC, UII Thesis, and JUPAMU DOI records. Rather than guessing, please email ooktafian77@gmail.com directly or click one of the verified starter questions above.";
+          ? "Topik tersebut berada di luar data terverifikasi (CV, PT PLN, PT INKA (Persero), Skripsi UII, DOI JUPAMU). Agar tidak mengarang fakta, silakan hubungi ooktafian77@gmail.com langsung atau pilih pertanyaan teknis di atas."
+          : "That topic is outside Oktafian's verified CV, PT PLN, PT INKA (Persero), UII Thesis, and JUPAMU DOI records. Rather than guessing, please email ooktafian77@gmail.com directly or click one of the verified starter questions above.";
         appendAskMessage(
           "agent",
           "GROUNDED GUARDRAIL · OUT OF RECORD · " + ms + " ms",
@@ -163,7 +163,7 @@
       }).filter(Boolean).slice(0, 3);
       appendAskMessage(
         "agent",
-        "GROUNDED · 0% HALLUCINATION · " + ms + " ms",
+        "VERIFIED DATA · " + ms + " ms",
         ans,
         best.citations || [],
         fups
@@ -266,7 +266,7 @@
     risk: {
       headline: "Structured 90-Day Engineering Onboarding Blueprint (OT Cyber, Risk & ESG Governance)",
       steps: [
-        { lead: "Days 1-30 (Control Mapping):", body: "Baseline Purdue L0-L4 zone boundaries, ISO 37001 Segregation of Duties matrices, and utility ESG Scope-2 data pipelines." },
+        { lead: "Days 1-30 (Control Mapping):", body: "Baseline Purdue L0-L4 zone boundaries, role-based Segregation of Duties (RBAC) matrices, and utility ESG Scope-2 data pipelines." },
         { lead: "Days 31-60 (Audit & Evidence):", body: "Verify cryptographic ledger integrity, HTTP 409/422 approval gates, and SBOM/CVE supply-chain compliance across teams." },
         { lead: "Days 61-90 (Executive Reporting):", body: "Present defensible board-ready risk findings uniting physical OT constraints with measurable financial/compliance controls." }
       ]
@@ -315,7 +315,7 @@
     risk: {
       headline: "Cetak Biru Onboarding Rekayasa 90 Hari (Risiko Teknologi OT & Tata Kelola ESG)",
       steps: [
-        { lead: "Hari 1-30 (Pemetaan Kontrol):", body: "Menetapkan batas zona Purdue L0-L4, matriks Segregation of Duties ISO 37001, dan jalur data energi Scope-2." },
+        { lead: "Hari 1-30 (Pemetaan Kontrol):", body: "Menetapkan batas zona Purdue L0-L4, matriks Segregation of Duties RBAC governance, dan jalur data energi Scope-2." },
         { lead: "Hari 31-60 (Audit & Bukti):", body: "Memverifikasi integritas buku besar kriptografi SHA-256, kunci persetujuan HTTP 409/422, serta kepatuhan SBOM/CVE lintas tim." },
         { lead: "Hari 61-90 (Laporan Eksekutif):", body: "Menyampaikan temuan risiko teraudit yang menyatukan batasan fisik OT dengan kontrol finansial dan kepatuhan terukur." }
       ]
@@ -415,13 +415,13 @@
       delta: "Reliability: SAIDI 14.00 -> 5.36 min/cust (>55% cut) · 18,143.2 kWh preserved",
       before: {
         tag: "BEFORE · SCHEDULED 20 kV FEEDER SHUTDOWN",
-        title: "Planned Blackouts Across Up to 908,834 Utility Customers",
+        title: "Planned Blackouts Across Up to regional network Utility Customers",
         stats: ["SAIDI: 14.00-25.00 min/cust", "SAIFI: 1.38-1.47x interruptions", "Zero revenue on disconnected load"],
         svg: '<rect x="18" y="34" width="210" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="123" y="50" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIDI NO-PDKB: 14.00 min/cust</text><rect x="18" y="72" width="196" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="116" y="88" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIFI NO-PDKB: 1.38 interruptions</text><text x="18" y="124" fill="#FECACA" font-family="monospace" font-size="11">PLANNED DE-ENERGIZED BLACKOUT</text>'
       },
       after: {
         tag: "AFTER · PT PLN 20 kV PDKB LIVE-LINE (347 JOBS, 0 K3 INCIDENTS)",
-        title: "Energized Maintenance Preserving 18,143.197 kWh (Rp 20.57M)",
+        title: "Energized Maintenance Preserving 18,143.197 kWh",
         stats: [">55% SAIDI cut (5.36 min)", "68% SAIFI cut (0.38x)", "0 outages during PEPARNAS XVII"],
         svg: '<rect x="18" y="34" width="84" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="112" y="50" fill="#5EEAD4" font-family="monospace" font-size="11">PDKB: 5.36 min (-62%)</text><rect x="18" y="72" width="54" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="82" y="88" fill="#5EEAD4" font-family="monospace" font-size="11">SAIFI: 0.38 (-72%)</text><text x="18" y="124" fill="#5EEAD4" font-family="monospace" font-size="11">347 PDKB JOBS · ZERO K3 INCIDENTS</text>'
       }
@@ -432,7 +432,7 @@
         tag: "BEFORE · MANUAL SPREADSHEETS + IEEE-754 FLOAT",
         title: "Silent Overwrites, Rounding Drift & Unverified Approval State",
         stats: ["IEEE-754 multi-car rounding drift", "Mutable updated_at overwrites", "Full payload re-downloads"],
-        svg: '<rect x="16" y="32" width="224" height="32" rx="5" fill="#450A0A" stroke="#F87171"/><text x="128" y="52" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">UNHASHED ROW -> SILENT MUTATION</text><text x="16" y="92" fill="#FECACA" font-family="monospace" font-size="11">NO ISO 37001 SEGREGATION LOCK</text><text x="16" y="120" fill="#FECACA" font-family="monospace" font-size="11">0.0001 FLOAT DRIFT X 2,000 UNITS</text>'
+        svg: '<rect x="16" y="32" width="224" height="32" rx="5" fill="#450A0A" stroke="#F87171"/><text x="128" y="52" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">UNHASHED ROW -> SILENT MUTATION</text><text x="16" y="92" fill="#FECACA" font-family="monospace" font-size="11">NO RBAC governance SEGREGATION LOCK</text><text x="16" y="120" fill="#FECACA" font-family="monospace" font-size="11">0.0001 FLOAT DRIFT X 2,000 UNITS</text>'
       },
       after: {
         tag: "AFTER · LARAVEL 11 ACID + SHA-256 CHAIN + HTTP 409/422",
@@ -466,7 +466,7 @@
       .replace("SAIFI: 0.38 (-72%)", "SAIFI: 0,38 (-72%)")
       .replace("347 PDKB JOBS · ZERO K3 INCIDENTS", "347 PROYEK PDKB · 0 INSIDEN K3")
       .replace("UNHASHED ROW -> SILENT MUTATION", "BARIS TANPA HASH -> MUTASI SENYAP")
-      .replace("NO ISO 37001 SEGREGATION LOCK", "TANPA KUNCI PEMISAHAN ISO 37001")
+      .replace("NO RBAC governance SEGREGATION LOCK", "TANPA KUNCI PEMISAHAN RBAC governance")
       .replace("0.0001 FLOAT DRIFT X 2,000 UNITS", "DRIFT FLOAT 0,0001 X 2.000 UNIT")
       .replace("394 PHPUNIT TESTS (&gt;6,255 ASSERTS)", "394 TES PHPUNIT (&gt;6.255 ASERSI)");
   }
@@ -621,12 +621,12 @@
       simAction: "motor-btn-auto-fat"
     },
     {
-      kicker: "SLIDE 03 · PT PLN UP3 SURAKARTA & JUPAMU 2026",
+      kicker: "SLIDE 03 · PT PLN UTILITY DISTRIBUTION & JUPAMU 2026",
       title: "20 kV PDKB Utility Operations & 87.6% Off-Grid Solar PV Savings",
-      summary: "Executed live 20 kV switchgear inspections (0 K3 incidents) and published peer-reviewed solar street lighting.",
+      summary: "Executed live 20 kV switchgear inspections (0 HSE/K3 incidents) and published peer-reviewed solar street lighting.",
       stats: [
-        "347 PT PLN PDKB jobs serving 908,834 customers: >55% SAIDI & 68% SAIFI reduction",
-        "18,143.197 kWh and Rp 20,566,420.53 preserved over 6 months (0 PEPARNAS XVII outages)",
+        "347 PT PLN PDKB jobs on an active 20 kV distribution network: >55% SAIDI & 68% SAIFI reduction",
+        "18,143.197 kWh preserved over 6 months (0 PEPARNAS XVII outages)",
         "Led 5-member team commissioning 600 Wp LiFePO4 solar PV poles (87.6% CAPEX cut, DOI 10.66031)"
       ],
       jumpLabel: "Open 20 kV & Solar Explorer",
@@ -647,10 +647,10 @@
     },
     {
       kicker: "SLIDE 05 · ENTERPRISE GOVERNANCE & EDGE IIOT",
-      title: "6-Division Cost API (394 Tests) & 4G LTE Solar ML Thesis (93.34%)",
-      summary: "Clean-room ISO 37001 / SHA-256 financial governance alongside low-power embedded field ML.",
+      title: "Multi-Division Cost API (394 Tests) & 4G LTE Solar ML Thesis (93.34%)",
+      summary: "Clean-room RBAC governance / SHA-256 financial governance alongside low-power embedded field ML.",
       stats: [
-        "Laravel 11 / MySQL 8.0: ISO 37001 SoD (22 personas), HTTP 409/422, SHA-256 chain, -85% ETag",
+        "Laravel 11 / MySQL 8.0: RBAC Segregation of Duties, HTTP 409/422, SHA-256 chain, -85% ETag",
         "394 PHPUnit tests (>6,255 assertions, 100% pass) + 29 smoke checks [Dummy Public Demo]",
         "UII Thesis: 2.2 m Solar 4G LTE + Gaussian Naive Bayes (93.34%, n=50, Rp 2.30M BOM) + Fire/Hydro/Parking"
       ],

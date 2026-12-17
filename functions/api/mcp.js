@@ -109,7 +109,7 @@ const JD_RULES = [
   { kw: ["motor", "iec 60947", "inrush", "contactor", "ct", "300/5", "pt100", "protection", "pm2230"], tag: "15 kW IEC 60947 Motor Protection (25.64 A In, 29.49 A trip, 7.0 s debounce)", track: "power" },
   { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC (0 overlap states)", track: "power" },
   { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "isa-18.2", "bms", "controls", "telemetry"], tag: "Modbus RTU RS-485 & < 10 ms Dual-Core Web SCADA", track: "power" },
-  { kw: ["purdue", "isa-95", "iec 62443", "iso 37001", "rbac", "sha-256", "sha256", "owasp", "audit", "governance", "risk"], tag: "OT-IT Governance, ISO 37001 SoD & Append-Only SHA-256 Chain", track: "systems" },
+  { kw: ["purdue", "isa-95", "iec 62443", "iso 37001", "rbac", "sha-256", "sha256", "owasp", "audit", "governance", "risk"], tag: "OT-IT Governance, RBAC Segregation of Duties & Append-Only SHA-256 Chain", track: "systems" },
   { kw: ["laravel", "php", "mysql", "fullstack", "backend", "api", "rest", "etag", "software", "web", "mcp"], tag: "Clean-Room Laravel 11 / PHP 8.3 / MySQL 8.0 (394 tests, -85% ETag)", track: "systems" },
   { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "mqtt", "sparkplug", "tinyml", "naive bayes"], tag: "ESP32 FreeRTOS & On-Device TinyML (93.34% accuracy, n=50)", track: "systems" },
   { kw: ["toefl", "english", "iabee", "washington accord", "relocation"], tag: "UII IABEE Washington Accord + ETS TOEFL ITP 590 (Listening 63/68 C1)", track: "master" },
@@ -313,7 +313,7 @@ export async function onRequestPost(context) {
         matched_competencies: matched,
         honest_boundaries: [
           "No third-party formal IEC 62443 / EN 50126 personal certification claimed; engineering deliverables align with standards principles in clean-room benchmarks.",
-          "PT INKA EDC internal cost governance artifacts are strictly anonymized using synthetic [DUMMY EXAMPLE] integers per NDA.",
+          "PT INKA (Persero) internal cost governance artifacts are strictly anonymized using synthetic [ANONYMIZED SAMPLE] integers per NDA.",
         ],
         personalized_portal: `https://oktafianbp.github.io/?track=${track === "master" ? "all" : track}`,
       };

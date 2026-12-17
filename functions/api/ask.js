@@ -125,8 +125,8 @@ async function handleQuery(rawQuery, mode, context) {
       grounded: true,
       hallucination_risk: "0%",
       matched_intent: null,
-      answer_en: "That topic is outside Oktafian's verified CV, PT PLN, PT INKA EDC, UII Thesis, MADR ADRs, and JUPAMU DOI records. To avoid guessing, please contact ooktafian77@gmail.com directly or ask about 20 kV PDKB, 15 kW Motor SCADA, Siemens S7-1200, Laravel 11 / SHA-256, UII Thesis, Remote MCP, TOEFL 590, or availability.",
-      answer_id: "Topik tersebut berada di luar data terverifikasi (CV, PT PLN, PT INKA EDC, Skripsi UII, ADR, dan DOI JUPAMU). Agar tidak mengarang fakta, silakan hubungi ooktafian77@gmail.com langsung atau tanyakan soal PDKB 20 kV, Motor SCADA 15 kW, PLC S7-1200, Laravel SHA-256, Remote MCP, TOEFL 590, atau kesiapan relokasi.",
+      answer_en: "That topic is outside Oktafian's verified CV, PT PLN, PT INKA (Persero), UII Thesis, MADR ADRs, and JUPAMU DOI records. To avoid guessing, please contact ooktafian77@gmail.com directly or ask about 20 kV PDKB, 15 kW Motor SCADA, Siemens S7-1200, Laravel 11 / SHA-256, UII Thesis, Remote MCP, TOEFL 590, or availability.",
+      answer_id: "Topik tersebut berada di luar data terverifikasi (CV, PT PLN, PT INKA (Persero), Skripsi UII, ADR, dan DOI JUPAMU). Agar tidak mengarang fakta, silakan hubungi ooktafian77@gmail.com langsung atau tanyakan soal PDKB 20 kV, Motor SCADA 15 kW, PLC S7-1200, Laravel SHA-256, Remote MCP, TOEFL 590, atau kesiapan relokasi.",
       citations: [
         { label: "Direct Contact & D1 Inbox", href: "https://oktafianbp.github.io/#dossier" },
         { label: "JSON Resume v1.0", href: "https://oktafianbp.github.io/resume.json" },

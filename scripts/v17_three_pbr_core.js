@@ -1231,9 +1231,9 @@
           var isId = lang() === "id";
           var desc = {
             uii: isId ? "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (IABEE Washington Accord), Skripsi 4G LTE/NB-IoT 93,34%, Lab PLC S7-1200, TOEFL ITP 590." : "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (IABEE Washington Accord), 4G LTE/NB-IoT Thesis 93.34%, S7-1200 Lab, TOEFL ITP 590.",
-            pln: isId ? "PT PLN ULP Kartasura (Kerja Praktik, Okt - Nov 2024): 347 pekerjaan PDKB 20 kV, 18.143,2 kWh terselamatkan, SAIDI >55%, SAIFI 68%, 0 K3 PEPARNAS XVII." : "PT PLN ULP Kartasura (Kerja Praktik, Oct - Nov 2024): 347 live-line 20 kV PDKB jobs, 18,143.2 kWh saved, >55% SAIDI, 68% SAIFI, 0 K3 PEPARNAS XVII.",
-            kkn: isId ? "RTH Cingkrang, Desa Tepus (KKN UII, Jan - Feb 2025): Koordinator tim 5 orang, 6 tiang PJU surya 100 Wp LiFePO4, hemat CAPEX 87,6%, JUPAMU DOI 10.66031." : "RTH Cingkrang, Desa Tepus (KKN UII, Jan - Feb 2025): 5-member team coordinator, 6 x 100 Wp LiFePO4 solar poles, 87.6% CAPEX cut, JUPAMU DOI 10.66031.",
-            inka: isId ? "PT INKA (Persero) EDC Madiun (Agu 2026 - Kini): Proteksi Motor 15 kW Web SCADA Dual-Core + Tata Kelola Biaya 6 Divisi SHA-256 (394 tes)." : "PT INKA (Persero) EDC Madiun (Aug 2026 - Present): 15 kW Motor Protection Dual-Core Web SCADA + 6-Division SHA-256 Cost Governance (394 tests).",
+            pln: isId ? "Operasi Distribusi PT PLN (Kerja Praktik, Okt - Nov 2024): 347 pekerjaan PDKB 20 kV, 18.143,2 kWh terselamatkan, SAIDI >55%, SAIFI 68%, 0 insiden HSE/K3." : "Utility Distribution Placement at PT PLN (Oct - Nov 2024): 347 live-line 20 kV PDKB jobs, 18,143.2 kWh saved, >55% SAIDI, 68% SAIFI, 0 HSE/K3 incidents.",
+            kkn: isId ? "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Koordinator tim 5 orang, 6 tiang PJU surya 100 Wp LiFePO4, hemat CAPEX 87,6%, JUPAMU DOI 10.66031." : "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): 5-member team coordinator, 6 x 100 Wp LiFePO4 solar poles, 87.6% CAPEX cut, JUPAMU DOI 10.66031.",
+            inka: isId ? "Pengembangan Rekayasa PT INKA (Magang, Agu 2026 - Kini): Proteksi Motor 3 fasa 15 kW Web SCADA Dual-Core + Platform Estimasi Biaya Multi-Divisi (394 tes)." : "Industrial Engineering Placement at PT INKA (Aug 2026 - Present): 15 kW 3-Phase Motor Protection Web SCADA + Multi-Division Cost Platform (394 tests).",
           };
           infoEl.textContent = desc[key] || desc.inka;
         }
@@ -1268,10 +1268,30 @@
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
+  var pbrBooted = false;
+  function bootOnce() {
+    if (pbrBooted) return;
+    pbrBooted = true;
     boot();
+  }
+
+  function initLazyOrBoot() {
+    if (!isHrFastMode()) {
+      bootOnce();
+      return;
+    }
+    // True lazy-load: defer Three.js and all .glb downloads while Executive Summary default view is active.
+    window.addEventListener("obp:viewmode-full", bootOnce, { once: true });
+    ["hero-mode-full", "hr-exit-btn", "hero-3d-toggle", "hero-3d-scan", "hero-3d-top", "engine3d-mode-btn"].forEach(function (btnId) {
+      var el = document.getElementById(btnId);
+      if (el) el.addEventListener("click", bootOnce, { once: true });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLazyOrBoot);
+  } else {
+    initLazyOrBoot();
   }
 
   window.OBP3D_PBR = {

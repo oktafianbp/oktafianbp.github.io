@@ -46,7 +46,7 @@
     pList.addParticles(pos, cols, sizes);
   }
 
-  /* 1. HERO MOTOR SCADA + DUAL-CORE ESP32 + 3x TOROIDAL CT + FUJI SC-N2 CONTACTOR (EXUVIA STYLE) */
+  /* 1. HERO MOTOR SCADA + DUAL-CORE ESP32 + 3x TOROIDAL CT + FUJI SC-N2 CONTACTOR (PRECISION CAD STYLE) */
   OBP.registerScene("hero-motor-panel", function (h, ctx) {
     if (!ctx.stage.hasHeroCam) {
       ctx.stage.hasHeroCam = true;
@@ -109,7 +109,7 @@
       emissive: isFault ? "#78350F" : (isStop ? "#881337" : "#064E3B"),
       metal: 0.5,
     });
-    // Core 0 Die (WebSocket <10 ms)
+    // Core 0 Die (WebSocket < 10 ms)
     h.addMesh(M.box1, {
       pos: [1.35, 0.08, -0.18],
       scl: [0.46, 0.14, 0.58],
@@ -146,7 +146,7 @@
       metal: 0.75,
     });
 
-    // v16.0 Exuvia Cursor-Tracking 3D Optical Scanner Turret
+    // v16.0 Precision Cursor-Tracking 3D Optical Scanner Turret
     var px = ctx.stage ? (ctx.stage.pointerX || 0) : 0;
     var py = ctx.stage ? (ctx.stage.pointerY || 0) : 0;
     var turretYaw = px * 1.15;
@@ -595,7 +595,7 @@
   });
 
   /* 11. PROJECT SCROLL-SCRUBBED CUTAWAY + LABS CONSTELLATION + PARAMETRIC 3D LAB SURFACES */
-  /* PT PLN ULP Kartasura internship: 20 kV feeder pole, 3 pin insulators, PDKB insulated bucket, PMT/LBS */
+  /* PT PLN (Persero) internship: 20 kV feeder pole, 3 pin insulators, PDKB insulated bucket, PMT/LBS */
   function renderPlnFeeder(h, t, x0) {
     h.addMesh(M.cyl1, { pos: [x0, 0.1, 0], scl: [0.16, 2.0, 0.16], color: "#9CA3AF", metal: 0.2 });
     h.addMesh(M.box1, { pos: [x0, 0.98, 0], scl: [1.35, 0.07, 0.1], color: "#64748B", metal: 0.7 });

@@ -311,6 +311,19 @@ def main() -> int:
             "FOLVRA",
             "SALTMERE",
             "PROD_PM2230_V19",
+            "GINKA",
+            "Rp 500 Billion",
+            "Rp 20.57M",
+            "20,566,420",
+            "20.566.420",
+            "908,834",
+            "908.834",
+            "22 personas",
+            "bit.ly/oktafianbp-portfolio",
+            "bit.ly/oktafianbp-portofolio",
+            "freckle-cemetery",
+            "1-Min HR",
+            "studio.minutes.my.id",
             "RFC 5545",
         )
         for leak in PUBLIC_LEAK_TOKENS:
@@ -407,6 +420,9 @@ def main() -> int:
         for pat in BANNED_REGEXES:
             if re.search(pat, jtxt):
                 errors.append(f"[{jf.relative_to(ROOT)}] PII leaked.")
+        for leak in ("cover-letter-studio", "Apply Studio", "studio.minutes.my.id", "bit.ly/oktafianbp-portfolio", "bit.ly/oktafianbp-portofolio", "freckle-cemetery", "PROD_PM2230_V19", "GINKA", "Rp 500 Billion", "Rp 20.57M", "908,834", "22 personas", "1-Min HR"):
+            if leak in jtxt:
+                errors.append(f"[{jf.relative_to(ROOT)}] Lapis 0 public leak: {leak!r}")
 
     # Verify JSON Resume v1.0.0 schema basics
     rj = ROOT / "resume.json"

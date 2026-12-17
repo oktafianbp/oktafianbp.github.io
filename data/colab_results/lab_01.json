@@ -18,7 +18,7 @@
     },
     {
       "label": "Revenue Protected",
-      "value": "Rp 20.57M",
+      "value": "verified utility energy avoided",
       "unit": "PLN Tariff"
     },
     {
@@ -244,8 +244,8 @@
       {
         "p": 100,
         "k1": "18,143.2 kWh",
-        "k2": "Rp 20.57M saved",
-        "note": "Verified PT PLN UP3 Surakarta 347 PDKB jobs (>55% SAIDI cut)."
+        "k2": "verified utility energy avoided saved",
+        "note": "Verified PT PLN (Persero) 347 PDKB jobs (>55% SAIDI cut)."
       }
     ]
   },

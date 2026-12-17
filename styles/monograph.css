@@ -2378,7 +2378,7 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
   color: #ffffff;
 }
 
-/* 1-Min HR Brief reading mode trims heavy interactive 3D/lab/simulator bands cleanly while keeping #about & #skills-matrix */
+/* Executive Summary reading mode trims heavy interactive 3D/lab/simulator bands cleanly while keeping #about & #skills-matrix */
 [data-view-mode="hr"] #simulators,
 [data-view-mode="hr"] #fundamentals,
 [data-view-mode="hr"] #purdue-section,

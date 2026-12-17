@@ -15,10 +15,10 @@
     {
       id: "motor",
       img: "assets/media/motor_rs485.webp",
-      title_en: "15 kW Motor Protection Bench (PT INKA EDC)",
-      title_id: "Bench Proteksi Motor 15 kW (PT INKA EDC)",
-      spec_en: "PM2230 RS-485 · 3x 300/5 A CT · Trip 29.49 A · DOL Debounce 7.0 s · Core 0 HMI <10 ms",
-      spec_id: "PM2230 RS-485 · 3x CT 300/5 A · Trip 29,49 A · Debounce DOL 7,0 dtk · HMI Core 0 <10 ms",
+      title_en: "15 kW Motor Protection Bench (PT INKA (Persero))",
+      title_id: "Bench Proteksi Motor 15 kW (PT INKA (Persero))",
+      spec_en: "PM2230 RS-485 · 3x 300/5 A CT · Trip 29.49 A · DOL Debounce 7.0 s · Core 0 HMI < 10 ms",
+      spec_id: "PM2230 RS-485 · 3x CT 300/5 A · Trip 29,49 A · Debounce DOL 7,0 dtk · HMI Core 0 < 10 ms",
       href: "projects/motor-scada/",
       cta_en: "Open Case Study ->",
       cta_id: "Buka Studi Kasus ->",
@@ -37,10 +37,10 @@
     {
       id: "pln",
       img: "assets/diagrams/saidi_comparison_2024.svg",
-      title_en: "PT PLN ULP Kartasura Internship: 2024 SAIDI With vs Without PDKB",
-      title_id: "Kerja Praktik PT PLN ULP Kartasura: SAIDI 2024 Dengan vs Tanpa PDKB",
-      spec_en: "347 PDKB Jobs · 908,834 Customers · SAIDI -55% · SAIFI -68% · 18,143.2 kWh · 0 K3 incidents",
-      spec_id: "347 Pekerjaan PDKB · 908.834 Pelanggan · SAIDI -55% · SAIFI -68% · 18.143,2 kWh · 0 insiden K3",
+      title_en: "PT PLN (Persero) Internship: 2024 SAIDI With vs Without PDKB",
+      title_id: "Kerja Praktik PT PLN (Persero): SAIDI 2024 Dengan vs Tanpa PDKB",
+      spec_en: "347 PDKB Jobs · regional network Customers · SAIDI -55% · SAIFI -68% · 18,143.2 kWh · 0 HSE/K3 incidents",
+      spec_id: "347 Pekerjaan PDKB · jaringan regional Pelanggan · SAIDI -55% · SAIFI -68% · 18.143,2 kWh · 0 insiden K3",
       href: "projects/pln-20kv-pdkb/",
       cta_en: "Open Case Study ->",
       cta_id: "Buka Studi Kasus ->",
@@ -59,7 +59,7 @@
     {
       id: "enterprise",
       img: "assets/media/p2_portal_concept.webp",
-      title_en: "6-Division Cost Governance (Clean-Room Concept)",
+      title_en: "Multi-Division Cost Governance (Clean-Room Concept)",
       title_id: "Tata Kelola Biaya 6 Divisi (Konsep Clean-Room)",
       spec_en: "Laravel 11 · 394 Tests · 6,255 Assertions · SHA-256 Chain · HTTP 304 ETag (-85% Payload)",
       spec_id: "Laravel 11 · 394 Tes · 6.255 Asersi · Rantai SHA-256 · HTTP 304 ETag (-85% Payload)",
@@ -77,7 +77,7 @@
       name_id: "Jaringan 20 kV, CT & Sensor PT100",
       sub: "300/5 A CT · +/-0.5 \u00b0C · 5 kV EL817",
       proto_en: "3-wire PT100 SPI, 300/5 A CT burden scaling, hardwired NC E-Stop",
-      proto_id: "PT100 3-kawat SPI, rasio CT 300/5 A, rangkaian E-Stop NC keras",
+      proto_id: "PT100 3 kawat SPI, rasio CT 300/5 A, rangkaian E-Stop NC keras",
       proof_en: "347 PDKB live-line points (18,143.197 kWh saved) + 600 Wp Solar PV (-87.6% CAPEX)",
       proof_id: "347 titik PDKB bertegangan (18.143,197 kWh hemat) + PJU Solar 600 Wp (-87,6% CAPEX)",
       dials: [
@@ -107,11 +107,11 @@
       tag: "L2 · WEB SCADA",
       name_en: "ESP32 Core 0 HMI & Modbus",
       name_id: "HMI Web SCADA Core 0 & Modbus",
-      sub: "<10 ms Push · ISA-101 · RS-485 9600",
+      sub: "< 10 ms Push · ISA-101 · RS-485 9600",
       proto_en: "RS-485 Schneider PM2230 RTU, SoftAP 192.168.4.1, Sparkplug B / ThingsBoard MQTT",
       proto_id: "RS-485 Schneider PM2230 RTU, SoftAP 192.168.4.1, Sparkplug B / MQTT",
-      proof_en: "Non-blocking <10 ms live SLD telemetry isolated cleanly from trip logic",
-      proof_id: "Telemetri SLD WebSocket <10 ms terisolasi penuh tanpa mengganggu logika trip",
+      proof_en: "Non-blocking < 10 ms live SLD telemetry isolated cleanly from trip logic",
+      proof_id: "Telemetri SLD WebSocket < 10 ms terisolasi penuh tanpa mengganggu logika trip",
       dials: [
         { lbl_en: "HMI Latency", lbl_id: "Latensi HMI", val: "< 10 ms", angle: -32 },
         { lbl_en: "RS-485 Baud", lbl_id: "Baud RS-485", val: "9600 bps", angle: 22 },
@@ -272,8 +272,8 @@
     });
   }
 
-  /* 2. Exuvia Single-Clock Optical UI Scan Sweep */
-  function initExuviaScan() {
+  /* 2. Single-Clock Optical UI Scan Sweep */
+  function initOpticalScan() {
     var scanBtn = byId("studio-scan-btn");
     var hud = byId("scan-hud-readout");
     if (!scanBtn) return;
@@ -667,7 +667,7 @@
   window.addEventListener("obp:langchange", sync3DStudioLanguage);
 
   initFolvraAndTilt();
-  initExuviaScan();
+  initOpticalScan();
   initExploded3D();
   initLightbox();
   initTwin3DControls();

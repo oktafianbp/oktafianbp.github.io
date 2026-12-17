@@ -276,7 +276,7 @@
     ] : [
       "Candidate: Oktafian Bayu Prakosa, S.T. (B.Eng. Electrical UII IABEE, GPA 3.20/4.00, ETS TOEFL ITP 590 Listening C1)",
       "Role Fit (" + selected.length + "/" + scChecks.length + "): " + matchedText,
-      "Verified Proof: PT PLN 20 kV (347 PDKB jobs, 18,143.2 kWh, 0 K3 incidents) | PT INKA 15 kW SCADA & Cost API (394 tests) | JUPAMU DOI",
+      "Verified Proof: PT PLN 20 kV (347 PDKB jobs, 18,143.2 kWh, 0 HSE/K3 incidents) | PT INKA 15 kW SCADA & Cost API (394 tests) | JUPAMU DOI",
       "Availability: Immediate start, shift & nationwide/global relocation ready" + (noteStr ? " | Notes: " + noteStr : ""),
       "Portfolio & CV: https://oktafianbp.github.io/ | Matching CV PDF: " + cvInfo.url
     ];

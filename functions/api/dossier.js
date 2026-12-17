@@ -29,7 +29,7 @@ export async function onRequestGet(context) {
       portfolio_edge: "https://oktafianbp-portfolio.pages.dev/",
       json_resume: "https://oktafianbp.github.io/resume.json",
       llms_txt: "https://oktafianbp.github.io/llms.txt",
-      notion_public: "https://bit.ly/oktafianbp-portfolio",
+      notion_public: "https://oktafianbp.github.io/",
       github: "https://github.com/oktafianbp",
       linkedin: "https://www.linkedin.com/in/oktafianbp/",
     },

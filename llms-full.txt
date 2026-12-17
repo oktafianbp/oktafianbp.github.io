@@ -1,4 +1,4 @@
-# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer (20.0.0)
+# Oktafian Bayu Prakosa, S.T. - Electrical, Power & Automation Engineer (20.0.0)
 
 > Canonical Web: https://oktafianbp.github.io/
 > Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
@@ -10,7 +10,7 @@
 > Remote MCP Server: https://oktafianbp-portfolio.pages.dev/api/mcp
 > JSON Resume v1.0.0: https://oktafianbp.github.io/resume.json
 > Full Dossier Markdown: https://oktafianbp.github.io/llms-full.txt
-> Email: ooktafian77@gmail.com | Location: Madiun & Yogyakarta, Indonesia | Status: Immediately Available, Open to Global Relocation
+> Email: ooktafian77@gmail.com | Location: Madiun, East Java, Indonesia | Status: Immediately Available, Open to Global Relocation
 
 ## Verified Academic & English Credentials
 - B.Eng. (S.T.) Electrical Engineering, Universitas Islam Indonesia (BAN-PT Unggul & IABEE Accredited, Full Signatory of the IEA Washington Accord, GPA 3.20 / 4.00). Individual course letter grades omitted by policy.
@@ -22,7 +22,6 @@
 - Dedicated Hubs: https://oktafianbp.github.io/3d-showcase/ | https://oktafianbp.github.io/projects/ | https://oktafianbp.github.io/notes/
 - Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
 - Engineering Simulation Labs (9 Public + 2 WASM): https://oktafianbp.github.io/labs/
-- Public Notion Portfolio: https://bit.ly/oktafianbp-portfolio
 - GitHub (Canonical): https://github.com/oktafianbp | GitLab (Mirror): https://gitlab.com/oktafianbp | LinkedIn: https://www.linkedin.com/in/oktafianbp
 
 ## 2-Page ATS PDF Downloads (Google Drive)
@@ -31,23 +30,23 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): 461a726ab12a
+Manifest Digest (SHA-256): 264f66c1dfd1
 
 ---
 
 ## Flagship Case Studies (Detailed)
 
-### 01 - 15 kW 3-Phase Motor Protection & Dual-Core SCADA (PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present)
+### 01 - 15 kW 3-Phase Motor Protection & Dual-Core SCADA (PT Industri Kereta Api (Persero) · Aug 2026 - Present)
 - URL: https://oktafianbp.github.io/projects/motor-scada/ | Repo: https://github.com/oktafianbp/industrial-3phase-motor-protection-scada
 - Summary: Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.
 - Metrics: < 10 ms SCADA | 180 A DOL Debounce | 300/5 A CT + NVS Latch
 - Stack: ESP32 FreeRTOS, Modbus RTU, IEC 60947-4-1, Fuji SC-N2
 - Decision (ADR): Pinned Schneider PM2230 RS-485 polling (Float32 ABCD decode), MAX31865 PT100 filtering, 7.0 s inrush debouncing, and NVS persistent fault latching strictly to FreeRTOS Core 1, passing frames via mutex-guarded queues to Core 0 WebSocket HMI tasks.
 
-### 02 - PT PLN 20 kV Distribution Operations & PDKB Live-Line Reliability (PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Kerja Praktik) · Oct - Nov 2024)
+### 02 - 20 kV Distribution Operations & PDKB Live-Line Reliability (PT PLN (Persero) (Kerja Praktik) · Oct - Nov 2024)
 - URL: https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
-- Summary: Industrial internship (Kerja Praktik) at PT PLN ULP Kartasura: supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs serving 908,834 customers (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).
-- Metrics: 18,143.2 kWh Saved | Rp 20.57M Protected | >55% SAIDI / 68% SAIFI Cut
+- Summary: Industrial internship (Kerja Praktik) at PT PLN (Persero): supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs on an active 20 kV distribution network (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).
+- Metrics: 18,143.2 kWh Saved | verified utility energy avoided Protected | >55% SAIDI / 68% SAIFI Cut
 - Stack: IEEE 1366, 20 kV Switchgear, PUIL 2020, pandapower
 - Decision (ADR): Verified customer-weighted SAIDI/SAIFI reductions across all 347 signed PDKB jobs using three-phase active energy accounting (E_safe = sqrt(3) x 20 kV x I x cos(phi) x t) and modeled feeder continuity in pandapower.
 
@@ -58,12 +57,12 @@ Manifest Digest (SHA-256): 461a726ab12a
 - Stack: 600 Wp Solar PV, LiFePO4 BESS, LDR Dusk-to-Dawn, pvlib LCOE
 - Decision (ADR): Led a 5-member multidisciplinary KKN UII team to design, discharge-test, and commission six standalone 100 Wp + 128-LED + LiFePO4 solar poles with automatic LDR dusk-to-dawn switching instead of extending grid wiring.
 
-### 04 - 6-Division Enterprise Cost Governance API [NDA-Sanitized Reference] (PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data))
+### 04 - Multi-Division Enterprise Cost Governance API (Reference Architecture) (PT INKA (Persero) · Clean-Room Architecture Only (Zero Proprietary Data))
 - URL: https://oktafianbp.github.io/projects/enterprise-cost-governance/ | Repo: https://github.com/oktafianbp/enterprise-manufacturing-cost-governance
-- Summary: Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.
-- Metrics: 394 PHPUnit Tests | -85% ETag Payload | SHA-256 + ISO 37001 SoD
+- Summary: Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing role-based Segregation of Duties (RBAC), HTTP 409/422 write locks, and a SHA-256 audit chain.
+- Metrics: 394 PHPUnit Tests | -85% ETag Payload | SHA-256 + RBAC Segregation of Duties
 - Stack: Laravel 11 / PHP 8.3, MySQL 8.0, OWASP Top 10, SHA-256 Chain
-- Decision (ADR): Implemented integer minor-unit arithmetic, database row locking (lockForUpdate()) returning HTTP 409/422 on locked states, 22-persona RBAC Segregation of Duties aligned with ISO 37001 principles, and an append-only SHA-256 audit hash chain.
+- Decision (ADR): Implemented integer minor-unit arithmetic, database row locking (lockForUpdate()) returning HTTP 409/422 on locked states, 22-persona RBAC Segregation of Duties aligned with RBAC governance principles, and an append-only SHA-256 audit hash chain.
 
 ### 05 - Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT (UII Automation & Embedded Systems Labs · 2024 - 2025)
 - URL: https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/ | Repo: https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite
@@ -76,19 +75,19 @@ Manifest Digest (SHA-256): 461a726ab12a
 
 ## Engineering Field Notes (4 Technical Monographs)
 - **Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce**: https://oktafianbp.github.io/notes/ct-300-5-inrush-iec60947/ (IEC 60947-4-1 · MOTOR PROTECTION)
-  - Summary: Field sizing tradeoffs from the PT INKA EDC 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.
+  - Summary: Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.
 - **Dual-Core ESP32 Partitioning and 5 kV EMC Isolation for Sub-10 ms Web SCADA**: https://oktafianbp.github.io/notes/esp32-dualcore-emc-isolation/ (EMBEDDED RTOS · EMC HARDENING)
   - Summary: How isolating Wi-Fi/WebSocket networking on Core 0 from deterministic RS-485 Modbus RTU and trip logic on Core 1 eliminates jitter and prevents brownout resets next to 380 VAC contactors.
 - **Quantifying 20 kV Live-Line PDKB Reliability Gains with IEEE 1366 SAIDI and SAIFI**: https://oktafianbp.github.io/notes/pln-20kv-pdkb-ieee1366-saidi/ (20 KV UTILITY POWER · IEEE 1366)
-  - Summary: Lessons from evaluating 347 energized 20 kV live-line maintenance jobs at PT PLN (Persero) UP3 Surakarta - ULP Kartasura across 908,834 customers with 18,143.2 kWh saved and 0 K3 incidents.
-- **Enforcing ISO 37001 Segregation of Duties with SHA-256 Hash Chains and HTTP 409 Locks**: https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/ (ENTERPRISE GOVERNANCE · DEVSECOPS)
-  - Summary: Clean-room architectural patterns from a 6-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.
+  - Summary: Lessons from evaluating 347 energized 20 kV live-line maintenance jobs at PT PLN (Persero) across a regional 20 kV distribution network with 18,143.2 kWh saved and 0 HSE/K3 incidents.
+- **Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks**: https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/ (ENTERPRISE GOVERNANCE · DEVSECOPS)
+  - Summary: Clean-room architectural patterns from a multi-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.
 
 ---
 
 ## 9 Verified Computational Colab Pro Labs (Zero-Login Reports)
 - **Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)**: https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/
-  - KPIs: Live-Line Jobs: 347 PDKB Ops, Energy Saved: 18,143.2 kWh PT PLN PDKB, Revenue Protected: Rp 20.57M PLN Tariff, SAIDI / SAIFI Cut: >55% / 68% IEEE 1366
+  - KPIs: Live-Line Jobs: 347 PDKB Ops, Energy Saved: 18,143.2 kWh PT PLN PDKB, Revenue Protected: verified utility energy avoided PLN Tariff, SAIDI / SAIFI Cut: >55% / 68% IEEE 1366
   - Provenance: verified 2026-12-06, seed=2024, samples=25000, sha256=29ebc97f7b39986d
 - **Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination**: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/ | Live WASM: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/wasm/
   - KPIs: Nominal Current: 25.64 A 15 kW 400V, IEC Trip Threshold: >= 29.49 A 1.15x In, DOL Inrush Peak: 180.0 A 0-4.5 s, Trip Latch Speed: < 10 ms FreeRTOS Core 1
@@ -121,5 +120,5 @@ Manifest Digest (SHA-256): 461a726ab12a
 - **L0 / Field Power & Protection** | Core: IEC 60947-4-1 Motor Panels, 20 kV Distribution & PDKB, 300/5 A CT & Schneider PM2230, 3-Wire PT100 & MAX31865, EL817 5 kV Opto-Isolation, Off-Grid LiFePO4 Solar PV | Applied: PUIL 2020 (SNI 0225:2020), K3 Live-Line Safety Audit, Fuji SC-N2 AC-3 Contactors, PWM SCC & XL4015 Buck DC-DC, AutoCAD Electrical | Exposure: ETAP Load-Flow / Protection, LTspice & Proteus, Blender 3D IP Enclosures
 - **L1 / PLC & Embedded Control** | Core: Siemens SIMATIC S7-1200, TIA Portal (LAD / FBD / SCL), IEC 61131-3 Safety Interlocks, ESP32 Dual-Core FreeRTOS, Arduino C/C++ Firmware | Applied: Beckhoff TwinCAT 3 (ST), S7-PLCSIM Validation, NVS Flash Fault Latching, HC-SR04 / TCRT5000 / DHT22, MQ-135 / IR Flame / SSD1306 | Exposure: TwinSAFE & Scope View, ESP8266 Dual-MCU UART, PID Thermal & Level Loops
 - **L2 / Fieldbus, SCADA & IIoT** | Core: Modbus RTU (EIA/TIA-485-A), WebSocket HMI (< 10 ms), ANSI/ISA-101 / IEC 63303 HMI, ANSI/ISA-18.2 Alarm Tiers, SIM7000E 4G LTE / NB-IoT | Applied: MQTT & Sparkplug B Tags, MikroTik VLAN / Routing (UKK), Wireshark Packet Diagnostics, Blynk Cloud & SMS Push, 9600 bps UART Multiplexing | Exposure: IEC 62443-3-2 Segmentation, NIST SP 800-82 Rev. 3, OPC UA Concepts
-- **L3 / Enterprise Fullstack & AppSec** | Core: Laravel 11 / PHP 8.3, MySQL 8.0 (InnoDB / SQL), REST API (OpenAPI 3.1), HTML5 / Modern CSS / Vanilla JS, PHPUnit & Pytest (394+ Tests) | Applied: OWASP Top 10:2025 / ASVS 5.0, SHA-256 Append-Only Audit, RBAC & SoD Write-Locks, ETag Caching & SSE, W3C DTCG OKLCH & WCAG 2.2 AA | Exposure: ISO 37001 Governance Controls, RFC 7807 Problem JSON, OpenAPI 3.1 & Edge API Contracts
+- **L3 / Enterprise Fullstack & AppSec** | Core: Laravel 11 / PHP 8.3, MySQL 8.0 (InnoDB / SQL), REST API (OpenAPI 3.1), HTML5 / Modern CSS / Vanilla JS, PHPUnit & Pytest (394+ Tests) | Applied: OWASP Top 10:2025 / ASVS 5.0, SHA-256 Append-Only Audit, RBAC & SoD Write-Locks, ETag Caching & SSE, W3C DTCG OKLCH & WCAG 2.2 AA | Exposure: RBAC governance Governance Controls, RFC 7807 Problem JSON, OpenAPI 3.1 & Edge API Contracts
 - **L4 / Edge Cloud, Data & AI Automation** | Core: Python (NumPy / SciPy / Matplotlib), GitHub Actions CI/CD (SHA-Pinned), GitLab CI/CD & Dual-Forge, Google Colab Pro Notebooks, Gaussian Naive Bayes / TinyML | Applied: pandapower & pvlib, emlearn C99 Quantization, Monte Carlo VaR (100k Trials), Cloudflare Pages Functions, Playwright + axe-core QA, Docker & Linux CLI, marimo Pyodide WASM | Exposure: MATLAB / Simulink, CycloneDX 1.6 SBOM & Gitleaks, Docs-as-Code (Jinja2 / PDF/A)

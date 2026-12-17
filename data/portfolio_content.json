@@ -5,13 +5,13 @@
     "domain": "https://oktafianbp.github.io",
     "edge_domain": "https://oktafianbp-portfolio.pages.dev",
     "email": "ooktafian77@gmail.com",
-    "location": "Madiun & Yogyakarta, Indonesia",
+    "location": "Madiun, East Java, Indonesia",
     "availability": "Available · Indonesia & Global Relocation",
-    "role_title": "OT-IT Systems Engineer: Industrial Power Protection to Audited Enterprise Software",
+    "role_title": "Electrical, Power & Automation Engineer (20 kV Systems, Motor Protection, PLC/SCADA & IIoT)",
     "github_url": "https://github.com/oktafianbp",
     "gitlab_url": "https://gitlab.com/oktafianbp",
     "linkedin_url": "https://www.linkedin.com/in/oktafianbp",
-    "notion_url": "https://bit.ly/oktafianbp-portfolio",
+    "notion_url": "https://oktafianbp.github.io/",
     "toefl_pdf": "assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf",
     "resumes": {
       "track_a": {
@@ -40,9 +40,9 @@
     "llms_full_url": "llms-full.txt"
   },
   "hero": {
-    "kicker": "ELECTRICAL, IIOT & FULL-STACK SYSTEMS · INDONESIA / GLOBAL RELOCATION",
-    "h1": "OT-IT Systems Engineer: Industrial Power Protection to Audited Enterprise Software.",
-    "lead": "Oktafian Bayu Prakosa, S.T. bridges 20 kV utility reliability and IEC 60947 motor protection panels with CI-verified web software. Validated across PT PLN UP3 Surakarta (18,143.2 kWh preserved, zero K3 incidents) and PT INKA EDC (15 kW motor SCADA, 394 automated tests).",
+    "kicker": "ELECTRICAL, POWER & AUTOMATION ENGINEERING · INDONESIA / GLOBAL",
+    "h1": "Electrical, Power & Automation Engineer: 20 kV Systems, Motor Protection & Industrial IIoT.",
+    "lead": "Oktafian Bayu Prakosa, S.T. (B.Eng. UII, IABEE Washington Accord, TOEFL ITP 590) designs and validates 15 kW 3-phase motor protection panels, PLC/SCADA controls, and 20 kV distribution reliability studies. Across industrial placements and field deployments, his work spans 347 live-line PDKB jobs (18,143.2 kWh avoided, 0 HSE/K3 incidents) and production web software backed by 394 automated tests.",
     "cta_primary": {
       "label": "Download ATS CV (PDF)",
       "href": "#dossier"
@@ -51,13 +51,13 @@
       "label": "Explore Flagship Systems",
       "href": "#work"
     },
-    "proof_strip": "PT PLN 20 kV PDKB · PT INKA EDC · IABEE Washington Accord · ETS TOEFL ITP 590 (Listening C1)"
+    "proof_strip": "15 kW Motor SCADA (IEC 60947) · 20 kV PDKB Reliability (IEEE 1366) · IABEE Washington Accord · ETS TOEFL ITP 590 (Listening C1)"
   },
   "kpi_strip": [
     {
       "value": "18,143.2 kWh",
       "label": "Utility Energy Preserved",
-      "sub": "347 PT PLN 20 kV PDKB jobs (>55% SAIDI cut)"
+      "sub": "347 live-line 20 kV PDKB jobs (>55% SAIDI cut)"
     },
     {
       "value": "< 10 ms",
@@ -101,7 +101,7 @@
       "key": "l3",
       "code": "L3 · ENTERPRISE",
       "title": "Governance APIs & DevSecOps",
-      "desc": "Laravel 11 ISO 37001 SoD, SHA-256 audit chain (394 tests), SHA-pinned CI/CD & SBOM.",
+      "desc": "Laravel 11 RBAC Segregation of Duties, SHA-256 audit chain (394 tests), SHA-pinned CI/CD & SBOM.",
       "jump": "projects/enterprise-cost-governance/"
     },
     {
@@ -120,7 +120,7 @@
       "cats": "power software",
       "badge": "INDUSTRIAL AUTOMATION & EMBEDDED",
       "title": "15 kW 3-Phase Motor Protection & Dual-Core SCADA",
-      "org": "PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present",
+      "org": "PT Industri Kereta Api (Persero) · Aug 2026 - Present",
       "summary": "Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.",
       "metrics": [
         "< 10 ms SCADA",
@@ -209,13 +209,13 @@
       "num": "02",
       "fig_code": "FIG. 02 / IEEE 1366",
       "cats": "power",
-      "badge": "KERJA PRAKTIK · PT PLN ULP KARTASURA",
-      "title": "PT PLN 20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "org": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Kerja Praktik) · Oct - Nov 2024",
-      "summary": "Industrial internship (Kerja Praktik) at PT PLN ULP Kartasura: supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs serving 908,834 customers (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).",
+      "badge": "KERJA PRAKTIK · PT PLN UTILITY DISTRIBUTION",
+      "title": "20 kV Distribution Operations & PDKB Live-Line Reliability",
+      "org": "PT PLN (Persero) (Kerja Praktik) · Oct - Nov 2024",
+      "summary": "Industrial internship (Kerja Praktik) at PT PLN (Persero): supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs on an active 20 kV distribution network (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).",
       "metrics": [
         "18,143.2 kWh Saved",
-        "Rp 20.57M Protected",
+        "verified utility energy avoided Protected",
         ">55% SAIDI / 68% SAIFI Cut"
       ],
       "stack": [
@@ -227,34 +227,34 @@
       "cover_img": "assets/diagrams/saidi_comparison_2024.svg",
       "cover_w": 820,
       "cover_h": 230,
-      "cover_alt": "PT PLN UP3 Surakarta 2024 monthly SAIDI comparison with vs without PDKB live-line maintenance",
+      "cover_alt": "PT PLN (Persero) 2024 monthly SAIDI comparison with vs without PDKB live-line maintenance",
       "lab_slug": "01-pln-20kv-pdkb-solar-lcoe",
       "sim_id": "sim-power-pdkb",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
-      "context": "Medium-voltage 20 kV feeder maintenance normally forces planned customer blackouts unless performed via Live-Line Maintenance (PDKB). During my Kerja Praktik at PT PLN (Persero) ULP Kartasura, UP3 Surakarta (Oct - Nov 2024), I supported field distribution operations and audited six months of signed PDKB maintenance records.",
+      "context": "Medium-voltage 20 kV feeder maintenance normally forces planned customer blackouts unless performed via Live-Line Maintenance (PDKB). During my Kerja Praktik at PT PLN (Persero) utility distribution operations (Oct - Nov 2024), I supported field distribution operations and audited six months of signed PDKB maintenance records.",
       "constraints": [
         "Strict K3 electrical safety compliance around energized 20 kV transformers, PMT circuit breakers, LBS, DS, and protection relays during PEPARNAS XVII national event standby.",
         "Quantify customer-weighted reliability improvements rigorously under IEEE 1366 SAIDI and SAIFI definitions across 347 signed PDKB work orders.",
-        "Calculate preserved three-phase active energy (kWh) and protected utility revenue across feeder load profiles serving 908,834 customers."
+        "Calculate preserved three-phase active energy (kWh) and protected utility revenue across feeder load profiles on an active 20 kV distribution network."
       ],
       "decision": "Verified customer-weighted SAIDI/SAIFI reductions across all 347 signed PDKB jobs using three-phase active energy accounting (E_safe = sqrt(3) x 20 kV x I x cos(phi) x t) and modeled feeder continuity in pandapower.",
       "what_broke": "Unverified monthly averages can overstate reliability gains if feeder customer counts are unweighted. Weighting every PDKB work order against its actual affected customer count and feeder load isolated true IEEE 1366 SAIDI (>55% cut) and SAIFI (68% cut) improvements.",
       "outcomes": [
-        "Preserved 18,143.197 kWh and Rp 20,566,420.53 in utility revenue across 347 signed PDKB live-line interventions.",
-        "Documented >55% SAIDI reduction and 68% SAIFI reduction across 908,834 customers in PT PLN UP3 Surakarta.",
-        "Maintained zero K3 safety incidents and zero unscheduled blackouts throughout PEPARNAS XVII 20 kV switchgear standby."
+        "Preserved 18,143.197 kWh in utility revenue across 347 signed PDKB live-line interventions.",
+        "Documented >55% SAIDI reduction and 68% SAIFI reduction across a regional 20 kV distribution network in PT PLN (Persero).",
+        "Maintained zero HSE/K3 safety incidents and zero unscheduled blackouts throughout PEPARNAS XVII 20 kV switchgear standby."
       ],
       "equation": "E_preserved = sqrt(3) x 20 kV x I_feeder x cos(phi) x t_duration | SAIDI_gain = sum(U_i x N_i) / N_total (>55% reduction)",
       "code_lang": "Python (IEEE 1366 & 20 kV PDKB Reliability Calculator)",
-      "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during 20 kV PDKB live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 3)\n\n# Verified 6-month PT PLN UP3 Surakarta / ULP Kartasura baseline:\n# 347 signed PDKB jobs -> 18,143.197 kWh preserved | Rp 20,566,420.53 protected",
+      "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during 20 kV PDKB live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 3)\n\n# Verified 6-month PT PLN (Persero) / utility distribution operations baseline:\n# 347 signed PDKB jobs -> 18,143.197 kWh preserved | verified utility energy avoided protected",
       "gallery": [],
       "diagrams": [
         {
           "src": "assets/diagrams/saidi_comparison_2024.svg",
           "w": 820,
           "h": 230,
-          "caption": "PT PLN UP3 Surakarta 2024 Monthly SAIDI With vs Without PDKB Live-Line Maintenance",
-          "alt": "PT PLN UP3 Surakarta 2024 SAIDI monthly comparison chart"
+          "caption": "PT PLN (Persero) 2024 Monthly SAIDI With vs Without PDKB Live-Line Maintenance",
+          "alt": "PT PLN (Persero) 2024 SAIDI monthly comparison chart"
         },
         {
           "src": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
@@ -339,16 +339,16 @@
     {
       "id": "enterprise-cost-governance",
       "num": "04",
-      "fig_code": "FIG. 04 / ISO 37001",
+      "fig_code": "FIG. 04 / RBAC governance",
       "cats": "software",
       "badge": "ENTERPRISE BACKEND & TECH RISK [NDA-SANITIZED]",
-      "title": "6-Division Enterprise Cost Governance API [NDA-Sanitized Reference]",
-      "org": "PT INKA EDC · Clean-Room Architecture Only (Zero Proprietary Data)",
-      "summary": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing ISO 37001 Segregation of Duties, HTTP 409/422 write locks, and a SHA-256 audit chain.",
+      "title": "Multi-Division Enterprise Cost Governance API (Reference Architecture)",
+      "org": "PT INKA (Persero) · Clean-Room Architecture Only (Zero Proprietary Data)",
+      "summary": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing role-based Segregation of Duties (RBAC), HTTP 409/422 write locks, and a SHA-256 audit chain.",
       "metrics": [
         "394 PHPUnit Tests",
         "-85% ETag Payload",
-        "SHA-256 + ISO 37001 SoD"
+        "SHA-256 + RBAC Segregation of Duties"
       ],
       "stack": [
         "Laravel 11 / PHP 8.3",
@@ -359,7 +359,7 @@
       "cover_img": "assets/media/p2_portal_concept.webp",
       "cover_w": 1088,
       "cover_h": 771,
-      "cover_alt": "Clean-room 6-division cost governance boundary and RBAC workflow diagram",
+      "cover_alt": "Clean-room multi-division cost governance boundary and RBAC workflow diagram",
       "lab_slug": "04-cost-governance-var-sha256",
       "sim_id": "sim-cost-governance",
       "repo_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
@@ -369,7 +369,7 @@
         "Prevent race conditions when multiple divisions revise the same BOM quotation simultaneously.",
         "Guarantee cryptographic tamper detection if any database record changes outside API controls."
       ],
-      "decision": "Implemented integer minor-unit arithmetic, database row locking (lockForUpdate()) returning HTTP 409/422 on locked states, 22-persona RBAC Segregation of Duties aligned with ISO 37001 principles, and an append-only SHA-256 audit hash chain.",
+      "decision": "Implemented integer minor-unit arithmetic, database row locking (lockForUpdate()) returning HTTP 409/422 on locked states, 22-persona RBAC Segregation of Duties aligned with RBAC governance principles, and an append-only SHA-256 audit hash chain.",
       "what_broke": "Early prototypes permitted approvers within one division to bypass sequential review states during concurrent clicks. Enforcing explicit state-machine transition guards plus HTTP 422 freeze enforcement on UNDER_REVIEW and APPROVED records eliminated every tested conflict vector.",
       "outcomes": [
         "Verified 394 passing PHPUnit E2E tests and >6,255 assertions in clean-room CI pipelines.",
@@ -384,8 +384,8 @@
           "src": "assets/media/p2_portal_concept.webp",
           "w": 1088,
           "h": 771,
-          "caption": "Clean-room 6-division cost estimation workflow concept (NDA-sanitized synthetic data)",
-          "alt": "Conceptual 6-division portal navigation boundary diagram"
+          "caption": "Clean-room multi-division cost estimation workflow concept (NDA-sanitized synthetic data)",
+          "alt": "Conceptual multi-division portal navigation boundary diagram"
         }
       ],
       "diagrams": [
@@ -393,7 +393,7 @@
           "src": "assets/diagrams/conceptual_cost_flow_dummy.svg",
           "w": 760,
           "h": 220,
-          "caption": "[NDA-Sanitized] 6-Division Sequential Approval & RBAC State Machine",
+          "caption": "[NDA-Sanitized] Multi-Division Sequential Approval & RBAC State Machine",
           "alt": "NDA-sanitized multi-division cost approval flow diagram"
         },
         {
@@ -552,9 +552,9 @@
       "num": "01",
       "year": "2026",
       "cat": "plc",
-      "badge": "PT INKA EDC · HARDWARE + SCADA",
+      "badge": "PT INKA (Persero) · HARDWARE + SCADA",
       "title": "15 kW 3-Phase Motor Protection & Dual-Core Web SCADA",
-      "org": "PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present",
+      "org": "PT Industri Kereta Api (Persero) · Aug 2026 - Present",
       "summary": "Bench-validated IEC 60947-4-1 compressor protection panel isolating 500 ms Schneider PM2230 Modbus RS-485 & PT100 auto-trip on ESP32 Core 1 from < 10 ms Web SCADA on Core 0 via 5 kV EL817 optocouplers.",
       "metrics": "< 10 ms HMI · 300/5 A Class 0.5 CT · 7.0 s DOL debounce · NVS latch",
       "stack": [
@@ -573,10 +573,10 @@
       "num": "02",
       "year": "2026",
       "cat": "software",
-      "badge": "PT INKA EDC · ENTERPRISE API",
-      "title": "6-Division Manufacturing Cost & Approval Governance [Clean-Room]",
-      "org": "PT Industri Kereta Api (Persero) EDC · Aug 2026 - Present",
-      "summary": "Co-architected multi-division railcar tender cost & executive approval platform enforcing ISO 37001 Segregation of Duties, fixed-precision Incoterms 2020 ladders, HTTP 409/422 locks, and SHA-256 hash-chained audit logs.",
+      "badge": "PT INKA (Persero) · ENTERPRISE API",
+      "title": "Multi-Division Manufacturing Cost & Approval Governance [Clean-Room]",
+      "org": "PT Industri Kereta Api (Persero) · Aug 2026 - Present",
+      "summary": "Co-architected multi-division railcar tender cost & executive approval platform enforcing role-based Segregation of Duties (RBAC), fixed-precision Incoterms 2020 ladders, HTTP 409/422 locks, and SHA-256 hash-chained audit logs.",
       "metrics": "394 PHPUnit tests (>6,255 assertions) · -85% HTTP 304 ETag · 29 smoke checks",
       "stack": [
         "Laravel 11",
@@ -594,11 +594,11 @@
       "num": "03",
       "year": "2024",
       "cat": "power",
-      "badge": "KERJA PRAKTIK · PT PLN ULP KARTASURA",
-      "title": "PT PLN 20 kV Distribution Operations & PDKB Live-Line Study",
-      "org": "PT PLN (Persero) UP3 Surakarta - ULP Kartasura (Kerja Praktik) · Oct - Nov 2024",
-      "summary": "Executed K3-supervised live 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII zero-outage standby and quantified 347 signed PDKB live-line jobs across 908,834 customers under IEEE 1366.",
-      "metrics": "18,143.197 kWh & Rp 20.57M saved · >55% SAIDI & 68% SAIFI cut · 0 K3 incidents",
+      "badge": "KERJA PRAKTIK · PT PLN UTILITY DISTRIBUTION",
+      "title": "20 kV Distribution Operations & PDKB Live-Line Study",
+      "org": "PT PLN (Persero) (Kerja Praktik) · Oct - Nov 2024",
+      "summary": "Executed K3-supervised live 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII zero-outage standby and quantified 347 signed PDKB live-line jobs across a regional 20 kV distribution network under IEEE 1366.",
+      "metrics": "18,143.197 kWh utility energy preserved · >55% SAIDI & 68% SAIFI cut · 0 HSE/K3 incidents",
       "stack": [
         "20 kV Switchgear",
         "IEEE 1366",
@@ -743,7 +743,7 @@
   "archive_index": [
     {
       "year": "2026",
-      "title": "15 kW 3-Phase Motor Protection & Dual-Core Web SCADA (PT INKA EDC)",
+      "title": "15 kW 3-Phase Motor Protection & Dual-Core Web SCADA (PT INKA (Persero))",
       "discipline": "Industrial Power & SCADA",
       "proof": "< 10 ms HMI · 300/5 A CT · 7.0 s DOL debounce · 5 kV EL817 opto",
       "case_url": "projects/motor-scada/",
@@ -752,7 +752,7 @@
     },
     {
       "year": "2026",
-      "title": "6-Division Manufacturing Cost Governance API [Clean-Room] (PT INKA EDC)",
+      "title": "Multi-Division Manufacturing Cost Governance API [Clean-Room] (PT INKA (Persero))",
       "discipline": "Enterprise Software / Risk",
       "proof": "Laravel 11 · 394 tests (>6,255 assertions) · SHA-256 chain · -85% ETag",
       "case_url": "projects/enterprise-cost-governance/",
@@ -761,9 +761,9 @@
     },
     {
       "year": "2024",
-      "title": "PT PLN 20 kV Distribution Operations & PDKB Live-Line Study",
+      "title": "20 kV Distribution Operations & PDKB Live-Line Study",
       "discipline": "Utility Power / IEEE 1366",
-      "proof": "347 PDKB jobs · 18,143.197 kWh (Rp 20.57M) saved · >55% SAIDI cut · 0 K3",
+      "proof": "347 PDKB jobs · 18,143.197 kWh saved · >55% SAIDI cut · 0 K3",
       "case_url": "projects/pln-20kv-pdkb/",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
@@ -846,7 +846,7 @@
     },
     {
       "domain": "Enterprise Software & OT-IT",
-      "standards": "Aligned with ISO 37001 SoD, OWASP Top 10:2025, ASVS 5.0, NIST SP 800-82",
+      "standards": "Aligned with RBAC Segregation of Duties, OWASP Top 10:2025, ASVS 5.0, NIST SP 800-82",
       "stack": "Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, GitLab/GitHub CI, CycloneDX 1.6"
     },
     {
@@ -868,11 +868,11 @@
       },
       {
         "period": "Oct - Nov 2024",
-        "org": "PT PLN (Persero) UP3 Surakarta · ULP Kartasura",
+        "org": "PT PLN (Persero) · utility distribution operations",
         "role": "20 kV Electrical Distribution Intern · Sukoharjo",
         "bullets": [
           "Executed K3-supervised inspections across energized 20 kV switchgear, transformers, PMT circuit breakers, LBS/DS, and protection relays during PEPARNAS XVII standby (0 incidents).",
-          "Quantified 347 PDKB live-line operations serving 908,834 customers in a signed utility report, proving 18,143.197 kWh and Rp 20,566,420.53 preserved."
+          "Quantified 347 PDKB live-line operations on an active 20 kV distribution network in a signed utility report, proving 18,143.197 kWh preserved."
         ]
       },
       {
@@ -1160,7 +1160,7 @@
         {
           "name": "WebSocket HMI (< 10 ms)",
           "count": 2,
-          "href": "#sim-motor-scada"
+          "href": "scada/"
         },
         {
           "name": "ANSI/ISA-101 / IEC 63303 HMI",
@@ -1170,7 +1170,7 @@
         {
           "name": "ANSI/ISA-18.2 Alarm Tiers",
           "count": 2,
-          "href": "#sim-motor-scada"
+          "href": "scada/"
         },
         {
           "name": "SIM7000E 4G LTE / NB-IoT",
@@ -1182,7 +1182,7 @@
         {
           "name": "MQTT & Sparkplug B Tags",
           "count": 2,
-          "href": "#sim-motor-scada"
+          "href": "scada/"
         },
         {
           "name": "MikroTik VLAN / Routing (UKK)",
@@ -1283,7 +1283,7 @@
       ],
       "exposure": [
         {
-          "name": "ISO 37001 Governance Controls",
+          "name": "RBAC governance Governance Controls",
           "count": 1,
           "href": "projects/enterprise-cost-governance/"
         },
@@ -1390,7 +1390,7 @@
     {
       "id": "madiun",
       "label": "Madiun, ID (Base)",
-      "role": "PT INKA (Persero) EDC · 15 kW SCADA & Cost API",
+      "role": "PT INKA (Persero) · 15 kW SCADA & Cost API",
       "lat": -7.6298,
       "lng": 111.5239,
       "kind": "field",

@@ -3340,7 +3340,7 @@ dialog[open] {
   }
 }
 
-/* v12.0+ Recruiter 1-Min Executive Fast-Track: keep #about (GPA/IABEE/TOEFL) & #skills-matrix, hide heavy 3D/labs */
+/* v12.0+ Executive Summary Fast-Track: keep #about (GPA/IABEE/TOEFL) & #skills-matrix, hide heavy 3D/labs */
 html[data-visitor-mode="hr"] #purdue-section,
 html[data-visitor-mode="hr"] #fundamentals,
 html[data-visitor-mode="hr"] #simulators,

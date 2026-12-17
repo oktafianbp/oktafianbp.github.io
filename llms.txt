@@ -1,4 +1,4 @@
-# Oktafian Bayu Prakosa, S.T. - OT-IT Systems Engineer (20.0.0)
+# Oktafian Bayu Prakosa, S.T. - Electrical, Power & Automation Engineer (20.0.0)
 
 > Canonical Web: https://oktafianbp.github.io/
 > Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
@@ -10,7 +10,7 @@
 > Remote MCP Server: https://oktafianbp-portfolio.pages.dev/api/mcp
 > JSON Resume v1.0.0: https://oktafianbp.github.io/resume.json
 > Full Dossier Markdown: https://oktafianbp.github.io/llms-full.txt
-> Email: ooktafian77@gmail.com | Location: Madiun & Yogyakarta, Indonesia | Status: Immediately Available, Open to Global Relocation
+> Email: ooktafian77@gmail.com | Location: Madiun, East Java, Indonesia | Status: Immediately Available, Open to Global Relocation
 
 ## Verified Academic & English Credentials
 - B.Eng. (S.T.) Electrical Engineering, Universitas Islam Indonesia (BAN-PT Unggul & IABEE Accredited, Full Signatory of the IEA Washington Accord, GPA 3.20 / 4.00). Individual course letter grades omitted by policy.
@@ -22,7 +22,6 @@
 - Dedicated Hubs: https://oktafianbp.github.io/3d-showcase/ | https://oktafianbp.github.io/projects/ | https://oktafianbp.github.io/notes/
 - Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
 - Engineering Simulation Labs (9 Public + 2 WASM): https://oktafianbp.github.io/labs/
-- Public Notion Portfolio: https://bit.ly/oktafianbp-portfolio
 - GitHub (Canonical): https://github.com/oktafianbp | GitLab (Mirror): https://gitlab.com/oktafianbp | LinkedIn: https://www.linkedin.com/in/oktafianbp
 
 ## 2-Page ATS PDF Downloads (Google Drive)
@@ -31,4 +30,4 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): 461a726ab12a
+Manifest Digest (SHA-256): 264f66c1dfd1

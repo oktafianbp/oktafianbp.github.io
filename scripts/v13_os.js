@@ -19,25 +19,25 @@
   var BRIEF_SCRIPTS = {
     "power-en": [
       "00-12s: Oktafian Bayu Prakosa, S.T. is an IABEE Washington Accord Electrical Engineer focused on power protection and PLC/SCADA.",
-      "12-26s: At PT PLN UP3 Surakarta, he assisted energized 20 kV PDKB fieldwork with zero K3 incidents across 347 jobs saving 18,143.2 kWh.",
-      "26-42s: At PT INKA EDC, he commissioned a 15 kW compressor SCADA panel (300/5 A CTs, 29.49 A trip, 7.0 s DOL debounce, < 10 ms FreeRTOS HMI).",
+      "12-26s: At PT PLN (Persero), he assisted energized 20 kV PDKB fieldwork with zero HSE/K3 incidents across 347 jobs saving 18,143.2 kWh.",
+      "26-42s: At PT INKA (Persero), he commissioned a 15 kW compressor SCADA panel (300/5 A CTs, 29.49 A trip, 7.0 s DOL debounce, < 10 ms FreeRTOS HMI).",
       "42-60s: Paired with Siemens S7-1200 NC E-Stop interlocks and ETS TOEFL 590 (Listening C1), open /scada/ or /plc-studio/ to inspect live.",
     ],
     "power-id": [
       "00-12d: Oktafian Bayu Prakosa, S.T., lulusan Teknik Elektro UII terakreditasi IABEE Washington Accord, spesialis proteksi daya dan PLC/SCADA.",
-      "12-26d: Di PT PLN UP3 Surakarta, mendampingi inspeksi jaringan 20 kV bertegangan tanpa insiden K3 (347 proyek PDKB, 18.143,2 kWh terselamatkan).",
-      "26-42d: Di PT INKA EDC, membangun panel SCADA motor 15 kW dengan CT 300/5 A, trip >= 29,49 A, debounce DOL 7,0 detik, dan FreeRTOS < 10 ms.",
+      "12-26d: Di PT PLN (Persero), mendampingi inspeksi jaringan 20 kV bertegangan tanpa insiden K3 (347 proyek PDKB, 18.143,2 kWh terselamatkan).",
+      "26-42d: Di PT INKA (Persero), membangun panel SCADA motor 15 kW dengan CT 300/5 A, trip >= 29,49 A, debounce DOL 7,0 detik, dan FreeRTOS < 10 ms.",
       "42-60d: Terverifikasi interlock PLC S7-1200 E-Stop NC dan TOEFL ITP 590 (Listening C1). Uji langsung melalui aplikasi /scada/ dan /plc-studio/.",
     ],
     "systems-en": [
       "00-12s: On the OT-IT and Enterprise Software track, Oktafian combines ESP32 FreeRTOS firmware, TinyML, and audited Laravel 11 backends.",
-      "12-26s: At PT INKA EDC, he co-architected a 6-division cost governance API with ISO 37001 SoD (22 personas), SHA-256 chains, and -85% ETag 304 cuts.",
+      "12-26s: At PT INKA (Persero), he co-architected a multi-division cost governance API with RBAC Segregation of Duties, SHA-256 chains, and -85% ETag 304 cuts.",
       "26-42s: Clean-room patterns are validated by 394 tests (>6,255 assertions), HTTP 409 OCC locks, CycloneDX 1.6 SBOM (0 CVEs), and 13 Edge APIs.",
       "42-60s: Defended his UII Solar 4G LTE + Gaussian Naive Bayes thesis at 93.34% field accuracy (n=50). Explore /api-docs/ or POST /api/mcp.",
     ],
     "systems-id": [
       "00-12d: Pada jalur OT-IT dan Perangkat Lunak Enterprise, Oktafian memadukan firmware ESP32 FreeRTOS, TinyML, dan backend Laravel 11 teraudit.",
-      "12-26d: Di PT INKA EDC, merancang platform biaya 6 divisi berbasis ISO 37001 SoD (22 peran), rantai audit SHA-256, dan efisiensi ETag 304 sebesar 85%.",
+      "12-26d: Di PT INKA (Persero), merancang platform biaya multi-divisi berbasis RBAC Segregation of Duties (22 peran), rantai audit SHA-256, dan efisiensi ETag 304 sebesar 85%.",
       "26-42d: Pola clean-room divalidasi 394 tes otomatis (>6.255 asersi), kunci HTTP 409/422, CycloneDX 1.6 SBOM (0 CVE), serta server Remote MCP.",
       "42-60d: Skripsi UII Solar 4G LTE + Gaussian Naive Bayes mencapai akurasi 93,34% (n=50). Buka /api-docs/ untuk mencoba seluruh endpoint secara langsung.",
     ],
@@ -121,6 +121,20 @@
         if (audioPlaying) startBrief(); else renderAudioCues();
       });
     });
+    try {
+      var spAudio = new URLSearchParams(window.location.search || "");
+      var qAudioTrack = (spAudio.get("track") || "").toLowerCase();
+      if (qAudioTrack === "systems" || qAudioTrack === "software") {
+        var sysAudioBtn = document.querySelector('[data-audio-track="systems"], [data-audio-track="software"]');
+        if (sysAudioBtn) {
+          document.querySelectorAll("[data-audio-track]").forEach(function (b) { b.classList.remove("is-active"); });
+          sysAudioBtn.classList.add("is-active");
+          audioTrack = sysAudioBtn.getAttribute("data-audio-track") || "systems";
+          audioCueIdx = 0;
+          renderAudioCues();
+        }
+      }
+    } catch (_e) {}
     document.querySelectorAll("[data-audio-lang]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         document.querySelectorAll("[data-audio-lang]").forEach(function (b) { b.classList.remove("is-active"); });
@@ -146,7 +160,7 @@
     pln: [
       {
         q: "How do you prove PDKB live-line fieldwork prevented real losses without inflating incomplete baseline rows?",
-        a: "Out of the PT PLN UP3 Surakarta management-approved dataset covering 347 PDKB jobs across ~908k customers, incomplete historical feeder outage rows were explicitly quarantined from baseline math. Confirmed results remain 18,143.197 kWh saved, Rp 20.57M tariff revenue preserved, >55% SAIDI reduction, and 0 K3 incidents during PEPARNAS XVII standby.",
+        a: "Out of the PT PLN (Persero) management-approved dataset covering 347 PDKB jobs across ~908k customers, incomplete historical feeder outage rows were explicitly quarantined from baseline math. Confirmed results remain 18,143.197 kWh saved, verified utility energy avoided tariff revenue preserved, >55% SAIDI reduction, and 0 HSE/K3 incidents during PEPARNAS XVII standby.",
         trap: "Follow-up Check: Compare IEEE 1366 E_safe = sqrt(3)*V*I*cos(phi)*t directly in the /twin/ Scene A calculator.",
         href: "twin/",
       },
@@ -174,13 +188,13 @@
     backend: [
       {
         q: "What stops a privileged user from mutating an already-approved quotation row directly in SQL?",
-        a: "Every approval state transition computes SHA-256(prev_hash || canonical_payload || actor_role || utc_ts) verified in O(1) memory, backed by ISO 37001 Segregation of Duties across 22 personas, InnoDB lockForUpdate() rejecting 63/64 race conflicts with HTTP 409, HTTP 422 immutability locks, and 394 automated tests.",
+        a: "Every approval state transition computes SHA-256(prev_hash || canonical_payload || actor_role || utc_ts) verified in O(1) memory, backed by role-based Segregation of Duties (RBAC) across multi-tier roles, InnoDB lockForUpdate() rejecting 63/64 race conflicts with HTTP 409, HTTP 422 immutability locks, and 394 automated tests.",
         trap: "Follow-up Check: Tamper one row inside Lab 04 Web Crypto SHA-256 Verifier.",
         href: "labs/04-cost-governance-var-sha256/",
       },
       {
         q: "Why build a stateless MCP server + OpenAPI 3.1 + CycloneDX 1.6 SBOM into a candidate portfolio?",
-        a: "It lets technical leads and AI tools verify facts deterministically (0% hallucination, 178 SBOM components with 0 CVEs) in /api-docs/ and POST /api/mcp rather than trusting unverified PDF buzzwords.",
+        a: "It lets technical leads and AI tools verify facts deterministically (deterministic verification, 178 SBOM components with 0 CVEs) in /api-docs/ and POST /api/mcp rather than trusting unverified PDF buzzwords.",
         trap: "Follow-up Check: Run live tools/list in /api-docs/ or inspect /design-system/#sbom.",
         href: "api-docs/",
       },
@@ -281,7 +295,7 @@
             { l: "6-Mo Saved", v: "18,143.2 kWh" },
           ],
           nodes: ["20 kV Feeder", "PDKB Shunt", "908k Cust ON"],
-          flow: "Bypass bridge active: live PMT/LBS maintenance with Rp 20.57M avoided unserved energy.",
+          flow: "Bypass bridge active: live PMT/LBS maintenance with verified utility energy avoided avoided unserved energy.",
         },
         {
           id: "outage",
@@ -400,7 +414,7 @@
             { l: "Assertions", v: "> 6,255 Checks" },
           ],
           nodes: ["Client If-Match", "Laravel 11", "304 Minimal"],
-          flow: "Conditional ETag headers trim 85% redundant factory JSON transfers across 6 division estimators.",
+          flow: "Conditional ETag headers trim 85% redundant factory JSON transfers across multi-division estimators.",
         },
         {
           id: "full",
@@ -414,12 +428,12 @@
             { l: "Rate Guard", v: "OWASP Top 10" },
           ],
           nodes: ["GET /api/v1", "MySQL 8.0 BOM", "100% JSON"],
-          flow: "Full uncached serialization pushes all 6-division BOM + FX tables on initial tender sync.",
+          flow: "Full uncached serialization pushes all multi-division BOM + FX tables on initial tender sync.",
         },
       ],
     },
     risk: {
-      kicker: "INTERACTIVE DEMO // ISO 37001 SHA-256 TAMPER AUDIT CHAIN",
+      kicker: "INTERACTIVE DEMO // RBAC governance SHA-256 TAMPER AUDIT CHAIN",
       href: "labs/04-cost-governance-var-sha256/",
       cta: "Open Crypto Lab 04 ->",
       states: [

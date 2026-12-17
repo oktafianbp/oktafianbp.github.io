@@ -339,7 +339,7 @@
       var idM = isIdLang();
       banner.className = "status-banner status-ok";
       banner.textContent = idM
-        ? "STATUS: NORMAL | PROTEKSI 3-FASA SEHAT (Core 1 = 500 ms)"
+        ? "STATUS: NORMAL | PROTEKSI 3 FASA SEHAT (Core 1 = 500 ms)"
         : "STATE: NORMAL | 3-PHASE PROTECTION HEALTHY (Core 1 = 500 ms)";
       contactorEl.textContent = idM ? "TERTUTUP (K1 Aktif)" : "CLOSED (K1 Energized)";
       debounceEl.textContent = idM ? "Siaga (0,0 dtk)" : "Idle (0.0 s)";
@@ -513,15 +513,15 @@
     renderMotorState();
   }
 
-  // Lab 02: Part A: PT PLN ULP Kartasura 20 kV PDKB | Part B: KKN RTH Cingkrang 600 Wp Solar PV.
+  // Lab 02: Part A: PT PLN (Persero) 20 kV PDKB | Part B: KKN RTH Cingkrang 600 Wp Solar PV.
   var PLN_LEDGER = {
     jan: { customers: "895,550", saidi: "25.00 vs 13.74 min", saifi: "1.44x vs 0.55x", kwh: "0.000 kWh", rp: "Rp 0 (Switching)" },
     feb: { customers: "895,550", saidi: "56 Outages Avoided", saifi: "1.44x vs 0.44x", kwh: "2,797.180 kWh", rp: "Rp 3,152,422" },
     mar: { customers: "900,703", saidi: "25.00 vs 11.82 min", saifi: "1.47x vs 0.47x", kwh: "1,354.424 kWh", rp: "Rp 1,527,790" },
     apr: { customers: "903,743", saidi: "14.75 vs 5.99 min", saifi: "1.41x vs 0.41x", kwh: "4,659.513 kWh", rp: "Rp 5,251,271" },
     may: { customers: "905,879", saidi: "20.00 vs 9.06 min", saifi: "1.45x vs 0.45x", kwh: "4,004.384 kWh", rp: "Rp 4,512,941" },
-    jun: { customers: "908,834", saidi: "14.00 vs 5.36 min", saifi: "1.38x vs 0.38x", kwh: "5,417.696 kWh", rp: "Rp 6,121,996.48" },
-    total: { customers: "908,834", saidi: ">55% SAIDI cut", saifi: "68% SAIFI cut", kwh: "18,143.197 kWh", rp: "Rp 20,566,420.53" }
+    jun: { customers: "regional network", saidi: "14.00 vs 5.36 min", saifi: "1.38x vs 0.38x", kwh: "5,417.696 kWh", rp: "Rp 6,121,996.48" },
+    total: { customers: "regional network", saidi: ">55% SAIDI cut", saifi: "68% SAIFI cut", kwh: "18,143.197 kWh", rp: "verified utility energy avoided" }
   };
   var SAIDI_SERIES = [
     { key: "jan", lbl: "Jan", wo: 25.0, w: 13.74 },
@@ -699,7 +699,7 @@
     renderPlc();
   }
 
-  // Lab 04: Clean-room [DUMMY EXAMPLE] RBAC & Live SHA-256 Chain.
+  // Lab 04: Clean-room [ANONYMIZED SAMPLE] RBAC & Live SHA-256 Chain.
   var costRole = byId("cost-role"), costState = byId("cost-state"), costUnits = byId("cost-units"), costTampered = false;
   async function sha256Hex(str) {
     if (window.crypto && window.crypto.subtle && window.TextEncoder) {
@@ -715,7 +715,7 @@
     var exw = units * 100000, fob = exw + units * 4500, cif = fob + units * 8800, ddp = cif + units * 9500;
     byId("cost-ladder-out").textContent = "EXW " + exw.toLocaleString("en-US") + " -> FOB " + fob.toLocaleString("en-US") + " -> DDP " + ddp.toLocaleString("en-US");
     var allow = role === "engineering" && state === "DRAFT";
-    byId("cost-rbac-out").textContent = allow ? "HTTP 200 OK: Write permitted on DRAFT" : (state !== "DRAFT" ? "HTTP 422 LOCKED: State " + state : "HTTP 403 FORBIDDEN: ISO 37001 SoD");
+    byId("cost-rbac-out").textContent = allow ? "HTTP 200 OK: Write permitted on DRAFT" : (state !== "DRAFT" ? "HTTP 422 LOCKED: State " + state : "HTTP 403 FORBIDDEN: RBAC Segregation of Duties");
     var h1 = await sha256Hex("00000000|" + JSON.stringify({ units: units, ddp: ddp }));
     var e2 = JSON.stringify({ prev: h1.slice(0, 10), bp: 525 });
     var h2Exp = await sha256Hex(h1 + "|" + e2);
@@ -725,7 +725,7 @@
     if (svg) {
       var col = ok ? "#34D399" : "#F87171";
       svg.innerHTML =
-        '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">SHA-256 HASH CHAIN [DUMMY EXAMPLE]</text>' +
+        '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">SHA-256 HASH CHAIN [ANONYMIZED SAMPLE]</text>' +
         '<rect x="14" y="34" width="142" height="50" rx="4" fill="#1C232B" stroke="#60A5FA" stroke-width="1.5"/>' +
         '<text x="85" y="56" text-anchor="middle" fill="#60A5FA" font-family="monospace" font-size="12">GENESIS</text>' +
         '<text x="85" y="74" text-anchor="middle" fill="#A6B1BC" font-family="monospace" font-size="12">00000000</text>' +
@@ -782,7 +782,7 @@
           byId("cost-btn-tamper").textContent = "Simulate DB Tamper";
           costAutoBtn.setAttribute("aria-pressed", "false");
           updateCostLab();
-          showToast("ISO 37001 + SHA-256 Auto-Audit Drill 4/4 PASS.");
+          showToast("RBAC governance + SHA-256 Auto-Audit Drill 4/4 PASS.");
         }, 4200));
       });
     }

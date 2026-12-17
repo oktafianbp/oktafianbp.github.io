@@ -98,7 +98,7 @@
     b4.innerHTML +=
       '<p class="coursework-note" style="margin-bottom:8px;">Edit row 2 below (or drop a CSV file) to observe real SHA-256 chain recomputation breaking downstream digests immediately.</p>' +
       '<div class="personalize-row" style="margin-bottom:8px;">' +
-      '<input id="l4-row-edit" class="ask-input mono" type="text" value="[DUMMY EXAMPLE] DIV_ENG|APPROVED|125000000">' +
+      '<input id="l4-row-edit" class="ask-input mono" type="text" value="[ANONYMIZED SAMPLE] DIV_ENG|APPROVED|125000000">' +
       '<button type="button" class="btn btn-primary btn-sm" id="l4-hash-btn">Compute SHA-256 Chain</button>' +
       '<button type="button" class="hdr-btn" id="l4-tamper-btn">Tamper +1 Byte</button>' +
       '</div>' +

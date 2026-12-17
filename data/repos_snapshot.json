@@ -210,7 +210,7 @@
     },
     {
       "name": "power-grid-pdkb-and-solar-pv-engineering",
-      "description": "PT PLN 20 kV PDKB live-line IEEE 1366 SAIDI/SAIFI study and JUPAMU 2026 peer-reviewed 600W off-grid LiFePO4 solar PV street lighting engineering suite.",
+      "description": "PT PLN 20 kV PDKB live-line IEEE 1366 SAIDI/SAIFI study and JUPAMU 2026 peer-reviewed 600 W off-grid LiFePO4 solar PV street lighting engineering suite.",
       "language": "Python",
       "stars": 0,
       "forks": 0,
@@ -238,7 +238,7 @@
     },
     {
       "name": "industrial-3phase-motor-protection-scada",
-      "description": "Industrial 3-phase 15 kW motor protection and dual-core FreeRTOS Web SCADA controller using ESP32, Schneider PM2230 (Modbus RS485), 300/5A CTs, and 3-wire PT100.",
+      "description": "Industrial 3-phase 15 kW motor protection and dual-core FreeRTOS Web SCADA controller using ESP32, Schneider PM2230 (Modbus RS485), 300/5 A CTs, and 3-wire PT100.",
       "language": "C++",
       "stars": 0,
       "forks": 0,

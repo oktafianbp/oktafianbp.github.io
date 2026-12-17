@@ -86,7 +86,7 @@ export async function onRequestGet(context) {
       dol_debounce_s: 7.0,
     },
     reference_case: {
-      system: "PT INKA EDC 15 kW Compressor SCADA Bench",
+      system: "PT INKA (Persero) 15 kW Compressor SCADA Bench",
       case_study: "https://oktafianbp.github.io/projects/motor-scada/",
       interactive_scada: "https://oktafianbp.github.io/scada/",
     },

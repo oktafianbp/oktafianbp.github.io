@@ -260,7 +260,7 @@
     [/\bOCT - NOV 2024\b/g, "OKT - NOV 2024"],
     [/\bOct - Nov 2024\b/g, "Okt - Nov 2024"],
     [/\bSep 2021 - Oct 2025\b/g, "Sep 2021 - Okt 2025"],
-    [/\b0 K3 incidents\b/g, "0 insiden K3"],
+    [/\b0 (?:HSE\/)?K3 incidents\b/g, "0 insiden HSE/K3"],
     [/\b0 K3\b(?!\s+insiden)/g, "0 insiden K3"],
     [/\bSystem Normal\b/g, "Sistem Normal"],
     [/\bRunning Normal\b/g, "Berjalan Normal"],
@@ -414,7 +414,7 @@
     else if (p.indexOf("/notes/") !== -1) document.title = "Catatan Lapangan Rekayasa | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/labs/") !== -1) document.title = "Laporan Simulasi Rekayasa (9 Lab) | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/projects/") !== -1) document.title = "Studi Kasus Rekayasa | Oktafian Bayu Prakosa, S.T.";
-    else document.title = "Oktafian Bayu Prakosa, S.T. - Engineer Sistem OT-IT, Kelistrikan & PLC/SCADA";
+    else document.title = "Oktafian Bayu Prakosa, S.T. | Engineer Elektro, Tenaga & Otomasi";
   }
 
   function applyLanguage(lang, announce) {
@@ -822,8 +822,8 @@
     briefEnBtn.addEventListener("click", function () {
       copyText(
         "Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer (IABEE Electrical Engineering, IEA Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) PT PLN 20 kV PDKB: 347 live-line jobs across 908,834 customers (>55% SAIDI cut, 18,143.2 kWh / Rp 20.57M preserved, 0 K3 incidents).\n" +
-        "2) PT INKA EDC: 15 kW 3-phase motor protection & Dual-Core ESP32 SCADA (<10 ms HMI, IEC 60947-4-1) + clean-room Laravel 11 cost governance (394 PHPUnit tests, -85% ETag, SHA-256 chain).\n" +
+        "1) PT PLN 20 kV PDKB: 347 live-line jobs across a regional 20 kV distribution network (>55% SAIDI cut, 18,143.2 kWh / verified utility energy avoided preserved, 0 HSE/K3 incidents).\n" +
+        "2) PT INKA (Persero): 15 kW 3-phase motor protection & Dual-Core ESP32 SCADA (< 10 ms HMI, IEC 60947-4-1) + clean-room Laravel 11 cost governance (394 PHPUnit tests, -85% ETag, SHA-256 chain).\n" +
         "3) Published 600 Wp Solar PV (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297) & 9 zero-login Colab reports (+2 Pyodide WASM).\n" +
         "Portfolio & CVs: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
         "Copied 10-second English hiring brief to clipboard."
@@ -835,8 +835,8 @@
     briefIdBtn.addEventListener("click", function () {
       copyText(
         "Oktafian Bayu Prakosa, S.T. | Engineer Sistem OT-IT (S1 Teknik Elektro UII terakreditasi IABEE Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) PT PLN 20 kV PDKB: 347 pekerjaan bertegangan melayani 908.834 pelanggan (SAIDI turun >55%, 18.143,2 kWh / Rp 20,57 jt terselamatkan, 0 insiden K3).\n" +
-        "2) PT INKA EDC: Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (<10 ms HMI, IEC 60947-4-1) + API tata kelola biaya Laravel 11 (394 tes otomatis, -85% ETag, rantai SHA-256).\n" +
+        "1) PT PLN 20 kV PDKB: 347 pekerjaan bertegangan melayani jaringan distribusi 20 kV regional (SAIDI turun >55%, 18.143,2 kWh terselamatkan, 0 insiden K3).\n" +
+        "2) PT INKA (Persero): Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (< 10 ms HMI, IEC 60947-4-1) + API tata kelola biaya Laravel 11 (394 tes otomatis, -85% ETag, rantai SHA-256).\n" +
         "3) Publikasi PLTS 600 Wp (hemat CAPEX 87,6%, DOI 10.66031/jupamu.v1i3.297) & 9 laporan Colab tanpa login (+2 Pyodide WASM).\n" +
         "Portofolio & CV: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
         "Ringkasan HRD Bahasa Indonesia berhasil disalin."
@@ -931,23 +931,47 @@
     });
   }
 
-  // Hero 1-Min HR Brief / Full Technical Mode switch
+  // Hero Executive Summary (default) / Full Technical View switch
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-view-mode-btn]"));
   if (modeBtns.length) {
     function setReadingMode(m) {
-      var mode = m === "hr" ? "hr" : "full";
-      if (mode === "hr") document.documentElement.setAttribute("data-view-mode", "hr");
-      else document.documentElement.removeAttribute("data-view-mode");
+      var mode = m === "full" ? "full" : "hr";
+      if (mode === "hr") {
+        document.documentElement.setAttribute("data-view-mode", "hr");
+        document.documentElement.setAttribute("data-visitor-mode", "hr");
+      } else {
+        document.documentElement.removeAttribute("data-view-mode");
+        document.documentElement.removeAttribute("data-visitor-mode");
+      }
+      var briefStrip = document.getElementById("recruiter-brief-strip");
+      if (briefStrip) briefStrip.hidden = mode !== "hr";
       modeBtns.forEach(function (b) {
         var active = b.getAttribute("data-view-mode-btn") === mode;
         b.setAttribute("aria-pressed", active ? "true" : "false");
         b.classList.toggle("is-active", active);
       });
+      window.dispatchEvent(new CustomEvent("obp:viewmode", { detail: { mode: mode } }));
+      if (mode === "full") {
+        window.dispatchEvent(new CustomEvent("obp:viewmode-full"));
+      }
     }
     modeBtns.forEach(function (b) {
       b.addEventListener("click", function () { setReadingMode(b.getAttribute("data-view-mode-btn")); });
     });
-    if ((window.location.search || "").indexOf("mode=hr") !== -1) setReadingMode("hr");
+    var hrExitBtn = document.getElementById("hr-exit-btn");
+    if (hrExitBtn) {
+      hrExitBtn.addEventListener("click", function () { setReadingMode("full"); });
+    }
+    document.querySelectorAll('a[href*="#industrial-os-apps"], a[href*="#studio-3d-showcase"]').forEach(function (lnk) {
+      lnk.addEventListener("click", function () { setReadingMode("full"); });
+    });
+    var qSearch = window.location.search || "";
+    var qHash = window.location.hash || "";
+    if (qSearch.indexOf("mode=full") !== -1 || qHash === "#industrial-os-apps" || qHash === "#studio-3d-showcase") {
+      setReadingMode("full");
+    } else {
+      setReadingMode("hr");
+    }
   }
 
   // Strictly lazy-load private presenter module ONLY when ?admin=1 is explicitly active.

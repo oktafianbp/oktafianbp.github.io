@@ -164,20 +164,29 @@ def main() -> int:
             page_errors: list[str] = []
             failed_requests: list[str] = []
             active_reqs: set = set()
+            default_glb_reqs: list[str] = []
 
             ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             page = ctx.new_page()
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
             page.on("pageerror", lambda e: page_errors.append(str(e)))
-            page.on("request", lambda r: active_reqs.add(r) if "127.0.0.1" in r.url else None)
+            page.on("request", lambda r: (active_reqs.add(r) if "127.0.0.1" in r.url else None, default_glb_reqs.append(r.url) if r.url.lower().endswith(".glb") else None))
             page.on("requestfinished", lambda r: active_reqs.discard(r))
             page.on("requestfailed", lambda r: (active_reqs.discard(r), failed_requests.append(r.url) if "127.0.0.1" in r.url else None))
 
             page.goto(base_url + "/index.html", wait_until="networkidle")
 
-            # 1. Light-first default boot
+            # 1. Light-first + Default Executive Summary + True 0-.glb Lazy-Load Gate
             if page.evaluate("() => document.documentElement.dataset.theme") != "light":
                 failures.append("Default theme is not 'light'.")
+            if page.evaluate("() => document.documentElement.dataset.viewMode") != "hr":
+                failures.append("Default homepage viewMode is not 'hr' (Executive Summary).")
+            if default_glb_reqs:
+                failures.append(f"Default Executive Summary must NOT fetch .glb 3D assets, got: {default_glb_reqs}")
+            if page.evaluate("() => getComputedStyle(document.getElementById('studio-3d-showcase')).display !== 'none' || getComputedStyle(document.getElementById('industrial-os-apps')).display !== 'none'"):
+                failures.append("Default Executive Summary did not collapse heavy workbench/3D sections.")
+            if page.evaluate("() => getComputedStyle(document.getElementById('about')).display === 'none'"):
+                failures.append("Default Executive Summary hid #about section.")
 
             # 2. 13-viewport x 2-theme (light/dark) x 2-lang (en/id) zero-overflow reflow matrix
             for theme in ("light", "dark"):
@@ -298,13 +307,20 @@ def main() -> int:
             page.set_viewport_size({"width": 1440, "height": 900})
             page.goto(base_url + "/index.html", wait_until="networkidle")
 
-            # 7. axe-core on index (light & dark)
+            # 7. axe-core on index (light & dark), then expand Full Technical View for workbench checks
             _run_axe(page, "index-light", failures)
             page.click("#theme-toggle")
             if page.evaluate("() => document.documentElement.dataset.theme") != "dark":
                 failures.append("Theme toggle to dark failed.")
             _run_axe(page, "index-dark", failures)
             page.click("#theme-toggle")
+
+            page.click("#hero-mode-full")
+            page.wait_for_timeout(150)
+            if page.evaluate("() => document.documentElement.dataset.viewMode") == "hr":
+                failures.append("Clicking #hero-mode-full did not exit 'hr' Executive Summary mode.")
+            if page.evaluate("() => getComputedStyle(document.getElementById('industrial-os-apps')).display === 'none'"):
+                failures.append("Clicking #hero-mode-full did not expand #industrial-os-apps.")
 
             # 8. v9.0 Hero Live OT-IT Sequence Bus (FAULT, E-STOP, Pause)
             page.click("[data-bus-mode='fault']")
@@ -440,10 +456,10 @@ def main() -> int:
                 failures.append("?mode=hr deep link did not reveal recruiter brief strip.")
             ctx2.close()
 
-            # 21. Reduced motion + forced colors
+            # 21. Reduced motion + forced colors (Full Technical View)
             ctx3 = browser.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce", forced_colors="active")
             p3 = ctx3.new_page()
-            p3.goto(base_url + "/index.html", wait_until="domcontentloaded")
+            p3.goto(base_url + "/index.html?mode=full", wait_until="domcontentloaded")
             p3.click("#sim-flow-toggle")
             if not p3.evaluate("() => document.documentElement.classList.contains('motion-paused')"):
                 failures.append("Pause Flow failed under reduced_motion.")
@@ -459,12 +475,12 @@ def main() -> int:
                 page.reload(wait_until="domcontentloaded")
                 h1t = page.text_content("h1") or ""
                 ctx.set_offline(False)
-                if "Systems Engineer" not in h1t and "Oktafian" not in h1t:
+                if "Systems Engineer" not in h1t and "Automation Engineer" not in h1t and "Oktafian" not in h1t:
                     failures.append(f"Offline SW reload failed: {h1t}")
 
-            # 23. Zero broken images on index (online check after SW offline reload)
+            # 23. Zero broken images on index (Full Technical View online check after SW offline reload)
             _settle_network(page, active_reqs, min_wait_ms=400)
-            page.goto(base_url + "/index.html", wait_until="networkidle")
+            page.goto(base_url + "/index.html?mode=full", wait_until="networkidle")
             page.evaluate("() => { document.querySelectorAll('img[loading=\"lazy\"]').forEach(i => { i.loading = 'eager'; }); window.scrollTo(0, document.body.scrollHeight); }")
             _settle_network(page, active_reqs, min_wait_ms=1500)
             broken_idx = page.evaluate("() => Array.from(document.images).filter(i => !i.closest('[hidden]') && getComputedStyle(i).display !== 'none' && getComputedStyle(i).visibility !== 'hidden' && (!i.complete || i.naturalWidth === 0)).map(i => i.src)")
@@ -514,7 +530,9 @@ def main() -> int:
             if page.evaluate("() => document.getElementById('ai-readiness-details')?.open === true"):
                 failures.append("06.1 #ai-readiness-details must be collapsed by default.")
 
-            # 05.1 IEC 60947-4-1 offline calculator (default 380 V -> 25.64 A, 300/5 A, 50 A)
+            # 05.1 IEC 60947-4-1 offline calculator (expand Full Technical View; default 380 V -> 25.64 A, 300/5 A, 50 A)
+            page.click("#hero-mode-full")
+            page.wait_for_timeout(80)
             init_inom = (page.text_content("#iec-inom") or "").strip()
             init_ct = (page.text_content("#iec-ct") or "").strip()
             if "25.64" not in init_inom or "300/5" not in init_ct:
@@ -801,7 +819,9 @@ def main() -> int:
                 failures.append(f"REV 19.2: #contact-dialog 2-tier/sticky check failed: {ct_chk}")
             p_r.click("#contact-close")
 
-            # (6) Live ID Mode Sweep
+            # (6) Live ID Mode Sweep (expand Full Technical View so #labs-showcase & #studio-3d-showcase innerText are verified too)
+            p_r.click("#hero-mode-full")
+            p_r.wait_for_timeout(120)
             p_r.click("#lang-toggle")
             p_r.wait_for_timeout(250)
             id_sweep = p_r.evaluate("""() => {
@@ -871,7 +891,7 @@ def main() -> int:
                 return {
                     workIdOk: workMeta.includes('Menampilkan') && !workMeta.includes('Showing'),
                     projIdOk: projMeta.includes('Menampilkan') && !projMeta.includes('Showing'),
-                    titleIdOk: document.title.includes('Engineer Sistem OT-IT'),
+                    titleIdOk: document.title.includes('Engineer Elektro, Tenaga & Otomasi'),
                     noDummyUi: !bodyTxt.includes('[DUMMY EXAMPLE]') && !bodyTxt.includes('[Dummy]'),
                     emailAttrsOk: Boolean(emailEl && emailEl.getAttribute('autocomplete') === 'email' && emailEl.getAttribute('spellcheck') === 'false')
                 };
