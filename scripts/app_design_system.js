@@ -181,7 +181,11 @@
       return !q || c.name.toLowerCase().includes(q) || (c.purl || "").toLowerCase().includes(q);
     });
     if (byId("sbom-meta-count")) {
-      byId("sbom-meta-count").textContent = "Showing " + Math.min(40, shown.length) + " of " + shown.length + " matching packages (Total CycloneDX 1.6: " + sbomItems.length + ", 0 CVEs via OSV + pip-audit)";
+      var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+      var visN = Math.min(40, shown.length);
+      byId("sbom-meta-count").textContent = isId
+        ? ("Menampilkan " + visN + " dari " + shown.length + " paket cocok (Total CycloneDX 1.6: " + sbomItems.length + ", 0 CVE via OSV + pip-audit)")
+        : ("Showing " + visN + " of " + shown.length + " matching packages (Total CycloneDX 1.6: " + sbomItems.length + ", 0 CVEs via OSV + pip-audit)");
     }
     shown.slice(0, 40).forEach(function (c) {
       var tr = document.createElement("tr");
@@ -203,4 +207,7 @@
   if (byId("sbom-search")) {
     byId("sbom-search").addEventListener("input", function () { renderSbom(this.value); });
   }
+  window.addEventListener("obp:langchange", function () {
+    renderSbom(byId("sbom-search") ? byId("sbom-search").value : "");
+  });
 })();

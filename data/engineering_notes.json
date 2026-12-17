@@ -65,11 +65,11 @@
     "sections": [
       {
         "heading": "1. The Operational Cost of De-Energized 20 kV Maintenance",
-        "body": "When a medium-voltage 20 kV feeder must be switched off via PMT or LBS to replace an insulator, tighten a jumper, or prune encroachment near energized conductors, every downstream distribution transformer loses service. Across a regional network-customer service area at utility distribution operations, even routine 60-to-120 minute planned outages accumulate rapidly in IEEE 1366 SAIDI (System Average Interruption Duration Index) and SAIFI (System Average Interruption Frequency Index), directly reducing Energy Not Supplied (ENS) recovery."
+        "body": "When a medium-voltage 20 kV feeder must be switched off via PMT or LBS to replace an insulator, tighten a jumper, or prune encroachment near energized conductors, every downstream distribution transformer loses service. Across a regional 20 kV distribution service area, even routine 60-to-120 minute planned outages accumulate rapidly in IEEE 1366 SAIDI (System Average Interruption Duration Index) and SAIFI (System Average Interruption Frequency Index), directly reducing Energy Not Supplied (ENS) recovery."
       },
       {
-        "heading": "2. Field Audit of 347 PDKB Jobs and Revenue Preserved",
-        "body": "Auditing 347 live-line PDKB (Pekerjaan Dalam Keadaan Bertegangan) maintenance records at utility distribution operations demonstrated 18,143.197 kWh of electricity continuously delivered instead of shed, protecting verified utility energy avoided in utility revenue while cutting monthly planned SAIDI by > 55% and SAIFI by 68%. During PEPARNAS national standby operations, energized bypass protocols maintained 0 customer interruptions and 0 HSE/K3 safety incidents."
+        "heading": "2. Field Audit of 347 PDKB Jobs and Preserved Energy",
+        "body": "Auditing 347 live-line PDKB (Pekerjaan Dalam Keadaan Bertegangan) maintenance records at utility distribution operations demonstrated 18,143.197 kWh of electricity continuously delivered instead of shed, avoiding costly unplanned customer interruptions while cutting monthly planned SAIDI by > 55% and SAIFI by 68%. During PEPARNAS national standby operations, energized bypass protocols maintained 0 customer interruptions and 0 HSE/K3 safety incidents."
       },
       {
         "heading": "3. Reproducing Feeder Voltage Drop in pandapower",
@@ -84,14 +84,14 @@
     "read_min": 4,
     "domain": "ENTERPRISE GOVERNANCE · DEVSECOPS",
     "title": "Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks",
-    "summary": "Clean-room architectural patterns from a multi-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.",
+    "summary": "Clean-room architectural patterns from a multi-division manufacturing cost estimation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.",
     "related_project": "projects/enterprise-cost-governance/",
     "related_lab": "labs/04-cost-governance-var-sha256/",
     "tags": ["Laravel 11", "RBAC Segregation of Duties", "SHA-256 Chain", "HTTP 409 Lock", "394 Tests"],
     "sections": [
       {
         "heading": "1. Eliminating Silent Tampering and Mid-Approval Race Conditions",
-        "body": "Multi-division engineering bids combine bill-of-materials estimates across Engineering, Supply Chain, Production, Quality, Finance, and Commercial teams. Two subtle defects regularly undermine ERP spreadsheets and naive web portals: (1) a single user approving their own cost revision (violating role-based Segregation of Duties (RBAC)), and (2) two concurrent writers overwriting a shared tender version without conflict detection."
+        "body": "Multi-division engineering bids combine bill-of-materials estimates across multiple engineering, operations, and finance teams. Two subtle defects regularly undermine ERP spreadsheets and naive web portals: (1) a single user approving their own cost revision (violating role-based Segregation of Duties (RBAC)), and (2) two concurrent writers overwriting a shared tender version without conflict detection."
       },
       {
         "heading": "2. Append-Only SHA-256 Audit Ledger and Pessimistic/Optimistic Locking",

@@ -40,7 +40,9 @@
   <link rel="stylesheet" href="../../styles/monograph.css?v=20.0.0">
   <link rel="stylesheet" href="../../styles/v9_atelier.css?v=20.0.0">
   <link rel="stylesheet" href="../../styles/v13_apps.css?v=20.0.0">
-  
+  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=20.0.0">
+  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=20.0.0">
+  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=20.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)", "description": "Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)", "url": "https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "Dataset", "name": "Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B) - Verification JSON", "description": "Deterministic exported results for Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B).", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oktafianbp.github.io/data/colab_results/lab_01.json"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}, {"@type": "ListItem", "position": 3, "name": "Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)", "item": "https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/"}]}]}</script>
 
@@ -162,9 +164,9 @@
       </div>
       
       <div class="lab-kpi-tile">
-        <span class="meta-label">Revenue Protected</span>
-        <strong class="mono">verified utility energy avoided</strong>
-        <span class="meta-unit">PLN Tariff</span>
+        <span class="meta-label">Outage Safety</span>
+        <strong class="mono">0 Incidents</strong>
+        <span class="meta-unit">HSE/K3 Standby</span>
       </div>
       
       <div class="lab-kpi-tile">
@@ -213,7 +215,7 @@
       </div>
       <p class="item-org" id="lab-sweep-note">Move slider or use - / + steppers to inspect pre-computed notebook sweep states (&lt; 1 ms client latency).</p>
     </div>
-    <script type="application/json" id="lab-sweep-data">{"param_label": "PDKB Live-Line Adoption Coverage (%)", "unit": "%", "min": 20, "max": 100, "step": 20, "default": 100, "points": [{"p": 20, "k1": "3,628.6 kWh", "k2": "Rp 4.11M saved", "note": "69 jobs live-line; baseline SAIDI reduction ~11%."}, {"p": 40, "k1": "7,257.3 kWh", "k2": "Rp 8.23M saved", "note": "139 jobs live-line; SAIDI cut ~22%."}, {"p": 60, "k1": "10,885.9 kWh", "k2": "Rp 12.34M saved", "note": "208 jobs live-line; SAIDI cut ~33%."}, {"p": 80, "k1": "14,514.6 kWh", "k2": "Rp 16.45M saved", "note": "278 jobs live-line; SAIDI cut ~44%."}, {"p": 100, "k1": "18,143.2 kWh", "k2": "verified utility energy avoided saved", "note": "Verified PT PLN (Persero) 347 PDKB jobs (>55% SAIDI cut)."}]}</script>
+    <script type="application/json" id="lab-sweep-data">{"param_label": "PDKB Live-Line Adoption Coverage (%)", "unit": "%", "min": 20, "max": 100, "step": 20, "default": 100, "points": [{"p": 20, "k1": "3,628.6 kWh", "k2": "Rp 4.11M saved", "note": "69 jobs live-line; baseline SAIDI reduction ~11%."}, {"p": 40, "k1": "7,257.3 kWh", "k2": "Rp 8.23M saved", "note": "139 jobs live-line; SAIDI cut ~22%."}, {"p": 60, "k1": "10,885.9 kWh", "k2": "Rp 12.34M saved", "note": "208 jobs live-line; SAIDI cut ~33%."}, {"p": 80, "k1": "14,514.6 kWh", "k2": "Rp 16.45M saved", "note": "278 jobs live-line; SAIDI cut ~44%."}, {"p": 100, "k1": "18,143.2 kWh", "k2": ">55% SAIDI cut · 0 HSE/K3", "note": "Verified PT PLN (Persero) 347 PDKB jobs (>55% SAIDI cut)."}]}</script>
   </section>
   
 
@@ -344,9 +346,9 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
       &#34;unit&#34;: &#34;PT PLN PDKB&#34;
     },
     {
-      &#34;label&#34;: &#34;Revenue Protected&#34;,
-      &#34;value&#34;: &#34;verified utility energy avoided&#34;,
-      &#34;unit&#34;: &#34;PLN Tariff&#34;
+      &#34;label&#34;: &#34;Outage Safety&#34;,
+      &#34;value&#34;: &#34;0 Incidents&#34;,
+      &#34;unit&#34;: &#34;HSE/K3 Standby&#34;
     },
     {
       &#34;label&#34;: &#34;SAIDI / SAIFI Cut&#34;,
@@ -570,7 +572,7 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
       {
         &#34;p&#34;: 100,
         &#34;k1&#34;: &#34;18,143.2 kWh&#34;,
-        &#34;k2&#34;: &#34;verified utility energy avoided saved&#34;,
+        &#34;k2&#34;: &#34;&gt;55% SAIDI cut · 0 HSE/K3&#34;,
         &#34;note&#34;: &#34;Verified PT PLN (Persero) 347 PDKB jobs (&gt;55% SAIDI cut).&#34;
       }
     ]
@@ -822,7 +824,7 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
         <summary data-i18n="verify.tech_summary">Technical &amp; DevSecOps Audit Proofs (06 - 07: CI/SBOM &amp; OpenAPI)</summary>
         <div class="verify-list verify-list-tech">
           <div class="verify-row">
-            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (178 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
+            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (32 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
             <a class="btn btn-outline btn-sm" href="../../index.html#telemetry" data-i18n="verify.r6_cta">Inspect CI Table -&gt;</a>
           </div>
           <div class="verify-row">
@@ -902,6 +904,12 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
   <script src="../../scripts/v11_flagship.js?v=20.0.0" defer></script>
   <script src="../../scripts/v12_copilot.js?v=20.0.0" defer></script>
   <script src="../../scripts/v13_os.js?v=20.0.0" defer></script>
+  
+  <script src="../../scripts/v14_3d_studio.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v15_webgl_core.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v15_scenes.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v17_three_pbr_core.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v16_3d_experience.js?v=20.0.0" defer></script>
   
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>

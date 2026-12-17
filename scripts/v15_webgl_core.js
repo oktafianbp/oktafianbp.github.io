@@ -1172,8 +1172,24 @@
         if (SECONDARY_CANVAS_IDS[s.id] && isAdaptiveConstrained() && !s.userOptIn) {
           releaseStageGl(s);
           ensureOptInButton(s);
+        } else {
+          ensureOptInButton(s);
         }
       });
+      ensureLoop();
+    });
+    window.addEventListener("obp:viewmode-full", function () {
+      window.setTimeout(function () {
+        stages.forEach(function (s) {
+          ensureOptInButton(s);
+          var r = s.canvas && s.canvas.getBoundingClientRect ? s.canvas.getBoundingClientRect() : null;
+          if (r && r.width > 0 && r.height > 0) {
+            s.visible = true;
+            drawStageFrame(s, performance.now() / 1000, 0.016);
+          }
+        });
+        ensureLoop();
+      }, 60);
     });
 
     var nodes = document.querySelectorAll("canvas[data-3d-scene]");

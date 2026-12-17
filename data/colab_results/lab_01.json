@@ -17,9 +17,9 @@
       "unit": "PT PLN PDKB"
     },
     {
-      "label": "Revenue Protected",
-      "value": "verified utility energy avoided",
-      "unit": "PLN Tariff"
+      "label": "Outage Safety",
+      "value": "0 Incidents",
+      "unit": "HSE/K3 Standby"
     },
     {
       "label": "SAIDI / SAIFI Cut",
@@ -244,7 +244,7 @@
       {
         "p": 100,
         "k1": "18,143.2 kWh",
-        "k2": "verified utility energy avoided saved",
+        "k2": ">55% SAIDI cut · 0 HSE/K3",
         "note": "Verified PT PLN (Persero) 347 PDKB jobs (>55% SAIDI cut)."
       }
     ]

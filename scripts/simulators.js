@@ -521,7 +521,7 @@
     apr: { customers: "903,743", saidi: "14.75 vs 5.99 min", saifi: "1.41x vs 0.41x", kwh: "4,659.513 kWh", rp: "Rp 5,251,271" },
     may: { customers: "905,879", saidi: "20.00 vs 9.06 min", saifi: "1.45x vs 0.45x", kwh: "4,004.384 kWh", rp: "Rp 4,512,941" },
     jun: { customers: "regional network", saidi: "14.00 vs 5.36 min", saifi: "1.38x vs 0.38x", kwh: "5,417.696 kWh", rp: "Rp 6,121,996.48" },
-    total: { customers: "regional network", saidi: ">55% SAIDI cut", saifi: "68% SAIFI cut", kwh: "18,143.197 kWh", rp: "verified utility energy avoided" }
+    total: { customers: "Regional 20 kV Network", saidi: ">55% SAIDI cut", saifi: "68% SAIFI cut", kwh: "18,143.197 kWh", rp: "0 HSE/K3 Incidents" }
   };
   var SAIDI_SERIES = [
     { key: "jan", lbl: "Jan", wo: 25.0, w: 13.74 },

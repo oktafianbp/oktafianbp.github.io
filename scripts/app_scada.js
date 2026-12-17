@@ -270,7 +270,7 @@
   /* View tabs */
   var viewHeadings = {
     "l2-sld": "L2 · 20 kV / 400 V Substation & 15 kW Motor Protection SLD",
-    "l1-kpi": "L1 · Plant KPI Overview (UP3 Surakarta + 15 kW Compressor)",
+    "l1-kpi": "L1 · Plant KPI Overview (20 kV Distribution + 15 kW Compressor)",
     "l3-diag": "L3 · uPlot 60fps Protection Curve Diagnostics",
     "soe-log": "SOE · Sequence of Events Millisecond Ledger",
     "uns-tree": "UNS · ISA-95 MQTT Sparkplug B Telemetry Quality",

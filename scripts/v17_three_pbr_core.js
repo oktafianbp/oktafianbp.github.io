@@ -51,9 +51,9 @@
 
   var JAVA_PINS = {
     uii: { name: "UII Yogyakarta", x: -1.15, z: -0.15, col: "#60A5FA", cam: { yaw: -0.35, pitch: 0.54, dist: 4.3, tx: -1.05, ty: 0.1, tz: -0.15 } },
-    pln: { name: "PT PLN ULP Kartasura", x: -0.15, z: -0.42, col: "#FDE68A", cam: { yaw: -0.1, pitch: 0.52, dist: 4.2, tx: -0.15, ty: 0.1, tz: -0.38 } },
+    pln: { name: "PT PLN (Persero) - Sukoharjo", x: -0.15, z: -0.42, col: "#FDE68A", cam: { yaw: -0.1, pitch: 0.52, dist: 4.2, tx: -0.15, ty: 0.1, tz: -0.38 } },
     kkn: { name: "KKN RTH Cingkrang", x: -0.55, z: 0.75, col: "#5EEAD4", cam: { yaw: 0.25, pitch: 0.52, dist: 4.3, tx: -0.5, ty: 0.1, tz: 0.68 } },
-    inka: { name: "PT INKA EDC Madiun", x: 1.45, z: -0.1, col: "#5EEAD4", cam: { yaw: 0.52, pitch: 0.48, dist: 4.3, tx: 1.35, ty: 0.15, tz: -0.1 } },
+    inka: { name: "PT INKA (Persero) - Madiun", x: 1.45, z: -0.1, col: "#5EEAD4", cam: { yaw: 0.52, pitch: 0.48, dist: 4.3, tx: 1.35, ty: 0.15, tz: -0.1 } },
   };
 
   var DEMO_SCRIPTS = {
@@ -65,7 +65,7 @@
     ],
     "pbr-pln-pdkb": [
       { mode: "pdkb", exp: 0, en: "Step 1/3: 20 kV Energized Feeder Online", id: "Tahap 1/3: Penyulang 20 kV Bertegangan Aktif" },
-      { mode: "pdkb", exp: 0.35, en: "Step 2/3: PDKB Boom & Bypass Jumper Live (0 K3 incidents)", id: "Tahap 2/3: Boom PDKB & Jumper Bypass Aktif (0 insiden K3)" },
+      { mode: "pdkb", exp: 0.35, en: "Step 2/3: PDKB Boom & Bypass Jumper Live (0 HSE/K3 incidents)", id: "Tahap 2/3: Boom PDKB & Jumper Bypass Aktif (0 insiden HSE/K3)" },
       { mode: "pdkb", exp: 0, en: "Step 3/3: PMT/LBS Verified (18,143.2 kWh Saved)", id: "Tahap 3/3: PMT/LBS Terjaga (18.143,2 kWh Aman)" },
     ],
     "pbr-kkn-cingkrang": [
@@ -80,7 +80,7 @@
       { mode: "run", exp: 0, en: "Step 4/4: E-Stop Cleared -> Auto Cycle Resumed", id: "Tahap 4/4: E-Stop Reset -> Siklus Otomatis Aktif" },
     ],
     "pbr-enterprise-sha256": [
-      { mode: "approve", exp: 0.35, en: "Step 1/3: 6-Division ISO 37001 22-Role SoD", id: "Tahap 1/3: Alur 6 Divisi SoD ISO 37001 (22 Peran)" },
+      { mode: "approve", exp: 0.35, en: "Step 1/3: Multi-Division RBAC Approval Flow", id: "Tahap 1/3: Alur Persetujuan RBAC Multi-Divisi" },
       { mode: "approve", exp: 0.15, en: "Step 2/3: SHA-256 Immutable Ledger Seal", id: "Tahap 2/3: Segel Rantai Kriptografi SHA-256" },
       { mode: "etag", exp: 0, en: "Step 3/3: HTTP 304 ETag Cache (-85% Payload)", id: "Tahap 3/3: Cache HTTP 304 ETag (-85% Payload)" },
     ],
@@ -90,8 +90,8 @@
       { mode: "uplink", exp: 0, en: "Step 3/3: SIM7000E 4G LTE / NB-IoT Uplink Burst", id: "Tahap 3/3: Pulsa Uplink SIM7000E 4G LTE / NB-IoT" },
     ],
     "pbr-java-career-map": [
-      { pin: "inka", en: "1/4: PT INKA EDC Madiun (Aug 2026 - Now)", id: "1/4: PT INKA EDC Madiun (Agu 2026 - Kini)" },
-      { pin: "pln", en: "2/4: PT PLN ULP Kartasura (Kerja Praktik 2024)", id: "2/4: PT PLN ULP Kartasura (Kerja Praktik 2024)" },
+      { pin: "inka", en: "1/4: PT INKA (Persero) Madiun (Aug 2026 - Present)", id: "1/4: PT INKA (Persero) Madiun (Agu 2026 - Kini)" },
+      { pin: "pln", en: "2/4: PT PLN (Persero) Sukoharjo (Kerja Praktik 2024)", id: "2/4: PT PLN (Persero) Sukoharjo (Kerja Praktik 2024)" },
       { pin: "kkn", en: "3/4: KKN RTH Cingkrang, Gunung Kidul (2025)", id: "3/4: KKN RTH Cingkrang, Gunung Kidul (2025)" },
       { pin: "uii", en: "4/4: UII Yogyakarta (B.Eng. IABEE 2021-2025)", id: "4/4: UII Yogyakarta (S.T. IABEE 2021-2025)" },
     ],
@@ -579,7 +579,7 @@
     if (k === "pbr-pln-pdkb") {
       var out = st.mode === "outage";
       return [
-        { pos: [-0.28, 2.26 + exp * 0.55, -0.42], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : (isId ? "20 kV PDKB AKTIF · 347 TITIK · 0 INSIDEN K3" : "20 kV PDKB LIVE · 347 JOBS · 0 K3 INCIDENTS"), col: out ? "#FDA4AF" : "#FDE68A" },
+        { pos: [-0.28, 2.26 + exp * 0.55, -0.42], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : (isId ? "20 kV PDKB AKTIF · 347 TITIK · 0 INSIDEN HSE/K3" : "20 kV PDKB LIVE · 347 JOBS · 0 HSE/K3 INCIDENTS"), col: out ? "#FDA4AF" : "#FDE68A" },
         { pos: [-1.62, 0.64 + exp * 0.20, -0.35], text: out ? "PMT OPEN" : "PMT / LBS CLOSED", col: out ? "#FDA4AF" : "#5EEAD4" },
       ];
     }
@@ -603,7 +603,7 @@
     if (k === "pbr-enterprise-sha256") {
       var et = st.mode === "etag";
       return [
-        { pos: [0.0, 1.18 + exp * 0.68, 0.0], text: et ? "HTTP 304 ETag (-85% PAYLOAD)" : "6 DIVISIONS · ISO 37001 22-ROLE SoD", col: et ? "#5EEAD4" : "#FDE68A" },
+        { pos: [0.0, 1.18 + exp * 0.68, 0.0], text: et ? "HTTP 304 ETag (-85% PAYLOAD)" : "MULTI-DIVISION · RBAC GOVERNANCE", col: et ? "#5EEAD4" : "#FDE68A" },
         { pos: [0.0, -0.68, 1.85 + exp * 0.45], text: "SHA-256 SEAL · 394 TESTS · 6,255 ASSERTS", col: "#93C5FD" },
       ];
     }
@@ -712,6 +712,7 @@
 
   function loadSlotModel(slot) {
     if (slot.loading || slot.loaded || isEco()) return;
+    if (isHrFastMode() && slot.kind !== "pbr-hero-motor") return;
     slot.loading = true;
     ensureThreeLoaded().then(function (ok) {
       if (!ok || !initSharedRenderer()) {
@@ -829,6 +830,19 @@
     drawCallouts(slot.ctx2d, tw, th, slot.camera, getCallouts(slot));
     drawScanOverlay(slot.ctx2d, tw, th, slot);
     renderedFrames += 1;
+    if (slot.kind === "pbr-hero-motor" && !slot.userForced2d) {
+      var hw = slot.canvas.closest(".hero-3d-wrap");
+      if (hw && !hw.classList.contains("is-3d-live")) {
+        hw.classList.remove("is-2d-fallback");
+        hw.classList.add("is-3d-live");
+        var ht = document.getElementById("hero-3d-toggle");
+        if (ht) {
+          ht.setAttribute("aria-pressed", "true");
+          ht.classList.add("is-active");
+          ht.textContent = lang() === "id" ? "Skematik 2D" : "2D Schematic";
+        }
+      }
+    }
   }
 
   /* Adaptive FPS Loop: 60fps while interacting/demoing/scanning, ~26fps idle, 0fps offscreen/hidden */
@@ -1076,6 +1090,7 @@
       heroToggle.dataset.pbrHeroHandled = "1";
       heroToggle.addEventListener("click", function () {
         var next2d = !heroWrap.classList.contains("is-2d-fallback");
+        if (heroSlot) heroSlot.userForced2d = next2d;
         heroWrap.classList.toggle("is-2d-fallback", next2d);
         heroWrap.classList.toggle("is-3d-live", !next2d);
         heroToggle.setAttribute("aria-pressed", next2d ? "false" : "true");
@@ -1083,6 +1098,7 @@
         var isId = lang() === "id";
         heroToggle.textContent = next2d ? (isId ? "Model 3D" : "3D CAD") : (isId ? "Skematik 2D" : "2D Schematic");
         if (!next2d && heroSlot) {
+          heroSlot.visible = true;
           loadSlotModel(heroSlot);
           markInteraction();
           kickLoop();
@@ -1275,16 +1291,36 @@
     boot();
   }
 
+  function wakeFullSlots() {
+    bootOnce();
+    window.setTimeout(function () {
+      slots.forEach(function (s) {
+        var r = s.canvas && s.canvas.getBoundingClientRect ? s.canvas.getBoundingClientRect() : null;
+        if (r && r.width > 0 && r.height > 0 && r.bottom > -240 && r.top < (window.innerHeight || 900) + 240) {
+          s.visible = true;
+          if (!s.loaded && !s.loading) loadSlotModel(s);
+        }
+      });
+      refreshScrollTriggersDebounced();
+      kickLoop();
+    }, 80);
+  }
+
   function initLazyOrBoot() {
+    window.addEventListener("obp:viewmode-full", wakeFullSlots);
     if (!isHrFastMode()) {
       bootOnce();
       return;
     }
-    // True lazy-load: defer Three.js and all .glb downloads while Executive Summary default view is active.
-    window.addEventListener("obp:viewmode-full", bootOnce, { once: true });
+    // Opsi A: Desktop (>= 1024 px) auto-loads ONLY the single lightweight Hero 3D model after instant 2D SVG render;
+    // the 6 heavy gallery GLBs stay strictly deferred until Full Technical View, and Mobile stays 0-.glb until clicked.
+    if ((window.innerWidth || 1280) >= 1024 && !isReduced() && !isEco()) {
+      bootOnce();
+      return;
+    }
     ["hero-mode-full", "hr-exit-btn", "hero-3d-toggle", "hero-3d-scan", "hero-3d-top", "engine3d-mode-btn"].forEach(function (btnId) {
       var el = document.getElementById(btnId);
-      if (el) el.addEventListener("click", bootOnce, { once: true });
+      if (el) el.addEventListener("click", wakeFullSlots, { once: true });
     });
   }
 

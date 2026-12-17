@@ -35,7 +35,7 @@
     q00 = safe && (iStart || q00) && !q01;
 
     if (byId("plc-scan-counter")) byId("plc-scan-counter").textContent = "SCAN #" + ("0000" + scanCount).slice(-4);
-    if (byId("plc-ton-box")) byId("plc-ton-box").textContent = "TON ET: " + tonElapsed.toFixed(1) + "s";
+    if (byId("plc-ton-box")) byId("plc-ton-box").textContent = "TON ET: " + tonElapsed.toFixed(1) + " s";
 
     function paintCoil(id, active, strokeHot) {
       var el = byId(id);

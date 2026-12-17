@@ -215,7 +215,7 @@
       "summary": "Industrial internship (Kerja Praktik) at PT PLN (Persero): supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs on an active 20 kV distribution network (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).",
       "metrics": [
         "18,143.2 kWh Saved",
-        "verified utility energy avoided Protected",
+        "0 HSE/K3 Incidents · Zero Outages",
         ">55% SAIDI / 68% SAIFI Cut"
       ],
       "stack": [
@@ -240,13 +240,13 @@
       "decision": "Verified customer-weighted SAIDI/SAIFI reductions across all 347 signed PDKB jobs using three-phase active energy accounting (E_safe = sqrt(3) x 20 kV x I x cos(phi) x t) and modeled feeder continuity in pandapower.",
       "what_broke": "Unverified monthly averages can overstate reliability gains if feeder customer counts are unweighted. Weighting every PDKB work order against its actual affected customer count and feeder load isolated true IEEE 1366 SAIDI (>55% cut) and SAIFI (68% cut) improvements.",
       "outcomes": [
-        "Preserved 18,143.197 kWh in utility revenue across 347 signed PDKB live-line interventions.",
+        "Preserved 18,143.197 kWh of uninterrupted utility energy across 347 signed PDKB live-line interventions.",
         "Documented >55% SAIDI reduction and 68% SAIFI reduction across a regional 20 kV distribution network in PT PLN (Persero).",
         "Maintained zero HSE/K3 safety incidents and zero unscheduled blackouts throughout PEPARNAS XVII 20 kV switchgear standby."
       ],
       "equation": "E_preserved = sqrt(3) x 20 kV x I_feeder x cos(phi) x t_duration | SAIDI_gain = sum(U_i x N_i) / N_total (>55% reduction)",
       "code_lang": "Python (IEEE 1366 & 20 kV PDKB Reliability Calculator)",
-      "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during 20 kV PDKB live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 3)\n\n# Verified 6-month PT PLN (Persero) / utility distribution operations baseline:\n# 347 signed PDKB jobs -> 18,143.197 kWh preserved | verified utility energy avoided protected",
+      "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during 20 kV PDKB live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 3)\n\n# Verified 6-month PT PLN (Persero) / utility distribution operations baseline:\n# 347 signed PDKB jobs -> 18,143.197 kWh preserved | 0 HSE/K3 incidents",
       "gallery": [],
       "diagrams": [
         {
@@ -763,7 +763,7 @@
       "year": "2024",
       "title": "20 kV Distribution Operations & PDKB Live-Line Study",
       "discipline": "Utility Power / IEEE 1366",
-      "proof": "347 PDKB jobs · 18,143.197 kWh saved · >55% SAIDI cut · 0 K3",
+      "proof": "347 PDKB jobs · 18,143.197 kWh saved · >55% SAIDI cut · 0 HSE/K3",
       "case_url": "projects/pln-20kv-pdkb/",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"

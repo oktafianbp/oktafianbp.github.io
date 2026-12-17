@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks | Engineering Field Note</title>
-  <meta name="description" content="Clean-room architectural patterns from a multi-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.">
+  <meta name="description" content="Clean-room architectural patterns from a multi-division manufacturing cost estimation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.">
   <link rel="canonical" href="https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/">
   <link rel="alternate" type="application/json" title="JSON Resume v1.0.0" href="../../resume.json">
   <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="../../styles/fonts.css?v=20.0.0">
 
   <meta property="og:title" content="Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks | Engineering Field Note">
-  <meta property="og:description" content="Clean-room architectural patterns from a multi-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.">
+  <meta property="og:description" content="Clean-room architectural patterns from a multi-division manufacturing cost estimation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.">
   <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,7 +31,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks | Engineering Field Note">
-  <meta name="twitter:description" content="Clean-room architectural patterns from a multi-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.">
+  <meta name="twitter:description" content="Clean-room architectural patterns from a multi-division manufacturing cost estimation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
   <script src="../../scripts/theme-boot.js?v=20.0.0"></script>
@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="../../styles/v13_apps.css?v=20.0.0">
   
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks", "description": "Clean-room architectural patterns from a multi-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.", "url": "https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/", "datePublished": "2026-12-01", "dateModified": "2026-12-17T08:30:00+07:00", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks", "description": "Clean-room architectural patterns from a multi-division manufacturing cost estimation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.", "url": "https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/", "datePublished": "2026-12-01", "dateModified": "2026-12-17T08:30:00+07:00", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}}</script>
 
 </head>
 <body data-root="../../">
@@ -146,7 +146,7 @@
   <header class="case-hero">
     <p class="eyebrow"><img src="../../assets/favicon.svg" width="18" height="18" fetchpriority="high" alt="" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;">NOTE 04 · ENTERPRISE GOVERNANCE · DEVSECOPS · 2026-12-01 · 4 MIN READ</p>
     <h1>Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks</h1>
-    <p class="hero-lead">Clean-room architectural patterns from a multi-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.</p>
+    <p class="hero-lead">Clean-room architectural patterns from a multi-division manufacturing cost estimation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.</p>
     <div class="item-stack" style="margin-top:10px;"><span>Laravel 11</span><span>RBAC Segregation of Duties</span><span>SHA-256 Chain</span><span>HTTP 409 Lock</span><span>394 Tests</span></div>
   </header>
 
@@ -154,7 +154,7 @@
     
     <section style="margin-bottom:22px;">
       <h2 style="font-size:1.18rem;margin:0 0 8px;">1. Eliminating Silent Tampering and Mid-Approval Race Conditions</h2>
-      <p style="line-height:1.72;margin:0;">Multi-division engineering bids combine bill-of-materials estimates across Engineering, Supply Chain, Production, Quality, Finance, and Commercial teams. Two subtle defects regularly undermine ERP spreadsheets and naive web portals: (1) a single user approving their own cost revision (violating role-based Segregation of Duties (RBAC)), and (2) two concurrent writers overwriting a shared tender version without conflict detection.</p>
+      <p style="line-height:1.72;margin:0;">Multi-division engineering bids combine bill-of-materials estimates across multiple engineering, operations, and finance teams. Two subtle defects regularly undermine ERP spreadsheets and naive web portals: (1) a single user approving their own cost revision (violating role-based Segregation of Duties (RBAC)), and (2) two concurrent writers overwriting a shared tender version without conflict detection.</p>
     </section>
     
     <section style="margin-bottom:22px;">
@@ -398,7 +398,7 @@
         <summary data-i18n="verify.tech_summary">Technical &amp; DevSecOps Audit Proofs (06 - 07: CI/SBOM &amp; OpenAPI)</summary>
         <div class="verify-list verify-list-tech">
           <div class="verify-row">
-            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (178 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
+            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (32 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
             <a class="btn btn-outline btn-sm" href="../../index.html#telemetry" data-i18n="verify.r6_cta">Inspect CI Table -&gt;</a>
           </div>
           <div class="verify-row">

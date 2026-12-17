@@ -338,36 +338,7 @@
     else window.addEventListener("load", scheduleHeroAnime, { once: true });
   }
 
-  // Drafting Pen Highlights (rough-notation, once on viewport entry).
-  var roughTargets = Array.prototype.slice.call(document.querySelectorAll("[data-rough]"));
-  if (roughTargets.length && !prefersReduced() && "IntersectionObserver" in window) {
-    var roughBooted = false;
-    var roughIo = new IntersectionObserver(function (entries) {
-      if (roughBooted) return;
-      if (!entries.some(function (e) { return e.isIntersecting; })) return;
-      roughBooted = true;
-      roughIo.disconnect();
-      loadScript("scripts/vendor/rough-notation.iife.js").then(function () {
-        var rn = window.RoughNotation;
-        if (!rn || typeof rn.annotate !== "function") return;
-        var isDark = document.documentElement.dataset.theme === "dark";
-        var stroke = isDark ? "#34D399" : "#0B5D4E";
-        roughTargets.forEach(function (el, idx) {
-          var kind = el.getAttribute("data-rough") || "underline";
-          var ann = rn.annotate(el, {
-            type: kind,
-            color: stroke,
-            strokeWidth: 1.8,
-            padding: 2,
-            iterations: 1,
-            animationDuration: 520,
-          });
-          window.setTimeout(function () { ann.show(); }, idx * 140);
-        });
-      }).catch(function () {});
-    }, { threshold: 0.25 });
-    roughIo.observe(roughTargets[0]);
-  }
+  // Drafting Pen Highlights handled via pure CSS (.kpi-big[data-rough="underline"]) so underlines stay anchored on layout/mode transitions.
 
   // Playable Drawflow Purdue L0-L4 Sandbox (lazy-loaded + WCAG 2.5.7 buttons).
   var dfMount = byId("drawflow-canvas");
@@ -982,7 +953,7 @@
     power: {
       headline: "Teruji di penyulang 20 kV PT PLN dan panel proteksi motor IEC 60947 15 kW di PT INKA (Persero).",
       bullets: [
-        { lead: "PT PLN (Persero):", body: "Mendampingi inspeksi switchgear 20 kV (PMT/LBS/DS/relai) selama siaga nasional PEPARNAS XVII tanpa insiden K3; menghitung 347 pekerjaan PDKB yang menjaga 18.143,197 kWh (Rp 20,57 juta) dengan penurunan SAIDI >55% & SAIFI 68%." },
+        { lead: "PT PLN (Persero):", body: "Mendampingi inspeksi switchgear 20 kV (PMT/LBS/DS/relai) selama siaga nasional PEPARNAS XVII tanpa insiden HSE/K3; menghitung 347 pekerjaan PDKB yang menjaga 18.143,197 kWh dengan penurunan SAIDI >55% & SAIFI 68%." },
         { lead: "PT INKA (Persero):", body: "Merancang dan memvalidasi panel proteksi kompresor 15 kW 380 VAC (Schneider PM2230 RS-485, CT 300/5 A Kelas 0,5, debounce DOL 7,0 dtk, kontaktor Fuji SC-N2 50 A margin +35% AC-3)." },
         { lead: "Ketua Tim Publikasi Solar PV:", body: "Memimpin tim 5 orang memasang 6 titik PJU Solar PV 600 Wp LiFePO4 yang memangkas CAPEX unit 87,6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297)." }
       ]

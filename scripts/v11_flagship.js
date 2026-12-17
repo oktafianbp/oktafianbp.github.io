@@ -415,15 +415,15 @@
       delta: "Reliability: SAIDI 14.00 -> 5.36 min/cust (>55% cut) · 18,143.2 kWh preserved",
       before: {
         tag: "BEFORE · SCHEDULED 20 kV FEEDER SHUTDOWN",
-        title: "Planned Blackouts Across Up to regional network Utility Customers",
+        title: "Planned Blackouts Across Regional 20 kV Distribution Feeders",
         stats: ["SAIDI: 14.00-25.00 min/cust", "SAIFI: 1.38-1.47x interruptions", "Zero revenue on disconnected load"],
         svg: '<rect x="18" y="34" width="210" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="123" y="50" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIDI NO-PDKB: 14.00 min/cust</text><rect x="18" y="72" width="196" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="116" y="88" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIFI NO-PDKB: 1.38 interruptions</text><text x="18" y="124" fill="#FECACA" font-family="monospace" font-size="11">PLANNED DE-ENERGIZED BLACKOUT</text>'
       },
       after: {
-        tag: "AFTER · PT PLN 20 kV PDKB LIVE-LINE (347 JOBS, 0 K3 INCIDENTS)",
+        tag: "AFTER · 20 kV PDKB LIVE-LINE (347 JOBS, 0 HSE/K3 INCIDENTS)",
         title: "Energized Maintenance Preserving 18,143.197 kWh",
         stats: [">55% SAIDI cut (5.36 min)", "68% SAIFI cut (0.38x)", "0 outages during PEPARNAS XVII"],
-        svg: '<rect x="18" y="34" width="84" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="112" y="50" fill="#5EEAD4" font-family="monospace" font-size="11">PDKB: 5.36 min (-62%)</text><rect x="18" y="72" width="54" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="82" y="88" fill="#5EEAD4" font-family="monospace" font-size="11">SAIFI: 0.38 (-72%)</text><text x="18" y="124" fill="#5EEAD4" font-family="monospace" font-size="11">347 PDKB JOBS · ZERO K3 INCIDENTS</text>'
+        svg: '<rect x="18" y="34" width="84" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="112" y="50" fill="#5EEAD4" font-family="monospace" font-size="11">PDKB: 5.36 min (-62%)</text><rect x="18" y="72" width="54" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="82" y="88" fill="#5EEAD4" font-family="monospace" font-size="11">SAIFI: 0.38 (-72%)</text><text x="18" y="124" fill="#5EEAD4" font-family="monospace" font-size="11">347 PDKB JOBS · 0 HSE/K3 INCIDENTS</text>'
       }
     },
     audit: {

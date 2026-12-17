@@ -40,7 +40,9 @@
   <link rel="stylesheet" href="../../styles/monograph.css?v=20.0.0">
   <link rel="stylesheet" href="../../styles/v9_atelier.css?v=20.0.0">
   <link rel="stylesheet" href="../../styles/v13_apps.css?v=20.0.0">
-  
+  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=20.0.0">
+  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=20.0.0">
+  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=20.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Lab 04: 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics [NDA-Sanitized]", "description": "Lab 04: 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics [NDA-Sanitized]", "url": "https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "Dataset", "name": "Lab 04: 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics [NDA-Sanitized] - Verification JSON", "description": "Deterministic exported results for Lab 04: 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics [NDA-Sanitized].", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oktafianbp.github.io/data/colab_results/lab_04.json"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}, {"@type": "ListItem", "position": 3, "name": "Lab 04: 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics [NDA-Sanitized]", "item": "https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/"}]}]}</script>
 
@@ -239,7 +241,7 @@
 
   <section class="case-section">
     <h2 data-i18n="lab.sec2_h2">2. Interactive Client-Side Series Plot (uPlot 60fps)</h2>
-    <p>100k-Trial Landed Cost Variance Cumulative Distribution (M IDR) [NDA-Sanitized Replica] (Percentile (P5 to P99)). Hover to inspect exact coordinates or toggle series visibility below.</p>
+    <p>100k-Trial Landed Cost Variance Cumulative Distribution (M IDR) (Synthetic Reference) (Percentile (P5 to P99)). Hover to inspect exact coordinates or toggle series visibility below.</p>
     <div id="lab-uplot-controls" class="lab-series-toggles"></div>
     <div id="lab-uplot-chart" class="lab-uplot-stage" role="img" aria-label="Interactive time-series calculation plot"></div>
   </section>
@@ -354,7 +356,7 @@ NB04_EXPORT_OK</code></pre>
     }
   ],
   &#34;chart&#34;: {
-    &#34;title&#34;: &#34;100k-Trial Landed Cost Variance Cumulative Distribution (M IDR) [NDA-Sanitized Replica]&#34;,
+    &#34;title&#34;: &#34;100k-Trial Landed Cost Variance Cumulative Distribution (M IDR) (Synthetic Reference)&#34;,
     &#34;x_label&#34;: &#34;Percentile (P5 to P99)&#34;,
     &#34;series_labels&#34;: [
       &#34;CIF Exposure (M IDR)&#34;,
@@ -505,7 +507,7 @@ NB04_EXPORT_OK</code></pre>
     </div>
   </section>
 
-  <script type="application/json" id="lab-chart-data">{"title": "100k-Trial Landed Cost Variance Cumulative Distribution (M IDR) [NDA-Sanitized Replica]", "x_label": "Percentile (P5 to P99)", "series_labels": ["CIF Exposure (M IDR)", "FOB Baseline (M IDR)"], "x": [5, 15, 25, 35, 50, 65, 75, 85, 90, 95, 99], "y": [[585.2, 598.4, 608.1, 615.8, 622.66, 631.0, 637.4, 644.9, 649.94, 658.08, 672.4], [548.0, 560.2, 569.1, 576.0, 583.5, 591.2, 597.8, 604.6, 609.2, 616.8, 629.5]]}</script>
+  <script type="application/json" id="lab-chart-data">{"title": "100k-Trial Landed Cost Variance Cumulative Distribution (M IDR) (Synthetic Reference)", "x_label": "Percentile (P5 to P99)", "series_labels": ["CIF Exposure (M IDR)", "FOB Baseline (M IDR)"], "x": [5, 15, 25, 35, 50, 65, 75, 85, 90, 95, 99], "y": [[585.2, 598.4, 608.1, 615.8, 622.66, 631.0, 637.4, 644.9, 649.94, 658.08, 672.4], [548.0, 560.2, 569.1, 576.0, 583.5, 591.2, 597.8, 604.6, 609.2, 616.8, 629.5]]}</script>
 </article>
 
   </main>
@@ -730,7 +732,7 @@ NB04_EXPORT_OK</code></pre>
         <summary data-i18n="verify.tech_summary">Technical &amp; DevSecOps Audit Proofs (06 - 07: CI/SBOM &amp; OpenAPI)</summary>
         <div class="verify-list verify-list-tech">
           <div class="verify-row">
-            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (178 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
+            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (32 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
             <a class="btn btn-outline btn-sm" href="../../index.html#telemetry" data-i18n="verify.r6_cta">Inspect CI Table -&gt;</a>
           </div>
           <div class="verify-row">
@@ -810,6 +812,12 @@ NB04_EXPORT_OK</code></pre>
   <script src="../../scripts/v11_flagship.js?v=20.0.0" defer></script>
   <script src="../../scripts/v12_copilot.js?v=20.0.0" defer></script>
   <script src="../../scripts/v13_os.js?v=20.0.0" defer></script>
+  
+  <script src="../../scripts/v14_3d_studio.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v15_webgl_core.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v15_scenes.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v17_three_pbr_core.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v16_3d_experience.js?v=20.0.0" defer></script>
   
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>

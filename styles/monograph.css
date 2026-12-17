@@ -631,6 +631,12 @@ h3 {
   letter-spacing: -0.02em;
 }
 
+.kpi-big[data-rough="underline"] {
+  display: inline-block;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--accent-emerald);
+}
+
 .kpi-title {
   display: block;
   margin-top: 4px;

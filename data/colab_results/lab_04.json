@@ -28,7 +28,7 @@
     }
   ],
   "chart": {
-    "title": "100k-Trial Landed Cost Variance Cumulative Distribution (M IDR) [NDA-Sanitized Replica]",
+    "title": "100k-Trial Landed Cost Variance Cumulative Distribution (M IDR) (Synthetic Reference)",
     "x_label": "Percentile (P5 to P99)",
     "series_labels": [
       "CIF Exposure (M IDR)",

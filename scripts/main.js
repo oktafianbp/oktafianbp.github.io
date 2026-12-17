@@ -292,7 +292,7 @@
     [/\bOct - Nov 2024\b/g, "Okt - Nov 2024"],
     [/\bSep 2021 - Oct 2025\b/g, "Sep 2021 - Okt 2025"],
     [/\b0 (?:HSE\/)?K3 incidents\b/g, "0 insiden HSE/K3"],
-    [/\b0 K3\b(?!\s+insiden)/g, "0 insiden K3"],
+    [/\b0 K3\b(?!\s+insiden)/g, "0 insiden HSE/K3"],
     [/\bSystem Normal\b/g, "Sistem Normal"],
     [/\bRunning Normal\b/g, "Berjalan Normal"],
     [/\bFault Latched\b/g, "Gangguan Terkunci"],
@@ -343,7 +343,7 @@
           if (enTextNodes.has(tn)) tn.nodeValue = enTextNodes.get(tn);
         });
       }
-      var nodes = rootEl.querySelectorAll("h1, h2, h3, h4, h5, p, a, button, span, label, th, td, li, summary, figcaption, dt, dd, strong, small, option, .spec-proof, .kv-key, .timeline-period, .fig-coord");
+      var nodes = rootEl.querySelectorAll("h1, h2, h3, h4, h5, p, a, button, span, label, th, td, li, summary, figcaption, dt, dd, strong, small, option, .spec-proof, .kv-key, .timeline-period, .fig-coord, .u-title, .kv-box .mono > div");
       for (var i = 0; i < nodes.length; i += 1) {
         var el = nodes[i];
         if (el.hasAttribute("data-i18n") || el.closest("[data-no-i18n], pre, code, .code-box") || SKIP_TAGS[el.tagName]) continue;
@@ -852,9 +852,9 @@
   if (briefEnBtn) {
     briefEnBtn.addEventListener("click", function () {
       copyText(
-        "Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer (IABEE Electrical Engineering, IEA Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) PT PLN 20 kV PDKB: 347 live-line jobs across a regional 20 kV distribution network (>55% SAIDI cut, 18,143.2 kWh / verified utility energy avoided preserved, 0 HSE/K3 incidents).\n" +
-        "2) PT INKA (Persero): 15 kW 3-phase motor protection & Dual-Core ESP32 SCADA (< 10 ms HMI, IEC 60947-4-1) + clean-room Laravel 11 cost governance (394 PHPUnit tests, -85% ETag, SHA-256 chain).\n" +
+        "Oktafian Bayu Prakosa, S.T. | Electrical, Power & Automation Engineer (IABEE Electrical Engineering, IEA Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
+        "1) 20 kV Distribution & PDKB: 347 live-line jobs across a regional 20 kV distribution network (>55% SAIDI cut, 18,143.2 kWh preserved, 0 HSE/K3 incidents).\n" +
+        "2) 15 kW Motor Protection & SCADA (PT INKA (Persero)): Dual-Core ESP32 SCADA (< 10 ms HMI, IEC 60947-4-1) + clean-room Laravel 11 cost governance (394 automated tests, -85% ETag, SHA-256 chain).\n" +
         "3) Published 600 Wp Solar PV (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297) & 9 zero-login Colab reports (+2 Pyodide WASM).\n" +
         "Portfolio & CVs: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
         "Copied 10-second English hiring brief to clipboard."
@@ -865,8 +865,8 @@
   if (briefIdBtn) {
     briefIdBtn.addEventListener("click", function () {
       copyText(
-        "Oktafian Bayu Prakosa, S.T. | Engineer Sistem OT-IT (S1 Teknik Elektro UII terakreditasi IABEE Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) PT PLN 20 kV PDKB: 347 pekerjaan bertegangan melayani jaringan distribusi 20 kV regional (SAIDI turun >55%, 18.143,2 kWh terselamatkan, 0 insiden K3).\n" +
+        "Oktafian Bayu Prakosa, S.T. | Engineer Elektro, Tenaga & Otomasi (S1 Teknik Elektro UII terakreditasi IABEE Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
+        "1) Distribusi 20 kV & PDKB: 347 pekerjaan bertegangan melayani jaringan distribusi 20 kV regional (SAIDI turun >55%, 18.143,2 kWh terselamatkan, 0 insiden HSE/K3).\n" +
         "2) PT INKA (Persero): Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (< 10 ms HMI, IEC 60947-4-1) + API tata kelola biaya Laravel 11 (394 tes otomatis, -85% ETag, rantai SHA-256).\n" +
         "3) Publikasi PLTS 600 Wp (hemat CAPEX 87,6%, DOI 10.66031/jupamu.v1i3.297) & 9 laporan Colab tanpa login (+2 Pyodide WASM).\n" +
         "Portofolio & CV: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
@@ -993,13 +993,50 @@
     if (hrExitBtn) {
       hrExitBtn.addEventListener("click", function () { setReadingMode("full"); });
     }
-    document.querySelectorAll('a[href*="#industrial-os-apps"], a[href*="#studio-3d-showcase"]').forEach(function (lnk) {
-      lnk.addEventListener("click", function () { setReadingMode("full"); });
+    var fullOnlyHashes = {
+      "#industrial-os-apps": 1,
+      "#studio-3d-showcase": 1,
+      "#purdue-section": 1,
+      "#fundamentals": 1,
+      "#simulators": 1,
+      "#labs-showcase": 1,
+      "#telemetry": 1,
+      "#all-projects": 1,
+    };
+    function scrollToHashAfterExpand(hashStr) {
+      var targetId = String(hashStr || "").replace(/^#/, "");
+      if (!targetId) return;
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(function (lnk) {
+      var h = lnk.getAttribute("href") || "";
+      if (fullOnlyHashes[h]) {
+        lnk.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          setReadingMode("full");
+          try { history.replaceState(null, "", h); } catch (_e) {}
+          scrollToHashAfterExpand(h);
+        });
+      }
+    });
+    window.addEventListener("hashchange", function () {
+      var hNow = window.location.hash || "";
+      if (fullOnlyHashes[hNow]) {
+        setReadingMode("full");
+        scrollToHashAfterExpand(hNow);
+      }
     });
     var qSearch = window.location.search || "";
     var qHash = window.location.hash || "";
-    if (qSearch.indexOf("mode=full") !== -1 || qHash === "#industrial-os-apps" || qHash === "#studio-3d-showcase") {
+    if (qSearch.indexOf("mode=full") !== -1 || fullOnlyHashes[qHash]) {
       setReadingMode("full");
+      if (fullOnlyHashes[qHash]) scrollToHashAfterExpand(qHash);
     } else {
       setReadingMode("hr");
     }

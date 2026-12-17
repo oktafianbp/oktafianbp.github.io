@@ -37,7 +37,7 @@
     ],
     "systems-id": [
       "00-12d: Pada jalur OT-IT dan Perangkat Lunak Enterprise, Oktafian memadukan firmware ESP32 FreeRTOS, TinyML, dan backend Laravel 11 teraudit.",
-      "12-26d: Di PT INKA (Persero), merancang platform biaya multi-divisi berbasis RBAC Segregation of Duties (22 peran), rantai audit SHA-256, dan efisiensi ETag 304 sebesar 85%.",
+      "12-26d: Di PT INKA (Persero), merancang platform biaya multi-divisi berbasis RBAC Segregation of Duties, rantai audit SHA-256, dan efisiensi ETag 304 sebesar 85%.",
       "26-42d: Pola clean-room divalidasi 394 tes otomatis (>6.255 asersi), kunci HTTP 409/422, CycloneDX 1.6 SBOM (0 CVE), serta server Remote MCP.",
       "42-60d: Skripsi UII Solar 4G LTE + Gaussian Naive Bayes mencapai akurasi 93,34% (n=50). Buka /api-docs/ untuk mencoba seluruh endpoint secara langsung.",
     ],
@@ -160,7 +160,7 @@
     pln: [
       {
         q: "How do you prove PDKB live-line fieldwork prevented real losses without inflating incomplete baseline rows?",
-        a: "Out of the PT PLN (Persero) management-approved dataset covering 347 PDKB jobs across ~908k customers, incomplete historical feeder outage rows were explicitly quarantined from baseline math. Confirmed results remain 18,143.197 kWh saved, verified utility energy avoided tariff revenue preserved, >55% SAIDI reduction, and 0 HSE/K3 incidents during PEPARNAS XVII standby.",
+        a: "Out of the PT PLN (Persero) management-approved dataset covering 347 PDKB jobs across a regional 20 kV distribution network, incomplete historical feeder outage rows were explicitly quarantined from baseline math. Confirmed results remain 18,143.197 kWh saved, >55% SAIDI reduction, 68% SAIFI reduction, and 0 HSE/K3 incidents during PEPARNAS XVII standby.",
         trap: "Follow-up Check: Compare IEEE 1366 E_safe = sqrt(3)*V*I*cos(phi)*t directly in the /twin/ Scene A calculator.",
         href: "twin/",
       },
@@ -194,7 +194,7 @@
       },
       {
         q: "Why build a stateless MCP server + OpenAPI 3.1 + CycloneDX 1.6 SBOM into a candidate portfolio?",
-        a: "It lets technical leads and AI tools verify facts deterministically (deterministic verification, 178 SBOM components with 0 CVEs) in /api-docs/ and POST /api/mcp rather than trusting unverified PDF buzzwords.",
+        a: "It lets technical leads and AI tools verify facts deterministically (deterministic verification, 32 SBOM components with 0 CVEs) in /api-docs/ and POST /api/mcp rather than trusting unverified PDF buzzwords.",
         trap: "Follow-up Check: Run live tools/list in /api-docs/ or inspect /design-system/#sbom.",
         href: "api-docs/",
       },
@@ -294,8 +294,8 @@
             { l: "SAIFI Reduction", v: "68% cut" },
             { l: "6-Mo Saved", v: "18,143.2 kWh" },
           ],
-          nodes: ["20 kV Feeder", "PDKB Shunt", "908k Cust ON"],
-          flow: "Bypass bridge active: live PMT/LBS maintenance with verified utility energy avoided avoided unserved energy.",
+          nodes: ["20 kV Feeder", "PDKB Shunt", "Load Energized"],
+          flow: "Bypass bridge active: live PMT/LBS maintenance preserving 18,143.197 kWh with 0 unplanned outages.",
         },
         {
           id: "outage",

@@ -123,7 +123,7 @@
       tag: "L3 · ENTERPRISE",
       name_en: "Laravel 11 & SHA-256 SoD API",
       name_id: "API Laravel 11 & Rantai Audit SHA-256",
-      sub: "394 Tests · -85% ETag · 22 Personas",
+      sub: "394 Tests · -85% ETag · Multi-Tier RBAC",
       proto_en: "MySQL 8.0, HTTP 304 ETag conditional caching, HTTP 409 OCC, OWASP Top 10:2025",
       proto_id: "MySQL 8.0, cache ETag HTTP 304, kunci HTTP 409 OCC, pertahanan OWASP Top 10:2025",
       proof_en: "394 automated tests (>6,255 assertions, 100% pass) + SHA-256 sign-off seal",
@@ -131,7 +131,7 @@
       dials: [
         { lbl_en: "Payload Cut", lbl_id: "Hemat ETag", val: "-85%", angle: -40 },
         { lbl_en: "Test Pass", lbl_id: "Tes Lulus", val: "394 / 394", angle: 46 },
-        { lbl_en: "SoD Roles", lbl_id: "Peran SoD", val: "22 Peran", angle: 12 },
+        { lbl_en: "Access Model", lbl_id: "Model Akses", val: "Multi-Tier RBAC", angle: 12 },
       ],
     },
     {
@@ -142,8 +142,8 @@
       sub: "13 Edge APIs · 5 MCP Tools · 9 Labs",
       proto_en: "Stateless JSON-RPC 2.0 Remote MCP Server + 2 in-browser Pyodide WASM labs",
       proto_id: "Server Remote MCP JSON-RPC 2.0 stateless + 2 laboratorium Pyodide WASM di browser",
-      proof_en: "178-package CycloneDX 1.6 SBOM (0 CVEs) & dual-origin GitHub Pages + CF mirror",
-      proof_id: "SBOM CycloneDX 1.6 178 paket (0 CVE) + mirror dual-origin GitHub Pages & CF",
+      proof_en: "32-package CycloneDX 1.6 SBOM (0 CVEs) & dual-origin GitHub Pages + CF mirror",
+      proof_id: "SBOM CycloneDX 1.6 32 paket (0 CVE) + mirror dual-origin GitHub Pages & CF",
       dials: [
         { lbl_en: "Edge Endpoints", lbl_id: "API Edge", val: "13 Live", angle: 36 },
         { lbl_en: "MCP Tools", lbl_id: "Alat MCP", val: "5 Tools", angle: 18 },

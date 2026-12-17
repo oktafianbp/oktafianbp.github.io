@@ -230,9 +230,9 @@
       </div>
 
       <div id="hero-panel-arch" class="plate-body" data-hero-panel="arch">
-        <div id="hero-3d-wrap" class="hero-3d-wrap is-3d-live">
+        <div id="hero-3d-wrap" class="hero-3d-wrap is-2d-fallback">
           <div class="hero-3d-toolbar">
-            <button type="button" class="webgl-ctrl-btn is-active" id="hero-3d-toggle" aria-pressed="true" data-i18n="hero.btn_2d">2D Schematic</button>
+            <button type="button" class="webgl-ctrl-btn" id="hero-3d-toggle" aria-pressed="false" data-i18n="hero.btn_3d">3D CAD</button>
             <button type="button" class="webgl-ctrl-btn" id="hero-3d-scan" data-i18n="hero.btn_scan">Scan</button>
             <button type="button" class="webgl-ctrl-btn" id="hero-3d-top" aria-pressed="false" data-i18n="hero.btn_top">Top View</button>
             <button type="button" class="webgl-ctrl-btn is-active" id="engine3d-mode-btn" aria-pressed="true" data-i18n="top.engine3d" title="Switch 3D graphics detail: Full / Eco" aria-label="3D: Full - Switch 3D graphics detail (Full / Eco)">3D: Full</button>
@@ -386,7 +386,7 @@
   <div class="ios-secondary-docs" role="region" aria-label="Technical documentation and API reference links">
     <span class="ios-secondary-docs-label" data-i18n="apps.tech_docs_label">Technical Documentation &amp; APIs (For Lead Engineers / Auditors):</span>
     <div class="ios-secondary-docs-links">
-      <a class="text-link" href="design-system/" data-i18n="apps.tech_ds">Design Tokens, APCA &amp; 178-Pkg SBOM (/design-system/) -&gt;</a>
+      <a class="text-link" href="design-system/" data-i18n="apps.tech_ds">Design Tokens, APCA &amp; 32-Pkg SBOM (/design-system/) -&gt;</a>
       <a class="text-link" href="api-docs/" data-i18n="apps.tech_api">OpenAPI 3.1 &amp; Verification APIs (/api-docs/) -&gt;</a>
     </div>
   </div>
@@ -623,8 +623,8 @@
           <span class="studio-3d-ratio-tag">PT INKA (Persero) · AUG 2026 - PRESENT</span>
         </div>
         <h3 data-i18n="studio.c5_title">Multi-Division Cost Governance &amp; SHA-256 Ledger</h3>
-        <p data-i18n="studio.c5_desc">Clean-room Laravel 11 + MySQL 8.0 approval architecture across multi-division towers (22-role RBAC Segregation of Duties), SHA-256 vault, and HTTP 304 ETag caching.</p>
-        <div class="pbr-metric-chips"><span>394 Automated Tests</span><span>6 Div · 22 Roles</span><span>ETag -85% Payload</span></div>
+        <p data-i18n="studio.c5_desc">Clean-room Laravel 11 + MySQL 8.0 approval architecture across multi-division towers (RBAC Segregation of Duties), SHA-256 vault, and HTTP 304 ETag caching.</p>
+        <div class="pbr-metric-chips"><span>394 Automated Tests</span><span>Multi-Division RBAC</span><span>ETag -85% Payload</span></div>
         <div class="pbr-demo-bar">
           <button type="button" class="webgl-ctrl-btn pbr-demo-btn" data-pbr-demo="showcase-3d-enterprise" aria-pressed="false" data-i18n="pbr.demo_btn">Auto Demo</button>
           <span id="showcase-3d-enterprise-demo-badge" class="pbr-demo-badge mono" aria-live="polite" data-i18n="pbr.demo_ready">Ready (Interactive)</span>
@@ -936,7 +936,7 @@
   </div>
   <div class="work-3d-shortcut-bar" role="region" aria-label="Unified Blender CAD 3D showcase link">
     <span data-i18n="work.3d_consolidated">Unified 3D Showcase: All 6 modular Blender CAD GLB models (Motor 15 kW, PLN 20 kV, KKN RTH Cingkrang, PLC S7-1200, Cost Vault, Thesis) live in Section 00.2 (and standalone at /3d-showcase/) without duplicate GPU canvases.</span>
-    <a class="btn btn-outline btn-sm" href="#studio-3d-showcase" data-i18n="work.3d_jump">Open 6 Live 3D Systems -&gt;</a>
+    <a class="btn btn-outline btn-sm" href="3d-showcase/" data-i18n="work.3d_jump">Open 6 Live 3D Systems -&gt;</a>
   </div>
   <p class="filter-meta" id="filter-status-text">Showing 5 of 5 editorial case studies (covering all 6 live Blender CAD 3D systems in Section 00.2). Click any title for full constraints, ADRs, and build evidence.</p>
 
@@ -996,7 +996,7 @@
           
           <li>18,143.2 kWh Saved</li>
           
-          <li>verified utility energy avoided Protected</li>
+          <li>0 HSE/K3 Incidents · Zero Outages</li>
           
           <li>&gt;55% SAIDI / 68% SAIFI Cut</li>
           
@@ -1367,7 +1367,7 @@
               <td class="mono num-col">2024</td>
               <td><strong>20 kV Distribution Operations &amp; PDKB Live-Line Study</strong></td>
               <td>Utility Power / IEEE 1366</td>
-              <td>347 PDKB jobs · 18,143.197 kWh saved · &gt;55% SAIDI cut · 0 K3</td>
+              <td>347 PDKB jobs · 18,143.197 kWh saved · &gt;55% SAIDI cut · 0 HSE/K3</td>
               <td class="table-links">
                 <a href="projects/pln-20kv-pdkb/" >Primary</a>
                  · <a href="labs/01-pln-20kv-pdkb-solar-lcoe/">Lab</a>
@@ -2042,7 +2042,7 @@
             <div class="kv-box"><div class="kv-key">SAIDI Impact</div><div id="pdkb-saidi-out" class="kv-val">&gt;55% cut</div></div>
             <div class="kv-box"><div class="kv-key">SAIFI Impact</div><div id="pdkb-saifi-out" class="kv-val">68% cut</div></div>
             <div class="kv-box"><div class="kv-key">Energy Preserved</div><div id="pdkb-kwh-out" class="kv-val">18,143.197 kWh</div></div>
-            <div class="kv-box"><div class="kv-key">Revenue Preserved</div><div id="pdkb-rp-out" class="kv-val">verified utility energy avoided</div></div>
+            <div class="kv-box"><div class="kv-key">HSE/K3 Record</div><div id="pdkb-rp-out" class="kv-val">0 Incidents (Live-Line)</div></div>
             <div class="kv-box"><div class="kv-key">E_safe Formula</div><div id="pdkb-esafe-out" class="kv-val">5476.75 kWh</div></div>
           </div>
           <div class="modbus-box">
@@ -2232,7 +2232,7 @@
           <div id="roi-banner" class="status-banner status-ok" role="status" aria-live="polite">ESTIMATED PLANT &amp; UTILITY IMPACT READY</div>
           <div class="kv-grid">
             <div class="kv-box"><div class="kv-key">Est. Energy Preserved</div><div id="roi-kwh-out" class="kv-val">18,143 kWh</div></div>
-            <div class="kv-box"><div class="kv-key">Est. Utility Value Saved</div><div id="roi-pln-rp-out" class="kv-val">verified utility energy avoided</div></div>
+            <div class="kv-box"><div class="kv-key">Live-Line Continuity</div><div id="roi-pln-rp-out" class="kv-val">347 Jobs (0 Outages)</div></div>
             <div class="kv-box"><div class="kv-key">Solar PV CAPEX Saved</div><div id="roi-solar-rp-out" class="kv-val">Rp 42.79M (87.6%)</div></div>
             <div class="kv-box"><div class="kv-key">Intranet Bandwidth Saved</div><div id="roi-bw-out" class="kv-val">425 MB / mo (-85%)</div></div>
           </div>
@@ -3078,7 +3078,7 @@
         <summary data-i18n="verify.tech_summary">Technical &amp; DevSecOps Audit Proofs (06 - 07: CI/SBOM &amp; OpenAPI)</summary>
         <div class="verify-list verify-list-tech">
           <div class="verify-row">
-            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (178 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
+            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (32 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
             <a class="btn btn-outline btn-sm" href="index.html#telemetry" data-i18n="verify.r6_cta">Inspect CI Table -&gt;</a>
           </div>
           <div class="verify-row">

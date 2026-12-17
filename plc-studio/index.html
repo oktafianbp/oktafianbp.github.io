@@ -40,7 +40,9 @@
   <link rel="stylesheet" href="../styles/monograph.css?v=20.0.0">
   <link rel="stylesheet" href="../styles/v9_atelier.css?v=20.0.0">
   <link rel="stylesheet" href="../styles/v13_apps.css?v=20.0.0">
-  
+  <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=20.0.0">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=20.0.0">
+  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=20.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Siemens S7-1200 Ladder + SCL & RS-485 Studio | Oktafian Bayu Prakosa, S.T.", "description": "Live IEC 61131-3 scan-cycle stepper, Modbus RTU CRC-16 ABCD/CDAB decoder, RS-485 bus timing, and 10 commissioning missions.", "url": "https://oktafianbp.github.io/plc-studio/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-17T08:30:00+07:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Siemens S7-1200 Ladder + SCL & RS-485 Studio", "item": "https://oktafianbp.github.io/plc-studio/"}]}]}</script>
 
@@ -170,11 +172,11 @@
     </div>
 
     <div class="chaos-toolbar" style="margin-bottom:12px;">
-      <label class="app-btn-dark"><input type="checkbox" id="plc-in-start" style="margin-right:6px;">%I0.0 Start PB</label>
-      <label class="app-btn-dark is-active"><input type="checkbox" id="plc-in-estop" checked style="margin-right:6px;">%I0.1 E-Stop NC (OK=1)</label>
-      <label class="app-btn-dark is-active"><input type="checkbox" id="plc-in-stop" checked style="margin-right:6px;">%I0.2 Stop NC (OK=1)</label>
-      <label class="app-btn-dark"><input type="checkbox" id="plc-in-bottle" style="margin-right:6px;">%I0.4 Bottle Indexed</label>
-      <label class="app-btn-dark"><input type="checkbox" id="plc-in-reset" style="margin-right:6px;">%I0.3 Reset Latch</label>
+      <label class="app-btn-dark"><input type="checkbox" id="plc-in-start" style="margin-right:6px;"><span data-i18n="plc.in_start">%I0.0 Start PB</span></label>
+      <label class="app-btn-dark is-active"><input type="checkbox" id="plc-in-estop" checked style="margin-right:6px;"><span data-i18n="plc.in_estop">%I0.1 E-Stop NC (OK=1)</span></label>
+      <label class="app-btn-dark is-active"><input type="checkbox" id="plc-in-stop" checked style="margin-right:6px;"><span data-i18n="plc.in_stop">%I0.2 Stop NC (OK=1)</span></label>
+      <label class="app-btn-dark"><input type="checkbox" id="plc-in-bottle" style="margin-right:6px;"><span data-i18n="plc.in_bottle">%I0.4 Bottle Indexed</span></label>
+      <label class="app-btn-dark"><input type="checkbox" id="plc-in-reset" style="margin-right:6px;"><span data-i18n="plc.in_reset">%I0.3 Reset Latch</span></label>
       <div class="app-btn-dark">
         <label for="plc-in-current" style="margin-right:8px;">Current (A): <span id="plc-cur-readout">25.64</span></label>
         <input id="plc-in-current" type="range" min="0" max="60" step="0.1" value="25.64">
@@ -190,7 +192,7 @@
           <line x1="398" y1="15" x2="398" y2="205" stroke="#64748B" stroke-width="2"/>
           <!-- Rung 1: E-Stop & Safety Enable -->
           <path id="rung-1-wire" d="M18 42h380" stroke="#34D399" stroke-width="2"/>
-          <text x="26" y="29" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5">R01 // %I0.1 NC E-Stop -&gt; %Q0.0 Conveyor</text>
+          <text x="26" y="29" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5" data-i18n="plc.r1">R01 // %I0.1 NC E-Stop -&gt; %Q0.0 Conveyor</text>
           <rect x="65" y="32" width="44" height="20" fill="#18212A" stroke="#34D399"/>
           <text x="87" y="45" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="10.5">%I0.1</text>
           <rect x="145" y="32" width="52" height="20" fill="#18212A" stroke="#34D399"/>
@@ -199,21 +201,21 @@
           <text x="355" y="46" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="9.5">%Q0.0</text>
           <!-- Rung 2: Bottle Fill Valve Mutual Exclusion -->
           <path id="rung-2-wire" d="M18 96h380" stroke="#64748B" stroke-width="2"/>
-          <text x="26" y="82" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5">R02 // %I0.4 Bottle &amp; NOT %Q0.0 -&gt; %Q0.1 Valve</text>
+          <text x="26" y="82" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5" data-i18n="plc.r2">R02 // %I0.4 Bottle &amp; NOT %Q0.0 -&gt; %Q0.1 Valve</text>
           <rect x="65" y="86" width="44" height="20" fill="#18212A" stroke="#60A5FA"/>
           <text x="87" y="99" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="10.5">%I0.4</text>
           <circle id="coil-q01" cx="355" cy="96" r="11" fill="#18212A" stroke="#64748B" stroke-width="2"/>
           <text x="355" y="100" text-anchor="middle" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="9.5">%Q0.1</text>
           <!-- Rung 3: TON 7.0s Overcurrent Debounce -->
           <path id="rung-3-wire" d="M18 150h380" stroke="#64748B" stroke-width="2"/>
-          <text x="26" y="136" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5">R03 // I_rms &gt;= 29.49 A -&gt; TON 7.0s -&gt; %M0.1 Latch</text>
+          <text x="26" y="136" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5" data-i18n="plc.r3">R03 // I_rms &gt;= 29.49 A -&gt; TON 7.0 s -&gt; %M0.1 Latch</text>
           <rect x="145" y="138" width="90" height="24" fill="#16243E" stroke="#60A5FA"/>
-          <text id="plc-ton-box" x="190" y="153" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="10.5">TON ET: 0.0s</text>
+          <text id="plc-ton-box" x="190" y="153" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="10.5">TON ET: 0.0 s</text>
           <circle id="coil-m01" cx="355" cy="150" r="11" fill="#18212A" stroke="#64748B" stroke-width="2"/>
           <text x="355" y="154" text-anchor="middle" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="9.5">%M0.1</text>
           <!-- Rung 4: Fault Trip Output -->
           <path id="rung-4-wire" d="M18 194h380" stroke="#64748B" stroke-width="2"/>
-          <text x="26" y="182" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5">R04 // %M0.1 Fault Latch -&gt; %Q0.5 Trip Lamp</text>
+          <text x="26" y="182" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5" data-i18n="plc.r4">R04 // %M0.1 Fault Latch -&gt; %Q0.5 Trip Lamp</text>
           <circle id="coil-q05" cx="355" cy="194" r="11" fill="#18212A" stroke="#64748B" stroke-width="2"/>
           <text x="355" y="198" text-anchor="middle" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="9.5">%Q0.5</text>
         </svg>
@@ -516,7 +518,7 @@
         <summary data-i18n="verify.tech_summary">Technical &amp; DevSecOps Audit Proofs (06 - 07: CI/SBOM &amp; OpenAPI)</summary>
         <div class="verify-list verify-list-tech">
           <div class="verify-row">
-            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (178 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
+            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (32 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
             <a class="btn btn-outline btn-sm" href="../index.html#telemetry" data-i18n="verify.r6_cta">Inspect CI Table -&gt;</a>
           </div>
           <div class="verify-row">
@@ -596,6 +598,12 @@
   <script src="../scripts/v11_flagship.js?v=20.0.0" defer></script>
   <script src="../scripts/v12_copilot.js?v=20.0.0" defer></script>
   <script src="../scripts/v13_os.js?v=20.0.0" defer></script>
+  
+  <script src="../scripts/v14_3d_studio.js?v=20.0.0" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=20.0.0" defer></script>
+  <script src="../scripts/v15_scenes.js?v=20.0.0" defer></script>
+  <script src="../scripts/v17_three_pbr_core.js?v=20.0.0" defer></script>
+  <script src="../scripts/v16_3d_experience.js?v=20.0.0" defer></script>
   
   
 <script src="../scripts/app_plc_studio.js?v=13.0.0" defer></script>

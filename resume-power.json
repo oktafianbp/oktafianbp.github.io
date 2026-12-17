@@ -196,7 +196,7 @@
       "description": "Industrial internship (Kerja Praktik) at PT PLN (Persero): supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs on an active 20 kV distribution network (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).",
       "highlights": [
         "18,143.2 kWh Saved",
-        "verified utility energy avoided Protected",
+        "0 HSE/K3 Incidents · Zero Outages",
         ">55% SAIDI / 68% SAIFI Cut"
       ],
       "keywords": [
@@ -276,7 +276,7 @@
     "version": "20.0.0",
     "track": "power",
     "lastModified": "2026-12-17T00:00:00Z",
-    "manifestDigest": "264f66c1dfd1",
+    "manifestDigest": "11f081123b6e",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "industrialOsApps": 5,

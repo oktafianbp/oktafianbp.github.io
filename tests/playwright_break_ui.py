@@ -118,7 +118,7 @@ def _check_header_collisions(page, lang: str, w: int, h: int, failures: list[str
 def _list_mpa_routes() -> list[str]:
     routes: list[str] = []
     for p in sorted(ROOT.rglob("*.html")):
-        if p.name == "404.html" or "vendor" in p.parts or "wasm" in p.parts:
+        if p.name == "404.html" or p.name.startswith("google") or "vendor" in p.parts or "wasm" in p.parts:
             continue
         txt = p.read_text(encoding="utf-8", errors="ignore")
         if 'http-equiv="refresh"' in txt:
@@ -176,13 +176,30 @@ def main() -> int:
 
             page.goto(base_url + "/index.html", wait_until="networkidle")
 
-            # 1. Light-first + Default Executive Summary + True 0-.glb Lazy-Load Gate
+            # 1. Light-first + Default Executive Summary + Opsi A Hero-Only 3D Gate + Zero Floating Rough SVGs
             if page.evaluate("() => document.documentElement.dataset.theme") != "light":
                 failures.append("Default theme is not 'light'.")
             if page.evaluate("() => document.documentElement.dataset.viewMode") != "hr":
                 failures.append("Default homepage viewMode is not 'hr' (Executive Summary).")
-            if default_glb_reqs:
-                failures.append(f"Default Executive Summary must NOT fetch .glb 3D assets, got: {default_glb_reqs}")
+            non_hero_glbs = [u for u in default_glb_reqs if "motor-15kw-scada.glb" not in u]
+            if non_hero_glbs:
+                failures.append(f"Default Executive Summary must NOT fetch gallery .glb assets (Opsi A), got: {non_hero_glbs}")
+            page.wait_for_timeout(320)
+            hero_state = page.evaluate("""() => {
+                const wrap = document.getElementById('hero-3d-wrap');
+                const svg = wrap ? wrap.querySelector('img.hero-schematic-img') : null;
+                const canvas = document.getElementById('hero-3d-canvas');
+                const roughCount = document.querySelectorAll('svg.rough-annotation').length;
+                const is2d = wrap ? wrap.classList.contains('is-2d-fallback') : false;
+                const is3d = wrap ? wrap.classList.contains('is-3d-live') : false;
+                const svgVis = svg ? (parseFloat(getComputedStyle(svg).opacity || '0') > 0.5 && svg.getBoundingClientRect().width > 120) : false;
+                const canVis = canvas ? (parseFloat(getComputedStyle(canvas).opacity || '0') > 0.5 && canvas.getBoundingClientRect().width > 120) : false;
+                return { is2d, is3d, svgVis, canVis, roughCount };
+            }""")
+            if not ((hero_state["is2d"] and hero_state["svgVis"]) or (hero_state["is3d"] and hero_state["canVis"])):
+                failures.append(f"Hero 3D/2D box rendered blank (black box): {hero_state}")
+            if hero_state["roughCount"] > 0:
+                failures.append(f"Floating rough-notation SVG detected ({hero_state['roughCount']}); pure CSS underline required.")
             if page.evaluate("() => getComputedStyle(document.getElementById('studio-3d-showcase')).display !== 'none' || getComputedStyle(document.getElementById('industrial-os-apps')).display !== 'none'"):
                 failures.append("Default Executive Summary did not collapse heavy workbench/3D sections.")
             if page.evaluate("() => getComputedStyle(document.getElementById('about')).display === 'none'"):
@@ -912,6 +929,63 @@ def main() -> int:
             }""")
             if not (labs_id_chk["titleId"] and labs_id_chk["hasEnergi"] and labs_id_chk["hasUart"]):
                 failures.append(f"REV 19.2+ /labs/ ID parity check failed: {labs_id_chk}")
+
+            # (8) Opsi A Mobile 0-.glb + Hash Auto-Expand + /plc-studio/ 3D & ID Parity Gate
+            mob_ctx = browser.new_context(viewport={"width": 390, "height": 844})
+            mob_glbs: list[str] = []
+            mob_p = mob_ctx.new_page()
+            mob_p.on("request", lambda r: mob_glbs.append(r.url) if r.url.lower().endswith(".glb") else None)
+            mob_p.goto(f"{base_url}/index.html", wait_until="networkidle")
+            mob_p.wait_for_timeout(180)
+            if mob_glbs:
+                failures.append(f"Mobile default (390px) must load strictly 0 .glb (Opsi A), got: {mob_glbs}")
+            mob_svg_ok = mob_p.evaluate("""() => {
+                const w = document.getElementById('hero-3d-wrap');
+                const s = w ? w.querySelector('img.hero-schematic-img') : null;
+                return Boolean(w && w.classList.contains('is-2d-fallback') && s && s.getBoundingClientRect().width > 120);
+            }""")
+            if not mob_svg_ok:
+                failures.append("Mobile default Hero did not render 2D SVG schematic cleanly.")
+            mob_ctx.close()
+
+            p_r.set_viewport_size({"width": 1280, "height": 800})
+            p_r.goto(f"{base_url}/index.html#studio-3d-showcase", wait_until="networkidle")
+            p_r.wait_for_timeout(250)
+            hash_chk = p_r.evaluate("""() => {
+                const mode = document.documentElement.dataset.viewMode;
+                const el = document.getElementById('studio-3d-showcase');
+                const disp = el ? getComputedStyle(el).display : 'none';
+                const top = el ? el.getBoundingClientRect().top : 9999;
+                const txt = document.body.innerText || '';
+                return {
+                    mode,
+                    disp,
+                    nearTop: top > -300 && top < 450,
+                    no1Menit: !txt.includes('1 Menit'),
+                    no178: !txt.includes('178 Paket') && !txt.includes('178 Pkgs'),
+                    noEnKpi: !txt.includes('347 live-line 20 kV PDKB jobs')
+                };
+            }""")
+            if not (hash_chk["mode"] != "hr" and hash_chk["disp"] != "none" and hash_chk["nearTop"] and hash_chk["no1Menit"] and hash_chk["no178"] and hash_chk["noEnKpi"]):
+                failures.append(f"Hash auto-expand / ID KPI & SBOM 32 check failed: {hash_chk}")
+
+            p_r.goto(f"{base_url}/plc-studio/index.html", wait_until="networkidle")
+            p_r.wait_for_timeout(180)
+            plc_chk = p_r.evaluate("""() => {
+                const has3dCss = Boolean(document.querySelector('link[href*="v15_webgl_3d.css"]'));
+                const has3dJs = Boolean(document.querySelector('script[src*="v15_webgl_core.js"]'));
+                const canvas = document.querySelector('canvas[data-3d-scene]');
+                const cw = canvas ? canvas.getBoundingClientRect().width : 0;
+                const txt = document.body.innerText || '';
+                return {
+                    has3dCss,
+                    has3dJs,
+                    canvasSized: cw > 350,
+                    noUnlocalizedRung: !txt.includes('Fault Latch ->') && !txt.includes('Bottle & NOT')
+                };
+            }""")
+            if not all(plc_chk.values()):
+                failures.append(f"/plc-studio/ 3D & ID parity check failed: {plc_chk}")
             ctx_r192.close()
 
             # 28. Zero runtime console/page/request errors

@@ -40,7 +40,9 @@
   <link rel="stylesheet" href="../../styles/monograph.css?v=20.0.0">
   <link rel="stylesheet" href="../../styles/v9_atelier.css?v=20.0.0">
   <link rel="stylesheet" href="../../styles/v13_apps.css?v=20.0.0">
-  
+  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=20.0.0">
+  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=20.0.0">
+  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=20.0.0">
   
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareSourceCode", "name": "20 kV Distribution Operations & PDKB Live-Line Reliability", "description": "Industrial internship (Kerja Praktik) at PT PLN (Persero): supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs on an active 20 kV distribution network (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).", "url": "https://oktafianbp.github.io/projects/pln-20kv-pdkb/", "codeRepository": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering", "programmingLanguage": ["IEEE 1366", "20 kV Switchgear", "PUIL 2020", "pandapower"], "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-17T08:30:00+07:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://oktafianbp.github.io/#work"}, {"@type": "ListItem", "position": 3, "name": "20 kV Distribution Operations & PDKB Live-Line Reliability", "item": "https://oktafianbp.github.io/projects/pln-20kv-pdkb/"}]}]}</script>
@@ -150,7 +152,7 @@
     <div class="case-meta-strip">
       <div class="meta-cell"><span class="meta-label" data-i18n="proj.lbl_org">Organization</span><strong>PT PLN (Persero) (Kerja Praktik) · Oct - Nov 2024</strong></div>
       <div class="meta-cell"><span class="meta-label" data-i18n="proj.lbl_stack">Primary Stack</span><strong>IEEE 1366 · 20 kV Switchgear · PUIL 2020 · pandapower</strong></div>
-      <div class="meta-cell"><span class="meta-label" data-i18n="proj.lbl_outcomes">Verified Outcomes</span><strong>18,143.2 kWh Saved · verified utility energy avoided Protected · &gt;55% SAIDI / 68% SAIFI Cut</strong></div>
+      <div class="meta-cell"><span class="meta-label" data-i18n="proj.lbl_outcomes">Verified Outcomes</span><strong>18,143.2 kWh Saved · 0 HSE/K3 Incidents · Zero Outages · &gt;55% SAIDI / 68% SAIFI Cut</strong></div>
     </div>
 
     <div class="case-cta-bar">
@@ -200,7 +202,7 @@
     <span class="tok-kw">return</span> <span class="tok-kw">round</span>(power_kw * hours, <span class="tok-num">3</span>)
 
 <span class="tok-cmt"># Verified 6-month PT PLN (Persero) / utility distribution operations baseline:</span>
-<span class="tok-cmt"># 347 signed PDKB jobs -&gt; 18,143.197 kWh preserved | verified utility energy avoided protected</span></code></pre>
+<span class="tok-cmt"># 347 signed PDKB jobs -&gt; 18,143.197 kWh preserved | 0 HSE/K3 incidents</span></code></pre>
     </div>
   </section>
 
@@ -246,7 +248,7 @@
   <section class="case-section">
     <h2 data-i18n="proj.sec5_h2">5. Verified Outcomes</h2>
     <ul class="case-list">
-      <li>Preserved 18,143.197 kWh in utility revenue across 347 signed PDKB live-line interventions.</li><li>Documented &gt;55% SAIDI reduction and 68% SAIFI reduction across a regional 20 kV distribution network in PT PLN (Persero).</li><li>Maintained zero HSE/K3 safety incidents and zero unscheduled blackouts throughout PEPARNAS XVII 20 kV switchgear standby.</li>
+      <li>Preserved 18,143.197 kWh of uninterrupted utility energy across 347 signed PDKB live-line interventions.</li><li>Documented &gt;55% SAIDI reduction and 68% SAIFI reduction across a regional 20 kV distribution network in PT PLN (Persero).</li><li>Maintained zero HSE/K3 safety incidents and zero unscheduled blackouts throughout PEPARNAS XVII 20 kV switchgear standby.</li>
     </ul>
     <div class="case-bottom-nav">
       <a class="btn btn-outline" href="../../index.html#work" data-i18n="proj.nav_back">&lt;- Back to All Flagship Works</a>
@@ -477,7 +479,7 @@
         <summary data-i18n="verify.tech_summary">Technical &amp; DevSecOps Audit Proofs (06 - 07: CI/SBOM &amp; OpenAPI)</summary>
         <div class="verify-list verify-list-tech">
           <div class="verify-row">
-            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (178 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
+            <div><strong data-i18n="verify.r6_t">06 · 10/10 GitHub Actions CI + CycloneDX 1.6 SBOM (32 Pkgs, 0 CVEs)</strong><span data-i18n="verify.r6_d">40-char SHA-pinned workflows, Gitleaks &amp; CodeQL clean, automated Playwright + Lighthouse checks</span></div>
             <a class="btn btn-outline btn-sm" href="../../index.html#telemetry" data-i18n="verify.r6_cta">Inspect CI Table -&gt;</a>
           </div>
           <div class="verify-row">
@@ -557,6 +559,12 @@
   <script src="../../scripts/v11_flagship.js?v=20.0.0" defer></script>
   <script src="../../scripts/v12_copilot.js?v=20.0.0" defer></script>
   <script src="../../scripts/v13_os.js?v=20.0.0" defer></script>
+  
+  <script src="../../scripts/v14_3d_studio.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v15_webgl_core.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v15_scenes.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v17_three_pbr_core.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v16_3d_experience.js?v=20.0.0" defer></script>
   
   
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>

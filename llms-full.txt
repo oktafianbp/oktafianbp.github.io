@@ -30,7 +30,7 @@
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): 264f66c1dfd1
+Manifest Digest (SHA-256): 11f081123b6e
 
 ---
 
@@ -46,7 +46,7 @@ Manifest Digest (SHA-256): 264f66c1dfd1
 ### 02 - 20 kV Distribution Operations & PDKB Live-Line Reliability (PT PLN (Persero) (Kerja Praktik) · Oct - Nov 2024)
 - URL: https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
 - Summary: Industrial internship (Kerja Praktik) at PT PLN (Persero): supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs on an active 20 kV distribution network (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).
-- Metrics: 18,143.2 kWh Saved | verified utility energy avoided Protected | >55% SAIDI / 68% SAIFI Cut
+- Metrics: 18,143.2 kWh Saved | 0 HSE/K3 Incidents · Zero Outages | >55% SAIDI / 68% SAIFI Cut
 - Stack: IEEE 1366, 20 kV Switchgear, PUIL 2020, pandapower
 - Decision (ADR): Verified customer-weighted SAIDI/SAIFI reductions across all 347 signed PDKB jobs using three-phase active energy accounting (E_safe = sqrt(3) x 20 kV x I x cos(phi) x t) and modeled feeder continuity in pandapower.
 
@@ -81,13 +81,13 @@ Manifest Digest (SHA-256): 264f66c1dfd1
 - **Quantifying 20 kV Live-Line PDKB Reliability Gains with IEEE 1366 SAIDI and SAIFI**: https://oktafianbp.github.io/notes/pln-20kv-pdkb-ieee1366-saidi/ (20 KV UTILITY POWER · IEEE 1366)
   - Summary: Lessons from evaluating 347 energized 20 kV live-line maintenance jobs at PT PLN (Persero) across a regional 20 kV distribution network with 18,143.2 kWh saved and 0 HSE/K3 incidents.
 - **Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks**: https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/ (ENTERPRISE GOVERNANCE · DEVSECOPS)
-  - Summary: Clean-room architectural patterns from a multi-division rolling-stock cost estimation platform: 22 RBAC roles, optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.
+  - Summary: Clean-room architectural patterns from a multi-division manufacturing cost estimation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.
 
 ---
 
 ## 9 Verified Computational Colab Pro Labs (Zero-Login Reports)
 - **Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)**: https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/
-  - KPIs: Live-Line Jobs: 347 PDKB Ops, Energy Saved: 18,143.2 kWh PT PLN PDKB, Revenue Protected: verified utility energy avoided PLN Tariff, SAIDI / SAIFI Cut: >55% / 68% IEEE 1366
+  - KPIs: Live-Line Jobs: 347 PDKB Ops, Energy Saved: 18,143.2 kWh PT PLN PDKB, Outage Safety: 0 Incidents HSE/K3 Standby, SAIDI / SAIFI Cut: >55% / 68% IEEE 1366
   - Provenance: verified 2026-12-06, seed=2024, samples=25000, sha256=29ebc97f7b39986d
 - **Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination**: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/ | Live WASM: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/wasm/
   - KPIs: Nominal Current: 25.64 A 15 kW 400V, IEC Trip Threshold: >= 29.49 A 1.15x In, DOL Inrush Peak: 180.0 A 0-4.5 s, Trip Latch Speed: < 10 ms FreeRTOS Core 1
