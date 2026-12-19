@@ -12,9 +12,9 @@ const CORS_HEADERS = {
 const TRACK_CARDS = {
   power: {
     kicker: "TRACK A // POWER, PROTECTION & PLC/SCADA",
-    m1Label: "PT PLN 20 kV PDKB",
+    m1Label: "20 kV PDKB LIVE-LINE",
     m1Val: "18,143.2 kWh",
-    m1Sub: "347 jobs · 0 K3",
+    m1Sub: "347 jobs · 0 HSE/K3",
     m2Label: "15 kW MOTOR SCADA",
     m2Val: "< 10 ms HMI",
     m2Sub: "300/5 A · >= 29.49 A",
@@ -37,8 +37,8 @@ const TRACK_CARDS = {
     footer: "OWASP Top 10:2025 · -85% ETag · 40-char SHA CI · oktafianbp.github.io/?track=systems",
   },
   master: {
-    kicker: "MASTER HYBRID // OT-IT SYSTEMS ENGINEER",
-    m1Label: "PT PLN 20 kV PDKB",
+    kicker: "ELECTRICAL, POWER & AUTOMATION ENGINEER",
+    m1Label: "20 kV PDKB LIVE-LINE",
     m1Val: "18,143.2 kWh",
     m1Sub: "347 jobs · 87.6% PV",
     m2Label: "15 kW SCADA & PLC",

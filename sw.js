@@ -1,5 +1,5 @@
 /* Service worker: network-first HTML/CSS/JS with MIME validation and lean core-shell precache. */
-const CACHE_NAME = "obp-workspace-v20-3-0";
+const CACHE_NAME = "obp-workspace-v20-4-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",

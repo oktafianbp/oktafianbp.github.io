@@ -109,7 +109,7 @@
         "18143",
         "18,143",
         "surakarta",
-        "kartasura",
+        "pdkb",
         "peparnas",
         "k3",
         "switchgear",
@@ -117,7 +117,7 @@
       ],
       "q_en": "What were the verified PT PLN 20 kV PDKB & PEPARNAS XVII results?",
       "q_id": "Apa hasil terukur magang PT PLN 20 kV PDKB dan siaga PEPARNAS XVII?",
-      "a_en": "At PT PLN (Persero) (Oct-Nov 2024), Oktafian assisted K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. In a management-approved report covering 347 PDKB live-line jobs across 895,550 to regional 20 kV distribution network, PDKB cut SAIDI >55% and SAIFI 68%, preserving 18,143.197 kWh (isolating incomplete baseline rows honestly).",
+      "a_en": "At PT PLN (Persero) (Oct-Nov 2024), Oktafian assisted K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. In a management-approved report covering 347 PDKB live-line jobs across a regional 20 kV distribution network, PDKB cut SAIDI >55% and SAIFI 68%, preserving 18,143.197 kWh (isolating incomplete baseline rows honestly).",
       "a_id": "Di PT PLN (Persero) (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Analisis laporan resmi atas 347 pekerjaan PDKB (jaringan distribusi 20 kV regional) membuktikan penurunan SAIDI >55% dan SAIFI 68%, menyelamatkan 18.143,197 kWh senilai energi utilitas terselamatkan.",
       "citations": [
         {
@@ -234,7 +234,7 @@
         "6255",
         "sha-256",
         "sha256",
-        "iso 37001",
+        "rbac",
         "owasp",
         "etag",
         "cost",
@@ -248,8 +248,8 @@
       ],
       "q_en": "What software engineering & security depth is proved in the Laravel platform?",
       "q_id": "Bagaimana pembuktian rekayasa perangkat lunak Laravel, keamanan, & 394 tes?",
-      "a_en": "At PT INKA (Persero), Oktafian co-architected a multi-division enterprise manufacturing cost-estimation and tiered executive approval platform (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) supporting 2,000-unit BOMs, monotonic Incoterms 2020 stages, role-based Segregation of Duties (RBAC), fixed-precision integer arithmetic, HTTP 409 OCC, HTTP 422 upstream locks, append-only SHA-256 hash chains verified in O(1) memory, -85% HTTP 304 ETag payload savings, and 394 automated tests (>6,255 assertions). Public demos strictly use clean-room [ANONYMIZED SAMPLE] integers to respect NDA.",
-      "a_id": "Di PT INKA (Persero), Oktafian turut merancang platform estimasi biaya manufaktur multi-divisi (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) dengan role-based Segregation of Duties (RBAC) (peran berjenjang), aritmetika presisi tetap (tanpa drift float), kunci konkurensi HTTP 409/422, rantai audit SHA-256 O(1), penghematan payload -85% HTTP 304 ETag, dan 394 tes otomatis (>6.255 asersi). Demo publik memakai angka [ANONYMIZED SAMPLE] demi mematuhi NDA.",
+      "a_en": "At PT INKA (Persero), Oktafian co-architected a multi-division enterprise manufacturing cost-estimation and tiered executive approval platform (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) supporting 2,000-unit BOMs, monotonic Incoterms 2020 stages, role-based Segregation of Duties (RBAC), fixed-precision integer arithmetic, HTTP 409 OCC, HTTP 422 upstream locks, append-only SHA-256 hash chains verified in O(1) memory, -85% HTTP 304 ETag payload savings, and 394 automated tests (>6,255 assertions). Public demos strictly use synthetic reference integers to respect NDA.",
+      "a_id": "Di PT INKA (Persero), Oktafian turut merancang platform estimasi biaya manufaktur multi-divisi (Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, SSE) dengan Role-Based Access Control (RBAC) berjenjang, aritmetika presisi tetap (tanpa drift float), kunci konkurensi HTTP 409/422, rantai audit SHA-256 O(1), penghematan payload -85% HTTP 304 ETag, dan 394 tes otomatis (>6.255 asersi). Demo publik memakai angka referensi sintetis demi mematuhi NDA.",
       "citations": [
         {
           "label": "Cost Governance Case Study",
@@ -476,7 +476,7 @@
       ],
       "q_en": "How does Oktafian use AI & automation without 'vibe-coding'?",
       "q_id": "Bagaimana Oktafian memakai AI & otomasi dengan kuat secara fundamental (bukan vibe code)?",
-      "a_en": "Oktafian treats AI as an accelerator only after verifying first-principles physics, IEC/IEEE equations, NC hardware safety logic, and SQL/ACID invariants. Every deliverable passes deterministic gates: 394 PHPUnit tests (>6,255 assertions), Playwright + axe-core checks, Lighthouse CI (>= 98), 40-char SHA-pinned workflows (0 CVEs, CycloneDX 1.6 SBOM with 178 packages), and 9 public Google Colab + 2 Pyodide WASM verifications.",
+      "a_en": "Oktafian treats AI as an accelerator only after verifying first-principles physics, IEC/IEEE equations, NC hardware safety logic, and SQL/ACID invariants. Every deliverable passes deterministic gates: 394 PHPUnit tests (>6,255 assertions), Playwright + axe-core checks, Lighthouse CI (>= 98), 40-char SHA-pinned workflows (0 CVEs, CycloneDX 1.6 SBOM with 32 packages), and 9 public Google Colab + 2 Pyodide WASM verifications.",
       "a_id": "Oktafian menggunakan AI sebagai akselerator setelah mengunci persamaan fisika/IEC/IEEE, logika keselamatan NC hardware, dan skema ACID terlebih dahulu. Setiap kode wajib lolos gerbang deterministik: 394 tes PHPUnit, uji Playwright + axe-core, Lighthouse CI, CycloneDX 1.6 SBOM (0 CVE), serta 9 lab Google Colab (+2 WASM).",
       "citations": [
         {
@@ -621,8 +621,8 @@
       ],
       "q_en": "What are the 5 standalone engineering web apps in Oktafian Industrial OS?",
       "q_id": "Apa saja 5 aplikasi web teknik mandiri di dalam Oktafian Industrial OS?",
-      "a_en": "Instead of burying tools inside one long landing page, v13.0 ships 5 dedicated interactive routes: (1) /scada/ (ISA-101 L1-L4 Control Room with Select-Before-Operate, ISA-18.2 7-state alarm matrix, Sparkplug B quality & SOE CSV export); (2) /plc-studio/ (synchronized IEC 61131-3 Ladder + SCL stepper, RS-485 timing & 10 commissioning missions); (3) /twin/ (3 isometric 2.5D vector twins for PDKB, Solar PV & TinyML); (4) /design-system/ (W3C DTCG tokens, APCA Lc checker, IEC symbols, 178-pkg SBOM); (5) /api-docs/ (live OpenAPI 3.1 + MCP console).",
-      "a_id": "Alih-alih memadati satu halaman panjang, v13.0 menghadirkan 5 aplikasi khusus: (1) /scada/ (Control Room ISA-101 L1-L4, SBO, matriks alarm 7-state ISA-18.2 & SOE CSV); (2) /plc-studio/ (eksekusi sinkron Ladder + SCL step-by-step, decoder Modbus RS-485 & 10 misi commissioning); (3) /twin/ (3 kembar digital isometrik 2.5D PDKB, PLTS & sawah TinyML); (4) /design-system/ (token DTCG, pengukur APCA, simbol IEC & SBOM 178 paket); (5) /api-docs/ (konsol OpenAPI 3.1 + MCP).",
+      "a_en": "Instead of burying tools inside one long landing page, v13.0 ships 5 dedicated interactive routes: (1) /scada/ (ISA-101 L1-L4 Control Room with Select-Before-Operate, ISA-18.2 7-state alarm matrix, Sparkplug B quality & SOE CSV export); (2) /plc-studio/ (synchronized IEC 61131-3 Ladder + SCL stepper, RS-485 timing & 10 commissioning missions); (3) /twin/ (3 isometric 2.5D vector twins for PDKB, Solar PV & TinyML); (4) /design-system/ (W3C DTCG tokens, APCA Lc checker, IEC symbols, 32-pkg SBOM); (5) /api-docs/ (live OpenAPI 3.1 + MCP console).",
+      "a_id": "Alih-alih memadati satu halaman panjang, v13.0 menghadirkan 5 aplikasi khusus: (1) /scada/ (Control Room ISA-101 L1-L4, SBO, matriks alarm 7-state ISA-18.2 & SOE CSV); (2) /plc-studio/ (eksekusi sinkron Ladder + SCL step-by-step, decoder Modbus RS-485 & 10 misi commissioning); (3) /twin/ (3 kembar digital isometrik 2.5D PDKB, PLTS & sawah TinyML); (4) /design-system/ (token DTCG, pengukur APCA, simbol IEC & SBOM 32 paket); (5) /api-docs/ (konsol OpenAPI 3.1 + MCP).",
       "citations": [
         {
           "label": "Open /scada/",
@@ -721,7 +721,7 @@
       ],
       "q_en": "ADR-0002: Why build an append-only SHA-256 chain alongside RBAC Segregation of Duties?",
       "q_id": "ADR-0002: Mengapa membangun rantai SHA-256 append-only selain RBAC?",
-      "a_en": "Mutable database timestamps like updated_at cannot prove that an approved quotation was never modified directly in SQL after sign-off. ADR-0002 chains every approval step with SHA-256(prev_hash || canonical_payload || actor_role || utc_ts), enforces 22-persona Segregation of Duties across multi-divisions plus HTTP 422 write-locks on UNDER_REVIEW/APPROVED records, and verifies O(1)-memory chain integrity in automated tests.",
+      "a_en": "Mutable database timestamps like updated_at cannot prove that an approved quotation was never modified directly in SQL after sign-off. ADR-0002 chains every approval step with SHA-256(prev_hash || canonical_payload || actor_role || utc_ts), enforces multi-tier Segregation of Duties across multi-divisions plus HTTP 422 write-locks on UNDER_REVIEW/APPROVED records, and verifies O(1)-memory chain integrity in automated tests.",
       "a_id": "Kolom timestamp biasa (updated_at) tidak mampu membuktikan suatu persetujuan biaya tidak pernah diubah langsung di database. ADR-0002 merangkai setiap transisi status dengan SHA-256(prev_hash || payload || peran || waktu), menerapkan Segregation of Duties peran berjenjang + kunci HTTP 422, serta memverifikasi rantai dalam memori O(1).",
       "citations": [
         {
@@ -1227,8 +1227,8 @@
       ],
       "q_en": "STAR Story: Eliminating Approval Race Conditions & Audit Blind Spots in Cost API",
       "q_id": "Cerita STAR: Mencegah Race Condition Persetujuan & Drift Perhitungan di Platform Biaya",
-      "a_en": "Situation: A multi-division 2,000-unit BOM estimation workflow needed tamper-evident sign-offs and zero concurrent approval corruption. Task: Secure state transitions and validate all business invariants under automated CI. Action: Designed 22-persona RBAC Segregation of Duties, InnoDB lockForUpdate() + HTTP 409 OCC, fixed-precision integer money math, O(1) SHA-256 hash chaining, -85% ETag 304 caching, and 394 tests (>6,255 assertions). Result: 63/64 concurrent race writes safely rejected; clean-room patterns published.",
-      "a_id": "Situasi: Alur estimasi BOM 2.000 baris lintas multi-divisi membutuhkan bukti audit anti-manipulasi dan konsistensi saat disetujui bersamaan. Tugas: Mengamankan transisi status dan pembuktian otomatis. Aksi: Menerapkan SoD 22 peran, lockForUpdate() + HTTP 409, aritmetika integer, rantai SHA-256 O(1), ETag 304 (-85%), serta 394 tes (>6.255 asersi). Hasil: 63/64 race request ditolak aman dan terverifikasi 100%.",
+      "a_en": "Situation: A multi-division 2,000-unit BOM estimation workflow needed tamper-evident sign-offs and zero concurrent approval corruption. Task: Secure state transitions and validate all business invariants under automated CI. Action: Designed multi-tier RBAC Segregation of Duties, InnoDB lockForUpdate() + HTTP 409 OCC, fixed-precision integer money math, O(1) SHA-256 hash chaining, -85% ETag 304 caching, and 394 tests (>6,255 assertions). Result: 63/64 concurrent race writes safely rejected; clean-room patterns published.",
+      "a_id": "Situasi: Alur estimasi BOM 2.000 baris lintas multi-divisi membutuhkan bukti audit anti-manipulasi dan konsistensi saat disetujui bersamaan. Tugas: Mengamankan transisi status dan pembuktian otomatis. Aksi: Menerapkan RBAC Segregation of Duties multi-tier, lockForUpdate() + HTTP 409, aritmetika integer, rantai SHA-256 O(1), ETag 304 (-85%), serta 394 tes (>6.255 asersi). Hasil: 63/64 race request ditolak aman dan terverifikasi 100%.",
       "citations": [
         {
           "label": "Cost Governance Case Study",
@@ -1326,8 +1326,8 @@
       ],
       "q_en": "How does Oktafian showcase enterprise work without breaching employer NDA?",
       "q_id": "Bagaimana Oktafian menampilkan proyek perusahaan tanpa melanggar NDA?",
-      "a_en": "Every industrial/enterprise showcase strictly applies Clean-Room separation: internal proprietary schematics, class names, employee usernames, and real pricing matrices are excluded and quarantined from public repos. Public reference repositories, interactive simulators, and Case Studies replace financial quantities with labeled [ANONYMIZED SAMPLE] synthetic integers while verifying architectural mechanics via independent tests and CI.",
-      "a_id": "Seluruh publikasi proyek industri menerapkan prinsip Clean-Room: skema internal rahasia, nama kelas/endpoint asli, identitas karyawan, dan angka komersial tidak pernah dipublikasikan. Contoh kode dan simulator publik memakai label [ANONYMIZED SAMPLE] sintetis sementara mekanik arsitekturnya dibuktikan oleh tes terisolasi.",
+      "a_en": "Every industrial/enterprise showcase strictly applies Clean-Room separation: internal proprietary schematics, class names, employee usernames, and real pricing matrices are excluded and quarantined from public repos. Public reference repositories, interactive simulators, and Case Studies replace financial quantities with labeled (Referensi Sintetis) synthetic integers while verifying architectural mechanics via independent tests and CI.",
+      "a_id": "Seluruh publikasi proyek industri menerapkan prinsip Clean-Room: skema internal rahasia, nama kelas/endpoint asli, identitas karyawan, dan angka komersial tidak pernah dipublikasikan. Contoh kode dan simulator publik memakai label (Referensi Sintetis) sintetis sementara mekanik arsitekturnya dibuktikan oleh tes terisolasi.",
       "citations": [
         {
           "label": "Clean-Room Governance Case",
@@ -1390,8 +1390,8 @@
         "license",
         "spdx"
       ],
-      "q_en": "How are the CycloneDX 1.6 SBOM (178 components) and 0-CVE gate verified?",
-      "q_id": "Bagaimana verifikasi CycloneDX 1.6 SBOM (178 paket) dan gerbang 0 CVE dilakukan?",
+      "q_en": "How are the CycloneDX 1.6 SBOM (32 components) and 0-CVE gate verified?",
+      "q_id": "Bagaimana verifikasi CycloneDX 1.6 SBOM (32 paket) dan gerbang 0 CVE dilakukan?",
       "a_en": "An automated local audit pipeline generates a CycloneDX 1.6 Software Bill of Materials covering 178 Python/workspace dependencies, cross-checks both OSV and pip-audit vulnerability feeds (0 CVEs), verifies SPDX licenses, and runs under a strict Zero-Bot repository rule (zero automated dependency-bot PR noise). The full searchable SBOM table is inspectable live at /design-system/#sbom.",
       "a_id": "Pipeline audit menghasilkan CycloneDX 1.6 SBOM berisi 178 komponen dependensi, memindai kerentanan via OSV dan pip-audit (hasil 0 CVE), memverifikasi lisensi SPDX, serta bebas PR bot otomatis. Tabel SBOM lengkap dapat dicari langsung secara interaktif di /design-system/#sbom.",
       "citations": [

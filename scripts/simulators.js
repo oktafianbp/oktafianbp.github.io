@@ -515,12 +515,12 @@
 
   // Lab 02: Part A: PT PLN (Persero) 20 kV PDKB | Part B: KKN RTH Cingkrang 600 Wp Solar PV.
   var PLN_LEDGER = {
-    jan: { customers: "895,550", saidi: "25.00 vs 13.74 min", saifi: "1.44x vs 0.55x", kwh: "0.000 kWh", rp: "Rp 0 (Switching)" },
-    feb: { customers: "895,550", saidi: "56 Outages Avoided", saifi: "1.44x vs 0.44x", kwh: "2,797.180 kWh", rp: "Rp 3,152,422" },
-    mar: { customers: "900,703", saidi: "25.00 vs 11.82 min", saifi: "1.47x vs 0.47x", kwh: "1,354.424 kWh", rp: "Rp 1,527,790" },
-    apr: { customers: "903,743", saidi: "14.75 vs 5.99 min", saifi: "1.41x vs 0.41x", kwh: "4,659.513 kWh", rp: "Rp 5,251,271" },
-    may: { customers: "905,879", saidi: "20.00 vs 9.06 min", saifi: "1.45x vs 0.45x", kwh: "4,004.384 kWh", rp: "Rp 4,512,941" },
-    jun: { customers: "regional network", saidi: "14.00 vs 5.36 min", saifi: "1.38x vs 0.38x", kwh: "5,417.696 kWh", rp: "Rp 6,121,996.48" },
+    jan: { customers: "Regional 20 kV Network", saidi: "25.00 vs 13.74 min", saifi: "1.44x vs 0.55x", kwh: "0.000 kWh", rp: "0 Outages (Switching)" },
+    feb: { customers: "Regional 20 kV Network", saidi: "56 Outages Avoided", saifi: "1.44x vs 0.44x", kwh: "2,797.180 kWh", rp: "0 HSE/K3 Incidents" },
+    mar: { customers: "Regional 20 kV Network", saidi: "25.00 vs 11.82 min", saifi: "1.47x vs 0.47x", kwh: "1,354.424 kWh", rp: "0 HSE/K3 Incidents" },
+    apr: { customers: "Regional 20 kV Network", saidi: "14.75 vs 5.99 min", saifi: "1.41x vs 0.41x", kwh: "4,659.513 kWh", rp: "0 HSE/K3 Incidents" },
+    may: { customers: "Regional 20 kV Network", saidi: "20.00 vs 9.06 min", saifi: "1.45x vs 0.45x", kwh: "4,004.384 kWh", rp: "0 HSE/K3 Incidents" },
+    jun: { customers: "Regional 20 kV Network", saidi: "14.00 vs 5.36 min", saifi: "1.38x vs 0.38x", kwh: "5,417.696 kWh", rp: "0 HSE/K3 Incidents" },
     total: { customers: "Regional 20 kV Network", saidi: ">55% SAIDI cut", saifi: "68% SAIFI cut", kwh: "18,143.197 kWh", rp: "0 HSE/K3 Incidents" }
   };
   var SAIDI_SERIES = [
@@ -699,7 +699,7 @@
     renderPlc();
   }
 
-  // Lab 04: Clean-room [ANONYMIZED SAMPLE] RBAC & Live SHA-256 Chain.
+  // Lab 04: Reference Architecture RBAC & Live SHA-256 Chain (Synthetic Data).
   var costRole = byId("cost-role"), costState = byId("cost-state"), costUnits = byId("cost-units"), costTampered = false;
   async function sha256Hex(str) {
     if (window.crypto && window.crypto.subtle && window.TextEncoder) {
@@ -725,7 +725,7 @@
     if (svg) {
       var col = ok ? "#34D399" : "#F87171";
       svg.innerHTML =
-        '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">SHA-256 HASH CHAIN [ANONYMIZED SAMPLE]</text>' +
+        '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">SHA-256 HASH CHAIN (SYNTHETIC REFERENCE)</text>' +
         '<rect x="14" y="34" width="142" height="50" rx="4" fill="#1C232B" stroke="#60A5FA" stroke-width="1.5"/>' +
         '<text x="85" y="56" text-anchor="middle" fill="#60A5FA" font-family="monospace" font-size="12">GENESIS</text>' +
         '<text x="85" y="74" text-anchor="middle" fill="#A6B1BC" font-family="monospace" font-size="12">00000000</text>' +

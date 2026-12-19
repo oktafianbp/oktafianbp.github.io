@@ -364,7 +364,7 @@
             { l: "PT100 Stator", v: "68.4 \u00b0C < 100.0 \u00b0C" },
             { l: "Web HMI", v: "< 10 ms Push" },
           ],
-          nodes: ["PM2230 RS485", "Core 1 Guard", "Core 0 <10ms"],
+          nodes: ["PM2230 RS485", "Core 1 Guard", "Core 0 < 10 ms"],
           flow: "300/5 A CTs + 3-wire PT100 poll cleanly every 500 ms on Core 1 while Core 0 serves live SCADA WebSockets.",
         },
         {
@@ -444,7 +444,7 @@
           tone: "#5EEAD4",
           lineColor: "#5EEAD4",
           kpis: [
-            { l: "SoD Matrix", v: "22 Personas" },
+            { l: "Access Model", v: "Multi-Tier RBAC" },
             { l: "Sign-Off Seal", v: "SHA-256 Valid" },
             { l: "Audit Integrity", v: "0 Mismatches" },
           ],

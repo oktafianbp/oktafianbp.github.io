@@ -215,7 +215,7 @@
       </div>
       <p class="item-org" id="lab-sweep-note">Move slider or use - / + steppers to inspect pre-computed notebook sweep states (&lt; 1 ms client latency).</p>
     </div>
-    <script type="application/json" id="lab-sweep-data">{"param_label": "PDKB Live-Line Adoption Coverage (%)", "unit": "%", "min": 20, "max": 100, "step": 20, "default": 100, "points": [{"p": 20, "k1": "3,628.6 kWh", "k2": "Rp 4.11M saved", "note": "69 jobs live-line; baseline SAIDI reduction ~11%."}, {"p": 40, "k1": "7,257.3 kWh", "k2": "Rp 8.23M saved", "note": "139 jobs live-line; SAIDI cut ~22%."}, {"p": 60, "k1": "10,885.9 kWh", "k2": "Rp 12.34M saved", "note": "208 jobs live-line; SAIDI cut ~33%."}, {"p": 80, "k1": "14,514.6 kWh", "k2": "Rp 16.45M saved", "note": "278 jobs live-line; SAIDI cut ~44%."}, {"p": 100, "k1": "18,143.2 kWh", "k2": ">55% SAIDI cut · 0 HSE/K3", "note": "Verified PT PLN (Persero) 347 PDKB jobs (>55% SAIDI cut)."}]}</script>
+    <script type="application/json" id="lab-sweep-data">{"param_label": "PDKB Live-Line Adoption Coverage (%)", "unit": "%", "min": 20, "max": 100, "step": 20, "default": 100, "points": [{"p": 20, "k1": "3,628.6 kWh", "k2": "~11% SAIDI cut · 69 jobs", "note": "69 jobs live-line; baseline SAIDI reduction ~11%."}, {"p": 40, "k1": "7,257.3 kWh", "k2": "~22% SAIDI cut · 139 jobs", "note": "139 jobs live-line; SAIDI cut ~22%."}, {"p": 60, "k1": "10,885.9 kWh", "k2": "~33% SAIDI cut · 208 jobs", "note": "208 jobs live-line; SAIDI cut ~33%."}, {"p": 80, "k1": "14,514.6 kWh", "k2": "~44% SAIDI cut · 278 jobs", "note": "278 jobs live-line; SAIDI cut ~44%."}, {"p": 100, "k1": "18,143.2 kWh", "k2": ">55% SAIDI cut · 0 HSE/K3", "note": "Verified PT PLN (Persero) 347 PDKB jobs (>55% SAIDI cut)."}]}</script>
   </section>
   
 
@@ -279,9 +279,7 @@ saifi_without = [<span class="tok-num">1.44</span>, <span class="tok-num">1.44</
 saifi_with = [<span class="tok-num">0.55</span>, <span class="tok-num">0.44</span>, <span class="tok-num">0.47</span>, <span class="tok-num">0.41</span>, <span class="tok-num">0.45</span>, <span class="tok-num">0.38</span>]
 energy_kwh = [<span class="tok-num">0.000</span>, <span class="tok-num">2797.180</span>, <span class="tok-num">1354.424</span>, <span class="tok-num">4659.513</span>, <span class="tok-num">4004.384</span>, <span class="tok-num">5417.696</span>]
 official_signed_total_kwh = <span class="tok-num">18143.197</span>
-official_revenue_idr = <span class="tok-num">20566420.53</span>
 pdkb_points_total = <span class="tok-num">347</span>
-customers_peak = <span class="tok-num">908834</span>
 esg_tco2e = <span class="tok-kw">round</span>((official_signed_total_kwh / <span class="tok-num">1000.0</span>) * emission_factor_tco2_per_mwh, <span class="tok-num">2</span>)
 
 loc = pvlib.location.Location(latitude=-<span class="tok-num">8.148</span>, longitude=<span class="tok-num">110.606</span>, tz=&<span class="tok-cmt">#x27;Asia/Jakarta&#x27;, altitude=120, name=&#x27;Tepus Gunung Kidul&#x27;)</span>
@@ -533,7 +531,7 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
       }
     ]
   },
-  &#34;code_excerpt&#34;: &#34;#@title 3. IEEE 1366 PDKB Audit, ESG Scope-2 &amp; pvlib 25k LCOE Export\npdkb_months = [&#39;Jan 2024&#39;, &#39;Feb 2024&#39;, &#39;Mar 2024&#39;, &#39;Apr 2024&#39;, &#39;May 2024&#39;, &#39;Jun 2024&#39;]\nsaidi_without = [25.00, None, 25.00, 14.75, 20.00, 14.00]\nsaidi_with = [13.74, 14.00, 11.82, 5.99, 9.06, 5.36]\nsaifi_without = [1.44, 1.44, 1.47, 1.41, 1.45, 1.38]\nsaifi_with = [0.55, 0.44, 0.47, 0.41, 0.45, 0.38]\nenergy_kwh = [0.000, 2797.180, 1354.424, 4659.513, 4004.384, 5417.696]\nofficial_signed_total_kwh = 18143.197\nofficial_revenue_idr = 20566420.53\npdkb_points_total = 347\ncustomers_peak = 908834\nesg_tco2e = round((official_signed_total_kwh / 1000.0) * emission_factor_tco2_per_mwh, 2)\n\nloc = pvlib.location.Location(latitude=-8.148, longitude=110.606, tz=&#39;Asia/Jakarta&#39;, altitude=120, name=&#39;Tepus Gunung Kidul&#39;)\ntimes = pd.date_range(&#39;2024-06-21&#39;, periods=24 * 365, freq=&#39;h&#39;, tz=loc.tz)\ncs = loc.get_clearsky(times)\nsolpos = loc.get_solarposition(times)\npoa = pvlib.irradiance.get_total_irradiance(\n    surface_tilt=15.0, surface_azimuth=0.0,\n    solar_zenith=solpos[&#39;apparent_zenith&#39;], solar_azimuth=solpos[&#39;azimuth&#39;],\n    dni=cs[&#39;dni&#39;], ghi=cs[&#39;ghi&#39;], dhi=cs[&#39;dhi&#39;]\n)\npr = 0.78\nannual_yield_kwh = float((poa[&#39;poa_global&#39;] / 1000.0).sum() * 0.600 * pr)\nsolar_capex_unit = 253000.0\ngrid_capex_unit = 2036000.0\ncapex_reduction_pct = (1.0 - solar_capex_unit / grid_capex_unit) * 100.0\n\nrng = np.random.default_rng(42)\nyears = np.arange(1, 16)\nirr_factor = rng.normal(1.0, 0.06, size=(mc_trials, 1))\ndeg_rate = rng.normal(pv_degradation_pct / 100.0, 0.001, size=(mc_trials, 1))\ndisc_rate = rng.normal(0.08, 0.01, size=(mc_trials, 1))\nannual_e = annual_yield_kwh * irr_factor * ((1.0 - deg_rate) ** years)\npv_energy = (annual_e / ((1.0 + disc_rate) ** years)).sum(axis=1)\ncapex_6_units = solar_capex_unit * 6.0 * rng.uniform(0.95, 1.08, size=mc_trials)\nopex_pv = ((120000.0 * rng.uniform(0.9, 1.2, size=(mc_trials, 1))) / ((1.0 + disc_rate) ** years)).sum(axis=1)\nlcoe_samples_idr = (capex_6_units + opex_pv) / pv_energy\nmed_lcoe = round&#34;,
+  &#34;code_excerpt&#34;: &#34;#@title 3. IEEE 1366 PDKB Audit, ESG Scope-2 &amp; pvlib 25k LCOE Export\npdkb_months = [&#39;Jan 2024&#39;, &#39;Feb 2024&#39;, &#39;Mar 2024&#39;, &#39;Apr 2024&#39;, &#39;May 2024&#39;, &#39;Jun 2024&#39;]\nsaidi_without = [25.00, None, 25.00, 14.75, 20.00, 14.00]\nsaidi_with = [13.74, 14.00, 11.82, 5.99, 9.06, 5.36]\nsaifi_without = [1.44, 1.44, 1.47, 1.41, 1.45, 1.38]\nsaifi_with = [0.55, 0.44, 0.47, 0.41, 0.45, 0.38]\nenergy_kwh = [0.000, 2797.180, 1354.424, 4659.513, 4004.384, 5417.696]\nofficial_signed_total_kwh = 18143.197\npdkb_points_total = 347\nesg_tco2e = round((official_signed_total_kwh / 1000.0) * emission_factor_tco2_per_mwh, 2)\n\nloc = pvlib.location.Location(latitude=-8.148, longitude=110.606, tz=&#39;Asia/Jakarta&#39;, altitude=120, name=&#39;Tepus Gunung Kidul&#39;)\ntimes = pd.date_range(&#39;2024-06-21&#39;, periods=24 * 365, freq=&#39;h&#39;, tz=loc.tz)\ncs = loc.get_clearsky(times)\nsolpos = loc.get_solarposition(times)\npoa = pvlib.irradiance.get_total_irradiance(\n    surface_tilt=15.0, surface_azimuth=0.0,\n    solar_zenith=solpos[&#39;apparent_zenith&#39;], solar_azimuth=solpos[&#39;azimuth&#39;],\n    dni=cs[&#39;dni&#39;], ghi=cs[&#39;ghi&#39;], dhi=cs[&#39;dhi&#39;]\n)\npr = 0.78\nannual_yield_kwh = float((poa[&#39;poa_global&#39;] / 1000.0).sum() * 0.600 * pr)\nsolar_capex_unit = 253000.0\ngrid_capex_unit = 2036000.0\ncapex_reduction_pct = (1.0 - solar_capex_unit / grid_capex_unit) * 100.0\n\nrng = np.random.default_rng(42)\nyears = np.arange(1, 16)\nirr_factor = rng.normal(1.0, 0.06, size=(mc_trials, 1))\ndeg_rate = rng.normal(pv_degradation_pct / 100.0, 0.001, size=(mc_trials, 1))\ndisc_rate = rng.normal(0.08, 0.01, size=(mc_trials, 1))\nannual_e = annual_yield_kwh * irr_factor * ((1.0 - deg_rate) ** years)\npv_energy = (annual_e / ((1.0 + disc_rate) ** years)).sum(axis=1)\ncapex_6_units = solar_capex_unit * 6.0 * rng.uniform(0.95, 1.08, size=mc_trials)\nopex_pv = ((120000.0 * rng.uniform(0.9, 1.2, size=(mc_trials, 1))) / ((1.0 + disc_rate) ** years)).sum(axis=1)\nlcoe_samples_idr = (capex_6_units + opex_pv) / pv_energy\nmed_lcoe = round&#34;,
   &#34;palette_version&#34;: &#34;9.0.0&#34;,
   &#34;svg_bytes&#34;: 41811,
   &#34;verified_on&#34;: &#34;2026-12-06 (nbclient deterministic, 0 errors)&#34;,
@@ -548,25 +546,25 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
       {
         &#34;p&#34;: 20,
         &#34;k1&#34;: &#34;3,628.6 kWh&#34;,
-        &#34;k2&#34;: &#34;Rp 4.11M saved&#34;,
+        &#34;k2&#34;: &#34;~11% SAIDI cut · 69 jobs&#34;,
         &#34;note&#34;: &#34;69 jobs live-line; baseline SAIDI reduction ~11%.&#34;
       },
       {
         &#34;p&#34;: 40,
         &#34;k1&#34;: &#34;7,257.3 kWh&#34;,
-        &#34;k2&#34;: &#34;Rp 8.23M saved&#34;,
+        &#34;k2&#34;: &#34;~22% SAIDI cut · 139 jobs&#34;,
         &#34;note&#34;: &#34;139 jobs live-line; SAIDI cut ~22%.&#34;
       },
       {
         &#34;p&#34;: 60,
         &#34;k1&#34;: &#34;10,885.9 kWh&#34;,
-        &#34;k2&#34;: &#34;Rp 12.34M saved&#34;,
+        &#34;k2&#34;: &#34;~33% SAIDI cut · 208 jobs&#34;,
         &#34;note&#34;: &#34;208 jobs live-line; SAIDI cut ~33%.&#34;
       },
       {
         &#34;p&#34;: 80,
         &#34;k1&#34;: &#34;14,514.6 kWh&#34;,
-        &#34;k2&#34;: &#34;Rp 16.45M saved&#34;,
+        &#34;k2&#34;: &#34;~44% SAIDI cut · 278 jobs&#34;,
         &#34;note&#34;: &#34;278 jobs live-line; SAIDI cut ~44%.&#34;
       },
       {
@@ -708,7 +706,7 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
         <div class="contact-field">
           <label for="contact-track">Target Role Track</label>
           <select id="contact-track">
-            <option value="hybrid">Master Hybrid: OT-IT Systems Engineer</option>
+            <option value="hybrid">Electrical, Power &amp; Automation Engineer (Hybrid)</option>
             <option value="power">Track A: Electrical, Power Protection &amp; PLC/SCADA</option>
             <option value="systems">Track B: IIoT, Embedded &amp; Enterprise Software</option>
             <option value="risk">Advisory: Technology Risk, OT Governance &amp; Audit</option>

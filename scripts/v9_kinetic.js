@@ -348,7 +348,7 @@
     1: { code: "L0 · FIELD PROCESS", title: "20 kV Grid, CTs, PT100 & Sensors", proto: "Analog 4-20 mA / PT100 3-Wire / 300:5 A CT", std: "IEC 60947-4-1, IEC 60751, PUIL 2020", proof: "347 PT PLN PDKB jobs (18,143.2 kWh saved) + 600 Wp LiFePO4 Solar PV", href: "projects/pln-20kv-pdkb/", colab: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" },
     2: { code: "L1 · BASIC CONTROL", title: "Siemens S7-1200 & ESP32 Core 1", proto: "IEC 61131-3 LAD/FBD/SCL · 500 ms FreeRTOS Loop", std: "IEC 61131-3, Hardwired NC E-Stop", proof: "10 PLC modules + 7.0 s DOL debounce + Fuji SC-N2 contactor latch", href: "projects/s7-1200-plc-edge-iiot/", colab: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb", wasm: "labs/06-plc-s7-1200-scan-interlock/wasm/" },
     3: { code: "L2 · AREA SUPERVISORY", title: "Modbus RS-485, Web SCADA & MQTT", proto: "EIA/TIA-485-A (FC 0x03) · WebSocket · Sparkplug B", std: "ANSI/ISA-101 (IEC 63303), ISA-18.2", proof: "< 10 ms Core 0 Web SCADA HMI + SIM7000E 4G LTE / NB-IoT uplink", href: "projects/motor-scada/", colab: "https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb", wasm: "labs/02-iec60947-motor-inrush-ct/wasm/" },
-    4: { code: "L3 · ENTERPRISE / MES", title: "Multi-Division Cost API & SHA-256 Chain", proto: "REST OpenAPI 3.1 · SSE · ETag · InnoDB", std: "OWASP Top 10:2025, ASVS 5.0, RBAC governance", proof: "394 tests (>6,255 assertions), -85% ETag cut [ANONYMIZED SAMPLE]", href: "projects/enterprise-cost-governance/", colab: "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" },
+    4: { code: "L3 · ENTERPRISE / MES", title: "Multi-Division Cost API & SHA-256 Chain", proto: "REST OpenAPI 3.1 · SSE · ETag · InnoDB", std: "OWASP Top 10:2025, ASVS 5.0, RBAC governance", proof: "394 tests (>6,255 assertions), -85% ETag cut (Synthetic Reference)", href: "projects/enterprise-cost-governance/", colab: "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" },
     5: { code: "L4 · CLOUD & AI ANALYTICS", title: "9 Colab Pro Labs + Cloudflare Edge", proto: "Python NumPy/SciPy/pandapower · Pyodide WASM · Workers", std: "ISO 24495-1, JSON Resume v1.0, CycloneDX 1.6", proof: "9 zero-login reports + 2 live WASM labs + /api/edge-telemetry", href: "labs/", colab: "https://drive.google.com/drive/folders/13OV6KaH694IMKn8PABqcTNGs_1F2qb9l" },
   };
 
@@ -723,7 +723,7 @@
   var lastContactFocus = null;
 
   var TRACK_INFO = {
-    hybrid: { label: "OT-IT Systems Engineer (Master Hybrid)", pdf: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" },
+    hybrid: { label: "Electrical, Power & Automation Engineer (Hybrid)", pdf: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" },
     power: { label: "Electrical, Power Protection & PLC/SCADA (Track A)", pdf: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" },
     systems: { label: "IIoT, Embedded & Enterprise Software (Track B)", pdf: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing" },
     risk: { label: "Technology Risk, OT Governance & Advisory", pdf: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" },
@@ -943,7 +943,7 @@
       bullets: [
         { lead: "Cryptographic & SoD Governance:", body: "Enforced role-based Segregation of Duties (RBAC) across multi-divisions, fixed-precision integer ledgers, HTTP 409/422 concurrency locks, and O(1) append-only SHA-256 tamper-evident hash chains." },
         { lead: "OT-IT Segmentation & AppSec:", body: "Separated L1 physical protection (NVS latch, NC E-Stop, 5 kV galvanic optocouplers) from L4 network/UI layers, aligned with Purdue ISA-95, IEC 62443, and OWASP Top 10:2025." },
-        { lead: "Supply-Chain & ESG Verification:", body: "Zero-bot 40-char SHA-pinned CI, CycloneDX 1.6 SBOM (178 components, 0 OSV CVEs), Gitleaks hygiene, plus IEEE 1366 utility reliability & 87.6% off-grid Solar PV ESG quantification." }
+        { lead: "Supply-Chain & ESG Verification:", body: "Zero-bot 40-char SHA-pinned CI, CycloneDX 1.6 SBOM (32 components, 0 OSV CVEs), Gitleaks hygiene, plus IEEE 1366 utility reliability & 87.6% off-grid Solar PV ESG quantification." }
       ]
     }
   };
@@ -977,7 +977,7 @@
     software: {
       headline: "Mengirimkan API enterprise teruji CI (394 tes), firmware IIoT Dual-Core, PWA offline, dan fungsi Cloudflare Edge.",
       bullets: [
-        { lead: "Platform Biaya 6 Divisi PT INKA:", body: "Merancang platform tender manufaktur Laravel 11 / PHP 8.3 / MySQL 8.0 yang lolos 394 tes otomatis (>6.255 asersi, 100% lulus) dengan penghematan payload HTTP 304 ETag 85% serta rantai audit SHA-256." },
+        { lead: "Platform Tata Kelola Biaya Multi-Divisi:", body: "Merancang arsitektur platform tender manufaktur Laravel 11 / PHP 8.3 / MySQL 8.0 yang lolos 394 tes otomatis (>6.255 asersi, 100% lulus) dengan penghematan payload HTTP 304 ETag 85% serta rantai audit SHA-256." },
         { lead: "Edge IIoT & Machine Learning Lokal:", body: "Merilis telemetri sawah Solar 4G LTE (akurasi Naive Bayes 93,34%, 56 B SRAM, DSpace UII), deteksi dini kebakaran ESP32 3-sensor, hidroponik PHP/MySQL, serta monitor parkir dual-MCU." },
         { lead: "Verifikasi DevSecOps & Full-Stack:", body: "Membangun 13 Cloudflare Pages Functions (OpenAPI 3.1 + Remote MCP), 9 Lab Colab (+2 WASM), dan 10/10 workflow CI bertanda SHA dengan 0 CVE." }
       ]
@@ -1028,7 +1028,7 @@
     { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC", track: "power", proofId: "plc" },
     { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA / HMI", track: "power", proofId: "motor" },
     { kw: ["purdue", "isa-95", "iec 62443", "nist", "ot security", "ot-it", "segmentation", "industrial security"], tag: "Purdue ISA-95 & IEC 62443 OT Segmentation", track: "risk", proofId: "motor" },
-    { kw: ["iso 37001", "segregation", "rbac", "governance", "compliance", "big 4", "technology risk", "tech risk", "advisory", "risk"], tag: "role-based Segregation of Duties (RBAC) & RBAC", track: "risk", proofId: "cost" },
+    { kw: ["segregation", "rbac", "governance", "compliance", "big 4", "technology risk", "tech risk", "advisory", "risk"], tag: "Role-Based Segregation of Duties (RBAC)", track: "risk", proofId: "cost" },
     { kw: ["sha-256", "sha256", "tamper", "audit", "immutable", "hash chain", "ledger"], tag: "SHA-256 Tamper-Evident Audit Chain", track: "risk", proofId: "cost" },
     { kw: ["owasp", "zero-trust", "security", "appsec", "csp", "turnstile"], tag: "OWASP Top 10:2025 & Zero-Trust AppSec", track: "risk", proofId: "cost" },
     { kw: ["sbom", "cyclonedx", "ci/cd", "devsecops", "github actions", "gitlab", "docker", "osv", "gitleaks"], tag: "CycloneDX 1.6 SBOM & DevSecOps CI/CD", track: "systems", proofId: "labs" },
@@ -1116,7 +1116,7 @@
       intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1), bridging industrial OT protection (PT PLN 20 kV PDKB, PT INKA 15 kW SCADA, Purdue L0-L4 segmentation) with audited enterprise software (role-based Segregation of Duties (RBAC), OWASP Top 10:2025, SHA-256 tamper-evident ledger, 394 automated tests, CycloneDX 1.6 SBOM). Live dossier: https://oktafianbp.github.io/",
     },
     hybrid: {
-      badge: "MASTER HYBRID · OT-IT SYSTEMS ENGINEER",
+      badge: "HYBRID · ELECTRICAL, POWER & AUTOMATION ENGINEER",
       cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
       cvLabel: "Open Master Hybrid CV (2p PDF)",
       intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). My work spans 20 kV utility reliability at PT PLN (18,143.197 kWh saved), 15 kW motor protection Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio and 9 Colab labs: https://oktafianbp.github.io/",

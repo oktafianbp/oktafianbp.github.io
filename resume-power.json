@@ -58,7 +58,7 @@
       "area": "Electrical Engineering (BAN-PT Unggul & IABEE Accredited, Full Signatory of the IEA Washington Accord)",
       "studyType": "S.T. (B.Eng.)",
       "startDate": "2021-09",
-      "endDate": "2025-07",
+      "endDate": "2025-10",
       "score": "3.20 / 4.00",
       "courses": [
         "Power System Protection & Switchgear",
@@ -173,7 +173,7 @@
   "projects": [
     {
       "name": "15 kW 3-Phase Motor Protection & Dual-Core SCADA",
-      "description": "Eliminated nuisance tripping across 180 A DOL compressor startups by isolating deterministic 500 ms Schneider PM2230 RS-485 protection on ESP32 Core 1 from sub-10 ms WebSocket SCADA telemetry on Core 0 via 5 kV EL817 opto-isolation.",
+      "description": "Eliminated nuisance trips across 180 A Direct-On-Line (DOL) compressor startups on a 15 kW 3-phase motor protection panel. Deterministic 500 ms Schneider PM2230 RS-485 protection runs isolated on ESP32 Core 1 while Core 0 serves sub-10 ms WebSocket SCADA telemetry through 5 kV EL817 opto-isolation.",
       "highlights": [
         "< 10 ms SCADA",
         "180 A DOL Debounce",
@@ -189,11 +189,11 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT Industri Kereta Api (Persero) · Aug 2026 - Present"
+      "entity": "PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present"
     },
     {
       "name": "20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "description": "Industrial internship (Kerja Praktik) at PT PLN (Persero): supported K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, relays) during PEPARNAS XVII with zero outages, and quantified 347 signed PDKB live-line jobs on an active 20 kV distribution network (>55% SAIDI cut, 68% SAIFI cut, 18,143.197 kWh preserved).",
+      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.197 kWh with >55% SAIDI and 68% SAIFI reduction.",
       "highlights": [
         "18,143.2 kWh Saved",
         "0 HSE/K3 Incidents · Zero Outages",
@@ -209,11 +209,11 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT PLN (Persero) (Kerja Praktik) · Oct - Nov 2024"
+      "entity": "PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024"
     },
     {
-      "name": "KKN UII: 600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang)",
-      "description": "University community service engineering project (KKN UII Angkatan 70, independent of PT PLN internship): led a 5-member team from geospatial site mapping and BOM procurement to commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights at RTH Cingkrang, cutting unit CAPEX by 87.6% and published in JUPAMU Vol. 1 No. 3 (May 2026).",
+      "name": "600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang)",
+      "description": "Led a 5-member engineering team from geospatial site mapping and BOM procurement to commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights at RTH Cingkrang, Gunung Kidul. Cut capital cost per pole by 87.6% compared to overhead grid extension and published results in JUPAMU Vol. 1 No. 3 (May 2026).",
       "highlights": [
         "6 x 100 Wp Solar Poles",
         "87.6% Unit CAPEX Cut",
@@ -229,11 +229,11 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "KKN Universitas Islam Indonesia (Angkatan 70) · RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul · Jan - Feb 2025"
+      "entity": "KKN UII Angkatan 70 (Project Coordinator, 5-Member Team) · Gunung Kidul · Jan - Feb 2025"
     },
     {
       "name": "Multi-Division Enterprise Cost Governance API (Reference Architecture)",
-      "description": "Reduced read-heavy API payload size by 85% via HTTP 304 ETag and validated 394 PHPUnit tests (>6,255 assertions) on a clean-room Laravel 11 & MySQL 8.0 platform implementing role-based Segregation of Duties (RBAC), HTTP 409/422 write locks, and a SHA-256 audit chain.",
+      "description": "Reduced read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verified 394 PHPUnit tests (>6,255 assertions) on a Laravel 11 & MySQL 8.0 reference platform. Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain using strictly synthetic data.",
       "highlights": [
         "394 PHPUnit Tests",
         "-85% ETag Payload",
@@ -249,11 +249,11 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT INKA (Persero) · Clean-Room Architecture Only (Zero Proprietary Data)"
+      "entity": "PT Industri Kereta Api (Persero) (Engineering Intern) · Reference Architecture (Synthetic Data Only)"
     },
     {
       "name": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
-      "description": "Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations over 10,000 fuzzer scans, paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor fire escalation nodes.",
+      "description": "Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations across 10,000 invariant fuzzer scans. Paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor ESP32 fire escalation hardware.",
       "highlights": [
         "10 IEC 61131-3 Modules",
         "93.34% Soil Edge ML",
@@ -276,7 +276,7 @@
     "version": "20.0.0",
     "track": "power",
     "lastModified": "2026-12-17T00:00:00Z",
-    "manifestDigest": "11f081123b6e",
+    "manifestDigest": "aab891fe0d59",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "industrialOsApps": 5,

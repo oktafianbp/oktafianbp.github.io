@@ -21,7 +21,7 @@
       "context": "Multi-division manufacturing quotations involve distinct Engineering, Logistics, Finance, and Executive approvers requiring tamper-evident auditability under RBAC governance controls.",
       "decision": "Chain every state transition with SHA-256 over (prev_hash || canonical_payload || actor_role || utc_ts), enforce RBAC + division write locks (HTTP 422 on UNDER_REVIEW/APPROVED), and verify clean-room behavior via 394 automated tests.",
       "alternatives_rejected": "Mutable updated_at columns alone (allows silent post-approval alteration without cryptographic proof).",
-      "consequences": "Any single-byte DB tampering invalidates downstream hashes immediately; public reference repository strictly substitutes synthetic [ANONYMIZED SAMPLE] integers."
+      "consequences": "Any single-byte DB tampering invalidates downstream hashes immediately; public reference repository strictly substitutes synthetic reference integers."
     },
     {
       "id": "ADR-0003",

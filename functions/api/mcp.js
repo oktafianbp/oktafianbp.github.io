@@ -22,7 +22,7 @@ const TOOLS = [
         track: {
           type: "string",
           enum: ["master", "power", "systems"],
-          description: "Target resume track: power (Electrical/PLC/SCADA), systems (IIoT/Fullstack), or master (OT-IT hybrid).",
+          description: "Target resume track: power (Electrical/PLC/SCADA), systems (IIoT/Fullstack), or master (Electrical, Power & Automation Hybrid).",
         },
       },
       additionalProperties: false,
@@ -72,7 +72,7 @@ const TOOLS = [
   },
   {
     name: "get_repo_ci_and_sbom",
-    description: "Fetch verified status of all public repositories, SHA-pinned GitHub Actions CI workflows, live Colab/WASM labs, and CycloneDX 1.6 SBOM summary (178 components, 0 CVEs).",
+    description: "Fetch verified status of all public repositories, SHA-pinned GitHub Actions CI workflows, live Colab/WASM labs, and CycloneDX 1.6 SBOM summary (32 components, 0 CVEs).",
     inputSchema: {
       type: "object",
       properties: {},
@@ -84,7 +84,7 @@ const TOOLS = [
 const RESOURCES = [
   {
     uri: "dossier://resume/master",
-    name: "JSON Resume v1.0 (Master OT-IT Hybrid)",
+    name: "JSON Resume v1.0 (Electrical, Power & Automation Hybrid)",
     mimeType: "application/json",
     description: "Canonical machine-readable resume schema for Oktafian Bayu Prakosa, S.T.",
   },

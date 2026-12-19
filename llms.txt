@@ -1,4 +1,4 @@
-# Oktafian Bayu Prakosa, S.T. - Electrical, Power & Automation Engineer (20.0.0)
+# Oktafian Bayu Prakosa, S.T. - Electrical, Power & Automation Engineer
 
 > Canonical Web: https://oktafianbp.github.io/
 > Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
@@ -25,9 +25,10 @@
 - GitHub (Canonical): https://github.com/oktafianbp | GitLab (Mirror): https://gitlab.com/oktafianbp | LinkedIn: https://www.linkedin.com/in/oktafianbp
 
 ## 2-Page ATS PDF Downloads (Google Drive)
-- Master Hybrid CV: https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing
+- Master Hybrid CV (EN): https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing
+- Master Hybrid CV (Bahasa Indonesia): https://drive.google.com/file/d/1zeiNcqvr-ylQ6Z3YrnSmplN-blAdQ-bl/view?usp=sharing
 - Track A (Electrical, Power & PLC): https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing
 - Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
 - 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
 
-Manifest Digest (SHA-256): 11f081123b6e
+Manifest Digest (SHA-256): aab891fe0d59

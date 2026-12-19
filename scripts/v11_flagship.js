@@ -364,7 +364,7 @@
   var btnCopySlack = byId("btn-copy-slack");
   if (btnCopySlack) {
     btnCopySlack.addEventListener("click", function () {
-      var track = (byId("jd-out-track") && byId("jd-out-track").textContent) || "OT-IT SYSTEMS ENGINEER";
+      var track = (byId("jd-out-track") && byId("jd-out-track").textContent) || "ELECTRICAL, POWER & AUTOMATION ENGINEER";
       var head = (byId("val-headline") && byId("val-headline").textContent) || "";
       var cvUrl = (byId("jd-out-cv") && byId("jd-out-cv").href) || "https://oktafianbp.github.io/#dossier";
       var msg =
@@ -408,7 +408,7 @@
         tag: "AFTER · DUAL-CORE ESP32 + 300/5 A CLASS 0.5 + 5 kV EL817",
         title: "Deterministic 500 ms Core 1 Safety & < 10 ms Core 0 Web SCADA",
         stats: ["< 10 ms WebSocket HMI", "300/5 A linear through 180 A", "7.0 s Debounce + NVS Latch"],
-        svg: '<rect x="14" y="20" width="112" height="44" rx="6" fill="#064E3B" stroke="#34D399"/><text x="70" y="46" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="11">CORE 1: 500ms</text><rect x="138" y="20" width="112" height="44" rx="6" fill="#0B5D4E" stroke="#5EEAD4"/><text x="194" y="46" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11">CORE 0: &lt;10ms</text><polyline fill="none" stroke="#34D399" stroke-width="2.2" points="16,104 54,104 68,78 96,94 148,96 246,96"/><text x="16" y="128" fill="#5EEAD4" font-family="monospace" font-size="11">CLEAN 25.64 A STEADY · TRIP @ 29.49 A</text>'
+        svg: '<rect x="14" y="20" width="112" height="44" rx="6" fill="#064E3B" stroke="#34D399"/><text x="70" y="46" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="11">CORE 1: 500 ms</text><rect x="138" y="20" width="112" height="44" rx="6" fill="#0B5D4E" stroke="#5EEAD4"/><text x="194" y="46" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11">CORE 0: &lt; 10 ms</text><polyline fill="none" stroke="#34D399" stroke-width="2.2" points="16,104 54,104 68,78 96,94 148,96 246,96"/><text x="16" y="128" fill="#5EEAD4" font-family="monospace" font-size="11">CLEAN 25.64 A STEADY · TRIP @ 29.49 A</text>'
       }
     },
     pln: {
@@ -597,7 +597,7 @@
   var DECK_SLIDES = [
     {
       kicker: "SLIDE 01 · EXECUTIVE POSITIONING",
-      title: "Oktafian Bayu Prakosa, S.T. | OT-IT Systems Engineer",
+      title: "Oktafian Bayu Prakosa, S.T. | Electrical, Power & Automation Engineer",
       summary: "Bridges 20 kV utility reliability & IEC 60947 motor protection hardware with CI-verified Laravel 11 software governance.",
       stats: [
         "Universitas Islam Indonesia (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00)",
@@ -608,7 +608,7 @@
       jumpId: "dossier"
     },
     {
-      kicker: "SLIDE 02 · PT INKA (PERSERO) EDC",
+      kicker: "SLIDE 02 · 15 kW MOTOR PROTECTION & SCADA",
       title: "15 kW 3-Phase Motor Protection & Dual-Core FreeRTOS Web SCADA",
       summary: "Eliminated 200-800 ms Wi-Fi polling stalls and 180 A DOL CT saturation in factory air-compressor protection.",
       stats: [

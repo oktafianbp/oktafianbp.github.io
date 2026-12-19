@@ -508,7 +508,7 @@ L 0 3.5
      </g>
     </g>
     <g id="text_9">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="225.489165" y="292.883185" transform="rotate(-0 225.489165 292.883185)">[DUMMY] CIF Consolidated Unit Quote (M IDR)</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="225.489165" y="292.883185" transform="rotate(-0 225.489165 292.883185)">(Synthetic) CIF Consolidated Unit Quote (M IDR)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -941,7 +941,7 @@ L 793.081472 28.913039
      </g>
     </g>
     <g id="text_37">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="415.15494" y="142.921514" transform="rotate(-90 415.15494 142.921514)">Median Unit Bid (Million IDR) [DUMMY]</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="415.15494" y="142.921514" transform="rotate(-90 415.15494 142.921514)">Median Unit Bid (Million IDR) (Synthetic)</text>
     </g>
    </g>
    <g id="patch_60">

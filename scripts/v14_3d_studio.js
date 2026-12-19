@@ -60,7 +60,7 @@
       id: "enterprise",
       img: "assets/media/p2_portal_concept.webp",
       title_en: "Multi-Division Cost Governance (Clean-Room Concept)",
-      title_id: "Tata Kelola Biaya 6 Divisi (Konsep Clean-Room)",
+      title_id: "Tata Kelola Biaya Multi-Divisi (Arsitektur Referensi)",
       spec_en: "Laravel 11 · 394 Tests · 6,255 Assertions · SHA-256 Chain · HTTP 304 ETag (-85% Payload)",
       spec_id: "Laravel 11 · 394 Tes · 6.255 Asersi · Rantai SHA-256 · HTTP 304 ETag (-85% Payload)",
       href: "projects/enterprise-cost-governance/",
