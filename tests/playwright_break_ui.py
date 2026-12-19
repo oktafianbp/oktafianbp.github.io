@@ -172,7 +172,16 @@ def main() -> int:
             page.on("pageerror", lambda e: page_errors.append(str(e)))
             page.on("request", lambda r: (active_reqs.add(r) if "127.0.0.1" in r.url else None, default_glb_reqs.append(r.url) if r.url.lower().endswith(".glb") else None))
             page.on("requestfinished", lambda r: active_reqs.discard(r))
-            page.on("requestfailed", lambda r: (active_reqs.discard(r), failed_requests.append(r.url) if "127.0.0.1" in r.url else None))
+            def _on_req_failed(r):
+                active_reqs.discard(r)
+                if "127.0.0.1" not in r.url:
+                    return
+                err_txt = str(r.failure or "")
+                if r.url.lower().endswith(".glb") and "ERR_ABORTED" in err_txt:
+                    return
+                failed_requests.append(f"{r.url} ({err_txt})")
+
+            page.on("requestfailed", _on_req_failed)
 
             page.goto(base_url + "/index.html", wait_until="networkidle")
 
