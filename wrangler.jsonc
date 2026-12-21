@@ -8,16 +8,13 @@
   },
   // Non-secret D1 binding template. Populate database_id after D1 provisioning;
   // keep TURNSTILE_SECRET_KEY strictly in Cloudflare encrypted secrets (never here).
+  // Cloudflare Pages wrangler.jsonc does not support `send_email` directly (Workers-only binding).
+  // Keep email notifications via fail-open Apps Script webhook or a dedicated email Worker service binding.
   "d1_databases": [
     {
       "binding": "CONTACT_DB",
       "database_name": "obp-contact-inquiries",
       "database_id": "6efa6dab-9d54-49b4-b105-e4ce09e6a7e2"
-    }
-  ],
-  "send_email": [
-    {
-      "name": "EMAIL"
     }
   ]
 }
