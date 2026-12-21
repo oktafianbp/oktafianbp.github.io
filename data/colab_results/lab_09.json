@@ -15,7 +15,7 @@
     {
       "label": "UART Burst Latency",
       "value": "25.0 ms",
-      "unit": "UART @ 9600"
+      "unit": "UART @ 9,600 bps"
     },
     {
       "label": "Auto-Light Duty",
@@ -204,7 +204,7 @@
     "verified_on": "2026-12-06",
     "ccu_cost": "0 CCU (CPU verified)"
   },
-  "summary": "Monte Carlo ADC threshold audit (n = 10,000) and 9600 bps 8N1 UART offset-multiplex collision analysis for the Arduino Uno + ESP8266 dual-controller smart parking safety node (TCRT5000, LDR, DHT22, SW-420).",
+  "summary": "Monte Carlo ADC threshold audit (n = 10,000) and 9,600 bps 8N1 UART offset-multiplex collision analysis for the Arduino Uno + ESP8266 dual-controller smart parking safety node (TCRT5000, LDR, DHT22, SW-420).",
   "code_excerpt": "# Dual-Controller UART Offset Framing Boundary Check\ndef encode_uart_channel(channel: str, raw_val: int) -> int:\n    offsets = {'V0_LDR': 1000, 'V1_TCRT': 2000, 'V2_DHT': 200, 'V3_SW420': 300}\n    clamped = min(raw_val, 999) if channel == 'V0_LDR' else raw_val\n    return offsets[channel] + clamped\n",
   "console_log": "[NB09] TCRT5000 10000-sample Monte Carlo Accuracy @ thresh=850: 100.000% (FP=0, FN=0)\n[NB09] 9600 bps 8N1 4-Channel Burst TX Time: 25.0 ms (240 bits)\n[NB09] Boundary Audit: V0_LDR max (2023) vs V1_TCRT min (2000) -> 24 overlapping codes if ADC > 999!\n[NB09] Recommendation: Clamp LDR ADC <= 999 or switch V1 offset to +3000 for 100% disjoint framing.\n[NB09] Saved SVG & JSON | relay_on=14h | occupied=11h"
 }

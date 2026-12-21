@@ -8,8 +8,8 @@ const CORS_HEADERS = {
 
 const PROTOCOL_VERSION = "2025-03-26";
 const SERVER_INFO = {
-  name: "oktafianbp-industrial-os",
-  version: "13.0.0",
+  name: "oktafianbp-dossier",
+  version: "20.0.0",
 };
 
 const TOOLS = [
@@ -104,13 +104,13 @@ const RESOURCES = [
 
 const JD_RULES = [
   { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil"], tag: "20 kV Distribution & PDKB Live-Line (347 jobs, 18,143.197 kWh)", track: "power" },
-  { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability (>55% SAIDI, 68% SAIFI cut)", track: "power" },
+  { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability (> 55% SAIDI, 68% SAIFI cut)", track: "power" },
   { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "bess"], tag: "600 Wp Off-Grid Solar PV (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297)", track: "power" },
   { kw: ["motor", "iec 60947", "inrush", "contactor", "ct", "300/5", "pt100", "protection", "pm2230"], tag: "15 kW IEC 60947 Motor Protection (25.64 A In, 29.49 A trip, 7.0 s debounce)", track: "power" },
   { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC (0 overlap states)", track: "power" },
   { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "isa-18.2", "bms", "controls", "telemetry"], tag: "Modbus RTU RS-485 & < 10 ms Dual-Core Web SCADA", track: "power" },
   { kw: ["purdue", "isa-95", "iec 62443", "iso 37001", "rbac", "sha-256", "sha256", "owasp", "audit", "governance", "risk"], tag: "OT-IT Governance, RBAC Segregation of Duties & Append-Only SHA-256 Chain", track: "systems" },
-  { kw: ["laravel", "php", "mysql", "fullstack", "backend", "api", "rest", "etag", "software", "web", "mcp"], tag: "Clean-Room Laravel 11 / PHP 8.3 / MySQL 8.0 (394 tests, -85% ETag)", track: "systems" },
+  { kw: ["laravel", "php", "mysql", "fullstack", "backend", "api", "rest", "etag", "software", "web", "mcp"], tag: "Laravel 11 / PHP 8.3 / MySQL 8.0 Enterprise Cost Governance (394 tests, -85% ETag)", track: "systems" },
   { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "mqtt", "sparkplug", "tinyml", "naive bayes"], tag: "ESP32 FreeRTOS & On-Device TinyML (93.34% accuracy, n=50)", track: "systems" },
   { kw: ["toefl", "english", "iabee", "washington accord", "relocation"], tag: "UII IABEE Washington Accord + ETS TOEFL ITP 590 (Listening 63/68 C1)", track: "master" },
 ];
@@ -126,25 +126,26 @@ function computeMotorProtection(powerKw, voltageV, pf, eff) {
     return { error: "Invalid electrical bounds: require 0 < power_kw <= 1000, 100 <= voltage_v <= 35000, 0.1 < pf <= 1, 0.1 < efficiency <= 1." };
   }
   const iNom = (kw * 1000) / (Math.sqrt(3) * v * cosPhi * eta);
-  const iTrip115 = iNom * 1.15;
+  const iNomRounded = Number(iNom.toFixed(2));
+  const iTrip115 = Number((iNomRounded * 1.15).toFixed(2));
   const iInrush7x = iNom * 7.0;
   const stdCts = [50, 75, 100, 150, 200, 250, 300, 400, 600, 800, 1000, 1500, 2000];
-  const minCtPrimary = Math.max(iInrush7x * 1.15, iNom * 1.5);
+  const minCtPrimary = Math.max(iInrush7x * 1.4, iNom * 1.5);
   const recCt = stdCts.find((c) => c >= minCtPrimary) || Math.ceil(minCtPrimary / 100) * 100;
   const stdContactors = [12, 18, 25, 32, 40, 50, 65, 80, 95, 125, 150, 220, 300];
-  const recContactor = stdContactors.find((c) => c >= iNom * 1.35) || Math.ceil(iNom * 1.5);
+  const recContactor = stdContactors.find((c) => c >= iNom * 1.35) || Math.ceil(iNom * 1.35);
   return {
     standard: "IEC 60947-4-1 / Class 10A Thermal Overload Benchmark",
     inputs: { power_kw: Number(kw.toFixed(3)), voltage_v: Number(v.toFixed(1)), pf: Number(cosPhi.toFixed(3)), efficiency: Number(eta.toFixed(3)) },
     results: {
-      i_nominal_a: Number(iNom.toFixed(2)),
-      i_trip_115pct_a: Number(iTrip115.toFixed(2)),
+      i_nominal_a: iNomRounded,
+      i_trip_115pct_a: iTrip115,
       i_dol_inrush_6x_a: Number((iNom * 6.0).toFixed(1)),
       i_dol_inrush_7x_a: Number(iInrush7x.toFixed(1)),
       recommended_ct_ratio: `${recCt}/5 A (Class 0.5 avoids core saturation during 7x DOL startup)`,
       recommended_ac3_contactor_a: recContactor,
       dol_debounce_window_s: 7.0,
-      pt_inka_bench_reference: "15 kW @ 380 VAC, pf=0.889 -> 25.64 A nominal, >= 29.49 A trip, 300/5 A METSECT5MA030 CT, 50 A Fuji SC-N2 contactor, 7.0 s debounce",
+      pt_inka_bench_reference: "15 kW @ 380 VAC, cos(phi)*eta = 0.889 -> 25.64 A nominal, >= 29.49 A trip, 300/5 A METSECT5MA030 CT (1.4x over 7x DOL), Fuji SC-N2 40 A AC-3 (Ith 60 A) contactor, 7.0 s debounce",
     },
     interactive_apps: {
       scada: "https://oktafianbp.github.io/scada/",
@@ -281,7 +282,7 @@ export async function onRequestPost(context) {
       outObj = {
         track: tr,
         resume,
-        industrial_os_apps: {
+        engineering_apps: {
           scada: "https://oktafianbp.github.io/scada/",
           plc_studio: "https://oktafianbp.github.io/plc-studio/",
           digital_twin: "https://oktafianbp.github.io/twin/",
@@ -312,8 +313,8 @@ export async function onRequestPost(context) {
         matched_count: matched.length,
         matched_competencies: matched,
         honest_boundaries: [
-          "No third-party formal IEC 62443 / EN 50126 personal certification claimed; engineering deliverables align with standards principles in clean-room benchmarks.",
-          "PT INKA (Persero) internal cost governance artifacts are strictly anonymized using synthetic [ANONYMIZED SAMPLE] integers per NDA.",
+          "No third-party formal IEC 62443 / EN 50126 personal certification claimed; engineering deliverables are aligned with standards principles in verified benchmarks.",
+          "PT INKA (Persero) cost governance public examples use anonymized sample parameters for NDA compliance.",
         ],
         personalized_portal: `https://oktafianbp.github.io/?track=${track === "master" ? "all" : track}`,
       };
@@ -367,7 +368,7 @@ export async function onRequestPost(context) {
       const sbom = await fetchJsonAsset(context, url.origin, "/data/sbom_summary.json");
       outObj = {
         snapshot: snap ? { generated_at: snap.generated_at, summary: snap.summary, repos_count: (snap.repos || []).length, repos: snap.repos } : null,
-        sbom_summary: sbom || { specVersion: "1.6", total_components: 178, vulnerabilities: 0, explore_ui: "https://oktafianbp.github.io/design-system/#sbom" },
+        sbom_summary: sbom || { specVersion: "1.6", total_components: 32, vulnerabilities: 0, explore_ui: "https://oktafianbp.github.io/design-system/#sbom" },
       };
     } else {
       return rpcErr(id, -32601, `Unknown tool: ${name}`);

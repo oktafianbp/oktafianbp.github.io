@@ -411,15 +411,15 @@
   accent-color: #5EEAD4;
 }
 
-/* ThreeUI Saltmere 3D Tilted Instrument Bezels */
-.saltmere-gauges {
+/* 3D Tilted Instrument Bezels */
+.instrument-gauges {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   perspective: 720px;
 }
 
-.saltmere-dial {
+.instrument-dial {
   padding: 10px 8px;
   border-radius: 8px;
   background: #0E151D;
@@ -431,21 +431,21 @@
   gap: 4px;
 }
 
-.saltmere-dial svg {
+.instrument-dial svg {
   width: 56px;
   height: 34px;
   margin-inline: auto;
   display: block;
 }
 
-.saltmere-dial-val {
+.instrument-dial-val {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
   color: #5EEAD4;
 }
 
-.saltmere-dial-lbl {
+.instrument-dial-lbl {
   font-family: var(--font-mono);
   font-size: 0.63rem;
   color: #A6B1BC;
@@ -582,7 +582,7 @@
 /* Touch screens & reduced-motion safety */
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .studio-3d-card,
-  .saltmere-dial,
+  .instrument-dial,
   .twin-3d-viewport,
   .mockup-lightbox-stage img {
     transform: none;

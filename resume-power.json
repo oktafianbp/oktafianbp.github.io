@@ -138,7 +138,7 @@
         "MikroTik VLAN / Routing (UKK)",
         "Wireshark Packet Diagnostics",
         "Blynk Cloud & SMS Push",
-        "9600 bps UART Multiplexing"
+        "9,600 bps UART Multiplexing"
       ]
     },
     {
@@ -193,11 +193,11 @@
     },
     {
       "name": "20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.197 kWh with >55% SAIDI and 68% SAIFI reduction.",
+      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.197 kWh with > 55% SAIDI and 68% SAIFI reduction.",
       "highlights": [
         "18,143.2 kWh Saved",
         "0 HSE/K3 Incidents · Zero Outages",
-        ">55% SAIDI / 68% SAIFI Cut"
+        "> 55% SAIDI / 68% SAIFI Cut"
       ],
       "keywords": [
         "IEEE 1366",
@@ -232,24 +232,24 @@
       "entity": "KKN UII Angkatan 70 (Project Coordinator, 5-Member Team) · Gunung Kidul · Jan - Feb 2025"
     },
     {
-      "name": "Multi-Division Enterprise Cost Governance API (Reference Architecture)",
-      "description": "Reduced read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verified 394 PHPUnit tests (>6,255 assertions) on a Laravel 11 & MySQL 8.0 reference platform. Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain using strictly synthetic data.",
+      "name": "Enterprise Cost Governance & Pricing Automation Platform",
+      "description": "Reduced read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verified 394 PHPUnit tests (> 6,255 assertions) on a Laravel 11 & MySQL 8.0 manufacturing cost governance platform. Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain (public docs use anonymized sample parameters for NDA compliance).",
       "highlights": [
         "394 PHPUnit Tests",
         "-85% ETag Payload",
-        "SHA-256 + RBAC Segregation of Duties"
+        "SHA-256 + SoD RBAC"
       ],
       "keywords": [
         "Laravel 11 / PHP 8.3",
         "MySQL 8.0",
-        "OWASP Top 10",
+        "OWASP Top 10:2025",
         "SHA-256 Chain"
       ],
       "url": "https://oktafianbp.github.io/projects/enterprise-cost-governance/",
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT Industri Kereta Api (Persero) (Engineering Intern) · Reference Architecture (Synthetic Data Only)"
+      "entity": "PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present"
     },
     {
       "name": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
@@ -276,10 +276,10 @@
     "version": "20.0.0",
     "track": "power",
     "lastModified": "2026-12-17T00:00:00Z",
-    "manifestDigest": "aab891fe0d59",
+    "manifestDigest": "c5d71929f3ca",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
-    "industrialOsApps": 5,
+    "engineeringApps": 5,
     "mpaPages": 28,
     "edgeApis": 13,
     "blenderCadGlbs": 7,

@@ -4,7 +4,7 @@
   "compatibility_date": "2026-12-15",
   "pages_build_output_dir": ".",
   "vars": {
-    "TURNSTILE_HOSTNAMES": "oktafianbp-portfolio.pages.dev,oktafianbp.github.io"
+    "TURNSTILE_HOSTNAMES": "oktafianbp-portfolio.pages.dev,oktafianbp.github.io,oktafian.minutes.my.id,api.minutes.my.id"
   },
   // Non-secret D1 binding template. Populate database_id after D1 provisioning;
   // keep TURNSTILE_SECRET_KEY strictly in Cloudflare encrypted secrets (never here).

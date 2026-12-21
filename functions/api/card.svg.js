@@ -27,7 +27,7 @@ const TRACK_CARDS = {
     kicker: "TRACK B // IIOT, EDGE TELEMETRY & ENTERPRISE SOFTWARE",
     m1Label: "ENTERPRISE LARAVEL",
     m1Val: "394 Tests",
-    m1Sub: ">6,255 checks · SHA-256",
+    m1Sub: "> 6,255 checks · SHA-256",
     m2Label: "UII 4G LTE + TINYML",
     m2Val: "93.34% Acc",
     m2Sub: "56 B SRAM · n = 50",

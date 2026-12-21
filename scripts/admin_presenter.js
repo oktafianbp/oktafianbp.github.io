@@ -68,10 +68,10 @@
   // 4. Interview Screen-Share Deck Dialog (#deck-dialog)
   var DECK_SLIDES = [
     { k: "01 / POSITIONING", t: "Oktafian Bayu Prakosa, S.T. · Electrical, Power & Automation Engineer", b: "B.Eng. Electrical Engineering (UII - BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00) · ETS TOEFL ITP 590 (Listening 63/68 C1) · Immediate start & global relocation." },
-    { k: "02 / 20 kV POWER & SOLAR", t: "20 kV PDKB Distribution & JUPAMU 2026 Solar PV", b: "347 live-line 20 kV PDKB jobs (18,143.2 kWh preserved, >55% SAIDI cut, 0 HSE/K3 incidents) + 600 Wp LiFePO4 solar street lighting (-87.6% CAPEX, DOI 10.66031/jupamu.v1i3.297)." },
-    { k: "03 / MOTOR SCADA & EMC", t: "15 kW 3-Phase Motor Protection Panel & SCADA", b: "Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs (180 A DOL anti-saturation), 7.0 s debounce, Fuji SC-N2 50 A (+35% AC-3), Dual-Core ESP32 FreeRTOS (< 10 ms HMI, 0 false trips)." },
+    { k: "02 / 20 kV POWER & SOLAR", t: "20 kV PDKB Distribution & JUPAMU 2026 Solar PV", b: "347 live-line 20 kV PDKB jobs (18,143.2 kWh preserved, > 55% SAIDI cut, 0 HSE/K3 incidents) + 600 Wp LiFePO4 solar street lighting (-87.6% CAPEX, DOI 10.66031/jupamu.v1i3.297)." },
+    { k: "03 / MOTOR SCADA & EMC", t: "15 kW 3-Phase Motor Protection Panel & SCADA", b: "Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs (180 A DOL anti-saturation), 7.0 s debounce, Fuji SC-N2 40 A AC-3 (Ith 60 A, +35% margin), Dual-Core ESP32 FreeRTOS (< 10 ms HMI, 0 false trips)." },
     { k: "04 / PLC & SAFETY", t: "Siemens S7-1200 (TIA Portal) & TwinCAT 3 Suite", b: "10 IEC 61131-3 LAD/FBD/SCL modules, hardwired NC E-Stop (%I0.1), mutual exclusion interlocks verified across 10,000 fuzzer cycles with 0 overlap states." },
-    { k: "05 / ENTERPRISE SOFTWARE", t: "Multi-Division Cost Governance API (Reference Architecture)", b: "Laravel 11 / PHP 8.3, Role-Based Access Control (RBAC), SHA-256 tamper-evident audit chain, -85% ETag 304 bandwidth cut, 394 automated tests (>6,255 assertions), 0 CVEs." },
+    { k: "05 / ENTERPRISE SOFTWARE", t: "Enterprise Cost Governance & Pricing Automation Platform", b: "Laravel 11 / PHP 8.3, Role-Based Access Control (RBAC), SHA-256 tamper-evident audit chain, -85% ETag 304 bandwidth cut, 394 automated tests (> 6,255 assertions), 0 CVEs." },
     { k: "06 / EMBEDDED IIOT & THESIS", t: "Solar 4G LTE Paddy Telemetry & Edge TinyML", b: "Defended UII DSpace thesis (Handle 123456789/58423): SIM7000E 4G LTE + on-device Gaussian Naive Bayes soil classifier (93.34% accuracy, n=50, Rp 2.30M zero variance)." }
   ];
   var deckIdx = 0;
@@ -136,7 +136,7 @@
     '<div class="tel-row"><span>/api/health</span><code id="tel-health">Standby</code></div>' +
     '<div class="tel-row"><span>WebGL Slots</span><code id="tel-webgl">0/4</code></div>' +
     '<div class="tel-row"><span>3D Assets</span><code id="tel-glb">7 GLB · 515.4 KB</code></div>' +
-    '<div class="tel-row"><span>SW Cache</span><code id="tel-sw">obp-workspace-v19-0-0</code></div>' +
+    '<div class="tel-row"><span>SW Cache</span><code id="tel-sw">obp-workspace-v20-4-0</code></div>' +
     '</div>';
   document.body.appendChild(telDialog);
 

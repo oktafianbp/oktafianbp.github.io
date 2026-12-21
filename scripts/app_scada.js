@@ -19,8 +19,12 @@
     selectedDevice: "KM1",
     sboArmed: false,
     audioEnabled: false,
+    inrushActive: false,
+    inrushTimer: null,
     plot: null,
   };
+
+  var sharedAudioCtx = null;
 
   var alarms = [
     { id: "ALM_OC", prio: "P1 CRIT", tag: "I_AVG_OC", desc: "Motor Overcurrent >= 29.49 A (> 7.0 s)", state: "Normal" },
@@ -46,7 +50,9 @@
     try {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
-      var ctx = new Ctx();
+      if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(function () {});
+      var ctx = sharedAudioCtx;
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
       osc.type = "triangle";
@@ -75,7 +81,7 @@
   function recomputeAlarms() {
     var suppressed = !state.pmtClosed;
     var conds = {
-      ALM_OC: state.iAvg >= 29.49 && state.km1Closed,
+      ALM_OC: state.iAvg >= 29.49 && state.km1Closed && !state.inrushActive,
       ALM_TH: state.tempC >= 100.0,
       ALM_SG: state.vLine < 342.0,
       ALM_CM: state.ndeath,
@@ -214,7 +220,7 @@
     var km1Txt = byId("sld-km1-txt");
     if (km1Txt) km1Txt.textContent = km1State;
     var km1Node = byId("sld-km1");
-    if (km1Node) km1Node.setAttribute("aria-label", "KM1 " + km1State + " - Fuji SC-N2 50 A Contactor. Click for Select-Before-Operate");
+    if (km1Node) km1Node.setAttribute("aria-label", "KM1 " + km1State + " - Fuji SC-N2 40 A AC-3 (Ith 60 A) Contactor. Click for Select-Before-Operate");
 
     var energized = state.pmtClosed && state.lbsClosed && state.km1Closed && !state.nvsLatched;
     var rotor = byId("sld-rotor-glyph");
@@ -256,7 +262,7 @@
     var sboMap = {
       PMT: { title: "PMT-201 · 20 kV Breaker", st: state.pmtClosed ? "CLOSED (ENERGIZED)" : "OPEN (CASCADE SUPPRESS)" },
       LBS: { title: "LBS-202 · Load Break Switch", st: state.lbsClosed ? "CLOSED" : "OPEN (ISOLATED)" },
-      KM1: { title: "KM1 · Fuji SC-N2 50 A", st: state.nvsLatched ? "NVS FAULT LATCHED" : (state.km1Closed ? "CLOSED / RUN" : "OPEN / IDLE") },
+      KM1: { title: "KM1 · Fuji SC-N2 40 A AC-3 (Ith 60 A)", st: state.nvsLatched ? "NVS FAULT LATCHED" : (state.km1Closed ? "CLOSED / RUN" : "OPEN / IDLE") },
     };
     var info = sboMap[state.selectedDevice] || sboMap.KM1;
     if (byId("sbo-device-id")) byId("sbo-device-id").textContent = info.title;
@@ -351,14 +357,35 @@
     btn.addEventListener("click", function () {
       document.querySelectorAll("[data-chaos]").forEach(function (b) { b.classList.remove("is-active"); });
       btn.classList.add("is-active");
+      if (state.inrushTimer) {
+        window.clearInterval(state.inrushTimer);
+        state.inrushTimer = null;
+      }
+      state.inrushActive = false;
       var mode = btn.getAttribute("data-chaos");
       if (mode === "nominal") {
         state.iAvg = 25.64; state.vLine = 380.0; state.tempC = 62.4; state.ndeath = false; state.pmtClosed = true; state.lbsClosed = true; state.km1Closed = true;
         pushSoe("SYS", "Chaos reset: Nominal 25.64 A", "INFO");
       } else if (mode === "inrush") {
-        state.iAvg = 180.0; state.vLine = 376.0; state.tempC = 64.0; state.ndeath = false;
-        pushSoe("M1", "DOL 180 A transient simulated (within 7.0 s debounce window)", "WARN");
-        state.iAvg = 25.64;
+        state.inrushActive = true;
+        state.iAvg = 180.0; state.vLine = 376.0; state.tempC = 64.0; state.ndeath = false; state.km1Closed = true; state.nvsLatched = false;
+        pushSoe("M1", "DOL 180 A transient active (7.0 s debounce ride-through)", "WARN");
+        var elapsedMs = 0;
+        state.inrushTimer = window.setInterval(function () {
+          elapsedMs += 500;
+          if (elapsedMs >= 7000) {
+            window.clearInterval(state.inrushTimer);
+            state.inrushTimer = null;
+            state.inrushActive = false;
+            state.iAvg = 25.64;
+            state.vLine = 380.0;
+            pushSoe("M1", "DOL 7.0 s debounce cleared: settled at 25.64 A nominal", "INFO");
+          } else {
+            var frac = elapsedMs / 7000;
+            state.iAvg = Number((25.64 + (180.0 - 25.64) * Math.exp(-frac * 3.4)).toFixed(2));
+          }
+          syncUi();
+        }, 500);
       } else if (mode === "overcurrent") {
         state.iAvg = 34.80; state.km1Closed = true;
         pushSoe("I_AVG_OC", "Sustained 34.80 A >= 29.49 A trip latched to NVS", "P1 CRIT");

@@ -551,6 +551,23 @@
   var globeFocusTheta = -7.6298 * Math.PI / 180;
   var globeInstance = null;
   var globeInView = false;
+  var globePaused = false;
+  var globePauseBtn = byId("globe-pause-btn");
+  function syncGlobePauseBtn() {
+    if (!globePauseBtn) return;
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+    globePauseBtn.setAttribute("aria-pressed", globePaused ? "true" : "false");
+    globePauseBtn.textContent = globePaused
+      ? (isId ? "Lanjutkan Rotasi" : "Resume Rotation")
+      : (isId ? "Jeda Rotasi" : "Pause Rotation");
+  }
+  if (globePauseBtn) {
+    globePauseBtn.addEventListener("click", function () {
+      globePaused = !globePaused;
+      syncGlobePauseBtn();
+    });
+    window.addEventListener("obp:langchange", syncGlobePauseBtn);
+  }
 
   function selectGlobePin(btn) {
     var lat = parseFloat(btn.getAttribute("data-globe-lat") || "-7.63");
@@ -653,7 +670,7 @@
         markers: markers,
         onRender: function (state) {
           if (!globeInView || document.visibilityState === "hidden") return;
-          if (!prefersReduced() && !document.documentElement.classList.contains("motion-paused")) {
+          if (!prefersReduced() && !globePaused && !document.documentElement.classList.contains("motion-paused")) {
             globeFocusPhi += 0.0022;
           }
           currentPhi += (globeFocusPhi - currentPhi) * 0.08;
@@ -909,8 +926,8 @@
     power: {
       headline: "Field-tested on live 20 kV utility feeders at PT PLN and 15 kW IEC 60947 motor protection panels at PT INKA (Persero).",
       bullets: [
-        { lead: "PT PLN (Persero):", body: "Zero-incident 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII standby; quantified 347 PDKB live-line jobs preserving 18,143.197 kWh with >55% SAIDI & 68% SAIFI reduction." },
-        { lead: "PT INKA (Persero):", body: "Designed & bench-validated 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs, 7.0 s DOL debounce, 50 A Fuji SC-N2 +35% AC-3 margin)." },
+        { lead: "PT PLN (Persero):", body: "Zero-incident 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII standby; quantified 347 PDKB live-line jobs preserving 18,143.197 kWh with > 55% SAIDI & 68% SAIFI reduction." },
+        { lead: "PT INKA (Persero):", body: "Designed & bench-validated 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs, 7.0 s DOL debounce, Fuji SC-N2 40 A AC-3 / Ith 60 A, +35% margin)." },
         { lead: "Peer-Reviewed Solar PV Lead:", body: "Directed 5-member team deploying six 100 Wp (600 Wp) off-grid LiFePO4 street lights cutting unit CAPEX by 87.6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297)." }
       ]
     },

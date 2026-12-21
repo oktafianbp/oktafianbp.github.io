@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Lab 08: ESP32 Hydroponic Ultrasonic Interlock &amp; DHT22 Telemetry | Engineering Report</title>
   <meta name="description" content="Deterministic verification of the ESP32 HC-SR04 ultrasonic time-of-flight reservoir interlock (distance = duration * 0.034 / 2, &gt;= 20.0 cm low-water alert), thermal speed-of-sound drift analysis via DHT22, and PHP/MySQLi FILTER_VALIDATE_FLOAT injection rejection.">
@@ -177,6 +177,9 @@
       
     </div>
     <div class="case-cta-bar">
+      
+      <a class="btn btn-outline btn-sm" href="../../projects/" data-i18n="lab.cta_case">&lt;- Back to Case Study</a>
+      
       <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/esp32-hydroponic-reservoir-telemetry/blob/main/notebooks/08_hydroponic_ultrasonic_interlock_and_climate.ipynb" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_colab">Run Executable Copy in Google Colab (#@param)</a>
       
       <a class="btn btn-outline btn-sm" href="https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_github">Inspect GitHub Repository</a>
@@ -195,6 +198,39 @@
     </div>
     
   </header>
+
+  
+  <section class="case-section lab-exec-card" aria-label="10-Second Executive Takeaway and System Summary">
+    <span class="item-kicker mono" data-i18n="lab.exec_kicker">10-SECOND EXECUTIVE TAKEAWAY · VERIFIED PROVENANCE</span>
+    <p class="lab-exec-lead"><strong>What This Simulation Proves:</strong> Verifies ESP32 HC-SR04 ultrasonic low-water interlock (&gt;= 20.0 cm alert), DHT22 speed-of-sound thermal drift (max 0.475 cm), and 100% SQLi/XSS rejection in PHP/MySQLi.</p>
+    <div class="lab-exec-grid">
+      <div>
+        <span class="meta-label">Architecture &amp; Hardware Context</span>
+        <p>ESP32 node polling DHT22 climate and HC-SR04 ultrasonic reservoir ullage every 2.0 s, pushing sanitized telemetry into an authenticated prepared-statement PHP/MySQL portal.</p>
+      </div>
+      <div>
+        <span class="meta-label">Key Engineering Trade-Off</span>
+        <p>Server-side FILTER_VALIDATE_FLOAT + MySQLi prepared statements block 100% of malformed/SQLi payloads while DHT22 compensation quantifies sub-0.5 cm acoustic drift.</p>
+      </div>
+    </div>
+    
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Verified test summary for Lab 08: ESP32 Hydroponic Ultrasonic Interlock &amp; DHT22 Telemetry" style="margin-top:12px;">
+      <table class="swiss-table">
+        <thead>
+          <tr><th>Check</th><th>Design Target</th><th>Verified Output</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr><td><strong>HC-SR04 Low-Water Interlock</strong></td><td>24 h evaporation (seed=42)</td><td class="mono"><strong>Trigger &gt;= 20.0 cm · 0.475 cm max drift</strong></td></tr>
+          
+          <tr><td><strong>PHP/MySQLi AppSec Ingestion</strong></td><td>3 valid + 4 SQLi/XSS probes</td><td class="mono"><strong>100% SQLi/XSS blocked</strong></td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+  </section>
+  
 
   
   <section class="case-section" aria-label="Tier-1 pre-computed parameter sweep">
@@ -542,8 +578,8 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -696,7 +732,7 @@
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -759,7 +795,7 @@
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
@@ -830,8 +866,8 @@
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
-<script src="../../scripts/simulators.js?v=13.0.0" defer></script>
-<script src="../../scripts/lab_workbench.js?v=13.0.0" defer></script>
+<script src="../../scripts/simulators.js?v=20.0.0" defer></script>
+<script src="../../scripts/lab_workbench.js?v=20.0.0" defer></script>
 
   
 </body>

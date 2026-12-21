@@ -15,8 +15,10 @@ export async function onRequest(context) {
     out.headers.set("X-Content-Type-Options", "nosniff");
     out.headers.set("X-Frame-Options", "DENY");
     out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    out.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+    out.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()");
     out.headers.set("Server-Timing", `edge;dur=${dur};desc="Cloudflare Pages Function"`);
-    if (url.hostname.endsWith(".pages.dev")) {
+    if (url.pathname.startsWith("/api/") || url.hostname.endsWith(".pages.dev")) {
       out.headers.set("X-Robots-Tag", "noindex, nofollow");
     }
     if (!out.headers.has("Cross-Origin-Resource-Policy")) {
@@ -41,6 +43,11 @@ export async function onRequest(context) {
           "Cache-Control": "no-store",
           "X-Request-Id": reqId,
           "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+          "X-Robots-Tag": "noindex, nofollow",
           "Server-Timing": `edge;dur=${dur}`,
         },
       }

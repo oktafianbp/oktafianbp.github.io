@@ -995,6 +995,92 @@ def main() -> int:
             }""")
             if not all(plc_chk.values()):
                 failures.append(f"/plc-studio/ 3D & ID parity check failed: {plc_chk}")
+
+            # (9) v20.0 DOM Geometry Gate on /projects/ and /projects/motor-scada/ (ZERO screenshots)
+            for vp_w, vp_h in ((1440, 900), (1280, 800), (390, 844), (375, 812)):
+                p_r.set_viewport_size({"width": vp_w, "height": vp_h})
+                p_r.goto(f"{base_url}/projects/index.html", wait_until="networkidle")
+                p_r.wait_for_timeout(120)
+                ov_proj = p_r.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                if ov_proj > 1:
+                    failures.append(f"/projects/ horizontal overflow {ov_proj}px at {vp_w}x{vp_h}")
+                if vp_w == 1440:
+                    hub_geom = p_r.evaluate("""() => {
+                        const cards = Array.from(document.querySelectorAll('.projects-hub-card'));
+                        const badImgs = [];
+                        const badBleed = [];
+                        for (const c of cards) {
+                            const media = c.querySelector('.projects-hub-media:not([hidden])');
+                            const img = media ? media.querySelector('img') : null;
+                            if (!img) continue;
+                            const mr = media.getBoundingClientRect();
+                            const ir = img.getBoundingClientRect();
+                            if (ir.width > 0 && img.naturalWidth === 0) badImgs.push(img.getAttribute('src'));
+                            if (!media.classList.contains('is-svg-diagram') && mr.width > 40 && mr.height > 40) {
+                                if (ir.width < mr.width * 0.92 || ir.height < mr.height * 0.92) {
+                                    badBleed.push({ src: img.getAttribute('src'), mw: Math.round(mr.width), mh: Math.round(mr.height), iw: Math.round(ir.width), ih: Math.round(ir.height) });
+                                }
+                            }
+                        }
+                        return { cardCount: cards.length, badImgs, badBleed };
+                    }""")
+                    if hub_geom["cardCount"] != 5 or hub_geom["badImgs"] or hub_geom["badBleed"]:
+                        failures.append(f"/projects/ DOM geometry/letterbox gate failed: {hub_geom}")
+                    # Verify Card #05 Dual-View Tab + Filter + Search
+                    p_r.click("#card05-tab-plc")
+                    p_r.wait_for_timeout(60)
+                    c5_ok = p_r.evaluate("""() => {
+                        const panel = document.getElementById('card05-panel-plc');
+                        const img = panel ? panel.querySelector('img') : null;
+                        return Boolean(panel && !panel.hidden && img && img.naturalWidth > 0);
+                    }""")
+                    if not c5_ok:
+                        failures.append("/projects/ Card #05 PLC S7-1200 dual-view tab switch failed.")
+                    p_r.click("[data-hub-filter='power']")
+                    p_r.wait_for_timeout(60)
+                    vis_power = p_r.evaluate("() => document.querySelectorAll('[data-hub-card]:not([hidden])').length")
+                    if vis_power != 2:
+                        failures.append(f"/projects/ power filter expected 2 visible flagships, got {vis_power}")
+                    p_r.click("[data-hub-filter='all']")
+                if vp_w == 390:
+                    dock_chk = p_r.evaluate("""() => {
+                        const dock = document.querySelector('.mobile-bottom-dock');
+                        if (!dock) return { ok: true };
+                        const dr = dock.getBoundingClientRect();
+                        const actions = Array.from(document.querySelectorAll('.projects-hub-actions a'));
+                        const lastA = actions[actions.length - 1];
+                        if (lastA) lastA.scrollIntoView({ block: 'center', behavior: 'instant' });
+                        const ar = lastA ? lastA.getBoundingClientRect() : null;
+                        window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
+                        const footer = document.querySelector('.site-footer');
+                        const fr = footer ? footer.getBoundingClientRect() : null;
+                        const ctaOk = !ar || ar.bottom <= dr.top + 1;
+                        const footerOk = !fr || fr.bottom <= dr.top + 4;
+                        return { ok: ctaOk && footerOk, lastBottom: ar ? Math.round(ar.bottom) : 0, footerBottom: fr ? Math.round(fr.bottom) : 0, dockTop: Math.round(dr.top) };
+                    }""")
+                    if not dock_chk.get("ok"):
+                        failures.append(f"/projects/ 390px mobile bottom dock overlap: {dock_chk}")
+
+            p_r.set_viewport_size({"width": 1280, "height": 800})
+            p_r.goto(f"{base_url}/projects/motor-scada/index.html", wait_until="networkidle")
+            p_r.wait_for_timeout(120)
+            case_chk = p_r.evaluate("""() => {
+                const toc = document.getElementById('case-sticky-toc');
+                const tocPos = toc ? getComputedStyle(toc).position : '';
+                const vRows = document.querySelectorAll('#case-verification tbody tr').length;
+                const copyBtn = document.querySelector('[data-copy-code-target=\"case-code-block\"]');
+                const imgs = Array.from(document.querySelectorAll('.case-gallery-grid img, .panzoom-viewport img'));
+                const broken = imgs.filter(i => i.complete && i.naturalWidth === 0).map(i => i.getAttribute('src'));
+                const ov = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+                return { tocSticky: tocPos === 'sticky', vRows, hasCopy: Boolean(copyBtn), broken, ov };
+            }""")
+            if not (case_chk["tocSticky"] and case_chk["vRows"] >= 4 and case_chk["hasCopy"] and not case_chk["broken"] and case_chk["ov"] <= 1):
+                failures.append(f"/projects/motor-scada/ 8-section DOM geometry gate failed: {case_chk}")
+            p_r.click("[data-copy-code-target='case-code-block']")
+            p_r.wait_for_timeout(60)
+            copy_status = p_r.evaluate("() => (document.getElementById('case-code-copy-status')?.textContent || '').trim()")
+            if not copy_status:
+                failures.append("/projects/motor-scada/ Copy Code button did not emit aria-live status.")
             ctx_r192.close()
 
             # 28. Zero runtime console/page/request errors

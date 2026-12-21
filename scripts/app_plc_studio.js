@@ -5,12 +5,18 @@
   var byId = function (id) { return document.getElementById(id); };
   if (!byId("plc-ladder-svg")) return;
 
+  var prefersReduced = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var scanCount = 1;
-  var running = true;
+  var running = !prefersReduced;
   var q00 = false;
   var q01 = false;
   var m01 = false;
   var tonElapsed = 0.0;
+
+  if (prefersReduced) {
+    if (byId("plc-mode-run")) byId("plc-mode-run").classList.remove("is-active");
+    if (byId("plc-mode-pause")) byId("plc-mode-pause").classList.add("is-active");
+  }
 
   function stepPlcScan() {
     scanCount += 1;
@@ -22,11 +28,12 @@
     var iRms = Number((byId("plc-in-current") && byId("plc-in-current").value) || 25.64);
     if (byId("plc-cur-readout")) byId("plc-cur-readout").textContent = iRms.toFixed(2);
 
+    // IEC 61131-3 TON timer: increments +0.1 s per 100 ms scan while IN=TRUE; resets immediately to 0.0 s when IN=FALSE.
     if (iRms >= 29.49) {
-      tonElapsed = Math.min(7.0, tonElapsed + 0.5);
+      tonElapsed = Number(Math.min(7.0, tonElapsed + 0.1).toFixed(1));
       if (tonElapsed >= 7.0) m01 = true;
     } else {
-      tonElapsed = Math.max(0.0, tonElapsed - 0.5);
+      tonElapsed = 0.0;
     }
     if (iReset && iRms < 29.49) m01 = false;
 
@@ -76,7 +83,7 @@
 
   window.setInterval(function () {
     if (running) stepPlcScan();
-  }, 350);
+  }, 100);
 
   if (byId("plc-mode-run")) {
     byId("plc-mode-run").addEventListener("click", function () {
@@ -186,10 +193,10 @@
     { q: "04. Milk-filling conveyor Q0.0 vs fill valve Q0.1 mutual exclusion?", opts: ["Lock Q0.0 whenever Q0.1 active", "Open-loop 2 s sleep", "Energize both simultaneously"], ans: 0, why: "NOT Q0.1 contact prevents bottle movement while solenoid pours." },
     { q: "05. IEC 60947 sustained trip threshold for 25.64 A nominal motor?", opts: ["20.00 A", "29.49 A (115% In)", "180.0 A"], ans: 1, why: "1.15 x 25.64 A = 29.49 A thermal trip ceiling after 7.0 s startup." },
     { q: "06. Schneider PM2230 reads 0x41CD 0x1EB8. If word-swapped CDAB reads noise, fix?", opts: ["Invert RS-485 A/B", "Switch parser endianness to ABCD", "Multiply by 10"], ans: 1, why: "Big-endian Float32 ABCD reconstructs 25.640 A accurately." },
-    { q: "07. Contactor coil driven from 3.3 V MCU GPIO near 380 VAC loads needs?", opts: ["Direct GPIO trace", "EL817 5 kV opto-isolation + Fuji SC-N2 50 A", "Unshielded breadboard"], ans: 1, why: "Galvanic 5 kV optocoupler + 50 A AC-3 margin isolate noise & surges." },
+    { q: "07. Contactor coil driven from 3.3 V MCU GPIO near 380 VAC loads needs?", opts: ["Direct GPIO trace", "EL817 5 kV opto-isolation + Fuji SC-N2 40 A AC-3", "Unshielded breadboard"], ans: 1, why: "Galvanic 5 kV optocoupler + 40 A AC-3 (Ith 60 A, +35% margin) isolate noise & surges." },
     { q: "08. Corrupt CRC-16 trailer in RS-485 response must trigger?", opts: ["Silent zero overwrite", "Reject frame, increment CRC_ERR, keep quality check", "Reboot PLC"], ans: 1, why: "CRC validation prevents phantom current readings from poisoning protection." },
     { q: "09. NVS fault latch after trip should clear only when?", opts: ["Immediately after 100 ms", "On explicit operator Reset with I_rms < 29.49 A", "On page refresh"], ans: 1, why: "Prevents hazardous automatic restart into an unresolved mechanical jam." },
-    { q: "10. Minimum RS-485 inter-frame silent gap at 9600 bps 8E1?", opts: ["0.1 ms", "t3.5 (>= 4.01 ms)", "500 ms"], ans: 1, why: "Modbus RTU mandates 3.5 character times (~4.01 ms at 9600 bps)." },
+    { q: "10. Minimum RS-485 inter-frame silent gap at 9,600 bps 8E1?", opts: ["0.1 ms", "t3.5 (>= 4.01 ms)", "500 ms"], ans: 1, why: "Modbus RTU mandates 3.5 character times (~4.01 ms at 9,600 bps)." },
   ];
 
   var solved = {};

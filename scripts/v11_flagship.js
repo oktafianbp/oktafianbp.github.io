@@ -651,7 +651,7 @@
       summary: "Clean-room RBAC governance / SHA-256 financial governance alongside low-power embedded field ML.",
       stats: [
         "Laravel 11 / MySQL 8.0: RBAC Segregation of Duties, HTTP 409/422, SHA-256 chain, -85% ETag",
-        "394 PHPUnit tests (>6,255 assertions, 100% pass) + 29 smoke checks [Dummy Public Demo]",
+        "394 PHPUnit tests (> 6,255 assertions, 100% pass) + 29 smoke checks (anonymized NDA-safe samples)",
         "UII Thesis: 2.2 m Solar 4G LTE + Gaussian Naive Bayes (93.34%, n=50, Rp 2.30M BOM) + Fire/Hydro/Parking"
       ],
       jumpLabel: "Inspect SHA-256 Tamper Twin",

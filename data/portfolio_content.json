@@ -35,7 +35,7 @@
         "url": "https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing"
       }
     },
-    "version": "13.0.0",
+    "version": "20.0.0",
     "resume_json_url": "resume.json",
     "llms_full_url": "llms-full.txt"
   },
@@ -57,7 +57,7 @@
     {
       "value": "18,143.2 kWh",
       "label": "Utility Energy Preserved",
-      "sub": "347 live-line 20 kV PDKB jobs (>55% SAIDI cut)"
+      "sub": "347 live-line 20 kV PDKB jobs (> 55% SAIDI cut)"
     },
     {
       "value": "< 10 ms",
@@ -67,7 +67,7 @@
     {
       "value": "394 Tests",
       "label": "Enterprise CI Coverage",
-      "sub": "6,255 assertions · -85% ETag payload"
+      "sub": "> 6,255 assertions · -85% ETag payload"
     },
     {
       "value": "87.6%",
@@ -137,23 +137,52 @@
       "cover_w": 269,
       "cover_h": 205,
       "cover_alt": "Optocoupler isolated 15 kW 3-phase motor protection relay interface board",
+      "cover_caption": "EL817 5 kV opto-isolated contactor interface stage for the 15 kW 380 VAC motor panel",
+      "live_app_url": "scada/",
+      "live_app_label": "Web SCADA",
+      "cv_track": {
+        "label": "Track A: Power, Protection & PLC (2p PDF)",
+        "url": "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing"
+      },
       "lab_slug": "02-iec60947-motor-inrush-ct",
       "sim_id": "sim-motor-scada",
       "repo_url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada",
-      "context": "Industrial air compressors rated at 15 kW (25.64 A nominal line current) draw up to 180 A during Direct-On-Line startup transients. Naive overcurrent thresholds or single-loop microcontrollers stalled during Wi-Fi HTTP traffic, creating nuisance trips or delayed shutdowns.",
+      "context": "Industrial air compressors rated at 15 kW (25.64 A nominal line current at 380 VAC, cos(phi) * eta = 0.889) draw up to 180 A during Direct-On-Line startup transients. Naive overcurrent thresholds or single-loop microcontrollers stalled during Wi-Fi HTTP traffic, creating nuisance trips or delayed shutdowns.",
       "constraints": [
         "Hold deterministic <= 500 ms current and voltage fault scanning while browsers stream live telemetry.",
         "Ride through 180 A DOL inrush for 7.0 s without masking thermal shutdown at >= 29.49 A sustained overload.",
-        "Maintain galvanic isolation between 380 VAC contactor coils and low-voltage telemetry rails."
+        "Maintain galvanic isolation between 380 VAC contactor coils (Fuji SC-N2 40 A AC-3, Ith 60 A) and low-voltage telemetry rails."
       ],
       "decision": "Pinned Schneider PM2230 RS-485 polling (Float32 ABCD decode), MAX31865 PT100 filtering, 7.0 s inrush debouncing, and NVS persistent fault latching strictly to FreeRTOS Core 1, passing frames via mutex-guarded queues to Core 0 WebSocket HMI tasks.",
+      "tradeoffs": [
+        {
+          "choice": "300/5 A Class 0.5 CT (METSECT5MA030) over 50/5 A CT",
+          "rationale": "Provides 1.4x linear headroom above 7x DOL startup (179.5 A) to prevent magnetic core saturation while keeping Class 0.5 metering precision at 25.64 A."
+        },
+        {
+          "choice": "Dual-Core ESP32 FreeRTOS Pinning over Single-Loop Polling",
+          "rationale": "Isolates deterministic 500 ms protection on Core 1 from 200-800 ms Wi-Fi/TCP reconnect stalls on Core 0."
+        },
+        {
+          "choice": "Fuji SC-N2 40 A AC-3 (Ith 60 A) + 5 kV EL817 Optocouplers over Bare Relays",
+          "rationale": "Delivers +35% AC-3 breaking margin above 15 kW at 380-440 VAC while blocking inductive coil spikes from resetting the MCU."
+        }
+      ],
+      "verification_rows": [
+        { "metric": "Nominal Full-Load Current (I_nom)", "target": "15.00 kW @ 380 VAC, 0.889", "verified": "25.64 A", "method": "IEC 60947-4-1 + Lab 02 WASM" },
+        { "metric": "Sustained Overcurrent Trip", "target": "1.15 x I_nom after 7.0 s", "verified": ">= 29.49 A (NVS latched)", "method": "Core 1 Bench Injection" },
+        { "metric": "CT Anti-Saturation Headroom", "target": ">= 1.4x over 7x DOL (179.5 A)", "verified": "300/5 A METSECT5MA030", "method": "Lab 02 CT Saturation Sweep" },
+        { "metric": "Main Switching Contactor", "target": "+35% AC-3 margin @ 380-440 VAC", "verified": "Fuji SC-N2 40 A AC-3 (Ith 60 A)", "method": "Hardware BOM & Bench FAT" },
+        { "metric": "SCADA Telemetry & Scan Split", "target": "Deterministic OT + Live HMI", "verified": "500 ms Core 1 / < 10 ms Core 0", "method": "Dual-Core FreeRTOS Trace" },
+        { "metric": "Thermal & Voltage Envelope", "target": "PT100 & +/- 5-10% V_LL", "verified": ">= 100.0 °C / 342-399 VAC", "method": "MAX31865 + PM2230 Bench" }
+      ],
       "what_broke": "Early single-core prototypes suffered 200-800 ms TCP blocking stalls during concurrent WebSocket refreshes, plus transient PT100 ADC spikes. Isolating networking to Core 0 and adding a 3.0 s anti-glitch filter stage eliminated false alarms cleanly.",
       "outcomes": [
         "Validated sub-10 ms Core 0 WebSocket updates alongside 500 ms Core 1 Modbus RTU polling.",
         "Verified 5-parameter auto-trip envelope: current >= 29.49 A, voltage < 342 V or > 399 V, power >= 16.50 kW, stator PT100 >= 100.0 °C.",
         "Retained latched fault causes in NVS flash across power cycles until two-step Select-Before-Operate reset."
       ],
-      "equation": "P_3ph = sqrt(3) x V_LL x I_L x cos(phi) = 1.732 x 380 V x 25.64 A x 0.88 = 14.85 kW (IEC Trip >= 29.49 A = 1.15 x I_n)",
+      "equation": "P_3ph = sqrt(3) x 380 V x 25.64 A x 0.889 = 15.00 kW (IEC Trip >= 29.49 A = 1.15 x I_n)",
       "code_lang": "C++ (FreeRTOS Dual-Core Task Pinning)",
       "code_snippet": "void core1_protection_task(void *pv) {\n  const TickType_t period = pdMS_TO_TICKS(500);\n  TickType_t last_wake = xTaskGetTickCount();\n  for (;;) {\n    pm2230_frame_t frame = read_rs485_modbus(SLAVE_ID, REG_V_RS, WORD_ABCD);\n    bool inrush_window = (ms_since_start() < 7000UL);\n    bool overcurrent = (frame.i_avg >= 29.49f) && !inrush_window;\n    if (overcurrent || frame.v_ll < 342.0f || frame.temp_c >= 100.0f) {\n      latch_nvs_fault(frame);\n      digitalWrite(PIN_OPTO_CONTACTOR, LOW); // Open Fuji SC-N2 coil safely\n    }\n    xQueueOverwrite(telemetry_q, &frame);\n    vTaskDelayUntil(&last_wake, period);\n  }\n}",
       "gallery": [
@@ -212,11 +241,11 @@
       "badge": "20 kV UTILITY DISTRIBUTION · IEEE 1366",
       "title": "20 kV Distribution Operations & PDKB Live-Line Reliability",
       "org": "PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024",
-      "summary": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.197 kWh with >55% SAIDI and 68% SAIFI reduction.",
+      "summary": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.197 kWh with > 55% SAIDI and 68% SAIFI reduction.",
       "metrics": [
         "18,143.2 kWh Saved",
         "0 HSE/K3 Incidents · Zero Outages",
-        ">55% SAIDI / 68% SAIFI Cut"
+        "> 55% SAIDI / 68% SAIFI Cut"
       ],
       "stack": [
         "IEEE 1366",
@@ -228,6 +257,14 @@
       "cover_w": 820,
       "cover_h": 230,
       "cover_alt": "PT PLN (Persero) 2024 monthly SAIDI comparison with vs without PDKB live-line maintenance",
+      "cover_caption": "2024 monthly IEEE 1366 SAIDI comparison with vs without 20 kV PDKB live-line maintenance",
+      "cover_is_diagram": true,
+      "live_app_url": "twin/",
+      "live_app_label": "2.5D Grid Twin",
+      "cv_track": {
+        "label": "Track A: Power, Protection & PLC (2p PDF)",
+        "url": "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing"
+      },
       "lab_slug": "01-pln-20kv-pdkb-solar-lcoe",
       "sim_id": "sim-power-pdkb",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
@@ -238,13 +275,29 @@
         "Calculate preserved three-phase active energy (kWh) and verified feeder continuity across load profiles on a regional 20 kV distribution network."
       ],
       "decision": "Verified customer-weighted SAIDI/SAIFI reductions across all 347 signed PDKB jobs using three-phase active energy accounting (E_safe = sqrt(3) x 20 kV x I x cos(phi) x t) and modeled feeder continuity in pandapower.",
-      "what_broke": "Unverified monthly averages can overstate reliability gains if feeder customer counts are unweighted. Weighting every PDKB work order against its actual affected customer count and feeder load isolated true IEEE 1366 SAIDI (>55% cut) and SAIFI (68% cut) improvements.",
+      "tradeoffs": [
+        {
+          "choice": "Energized PDKB Live-Line Execution over Scheduled Feeder Shutdown",
+          "rationale": "Keeps downstream 20 kV distribution transformers energized during insulator/jumper maintenance, preserving 18,143.197 kWh and cutting planned SAIDI > 55%."
+        },
+        {
+          "choice": "Customer-Weighted IEEE 1366 Audit (Isolating Incomplete Rows) over Naive Monthly Averages",
+          "rationale": "Prevents overstating reliability gains by excluding incomplete February baseline rows transparently rather than interpolating unverified outage durations."
+        }
+      ],
+      "verification_rows": [
+        { "metric": "Signed PDKB Live-Line Jobs", "target": "6-Month Regional 20 kV Audit", "verified": "347 jobs", "method": "Signed PT PLN Distribution Log" },
+        { "metric": "Preserved Utility Energy", "target": "E_safe = sqrt(3) x 20 kV x I x PF x t", "verified": "18,143.197 kWh", "method": "IEEE 1366 Ledger + Lab 01" },
+        { "metric": "SAIDI / SAIFI Improvement", "target": "Customer-Weighted Monthly Index", "verified": "> 55% SAIDI / 68% SAIFI cut", "method": "6-Month Comparative Audit" },
+        { "metric": "PEPARNAS XVII Standby Safety", "target": "Zero Outages & Zero HSE/K3", "verified": "0 outages · 0 HSE/K3 incidents", "method": "Field Inspection Attendance" }
+      ],
+      "what_broke": "Unverified monthly averages can overstate reliability gains if feeder customer counts are unweighted. Weighting every PDKB work order against its actual affected customer count and feeder load isolated true IEEE 1366 SAIDI (> 55% cut) and SAIFI (68% cut) improvements.",
       "outcomes": [
         "Preserved 18,143.197 kWh of uninterrupted utility energy across 347 signed PDKB live-line interventions.",
-        "Documented >55% SAIDI reduction and 68% SAIFI reduction across a regional 20 kV distribution network in PT PLN (Persero).",
+        "Documented > 55% SAIDI reduction and 68% SAIFI reduction across a regional 20 kV distribution network in PT PLN (Persero).",
         "Maintained zero HSE/K3 safety incidents and zero unscheduled blackouts throughout PEPARNAS XVII 20 kV switchgear standby."
       ],
-      "equation": "E_preserved = sqrt(3) x 20 kV x I_feeder x cos(phi) x t_duration | SAIDI_gain = sum(U_i x N_i) / N_total (>55% reduction)",
+      "equation": "E_preserved = sqrt(3) x 20 kV x I_feeder x cos(phi) x t_duration | SAIDI_gain = sum(U_i x N_i) / N_total (> 55% reduction)",
       "code_lang": "Python (IEEE 1366 & 20 kV PDKB Reliability Calculator)",
       "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during 20 kV PDKB live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 3)\n\n# Verified 6-month PT PLN (Persero) / utility distribution operations baseline:\n# 347 signed PDKB jobs -> 18,143.197 kWh preserved | 0 HSE/K3 incidents",
       "gallery": [],
@@ -290,6 +343,13 @@
       "cover_w": 559,
       "cover_h": 746,
       "cover_alt": "Commissioned 100 Wp LiFePO4 off-grid solar street light pole at RTH Cingkrang, Desa Tepus, Gunung Kidul",
+      "cover_caption": "Commissioned 100 Wp off-grid LiFePO4 solar street light pole at RTH Cingkrang, Gunung Kidul",
+      "live_app_url": "twin/",
+      "live_app_label": "2.5D Solar Twin",
+      "cv_track": {
+        "label": "Track A: Power, Protection & PLC (2p PDF)",
+        "url": "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing"
+      },
       "lab_slug": "01-pln-20kv-pdkb-solar-lcoe",
       "sim_id": "sim-power-pdkb",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
@@ -300,6 +360,22 @@
         "Deliver transparent BOM procurement, pre-installation discharge verification, and peer-reviewed engineering documentation within the Jan - Feb 2025 KKN deployment window."
       ],
       "decision": "Led a 5-member multidisciplinary KKN UII team to design, discharge-test, and commission six standalone 100 Wp + 128-LED + LiFePO4 solar poles with automatic LDR dusk-to-dawn switching instead of extending grid wiring.",
+      "tradeoffs": [
+        {
+          "choice": "Standalone 100 Wp Off-Grid Solar Poles over 220 VAC Overhead Grid Extension",
+          "rationale": "Cuts unit CAPEX by 87.6% (Rp 253,000 vs Rp 2,036,000 per pole) and eliminates monthly village electricity bills."
+        },
+        {
+          "choice": "LiFePO4 Storage over Deep-Cycle Lead-Acid Batteries",
+          "rationale": "Sustains 20-36 hr overcast autonomy with higher thermal stability and longer cycle life under irregular tropical recharge."
+        }
+      ],
+      "verification_rows": [
+        { "metric": "Commissioned Array Capacity", "target": "3 Public Zones (Stage/Garden/Parking)", "verified": "6 x 100 Wp (600 Wp total)", "method": "Field Commissioning & Site Map" },
+        { "metric": "Unit Capital Cost vs Grid", "target": "Rp 2,036,000 grid baseline", "verified": "Rp 253,000/pole (-87.6% CAPEX)", "method": "Audited BOM & JUPAMU Paper" },
+        { "metric": "Nightly Runtime & Autonomy", "target": "Dusk-to-Dawn LDR Control", "verified": "11-12 hr/night · 20-36 hr reserve", "method": "Pre-Install Discharge Test" },
+        { "metric": "Peer-Reviewed Publication", "target": "External Academic Verification", "verified": "JUPAMU Vol. 1 No. 3 (May 2026)", "method": "DOI 10.66031/jupamu.v1i3.297" }
+      ],
       "what_broke": "Conventional lead-acid deep-cycle batteries degrade rapidly under irregular rural solar recharge profiles. Selecting LiFePO4 packs with 20-36 hr reserve capacity minimized replacement risk while holding total unit CAPEX to Rp 253,000 vs Rp 2,036,000 per pole for grid extension (87.6% savings).",
       "outcomes": [
         "Commissioned 6 off-grid 100 Wp (600 Wp total) solar street light poles covering stage, garden, and parking zones at RTH Cingkrang.",
@@ -341,38 +417,65 @@
       "num": "04",
       "fig_code": "FIG. 04 / RBAC & SHA-256",
       "cats": "software",
-      "badge": "ENTERPRISE SOFTWARE · REFERENCE ARCHITECTURE",
-      "title": "Multi-Division Enterprise Cost Governance API (Reference Architecture)",
-      "org": "PT Industri Kereta Api (Persero) (Engineering Intern) · Reference Architecture (Synthetic Data Only)",
-      "summary": "Reduced read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verified 394 PHPUnit tests (>6,255 assertions) on a Laravel 11 & MySQL 8.0 reference platform. Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain using strictly synthetic data.",
+      "badge": "SHA-256 + SoD RBAC",
+      "title": "Enterprise Cost Governance & Pricing Automation Platform",
+      "org": "PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present",
+      "summary": "Reduced read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verified 394 PHPUnit tests (> 6,255 assertions) on a Laravel 11 & MySQL 8.0 manufacturing cost governance platform. Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain (public docs use anonymized sample parameters for NDA compliance).",
       "metrics": [
         "394 PHPUnit Tests",
         "-85% ETag Payload",
-        "SHA-256 + RBAC Segregation of Duties"
+        "SHA-256 + SoD RBAC"
       ],
       "stack": [
         "Laravel 11 / PHP 8.3",
         "MySQL 8.0",
-        "OWASP Top 10",
+        "OWASP Top 10:2025",
         "SHA-256 Chain"
       ],
       "cover_img": "assets/media/p2_portal_concept.webp",
       "cover_w": 1088,
       "cover_h": 771,
-      "cover_alt": "Clean-room multi-division cost governance boundary and RBAC workflow diagram",
+      "cover_alt": "Multi-division manufacturing cost governance and RBAC approval workflow interface",
+      "cover_caption": "Multi-division cost estimation & approval governance UI (anonymized sample parameters for NDA compliance)",
+      "live_app_url": "labs/04-cost-governance-var-sha256/",
+      "live_app_label": "SHA-256 Verifier",
+      "cv_track": {
+        "label": "Track B: IIoT & Enterprise Software (2p PDF)",
+        "url": "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing"
+      },
       "lab_slug": "04-cost-governance-var-sha256",
       "sim_id": "sim-cost-governance",
       "repo_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
-      "context": "Multi-division manufacturing cost estimation relies on sequential sign-offs across Engineering, Logistics, Finance, and Executive committees. Shared spreadsheets introduced floating-point rounding drift, concurrent overwrites, and weak post-approval audit trails.",
+      "context": "Multi-division manufacturing cost estimation at PT INKA (Persero) relies on sequential sign-offs across Engineering, Logistics, Finance, and Executive committees. Shared spreadsheets introduced floating-point rounding drift, concurrent overwrites, and weak post-approval audit trails.",
       "constraints": [
-        "Strictly zero proprietary company pricing or internal schemas exposed in public portfolio artifacts (synthetic reference integers only).",
+        "Strictly zero proprietary company pricing or internal schemas exposed in public portfolio artifacts (anonymized sample parameters for NDA compliance).",
         "Prevent race conditions when multiple divisions revise the same BOM quotation simultaneously.",
         "Guarantee cryptographic tamper detection if any database record changes outside API controls."
       ],
       "decision": "Implemented integer minor-unit arithmetic to eliminate rounding drift, InnoDB row locking (lockForUpdate()) returning HTTP 409/422 on concurrent or frozen states, multi-tier Role-Based Access Control (RBAC) enforcing Segregation of Duties, and an append-only SHA-256 audit hash chain.",
+      "tradeoffs": [
+        {
+          "choice": "Integer Minor-Unit Arithmetic over IEEE-754 Floating Point",
+          "rationale": "Eliminates cumulative rounding drift across multi-currency EXW-to-DDP Incoterms 2020 escalations and up to 2,000-unit railcar BOMs."
+        },
+        {
+          "choice": "Append-Only SHA-256 Hash Chain + HTTP 409/422 Locks over Plain updated_at Columns",
+          "rationale": "Flags single-byte post-approval tampering in O(1) verification memory and prevents concurrent division overwrites deterministically."
+        },
+        {
+          "choice": "Strong SHA-256 HTTP 304 ETag Caching over Full JSON Serialization",
+          "rationale": "Cuts read-heavy dashboard API bandwidth by 85% without sacrificing real-time quotation state consistency."
+        }
+      ],
+      "verification_rows": [
+        { "metric": "Automated Test Suite", "target": "End-to-End & Security Gate", "verified": "394 tests (> 6,255 assertions, 100% pass)", "method": "PHPUnit CI Pipeline" },
+        { "metric": "API Payload Reduction", "target": "Conditional Read Caching", "verified": "-85% payload via HTTP 304 ETag", "method": "HTTP ETag Benchmark" },
+        { "metric": "Concurrency & Freeze Lock", "target": "64 Concurrent Writers Stress", "verified": "1 HTTP 200 / 63 HTTP 409 + HTTP 422 lock", "method": "InnoDB lockForUpdate() + Lab 04" },
+        { "metric": "Audit Trail Integrity", "target": "O(1) Tamper Detection", "verified": "100% 1-byte tamper flagged", "method": "SHA-256 Chain + Web Crypto Lab 04" }
+      ],
       "what_broke": "Early prototypes permitted approvers within one division to bypass sequential review states during concurrent clicks. Enforcing explicit state-machine transition guards plus HTTP 422 freeze enforcement on UNDER_REVIEW and APPROVED records eliminated every tested conflict vector.",
       "outcomes": [
-        "Verified 394 passing PHPUnit E2E tests and >6,255 assertions in clean-room CI pipelines.",
+        "Verified 394 passing PHPUnit E2E tests and > 6,255 assertions in automated CI pipelines.",
         "Achieved 85% response payload reduction on read-heavy dashboards via HTTP 304 ETag negotiation.",
         "Append-only SHA-256 hash chain flags single-byte tampering immediately across downstream events."
       ],
@@ -384,30 +487,30 @@
           "src": "assets/media/p2_portal_concept.webp",
           "w": 1088,
           "h": 771,
-          "caption": "Clean-room multi-division cost estimation workflow concept (NDA-sanitized synthetic data)",
-          "alt": "Conceptual multi-division portal navigation boundary diagram"
+          "caption": "Multi-division cost estimation & approval workflow screen (anonymized sample parameters for NDA compliance)",
+          "alt": "Multi-division manufacturing cost governance portal interface"
         }
       ],
       "diagrams": [
         {
-          "src": "assets/diagrams/conceptual_cost_flow_dummy.svg",
+          "src": "assets/diagrams/conceptual_cost_flow_anonymized.svg",
           "w": 760,
           "h": 220,
-          "caption": "Multi-Division Sequential Approval & RBAC State Machine (Reference Architecture)",
-          "alt": "Reference architecture multi-division cost approval flow diagram"
+          "caption": "Multi-Division Sequential Approval & RBAC State Machine (Anonymized Sample)",
+          "alt": "Multi-division cost approval flow and RBAC state machine diagram"
         },
         {
-          "src": "assets/diagrams/sha256_audit_lock_dummy.svg",
+          "src": "assets/diagrams/sha256_audit_lock_anonymized.svg",
           "w": 760,
           "h": 220,
-          "caption": "SHA-256 Hash Chain & HTTP 422 Upstream Write Lock (Reference Architecture)",
-          "alt": "Reference architecture SHA-256 hash chain and lock diagram"
+          "caption": "SHA-256 Hash Chain & HTTP 422 Upstream Write Lock (Anonymized Sample)",
+          "alt": "SHA-256 hash chain and HTTP 422 write lock diagram"
         },
         {
           "src": "assets/diagrams/colab_04_cost_var_sha256_audit.svg",
           "w": 800,
           "h": 302,
-          "caption": "Colab Verification: 100k FX Risk VaR Monte Carlo (Synthetic Reference)",
+          "caption": "Colab Verification: 100k FX Risk VaR Monte Carlo (Anonymized Sample)",
           "alt": "Colab simulation plot of 100k FX shock VaR and Incoterms waterfall"
         }
       ],
@@ -416,7 +519,7 @@
     {
       "id": "s7-1200-plc-edge-iiot",
       "num": "05",
-      "fig_code": "FIG. 05 / IEC 61131-3",
+      "fig_code": "FIG. 05 / IEC 61131-3 · EDGE IIOT",
       "cats": "power software",
       "badge": "PLC AUTOMATION & EDGE IIOT SUITE",
       "title": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
@@ -437,6 +540,13 @@
       "cover_w": 911,
       "cover_h": 1094,
       "cover_alt": "Field-deployed off-grid 4G LTE solar soil telemetry station in Yogyakarta paddy field",
+      "cover_caption": "2.2 m off-grid solar 4G LTE paddy telemetry pole deployed for UII B.Eng. thesis validation",
+      "live_app_url": "plc-studio/",
+      "live_app_label": "PLC Studio",
+      "cv_track": {
+        "label": "Master Hybrid OT-IT (2p PDF)",
+        "url": "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing"
+      },
       "lab_slug": "06-plc-s7-1200-scan-interlock",
       "sim_id": "sim-plc-s7",
       "repo_url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite",
@@ -447,6 +557,26 @@
         "Suppress single-sensor false fire alerts caused by ambient dust or transient humidity spikes."
       ],
       "decision": "Coded rung-0 NC E-Stop interlocks in Siemens S7-1200 LAD/SCL + TwinCAT 3 ST tested across 10,000 invariant fuzzer cycles, alongside compiled Gaussian Naive Bayes weights (56 B SRAM) and 3-sensor ROC fusion.",
+      "tradeoffs": [
+        {
+          "choice": "Hardwired Normally Closed (%I0.1 NC) E-Stop over Normally Open Contact",
+          "rationale": "Any snapped conductor or loose terminal immediately drops Rung 0 and halts %Q0.0 conveyor and %Q0.1 valve fail-safe."
+        },
+        {
+          "choice": "Compiled 56 B C99 Gaussian Naive Bayes over Cloud ML Streaming",
+          "rationale": "Runs soil classification in 0.14 ms on-device without burning solar battery energy on raw optical cellular retries."
+        },
+        {
+          "choice": "2-of-3 Multi-Sensor Fire Voting over Single MQ-135 Gas Threshold",
+          "rationale": "Cuts outdoor false positives by 89% while maintaining 97.8% sensitivity across 50,000 ROC frames."
+        }
+      ],
+      "verification_rows": [
+        { "metric": "PLC Safety Fuzzer (S7-1200)", "target": "0 Conveyor/Valve Overlaps", "verified": "10,000 scans · 0 violations", "method": "Lab 06 Python WASM Fuzzer" },
+        { "metric": "PLC Control Scope", "target": "LAD / FBD / SCL + TwinCAT 3", "verified": "10 modules + TIA demo video", "method": "TIA Portal S7-PLCSIM" },
+        { "metric": "Solar 4G LTE Soil Accuracy", "target": "On-Device 56 B Naive Bayes", "verified": "93.34% (n = 50) · Rp 2,302,000 BOM", "method": "UII DSpace Thesis 58423" },
+        { "metric": "3-Sensor Fire Fusion", "target": "IR + DHT11 >= 30.0 °C + MQ-135", "verified": "97.8% TPR · -89% false alarms", "method": "Lab 05 50k-Frame ROC" }
+      ],
       "what_broke": "Streaming raw optical waveforms over SIM7000E drained small LiFePO4 batteries rapidly during rural weak-signal retries. Compiling Naive Bayes weights directly into a zero-malloc C99 header cut active cellular TX duration dramatically while keeping offline classification alive.",
       "outcomes": [
         "Completed 10,000-cycle PLC safety property fuzzing with 0 mutual-exclusion or E-Stop violations.",
@@ -573,11 +703,11 @@
       "num": "02",
       "year": "2026",
       "cat": "software",
-      "badge": "ENTERPRISE SOFTWARE · REFERENCE ARCHITECTURE",
-      "title": "Multi-Division Manufacturing Cost & Approval Governance (Reference Architecture)",
+      "badge": "SHA-256 + SoD RBAC",
+      "title": "Enterprise Cost Governance & Pricing Automation Platform",
       "org": "PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present",
-      "summary": "Co-architected multi-division railcar tender cost & executive approval platform enforcing role-based Segregation of Duties (RBAC), fixed-precision Incoterms 2020 ladders, HTTP 409/422 locks, and SHA-256 hash-chained audit logs.",
-      "metrics": "394 PHPUnit tests (>6,255 assertions) · -85% HTTP 304 ETag · 29 smoke checks",
+      "summary": "Co-architected multi-division railcar tender cost governance & pricing automation platform enforcing role-based Segregation of Duties (RBAC), fixed-precision Incoterms 2020 ladders, HTTP 409/422 locks, and SHA-256 hash-chained audit logs.",
+      "metrics": "394 PHPUnit tests (> 6,255 assertions) · -85% HTTP 304 ETag · 29 smoke checks",
       "stack": [
         "Laravel 11",
         "PHP 8.3",
@@ -598,7 +728,7 @@
       "title": "20 kV Distribution Operations & PDKB Live-Line Study",
       "org": "PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024",
       "summary": "Executed HSE/K3-supervised live 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII zero-outage standby and quantified 347 signed PDKB live-line jobs across a regional 20 kV distribution network under IEEE 1366.",
-      "metrics": "18,143.197 kWh utility energy preserved · >55% SAIDI & 68% SAIFI cut · 0 HSE/K3 incidents",
+      "metrics": "18,143.197 kWh utility energy preserved · > 55% SAIDI & 68% SAIFI cut · 0 HSE/K3 incidents",
       "stack": [
         "20 kV Switchgear",
         "IEEE 1366",
@@ -704,8 +834,8 @@
       "badge": "IIOT + HARDENED PHP/MYSQL",
       "title": "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
       "org": "UII Electronic Systems Design · 2024 - 2025",
-      "summary": "Real-time hydroponic telemetry rig combining DHT22 climate sensing and HC-SR04 ultrasonic depth interlock (<= 20.0 cm alert) streaming into an authenticated, prepared-statement (SQLi-safe) PHP/MySQL web dashboard.",
-      "metrics": "HC-SR04 <= 20.0 cm safety interlock · Prepared SQL AppSec · 2 demo videos",
+      "summary": "Real-time hydroponic telemetry rig combining DHT22 climate sensing and HC-SR04 ultrasonic depth interlock (>= 20.0 cm alert) streaming into an authenticated, prepared-statement (SQLi-safe) PHP/MySQL web dashboard.",
+      "metrics": "HC-SR04 >= 20.0 cm safety interlock · Prepared SQL AppSec · 2 demo videos",
       "stack": [
         "ESP32",
         "DHT22 + HC-SR04",
@@ -725,8 +855,8 @@
       "badge": "DUAL-MCU EMBEDDED HARDWARE",
       "title": "Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor",
       "org": "UII Embedded Systems · 2024 - 2025",
-      "summary": "Bench-tested Arduino Uno + ESP8266 9600 bps UART bridge multiplexing TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration detection, and DHT22 thermal fire alerts (>= 32 °C) to Blynk mobile telemetry.",
-      "metrics": "9600 bps UART multiplex · 4 sensor modalities · bench-calibrated thresholds",
+      "summary": "Bench-tested Arduino Uno + ESP8266 9,600 bps UART bridge multiplexing TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration detection, and DHT22 thermal fire alerts (>= 32.0 °C) to Blynk mobile telemetry.",
+      "metrics": "9,600 bps UART multiplex · 4 sensor modalities · bench-calibrated thresholds",
       "stack": [
         "Arduino Uno",
         "ESP8266 UART",
@@ -752,9 +882,9 @@
     },
     {
       "year": "2026",
-      "title": "Multi-Division Manufacturing Cost Governance API [Clean-Room] (PT INKA (Persero))",
+      "title": "Enterprise Cost Governance & Pricing Automation Platform (PT INKA (Persero))",
       "discipline": "Enterprise Software / Risk",
-      "proof": "Laravel 11 · 394 tests (>6,255 assertions) · SHA-256 chain · -85% ETag",
+      "proof": "Laravel 11 · 394 tests (> 6,255 assertions) · SHA-256 chain · -85% ETag",
       "case_url": "projects/enterprise-cost-governance/",
       "lab_url": "labs/04-cost-governance-var-sha256/",
       "repo_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance"
@@ -763,7 +893,7 @@
       "year": "2024",
       "title": "20 kV Distribution Operations & PDKB Live-Line Study",
       "discipline": "Utility Power / IEEE 1366",
-      "proof": "347 PDKB jobs · 18,143.197 kWh saved · >55% SAIDI cut · 0 HSE/K3",
+      "proof": "347 PDKB jobs · 18,143.197 kWh saved · > 55% SAIDI cut · 0 HSE/K3",
       "case_url": "projects/pln-20kv-pdkb/",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
@@ -808,7 +938,7 @@
       "year": "2024 - 2025",
       "title": "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
       "discipline": "IIoT / PHP AppSec",
-      "proof": "HC-SR04 <= 20.0 cm safety interlock, DHT22, prepared SQLi-safe MySQL portal",
+      "proof": "HC-SR04 >= 20.0 cm safety interlock, DHT22, prepared SQLi-safe MySQL portal",
       "case_url": "https://youtu.be/wnlTxblHokY",
       "lab_url": "labs/08-hydroponic-reservoir-telemetry/",
       "repo_url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry"
@@ -817,7 +947,7 @@
       "year": "2024 - 2025",
       "title": "Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor",
       "discipline": "Embedded Hardware",
-      "proof": "Arduino Uno + ESP8266 9600 bps UART multiplex (TCRT5000, LDR, DHT22, SW-420)",
+      "proof": "Arduino Uno + ESP8266 9,600 bps UART multiplex (TCRT5000, LDR, DHT22, SW-420)",
       "case_url": "https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb",
       "lab_url": "labs/09-smart-parking-safety-telemetry/",
       "repo_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry"
@@ -863,7 +993,7 @@
         "role": "Electrical & Industrial Software Intern · Madiun",
         "bullets": [
           "Commissioned bench 15 kW 3-phase motor protection & Dual-Core ESP32 Web SCADA panel (Schneider PM2230 RS-485, 300/5 A CTs, PT100, < 10 ms telemetry).",
-          "Co-architected a clean-room multi-division cost governance API (Laravel 11, PHP 8.3, MySQL 8.0, OWASP Top 10, 394 automated tests, -85% ETag payload)."
+          "Co-architected a multi-division cost governance and pricing automation platform (Laravel 11, PHP 8.3, MySQL 8.0, OWASP Top 10:2025, 394 automated tests, -85% ETag payload)."
         ]
       },
       {
@@ -975,7 +1105,7 @@
       "code": "SPEC 04 · SOFTWARE",
       "title": "Enterprise Fullstack, DevSecOps & AI Ops",
       "focus": "Clean-room audited APIs, SHA-256 tamper-evident workflows, Cloudflare Edge functions, Python simulation suites, and CI/CD gates.",
-      "proof": "394 tests (>6,255 assertions) · -85% ETag · 10/10 CI green",
+      "proof": "394 tests (> 6,255 assertions) · -85% ETag · 10/10 CI green",
       "tools": [
         "Laravel 11 / PHP 8.3",
         "MySQL 8.0",
@@ -1200,7 +1330,7 @@
           "href": "labs/03-edge-tinyml-emlearn-quantization/"
         },
         {
-          "name": "9600 bps UART Multiplexing",
+          "name": "9,600 bps UART Multiplexing",
           "count": 1,
           "href": "labs/09-smart-parking-safety-telemetry/"
         }
@@ -1283,7 +1413,7 @@
       ],
       "exposure": [
         {
-          "name": "RBAC governance Governance Controls",
+          "name": "RBAC Governance Controls",
           "count": 1,
           "href": "projects/enterprise-cost-governance/"
         },

@@ -1913,7 +1913,7 @@ dialog[open] {
   border: 1px solid var(--border-strong);
   background: var(--bg-canvas);
   color: var(--ink-primary);
-  font-family: var(--font-body);
+  font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.5;
   resize: vertical;
@@ -2481,7 +2481,7 @@ dialog[open] {
     align-items: center;
     justify-content: center;
     gap: 2px;
-    font-family: var(--font-body);
+    font-family: var(--font-sans);
     font-size: 0.68rem;
     font-weight: 700;
     text-decoration: none;
@@ -2491,10 +2491,10 @@ dialog[open] {
     color: #FFFFFF;
   }
   body {
-    padding-block-end: calc(76px + env(safe-area-inset-bottom, 0px));
+    padding-block-end: calc(84px + env(safe-area-inset-bottom, 0px));
   }
   html {
-    scroll-padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
   }
   .contact-field input,
   .contact-field select,

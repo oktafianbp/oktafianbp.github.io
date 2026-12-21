@@ -23,7 +23,7 @@
     },
     {
       "label": "SAIDI / SAIFI Cut",
-      "value": ">55% / 68%",
+      "value": "> 55% / 68%",
       "unit": "IEEE 1366"
     }
   ],
@@ -144,9 +144,8 @@
   },
   "raw_metrics": {
     "official_signed_pdkb_kwh": 18143.197,
-    "official_revenue_idr": 20566420.53,
     "pdkb_jobs_total": 347,
-    "customers_peak": 908834,
+    "network_scope": "Regional 20 kV Distribution Network",
     "feeder_current_range_a": "90 - 96 A",
     "esg_tco2e_avoided": 15.78,
     "pv_600wp_annual_yield_kwh": 1161.8,
@@ -244,8 +243,8 @@
       {
         "p": 100,
         "k1": "18,143.2 kWh",
-        "k2": ">55% SAIDI cut · 0 HSE/K3",
-        "note": "Verified PT PLN (Persero) 347 PDKB jobs (>55% SAIDI cut)."
+        "k2": "> 55% SAIDI cut · 0 HSE/K3",
+        "note": "Verified PT PLN (Persero) 347 PDKB jobs (> 55% SAIDI cut)."
       }
     ]
   },

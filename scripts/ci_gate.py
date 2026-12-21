@@ -286,48 +286,58 @@ def main() -> int:
         if re.search(r"={5,}", html):
             errors.append(f"[{rel_page}] Decorative '=====' separator found.")
 
-        # REV 19.0 HRD-First Public Leakage Gate across all 21 MPA HTML pages
+        # v20.0 Case-Insensitive Lapis 0 Public Leakage Gate across all MPA HTML pages
         PUBLIC_LEAK_TOKENS = (
-            "VITORA",
-            "OKTAFIAN OS",
-            "OKTAFIAN INDUSTRIAL OS",
-            "REV 18",
-            "REV 19",
+            "vitora",
+            "oktafian os",
+            "oktafian industrial os",
+            "industrial os",
+            "rev 18",
+            "rev 19",
             "obp-contact-inquiries",
-            "Ask 45-Chunk",
-            "0% HALLUCINATION",
-            "VIBE CODE",
-            "VIBE-CODING",
-            "COBE 5 KB",
+            "ask 45-chunk",
+            "0% hallucination",
+            "vibe code",
+            "vibe-cod",
+            "cobe 5 kb",
             "cover-letter-studio",
-            "Apply Studio",
+            "apply studio",
             'id="personalize-popover"',
             'id="deck-dialog"',
             'id="cad-grid-overlay"',
             'id="scada-trace-drawer"',
             'id="tools-popover"',
             "total {kb}",
-            "EXUVIA",
-            "FOLVRA",
-            "SALTMERE",
-            "PROD_PM2230_V19",
-            "GINKA",
-            "Rp 500 Billion",
-            "Rp 20.57M",
+            "exuvia",
+            "folvra",
+            "saltmere",
+            "prod_pm2230_v19",
+            "ginka",
+            "rp 500 billion",
+            "rp 20.57m",
             "20,566,420",
             "20.566.420",
+            "20566420.53",
             "908,834",
             "908.834",
             "22 personas",
+            "22-persona",
+            "22 user roles",
+            "22 peran pengguna",
+            "#0a2420",
+            "dummy",
+            "antislop",
+            "grade-a",
             "bit.ly/oktafianbp-portfolio",
             "bit.ly/oktafianbp-portofolio",
             "freckle-cemetery",
-            "1-Min HR",
+            "1-min hr",
             "studio.minutes.my.id",
-            "RFC 5545",
+            "rfc 5545",
         )
+        low_html = html.lower()
         for leak in PUBLIC_LEAK_TOKENS:
-            if leak in html:
+            if leak in low_html:
                 errors.append(f"[{rel_page}] Public internal/debug leak detected: {leak!r}")
 
         tables = re.findall(r"<table\b", prose_only, re.I)
@@ -344,8 +354,8 @@ def main() -> int:
 
     f404 = ROOT / "404.html"
     if f404.is_file():
-        h404 = f404.read_text(encoding="utf-8")
-        for leak in ("cover-letter-studio", "Apply Studio", "REV 18", "REV 19", "OKTAFIAN OS", "VITORA"):
+        h404 = f404.read_text(encoding="utf-8").lower()
+        for leak in ("cover-letter-studio", "apply studio", "rev 18", "rev 19", "oktafian os", "industrial os", "vitora", "dummy", "#0a2420"):
             if leak in h404:
                 errors.append(f"[404.html] Public internal/debug leak detected: {leak!r}")
 
@@ -420,8 +430,9 @@ def main() -> int:
         for pat in BANNED_REGEXES:
             if re.search(pat, jtxt):
                 errors.append(f"[{jf.relative_to(ROOT)}] PII leaked.")
-        for leak in ("cover-letter-studio", "Apply Studio", "studio.minutes.my.id", "bit.ly/oktafianbp-portfolio", "bit.ly/oktafianbp-portofolio", "freckle-cemetery", "PROD_PM2230_V19", "GINKA", "Rp 500 Billion", "Rp 20.57M", "908,834", "22 personas", "1-Min HR"):
-            if leak in jtxt:
+        low_jtxt = jtxt.lower()
+        for leak in ("cover-letter-studio", "apply studio", "studio.minutes.my.id", "bit.ly/oktafianbp-portfolio", "bit.ly/oktafianbp-portofolio", "freckle-cemetery", "prod_pm2230_v19", "ginka", "rp 500 billion", "rp 20.57m", "20566420.53", "908,834", "908834", "22 personas", "22-persona", "1-min hr", "dummy", "saltmere", "folvra", "industrial os", "vibe-cod", "#0a2420"):
+            if leak in low_jtxt:
                 errors.append(f"[{jf.relative_to(ROOT)}] Lapis 0 public leak: {leak!r}")
 
     # Verify JSON Resume v1.0.0 schema basics

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>2.5D Isometric Vector Digital Twins | Oktafian Bayu Prakosa, S.T.</title>
   <meta name="description" content="Multi-scene vector twins for PT PLN 20 kV PDKB, JUPAMU 600 Wp Solar PV, and UII Thesis Gaussian Naive Bayes classifier.">
@@ -148,7 +148,7 @@
       <img src="../assets/favicon.svg" width="28" height="28" fetchpriority="high" alt="Oktafian Portfolio Mark">
       <div>
         <h1 data-i18n="twin.h1">2.5D Isometric Engineering Digital Twin</h1>
-        <p class="app-hero-sub" data-i18n="twin.sub">Crisp Vector Multi-Scene Sandbox (&lt; 45 KB, Zero WebGL Bloat) · PT PLN 20 kV PDKB · JUPAMU 600 Wp Solar · UII TinyML Node</p>
+        <p class="app-hero-sub" data-i18n="twin.sub">Synchronized 2.5D Vector + Live 3D WebGL Digital Twin · PT PLN 20 kV PDKB · JUPAMU 600 Wp Solar · UII TinyML Node</p>
       </div>
     </div>
     <div class="app-hero-tools">
@@ -166,9 +166,9 @@
   <section class="app-canvas" style="margin-bottom:16px;" aria-label="Scene Switcher and Isometric Viewport">
     <div class="chaos-toolbar" style="margin-top:0;margin-bottom:12px;">
       <div class="twin-tablist" role="tablist" aria-label="Select digital twin scene">
-        <button type="button" role="tab" class="app-btn-dark is-active" data-twin-scene="pdkb" aria-selected="true" data-i18n="twin.scene_a">Scene A: PT PLN 20 kV PDKB Corridor</button>
-        <button type="button" role="tab" class="app-btn-dark" data-twin-scene="solar" aria-selected="false" data-i18n="twin.scene_b">Scene B: JUPAMU 600 Wp Solar PV Streetlight</button>
-        <button type="button" role="tab" class="app-btn-dark" data-twin-scene="paddy" aria-selected="false" data-i18n="twin.scene_c">Scene C: UII 4G LTE TinyML Paddy Pole</button>
+        <button type="button" role="tab" id="twin-tab-pdkb" aria-controls="twin-scene-pdkb" class="app-btn-dark is-active" data-twin-scene="pdkb" aria-selected="true" data-i18n="twin.scene_a">Scene A: PT PLN 20 kV PDKB Corridor</button>
+        <button type="button" role="tab" id="twin-tab-solar" aria-controls="twin-scene-solar" class="app-btn-dark" data-twin-scene="solar" aria-selected="false" data-i18n="twin.scene_b">Scene B: JUPAMU 600 Wp Solar PV Streetlight</button>
+        <button type="button" role="tab" id="twin-tab-paddy" aria-controls="twin-scene-paddy" class="app-btn-dark" data-twin-scene="paddy" aria-selected="false" data-i18n="twin.scene_c">Scene C: UII 4G LTE TinyML Paddy Pole</button>
       </div>
       <label class="mono" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;color:#F3F5F7;">
         <span>3D Tilt: <strong id="twin-3d-tilt-lbl">12 deg</strong></span>
@@ -207,7 +207,7 @@
     </div>
   </section>
 
-  <div id="twin-scene-pdkb" data-twin-panel>
+  <div id="twin-scene-pdkb" role="tabpanel" aria-labelledby="twin-tab-pdkb" data-twin-panel>
       <div class="twin-3d-viewport">
       <div class="scada-sld-stage" style="margin-bottom:12px;">
         <svg viewBox="0 0 720 230" role="img" aria-label="2.5D Isometric 20 kV PDKB Live-Line Corridor Twin">
@@ -224,7 +224,7 @@
           <!-- Safe Clearance Envelope -->
           <ellipse cx="350" cy="72" rx="85" ry="26" fill="rgba(20, 51, 45, 0.55)" stroke="#5EEAD4" stroke-dasharray="5 4"/>
           <text x="350" y="76" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="11" font-weight="700">PDKB LIVE ZONE (0 OUTAGE)</text>
-          <text id="twin-pdkb-svg-txt" x="360" y="198" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="12">20 kV · 90.96 A · PF 0.85 · E_safe = 2.68 MWh/hr</text>
+          <text id="twin-pdkb-svg-txt" x="360" y="198" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="12">20 kV · 90.96 A · PF 0.85 · E_safe = 18,159.4 kWh</text>
         </svg>
       </div>
       </div>
@@ -232,18 +232,18 @@
         <div class="kv-box"><label for="tw-pdkb-i" class="kv-key">Feeder Load Current (A): <span id="tw-pdkb-i-lbl">90.96</span></label><input id="tw-pdkb-i" type="range" min="20" max="220" step="0.5" value="90.96" style="width:100%;"></div>
         <div class="kv-box"><label for="tw-pdkb-pf" class="kv-key">Power Factor cos(phi): <span id="tw-pdkb-pf-lbl">0.85</span></label><input id="tw-pdkb-pf" type="range" min="0.70" max="0.99" step="0.01" value="0.85" style="width:100%;"></div>
         <div class="kv-box"><label for="tw-pdkb-hr" class="kv-key">Live-Line Duration (hr): <span id="tw-pdkb-hr-lbl">6.78</span></label><input id="tw-pdkb-hr" type="range" min="0.5" max="12" step="0.1" value="6.78" style="width:100%;"></div>
-        <div class="kv-box"><div class="kv-key">Simulated Energy Preserved</div><div class="kv-val mono" id="tw-pdkb-kwh" style="color:#5EEAD4;">18,143.2 kWh</div></div>
+        <div class="kv-box"><div class="kv-key">Simulated Energy Preserved</div><div class="kv-val mono" id="tw-pdkb-kwh" style="color:#5EEAD4;">18,159.4 kWh</div></div>
       </div>
       <div class="kv-box">
         <div class="kv-key" style="margin-bottom:6px;">IEEE 1366 Benchmark: Verified PT PLN (Persero) (347 Jobs, Regional 20 kV Network)</div>
         <div class="mono" style="font-size:0.8rem;line-height:1.55;">
           <div>Planned Blackout Impact: 100% Feeder Duration -&gt; High SAIDI Penalty</div>
-          <div>PDKB Energized Execution: &gt;55% SAIDI Reduction · 68% SAIFI Cut · 18,143.197 kWh Preserved</div>
+          <div>PDKB Energized Execution: &gt; 55% SAIDI Reduction · 68% SAIFI Cut · 18,143.197 kWh Preserved</div>
         </div>
       </div>
     </div>
 
-    <div id="twin-scene-solar" data-twin-panel hidden>
+    <div id="twin-scene-solar" role="tabpanel" aria-labelledby="twin-tab-solar" data-twin-panel hidden>
       <div class="twin-3d-viewport">
       <div class="scada-sld-stage" style="margin-bottom:12px;">
         <svg viewBox="0 0 720 230" role="img" aria-label="2.5D Isometric JUPAMU 600 Wp Solar PV Streetlight">
@@ -255,14 +255,14 @@
           <text x="250" y="148" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="10">LiFePO4</text>
           <path d="M250 75h90" stroke="#CBD5E1" stroke-width="4"/>
           <ellipse id="twin-led-glow" cx="355" cy="90" rx="48" ry="18" fill="rgba(253, 230, 138, 0.28)" stroke="#FDE68A"/>
-          <text id="twin-solar-svg-txt" x="455" y="196" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="12">12:00 WIB · PV Charging 600 Wp Array · LDR Streetlight OFF</text>
+          <text id="twin-solar-svg-txt" x="455" y="196" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="12">12:00 WIB · PV 534 W · LED OFF (LDR Day)</text>
         </svg>
       </div>
       </div>
       <div class="kv-grid" style="margin-bottom:10px;">
         <div class="kv-box"><label for="tw-solar-hr" class="kv-key">WIB Hour (00-23): <span id="tw-solar-hr-lbl">12</span>:00</label><input id="tw-solar-hr" type="range" min="0" max="23" step="1" value="12" style="width:100%;"></div>
-        <div class="kv-box"><div class="kv-key">Array Power / LED Load</div><div class="kv-val mono" id="tw-solar-watts" style="color:#5EEAD4;">+510 W PV / 0 W LED</div></div>
-        <div class="kv-box"><div class="kv-key">LiFePO4 Reserve SoC</div><div class="kv-val mono" id="tw-solar-soc">86% (31 hr)</div></div>
+        <div class="kv-box"><div class="kv-key">Array Power / LED Load</div><div class="kv-val mono" id="tw-solar-watts" style="color:#5EEAD4;">+534 W PV / 0 W LED</div></div>
+        <div class="kv-box"><div class="kv-key">LiFePO4 Reserve SoC</div><div class="kv-val mono" id="tw-solar-soc">77% (28 hr)</div></div>
         <div class="kv-box"><div class="kv-key">Unit CAPEX vs Grid</div><div class="kv-val mono">Rp 253k (-87.6%)</div></div>
       </div>
       <div class="citation-bar">
@@ -273,7 +273,7 @@
       </div>
     </div>
 
-    <div id="twin-scene-paddy" data-twin-panel hidden>
+    <div id="twin-scene-paddy" role="tabpanel" aria-labelledby="twin-tab-paddy" data-twin-panel hidden>
       <div class="twin-3d-viewport">
       <div class="scada-sld-stage" style="margin-bottom:12px;">
         <svg viewBox="0 0 720 230" role="img" aria-label="2.5D Isometric UII Thesis Solar 4G LTE Paddy Node">
@@ -322,8 +322,8 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -476,7 +476,7 @@
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -539,7 +539,7 @@
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
@@ -608,7 +608,7 @@
   <script src="../scripts/v16_3d_experience.js?v=20.0.0" defer></script>
   
   
-<script src="../scripts/app_twin.js?v=13.0.0" defer></script>
+<script src="../scripts/app_twin.js?v=20.0.0" defer></script>
 
   
 </body>

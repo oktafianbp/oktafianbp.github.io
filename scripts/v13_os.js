@@ -393,7 +393,7 @@
             { l: "Brownout Guard", v: "NVS Latch OK" },
           ],
           nodes: ["EL817 5kV Opto", "Trip Coil OFF", "NVS Locked"],
-          flow: "Core 1 opens 50 A Fuji SC-N2 via 5 kV EL817 optocouplers and commits persistent NVS lockout.",
+          flow: "Core 1 opens Fuji SC-N2 40 A AC-3 (Ith 60 A) via 5 kV EL817 optocouplers and commits persistent NVS lockout.",
         },
       ],
     },

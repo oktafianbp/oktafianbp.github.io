@@ -9,7 +9,7 @@
     {
       "label": "Nominal Current",
       "value": "25.64 A",
-      "unit": "15 kW 400V"
+      "unit": "15 kW, 380 VAC"
     },
     {
       "label": "IEC Trip Threshold",

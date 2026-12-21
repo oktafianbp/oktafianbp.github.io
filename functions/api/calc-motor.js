@@ -59,16 +59,17 @@ export async function onRequestGet(context) {
   }
 
   const iNom = (kw * 1000) / (Math.sqrt(3) * v * pf * eff);
-  const iTrip = iNom * 1.15;
+  const iNomRounded = Number(iNom.toFixed(2));
+  const iTrip = Number((iNomRounded * 1.15).toFixed(2));
   const iInrush6 = iNom * 6.0;
   const iInrush7 = iNom * 7.0;
   const stdCts = [50, 75, 100, 150, 200, 250, 300, 400, 600, 800, 1000, 1500, 2000];
-  const ctPrimary = stdCts.find((c) => c >= Math.max(iInrush7 * 1.15, iNom * 1.5)) || Math.ceil((iInrush7 * 1.15) / 100) * 100;
+  const ctPrimary = stdCts.find((c) => c >= Math.max(iInrush7 * 1.4, iNom * 1.5)) || Math.ceil((iInrush7 * 1.4) / 100) * 100;
   const stdContactors = [12, 18, 25, 32, 40, 50, 65, 80, 95, 125, 150, 220, 300];
-  const contactorA = stdContactors.find((c) => c >= iNom * 1.35) || Math.ceil(iNom * 1.5);
+  const contactorA = stdContactors.find((c) => c >= iNom * 1.35) || Math.ceil(iNom * 1.35);
 
   const payload = {
-    version: "13.0.0",
+    version: "20.0.0",
     standard: "IEC 60947-4-1",
     inputs: {
       power_kw: Number(kw.toFixed(3)),
@@ -77,12 +78,13 @@ export async function onRequestGet(context) {
       efficiency: Number(eff.toFixed(3)),
     },
     computed: {
-      i_nominal_a: Number(iNom.toFixed(2)),
-      i_trip_115pct_a: Number(iTrip.toFixed(2)),
+      i_nominal_a: iNomRounded,
+      i_trip_115pct_a: iTrip,
       i_dol_inrush_6x_a: Number(iInrush6.toFixed(1)),
       i_dol_inrush_7x_a: Number(iInrush7.toFixed(1)),
       recommended_ct_ratio: `${ctPrimary}/5 A`,
       recommended_ac3_contactor_a: contactorA,
+      contactor_reference: "Fuji SC-N2 40 A AC-3 (Ith 60 A) at 380-440 VAC",
       dol_debounce_s: 7.0,
     },
     reference_case: {

@@ -222,11 +222,11 @@
   function mountSpecLenses() {
     var mediaFrames = document.querySelectorAll(".studio-3d-media");
     mediaFrames.forEach(function (frame) {
-      if (!frame.querySelector(".folvra-lens-overlay")) {
+      if (!frame.querySelector(".spec-lens-overlay")) {
         var ov = document.createElement("div");
-        ov.className = "folvra-lens-overlay";
+        ov.className = "spec-lens-overlay";
         ov.setAttribute("aria-hidden", "true");
-        ov.innerHTML = '<span class="folvra-lens-badge">' + (lang() === "id" ? "LENSA SPESIFIKASI" : "SPEC LENS") + "</span>";
+        ov.innerHTML = '<span class="spec-lens-badge">' + (lang() === "id" ? "LENSA SPESIFIKASI" : "SPEC LENS") + "</span>";
         frame.appendChild(ov);
       }
       lensCount += 1;
@@ -245,7 +245,7 @@
 
   function animateGaugeDials(tSec) {
     if (isEco() || isReduced()) return;
-    var dials = document.querySelectorAll("#saltmere-gauges .saltmere-needle");
+    var dials = document.querySelectorAll("#instrument-gauges .instrument-needle");
     for (var i = 0; i < dials.length; i += 1) {
       var base = Number(dials[i].getAttribute("data-base-deg") || "");
       if (!dials[i].hasAttribute("data-base-deg")) {

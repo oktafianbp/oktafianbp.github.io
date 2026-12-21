@@ -2,6 +2,17 @@
  * GET /api/edge-telemetry - Cached repository CI telemetry, Cloudflare edge colo metadata & Geo-Smart Framing.
  * Optional ?repo=<slug> allowlisted strictly against static data/repos_snapshot.json.
  */
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Cross-Origin-Resource-Policy": "cross-origin",
+};
+
+export async function onRequestOptions() {
+  return new Response(null, { status: 204, headers: CORS_HEADERS });
+}
+
 function problem(status, title, detail, instance) {
   return new Response(
     JSON.stringify({
@@ -13,10 +24,10 @@ function problem(status, title, detail, instance) {
     }),
     {
       status,
-      headers: {
+      headers: Object.assign({
         "Content-Type": "application/problem+json; charset=utf-8",
         "Cache-Control": "no-store",
-      },
+      }, CORS_HEADERS),
     }
   );
 }
@@ -71,7 +82,7 @@ export async function onRequestGet(context) {
     return new Response(
       JSON.stringify({
         origin: "cloudflare-pages",
-        version: "13.0.0",
+        version: "20.0.0",
         colo: cf.colo || "EDGE",
         tls: cf.tlsVersion || "TLSv1.3",
         http: cf.httpProtocol || "HTTP/2",
@@ -79,23 +90,23 @@ export async function onRequestGet(context) {
       }),
       {
         status: 200,
-        headers: {
+        headers: Object.assign({
           "Content-Type": "application/json; charset=utf-8",
           "Cache-Control": "public, max-age=900, stale-while-revalidate=3600",
-        },
+        }, CORS_HEADERS),
       }
     );
   }
 
   const body = {
     origin: "cloudflare-pages",
-    version: "13.0.0",
+    version: "20.0.0",
     colo: cf.colo || "EDGE",
     country: cf.country || "XX",
     tls: cf.tlsVersion || "TLSv1.3",
     http: cf.httpProtocol || "HTTP/2",
-    generated_at: snap.generated_at || "2026-12-07",
-    summary: snap.summary || { public_repos: repos.length, active_workflows: 11, workflows_passing: 11 },
+    generated_at: snap.generated_at || "2026-12-17",
+    summary: snap.summary || { public_repos: repos.length, active_workflows: 10, workflows_passing: 10 },
     labs_count: 9,
     wasm_labs_count: 2,
     apps_count: 5,
@@ -106,11 +117,9 @@ export async function onRequestGet(context) {
 
   return new Response(JSON.stringify(body), {
     status: 200,
-    headers: {
+    headers: Object.assign({
       "Content-Type": "application/json; charset=utf-8",
-      "Access-Control-Allow-Origin": "*",
-      "Cross-Origin-Resource-Policy": "cross-origin",
       "Cache-Control": "public, max-age=300, stale-while-revalidate=1800",
-    },
+    }, CORS_HEADERS),
   });
 }

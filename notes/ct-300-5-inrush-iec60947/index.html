@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce | Engineering Field Note</title>
   <meta name="description" content="Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.">
@@ -154,12 +154,12 @@
     
     <section style="margin-bottom:22px;">
       <h2 style="font-size:1.18rem;margin:0 0 8px;">1. The Real-World Failure Mode: Undersized CTs During DOL Startup</h2>
-      <p style="line-height:1.72;margin:0;">For a 15 kW 3-phase 380 VAC induction motor operating at 0.85 power factor and 0.90 efficiency, nominal full-load current is I_nom = 15000 / (sqrt(3) * 380 * 0.85 * 0.90) = 25.64 A. Many junior engineers instinctively select a 50/5 A or 100/5 A current transformer because it matches steady-state running current. On a Direct-On-Line (DOL) starter, however, locked-rotor inrush peaks between 6x and 8x I_nom (154 A to 205 A, modeled at 180 A nominal). A 50/5 A metering CT saturates hard into its knee point during the first 100 ms, clipping the waveform delivered to the Schneider PM2230 meter and distorting true RMS overcurrent telemetry.</p>
+      <p style="line-height:1.72;margin:0;">For a 15 kW 3-phase 380 VAC induction motor operating at combined cos(phi) * eta = 0.889, nominal full-load current is I_nom = 15000 / (sqrt(3) * 380 * 0.889) = 25.64 A. Many junior engineers instinctively select a 50/5 A or 100/5 A current transformer because it matches steady-state running current. On a Direct-On-Line (DOL) starter, however, locked-rotor inrush peaks between 6x and 7x I_nom (153.8 A to 179.5 A, modeled at 180 A nominal). A 50/5 A metering CT saturates hard into its knee point during the first 100 ms, clipping the waveform delivered to the Schneider PM2230 meter and distorting true RMS overcurrent telemetry.</p>
     </section>
     
     <section style="margin-bottom:22px;">
-      <h2 style="font-size:1.18rem;margin:0 0 8px;">2. Sizing the 300/5 A Class 0.5 CT and 50 A AC-3 Contactor Margin</h2>
-      <p style="line-height:1.72;margin:0;">Selecting a 300/5 A Class 0.5 current transformer provides a 60:1 ratio with linear headroom well above the 180 A DOL inrush transient while maintaining Class 0.5 metering precision at the 25.64 A running point. On the switching path, the Fuji Electric SC-N2 50 A AC-3 contactor delivers a +95% nominal thermal margin and satisfies IEC 60947-4-1 utilization category AC-3 breaking duty (minimum +35% recommended design margin, &gt;= 34.6 A). Every discrete command and feedback line crosses 5 kV EL817 optocouplers so inductive coil kickback cannot reset the logic controller.</p>
+      <h2 style="font-size:1.18rem;margin:0 0 8px;">2. Sizing the 300/5 A Class 0.5 CT and 40 A AC-3 Contactor Margin</h2>
+      <p style="line-height:1.72;margin:0;">Selecting a 300/5 A Class 0.5 current transformer (METSECT5MA030, 1.4x over 7x DOL 179.5 A) provides a 60:1 ratio with linear headroom well above the 180 A DOL inrush transient while maintaining Class 0.5 metering precision at the 25.64 A running point. On the switching path, the Fuji Electric SC-N2 40 A AC-3 contactor (Ith 60 A) at 380-440 VAC satisfies IEC 60947-4-1 utilization category AC-3 breaking duty (+35% margin above 15 kW, &gt;= 34.6 A). Every discrete command and feedback line crosses 5 kV EL817 optocouplers so inductive coil kickback cannot reset the logic controller.</p>
     </section>
     
     <section style="margin-bottom:22px;">
@@ -200,8 +200,8 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -354,7 +354,7 @@
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -417,7 +417,7 @@
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>

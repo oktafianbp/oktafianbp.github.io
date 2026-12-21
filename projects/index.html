@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>All 9 Engineering Projects &amp; Repositories | Oktafian Bayu Prakosa, S.T.</title>
   <meta name="description" content="Complete archive of 9 verified electrical, automation, and industrial software engineering projects spanning 20 kV power distribution, 15 kW motor SCADA, Siemens S7-1200 PLC, off-grid solar PV, embedded IIoT, and Laravel enterprise software.">
@@ -142,125 +142,200 @@
   </nav>
 
   <header class="case-hero">
-    <p class="eyebrow"><img src="../assets/favicon.svg" width="18" height="18" fetchpriority="high" alt="" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;">VERIFIED ENGINEERING ARCHIVE · 5 FLAGSHIP CASE STUDIES + 9 PUBLIC REPOSITORIES</p>
-    <h1>Complete Verified Engineering Projects Archive (9 Systems)</h1>
-    <p class="hero-lead case-hero-lead">Every project below links directly to its open-source GitHub repository, static zero-login simulation report, or detailed architectural case study spanning 20 kV utility power, 15 kW motor SCADA, Siemens S7-1200 PLC, solar microgrids, embedded IIoT, and audited enterprise software.</p>
-    <div class="item-actions" style="margin-top:12px;">
-      <a class="btn btn-primary btn-sm" href="../3d-showcase/">Inspect 3D CAD Gallery (6 Systems)</a>
-      <a class="btn btn-outline btn-sm" href="../labs/">9 Simulation Reports (+2 WASM)</a>
-      <a class="btn btn-outline btn-sm" href="../notes/">4 Engineering Field Notes</a>
+    <p class="eyebrow"><img src="../assets/favicon.svg" width="18" height="18" fetchpriority="high" alt="" aria-hidden="true" style="vertical-align:-3px;margin-right:6px;"><span data-i18n="proj.hub_eyebrow">VERIFIED ENGINEERING ARCHIVE · 5 FLAGSHIP CASE STUDIES + 9 PUBLIC REPOSITORIES</span></p>
+    <h1 data-i18n="proj.hub_h1">Complete Verified Engineering Projects Archive (9 Systems)</h1>
+    <p class="hero-lead case-hero-lead" data-i18n="proj.hub_lead">Every project below links directly to its open-source GitHub repository, static zero-login simulation report, or detailed architectural case study spanning 20 kV utility power, 15 kW motor SCADA, Siemens S7-1200 PLC, solar microgrids, embedded IIoT, and audited enterprise software.</p>
+
+    <div class="hub-proof-strip" role="list" aria-label="Recruiter verification summary">
+      <div class="hub-proof-tile" role="listitem">
+        <strong class="mono" data-i18n="proj.hub_proof1_v">9 Public Repositories</strong>
+        <span data-i18n="proj.hub_proof1_l">Open-source audited builds</span>
+      </div>
+      <div class="hub-proof-tile" role="listitem">
+        <strong class="mono" data-i18n="proj.hub_proof2_v">5 Flagship Case Studies</strong>
+        <span data-i18n="proj.hub_proof2_l">Architecture &amp; physical evidence</span>
+      </div>
+      <div class="hub-proof-tile" role="listitem">
+        <strong class="mono" data-i18n="proj.hub_proof3_v">9 Colab Labs + 2 Live WASM</strong>
+        <span data-i18n="proj.hub_proof3_l">Zero-login interactive verification</span>
+      </div>
+      <div class="hub-proof-tile" role="listitem">
+        <strong class="mono" data-i18n="proj.hub_proof4_v">10/10 Green CI · 0 CVEs</strong>
+        <span data-i18n="proj.hub_proof4_l">CycloneDX 1.6 SBOM</span>
+      </div>
+    </div>
+
+    <div class="item-actions" style="margin-top:14px;">
+      <a class="btn btn-primary btn-sm" href="../3d-showcase/" data-i18n="proj.hub_cta_3d">Inspect 3D CAD Gallery (7 GLBs: 6 Systems + 1 Java Map)</a>
+      <a class="btn btn-outline btn-sm" href="../labs/" data-i18n="proj.hub_cta_labs">9 Simulation Reports (+2 WASM)</a>
+      <a class="btn btn-outline btn-sm" href="../notes/" data-i18n="proj.hub_cta_notes">4 Engineering Field Notes</a>
     </div>
   </header>
 
+  <section class="hub-filter-bar" aria-label="Filter projects by engineering domain or keyword">
+    <div class="filter-group" role="group" aria-label="Domain filter pills">
+      <button type="button" class="filter-pill" data-hub-filter="all" aria-pressed="true" data-i18n="proj.hub_filter_all">All (9)</button>
+      <button type="button" class="filter-pill" data-hub-filter="power" aria-pressed="false" data-i18n="proj.hub_filter_power">Power &amp; Solar</button>
+      <button type="button" class="filter-pill" data-hub-filter="plc" aria-pressed="false" data-i18n="proj.hub_filter_plc">PLC &amp; SCADA</button>
+      <button type="button" class="filter-pill" data-hub-filter="iiot" aria-pressed="false" data-i18n="proj.hub_filter_iiot">Embedded IIoT</button>
+      <button type="button" class="filter-pill" data-hub-filter="software" aria-pressed="false" data-i18n="proj.hub_filter_sw">Enterprise Software</button>
+    </div>
+    <div class="hub-search-wrap">
+      <label for="hub-proj-search" class="sr-only">Search projects by keyword, standard, or hardware</label>
+      <input id="hub-proj-search" class="table-search-input" type="search" data-i18n-placeholder="proj.hub_search_ph" placeholder="Search projects, IEC/IEEE standards, hardware, or repos...">
+      <span id="hub-match-count" class="mono table-filter-count" role="status" aria-live="polite">5 flagships · 9 repositories shown</span>
+    </div>
+  </section>
+
   <section class="band-section" style="padding-top:16px;" aria-label="5 Flagship Case Studies">
-    <h2 style="margin-bottom:14px;">Flagship Deep-Dive Case Studies (5)</h2>
-    <div class="projects-hub-grid">
+    <h2 style="margin-bottom:14px;" data-i18n="proj.hub_flagships_h2">Flagship Deep-Dive Case Studies (5)</h2>
+    <div class="projects-hub-grid" id="hub-flagship-grid">
       
-      <article class="projects-hub-card">
+      
+      <article class="projects-hub-card" data-hub-card data-hub-domains="plc" data-hub-search="15 kw 3-phase motor protection &amp; dual-core scada pt industri kereta api (persero) (engineering intern) · aug 2026 - present industrial automation &amp; embedded eliminated nuisance trips across 180 a direct-on-line (dol) compressor startups on a 15 kw 3-phase motor protection panel. deterministic 500 ms schneider pm2230 rs-485 protection runs isolated on esp32 core 1 while core 0 serves sub-10 ms websocket scada telemetry through 5 kv el817 opto-isolation. esp32 freertos modbus rtu iec 60947-4-1 fuji sc-n2 &lt; 10 ms scada 180 a dol debounce 300/5 a ct + nvs latch">
+        
         <a href="motor-scada/" class="projects-hub-media" aria-label="Open 15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA case study">
           <img src="../assets/media/motor_optocoupler.webp" width="269" height="205" fetchpriority="high" decoding="async" alt="Optocoupler isolated 15 kW 3-phase motor protection relay interface board">
           <span class="projects-hub-fig mono">FIG. 01 / IEC 60947-4-1</span>
         </a>
+        <p class="projects-hub-caption">EL817 5 kV opto-isolated contactor interface stage for the 15 kW 380 VAC motor panel</p>
+        
         <div class="projects-hub-body">
           <span class="item-kicker">01 · INDUSTRIAL AUTOMATION &amp; EMBEDDED</span>
           <h3><a href="motor-scada/">15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA</a></h3>
           <p class="item-org">PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present</p>
-          <p class="item-summary">Eliminated nuisance trips across 180 A Direct-On-Line (DOL) compressor startups on a 15 kW 3-phase motor protection panel. Deterministic 500 ms Schneider PM2230 RS-485 protection runs isolated on ESP32 Core 1 while Core 0 serves sub-10 ms WebSocket SCADA telemetry through 5 kV EL817 opto-isolation.</p>
+          <p class="item-summary projects-hub-summary">Eliminated nuisance trips across 180 A Direct-On-Line (DOL) compressor startups on a 15 kW 3-phase motor protection panel. Deterministic 500 ms Schneider PM2230 RS-485 protection runs isolated on ESP32 Core 1 while Core 0 serves sub-10 ms WebSocket SCADA telemetry through 5 kV EL817 opto-isolation.</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>&lt; 10 ms SCADA</li><li>180 A DOL Debounce</li><li>300/5 A CT + NVS Latch</li>
           </ul>
           <div class="item-stack"><span>ESP32 FreeRTOS</span><span>Modbus RTU</span><span>IEC 60947-4-1</span><span>Fuji SC-N2</span></div>
-          <div class="item-actions" style="margin-top:auto;padding-top:10px;">
-            <a class="btn btn-primary btn-sm" href="motor-scada/">Read Case Study</a>
-            <a class="btn btn-outline btn-sm" href="../labs/02-iec60947-motor-inrush-ct/">Colab Report</a>
+          <div class="item-actions projects-hub-actions">
+            <a class="btn btn-primary btn-sm" href="motor-scada/" data-i18n="proj.hub_btn_case">Read Case Study</a>
+            <a class="btn btn-outline btn-sm" href="../scada/">Web SCADA</a>
+            <a class="btn btn-outline btn-sm" href="../labs/02-iec60947-motor-inrush-ct/" data-i18n="proj.hub_btn_lab">Colab Report</a>
             <a class="text-link" href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </article>
       
-      <article class="projects-hub-card">
-        <a href="pln-20kv-pdkb/" class="projects-hub-media" aria-label="Open 20 kV Distribution Operations &amp; PDKB Live-Line Reliability case study">
+      
+      <article class="projects-hub-card" data-hub-card data-hub-domains="power" data-hub-search="20 kv distribution operations &amp; pdkb live-line reliability pt pln (persero) (electrical distribution intern) · oct - nov 2024 20 kv utility distribution · ieee 1366 supported hse/k3-supervised live 20 kv switchgear standby (pmt, lbs, ds, and protection relays) during peparnas xvii with zero unplanned outages. audited 347 signed pdkb live-line jobs across a regional 20 kv distribution network, preserving 18,143.197 kwh with &gt; 55% saidi and 68% saifi reduction. ieee 1366 20 kv switchgear puil 2020 pandapower 18,143.2 kwh saved 0 hse/k3 incidents · zero outages &gt; 55% saidi / 68% saifi cut">
+        
+        <a href="pln-20kv-pdkb/" class="projects-hub-media is-svg-diagram" aria-label="Open 20 kV Distribution Operations &amp; PDKB Live-Line Reliability case study">
           <img src="../assets/diagrams/saidi_comparison_2024.svg" width="820" height="230" fetchpriority="high" decoding="async" alt="PT PLN (Persero) 2024 monthly SAIDI comparison with vs without PDKB live-line maintenance">
           <span class="projects-hub-fig mono">FIG. 02 / IEEE 1366</span>
         </a>
+        <p class="projects-hub-caption">2024 monthly IEEE 1366 SAIDI comparison with vs without 20 kV PDKB live-line maintenance</p>
+        
         <div class="projects-hub-body">
           <span class="item-kicker">02 · 20 kV UTILITY DISTRIBUTION · IEEE 1366</span>
           <h3><a href="pln-20kv-pdkb/">20 kV Distribution Operations &amp; PDKB Live-Line Reliability</a></h3>
           <p class="item-org">PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024</p>
-          <p class="item-summary">Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.197 kWh with &gt;55% SAIDI and 68% SAIFI reduction.</p>
+          <p class="item-summary projects-hub-summary">Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.197 kWh with &gt; 55% SAIDI and 68% SAIFI reduction.</p>
           <ul class="outcome-list projects-hub-metrics">
-            <li>18,143.2 kWh Saved</li><li>0 HSE/K3 Incidents · Zero Outages</li><li>&gt;55% SAIDI / 68% SAIFI Cut</li>
+            <li>18,143.2 kWh Saved</li><li>0 HSE/K3 Incidents · Zero Outages</li><li>&gt; 55% SAIDI / 68% SAIFI Cut</li>
           </ul>
           <div class="item-stack"><span>IEEE 1366</span><span>20 kV Switchgear</span><span>PUIL 2020</span><span>pandapower</span></div>
-          <div class="item-actions" style="margin-top:auto;padding-top:10px;">
-            <a class="btn btn-primary btn-sm" href="pln-20kv-pdkb/">Read Case Study</a>
-            <a class="btn btn-outline btn-sm" href="../labs/01-pln-20kv-pdkb-solar-lcoe/">Colab Report</a>
+          <div class="item-actions projects-hub-actions">
+            <a class="btn btn-primary btn-sm" href="pln-20kv-pdkb/" data-i18n="proj.hub_btn_case">Read Case Study</a>
+            <a class="btn btn-outline btn-sm" href="../twin/">2.5D Grid Twin</a>
+            <a class="btn btn-outline btn-sm" href="../labs/01-pln-20kv-pdkb-solar-lcoe/" data-i18n="proj.hub_btn_lab">Colab Report</a>
             <a class="text-link" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </article>
       
-      <article class="projects-hub-card">
+      
+      <article class="projects-hub-card" data-hub-card data-hub-domains="power" data-hub-search="600 wp off-grid lifepo4 solar pv street lighting (rth cingkrang) kkn uii angkatan 70 (project coordinator, 5-member team) · gunung kidul · jan - feb 2025 off-grid solar pv · peer-reviewed doi led a 5-member engineering team from geospatial site mapping and bom procurement to commissioning six 100 wp (600 wp total) off-grid lifepo4 solar street lights at rth cingkrang, gunung kidul. cut capital cost per pole by 87.6% compared to overhead grid extension and published results in jupamu vol. 1 no. 3 (may 2026). 600 wp solar pv lifepo4 bess ldr dusk-to-dawn pvlib lcoe 6 x 100 wp solar poles 87.6% unit capex cut jupamu doi 10.66031">
+        
         <a href="kkn-rth-cingkrang-solar/" class="projects-hub-media" aria-label="Open 600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang) case study">
           <img src="../assets/media/solar_pole.webp" width="559" height="746" loading="lazy" decoding="async" alt="Commissioned 100 Wp LiFePO4 off-grid solar street light pole at RTH Cingkrang, Desa Tepus, Gunung Kidul">
           <span class="projects-hub-fig mono">FIG. 03 / JUPAMU DOI</span>
         </a>
+        <p class="projects-hub-caption">Commissioned 100 Wp off-grid LiFePO4 solar street light pole at RTH Cingkrang, Gunung Kidul</p>
+        
         <div class="projects-hub-body">
           <span class="item-kicker">03 · OFF-GRID SOLAR PV · PEER-REVIEWED DOI</span>
           <h3><a href="kkn-rth-cingkrang-solar/">600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang)</a></h3>
           <p class="item-org">KKN UII Angkatan 70 (Project Coordinator, 5-Member Team) · Gunung Kidul · Jan - Feb 2025</p>
-          <p class="item-summary">Led a 5-member engineering team from geospatial site mapping and BOM procurement to commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights at RTH Cingkrang, Gunung Kidul. Cut capital cost per pole by 87.6% compared to overhead grid extension and published results in JUPAMU Vol. 1 No. 3 (May 2026).</p>
+          <p class="item-summary projects-hub-summary">Led a 5-member engineering team from geospatial site mapping and BOM procurement to commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights at RTH Cingkrang, Gunung Kidul. Cut capital cost per pole by 87.6% compared to overhead grid extension and published results in JUPAMU Vol. 1 No. 3 (May 2026).</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>6 x 100 Wp Solar Poles</li><li>87.6% Unit CAPEX Cut</li><li>JUPAMU DOI 10.66031</li>
           </ul>
           <div class="item-stack"><span>600 Wp Solar PV</span><span>LiFePO4 BESS</span><span>LDR Dusk-to-Dawn</span><span>pvlib LCOE</span></div>
-          <div class="item-actions" style="margin-top:auto;padding-top:10px;">
-            <a class="btn btn-primary btn-sm" href="kkn-rth-cingkrang-solar/">Read Case Study</a>
-            <a class="btn btn-outline btn-sm" href="../labs/01-pln-20kv-pdkb-solar-lcoe/">Colab Report</a>
+          <div class="item-actions projects-hub-actions">
+            <a class="btn btn-primary btn-sm" href="kkn-rth-cingkrang-solar/" data-i18n="proj.hub_btn_case">Read Case Study</a>
+            <a class="btn btn-outline btn-sm" href="../twin/">2.5D Solar Twin</a>
+            <a class="btn btn-outline btn-sm" href="../labs/01-pln-20kv-pdkb-solar-lcoe/" data-i18n="proj.hub_btn_lab">Colab Report</a>
             <a class="text-link" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </article>
       
-      <article class="projects-hub-card">
-        <a href="enterprise-cost-governance/" class="projects-hub-media" aria-label="Open Multi-Division Enterprise Cost Governance API (Reference Architecture) case study">
-          <img src="../assets/media/p2_portal_concept.webp" width="1088" height="771" loading="lazy" decoding="async" alt="Clean-room multi-division cost governance boundary and RBAC workflow diagram">
+      
+      <article class="projects-hub-card" data-hub-card data-hub-domains="software" data-hub-search="enterprise cost governance &amp; pricing automation platform pt industri kereta api (persero) (engineering intern) · aug 2026 - present sha-256 + sod rbac reduced read-heavy dashboard api payloads by 85% via http 304 etag and verified 394 phpunit tests (&gt; 6,255 assertions) on a laravel 11 &amp; mysql 8.0 manufacturing cost governance platform. enforces multi-tier role-based access control (rbac), http 409/422 concurrency locks, and an append-only sha-256 audit chain (public docs use anonymized sample parameters for nda compliance). laravel 11 / php 8.3 mysql 8.0 owasp top 10:2025 sha-256 chain 394 phpunit tests -85% etag payload sha-256 + sod rbac">
+        
+        <a href="enterprise-cost-governance/" class="projects-hub-media" aria-label="Open Enterprise Cost Governance &amp; Pricing Automation Platform case study">
+          <img src="../assets/media/p2_portal_concept.webp" width="1088" height="771" loading="lazy" decoding="async" alt="Multi-division manufacturing cost governance and RBAC approval workflow interface">
           <span class="projects-hub-fig mono">FIG. 04 / RBAC &amp; SHA-256</span>
         </a>
+        <p class="projects-hub-caption">Multi-division cost estimation &amp; approval governance UI (anonymized sample parameters for NDA compliance)</p>
+        
         <div class="projects-hub-body">
-          <span class="item-kicker">04 · ENTERPRISE SOFTWARE · REFERENCE ARCHITECTURE</span>
-          <h3><a href="enterprise-cost-governance/">Multi-Division Enterprise Cost Governance API (Reference Architecture)</a></h3>
-          <p class="item-org">PT Industri Kereta Api (Persero) (Engineering Intern) · Reference Architecture (Synthetic Data Only)</p>
-          <p class="item-summary">Reduced read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verified 394 PHPUnit tests (&gt;6,255 assertions) on a Laravel 11 &amp; MySQL 8.0 reference platform. Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain using strictly synthetic data.</p>
+          <span class="item-kicker">04 · SHA-256 + SoD RBAC</span>
+          <h3><a href="enterprise-cost-governance/">Enterprise Cost Governance &amp; Pricing Automation Platform</a></h3>
+          <p class="item-org">PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present</p>
+          <p class="item-summary projects-hub-summary">Reduced read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verified 394 PHPUnit tests (&gt; 6,255 assertions) on a Laravel 11 &amp; MySQL 8.0 manufacturing cost governance platform. Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain (public docs use anonymized sample parameters for NDA compliance).</p>
           <ul class="outcome-list projects-hub-metrics">
-            <li>394 PHPUnit Tests</li><li>-85% ETag Payload</li><li>SHA-256 + RBAC Segregation of Duties</li>
+            <li>394 PHPUnit Tests</li><li>-85% ETag Payload</li><li>SHA-256 + SoD RBAC</li>
           </ul>
-          <div class="item-stack"><span>Laravel 11 / PHP 8.3</span><span>MySQL 8.0</span><span>OWASP Top 10</span><span>SHA-256 Chain</span></div>
-          <div class="item-actions" style="margin-top:auto;padding-top:10px;">
-            <a class="btn btn-primary btn-sm" href="enterprise-cost-governance/">Read Case Study</a>
-            <a class="btn btn-outline btn-sm" href="../labs/04-cost-governance-var-sha256/">Colab Report</a>
+          <div class="item-stack"><span>Laravel 11 / PHP 8.3</span><span>MySQL 8.0</span><span>OWASP Top 10:2025</span><span>SHA-256 Chain</span></div>
+          <div class="item-actions projects-hub-actions">
+            <a class="btn btn-primary btn-sm" href="enterprise-cost-governance/" data-i18n="proj.hub_btn_case">Read Case Study</a>
+            <a class="btn btn-outline btn-sm" href="../labs/04-cost-governance-var-sha256/">SHA-256 Verifier</a>
+            <a class="btn btn-outline btn-sm" href="../labs/04-cost-governance-var-sha256/" data-i18n="proj.hub_btn_lab">Colab Report</a>
             <a class="text-link" href="https://github.com/oktafianbp/enterprise-manufacturing-cost-governance" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </article>
       
-      <article class="projects-hub-card">
-        <a href="s7-1200-plc-edge-iiot/" class="projects-hub-media" aria-label="Open Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT case study">
-          <img src="../assets/media/paddy_field.webp" width="911" height="1094" loading="lazy" decoding="async" alt="Field-deployed off-grid 4G LTE solar soil telemetry station in Yogyakarta paddy field">
-          <span class="projects-hub-fig mono">FIG. 05 / IEC 61131-3</span>
-        </a>
+      
+      <article class="projects-hub-card" data-hub-card data-hub-domains="plc iiot" data-hub-search="siemens s7-1200 plc &amp; solar 4g lte edge iiot uii automation &amp; embedded systems labs · 2024 - 2025 plc automation &amp; edge iiot suite verified 10 deterministic iec 61131-3 plc modules (siemens s7-1200 &amp; beckhoff twincat 3) with zero safety violations across 10,000 invariant fuzzer scans. paired with field-deployed solar 4g lte soil telemetry (93.34% accuracy, n = 50) and 3-sensor esp32 fire escalation hardware. siemens s7-1200 / twincat 3 lad / fbd / scl sim7000e 4g lte emlearn tinyml 10 iec 61131-3 modules 93.34% soil edge ml 0 fuzzer violations">
+        
+        <div class="projects-hub-dual-stage" data-dual-media-stage>
+          <div class="projects-hub-media-tabs" role="tablist" aria-label="Switch Project 05 visual evidence">
+            <button type="button" role="tab" class="hub-media-tab is-active" id="card05-tab-field" aria-selected="true" aria-controls="card05-panel-field" data-dual-tab="field" data-i18n="proj.hub_tab_field">Field 4G LTE Node</button>
+            <button type="button" role="tab" class="hub-media-tab" id="card05-tab-plc" aria-selected="false" aria-controls="card05-panel-plc" data-dual-tab="plc" data-i18n="proj.hub_tab_plc">PLC S7-1200 Schematic</button>
+          </div>
+          <div id="card05-panel-field" role="tabpanel" aria-labelledby="card05-tab-field" data-dual-panel="field">
+            <a href="s7-1200-plc-edge-iiot/" class="projects-hub-media" aria-label="Open Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT case study">
+              <img src="../assets/media/paddy_field.webp" width="911" height="1094" loading="lazy" decoding="async" alt="Field-deployed off-grid 4G LTE solar soil telemetry station in Yogyakarta paddy field">
+              <span class="projects-hub-fig mono">FIG. 05 / IEC 61131-3 · EDGE IIOT</span>
+            </a>
+            <p class="projects-hub-caption">2.2 m off-grid solar 4G LTE paddy telemetry pole deployed for UII B.Eng. thesis validation</p>
+          </div>
+          <div id="card05-panel-plc" role="tabpanel" aria-labelledby="card05-tab-plc" data-dual-panel="plc" hidden>
+            <a href="../plc-studio/" class="projects-hub-media is-svg-diagram" aria-label="Open Siemens S7-1200 PLC Studio">
+              <img src="../assets/diagrams/milk_filling_timing_diagram.svg" width="820" height="225" loading="lazy" decoding="async" alt="Siemens S7-1200 conveyor and 5 s filling valve mutual-exclusion timing diagram">
+              <span class="projects-hub-fig mono">FIG. 05 / IEC 61131-3 · EDGE IIOT</span>
+            </a>
+            <p class="projects-hub-caption">Siemens S7-1200 mutual-exclusion timing diagram · <a href="../plc-studio/">/plc-studio/</a> · <a href="https://youtu.be/XCzKxR5flfQ" target="_blank" rel="noopener noreferrer">TIA Demo Video</a></p>
+          </div>
+        </div>
+        
         <div class="projects-hub-body">
           <span class="item-kicker">05 · PLC AUTOMATION &amp; EDGE IIOT SUITE</span>
           <h3><a href="s7-1200-plc-edge-iiot/">Siemens S7-1200 PLC &amp; Solar 4G LTE Edge IIoT</a></h3>
           <p class="item-org">UII Automation &amp; Embedded Systems Labs · 2024 - 2025</p>
-          <p class="item-summary">Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 &amp; Beckhoff TwinCAT 3) with zero safety violations across 10,000 invariant fuzzer scans. Paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor ESP32 fire escalation hardware.</p>
+          <p class="item-summary projects-hub-summary">Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 &amp; Beckhoff TwinCAT 3) with zero safety violations across 10,000 invariant fuzzer scans. Paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor ESP32 fire escalation hardware.</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>10 IEC 61131-3 Modules</li><li>93.34% Soil Edge ML</li><li>0 Fuzzer Violations</li>
           </ul>
           <div class="item-stack"><span>Siemens S7-1200 / TwinCAT 3</span><span>LAD / FBD / SCL</span><span>SIM7000E 4G LTE</span><span>emlearn TinyML</span></div>
-          <div class="item-actions" style="margin-top:auto;padding-top:10px;">
-            <a class="btn btn-primary btn-sm" href="s7-1200-plc-edge-iiot/">Read Case Study</a>
-            <a class="btn btn-outline btn-sm" href="../labs/06-plc-s7-1200-scan-interlock/">Colab Report</a>
+          <div class="item-actions projects-hub-actions">
+            <a class="btn btn-primary btn-sm" href="s7-1200-plc-edge-iiot/" data-i18n="proj.hub_btn_case">Read Case Study</a>
+            <a class="btn btn-outline btn-sm" href="../plc-studio/">PLC Studio</a>
+            <a class="btn btn-outline btn-sm" href="../labs/06-plc-s7-1200-scan-interlock/" data-i18n="proj.hub_btn_lab">Colab Report</a>
             <a class="text-link" href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
@@ -270,118 +345,133 @@
   </section>
 
   <section class="band-section band-divider" aria-label="All 9 Projects Complete Matrix">
-    <h2 style="margin-bottom:12px;">All 9 Verified Engineering Repositories &amp; Evidence</h2>
+    <h2 style="margin-bottom:12px;" data-i18n="proj.hub_matrix_h2">All 9 Verified Engineering Repositories &amp; Evidence</h2>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Complete 9-project index">
       <table class="swiss-table">
         <thead>
-          <tr><th>#</th><th>Project</th><th>Domain &amp; Context</th><th>Key Verified Metric</th><th>Links</th></tr>
-        </thead>
-        <tbody>
-          
           <tr>
+            <th>#</th>
+            <th data-i18n="proj.hub_th_project">Project</th>
+            <th data-i18n="proj.hub_th_domain">Domain &amp; Context</th>
+            <th data-i18n="proj.hub_th_metric">Key Verified Metric</th>
+            <th data-i18n="proj.hub_th_links">Links</th>
+          </tr>
+        </thead>
+        <tbody id="hub-matrix-tbody">
+          
+          <tr data-hub-row data-hub-domains="plc" data-hub-search="15 kw 3-phase motor protection &amp; dual-core web scada pt industri kereta api (persero) (engineering intern) · aug 2026 - present pt inka (persero) · hardware + scada &lt; 10 ms hmi · 300/5 a class 0.5 ct · 7.0 s dol debounce · nvs latch esp32 freertos modbus rs-485 iec 60947 fuji sc-n2">
             <td class="mono">01</td>
             <td><strong>15 kW 3-Phase Motor Protection &amp; Dual-Core Web SCADA</strong></td>
             <td>PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present</td>
             <td class="mono">&lt; 10 ms HMI · 300/5 A Class 0.5 CT · 7.0 s DOL debounce · NVS latch</td>
-            <td>
-              <a href="../projects/motor-scada/">Primary</a>
-               · <a href="../labs/02-iec60947-motor-inrush-ct/wasm/">Lab</a>
+            <td class="table-links">
+              <a href="../projects/motor-scada/">Case Study</a>
+               · <a href="../labs/02-iec60947-motor-inrush-ct/wasm/">Python WASM</a>
+              
                · <a href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
-          <tr>
+          <tr data-hub-row data-hub-domains="software" data-hub-search="enterprise cost governance &amp; pricing automation platform pt industri kereta api (persero) (engineering intern) · aug 2026 - present sha-256 + sod rbac 394 phpunit tests (&gt; 6,255 assertions) · -85% http 304 etag · 29 smoke checks laravel 11 php 8.3 mysql 8.0 owasp top 10:2025">
             <td class="mono">02</td>
-            <td><strong>Multi-Division Manufacturing Cost &amp; Approval Governance (Reference Architecture)</strong></td>
+            <td><strong>Enterprise Cost Governance &amp; Pricing Automation Platform</strong></td>
             <td>PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present</td>
-            <td class="mono">394 PHPUnit tests (&gt;6,255 assertions) · -85% HTTP 304 ETag · 29 smoke checks</td>
-            <td>
-              <a href="../projects/enterprise-cost-governance/">Primary</a>
-               · <a href="../labs/04-cost-governance-var-sha256/">Lab</a>
+            <td class="mono">394 PHPUnit tests (&gt; 6,255 assertions) · -85% HTTP 304 ETag · 29 smoke checks</td>
+            <td class="table-links">
+              <a href="../projects/enterprise-cost-governance/">Case Study</a>
+               · <a href="../labs/04-cost-governance-var-sha256/">Audit Lab 04</a>
+              
                · <a href="https://github.com/oktafianbp/enterprise-manufacturing-cost-governance" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
-          <tr>
+          <tr data-hub-row data-hub-domains="power" data-hub-search="20 kv distribution operations &amp; pdkb live-line study pt pln (persero) (electrical distribution intern) · oct - nov 2024 20 kv utility distribution · ieee 1366 18,143.197 kwh utility energy preserved · &gt; 55% saidi &amp; 68% saifi cut · 0 hse/k3 incidents 20 kv switchgear ieee 1366 puil 2020 pandapower">
             <td class="mono">03</td>
             <td><strong>20 kV Distribution Operations &amp; PDKB Live-Line Study</strong></td>
             <td>PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024</td>
-            <td class="mono">18,143.197 kWh utility energy preserved · &gt;55% SAIDI &amp; 68% SAIFI cut · 0 HSE/K3 incidents</td>
-            <td>
-              <a href="../projects/pln-20kv-pdkb/">Primary</a>
-               · <a href="../labs/01-pln-20kv-pdkb-solar-lcoe/">Lab</a>
+            <td class="mono">18,143.197 kWh utility energy preserved · &gt; 55% SAIDI &amp; 68% SAIFI cut · 0 HSE/K3 incidents</td>
+            <td class="table-links">
+              <a href="../projects/pln-20kv-pdkb/">Case Study</a>
+               · <a href="../labs/01-pln-20kv-pdkb-solar-lcoe/">Grid Lab 01</a>
+              
                · <a href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
-          <tr>
+          <tr data-hub-row data-hub-domains="power" data-hub-search="600 wp off-grid lifepo4 solar pv &amp; iot street lighting kkn uii angkatan 70 · project coordinator (5-member team) · rth cingkrang, desa tepus · jan - feb 2025 kkn uii angkatan 70 · rth cingkrang 87.6% capex cut (rp 253k vs rp 2.04m/pole) · doi 10.66031/jupamu.v1i3.297 600 wp solar pv lifepo4 bess pvlib lcoe ldr + iot">
             <td class="mono">04</td>
             <td><strong>600 Wp Off-Grid LiFePO4 Solar PV &amp; IoT Street Lighting</strong></td>
             <td>KKN UII Angkatan 70 · Project Coordinator (5-Member Team) · RTH Cingkrang, Desa Tepus · Jan - Feb 2025</td>
             <td class="mono">87.6% CAPEX cut (Rp 253k vs Rp 2.04M/pole) · DOI 10.66031/jupamu.v1i3.297</td>
-            <td>
-              <a href="../projects/kkn-rth-cingkrang-solar/">Primary</a>
-               · <a href="../labs/01-pln-20kv-pdkb-solar-lcoe/">Lab</a>
+            <td class="table-links">
+              <a href="../projects/kkn-rth-cingkrang-solar/">Case Study</a>
+               · <a href="../labs/01-pln-20kv-pdkb-solar-lcoe/">LCOE Lab 01</a>
+              
                · <a href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
-          <tr>
+          <tr data-hub-row data-hub-domains="plc" data-hub-search="siemens s7-1200 (cpu 1214) &amp; beckhoff twincat 3 plc suite universitas islam indonesia · industrial automation lab · jan 2025 siemens tia portal &amp; twincat 3 10 plc modules · 10,000-scan fuzzer · 0 interlock overlaps · tia video demo siemens s7-1200 tia portal twincat 3 iec 61131-3">
             <td class="mono">05</td>
             <td><strong>Siemens S7-1200 (CPU 1214) &amp; Beckhoff TwinCAT 3 PLC Suite</strong></td>
             <td>Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025</td>
             <td class="mono">10 PLC modules · 10,000-scan fuzzer · 0 interlock overlaps · TIA video demo</td>
-            <td>
-              <a href="../projects/s7-1200-plc-edge-iiot/">Primary</a>
-               · <a href="../labs/06-plc-s7-1200-scan-interlock/wasm/">Lab</a>
+            <td class="table-links">
+              <a href="../projects/s7-1200-plc-edge-iiot/">Case Study</a>
+               · <a href="../labs/06-plc-s7-1200-scan-interlock/wasm/">Python WASM</a>
+               · <a href="https://youtu.be/XCzKxR5flfQ" target="_blank" rel="noopener noreferrer">TIA Demo Video</a>
                · <a href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
-          <tr>
+          <tr data-hub-row data-hub-domains="iiot" data-hub-search="off-grid solar 4g lte/nb-iot paddy telemetry &amp; edge ml universitas islam indonesia · b.eng. final thesis · 2024 - 2025 b.eng. thesis · uii dspace archived 93.34% field accuracy (n = 50) · 56 b sram model · rp 2,302,000 zero-variance bom sim7000e 4g lte naive bayes c99 tcs3200 / fc-28 solar pv">
             <td class="mono">06</td>
             <td><strong>Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry &amp; Edge ML</strong></td>
             <td>Universitas Islam Indonesia · B.Eng. Final Thesis · 2024 - 2025</td>
             <td class="mono">93.34% field accuracy (n = 50) · 56 B SRAM model · Rp 2,302,000 zero-variance BOM</td>
-            <td>
-              <a href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer">Primary</a>
-               · <a href="../labs/03-edge-tinyml-emlearn-quantization/">Lab</a>
+            <td class="table-links">
+              <a href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer">UII DSpace Thesis</a>
+               · <a href="../labs/03-edge-tinyml-emlearn-quantization/">TinyML Lab 03</a>
+              
                · <a href="https://github.com/oktafianbp/solar-iot-paddy-field-telemetry" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
-          <tr>
+          <tr data-hub-row data-hub-domains="iiot" data-hub-search="autonomous esp32 3-sensor forest fire early warning node uii disaster mitigation systems · dec 2024 sensor fusion hardware · esp32 50,000-frame roc calibration · 97.8% sensitivity · zero single-sensor false alarms esp32 c++ ir flame + mq-135 ssd1306 oled scipy roc">
             <td class="mono">07</td>
             <td><strong>Autonomous ESP32 3-Sensor Forest Fire Early Warning Node</strong></td>
             <td>UII Disaster Mitigation Systems · Dec 2024</td>
             <td class="mono">50,000-frame ROC calibration · 97.8% sensitivity · zero single-sensor false alarms</td>
-            <td>
-              <a href="../labs/05-fire-multisensor-roc-calibration/">Primary</a>
-               · <a href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer">Lab</a>
+            <td class="table-links">
+              <a href="../labs/05-fire-multisensor-roc-calibration/">ROC Lab 05</a>
+               · <a href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer">Colab Lab 05</a>
+              
                · <a href="https://github.com/oktafianbp/esp32-forest-fire-early-warning" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
-          <tr>
+          <tr data-hub-row data-hub-domains="iiot" data-hub-search="esp32 hydroponic climate &amp; ultrasonic reservoir telemetry uii electronic systems design · 2024 - 2025 iiot + hardened php/mysql hc-sr04 &gt;= 20.0 cm safety interlock · prepared sql appsec · 2 demo videos esp32 dht22 + hc-sr04 php / mysql prepared sql">
             <td class="mono">08</td>
             <td><strong>ESP32 Hydroponic Climate &amp; Ultrasonic Reservoir Telemetry</strong></td>
             <td>UII Electronic Systems Design · 2024 - 2025</td>
-            <td class="mono">HC-SR04 &lt;= 20.0 cm safety interlock · Prepared SQL AppSec · 2 demo videos</td>
-            <td>
-              <a href="https://youtu.be/wnlTxblHokY" target="_blank" rel="noopener noreferrer">Primary</a>
-               · <a href="../labs/08-hydroponic-reservoir-telemetry/">Lab</a>
+            <td class="mono">HC-SR04 &gt;= 20.0 cm safety interlock · Prepared SQL AppSec · 2 demo videos</td>
+            <td class="table-links">
+              <a href="https://youtu.be/wnlTxblHokY" target="_blank" rel="noopener noreferrer">YouTube Demo</a>
+               · <a href="../labs/08-hydroponic-reservoir-telemetry/">Lab 08 Report</a>
+              
                · <a href="https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
-          <tr>
+          <tr data-hub-row data-hub-domains="iiot" data-hub-search="dual-controller smart parking occupancy &amp; thermal safety monitor uii embedded systems · 2024 - 2025 dual-mcu embedded hardware 9,600 bps uart multiplex · 4 sensor modalities · bench-calibrated thresholds arduino uno esp8266 uart tcrt5000 / sw-420 blynk iot">
             <td class="mono">09</td>
             <td><strong>Dual-Controller Smart Parking Occupancy &amp; Thermal Safety Monitor</strong></td>
             <td>UII Embedded Systems · 2024 - 2025</td>
-            <td class="mono">9600 bps UART multiplex · 4 sensor modalities · bench-calibrated thresholds</td>
-            <td>
-              <a href="../labs/09-smart-parking-safety-telemetry/">Primary</a>
-               · <a href="https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb" target="_blank" rel="noopener noreferrer">Lab</a>
+            <td class="mono">9,600 bps UART multiplex · 4 sensor modalities · bench-calibrated thresholds</td>
+            <td class="table-links">
+              <a href="../labs/09-smart-parking-safety-telemetry/">Lab 09 Report</a>
+               · <a href="https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb" target="_blank" rel="noopener noreferrer">Colab Lab 09</a>
+              
                · <a href="https://github.com/oktafianbp/iot-smart-parking-safety-telemetry" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
@@ -416,8 +506,8 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -570,7 +660,7 @@
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -633,7 +723,7 @@
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>

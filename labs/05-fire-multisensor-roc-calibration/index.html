@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation) | Engineering Report</title>
   <meta name="description" content="Zero-login interactive simulation report for Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation).">
@@ -177,6 +177,9 @@
       
     </div>
     <div class="case-cta-bar">
+      
+      <a class="btn btn-outline btn-sm" href="../../projects/s7-1200-plc-edge-iiot/" data-i18n="lab.cta_case">&lt;- Back to Case Study</a>
+      
       <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_colab">Run Executable Copy in Google Colab (#@param)</a>
       
       <a class="btn btn-outline btn-sm" href="https://github.com/oktafianbp/esp32-forest-fire-early-warning" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_github">Inspect GitHub Repository</a>
@@ -195,6 +198,39 @@
     </div>
     
   </header>
+
+  
+  <section class="case-section lab-exec-card" aria-label="10-Second Executive Takeaway and System Summary">
+    <span class="item-kicker mono" data-i18n="lab.exec_kicker">10-SECOND EXECUTIVE TAKEAWAY · VERIFIED PROVENANCE</span>
+    <p class="lab-exec-lead"><strong>What This Simulation Proves:</strong> Demonstrates 2-of-3 multi-sensor voting (IR Flame &lt; 2000, DHT11 &gt;= 30.0 °C, MQ-135 &gt; 1800) hits 97.8% sensitivity while cutting outdoor false alarms by 89% across 50,000 frames.</p>
+    <div class="lab-exec-grid">
+      <div>
+        <span class="meta-label">Architecture &amp; Hardware Context</span>
+        <p>Standalone soldered ESP32 disaster-mitigation node with IR flame detector, DHT11 thermal sensor, MQ-135 gas sensor, SSD1306 OLED readout, and 3-stage LED/buzzer escalation.</p>
+      </div>
+      <div>
+        <span class="meta-label">Key Engineering Trade-Off</span>
+        <p>2-of-3 majority voting suppresses sunlight IR glint and transient dust/humidity spikes that trigger single-gas MQ-135 alarms without delaying true fire detection.</p>
+      </div>
+    </div>
+    
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Verified test summary for Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)" style="margin-top:12px;">
+      <table class="swiss-table">
+        <thead>
+          <tr><th>Check</th><th>Design Target</th><th>Verified Output</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr><td><strong>50,000-Frame ROC Fusion</strong></td><td>IR + DHT11 + MQ-135 voting</td><td class="mono"><strong>97.8% TPR · -89% false positives</strong></td></tr>
+          
+          <tr><td><strong>3-Stage Escalation Interlock</strong></td><td>1 / 2 / 3 sensor votes</td><td class="mono"><strong>Advisory -&gt; Alert -&gt; Evacuation Latch</strong></td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+  </section>
+  
 
   
   <section class="case-section" aria-label="Tier-1 pre-computed parameter sweep">
@@ -477,8 +513,8 @@ NB05_EXPORT_OK</code></pre>
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -631,7 +667,7 @@ NB05_EXPORT_OK</code></pre>
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -694,7 +730,7 @@ NB05_EXPORT_OK</code></pre>
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
@@ -765,8 +801,8 @@ NB05_EXPORT_OK</code></pre>
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
-<script src="../../scripts/simulators.js?v=13.0.0" defer></script>
-<script src="../../scripts/lab_workbench.js?v=13.0.0" defer></script>
+<script src="../../scripts/simulators.js?v=20.0.0" defer></script>
+<script src="../../scripts/lab_workbench.js?v=20.0.0" defer></script>
 
   
 </body>

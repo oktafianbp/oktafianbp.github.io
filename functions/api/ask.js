@@ -106,7 +106,7 @@ async function handleQuery(rawQuery, mode, context) {
 
   if (!q) {
     return new Response(JSON.stringify({
-      version: "13.0.0",
+      version: "20.0.0",
       grounded: true,
       hallucination_risk: "0%",
       candidate: "Oktafian Bayu Prakosa, S.T.",
@@ -121,7 +121,7 @@ async function handleQuery(rawQuery, mode, context) {
   const bestRow = ranked[0];
   if (!bestRow || bestRow.score < 3) {
     return new Response(JSON.stringify({
-      version: "13.0.0",
+      version: "20.0.0",
       grounded: true,
       hallucination_risk: "0%",
       matched_intent: null,
@@ -154,7 +154,8 @@ async function handleQuery(rawQuery, mode, context) {
   }
 
   const gemKey = context.env && context.env.GEMINI_API_KEY;
-  if (gemKey && mode === "gemini") {
+  const allowPublicGemini = context.env && String(context.env.ALLOW_PUBLIC_GEMINI || "") === "1";
+  if (gemKey && allowPublicGemini && mode === "gemini") {
     const chunks = ranked.slice(0, 3).filter((r) => r.score >= 3).map((r) => r.intent);
     const llm = await optionalGeminiSynthesis(gemKey, q, chunks);
     if (llm) {
@@ -171,7 +172,7 @@ async function handleQuery(rawQuery, mode, context) {
     .map((it) => ({ id: it.id, q_en: it.q_en, q_id: it.q_id }));
 
   return new Response(JSON.stringify({
-    version: "13.0.0",
+    version: "20.0.0",
     grounded: true,
     hallucination_risk: "0%",
     synthesis_mode: synthesisMode,

@@ -75,7 +75,7 @@
       metal: 0.2,
     });
 
-    // Left (HV Side): 3 Copper-Wound 300/5 A Toroidal CTs + Fuji SC-N2 50 A Contactor + Motor Rotor Preview
+    // Left (HV Side): 3 Copper-Wound 300/5 A Toroidal CTs + Fuji SC-N2 40 A AC-3 (Ith 60 A) Contactor + Motor Rotor Preview
     [-1.45, -0.95, -0.45].forEach(function (xPos, idx) {
       h.addMesh(M.torusCT, {
         pos: [xPos, -0.02, -0.25],

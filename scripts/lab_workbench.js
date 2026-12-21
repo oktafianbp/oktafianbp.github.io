@@ -11,7 +11,7 @@
     var titleTxt = (document.querySelector("h1") && document.querySelector("h1").textContent.trim()) || "Engineering Report";
     var urlTxt = window.location.href;
     var cites = {
-      ieee: 'O. B. Prakosa, "' + titleTxt + '," Oktafian Industrial OS, 2026. [Online]. Available: ' + urlTxt,
+      ieee: 'O. B. Prakosa, "' + titleTxt + '," Oktafian Engineering Portfolio, 2026. [Online]. Available: ' + urlTxt,
       bibtex: '@misc{prakosa2026_' + (slug || "lab").replace(/[^a-z0-9]/gi, "_") + ',\n  author={Prakosa, Oktafian Bayu},\n  title={' + titleTxt + '},\n  year={2026},\n  url={' + urlTxt + '}\n}',
       ris: 'TY  - ELEC\nAU  - Prakosa, Oktafian Bayu\nTI  - ' + titleTxt + '\nPY  - 2026\nUR  - ' + urlTxt + '\nER  -',
     };
@@ -94,11 +94,11 @@
     byId("l3-trees").addEventListener("input", upd3);
     byId("l3-prec").addEventListener("change", upd3);
   } else if (slug === "04-cost-governance-var-sha256") {
-    var b4 = makeBox("Live Web Crypto SHA-256 Append-Only Ledger & CSV/Record Tamper Verifier [CLEAN-ROOM]");
+    var b4 = makeBox("Live Web Crypto SHA-256 Append-Only Ledger & Record Tamper Verifier");
     b4.innerHTML +=
-      '<p class="coursework-note" style="margin-bottom:8px;">Edit row 2 below (or drop a CSV file) to observe real SHA-256 chain recomputation breaking downstream digests immediately.</p>' +
+      '<p class="coursework-note" style="margin-bottom:8px;">Edit row 2 below to observe real SHA-256 chain recomputation breaking downstream digests immediately (anonymized sample parameters for NDA compliance).</p>' +
       '<div class="personalize-row" style="margin-bottom:8px;">' +
-      '<input id="l4-row-edit" class="ask-input mono" type="text" value="SYNTHETIC_REF | DIV_ENG | APPROVED | 125000000">' +
+      '<input id="l4-row-edit" class="ask-input mono" type="text" value="SAMPLE_NDA_REF | DIV_ENG | APPROVED | 125000000">' +
       '<button type="button" class="btn btn-primary btn-sm" id="l4-hash-btn">Compute SHA-256 Chain</button>' +
       '<button type="button" class="hdr-btn" id="l4-tamper-btn">Tamper +1 Byte</button>' +
       '</div>' +

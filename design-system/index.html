@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>W3C DTCG Tokens, APCA Contrast &amp; CycloneDX SBOM Foundry | Oktafian Bayu Prakosa, S.T.</title>
   <meta name="description" content="Perceptual OKLCH design tokens, WCAG 2.2 AA &amp; APCA Lc calculator, IEC 60617 vector SVG copier, and searchable 32-component SBOM.">
@@ -167,13 +167,13 @@
     <div class="personalize-row" style="margin-bottom:10px;">
       <label class="mono" style="font-size:0.8rem;">Foreground <input id="apca-fg" type="color" value="#F3F5F7"></label>
       <input id="apca-fg-hex" class="ask-input mono" type="text" value="#F3F5F7" maxlength="9" aria-label="Foreground hex color">
-      <label class="mono" style="font-size:0.8rem;">Background <input id="apca-bg" type="color" value="#0D1217"></label>
-      <input id="apca-bg-hex" class="ask-input mono" type="text" value="#0D1217" maxlength="9" aria-label="Background hex color">
+      <label class="mono" style="font-size:0.8rem;">Background <input id="apca-bg" type="color" value="#0E1114"></label>
+      <input id="apca-bg-hex" class="ask-input mono" type="text" value="#0E1114" maxlength="9" aria-label="Background hex color">
       <button type="button" class="hdr-btn" data-apca-preset="#064E3B,#ECF6F2">Emerald Mint</button>
       <button type="button" class="hdr-btn" data-apca-preset="#1E3A8A,#EEF4FF">Cobalt Tint</button>
       <button type="button" class="hdr-btn" data-apca-preset="#5EEAD4,#14332D">SCADA Active</button>
     </div>
-    <div id="apca-preview-box" style="padding:14px 16px;border-radius:8px;border:1px solid #334155;background:#0D1217;color:#F3F5F7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+    <div id="apca-preview-box" style="padding:14px 16px;border-radius:8px;border:1px solid #334155;background:#0E1114;color:#F3F5F7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
       <strong>Sample Technical Telemetry Copy (16px) &amp; Nominal 25.64 A Readout</strong>
       <span id="apca-score-pill" class="mono" style="font-weight:700;">WCAG 17.22:1 AAA · APCA Lc -100.6</span>
     </div>
@@ -258,8 +258,8 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -412,7 +412,7 @@
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -475,7 +475,7 @@
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
@@ -544,7 +544,7 @@
   <script src="../scripts/v16_3d_experience.js?v=20.0.0" defer></script>
   
   
-<script src="../scripts/app_design_system.js?v=13.0.0" defer></script>
+<script src="../scripts/app_design_system.js?v=20.0.0" defer></script>
 
   
 </body>

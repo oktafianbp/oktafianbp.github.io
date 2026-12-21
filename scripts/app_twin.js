@@ -52,7 +52,8 @@
     var isDay = hr >= 6 && hr <= 17;
     var pvW = isDay ? Math.round(540 * Math.sin(((hr - 6) / 11) * Math.PI)) : 0;
     var ledW = isDay ? 0 : 90;
-    var soc = isDay ? Math.min(98, 52 + Math.round((hr - 6) * 4.2)) : Math.max(38, 92 - (hr > 17 ? (hr - 17) * 5 : (hr + 6) * 4));
+    var nightHr = hr >= 18 ? (hr - 17) : (hr + 7);
+    var soc = isDay ? Math.min(98, 52 + Math.round((hr - 6) * 4.2)) : Math.max(38, Math.round(98 - nightHr * 3.8));
     var revHr = Math.round((soc / 100) * 36);
     if (byId("tw-solar-watts")) byId("tw-solar-watts").textContent = "+" + pvW + " W PV / " + ledW + " W LED";
     if (byId("tw-solar-soc")) byId("tw-solar-soc").textContent = soc + "% (" + revHr + " hr)";

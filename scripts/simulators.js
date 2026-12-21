@@ -699,7 +699,7 @@
     renderPlc();
   }
 
-  // Lab 04: Reference Architecture RBAC & Live SHA-256 Chain (Synthetic Data).
+  // Lab 04: Multi-Division RBAC & Live SHA-256 Chain (Anonymized Sample Parameters).
   var costRole = byId("cost-role"), costState = byId("cost-state"), costUnits = byId("cost-units"), costTampered = false;
   async function sha256Hex(str) {
     if (window.crypto && window.crypto.subtle && window.TextEncoder) {
@@ -711,7 +711,7 @@
   async function updateCostLab() {
     if (!costRole) return;
     var role = costRole.value, state = costState.value, units = parseInt(costUnits.value, 10);
-    byId("cost-units-val").textContent = units + " dummy units";
+    byId("cost-units-val").textContent = units + " sample units";
     var exw = units * 100000, fob = exw + units * 4500, cif = fob + units * 8800, ddp = cif + units * 9500;
     byId("cost-ladder-out").textContent = "EXW " + exw.toLocaleString("en-US") + " -> FOB " + fob.toLocaleString("en-US") + " -> DDP " + ddp.toLocaleString("en-US");
     var allow = role === "engineering" && state === "DRAFT";
@@ -737,7 +737,7 @@
         '<rect x="380" y="34" width="148" height="50" rx="4" fill="#1C232B" stroke="' + col + '" stroke-width="2"/>' +
         '<text x="454" y="56" text-anchor="middle" fill="' + col + '" font-family="monospace" font-size="12">' + (ok ? "SEALED" : "MISMATCH!") + "</text>" +
         '<text x="454" y="74" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">' + h2Cur.slice(0, 10) + "</text>" +
-        '<text x="14" y="122" fill="#A6B1BC" font-family="monospace" font-size="12">DDP TOTAL: ' + ddp.toLocaleString("en-US") + " minor units (dummy)</text>" +
+        '<text x="14" y="122" fill="#A6B1BC" font-family="monospace" font-size="12">DDP TOTAL: ' + ddp.toLocaleString("en-US") + " minor units (anonymized sample)</text>" +
         '<rect x="14" y="134" width="510" height="14" rx="3" fill="#34D399"/>';
     }
     var banner = byId("cost-audit-banner");
@@ -929,7 +929,7 @@
           verified_cycles: plcCycleCount,
           overlaps: 0
         } : null,
-        cost_governance_dummy: costRole ? {
+        cost_governance_sample: costRole ? {
           role: costRole.value,
           state: costState.value,
           units: parseInt(costUnits.value, 10),
@@ -972,7 +972,7 @@
         "- **Candidate / Engineer:** Oktafian Bayu Prakosa, S.T.",
         "- **Standards Applied:** IEC 60947-4-1, ISA-18.2 / IEC 62682, Modbus RTU RS-485",
         "- **Timestamp (UTC):** " + ts,
-        "- **CT Sizing & Contactor:** METSECT5MA030 (300/5 A Class 0.5) + Fuji SC-N2 50 A (+35% AC-3 margin)",
+        "- **CT Sizing & Contactor:** METSECT5MA030 (300/5 A Class 0.5) + Fuji SC-N2 40 A AC-3 (Ith 60 A, +35% margin)",
         "- **Measured Line Voltage (Reg 3020):** " + mv + " VAC",
         "- **Phase Current (Reg 3000):** " + mi + " A (Overcurrent trip threshold >= 29.49 A after 7.0 s debounce)",
         "- **Active Power (Reg 3060):** " + mp + " kW",
@@ -1107,20 +1107,21 @@
       return null;
     }
     var iNom = (kw * 1000) / (Math.sqrt(3) * v * pf * eff);
-    var iTrip = iNom * 1.15;
+    var iNomRounded = Number(iNom.toFixed(2));
+    var iTrip = Number((iNomRounded * 1.15).toFixed(2));
     var iInrush6 = iNom * 6.0;
     var iInrush7 = iNom * 7.0;
     var stdCts = [50, 75, 100, 150, 200, 250, 300, 400, 600, 800, 1000, 1500, 2000];
     var ctPrimary = stdCts.find(function (c) { return c >= Math.max(iInrush7 * 1.4, iNom * 1.5); }) || Math.ceil((iInrush7 * 1.4) / 100) * 100;
     var stdContactors = [12, 18, 25, 32, 40, 50, 65, 80, 95, 125, 150, 220, 300];
-    var contactorA = stdContactors.find(function (c) { return c >= iNom * 1.6; }) || Math.ceil(iNom * 1.6);
+    var contactorA = stdContactors.find(function (c) { return c >= iNom * 1.35; }) || Math.ceil(iNom * 1.35);
 
-    if (iecInom) iecInom.textContent = fmtNum(iNom, 2) + " A";
+    if (iecInom) iecInom.textContent = fmtNum(iNomRounded, 2) + " A";
     if (iecTrip) iecTrip.textContent = fmtNum(iTrip, 2) + " A (" + fmtNum(1.15, 2) + "x)";
     if (iecInrush) iecInrush.textContent = fmtNum(iInrush6, 1) + " - " + fmtNum(iInrush7, 1) + " A (DOL)";
     if (iecCt) iecCt.textContent = ctPrimary + "/5 A";
     if (iecAc3) iecAc3.textContent = contactorA + " A (AC-3)";
-    return { kw: kw, v: v, pf: pf, eff: eff, iNom: Number(iNom.toFixed(2)), ctPrimary: ctPrimary, contactorA: contactorA };
+    return { kw: kw, v: v, pf: pf, eff: eff, iNom: iNomRounded, ctPrimary: ctPrimary, contactorA: contactorA };
   }
 
   window.addEventListener("obp:langchange", function () {
@@ -1141,20 +1142,31 @@
         var res = computeIecSizing();
         if (!res) return;
         var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
-        var isCf = (window.location && window.location.hostname || "").indexOf(".pages.dev") !== -1;
-        var base = isCf ? "" : "https://oktafianbp-portfolio.pages.dev";
+        var host = (window.location && window.location.hostname) || "";
+        var isEdgeHost = host.indexOf(".pages.dev") !== -1 || host === "api.minutes.my.id" || host === "oktafian.minutes.my.id";
+        var bases = isEdgeHost ? [""] : ["https://api.minutes.my.id", "https://oktafianbp-portfolio.pages.dev"];
         var qs = "?kw=" + encodeURIComponent(res.kw) + "&v=" + encodeURIComponent(res.v) + "&pf=" + encodeURIComponent(res.pf) + "&eff=" + encodeURIComponent(res.eff);
         if (iecApiStatus) iecApiStatus.textContent = isId ? "Memverifikasi ke Edge API..." : "Verifying via /api/calc-motor...";
         iecVerifyBtn.disabled = true;
         var t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
-        var ctrl = typeof window.AbortController === "function" ? new window.AbortController() : null;
-        var tOut = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 3000) : null;
-        fetch(base + "/api/calc-motor" + qs, ctrl ? { cache: "no-store", signal: ctrl.signal } : { cache: "no-store" })
-          .then(function (r) {
-            if (tOut) window.clearTimeout(tOut);
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.json();
-          })
+        function fetchWithTimeout(url) {
+          var ctrl = typeof window.AbortController === "function" ? new window.AbortController() : null;
+          var tOut = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 2500) : null;
+          return fetch(url, ctrl ? { cache: "no-store", signal: ctrl.signal } : { cache: "no-store" })
+            .then(function (r) {
+              if (tOut) window.clearTimeout(tOut);
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            }, function (err) {
+              if (tOut) window.clearTimeout(tOut);
+              throw err;
+            });
+        }
+        var chain = fetchWithTimeout(bases[0] + "/api/calc-motor" + qs);
+        if (bases.length > 1) {
+          chain = chain.catch(function () { return fetchWithTimeout(bases[1] + "/api/calc-motor" + qs); });
+        }
+        chain
           .then(function (d) {
             var ms = Math.max(1, Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0));
             var remoteNom = d && d.computed ? Number(d.computed.i_nominal_a) : NaN;
@@ -1167,7 +1179,6 @@
             traceLog("IEC_API_VERIFY", "i_nom=" + remoteNom + " ms=" + ms);
           })
           .catch(function () {
-            if (tOut) window.clearTimeout(tOut);
             if (iecApiStatus) {
               iecApiStatus.textContent = isId
                 ? "Mode offline/statis: hasil lokal IEC 60947-4-1 tetap terhitung 100%."

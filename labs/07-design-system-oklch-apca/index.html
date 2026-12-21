@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) &amp; Web Security Lab | Engineering Report</title>
   <meta name="description" content="Zero-login interactive simulation report for Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) &amp; Web Security Lab.">
@@ -177,6 +177,9 @@
       
     </div>
     <div class="case-cta-bar">
+      
+      <a class="btn btn-outline btn-sm" href="../../design-system/" data-i18n="lab.cta_case">&lt;- Back to Case Study</a>
+      
       <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/oktafianbp.github.io/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_colab">Run Executable Copy in Google Colab (#@param)</a>
       
       <a class="btn btn-outline btn-sm" href="https://github.com/oktafianbp/oktafianbp.github.io" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_github">Inspect GitHub Repository</a>
@@ -195,6 +198,39 @@
     </div>
     
   </header>
+
+  
+  <section class="case-section lab-exec-card" aria-label="10-Second Executive Takeaway and System Summary">
+    <span class="item-kicker mono" data-i18n="lab.exec_kicker">10-SECOND EXECUTIVE TAKEAWAY · VERIFIED PROVENANCE</span>
+    <p class="lab-exec-lead"><strong>What This Simulation Proves:</strong> Audits W3C DTCG 2025.10 OKLCH light/dark palettes for WCAG 2.2 AA and perceptual APCA |Lc| contrast alongside brute-force HTTP 429 lockout enforcement.</p>
+    <div class="lab-exec-grid">
+      <div>
+        <span class="meta-label">Architecture &amp; Hardware Context</span>
+        <p>Calm Craft v20.0 DTCG token compiler (design-tokens/tokens.json -&gt; CSS/PDF/DOCX) verified across 44 light/dark surface-foreground pairs and Cloudflare edge security gates.</p>
+      </div>
+      <div>
+        <span class="meta-label">Key Engineering Trade-Off</span>
+        <p>OKLCH perceptual lightness locks consistent APCA readability across light paper (#F7F7F4) and dark graphite (#0E1114) without washed-out muted inks.</p>
+      </div>
+    </div>
+    
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Verified test summary for Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) &amp; Web Security Lab" style="margin-top:12px;">
+      <table class="swiss-table">
+        <thead>
+          <tr><th>Check</th><th>Design Target</th><th>Verified Output</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr><td><strong>WCAG 2.2 AA &amp; APCA Matrix</strong></td><td>44 v20.0 token pairs</td><td class="mono"><strong>44/44 PASS (|Lc| &gt;= 60, Primary 17.35:1)</strong></td></tr>
+          
+          <tr><td><strong>Brute-Force Lockout Gate</strong></td><td>25 rapid auth probes</td><td class="mono"><strong>20 blocked at HTTP 429 (5 tries / 15 m)</strong></td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+  </section>
+  
 
   
   <section class="case-section" aria-label="Tier-1 pre-computed parameter sweep">
@@ -587,8 +623,8 @@ NB07_EXPORT_OK</code></pre>
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -741,7 +777,7 @@ NB07_EXPORT_OK</code></pre>
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -804,7 +840,7 @@ NB07_EXPORT_OK</code></pre>
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
@@ -875,8 +911,8 @@ NB07_EXPORT_OK</code></pre>
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
-<script src="../../scripts/simulators.js?v=13.0.0" defer></script>
-<script src="../../scripts/lab_workbench.js?v=13.0.0" defer></script>
+<script src="../../scripts/simulators.js?v=20.0.0" defer></script>
+<script src="../../scripts/lab_workbench.js?v=20.0.0" defer></script>
 
   
 </body>

@@ -64,8 +64,19 @@
       spec_en: "Laravel 11 · 394 Tests · 6,255 Assertions · SHA-256 Chain · HTTP 304 ETag (-85% Payload)",
       spec_id: "Laravel 11 · 394 Tes · 6.255 Asersi · Rantai SHA-256 · HTTP 304 ETag (-85% Payload)",
       href: "projects/enterprise-cost-governance/",
-      cta_en: "Open Architecture ->",
-      cta_id: "Buka Arsitektur ->",
+      cta_en: "Open Case Study ->",
+      cta_id: "Buka Studi Kasus ->",
+    },
+    {
+      id: "plc",
+      img: "assets/diagrams/milk_filling_timing_diagram.svg",
+      title_en: "Siemens S7-1200 CPU 1214C Automated Filling PLC",
+      title_id: "PLC Siemens S7-1200 CPU 1214C Lini Pengisian Otomatis",
+      spec_en: "%I0.1 NC E-Stop · %I0.2 Photoelectric · %Q0.0/%Q0.1 Mutual Exclusion · 10,000-Scan Fuzzer (0 Overlaps)",
+      spec_id: "%I0.1 E-Stop NC · %I0.2 Fotolistrik · Interlock %Q0.0/%Q0.1 · Fuzzer 10.000 Scan (0 Konflik)",
+      href: "plc-studio/",
+      cta_en: "Open PLC Studio ->",
+      cta_id: "Buka Studio PLC ->",
     },
   ];
 
@@ -94,8 +105,8 @@
       sub: "500 ms Loop · 7.0 s DOL · <=2 ms Scan",
       proto_en: "IEC 61131-3 LAD/FBD/SCL OB1 scan + FreeRTOS Core 1 pinned protection task",
       proto_id: "Siklus OB1 IEC 61131-3 LAD/FBD/SCL + task proteksi deterministik Core 1 FreeRTOS",
-      proof_en: "29.49 A thermal trip latch in NVS + 50 A Fuji SC-N2 (+35% AC-3 margin)",
-      proof_id: "Latch trip arus >= 29,49 A ke NVS + kontaktor Fuji SC-N2 50 A (margin +35% AC-3)",
+      proof_en: "29.49 A thermal trip latch in NVS + Fuji SC-N2 40 A AC-3 (Ith 60 A, +35% margin)",
+      proof_id: "Latch trip arus >= 29,49 A ke NVS + kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, margin +35%)",
       dials: [
         { lbl_en: "Nominal Current", lbl_id: "Arus Nominal", val: "25.64 A", angle: 16 },
         { lbl_en: "DOL Debounce", lbl_id: "Debounce DOL", val: "7.0 s", angle: 34 },
@@ -157,8 +168,8 @@
   var isoState = { spread: 62, yaw: -22, pitch: 58 };
   var lightboxIdx = 0;
 
-  /* 1. Folvra Feathered Radial X-Ray Ink-on-Hover + GPU 3D Card Tilt (Single-Clock rAF) */
-  function initFolvraAndTilt() {
+  /* 1. Feathered Radial X-Ray Ink-on-Hover + GPU 3D Card Tilt (Single-Clock rAF) */
+  function initSpecRevealAndTilt() {
     var mediaBoxes = Array.prototype.slice.call(document.querySelectorAll(".studio-3d-media"));
     var states = mediaBoxes.map(function (box) {
       var card = box.closest(".studio-3d-card, .project-3d-plate");
@@ -259,7 +270,7 @@
       });
     });
 
-    // Keyboard & touch toggle buttons for Folvra X-Ray Blueprint overlay
+    // Keyboard & touch toggle buttons for X-Ray Blueprint overlay
     Array.prototype.slice.call(document.querySelectorAll("[data-toggle-xray]")).forEach(function (btn) {
       btn.addEventListener("click", function () {
         var card = btn.closest(".studio-3d-card, .project-3d-plate");
@@ -328,10 +339,10 @@
     });
   }
 
-  /* 3. Interactive GPU Exploded 3D OT-IT Stack + Saltmere 3D Instruments */
+  /* 3. Interactive GPU Exploded 3D OT-IT Stack + 3D Instrument Gauges */
   function renderIso3DInspector() {
     var ins = byId("iso3d-inspector");
-    var gauges = byId("saltmere-gauges");
+    var gauges = byId("instrument-gauges");
     var layers = Array.prototype.slice.call(document.querySelectorAll(".iso3d-layer"));
     var data = ISO3D_LAYERS[activeIsoIdx] || ISO3D_LAYERS[1];
     var isId = lang() === "id";
@@ -363,7 +374,7 @@
       gauges.innerHTML = "";
       data.dials.forEach(function (d) {
         var card = document.createElement("div");
-        card.className = "saltmere-dial";
+        card.className = "instrument-dial";
         var ns = "http://www.w3.org/2000/svg";
         var svg = document.createElementNS(ns, "svg");
         svg.setAttribute("viewBox", "0 0 60 36");
@@ -404,10 +415,10 @@
         svg.appendChild(hub);
 
         var valEl = document.createElement("span");
-        valEl.className = "saltmere-dial-val";
+        valEl.className = "instrument-dial-val";
         valEl.textContent = d.val;
         var lblEl = document.createElement("span");
-        lblEl.className = "saltmere-dial-lbl";
+        lblEl.className = "instrument-dial-lbl";
         lblEl.textContent = isId ? d.lbl_id : d.lbl_en;
         card.appendChild(svg);
         card.appendChild(valEl);
@@ -666,7 +677,7 @@
 
   window.addEventListener("obp:langchange", sync3DStudioLanguage);
 
-  initFolvraAndTilt();
+  initSpecRevealAndTilt();
   initOpticalScan();
   initExploded3D();
   initLightbox();

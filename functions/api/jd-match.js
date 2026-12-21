@@ -7,7 +7,7 @@
 const PRESETS = {
   power: "Electrical Power Distribution Engineer - 20 kV switchgear, PDKB live-line maintenance, IEEE 1366 SAIDI SAIFI reliability, PUIL 2020, IEC 60947 motor protection, ETAP, Solar PV LiFePO4, TOEFL >= 550.",
   automation: "Industrial Automation & PLC/SCADA Engineer - Siemens S7-1200 TIA Portal (LAD FBD SCL), Beckhoff TwinCAT 3, Modbus RTU RS-485, ANSI/ISA-101 HMI, IEC 61131-3 interlocks, E-Stop NC safety.",
-  datacenter: "Data Center Critical Infrastructure & Controls Engineer - 20 kV/400V electrical distribution, BMS/SCADA Modbus RS485, PT100 thermal telemetry, 300/5 A CT coordination, shift-ready, C1 English listening.",
+  datacenter: "Data Center Critical Infrastructure & Controls Engineer - 20 kV / 380 VAC electrical distribution, BMS/SCADA Modbus RS-485, PT100 thermal telemetry, 300/5 A CT coordination, shift-ready, C1 English listening.",
   software: "Industrial IoT & Full-Stack Systems Engineer - ESP32 Dual-Core FreeRTOS, MQTT Sparkplug B, Laravel 11 PHP 8.3, MySQL 8.0, Python SciPy, Docker, GitLab CI/CD, OWASP Top 10:2025, Cloudflare Edge.",
   risk: "Technology Risk & OT Security Consulting (Big 4) - Purdue ISA-95 segmentation, SHA-256 tamper-evident audit trails, role-based Segregation of Duties (RBAC), OWASP Top 10:2025, CycloneDX SBOM, IEEE 1366 ESG.",
 };
@@ -19,8 +19,8 @@ const RULES = [
   { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3", "thermal"], tag: "15 kW IEC 60947 Motor Protection & CT Sizing", track: "power", proofId: "motor" },
   { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC", track: "power", proofId: "plc" },
   { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA / HMI", track: "power", proofId: "motor" },
-  { kw: ["purdue", "isa-95", "iec 62443", "nist", "ot security", "ot-it", "segmentation", "industrial security"], tag: "Purdue ISA-95 & IEC 62443 OT Segmentation", track: "risk", proofId: "motor" },
-  { kw: ["iso 37001", "segregation", "rbac", "governance", "compliance", "big 4", "technology risk", "tech risk", "advisory", "risk"], tag: "role-based Segregation of Duties (RBAC) & RBAC", track: "risk", proofId: "cost" },
+  { kw: ["purdue", "isa-95", "iec 62443", "nist", "ot security", "ot-it", "segmentation", "industrial security"], tag: "Purdue ISA-95 & OT Segmentation (aligned with IEC 62443)", track: "risk", proofId: "motor" },
+  { kw: ["iso 37001", "segregation", "rbac", "governance", "compliance", "big 4", "technology risk", "tech risk", "advisory", "risk"], tag: "Role-Based Access Control (RBAC) & Segregation of Duties", track: "risk", proofId: "cost" },
   { kw: ["sha-256", "sha256", "tamper", "audit", "immutable", "hash chain", "ledger"], tag: "SHA-256 Tamper-Evident Audit Chain", track: "risk", proofId: "cost" },
   { kw: ["owasp", "zero-trust", "security", "appsec", "csp", "turnstile"], tag: "OWASP Top 10:2025 & Zero-Trust AppSec", track: "risk", proofId: "cost" },
   { kw: ["sbom", "cyclonedx", "ci/cd", "devsecops", "github actions", "gitlab", "docker", "osv", "gitleaks"], tag: "CycloneDX 1.6 SBOM & DevSecOps CI/CD", track: "systems", proofId: "labs" },
@@ -57,7 +57,7 @@ const PROOFS = {
   },
   cost: {
     id: "cost",
-    title: "Multi-Division Manufacturing Cost & Approval Governance [Clean-Room]",
+    title: "Multi-Division Manufacturing Cost Governance & Pricing Automation",
     org: "PT INKA (Persero) · 394 Automated Tests",
     case_study: "https://oktafianbp.github.io/projects/enterprise-cost-governance/",
     colab: "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb",
@@ -144,7 +144,7 @@ function evaluate(rawText, origin) {
 
   const meta = TRACKS[win];
   return {
-    version: "13.0.0",
+    version: "20.0.0",
     candidate: "Oktafian Bayu Prakosa, S.T.",
     deterministic: true,
     fit_verdict: matched.length >= 4 ? "STRONG_FIT" : (matched.length >= 1 ? "DIRECT_FIT" : "BASELINE"),

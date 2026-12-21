@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Dual-Core ESP32 Partitioning and 5 kV EMC Isolation for Sub-10 ms Web SCADA | Engineering Field Note</title>
   <meta name="description" content="How isolating Wi-Fi/WebSocket networking on Core 0 from deterministic RS-485 Modbus RTU and trip logic on Core 1 eliminates jitter and prevents brownout resets next to 380 VAC contactors.">
@@ -154,7 +154,7 @@
     
     <section style="margin-bottom:22px;">
       <h2 style="font-size:1.18rem;margin:0 0 8px;">1. Why Single-Loop Microcontrollers Drop Industrial Protection Deadlines</h2>
-      <p style="line-height:1.72;margin:0;">Combining TCP/IP Wi-Fi stacks, WebSocket frame serialization, and Modbus RTU polling inside a single Arduino loop() creates unbounded latency spikes whenever a browser client disconnects or Wi-Fi RSSI fluctuates. In a motor protection panel, a 400 ms network stall can delay overcurrent trip actuation or corrupt a 9600 bps RS-485 half-duplex frame boundary.</p>
+      <p style="line-height:1.72;margin:0;">Combining TCP/IP Wi-Fi stacks, WebSocket frame serialization, and Modbus RTU polling inside a single Arduino loop() creates unbounded latency spikes whenever a browser client disconnects or Wi-Fi RSSI fluctuates. In a motor protection panel, a 400 ms network stall can delay overcurrent trip actuation or corrupt a 9,600 bps RS-485 half-duplex frame boundary.</p>
     </section>
     
     <section style="margin-bottom:22px;">
@@ -200,8 +200,8 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -354,7 +354,7 @@
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -417,7 +417,7 @@
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>

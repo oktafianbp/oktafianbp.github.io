@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination | Engineering Report</title>
   <meta name="description" content="Zero-login interactive simulation report for Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination.">
@@ -154,7 +154,7 @@
       <div class="lab-kpi-tile">
         <span class="meta-label">Nominal Current</span>
         <strong class="mono">25.64 A</strong>
-        <span class="meta-unit">15 kW 400V</span>
+        <span class="meta-unit">15 kW, 380 VAC</span>
       </div>
       
       <div class="lab-kpi-tile">
@@ -177,6 +177,9 @@
       
     </div>
     <div class="case-cta-bar">
+      
+      <a class="btn btn-outline btn-sm" href="../../projects/motor-scada/" data-i18n="lab.cta_case">&lt;- Back to Case Study</a>
+      
       <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_colab">Run Executable Copy in Google Colab (#@param)</a>
       
       <a class="btn btn-outline btn-sm wasm-badge-btn" href="wasm/" data-i18n="lab.cta_wasm">Launch Live Python WASM (marimo)</a>
@@ -197,6 +200,39 @@
     </div>
     
   </header>
+
+  
+  <section class="case-section lab-exec-card" aria-label="10-Second Executive Takeaway and System Summary">
+    <span class="item-kicker mono" data-i18n="lab.exec_kicker">10-SECOND EXECUTIVE TAKEAWAY · VERIFIED PROVENANCE</span>
+    <p class="lab-exec-lead"><strong>What This Simulation Proves:</strong> Proves 300/5 A Class 0.5 CT (METSECT5MA030) prevents core saturation at 180 A DOL startup while 7.0 s debounce distinguishes normal 4.5 s spin-up from sustained &gt;= 29.49 A overload.</p>
+    <div class="lab-exec-grid">
+      <div>
+        <span class="meta-label">Architecture &amp; Hardware Context</span>
+        <p>15.00 kW 380 VAC compressor (I_nom = 25.64 A at cos(phi)*eta = 0.889), Fuji SC-N2 40 A AC-3 (Ith 60 A), Schneider PM2230 RS-485, MAX31865 PT100 IIR filter, Dual-Core ESP32.</p>
+      </div>
+      <div>
+        <span class="meta-label">Key Engineering Trade-Off</span>
+        <p>300/5 A CT delivers 1.4x linear margin over 7x DOL (179.5 A) instead of saturating like a 50/5 A CT, paired with 500 ms Core 1 protection isolated from &lt; 10 ms Core 0 HMI.</p>
+      </div>
+    </div>
+    
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Verified test summary for Lab 02: 15 kW Motor DOL Inrush Envelope &amp; CT 300/5 A vs 50/5 A Coordination" style="margin-top:12px;">
+      <table class="swiss-table">
+        <thead>
+          <tr><th>Check</th><th>Design Target</th><th>Verified Output</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr><td><strong>IEC 60947-4-1 Nominal / Trip</strong></td><td>15.00 kW @ 380 VAC, 0.889</td><td class="mono"><strong>25.64 A / &gt;= 29.49 A (1.15x)</strong></td></tr>
+          
+          <tr><td><strong>DOL Startup vs Locked Rotor</strong></td><td>7.0 s debounce window</td><td class="mono"><strong>4.5 s normal cleared · fault latched</strong></td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+  </section>
+  
 
   
   <section class="case-section" aria-label="Tier-1 pre-computed parameter sweep">
@@ -336,7 +372,7 @@ NB02_EXPORT_OK</code></pre>
     {
       &#34;label&#34;: &#34;Nominal Current&#34;,
       &#34;value&#34;: &#34;25.64 A&#34;,
-      &#34;unit&#34;: &#34;15 kW 400V&#34;
+      &#34;unit&#34;: &#34;15 kW, 380 VAC&#34;
     },
     {
       &#34;label&#34;: &#34;IEC Trip Threshold&#34;,
@@ -686,8 +722,8 @@ NB02_EXPORT_OK</code></pre>
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -840,7 +876,7 @@ NB02_EXPORT_OK</code></pre>
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -903,7 +939,7 @@ NB02_EXPORT_OK</code></pre>
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
@@ -974,8 +1010,8 @@ NB02_EXPORT_OK</code></pre>
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
-<script src="../../scripts/simulators.js?v=13.0.0" defer></script>
-<script src="../../scripts/lab_workbench.js?v=13.0.0" defer></script>
+<script src="../../scripts/simulators.js?v=20.0.0" defer></script>
+<script src="../../scripts/lab_workbench.js?v=20.0.0" defer></script>
 
   
 </body>

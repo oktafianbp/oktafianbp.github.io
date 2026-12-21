@@ -196,6 +196,22 @@ export async function onRequestPost(context) {
         .bind(inquiryId, nowIso, name, email, track, message)
         .run();
     }
+    // Optional non-blocking Cloudflare Email Service notification (strictly env-gated, zero hardcoded addresses, fail-open).
+    const emailFrom = context.env && String(context.env.CONTACT_FROM_EMAIL || "").trim();
+    const emailTo = context.env && String(context.env.CONTACT_TO_EMAIL || "").trim();
+    if (emailFrom && emailTo && context.env && context.env.EMAIL && typeof context.env.EMAIL.send === "function" && typeof context.waitUntil === "function") {
+      context.waitUntil(
+        Promise.resolve().then(() => context.env.EMAIL.send({
+          from: emailFrom,
+          to: emailTo,
+          replyTo: email,
+          subject: `[Portfolio Inquiry · ${track}] ${name}`,
+          text: `Inquiry ID: ${inquiryId}\nReceived: ${nowIso}\nFrom: ${name} <${email}>\nTrack: ${track}\n\n${message}`,
+        })).catch(() => {
+          // Fail-open: D1 row is already durably committed.
+        })
+      );
+    }
     // Opsi A: Optional non-blocking real-time Gmail notification via Apps Script Bridge
     // Runs strictly after Turnstile verification + D1 commit, guarded by CONTACT_WEBHOOK_SECRET, 100% fail-open.
     const webhookUrl = context.env && String(context.env.CONTACT_WEBHOOK_URL || "").trim();

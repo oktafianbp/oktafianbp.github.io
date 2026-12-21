@@ -42,7 +42,7 @@ def write_atom_feed(payload: dict) -> None:
     updated = payload.get("generated_at") or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     entries = []
     for rp in payload.get("repos", [])[:15]:
-        if rp.get("private") or rp.get("name") == "cover-letter-studio":
+        if rp.get("private"):
             continue
         name = html.escape(rp.get("name", ""))
         url = html.escape(rp.get("html_url", ""))
@@ -83,7 +83,7 @@ def main():
     repos = api_get(f"https://api.github.com/users/{OWNER}/repos?per_page=100&sort=pushed")
     items = []
     for r in sorted(repos, key=lambda x: x.get("pushed_at") or "", reverse=True):
-        if r.get("private") or r.get("name") == "cover-letter-studio":
+        if r.get("private"):
             continue
         name = r["name"]
         ci = {"name": "", "status": "none", "conclusion": "none", "updated_at": "", "url": ""}

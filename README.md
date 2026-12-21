@@ -16,6 +16,6 @@ Mirrored on Cloudflare Pages at **[https://oktafianbp-portfolio.pages.dev/](http
 
 ## Supporting Links & Verification Surfaces
 
-- **Case Studies & Archive:** [All 9 Projects](https://oktafianbp.github.io/projects/) · [3D CAD Gallery (6 Systems)](https://oktafianbp.github.io/3d-showcase/) · [9 Colab & WASM Labs](https://oktafianbp.github.io/labs/) · [4 Field Notes](https://oktafianbp.github.io/notes/)
+- **Case Studies & Archive:** [All 9 Projects](https://oktafianbp.github.io/projects/) · [3D CAD Gallery (7 Blender CAD GLBs: 6 Systems + Java Map)](https://oktafianbp.github.io/3d-showcase/) · [9 Colab & WASM Labs](https://oktafianbp.github.io/labs/) · [4 Field Notes](https://oktafianbp.github.io/notes/)
 - **Machine-Readable Dossier:** [JSON Resume](https://oktafianbp.github.io/resume.json) · [OpenAPI 3.1](https://oktafianbp-portfolio.pages.dev/api/openapi.json) · [Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json)
 - **Profiles:** [GitHub](https://github.com/oktafianbp) · [GitLab Mirror](https://gitlab.com/oktafianbp) · [LinkedIn](https://www.linkedin.com/in/oktafianbp)

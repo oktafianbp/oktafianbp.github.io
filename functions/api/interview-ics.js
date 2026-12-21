@@ -29,17 +29,18 @@ function addMinutes(stamp, mins) {
 
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
-  const trackKey = (url.searchParams.get("track") || "hybrid").toLowerCase();
-  const summaryBase = TRACK_MAP[trackKey] || TRACK_MAP.hybrid;
+  const rawTrack = (url.searchParams.get("track") || "hybrid").toLowerCase().trim();
+  const safeTrack = Object.prototype.hasOwnProperty.call(TRACK_MAP, rawTrack) ? rawTrack : "hybrid";
+  const summaryBase = TRACK_MAP[safeTrack];
   const start = cleanStamp((url.searchParams.get("start") || "").trim());
   const end = addMinutes(start, 45);
   const nowStamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-  const uid = `obp-${start}-${trackKey}@oktafianbp.github.io`;
+  const uid = `obp-${start}-${safeTrack}@oktafianbp.github.io`;
 
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Oktafian Bayu Prakosa//Industrial OS v13.0//EN",
+    "PRODID:-//Oktafian Bayu Prakosa//Engineering Portfolio v20.0//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
@@ -60,7 +61,7 @@ export async function onRequestGet(context) {
     status: 200,
     headers: {
       "Content-Type": "text/calendar; charset=utf-8",
-      "Content-Disposition": `attachment; filename="interview-oktafian-${trackKey}.ics"`,
+      "Content-Disposition": `attachment; filename="interview-oktafian-${safeTrack}.ics"`,
       "Access-Control-Allow-Origin": "*",
       "Cross-Origin-Resource-Policy": "cross-origin",
       "Cache-Control": "no-store",

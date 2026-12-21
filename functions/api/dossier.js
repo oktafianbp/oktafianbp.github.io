@@ -5,9 +5,9 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "19.0.0",
+    version: "20.0.0",
     architecture: {
-      mpa_pages: 21,
+      mpa_pages: 28,
       engineering_projects: 9,
       public_repos: 10,
       interactive_apps: 5,
@@ -33,7 +33,7 @@ export async function onRequestGet(context) {
       github: "https://github.com/oktafianbp",
       linkedin: "https://www.linkedin.com/in/oktafianbp/",
     },
-    industrial_os_apps: {
+    engineering_apps: {
       scada_control_room: "https://oktafianbp.github.io/scada/",
       plc_ladder_studio: "https://oktafianbp.github.io/plc-studio/",
       digital_twin_25d: "https://oktafianbp.github.io/twin/",

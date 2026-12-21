@@ -888,7 +888,7 @@
       telPill.textContent = label;
     }
     telBody.innerHTML = "";
-    (data.repos || []).filter(function (repo) { return repo && repo.name !== "cover-letter-studio"; }).slice(0, 10).forEach(function (repo) {
+    (data.repos || []).filter(function (repo) { return repo && !repo.private; }).slice(0, 10).forEach(function (repo) {
       var tr = document.createElement("tr");
       var tdName = document.createElement("td");
       var link = document.createElement("a");
@@ -948,7 +948,7 @@
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (list) {
           var merged = {
-            repos: list.filter(function (x) { return !x.private && x.name !== "cover-letter-studio"; }).map(function (x) {
+            repos: list.filter(function (x) { return !x.private; }).map(function (x) {
               var old = cachedSnap && cachedSnap.repos ? cachedSnap.repos.filter(function (o) { return o.name === x.name; })[0] : null;
               return { name: x.name, language: x.language || "Mixed", pushed_at: x.pushed_at || "", html_url: x.html_url, ci: old ? old.ci : { name: "CI", conclusion: "success" } };
             })
@@ -1047,12 +1047,159 @@
     }
   }
 
+  // /projects/ Hub Domain Filter Pills, Instant Keyword Search, Card #05 Dual-View Tabs, /labs/ Track Filters, Case Study Sticky TOC & Copy Code
+  (function initHubAndCaseStudyUi() {
+    var hubBtns = Array.prototype.slice.call(document.querySelectorAll("[data-hub-filter]"));
+    var hubSearch = byId("hub-proj-search");
+    var hubCards = Array.prototype.slice.call(document.querySelectorAll("[data-hub-card]"));
+    var hubRows = Array.prototype.slice.call(document.querySelectorAll("[data-hub-row]"));
+    var hubCount = byId("hub-match-count");
+    var activeHubFilter = "all";
+
+    function applyHubFilter() {
+      var q = (hubSearch && hubSearch.value || "").trim().toLowerCase();
+      var visCards = 0;
+      var visRows = 0;
+      hubCards.forEach(function (c) {
+        var doms = (c.getAttribute("data-hub-domains") || "").split(/\s+/);
+        var hay = c.getAttribute("data-hub-search") || "";
+        var ok = (activeHubFilter === "all" || doms.indexOf(activeHubFilter) !== -1) && (!q || hay.indexOf(q) !== -1);
+        c.hidden = !ok;
+        if (ok) visCards += 1;
+      });
+      hubRows.forEach(function (r) {
+        var doms = (r.getAttribute("data-hub-domains") || "").split(/\s+/);
+        var hay = r.getAttribute("data-hub-search") || "";
+        var ok = (activeHubFilter === "all" || doms.indexOf(activeHubFilter) !== -1) && (!q || hay.indexOf(q) !== -1);
+        r.hidden = !ok;
+        if (ok) visRows += 1;
+      });
+      if (hubCount) {
+        var isId = document.documentElement.lang === "id";
+        hubCount.textContent = isId
+          ? (visCards + " studi kasus · " + visRows + " repositori ditampilkan")
+          : (visCards + " flagships · " + visRows + " repositories shown");
+      }
+    }
+
+    function runWithTransition(fn) {
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce && typeof document.startViewTransition === "function") {
+        try { document.startViewTransition(fn); return; } catch (_e) {}
+      }
+      fn();
+    }
+
+    if (hubBtns.length) {
+      hubBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeHubFilter = btn.getAttribute("data-hub-filter") || "all";
+          hubBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          runWithTransition(applyHubFilter);
+        });
+      });
+      if (hubSearch) {
+        hubSearch.addEventListener("input", applyHubFilter);
+      }
+      window.addEventListener("obp:langchange", applyHubFilter);
+    }
+
+    // Card #05 Dual-View Media Tabs (Field 4G LTE Node <-> PLC S7-1200 Schematic)
+    Array.prototype.slice.call(document.querySelectorAll("[data-dual-media-stage]")).forEach(function (stage) {
+      var tabs = Array.prototype.slice.call(stage.querySelectorAll("[data-dual-tab]"));
+      var panels = Array.prototype.slice.call(stage.querySelectorAll("[data-dual-panel]"));
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var target = tab.getAttribute("data-dual-tab");
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute("data-dual-panel") !== target;
+          });
+        });
+      });
+    });
+
+    // /labs/ Track Filter Pills
+    var labBtns = Array.prototype.slice.call(document.querySelectorAll("[data-lab-filter]"));
+    var labCards = Array.prototype.slice.call(document.querySelectorAll("[data-lab-card]"));
+    var labCount = byId("labs-filter-count");
+    if (labBtns.length && labCards.length) {
+      var activeLabFilter = "all";
+      function applyLabFilter() {
+        var shown = 0;
+        labCards.forEach(function (c) {
+          var tags = (c.getAttribute("data-lab-tracks") || "").split(/\s+/);
+          var ok = activeLabFilter === "all" || tags.indexOf(activeLabFilter) !== -1;
+          c.hidden = !ok;
+          if (ok) shown += 1;
+        });
+        if (labCount) {
+          var isId = document.documentElement.lang === "id";
+          labCount.textContent = isId
+            ? (shown + " / " + labCards.length + " laporan simulasi ditampilkan")
+            : (shown + " / " + labCards.length + " simulation reports shown");
+        }
+      }
+      labBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeLabFilter = btn.getAttribute("data-lab-filter") || "all";
+          labBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+          runWithTransition(applyLabFilter);
+        });
+      });
+      window.addEventListener("obp:langchange", applyLabFilter);
+    }
+
+    // Case Study Sticky TOC Active Section Highlight
+    var tocNav = byId("case-sticky-toc");
+    if (tocNav && "IntersectionObserver" in window) {
+      var tocLinks = Array.prototype.slice.call(tocNav.querySelectorAll("[data-toc-link]"));
+      var targets = tocLinks.map(function (a) { return byId(a.getAttribute("data-toc-link")); }).filter(Boolean);
+      if (targets.length) {
+        var tocIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (ent) {
+            if (!ent.isIntersecting) return;
+            var id = ent.target.id;
+            tocLinks.forEach(function (a) {
+              var on = a.getAttribute("data-toc-link") === id;
+              a.classList.toggle("is-active", on);
+              if (on) a.setAttribute("aria-current", "true");
+              else a.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+        targets.forEach(function (el) { tocIo.observe(el); });
+      }
+    }
+
+    // 1-Click Copy Code Button on Case Study Pages
+    Array.prototype.slice.call(document.querySelectorAll("[data-copy-code-target]")).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-copy-code-target");
+        var codeEl = byId(tid);
+        if (!codeEl) return;
+        var txt = codeEl.textContent || "";
+        var isId = document.documentElement.lang === "id";
+        copyText(txt, isId ? "Cuplikan kode berhasil disalin." : "Code excerpt copied to clipboard.");
+        var orig = btn.textContent;
+        btn.textContent = isId ? "Tersalin" : "Copied";
+        var statusEl = byId("case-code-copy-status");
+        if (statusEl) statusEl.textContent = isId ? "Cuplikan kode disalin ke clipboard." : "Code copied to clipboard.";
+        window.setTimeout(function () { btn.textContent = orig; }, 1600);
+      });
+    });
+  })();
+
   // Strictly lazy-load private presenter module ONLY when ?admin=1 is explicitly active.
   try {
     var spAdmin = new URLSearchParams(window.location.search || "");
     if (spAdmin.get("admin") === "1") {
       var admScript = document.createElement("script");
-      admScript.src = ROOT + "scripts/admin_presenter.js?v=19.0.0";
+      admScript.src = ROOT + "scripts/admin_presenter.js?v=20.0.0";
       admScript.defer = true;
       document.head.appendChild(admScript);
     }

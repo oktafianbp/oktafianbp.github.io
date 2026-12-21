@@ -508,7 +508,7 @@ L 0 3.5
      </g>
     </g>
     <g id="text_9">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="225.489165" y="292.883185" transform="rotate(-0 225.489165 292.883185)">(Synthetic) CIF Consolidated Unit Quote (M IDR)</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="225.489165" y="292.883185" transform="rotate(-0 225.489165 292.883185)">(Anonymized) CIF Consolidated Unit Quote (M IDR)</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -662,7 +662,7 @@ L 398.327626 265.044591
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_19">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="225.489165" y="14.798437" transform="rotate(-0 225.489165 14.798437)">Synthetic FX Shock VaR Distribution (100,000 Trials)</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="225.489165" y="14.798437" transform="rotate(-0 225.489165 14.798437)">FX Shock VaR Distribution (100,000 Trials, Anonymized)</text>
    </g>
    <g id="legend_1">
     <g id="line2d_27">
@@ -941,7 +941,7 @@ L 793.081472 28.913039
      </g>
     </g>
     <g id="text_37">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="415.15494" y="142.921514" transform="rotate(-90 415.15494 142.921514)">Median Unit Bid (Million IDR) (Synthetic)</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="415.15494" y="142.921514" transform="rotate(-90 415.15494 142.921514)">Median Unit Bid (Million IDR) (Anonymized)</text>
     </g>
    </g>
    <g id="patch_60">

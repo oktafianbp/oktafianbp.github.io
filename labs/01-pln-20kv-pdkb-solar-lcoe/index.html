@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>Lab 01: PT PLN 20 kV PDKB Reliability (Part A) &amp; KKN RTH Cingkrang Solar LCOE (Part B) | Engineering Report</title>
   <meta name="description" content="Zero-login interactive simulation report for Lab 01: PT PLN 20 kV PDKB Reliability (Part A) &amp; KKN RTH Cingkrang Solar LCOE (Part B).">
@@ -171,12 +171,15 @@
       
       <div class="lab-kpi-tile">
         <span class="meta-label">SAIDI / SAIFI Cut</span>
-        <strong class="mono">&gt;55% / 68%</strong>
+        <strong class="mono">&gt; 55% / 68%</strong>
         <span class="meta-unit">IEEE 1366</span>
       </div>
       
     </div>
     <div class="case-cta-bar">
+      
+      <a class="btn btn-outline btn-sm" href="../../projects/pln-20kv-pdkb/" data-i18n="lab.cta_case">&lt;- Back to Case Study</a>
+      
       <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_colab">Run Executable Copy in Google Colab (#@param)</a>
       
       <a class="btn btn-outline btn-sm" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_github">Inspect GitHub Repository</a>
@@ -197,6 +200,39 @@
   </header>
 
   
+  <section class="case-section lab-exec-card" aria-label="10-Second Executive Takeaway and System Summary">
+    <span class="item-kicker mono" data-i18n="lab.exec_kicker">10-SECOND EXECUTIVE TAKEAWAY · VERIFIED PROVENANCE</span>
+    <p class="lab-exec-lead"><strong>What This Simulation Proves:</strong> Verifies 18,143.197 kWh preserved across 347 signed PT PLN 20 kV PDKB jobs (&gt; 55% SAIDI cut) and 25,000-trial pvlib LCOE confirming 87.6% CAPEX savings for 600 Wp off-grid solar street lighting.</p>
+    <div class="lab-exec-grid">
+      <div>
+        <span class="meta-label">Architecture &amp; Hardware Context</span>
+        <p>20 kV radial distribution model in pandapower (SPLN/PUIL +/- 5% voltage bounds) paired with Gunung Kidul clear-sky pvlib hourly solar dispatch for six 100 Wp LiFePO4 poles.</p>
+      </div>
+      <div>
+        <span class="meta-label">Key Engineering Trade-Off</span>
+        <p>Energized PDKB bypass preserves customer continuity with 0 HSE/K3 incidents, while off-grid LiFePO4 cuts unit CAPEX from Rp 2,036,000 to Rp 253,000 per pole.</p>
+      </div>
+    </div>
+    
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Verified test summary for Lab 01: PT PLN 20 kV PDKB Reliability (Part A) &amp; KKN RTH Cingkrang Solar LCOE (Part B)" style="margin-top:12px;">
+      <table class="swiss-table">
+        <thead>
+          <tr><th>Check</th><th>Design Target</th><th>Verified Output</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr><td><strong>20 kV PDKB Preserved Energy</strong></td><td>347 signed jobs (IEEE 1366)</td><td class="mono"><strong>18,143.197 kWh (&gt; 55% SAIDI cut)</strong></td></tr>
+          
+          <tr><td><strong>600 Wp Solar PV LCOE &amp; CAPEX</strong></td><td>25,000 Monte Carlo trials</td><td class="mono"><strong>87.6% CAPEX cut · JUPAMU DOI</strong></td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+  </section>
+  
+
+  
   <section class="case-section" aria-label="Tier-1 pre-computed parameter sweep">
     <h2 data-i18n="lab.sec1_h2">1. Instant Parameter Sweep Explorer (Tier-1, Zero Login)</h2>
     <div class="sweep-card">
@@ -215,7 +251,7 @@
       </div>
       <p class="item-org" id="lab-sweep-note">Move slider or use - / + steppers to inspect pre-computed notebook sweep states (&lt; 1 ms client latency).</p>
     </div>
-    <script type="application/json" id="lab-sweep-data">{"param_label": "PDKB Live-Line Adoption Coverage (%)", "unit": "%", "min": 20, "max": 100, "step": 20, "default": 100, "points": [{"p": 20, "k1": "3,628.6 kWh", "k2": "~11% SAIDI cut · 69 jobs", "note": "69 jobs live-line; baseline SAIDI reduction ~11%."}, {"p": 40, "k1": "7,257.3 kWh", "k2": "~22% SAIDI cut · 139 jobs", "note": "139 jobs live-line; SAIDI cut ~22%."}, {"p": 60, "k1": "10,885.9 kWh", "k2": "~33% SAIDI cut · 208 jobs", "note": "208 jobs live-line; SAIDI cut ~33%."}, {"p": 80, "k1": "14,514.6 kWh", "k2": "~44% SAIDI cut · 278 jobs", "note": "278 jobs live-line; SAIDI cut ~44%."}, {"p": 100, "k1": "18,143.2 kWh", "k2": ">55% SAIDI cut · 0 HSE/K3", "note": "Verified PT PLN (Persero) 347 PDKB jobs (>55% SAIDI cut)."}]}</script>
+    <script type="application/json" id="lab-sweep-data">{"param_label": "PDKB Live-Line Adoption Coverage (%)", "unit": "%", "min": 20, "max": 100, "step": 20, "default": 100, "points": [{"p": 20, "k1": "3,628.6 kWh", "k2": "~11% SAIDI cut · 69 jobs", "note": "69 jobs live-line; baseline SAIDI reduction ~11%."}, {"p": 40, "k1": "7,257.3 kWh", "k2": "~22% SAIDI cut · 139 jobs", "note": "139 jobs live-line; SAIDI cut ~22%."}, {"p": 60, "k1": "10,885.9 kWh", "k2": "~33% SAIDI cut · 208 jobs", "note": "208 jobs live-line; SAIDI cut ~33%."}, {"p": 80, "k1": "14,514.6 kWh", "k2": "~44% SAIDI cut · 278 jobs", "note": "278 jobs live-line; SAIDI cut ~44%."}, {"p": 100, "k1": "18,143.2 kWh", "k2": "> 55% SAIDI cut · 0 HSE/K3", "note": "Verified PT PLN (Persero) 347 PDKB jobs (> 55% SAIDI cut)."}]}</script>
   </section>
   
 
@@ -350,7 +386,7 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
     },
     {
       &#34;label&#34;: &#34;SAIDI / SAIFI Cut&#34;,
-      &#34;value&#34;: &#34;&gt;55% / 68%&#34;,
+      &#34;value&#34;: &#34;&gt; 55% / 68%&#34;,
       &#34;unit&#34;: &#34;IEEE 1366&#34;
     }
   ],
@@ -471,9 +507,8 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
   },
   &#34;raw_metrics&#34;: {
     &#34;official_signed_pdkb_kwh&#34;: 18143.197,
-    &#34;official_revenue_idr&#34;: 20566420.53,
     &#34;pdkb_jobs_total&#34;: 347,
-    &#34;customers_peak&#34;: 908834,
+    &#34;network_scope&#34;: &#34;Regional 20 kV Distribution Network&#34;,
     &#34;feeder_current_range_a&#34;: &#34;90 - 96 A&#34;,
     &#34;esg_tco2e_avoided&#34;: 15.78,
     &#34;pv_600wp_annual_yield_kwh&#34;: 1161.8,
@@ -570,8 +605,8 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
       {
         &#34;p&#34;: 100,
         &#34;k1&#34;: &#34;18,143.2 kWh&#34;,
-        &#34;k2&#34;: &#34;&gt;55% SAIDI cut · 0 HSE/K3&#34;,
-        &#34;note&#34;: &#34;Verified PT PLN (Persero) 347 PDKB jobs (&gt;55% SAIDI cut).&#34;
+        &#34;k2&#34;: &#34;&gt; 55% SAIDI cut · 0 HSE/K3&#34;,
+        &#34;note&#34;: &#34;Verified PT PLN (Persero) 347 PDKB jobs (&gt; 55% SAIDI cut).&#34;
       }
     ]
   },
@@ -624,8 +659,8 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/">3D CAD Gallery (6)</a></li>
-            <li><a href="../../projects/">All 9 Projects Archive</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
             <li><a href="../../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
@@ -778,7 +813,7 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
         <button type="button" class="ask-chip-btn" data-ask-q="When can he start and is he open to shift and relocation?" data-i18n="ask.chip4">Shift work &amp; relocation readiness?</button>
       </div>
       <div id="ask-thread" class="ask-thread" aria-live="polite" role="log"></div>
-      <form id="ask-form" class="ask-form" action="javascript:void(0)">
+      <form id="ask-form" class="ask-form">
         <label for="ask-input" class="sr-only">Ask a question about Oktafian's verified experience</label>
         <input id="ask-input" class="ask-input" type="text" maxlength="320" data-i18n-placeholder="ask.placeholder" placeholder="Type any question in EN or ID (e.g. PT PLN 20 kV results? / Shift &amp; relocation?)...">
         <button type="submit" class="btn btn-primary btn-sm" id="ask-send-btn" data-i18n="ask.btn">Ask</button>
@@ -841,7 +876,7 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
         <h2 id="mockup-lb-title" data-i18n="lb.title">Field &amp; System Evidence Plate</h2>
       </div>
       <div class="deck-controls">
-        <span id="mockup-lb-count" class="mono">1 / 5</span>
+        <span id="mockup-lb-count" class="mono">1 / 6</span>
         <button id="mockup-lb-zoom" type="button" class="hdr-btn mockup-lb-zoom" data-i18n="lb.zoom">Zoom 2x</button>
         <button type="button" class="hdr-btn" id="mockup-lb-prev" data-i18n="lb.prev">Prev</button>
         <button type="button" class="hdr-btn" id="mockup-lb-next" data-i18n="lb.next">Next</button>
@@ -912,8 +947,8 @@ site-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
-<script src="../../scripts/simulators.js?v=13.0.0" defer></script>
-<script src="../../scripts/lab_workbench.js?v=13.0.0" defer></script>
+<script src="../../scripts/simulators.js?v=20.0.0" defer></script>
+<script src="../../scripts/lab_workbench.js?v=20.0.0" defer></script>
 
   
 </body>
