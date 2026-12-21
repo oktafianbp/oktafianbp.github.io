@@ -253,7 +253,7 @@
     },
     {
       "name": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
-      "description": "Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations across 10,000 invariant fuzzer scans. Paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor ESP32 fire escalation hardware.",
+      "description": "Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations across 10,000 invariant fuzzer scans. Paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3 sensor ESP32 fire escalation hardware.",
       "highlights": [
         "10 IEC 61131-3 Modules",
         "93.34% Soil Edge ML",
@@ -276,7 +276,7 @@
     "version": "20.0.0",
     "track": "power",
     "lastModified": "2026-12-17T00:00:00Z",
-    "manifestDigest": "9d5a1864fddd",
+    "manifestDigest": "f31d1499325d",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "engineeringApps": 5,

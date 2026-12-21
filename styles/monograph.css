@@ -462,30 +462,31 @@ h3 {
   line-height: 1.24;
 }
 
-/* Band 1: Hero (Mobile-First Stacked -> Desktop 58/42 Split, fits 1280x720 ATF) */
+/* Band 1: Hero (Mobile-First Stacked -> Desktop 59/41 Split, fits 1280x720 ATF) */
 .hero-band {
-  padding-block: clamp(0.85rem, 1.8vh, 1.35rem) clamp(1rem, 2vh, 1.6rem);
+  padding-block: clamp(0.6rem, 1.2vh, 1rem) clamp(0.75rem, 1.5vh, 1.2rem);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .hero-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1rem, 2.2vw, 2rem);
-  align-items: center;
+  gap: clamp(0.9rem, 1.8vw, 1.6rem);
+  align-items: start;
 }
 
 .hero-copy h1 {
-  margin: 0 0 8px;
-  font-size: clamp(1.75rem, 1.28rem + 1.85vw, 2.68rem);
+  margin: 0 0 6px;
+  font-size: clamp(1.62rem, 1.18rem + 1.55vw, 2.38rem);
+  line-height: 1.15;
 }
 
 .hero-lead {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   max-width: 60ch;
   color: var(--ink-muted);
-  font-size: clamp(0.92rem, 0.88rem + 0.18vw, 0.98rem);
-  line-height: 1.5;
+  font-size: clamp(0.9rem, 0.87rem + 0.14vw, 0.96rem);
+  line-height: 1.46;
 }
 
 .hero-ctas {
@@ -2938,7 +2939,8 @@ html[data-theme="dark"] .case-toc-bar.is-sticky-toc a:hover {
 /* STATE 3: Wide Laptop & Desktop (>= 62rem / 992px) */
 @media (min-width: 62rem) {
   .hero-layout {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    align-items: start;
   }
   .purdue-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

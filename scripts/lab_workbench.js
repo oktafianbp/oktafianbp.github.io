@@ -121,7 +121,7 @@
     });
     runHash(true);
   } else if (slug === "05-fire-multisensor-roc-calibration") {
-    var b5 = makeBox("Interactive 3-Sensor Fusion RoC Threshold & C99 Header Tuner [SIMULATED]");
+    var b5 = makeBox("Interactive 3 Sensor Fusion RoC Threshold & C99 Header Tuner [SIMULATED]");
     b5.innerHTML +=
       '<div class="kv-grid">' +
       '<div class="kv-box"><label class="kv-key" for="l5-temp">Temp Ceiling (C): <span id="l5-temp-v">30</span></label><input id="l5-temp" type="range" min="26" max="55" value="30" style="width:100%;"></div>' +

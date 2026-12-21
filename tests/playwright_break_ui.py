@@ -174,7 +174,9 @@ def _gate_id_mode_english_leak(browser, base_url: str, failures: list[str]) -> N
                 'Kartasura',
                 'Engineering Development Center',
                 'clean-room',
-                '18.143,197'
+                '18.143,197',
+                '6 sistem 3D Blender CAD di atas',
+                '3-sensor'
             ];
             const txt = document.body.innerText || '';
             const leakedBody = forbidden.filter(s => txt.toLowerCase().includes(s.toLowerCase()));
@@ -190,38 +192,61 @@ def _gate_id_mode_english_leak(browser, base_url: str, failures: list[str]) -> N
         }""")
         if res["lang"] != "id" or res["leakedBody"] or res["leakedAlt"]:
             failures.append(f"ID-Mode English-Leak Gate failed: {res}")
+
+        # Verify subdirectory route /projects/motor-scada/?lang=id renders Indonesian case study (never homepage EN).
+        page.goto(f"{base_url}/projects/motor-scada/index.html?lang=id", wait_until="networkidle")
+        page.wait_for_timeout(250)
+        sub_res = page.evaluate("""() => {
+            const h1 = (document.querySelector('h1')?.textContent || '').trim();
+            const txt = document.body.innerText || '';
+            return {
+                lang: document.documentElement.lang,
+                h1,
+                hasPanel: !!document.querySelector('.panel-dissection'),
+                isHomepageLeak: txt.includes('INTERACTIVE ENGINEERING WORKSPACES') || txt.includes('What Oktafian Brings to Your Engineering Team'),
+                hasIdHeading: h1.toLowerCase().includes('proteksi motor')
+            };
+        }""")
+        if sub_res["lang"] != "id" or not sub_res["hasPanel"] or sub_res["isHomepageLeak"] or not sub_res["hasIdHeading"]:
+            failures.append(f"Subpage ID-Mode Gate (/projects/motor-scada/?lang=id) failed: {sub_res}")
     finally:
         ctx.close()
 
 
 def _gate_hero_atf_and_lang(browser, base_url: str, failures: list[str]) -> None:
-    """Gate 2: Desktop 1280x720 Hero plate above-the-fold and always-visible #lang-toggle."""
-    ctx = browser.new_context(viewport={"width": 1280, "height": 720})
-    page = ctx.new_page()
-    try:
-        page.goto(f"{base_url}/index.html", wait_until="networkidle")
-        page.wait_for_timeout(150)
-        res = page.evaluate("""() => {
-            const langBtn = document.getElementById('lang-toggle');
-            const plate = document.querySelector('#top .hero-plate-v10');
-            if (!langBtn || !plate) return { ok: false, reason: 'missing_el' };
-            const lr = langBtn.getBoundingClientRect();
-            const lcs = getComputedStyle(langBtn);
-            const pr = plate.getBoundingClientRect();
-            const visH = Math.max(0, Math.min(pr.bottom, 720) - Math.max(pr.top, 0));
-            const ratio = pr.height > 0 ? visH / pr.height : 0;
-            return {
-                ok: lcs.display !== 'none' && lr.width > 30 && pr.top >= 0 && pr.top < 720 && ratio >= 0.6,
-                langW: Math.round(lr.width),
-                plateTop: Math.round(pr.top),
-                plateBottom: Math.round(pr.bottom),
-                visibleRatio: Number(ratio.toFixed(2))
-            };
-        }""")
-        if not res.get("ok"):
-            failures.append(f"Hero ATF & Header Lang Gate failed at 1280x720: {res}")
-    finally:
-        ctx.close()
+    """Gate 2: Desktop 1280x720 Hero plate above-the-fold, single-row 5-pill lens, and always-visible #lang-toggle."""
+    for label, qs in (("EN", ""), ("ID", "?lang=id")):
+        ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+        page = ctx.new_page()
+        try:
+            page.goto(f"{base_url}/index.html{qs}", wait_until="networkidle")
+            page.wait_for_timeout(220)
+            res = page.evaluate("""() => {
+                const langBtn = document.getElementById('lang-toggle');
+                const plate = document.querySelector('#top .hero-plate-v10');
+                const pills = Array.from(document.querySelectorAll('#top .hero-lens-pill'));
+                if (!langBtn || !plate || pills.length !== 5) return { ok: false, reason: 'missing_el', pills: pills.length };
+                const lr = langBtn.getBoundingClientRect();
+                const lcs = getComputedStyle(langBtn);
+                const pr = plate.getBoundingClientRect();
+                const visH = Math.max(0, Math.min(pr.bottom, 720) - Math.max(pr.top, 0));
+                const ratio = pr.height > 0 ? visH / pr.height : 0;
+                const tops = pills.map(p => Math.round(p.getBoundingClientRect().top));
+                const singleRow = (Math.max(...tops) - Math.min(...tops)) <= 6;
+                return {
+                    ok: lcs.display !== 'none' && lr.width > 30 && pr.top >= 0 && pr.top < 720 && ratio >= 0.7 && singleRow,
+                    langW: Math.round(lr.width),
+                    plateTop: Math.round(pr.top),
+                    plateBottom: Math.round(pr.bottom),
+                    visibleRatio: Number(ratio.toFixed(2)),
+                    singleRow,
+                    pillTops: tops
+                };
+            }""")
+            if not res.get("ok"):
+                failures.append(f"Hero ATF & Header Lang Gate ({label}) failed at 1280x720: {res}")
+        finally:
+            ctx.close()
 
 
 def _gate_section_sequence_hr(browser, base_url: str, failures: list[str]) -> None:
@@ -658,7 +683,13 @@ def main() -> int:
             # 22. Service Worker SWR offline reload
             sw_ready = page.evaluate("""async () => {
                 if (!('serviceWorker' in navigator)) return false;
-                try { const r = await navigator.serviceWorker.ready; return !!(r && r.active); } catch (e) { return false; }
+                try {
+                    const r = await Promise.race([
+                        navigator.serviceWorker.ready,
+                        new Promise(res => setTimeout(() => res(null), 4000))
+                    ]);
+                    return !!(r && r.active);
+                } catch (e) { return false; }
             }""")
             if sw_ready:
                 ctx.set_offline(True)

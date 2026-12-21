@@ -547,7 +547,7 @@
       "badge": "PLC AUTOMATION & EDGE IIOT SUITE",
       "title": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
       "org": "UII Automation & Embedded Systems Labs · 2024 - 2025",
-      "summary": "Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations across 10,000 invariant fuzzer scans. Paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3-sensor ESP32 fire escalation hardware.",
+      "summary": "Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations across 10,000 invariant fuzzer scans. Paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3 sensor ESP32 fire escalation hardware.",
       "metrics": [
         "10 IEC 61131-3 Modules",
         "93.34% Soil Edge ML",
@@ -598,7 +598,7 @@
         "Execute optical soil fertility inference inside MCU memory (< 5 KB) under an 18 Wh daily solar battery budget.",
         "Suppress single-sensor false fire alerts caused by ambient dust or transient humidity spikes."
       ],
-      "decision": "Coded rung-0 NC E-Stop interlocks in Siemens S7-1200 LAD/SCL + TwinCAT 3 ST tested across 10,000 invariant fuzzer cycles, alongside compiled Gaussian Naive Bayes weights (56 B SRAM) and 3-sensor ROC fusion.",
+      "decision": "Coded rung-0 NC E-Stop interlocks in Siemens S7-1200 LAD/SCL + TwinCAT 3 ST tested across 10,000 invariant fuzzer cycles, alongside compiled Gaussian Naive Bayes weights (56 B SRAM) and 3 sensor ROC fusion.",
       "tradeoffs": [
         {
           "choice": "Hardwired Normally Closed (%I0.1 NC) E-Stop over Normally Open Contact",
@@ -617,13 +617,13 @@
         { "metric": "PLC Safety Fuzzer (S7-1200)", "target": "0 Conveyor/Valve Overlaps", "verified": "10,000 scans · 0 violations", "method": "Lab 06 Python WASM Fuzzer" },
         { "metric": "PLC Control Scope", "target": "LAD / FBD / SCL + TwinCAT 3", "verified": "10 modules + TIA demo video", "method": "TIA Portal S7-PLCSIM" },
         { "metric": "Solar 4G LTE Soil Accuracy", "target": "On-Device 56 B Naive Bayes", "verified": "93.34% (n = 50) · Rp 2,302,000 BOM", "method": "UII DSpace Thesis 58423" },
-        { "metric": "3-Sensor Fire Fusion", "target": "IR + DHT11 >= 30.0 °C + MQ-135", "verified": "97.8% TPR · -89% false alarms", "method": "Lab 05 50k-Frame ROC" }
+        { "metric": "3 Sensor Fire Fusion", "target": "IR + DHT11 >= 30.0 °C + MQ-135", "verified": "97.8% TPR · -89% false alarms", "method": "Lab 05 50k-Frame ROC" }
       ],
       "what_broke": "Streaming raw optical waveforms over SIM7000E drained small LiFePO4 batteries rapidly during rural weak-signal retries. Compiling Naive Bayes weights directly into a zero-malloc C99 header cut active cellular TX duration dramatically while keeping offline classification alive.",
       "outcomes": [
         "Completed 10,000-cycle PLC safety property fuzzing with 0 mutual-exclusion or E-Stop violations.",
         "Defended UII Solar 4G LTE Bachelor Thesis (DSpace 58423) at 93.34% field moisture accuracy and zero hardware budget variance (Rp 2,302,000).",
-        "Delivered 3-sensor ESP32 fire early warning unit (DHT11 + MQ-135 + IR flame) at 97.8% fusion sensitivity."
+        "Delivered 3 sensor ESP32 fire early warning unit (DHT11 + MQ-135 + IR flame) at 97.8% fusion sensitivity."
       ],
       "equation": "P(Class | R,G,B) ~ P(Class) * prod_c N(x_c ; mu_c, sigma_c^2) | %Q0.1_Fill := %I0.2_Bottle AND NOT %Q0.0_Conv AND %I0.1_NC_EStop",
       "code_lang": "IEC 61131-3 SCL (Mutual Exclusion Interlock)",
@@ -865,7 +865,7 @@
       "year": "2024",
       "cat": "iiot",
       "badge": "SENSOR FUSION HARDWARE · ESP32",
-      "title": "Autonomous ESP32 3-Sensor Forest Fire Early Warning Node",
+      "title": "Autonomous ESP32 3 Sensor Forest Fire Early Warning Node",
       "org": "UII Disaster Mitigation Systems · Dec 2024",
       "summary": "Soldered standalone ESP32 early-warning hardware fusing IR Flame (< 2000), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800) into a 3-stage LED/buzzer escalation state machine with SSD1306 OLED live readout.",
       "metrics": "50,000-frame ROC calibration · 97.8% sensitivity · zero single-sensor false alarms",
@@ -981,7 +981,7 @@
     },
     {
       "year": "2024",
-      "title": "Autonomous ESP32 3-Sensor Forest Fire Early Warning Hardware",
+      "title": "Autonomous ESP32 3 Sensor Forest Fire Early Warning Hardware",
       "discipline": "Sensor Fusion / C++",
       "proof": "50,000-frame ROC calibration · 97.8% sensitivity · Python CI",
       "case_url": "https://colab.research.google.com/github/oktafianbp/esp32-forest-fire-early-warning/blob/main/notebooks/05_multisensor_fire_fusion_roc_optimizer.ipynb",

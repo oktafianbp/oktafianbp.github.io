@@ -159,9 +159,9 @@
     if (workEmpty) workEmpty.hidden = shown > 0;
     if (filterMeta) {
       if (document.documentElement.lang === "id") {
-        filterMeta.textContent = "Menampilkan " + shown + " dari " + workRows.length + " studi kasus unggulan (berpasangan dengan 6 sistem 3D Blender CAD di atas). Klik judul mana pun untuk melihat batasan, ADR, dan bukti lapangan.";
+        filterMeta.textContent = "Menampilkan " + shown + " dari " + workRows.length + " studi kasus unggulan (terhubung ke Galeri 3D CAD: 6 Sistem 3D + 1 Peta Jawa, 7 GLB). Klik judul mana pun untuk melihat batasan, ADR, dan bukti lapangan.";
       } else {
-        filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " flagship case studies (paired with 6 live Blender CAD 3D systems above). Click any title for constraints, ADRs, and field evidence.";
+        filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " flagship case studies (linked to the 3D CAD Gallery: 6 Systems + 1 Java Map, 7 GLBs). Click any title for constraints, ADRs, and field evidence.";
       }
     }
   }
@@ -267,7 +267,7 @@
   }
 
   Array.prototype.slice.call(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
-    i18nEn[el.getAttribute("data-i18n")] = el.textContent;
+    i18nEn[el.getAttribute("data-i18n")] = (el.dataset && el.dataset.obpEnOrig) ? el.dataset.obpEnOrig : el.textContent;
   });
 
   var enTextNodes = typeof WeakMap === "function" ? new WeakMap() : null;
@@ -1277,7 +1277,7 @@
     }
   } catch (_e) {}
 
-  // Register Network-First + SWR v19.0 Service Worker with immediate update check.
+  // Register Network-First + SWR Service Worker with immediate update check.
   if ("serviceWorker" in navigator && window.location && window.location.protocol.indexOf("http") === 0) {
     var hadCtrl = Boolean(navigator.serviceWorker.controller);
     var reloaded = false;

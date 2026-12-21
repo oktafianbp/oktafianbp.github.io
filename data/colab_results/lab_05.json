@@ -28,10 +28,10 @@
     }
   ],
   "chart": {
-    "title": "ROC Detection Curve: 3-Sensor Fusion vs Single-Gas Threshold (%)",
+    "title": "ROC Detection Curve: 3 Sensor Fusion vs Single-Gas Threshold (%)",
     "x_label": "False Positive Rate (%)",
     "series_labels": [
-      "3-Sensor Majority Fusion TPR (%)",
+      "3 Sensor Majority Fusion TPR (%)",
       "Single MQ-135 Sensor TPR (%)"
     ],
     "x": [

@@ -334,7 +334,7 @@
       ],
       "q_en": "What additional embedded IIoT hardware builds exist in the 10 repos?",
       "q_id": "Apa saja proyek hardware IIoT lain di antara 10 repositori GitHub?",
-      "a_en": "Beyond the 15 kW SCADA and 4G LTE Thesis pole, Oktafian built 3 more documented hardware systems: (1) ESP32 3-Sensor Forest Fire Early Warning fusing IR Flame (< 2000), DHT11 (>= 30 °C), and MQ-135 (> 1800) with OLED alerts and 97.8% sensitivity across 50k ROC frames (Lab 05); (2) ESP32 Hydroponic Telemetry with HC-SR04 (>= 20.0 cm) interlock and prepared-SQLi-safe PHP/MySQL portal (Lab 08 + YouTube demos); (3) Dual-MCU Arduino Uno + ESP8266 9,600 bps UART Smart Parking safety monitor (Lab 09).",
+      "a_en": "Beyond the 15 kW SCADA and 4G LTE Thesis pole, Oktafian built 3 more documented hardware systems: (1) ESP32 3 Sensor Forest Fire Early Warning fusing IR Flame (< 2000), DHT11 (>= 30 °C), and MQ-135 (> 1800) with OLED alerts and 97.8% sensitivity across 50k ROC frames (Lab 05); (2) ESP32 Hydroponic Telemetry with HC-SR04 (>= 20.0 cm) interlock and prepared-SQLi-safe PHP/MySQL portal (Lab 08 + YouTube demos); (3) Dual-MCU Arduino Uno + ESP8266 9,600 bps UART Smart Parking safety monitor (Lab 09).",
       "a_id": "Selain SCADA 15 kW dan Skripsi 4G LTE, terdapat 3 proyek hardware terdokumentasi lainnya: (1) Detektor Kebakaran Hutan ESP32 fusi 3 sensor (IR Flame, DHT11 >= 30 °C, MQ-135, sensitivitas 97,8% pada 50 ribu frame ROC, Lab 05); (2) Hidroponik ESP32 + HC-SR04 >= 20,0 cm dengan portal PHP/MySQL anti-SQLi (Lab 08); (3) Smart Parking Dual-MCU Arduino Uno + ESP8266 UART 9,600 bps (Lab 09).",
       "citations": [
         {

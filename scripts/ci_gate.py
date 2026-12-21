@@ -349,6 +349,9 @@ def main() -> int:
             "giroskop kompetensi",
             "kembaran digital",
             "pindai pulsa",
+            "6 sistem 3d blender cad di atas",
+            "6 live blender cad 3d systems above",
+            "3-sensor",
         )
         low_html = html.lower()
         for leak in PUBLIC_LEAK_TOKENS:
@@ -457,7 +460,8 @@ def main() -> int:
             "engineering development center", "clean-room", "18.143,197",
             "18,143.197", "data sintetis", "178 komponen", "mengomisioning",
             "brankas biaya", "giroskop kompetensi", "kembaran digital",
-            "pindai pulsa",
+            "pindai pulsa", "6 sistem 3d blender cad di atas",
+            "6 live blender cad 3d systems above", "3-sensor",
         ):
             if leak in low_jtxt:
                 errors.append(f"[{jf.relative_to(ROOT)}] Lapis 0 public leak: {leak!r}")
