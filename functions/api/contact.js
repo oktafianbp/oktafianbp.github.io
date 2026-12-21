@@ -41,6 +41,15 @@ function problem(request, status, code, title, detail, extra, extraHeaders) {
   );
 }
 
+function escHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 async function sha256Hex(input) {
   const bytes = new TextEncoder().encode(input);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
@@ -200,12 +209,17 @@ export async function onRequestPost(context) {
     const emailFrom = context.env && String(context.env.CONTACT_FROM_EMAIL || "").trim();
     const emailTo = context.env && String(context.env.CONTACT_TO_EMAIL || "").trim();
     if (emailFrom && emailTo && context.env && context.env.EMAIL && typeof context.env.EMAIL.send === "function" && typeof context.waitUntil === "function") {
+      const safeName = escHtml(name);
+      const safeEmail = escHtml(email);
+      const safeTrack = escHtml(track);
+      const safeMsg = escHtml(message).replace(/\r?\n/g, "<br>");
       context.waitUntil(
         Promise.resolve().then(() => context.env.EMAIL.send({
           from: emailFrom,
           to: emailTo,
           replyTo: email,
           subject: `[Portfolio Inquiry · ${track}] ${name}`,
+          html: `<h2>Portfolio Inquiry</h2><p><strong>ID:</strong> ${escHtml(inquiryId)}<br><strong>Received:</strong> ${escHtml(nowIso)}<br><strong>From:</strong> ${safeName} &lt;${safeEmail}&gt;<br><strong>Track:</strong> ${safeTrack}</p><hr><p>${safeMsg}</p>`,
           text: `Inquiry ID: ${inquiryId}\nReceived: ${nowIso}\nFrom: ${name} <${email}>\nTrack: ${track}\n\n${message}`,
         })).catch(() => {
           // Fail-open: D1 row is already durably committed.

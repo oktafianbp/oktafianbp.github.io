@@ -14,5 +14,10 @@
       "database_name": "obp-contact-inquiries",
       "database_id": "6efa6dab-9d54-49b4-b105-e4ce09e6a7e2"
     }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
   ]
 }
