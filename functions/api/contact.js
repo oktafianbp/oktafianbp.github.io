@@ -205,51 +205,76 @@ export async function onRequestPost(context) {
         .bind(inquiryId, nowIso, name, email, track, message)
         .run();
     }
-    // Optional non-blocking Cloudflare Email Service notification (strictly env-gated, zero hardcoded addresses, fail-open).
+    // Combination B+A (non-blocking, zero duplicate email, fail-open after durable D1 commit):
+    // B (primary email): companion Worker `obp-email-notifier` via Pages Service Binding `EMAIL_WORKER`.
+    // A (CRM + reply draft): Apps Script bridge receives `email_sent_via_worker` status for Google Sheets logging + draft-only reply.
     const emailFrom = context.env && String(context.env.CONTACT_FROM_EMAIL || "").trim();
     const emailTo = context.env && String(context.env.CONTACT_TO_EMAIL || "").trim();
-    if (emailFrom && emailTo && context.env && context.env.EMAIL && typeof context.env.EMAIL.send === "function" && typeof context.waitUntil === "function") {
-      const safeName = escHtml(name);
-      const safeEmail = escHtml(email);
-      const safeTrack = escHtml(track);
-      const safeMsg = escHtml(message).replace(/\r?\n/g, "<br>");
-      context.waitUntil(
-        Promise.resolve().then(() => context.env.EMAIL.send({
-          from: emailFrom,
-          to: emailTo,
-          replyTo: email,
-          subject: `[Portfolio Inquiry · ${track}] ${name}`,
-          html: `<h2>Portfolio Inquiry</h2><p><strong>ID:</strong> ${escHtml(inquiryId)}<br><strong>Received:</strong> ${escHtml(nowIso)}<br><strong>From:</strong> ${safeName} &lt;${safeEmail}&gt;<br><strong>Track:</strong> ${safeTrack}</p><hr><p>${safeMsg}</p>`,
-          text: `Inquiry ID: ${inquiryId}\nReceived: ${nowIso}\nFrom: ${name} <${email}>\nTrack: ${track}\n\n${message}`,
-        })).catch(() => {
-          // Fail-open: D1 row is already durably committed.
-        })
-      );
-    }
-    // Opsi A: Optional non-blocking real-time Gmail notification via Apps Script Bridge
-    // Runs strictly after Turnstile verification + D1 commit, guarded by CONTACT_WEBHOOK_SECRET, 100% fail-open.
     const webhookUrl = context.env && String(context.env.CONTACT_WEBHOOK_URL || "").trim();
     const webhookSecret = context.env && String(context.env.CONTACT_WEBHOOK_SECRET || "").trim();
-    if (webhookUrl && webhookSecret && typeof context.waitUntil === "function") {
-      context.waitUntil(
-        fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          signal: AbortSignal.timeout(5000),
-          body: JSON.stringify({
-            action: "contact_webhook",
-            secret: webhookSecret,
-            inquiry_id: inquiryId,
-            received_at: nowIso,
-            name,
-            email,
-            track,
-            message,
-          }),
-        }).catch(() => {
-          // Fail-open: D1 row is already durably committed.
-        })
-      );
+    const hasEmailWorker = Boolean(context.env && context.env.EMAIL_WORKER && typeof context.env.EMAIL_WORKER.fetch === "function");
+    const hasDirectEmail = Boolean(emailFrom && emailTo && context.env && context.env.EMAIL && typeof context.env.EMAIL.send === "function");
+    const hasWebhook = Boolean(webhookUrl && webhookSecret);
+    if ((hasEmailWorker || hasDirectEmail || hasWebhook) && typeof context.waitUntil === "function") {
+      const dispatchPayload = {
+        inquiry_id: inquiryId,
+        received_at: nowIso,
+        name,
+        email,
+        track,
+        message,
+      };
+      context.waitUntil((async () => {
+        let emailSentViaWorker = false;
+        if (hasEmailWorker) {
+          try {
+            const wRes = await context.env.EMAIL_WORKER.fetch("https://obp-email-notifier.internal/send", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: AbortSignal.timeout(5000),
+              body: JSON.stringify(dispatchPayload),
+            });
+            emailSentViaWorker = Boolean(wRes && wRes.ok);
+          } catch (_wErr) {
+            // Fail-open: continue to direct fallback / Apps Script CRM draft.
+          }
+        }
+        if (!emailSentViaWorker && hasDirectEmail) {
+          try {
+            const safeName = escHtml(name);
+            const safeEmail = escHtml(email);
+            const safeTrack = escHtml(track);
+            const safeMsg = escHtml(message).replace(/\r?\n/g, "<br>");
+            await context.env.EMAIL.send({
+              from: emailFrom,
+              to: emailTo,
+              replyTo: email,
+              subject: `[Portfolio Inquiry · ${track}] ${name}`,
+              html: `<h2>Portfolio Inquiry</h2><p><strong>ID:</strong> ${escHtml(inquiryId)}<br><strong>Received:</strong> ${escHtml(nowIso)}<br><strong>From:</strong> ${safeName} &lt;${safeEmail}&gt;<br><strong>Track:</strong> ${safeTrack}</p><hr><p>${safeMsg}</p>`,
+              text: `Inquiry ID: ${inquiryId}\nReceived: ${nowIso}\nFrom: ${name} <${email}>\nTrack: ${track}\n\n${message}`,
+            });
+            emailSentViaWorker = true;
+          } catch (_eErr) {
+            // Fail-open: D1 row is already durably committed.
+          }
+        }
+        if (hasWebhook) {
+          try {
+            await fetch(webhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              signal: AbortSignal.timeout(5000),
+              body: JSON.stringify(Object.assign({
+                action: "contact_webhook",
+                secret: webhookSecret,
+                email_sent_via_worker: emailSentViaWorker,
+              }, dispatchPayload)),
+            });
+          } catch (_aErr) {
+            // Fail-open: D1 row is already durably committed.
+          }
+        }
+      })());
     }
     const remaining = Math.max(0, RATE_LIMIT_MAX_REQUESTS - recentCount - 1);
     return new Response(JSON.stringify({ ok: true, stored: "d1", inquiry_id: inquiryId }), {
