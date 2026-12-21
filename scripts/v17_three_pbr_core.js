@@ -1096,7 +1096,10 @@
         heroToggle.setAttribute("aria-pressed", next2d ? "false" : "true");
         heroToggle.classList.toggle("is-active", !next2d);
         var isId = lang() === "id";
-        heroToggle.textContent = next2d ? (isId ? "Model 3D" : "3D CAD") : (isId ? "Skematik 2D" : "2D Schematic");
+        heroToggle.textContent = next2d ? (isId ? "Muat Visual 3D" : "Load 3D Visual") : (isId ? "Skematik 2D" : "2D Schematic");
+        if (typeof window.OBP_SET_HERO_CAPTION === "function") {
+          window.OBP_SET_HERO_CAPTION(next2d ? "2d" : "3d");
+        }
         if (!next2d && heroSlot) {
           heroSlot.visible = true;
           loadSlotModel(heroSlot);
@@ -1109,6 +1112,7 @@
       heroScan.addEventListener("click", function () {
         if (heroWrap && heroWrap.classList.contains("is-2d-fallback") && heroToggle) heroToggle.click();
         heroSlot.scanUntilMs = performance.now() + 1400;
+        if (typeof window.OBP_SET_HERO_CAPTION === "function") window.OBP_SET_HERO_CAPTION("scan");
         markInteraction();
         kickLoop();
       });
@@ -1121,6 +1125,9 @@
         heroTop.setAttribute("aria-pressed", heroSlot.topViewActive ? "true" : "false");
         var dc = heroSlot.topViewActive ? HERO_TOP_CAM : DEFAULT_CAMS["pbr-hero-motor"];
         heroSlot.targetCam = { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz };
+        if (typeof window.OBP_SET_HERO_CAPTION === "function") {
+          window.OBP_SET_HERO_CAPTION(heroSlot.topViewActive ? "top" : "orbit");
+        }
         markInteraction();
         kickLoop();
       });
@@ -1247,7 +1254,7 @@
           var isId = lang() === "id";
           var desc = {
             uii: isId ? "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (IABEE Washington Accord), Skripsi 4G LTE/NB-IoT 93,34%, Lab PLC S7-1200, TOEFL ITP 590." : "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (IABEE Washington Accord), 4G LTE/NB-IoT Thesis 93.34%, S7-1200 Lab, TOEFL ITP 590.",
-            pln: isId ? "Operasi Distribusi PT PLN (Kerja Praktik, Okt - Nov 2024): 347 pekerjaan PDKB 20 kV, 18.143,2 kWh terselamatkan, SAIDI >55%, SAIFI 68%, 0 insiden HSE/K3." : "Utility Distribution Placement at PT PLN (Oct - Nov 2024): 347 live-line 20 kV PDKB jobs, 18,143.2 kWh saved, >55% SAIDI, 68% SAIFI, 0 HSE/K3 incidents.",
+            pln: isId ? "Operasi Distribusi PT PLN (Kerja Praktik, Okt - Nov 2024): 347 pekerjaan PDKB 20 kV, 18.143,2 kWh terselamatkan, SAIDI > 55%, SAIFI 68%, 0 insiden HSE/K3." : "Utility Distribution Placement at PT PLN (Oct - Nov 2024): 347 live-line 20 kV PDKB jobs, 18,143.2 kWh saved, > 55% SAIDI, 68% SAIFI, 0 HSE/K3 incidents.",
             kkn: isId ? "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Koordinator tim 5 orang, 6 tiang PJU surya 100 Wp LiFePO4, hemat CAPEX 87,6%, JUPAMU DOI 10.66031." : "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): 5-member team coordinator, 6 x 100 Wp LiFePO4 solar poles, 87.6% CAPEX cut, JUPAMU DOI 10.66031.",
             inka: isId ? "Pengembangan Rekayasa PT INKA (Magang, Agu 2026 - Kini): Proteksi Motor 3 fasa 15 kW Web SCADA Dual-Core + Platform Estimasi Biaya Multi-Divisi (394 tes)." : "Industrial Engineering Placement at PT INKA (Aug 2026 - Present): 15 kW 3-Phase Motor Protection Web SCADA + Multi-Division Cost Platform (394 tests).",
           };
@@ -1270,6 +1277,11 @@
         if (s.loaded) renderSlot(s, performance.now() / 1000);
         if (!s.demoPlaying) stopSlotDemo(s, true);
       });
+      if (heroToggle && heroWrap) {
+        var isIdLang = lang() === "id";
+        var in2d = heroWrap.classList.contains("is-2d-fallback");
+        heroToggle.textContent = in2d ? (isIdLang ? "Muat Visual 3D" : "Load 3D Visual") : (isIdLang ? "Skematik 2D" : "2D Schematic");
+      }
       var act = document.querySelector("[data-java-pin].is-active");
       if (act) act.click();
     });
@@ -1279,6 +1291,9 @@
     if (modeBtn) modeBtn.addEventListener("click", function () {
       window.setTimeout(function () {
         if (!isEco()) slots.forEach(function (s) { if (s.visible && !s.loaded) loadSlotModel(s); });
+        if (typeof window.OBP_SET_HERO_CAPTION === "function") {
+          window.OBP_SET_HERO_CAPTION(isEco() ? "eco" : "full3d");
+        }
         kickLoop();
       }, 40);
     });

@@ -412,7 +412,7 @@
       }
     },
     pln: {
-      delta: "Reliability: SAIDI 14.00 -> 5.36 min/cust (>55% cut) · 18,143.2 kWh preserved",
+      delta: "Reliability: SAIDI 14.00 -> 5.36 min/cust (> 55% cut) · 18,143.2 kWh preserved",
       before: {
         tag: "BEFORE · SCHEDULED 20 kV FEEDER SHUTDOWN",
         title: "Planned Blackouts Across Regional 20 kV Distribution Feeders",
@@ -421,8 +421,8 @@
       },
       after: {
         tag: "AFTER · 20 kV PDKB LIVE-LINE (347 JOBS, 0 HSE/K3 INCIDENTS)",
-        title: "Energized Maintenance Preserving 18,143.197 kWh",
-        stats: [">55% SAIDI cut (5.36 min)", "68% SAIFI cut (0.38x)", "0 outages during PEPARNAS XVII"],
+        title: "Energized Maintenance Preserving 18,143.2 kWh",
+        stats: ["> 55% SAIDI cut (5.36 min)", "68% SAIFI cut (0.38x)", "0 outages during PEPARNAS XVII"],
         svg: '<rect x="18" y="34" width="84" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="112" y="50" fill="#5EEAD4" font-family="monospace" font-size="11">PDKB: 5.36 min (-62%)</text><rect x="18" y="72" width="54" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="82" y="88" fill="#5EEAD4" font-family="monospace" font-size="11">SAIFI: 0.38 (-72%)</text><text x="18" y="124" fill="#5EEAD4" font-family="monospace" font-size="11">347 PDKB JOBS · 0 HSE/K3 INCIDENTS</text>'
       }
     },
@@ -625,8 +625,8 @@
       title: "20 kV PDKB Utility Operations & 87.6% Off-Grid Solar PV Savings",
       summary: "Executed live 20 kV switchgear inspections (0 HSE/K3 incidents) and published peer-reviewed solar street lighting.",
       stats: [
-        "347 PT PLN PDKB jobs on an active 20 kV distribution network: >55% SAIDI & 68% SAIFI reduction",
-        "18,143.197 kWh preserved over 6 months (0 PEPARNAS XVII outages)",
+        "347 PT PLN PDKB jobs on an active 20 kV distribution network: > 55% SAIDI & 68% SAIFI reduction",
+        "18,143.2 kWh preserved over 6 months (0 PEPARNAS XVII outages)",
         "Led 5-member team commissioning 600 Wp LiFePO4 solar PV poles (87.6% CAPEX cut, DOI 10.66031)"
       ],
       jumpLabel: "Open 20 kV & Solar Explorer",

@@ -19,7 +19,7 @@
       "status": "Accepted",
       "date": "2026-10-02",
       "context": "Multi-division manufacturing quotations involve distinct Engineering, Logistics, Finance, and Executive approvers requiring tamper-evident auditability under RBAC governance controls.",
-      "decision": "Chain every state transition with SHA-256 over (prev_hash || canonical_payload || actor_role || utc_ts), enforce RBAC + division write locks (HTTP 422 on UNDER_REVIEW/APPROVED), and verify clean-room behavior via 394 automated tests.",
+      "decision": "Chain every state transition with SHA-256 over (prev_hash || canonical_payload || actor_role || utc_ts), enforce RBAC + division write locks (HTTP 422 on UNDER_REVIEW/APPROVED), and verify audited enterprise API behavior via 394 automated tests.",
       "alternatives_rejected": "Mutable updated_at columns alone (allows silent post-approval alteration without cryptographic proof).",
       "consequences": "Any single-byte DB tampering invalidates downstream hashes immediately; public reference repository strictly substitutes synthetic reference integers."
     },
@@ -41,7 +41,7 @@
       "status": "Accepted",
       "date": "2026-05-15",
       "context": "Medium-voltage 20 kV feeder maintenance traditionally forces planned blackouts across tens of thousands of customers, while grid extension to peripheral RTH streets carries steep pole-wiring CAPEX.",
-      "decision": "Quantify PDKB live-line impact over 347 verified jobs (18,143.197 kWh saved, >55% SAIDI cut) using feeder tariff/customer-weighted IEEE 1366 formulas, and deploy modular 100 Wp LiFePO4 off-grid poles achieving 87.6% CAPEX reduction (DOI: 10.66031/jupamu.v1i3.297).",
+      "decision": "Quantify PDKB live-line impact over 347 verified jobs (18,143.2 kWh saved, > 55% SAIDI cut) using feeder tariff/customer-weighted IEEE 1366 formulas, and deploy modular 100 Wp LiFePO4 off-grid poles achieving 87.6% CAPEX reduction (DOI: 10.66031/jupamu.v1i3.297).",
       "alternatives_rejected": "Extending 220 VAC overhead lines into low-load green spaces (Rp 2,036,000 vs Rp 253,000/unit) or relying on lead-acid batteries with shallow cycle life.",
       "consequences": "Reproducible Python IEEE 1366 & PV autonomy calculators published with deterministic CI regression tests."
     },

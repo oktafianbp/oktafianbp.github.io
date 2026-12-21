@@ -13,20 +13,39 @@
 .hero-3d-toolbar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   gap: 6px;
-  padding: 7px 10px;
+  padding: 6px 8px;
   background: #0E151D;
   border-bottom: 1px solid #24303D;
+}
+
+.hero-3d-secondary-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.hero-3d-toolbar .webgl-ctrl-btn.is-primary-3d {
+  background: #0B5D4E;
+  border-color: #34D399;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.hero-3d-toolbar .webgl-ctrl-btn.is-primary-3d:hover {
+  background: #064E3B;
+  border-color: #5EEAD4;
 }
 
 .hero-3d-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  min-height: 210px;
-  max-height: 250px;
+  min-height: 185px;
+  max-height: 220px;
   overflow: hidden;
   background: #0B0F14;
 }

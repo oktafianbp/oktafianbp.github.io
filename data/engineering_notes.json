@@ -69,7 +69,7 @@
       },
       {
         "heading": "2. Field Audit of 347 PDKB Jobs and Preserved Energy",
-        "body": "Auditing 347 live-line PDKB (Pekerjaan Dalam Keadaan Bertegangan) maintenance records at utility distribution operations demonstrated 18,143.197 kWh of electricity continuously delivered instead of shed, avoiding costly unplanned customer interruptions while cutting monthly planned SAIDI by > 55% and SAIFI by 68%. During PEPARNAS national standby operations, energized bypass protocols maintained 0 customer interruptions and 0 HSE/K3 safety incidents."
+        "body": "Auditing 347 live-line PDKB (Pekerjaan Dalam Keadaan Bertegangan) maintenance records at utility distribution operations demonstrated 18,143.2 kWh of electricity continuously delivered instead of shed, avoiding costly unplanned customer interruptions while cutting monthly planned SAIDI by > 55% and SAIFI by 68%. During PEPARNAS national standby operations, energized bypass protocols maintained 0 customer interruptions and 0 HSE/K3 safety incidents."
       },
       {
         "heading": "3. Reproducing Feeder Voltage Drop in pandapower",

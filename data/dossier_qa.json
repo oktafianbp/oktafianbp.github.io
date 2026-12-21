@@ -117,8 +117,8 @@
       ],
       "q_en": "What were the verified PT PLN 20 kV PDKB & PEPARNAS XVII results?",
       "q_id": "Apa hasil terukur magang PT PLN 20 kV PDKB dan siaga PEPARNAS XVII?",
-      "a_en": "At PT PLN (Persero) (Oct-Nov 2024), Oktafian assisted K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. In a management-approved report covering 347 PDKB live-line jobs across a regional 20 kV distribution network, PDKB cut SAIDI > 55% and SAIFI 68%, preserving 18,143.197 kWh (isolating incomplete baseline rows honestly).",
-      "a_id": "Di PT PLN (Persero) (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Analisis laporan resmi atas 347 pekerjaan PDKB (jaringan distribusi 20 kV regional) membuktikan penurunan SAIDI > 55% dan SAIFI 68%, menyelamatkan 18.143,197 kWh senilai energi utilitas terselamatkan.",
+      "a_en": "At PT PLN (Persero) (Oct-Nov 2024), Oktafian assisted HSE/K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. In a management-approved report covering 347 PDKB live-line jobs across a regional 20 kV distribution network, PDKB cut SAIDI > 55% and SAIFI 68%, preserving 18,143.2 kWh (isolating incomplete baseline rows honestly).",
+      "a_id": "Di PT PLN (Persero) (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden HSE/K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Analisis laporan resmi atas 347 pekerjaan PDKB (jaringan distribusi 20 kV regional) membuktikan penurunan SAIDI > 55% dan SAIFI 68%, menyelamatkan 18.143,2 kWh energi utilitas.",
       "citations": [
         {
           "label": "20 kV & Solar Case Study",
@@ -259,7 +259,7 @@
           "href": "labs/04-cost-governance-var-sha256/"
         },
         {
-          "label": "Clean-Room GitHub Repo",
+          "label": "Audited Reference GitHub Repo",
           "href": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
           "ext": true
         }
@@ -440,8 +440,8 @@
       ],
       "q_en": "When can he start, and is he open to shift work & relocation?",
       "q_id": "Kapan bisa mulai bekerja, dan apakah siap sistem shift & relokasi?",
-      "a_en": "Based in Madiun, East Java, Indonesia, Oktafian is immediately available for full-time onboarding, accustomed to strict K3 field safety and shift standby duties (proven during PT PLN PEPARNAS XVII zero-outage standby), and open to nationwide relocation across Indonesia as well as APAC, Middle East, Europe, or remote international engineering roles.",
-      "a_id": "Berdomisili di Madiun, Jawa Timur, Oktafian siap bergabung segera untuk posisi penuh waktu, terbiasa disiplin K3 lapangan & piket standby (terbukti nol pemadaman di PT PLN saat siaga PEPARNAS XVII), serta bersedia relokasi di seluruh Indonesia maupun penempatan internasional / remote.",
+      "a_en": "Based in Madiun, East Java, Indonesia, Oktafian is immediately available for full-time onboarding, accustomed to strict HSE/K3 field safety and shift standby duties (proven during PT PLN PEPARNAS XVII zero-outage standby), and open to nationwide relocation across Indonesia as well as APAC, Middle East, Europe, or remote international engineering roles.",
+      "a_id": "Berdomisili di Madiun, Jawa Timur, Indonesia, Oktafian siap bergabung segera untuk posisi penuh waktu, terbiasa disiplin HSE/K3 lapangan & piket standby (terbukti nol pemadaman di PT PLN saat siaga PEPARNAS XVII), serta bersedia relokasi di seluruh Indonesia maupun penempatan internasional / remote.",
       "citations": [
         {
           "label": "Field Relocation Globe",
@@ -546,7 +546,7 @@
       "q_en": "How does his experience map to Data Center Electrical / BMS Controls?",
       "q_id": "Sejauh mana kecocokan untuk Data Center Electrical & BMS/Controls?",
       "a_en": "Direct transfer across 4 pillars: (1) 20 kV utility switchgear & zero-outage PEPARNAS XVII standby discipline (0 HSE/K3 incidents); (2) 380 VAC 3-phase motor protection + Schneider PM2230 Modbus RS-485 metering & 300/5 A Class 0.5 CT sizing; (3) PT100 thermal telemetry & Sparkplug B stale-quality NDEATH fault detection so silent zeros never mask failures; (4) ETS TOEFL ITP 590 (Listening 63/68 C1) for global operations.",
-      "a_id": "Keahlian langsung relevan di 4 pilar: (1) switchgear 20 kV & siaga nol-padam PEPARNAS XVII (0 insiden K3); (2) panel proteksi motor 380 VAC + Schneider PM2230 Modbus RS-485 & CT 300/5 A; (3) telemetri suhu PT100 + deteksi kualitas basi Sparkplug B NDEATH; (4) TOEFL ITP 590 (Listening C1) siap shift operasional global.",
+      "a_id": "Keahlian langsung relevan di 4 pilar: (1) switchgear 20 kV & siaga nol-padam PEPARNAS XVII (0 insiden HSE/K3); (2) panel proteksi motor 380 VAC + Schneider PM2230 Modbus RS-485 & CT 300/5 A; (3) telemetri suhu PT100 + deteksi status kualitas usang (STALE) Sparkplug B NDEATH; (4) TOEFL ITP 590 (Listening C1) siap shift operasional global.",
       "citations": [
         {
           "label": "Live SCADA Control Room",
@@ -1040,10 +1040,10 @@
         "derating",
         "35%"
       ],
-      "q_en": "Why select a 40 A AC-3 (Ith 60 A) Fuji SC-N2 AC-3 contactor for a 25.64 A steady-state load?",
-      "q_id": "Mengapa memilih kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) AC-3 untuk beban nominal 25,64 A?",
-      "a_en": "Compressor duty under IEC 60947-4-1 AC-3 breaks inductive locked-rotor/running current repeatedly under warm enclosure ambient temperatures. Selecting a 50 A AC-3 Fuji SC-N2 instead of a borderline 25-32 A unit gives generous thermal/contact-erosion headroom (+35%+ switching margin), driven safely from 3.3 V GPIO through EL817 5 kV optocouplers.",
-      "a_id": "Kompresor beban induktif kategori AC-3 IEC 60947-4-1 sering memutus arus tinggi di dalam panel bersuhu hangat. Pemakaian kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) ketimbang ukuran pas-pasan 25-32 A memberi margin keandalan termal dan keausan kontak yang aman, dikemudikan dari GPIO 3,3 V lewat optocoupler EL817 5 kV.",
+      "q_en": "Why select a Fuji SC-N2 40 A AC-3 (Ith 60 A) contactor for a 25.64 A steady-state load?",
+      "q_id": "Mengapa memilih kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) untuk beban nominal 25,64 A?",
+      "a_en": "Compressor duty under IEC 60947-4-1 AC-3 breaks inductive locked-rotor/running current repeatedly under warm enclosure ambient temperatures. Selecting a Fuji SC-N2 40 A AC-3 (Ith 60 A) contactor instead of a borderline 25-32 A unit gives +35% AC-3 margin on a 15 kW 380 VAC motor, driven safely from 3.3 V GPIO through EL817 5 kV optocouplers.",
+      "a_id": "Kompresor beban induktif kategori AC-3 IEC 60947-4-1 sering memutus arus tinggi di dalam panel bersuhu hangat. Pemakaian kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) ketimbang ukuran pas-pasan 25-32 A memberi margin +35% AC-3 pada motor 15 kW 380 VAC, dikemudikan dari GPIO 3,3 V lewat optocoupler EL817 5 kV.",
       "citations": [
         {
           "label": "Motor SCADA Case Study",
@@ -1160,8 +1160,8 @@
       ],
       "q_en": "STAR Story: Keeping 20 kV Distribution Reliable Under High-Stakes Event Standby",
       "q_id": "Cerita STAR: Siaga Andal Jaringan 20 kV PT PLN Saat Event Nasional PEPARNAS XVII",
-      "a_en": "Situation: During PT PLN (Persero) utility distribution operations internship & PEPARNAS XVII multi-venue national standby, feeder reliability was mission-critical. Task: Assist K3-governed energized 20 kV inspections and analyze 347 PDKB jobs across ~908k customers. Action: Checked MV transformers, PMT/LBS/DS switches, protection relays, and audited incomplete PDKB baseline rows transparently rather than inflating results. Result: Zero safety incidents, zero outages, and > 55% SAIDI / 18,143.197 kWh savings verified.",
-      "a_id": "Situasi: Siaga event nasional PEPARNAS XVII di PT PLN (Persero) menuntut nol gangguan pasokan. Tugas: Mendampingi inspeksi jaringan 20 kV bertegangan K3 dan menganalisis 347 pekerjaan PDKB (~908 ribu pelanggan). Aksi: Memeriksa trafo, PMT/LBS/DS, relai proteksi, dan memisahkan baris baseline tak lengkap secara jujur. Hasil: 0 insiden K3, 0 padam, SAIDI turun > 55% (18.143,197 kWh terselamatkan).",
+      "a_en": "Situation: During PT PLN (Persero) utility distribution operations internship & PEPARNAS XVII multi-venue national standby, feeder reliability was mission-critical. Task: Assist HSE/K3-governed energized 20 kV inspections and analyze 347 PDKB jobs across a regional 20 kV distribution network. Action: Checked MV transformers, PMT/LBS/DS switches, protection relays, and audited incomplete PDKB baseline rows transparently rather than inflating results. Result: Zero HSE/K3 safety incidents, zero outages, and > 55% SAIDI / 18,143.2 kWh savings verified.",
+      "a_id": "Situasi: Siaga event nasional PEPARNAS XVII di PT PLN (Persero) menuntut nol gangguan pasokan. Tugas: Mendampingi inspeksi jaringan 20 kV bertegangan berstandar HSE/K3 dan menganalisis 347 pekerjaan PDKB pada jaringan distribusi 20 kV regional. Aksi: Memeriksa trafo, PMT/LBS/DS, relai proteksi, dan memisahkan baris baseline tak lengkap secara jujur. Hasil: 0 insiden HSE/K3, 0 padam, SAIDI turun > 55% (18.143,2 kWh terselamatkan).",
       "citations": [
         {
           "label": "PT PLN Case Study",
@@ -1224,7 +1224,7 @@
       ],
       "q_en": "STAR Story: Eliminating Approval Race Conditions & Audit Blind Spots in Cost API",
       "q_id": "Cerita STAR: Mencegah Race Condition Persetujuan & Drift Perhitungan di Platform Biaya",
-      "a_en": "Situation: A multi-division 2,000-unit BOM estimation workflow needed tamper-evident sign-offs and zero concurrent approval corruption. Task: Secure state transitions and validate all business invariants under automated CI. Action: Designed multi-tier RBAC Segregation of Duties, InnoDB lockForUpdate() + HTTP 409 OCC, fixed-precision integer money math, O(1) SHA-256 hash chaining, -85% ETag 304 caching, and 394 tests (> 6,255 assertions). Result: 63/64 concurrent race writes safely rejected; clean-room patterns published.",
+      "a_en": "Situation: A multi-division 2,000-unit BOM estimation workflow needed tamper-evident sign-offs and zero concurrent approval corruption. Task: Secure state transitions and validate all business invariants under automated CI. Action: Designed multi-tier RBAC Segregation of Duties, InnoDB lockForUpdate() + HTTP 409 OCC, fixed-precision integer money math, O(1) SHA-256 hash chaining, -85% ETag 304 caching, and 394 tests (> 6,255 assertions). Result: 63/64 concurrent race writes safely rejected; audited enterprise API patterns published.",
       "a_id": "Situasi: Alur estimasi BOM 2.000 baris lintas multi-divisi membutuhkan bukti audit anti-manipulasi dan konsistensi saat disetujui bersamaan. Tugas: Mengamankan transisi status dan pembuktian otomatis. Aksi: Menerapkan RBAC Segregation of Duties multi-tier, lockForUpdate() + HTTP 409, aritmetika integer, rantai SHA-256 O(1), ETag 304 (-85%), serta 394 tes (> 6.255 asersi). Hasil: 63/64 race request ditolak aman dan terverifikasi 100%.",
       "citations": [
         {
@@ -1288,8 +1288,8 @@
       ],
       "q_en": "How were IEEE 1366 SAIDI/SAIFI & incomplete utility rows handled honestly?",
       "q_id": "Bagaimana perhitungan IEEE 1366 SAIDI/SAIFI dan pemisahan data baseline PLN?",
-      "a_en": "SAIDI measures customer minutes interrupted divided by total customers served across the regional 20 kV distribution network, while SAIFI tracks interruption frequency. Rather than fabricating missing feeder outage durations in older baseline logs, Oktafian explicitly quarantined incomplete rows in the Python verification dataset while confirming 18,143.197 kWh preserved across 347 PDKB live-line operations.",
-      "a_id": "SAIDI mengukur total menit padam dibagi jumlah pelanggan pada jaringan distribusi 20 kV regional, sedangkan SAIFI mengukur frekuensi padam. Alih-alih mengarang data baseline lama yang tidak lengkap, Oktafian mengisolasi baris rumpang tersebut di skrip Python sambil membuktikan 18.143,197 kWh terselamatkan dari 347 operasi PDKB bertegangan.",
+      "a_en": "SAIDI measures customer minutes interrupted divided by total customers served across the regional 20 kV distribution network, while SAIFI tracks interruption frequency. Rather than fabricating missing feeder outage durations in older baseline logs, Oktafian explicitly quarantined incomplete rows in the Python verification dataset while confirming 18,143.2 kWh preserved across 347 PDKB live-line operations.",
+      "a_id": "SAIDI mengukur total menit padam dibagi jumlah pelanggan pada jaringan distribusi 20 kV regional, sedangkan SAIFI mengukur frekuensi padam. Alih-alih mengarang data baseline lama yang tidak lengkap, Oktafian mengisolasi baris rumpang tersebut di skrip Python sambil membuktikan 18.143,2 kWh terselamatkan dari 347 operasi PDKB bertegangan.",
       "citations": [
         {
           "label": "Grid & Solar Lab 01",
@@ -1312,18 +1312,18 @@
         "nda",
         "confidential",
         "proprietary",
-        "clean-room",
-        "clean room",
+        "anonymized",
+        "reference architecture",
         "synthetic",
         "secret"
       ],
       "q_en": "How does Oktafian showcase enterprise work without breaching employer NDA?",
       "q_id": "Bagaimana Oktafian menampilkan proyek perusahaan tanpa melanggar NDA?",
-      "a_en": "Every industrial/enterprise showcase strictly applies Clean-Room separation: internal proprietary schematics, class names, employee usernames, and real pricing matrices are excluded and quarantined from public repos. Public reference repositories, interactive simulators, and Case Studies replace financial quantities with anonymized sample parameters for NDA compliance while verifying architectural mechanics via independent tests and CI.",
-      "a_id": "Seluruh publikasi proyek industri menerapkan prinsip Clean-Room: skema internal rahasia, nama kelas/endpoint asli, identitas karyawan, dan angka komersial tidak pernah dipublikasikan. Contoh kode dan simulator publik memakai label (Parameter Sampel Teranonimisasi) sintetis sementara mekanik arsitekturnya dibuktikan oleh tes terisolasi.",
+      "a_en": "Every industrial/enterprise showcase strictly applies NDA-safe separation: internal proprietary schematics, class names, employee usernames, and real pricing matrices are excluded and quarantined from public repos. Public reference repositories, interactive simulators, and Case Studies replace financial quantities with anonymized sample parameters for NDA compliance while verifying architectural mechanics via independent tests and CI.",
+      "a_id": "Seluruh publikasi proyek industri menerapkan pemisahan aman NDA: skema internal rahasia, nama kelas/endpoint asli, identitas karyawan, dan angka komersial tidak pernah dipublikasikan. Contoh kode dan simulator publik memakai parameter sampel teranonimisasi sementara mekanik arsitekturnya dibuktikan oleh tes terisolasi.",
       "citations": [
         {
-          "label": "Clean-Room Governance Case",
+          "label": "Reference Governance Case (Anonymized)",
           "href": "projects/enterprise-cost-governance/"
         },
         {
@@ -1385,8 +1385,8 @@
       ],
       "q_en": "How are the CycloneDX 1.6 SBOM (32 components) and 0-CVE gate verified?",
       "q_id": "Bagaimana verifikasi CycloneDX 1.6 SBOM (32 paket) dan gerbang 0 CVE dilakukan?",
-      "a_en": "An automated local audit pipeline generates a CycloneDX 1.6 Software Bill of Materials covering 178 Python/workspace dependencies, cross-checks both OSV and pip-audit vulnerability feeds (0 CVEs), verifies SPDX licenses, and runs under a strict Zero-Bot repository rule (zero automated dependency-bot PR noise). The full searchable SBOM table is inspectable live at /design-system/#sbom.",
-      "a_id": "Pipeline audit menghasilkan CycloneDX 1.6 SBOM berisi 178 komponen dependensi, memindai kerentanan via OSV dan pip-audit (hasil 0 CVE), memverifikasi lisensi SPDX, serta bebas PR bot otomatis. Tabel SBOM lengkap dapat dicari langsung secara interaktif di /design-system/#sbom.",
+      "a_en": "An automated local audit pipeline generates a CycloneDX 1.6 Software Bill of Materials covering 32 pinned workspace dependencies, cross-checks both OSV and pip-audit vulnerability feeds (0 CVEs), verifies SPDX licenses, and runs under a strict Zero-Bot repository rule (zero automated dependency-bot PR noise). The full searchable SBOM table is inspectable live at /design-system/#sbom.",
+      "a_id": "Pipeline audit menghasilkan CycloneDX 1.6 SBOM berisi 32 komponen dependensi terverifikasi, memindai kerentanan via OSV dan pip-audit (hasil 0 CVE), memverifikasi lisensi SPDX, serta bebas PR bot otomatis. Tabel SBOM lengkap dapat dicari langsung secara interaktif di /design-system/#sbom.",
       "citations": [
         {
           "label": "Open /design-system/ SBOM Explorer",
@@ -1448,8 +1448,8 @@
       ],
       "q_en": "How are PUIL 2020 & physical electrical panel safety practiced?",
       "q_id": "Bagaimana penerapan standar PUIL 2020 dan keselamatan panel listrik secara fisik?",
-      "a_en": "On high-voltage/utility work at PT PLN, inspections followed strict K3 PPE clearances and energized PDKB rules. In low-voltage control cabinets (380/220 VAC vs 3.3/5 VDC logic), panels enforce dedicated left/right wireway separation to curb inductive coupling, 5 kV EL817 galvanic optocouplers, protective earthing, hardware NC emergency stops, and PUIL 2020 conductor ampacity/breaker margins.",
-      "a_id": "Pada sistem tegangan menengah PLN, pekerjaan tunduk pada SOP K3 dan jarak aman PDKB. Pada panel kontrol 380/220 VAC vs logika 3,3/5 VDC, panel memisahkan duct kabel daya kiri dan sinyal kanan, memakai isolasi optik EL817 5 kV, pembumian proteksi, E-Stop NC, serta sizing penghantar sesuai PUIL 2020.",
+      "a_en": "On high-voltage/utility work at PT PLN, inspections followed strict HSE/K3 PPE clearances and energized PDKB rules. In low-voltage control cabinets (380/220 VAC vs 3.3/5 VDC logic), panels enforce dedicated left/right wireway separation to curb inductive coupling, 5 kV EL817 galvanic optocouplers, protective earthing, hardware NC emergency stops, and PUIL 2020 conductor ampacity/breaker margins.",
+      "a_id": "Pada sistem tegangan menengah PLN, pekerjaan tunduk pada SOP HSE/K3 dan jarak aman PDKB. Pada panel kontrol 380/220 VAC vs logika 3,3/5 VDC, panel memisahkan duct kabel daya kiri dan sinyal kanan, memakai isolasi optik EL817 5 kV, pembumian proteksi, E-Stop NC, serta sizing penghantar sesuai PUIL 2020.",
       "citations": [
         {
           "label": "Motor SCADA Case Study",

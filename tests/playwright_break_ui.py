@@ -154,6 +154,170 @@ def _settle_network(page, active_reqs: set, min_wait_ms: int = 1200, max_wait_s:
         page.wait_for_load_state("networkidle")
 
 
+def _gate_id_mode_english_leak(browser, base_url: str, failures: list[str]) -> None:
+    """Gate 1: Strict ID-mode English-leak and NDA/spec contract check on body text and main img[alt]."""
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+    page = ctx.new_page()
+    try:
+        page.goto(f"{base_url}/index.html?lang=id&mode=full", wait_until="networkidle")
+        page.wait_for_timeout(200)
+        res = page.evaluate("""() => {
+            const forbidden = [
+                'EXECUTIVE SUMMARY',
+                'utility distribution operations',
+                'Supported HSE/K3',
+                'Reduced read-heavy',
+                'Madiun, East Java',
+                'Singapore / APAC',
+                'Munich / EU',
+                '50 A Fuji',
+                'Kartasura',
+                'Engineering Development Center',
+                'clean-room',
+                '18.143,197'
+            ];
+            const txt = document.body.innerText || '';
+            const leakedBody = forbidden.filter(s => txt.toLowerCase().includes(s.toLowerCase()));
+            const alts = Array.from(document.querySelectorAll('#top img[alt], #work .flagship-row img[alt], #panel-dissection img[alt]'))
+                .map(img => img.getAttribute('alt') || '');
+            const leakedAlt = alts.filter(a =>
+                a.includes('Dual-Core ESP32 EMC isolated')
+                || a.includes('Optocoupler isolated 15 kW')
+                || a.includes('Clean-room')
+                || a.includes('clean-room')
+            );
+            return { lang: document.documentElement.lang, leakedBody, leakedAlt };
+        }""")
+        if res["lang"] != "id" or res["leakedBody"] or res["leakedAlt"]:
+            failures.append(f"ID-Mode English-Leak Gate failed: {res}")
+    finally:
+        ctx.close()
+
+
+def _gate_hero_atf_and_lang(browser, base_url: str, failures: list[str]) -> None:
+    """Gate 2: Desktop 1280x720 Hero plate above-the-fold and always-visible #lang-toggle."""
+    ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+    page = ctx.new_page()
+    try:
+        page.goto(f"{base_url}/index.html", wait_until="networkidle")
+        page.wait_for_timeout(150)
+        res = page.evaluate("""() => {
+            const langBtn = document.getElementById('lang-toggle');
+            const plate = document.querySelector('#top .hero-plate-v10');
+            if (!langBtn || !plate) return { ok: false, reason: 'missing_el' };
+            const lr = langBtn.getBoundingClientRect();
+            const lcs = getComputedStyle(langBtn);
+            const pr = plate.getBoundingClientRect();
+            const visH = Math.max(0, Math.min(pr.bottom, 720) - Math.max(pr.top, 0));
+            const ratio = pr.height > 0 ? visH / pr.height : 0;
+            return {
+                ok: lcs.display !== 'none' && lr.width > 30 && pr.top >= 0 && pr.top < 720 && ratio >= 0.6,
+                langW: Math.round(lr.width),
+                plateTop: Math.round(pr.top),
+                plateBottom: Math.round(pr.bottom),
+                visibleRatio: Number(ratio.toFixed(2))
+            };
+        }""")
+        if not res.get("ok"):
+            failures.append(f"Hero ATF & Header Lang Gate failed at 1280x720: {res}")
+    finally:
+        ctx.close()
+
+
+def _gate_section_sequence_hr(browser, base_url: str, failures: list[str]) -> None:
+    """Gate 3: Executive Summary (mode=hr) sequential section numbering 01..05 in EN and ID."""
+    for label, qs in (("EN", "?mode=hr"), ("ID", "?mode=hr&lang=id")):
+        ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+        page = ctx.new_page()
+        try:
+            page.goto(f"{base_url}/index.html{qs}", wait_until="networkidle")
+            page.wait_for_timeout(300)
+            seq = page.evaluate("""() => {
+                return Array.from(document.querySelectorAll('.section-index')).filter(el => {
+                    if (el.closest('[hidden]')) return false;
+                    let cur = el;
+                    while (cur && cur !== document.body) {
+                        if (getComputedStyle(cur).display === 'none') return false;
+                        cur = cur.parentElement;
+                    }
+                    return el.getBoundingClientRect().height > 0;
+                }).map(el => ((el.textContent || '').trim().split('/')[0] || '').trim());
+            }""")
+            if seq != ["01", "02", "03", "04", "05"]:
+                failures.append(f"Section-Sequence Gate (mode=hr {label}) expected ['01','02','03','04','05'], got: {seq}")
+        finally:
+            ctx.close()
+
+
+def _gate_panel_dissection_and_3d_caption(browser, base_url: str, failures: list[str]) -> None:
+    """Gate 4: Bedah Panel interactive hotspot keyboard/click state and Hero 3D micro-caption."""
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+    page = ctx.new_page()
+    try:
+        page.goto(f"{base_url}/index.html", wait_until="networkidle")
+        page.wait_for_timeout(150)
+        page.locator('#panel-dissection [data-panel-pin="contactor"]').click()
+        page.wait_for_timeout(80)
+        pin_res = page.evaluate("""() => {
+            const btn = document.querySelector('#panel-dissection [data-panel-pin="contactor"]');
+            const pnl = document.getElementById('panel-detail-contactor');
+            return {
+                expanded: btn ? btn.getAttribute('aria-expanded') : null,
+                panelVisible: Boolean(pnl && !pnl.hidden && getComputedStyle(pnl).display !== 'none'),
+                hasFuji: Boolean(pnl && (pnl.textContent || '').includes('Fuji SC-N2'))
+            };
+        }""")
+        if not (pin_res["expanded"] == "true" and pin_res["panelVisible"] and pin_res["hasFuji"]):
+            failures.append(f"Bedah Panel Hotspot Gate failed: {pin_res}")
+
+        page.locator('[data-bus-mode="fault"]').click()
+        page.wait_for_timeout(80)
+        cap_txt = (page.locator("#hero-stage-caption").text_content() or "").strip()
+        if "7.0" not in cap_txt and "7,0" not in cap_txt:
+            failures.append(f"Hero 3D Micro-Caption Gate expected 7.0/7,0 debounce note on FAULT, got: {cap_txt!r}")
+    finally:
+        ctx.close()
+
+
+def _gate_spes_wrapping_and_fold(browser, base_url: str, failures: list[str]) -> None:
+    """Gate 5: SPES 01-04 uniform datasheet cards, clean action wrapping, and skill ledger chevron."""
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800})
+    page = ctx.new_page()
+    try:
+        page.goto(f"{base_url}/index.html", wait_until="networkidle")
+        page.wait_for_timeout(150)
+        res = page.evaluate("""() => {
+            const cards = Array.from(document.querySelectorAll('.spec-pillar-card'));
+            if (cards.length !== 4) return { ok: false, reason: 'card_count', count: cards.length };
+            const rects = cards.map(c => c.getBoundingClientRect());
+            const row1Diff = Math.abs(rects[0].height - rects[1].height);
+            const row2Diff = Math.abs(rects[2].height - rects[3].height);
+            const actOverflow = [];
+            for (const c of cards) {
+                const act = c.querySelector('.spec-card-actions');
+                if (!act) continue;
+                const ar = act.getBoundingClientRect();
+                const cr = c.getBoundingClientRect();
+                if (act.scrollWidth > act.clientWidth + 1 || ar.right > cr.right + 1) {
+                    actOverflow.push({ sw: act.scrollWidth, cw: act.clientWidth });
+                }
+            }
+            const chev = document.querySelector('.skill-details-fold > summary .fold-chevron');
+            const chevOk = Boolean(chev && chev.getBoundingClientRect().width >= 12);
+            return {
+                ok: row1Diff <= 24 && row2Diff <= 24 && actOverflow.length === 0 && chevOk,
+                row1Diff: Math.round(row1Diff),
+                row2Diff: Math.round(row2Diff),
+                actOverflow,
+                chevOk
+            };
+        }""")
+        if not res.get("ok"):
+            failures.append(f"SPES Wrapping & Fold Indicator Gate failed: {res}")
+    finally:
+        ctx.close()
+
+
 def main() -> int:
     httpd, base_url = start_server()
     failures: list[str] = []
@@ -478,8 +642,8 @@ def main() -> int:
             p2.wait_for_timeout(200)
             if p2.get_attribute("#telemetry-status-pill", "data-state") != "error":
                 failures.append("Corrupt snapshot error state failed.")
-            if p2.evaluate("() => document.getElementById('recruiter-brief-strip').hidden"):
-                failures.append("?mode=hr deep link did not reveal recruiter brief strip.")
+            if p2.evaluate("() => document.documentElement.dataset.viewMode !== 'hr' || document.getElementById('hero-mode-hr')?.getAttribute('aria-pressed') !== 'true' || Boolean(document.getElementById('recruiter-brief-strip'))"):
+                failures.append("?mode=hr deep link did not activate hr view mode cleanly (without duplicate brief strip).")
             ctx2.close()
 
             # 21. Reduced motion + forced colors (Full Technical View)
@@ -1082,6 +1246,13 @@ def main() -> int:
             if not copy_status:
                 failures.append("/projects/motor-scada/ Copy Code button did not emit aria-live status.")
             ctx_r192.close()
+
+            # (10) v20.1 UI/UX, Strict ID Parity, Hero ATF, Section Sequence, Bedah Panel & SPES Gates
+            _gate_id_mode_english_leak(browser, base_url, failures)
+            _gate_hero_atf_and_lang(browser, base_url, failures)
+            _gate_section_sequence_hr(browser, base_url, failures)
+            _gate_panel_dissection_and_3d_caption(browser, base_url, failures)
+            _gate_spes_wrapping_and_fold(browser, base_url, failures)
 
             # 28. Zero runtime console/page/request errors
             if console_errors or page_errors or failed_requests:

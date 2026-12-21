@@ -255,6 +255,72 @@
   var busPaused = prefersReduced();
   var animePulses = [];
 
+  var HERO_STAGE_CAPTIONS = {
+    auto: {
+      en: "AUTO normal mode: 25.64 A nominal current, 500 ms Core 1 polling, < 10 ms Core 0 HMI.",
+      id: "Mode AUTO normal: arus nominal 25,64 A, polling Core 1 500 ms, HMI Core 0 < 10 ms."
+    },
+    fault: {
+      en: "31.5 A fault simulation: 7.0 s Core 1 DOL debounce runs before Fuji SC-N2 trips and latches to NVS.",
+      id: "Simulasi gangguan 31,5 A: debounce DOL 7,0 detik Core 1 aktif sebelum kontaktor Fuji SC-N2 trip dan terkunci di NVS."
+    },
+    estop: {
+      en: "NC E-Stop simulation: drops all output coils fail-safe.",
+      id: "Simulasi E-Stop NC: memutus seluruh koil keluaran secara fail-safe."
+    },
+    pause: {
+      en: "Signal animation paused for manual inspection.",
+      id: "Animasi sinyal dijeda untuk inspeksi manual."
+    },
+    arch: {
+      en: "Dual-Core ESP32 system flow: Core 1 protection isolated from Core 0 Web SCADA via 5 kV optocouplers.",
+      id: "Alur sistem Dual-Core ESP32: proteksi Core 1 terisolasi dari Web SCADA Core 0 melalui optocoupler 5 kV."
+    },
+    photo: {
+      en: "Field hardware photos: 5 kV EL817 optocoupler relay stage, 600 Wp solar pole, and enterprise governance boundary.",
+      id: "Foto perangkat keras lapangan: relay optocoupler 5 kV EL817, tiang PJU surya 600 Wp, dan batas tata kelola enterprise."
+    },
+    "3d": {
+      en: "Interactive 3D Blender CAD active: drag to orbit the 15 kW motor panel and inspect components.",
+      id: "Model 3D Blender CAD aktif: seret untuk memutar panel motor 15 kW dan inspeksi komponen."
+    },
+    "2d": {
+      en: "2D schematic active: lightweight Dual-Core EMC isolation diagram.",
+      id: "Skematik 2D aktif: diagram arsitektur isolasi EMC Dual-Core ringan."
+    },
+    scan: {
+      en: "3D inspection scan active: highlighting contactor, 300/5 A CTs, and signal paths.",
+      id: "Pemindaian inspeksi 3D aktif: menyoroti kontaktor, CT 300/5 A, dan jalur sinyal."
+    },
+    top: {
+      en: "Top-down view active: comparing left 220 VAC power ducts against right 3.3 V/5 V signal routing.",
+      id: "Sudut pandang atas aktif: membandingkan jalur daya 220 VAC kiri dengan sinyal 3,3 V/5 V kanan."
+    },
+    orbit: {
+      en: "Default isometric orbit view restored on the 15 kW motor panel 3D model.",
+      id: "Sudut pandang isometrik default dipulihkan pada model 3D panel motor 15 kW."
+    },
+    eco: {
+      en: "Power-saving 3D Eco graphics mode active for lower GPU and battery usage.",
+      id: "Mode grafis 3D hemat daya (Eco) aktif untuk efisiensi baterai dan GPU."
+    },
+    full3d: {
+      en: "Full 3D graphics mode active with full PBR lighting.",
+      id: "Mode grafis 3D penuh (Full) aktif dengan pencahayaan PBR penuh."
+    }
+  };
+  var lastHeroCaptionKey = "auto";
+
+  function updateHeroStageCaption(key) {
+    if (key) lastHeroCaptionKey = key;
+    var el = byId("hero-stage-caption");
+    if (!el) return;
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+    var entry = HERO_STAGE_CAPTIONS[lastHeroCaptionKey] || HERO_STAGE_CAPTIONS.auto;
+    el.textContent = isId ? entry.id : entry.en;
+  }
+  window.OBP_SET_HERO_CAPTION = updateHeroStageCaption;
+
   function renderBusReadout() {
     if (!busStateEl) return;
     var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
@@ -265,7 +331,10 @@
         : (isId ? "E-STOP NC · SEMUA KOIL MATI AMAN" : "E-STOP NC · ALL COILS DROPPED"));
     busStateEl.textContent = busPaused ? base + (isId ? " · JEDA" : " · PAUSED") : base;
   }
-  window.addEventListener("obp:langchange", renderBusReadout);
+  window.addEventListener("obp:langchange", function () {
+    renderBusReadout();
+    updateHeroStageCaption();
+  });
 
   function setBusMode(mode) {
     busMode = mode;
@@ -274,6 +343,7 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-bus-mode") === mode ? "true" : "false");
     });
     renderBusReadout();
+    updateHeroStageCaption(mode);
     animePulses.forEach(function (inst) {
       if (!inst) return;
       if (mode === "estop" || busPaused) { if (typeof inst.pause === "function") inst.pause(); }
@@ -295,6 +365,7 @@
       busPauseBtn.setAttribute("aria-pressed", busPaused ? "true" : "false");
       busPauseBtn.textContent = busPaused ? "Resume" : "Pause";
       renderBusReadout();
+      updateHeroStageCaption(busPaused ? "pause" : busMode);
       animePulses.forEach(function (inst) {
         if (!inst) return;
         if (busPaused || busMode === "estop") { if (typeof inst.pause === "function") inst.pause(); }
@@ -303,6 +374,7 @@
       logTrace("HERO_BUS", busPaused ? "PAUSED" : "RESUMED");
     });
   }
+  updateHeroStageCaption(busPaused ? "pause" : busMode);
 
   if (busSvg && !prefersReduced()) {
     var bootHeroAnime = function () {
@@ -348,7 +420,7 @@
     1: { code: "L0 · FIELD PROCESS", title: "20 kV Grid, CTs, PT100 & Sensors", proto: "Analog 4-20 mA / PT100 3-Wire / 300:5 A CT", std: "IEC 60947-4-1, IEC 60751, PUIL 2020", proof: "347 PT PLN PDKB jobs (18,143.2 kWh saved) + 600 Wp LiFePO4 Solar PV", href: "projects/pln-20kv-pdkb/", colab: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" },
     2: { code: "L1 · BASIC CONTROL", title: "Siemens S7-1200 & ESP32 Core 1", proto: "IEC 61131-3 LAD/FBD/SCL · 500 ms FreeRTOS Loop", std: "IEC 61131-3, Hardwired NC E-Stop", proof: "10 PLC modules + 7.0 s DOL debounce + Fuji SC-N2 contactor latch", href: "projects/s7-1200-plc-edge-iiot/", colab: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb", wasm: "labs/06-plc-s7-1200-scan-interlock/wasm/" },
     3: { code: "L2 · AREA SUPERVISORY", title: "Modbus RS-485, Web SCADA & MQTT", proto: "EIA/TIA-485-A (FC 0x03) · WebSocket · Sparkplug B", std: "ANSI/ISA-101 (IEC 63303), ISA-18.2", proof: "< 10 ms Core 0 Web SCADA HMI + SIM7000E 4G LTE / NB-IoT uplink", href: "projects/motor-scada/", colab: "https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb", wasm: "labs/02-iec60947-motor-inrush-ct/wasm/" },
-    4: { code: "L3 · ENTERPRISE / MES", title: "Multi-Division Cost API & SHA-256 Chain", proto: "REST OpenAPI 3.1 · SSE · ETag · InnoDB", std: "OWASP Top 10:2025, ASVS 5.0, RBAC governance", proof: "394 tests (>6,255 assertions), -85% ETag cut (Synthetic Reference)", href: "projects/enterprise-cost-governance/", colab: "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" },
+    4: { code: "L3 · ENTERPRISE / MES", title: "Multi-Division Cost API & SHA-256 Chain", proto: "REST OpenAPI 3.1 · SSE · ETag · InnoDB", std: "OWASP Top 10:2025, ASVS 5.0, RBAC governance", proof: "394 tests (> 6,255 assertions), -85% ETag cut (Reference Architecture)", href: "projects/enterprise-cost-governance/", colab: "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" },
     5: { code: "L4 · CLOUD & AI ANALYTICS", title: "9 Colab Pro Labs + Cloudflare Edge", proto: "Python NumPy/SciPy/pandapower · Pyodide WASM · Workers", std: "ISO 24495-1, JSON Resume v1.0, CycloneDX 1.6", proof: "9 zero-login reports + 2 live WASM labs + /api/edge-telemetry", href: "labs/", colab: "https://drive.google.com/drive/folders/13OV6KaH694IMKn8PABqcTNGs_1F2qb9l" },
   };
 
@@ -615,6 +687,7 @@
     btn.hidden = false;
     btn.textContent = isId ? "Muat Visual 3D" : "Load 3D Visual";
   }
+  window.addEventListener("obp:langchange", ensureGlobeOptInBtn);
 
   globeBtns.forEach(function (b) {
     b.addEventListener("click", function () {
@@ -926,7 +999,7 @@
     power: {
       headline: "Field-tested on live 20 kV utility feeders at PT PLN and 15 kW IEC 60947 motor protection panels at PT INKA (Persero).",
       bullets: [
-        { lead: "PT PLN (Persero):", body: "Zero-incident 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII standby; quantified 347 PDKB live-line jobs preserving 18,143.197 kWh with > 55% SAIDI & 68% SAIFI reduction." },
+        { lead: "PT PLN (Persero):", body: "Zero-incident 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII standby; quantified 347 PDKB live-line jobs preserving 18,143.2 kWh with > 55% SAIDI & 68% SAIFI reduction." },
         { lead: "PT INKA (Persero):", body: "Designed & bench-validated 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs, 7.0 s DOL debounce, Fuji SC-N2 40 A AC-3 / Ith 60 A, +35% margin)." },
         { lead: "Peer-Reviewed Solar PV Lead:", body: "Directed 5-member team deploying six 100 Wp (600 Wp) off-grid LiFePO4 street lights cutting unit CAPEX by 87.6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297)." }
       ]
@@ -950,8 +1023,8 @@
     software: {
       headline: "Ships CI-verified enterprise backend APIs (394 tests), Dual-Core IIoT firmware, offline PWAs, and Cloudflare Edge services.",
       bullets: [
-        { lead: "PT INKA Multi-Division Cost API:", body: "Co-architected Laravel 11 / PHP 8.3 / MySQL 8.0 manufacturing tender platform passing 394 automated tests (>6,255 assertions, 100% pass) with -85% HTTP 304 ETag payload savings and SHA-256 audit chains." },
-        { lead: "Edge IIoT & On-Device ML:", body: "Shipped 4G LTE solar paddy telemetry (93.34% Naive Bayes accuracy, 56 B SRAM, UII DSpace), 3-sensor ESP32 forest fire EWS (97.8% sensitivity), hydroponic PHP/MySQL, and dual-MCU smart parking." },
+        { lead: "PT INKA Multi-Division Cost API:", body: "Co-architected Laravel 11 / PHP 8.3 / MySQL 8.0 manufacturing tender platform passing 394 automated tests (> 6,255 assertions, 100% pass) with -85% HTTP 304 ETag payload savings and SHA-256 audit chains." },
+        { lead: "Edge IIoT & On-Device ML:", body: "Shipped 4G LTE solar paddy telemetry (93.34% Naive Bayes accuracy, 56 B SRAM, UII DSpace), 3 sensor ESP32 forest fire EWS (97.8% sensitivity), hydroponic PHP/MySQL, and dual-MCU smart parking." },
         { lead: "DevSecOps & Full-Stack Verification:", body: "Built 13 Cloudflare Pages Functions (OpenAPI 3.1 + Remote MCP), 9 Google Colab labs (+2 Pyodide WASM), and 10/10 SHA-pinned CI workflows with 0 CVEs." }
       ]
     },
@@ -970,8 +1043,8 @@
     power: {
       headline: "Teruji di penyulang 20 kV PT PLN dan panel proteksi motor IEC 60947 15 kW di PT INKA (Persero).",
       bullets: [
-        { lead: "PT PLN (Persero):", body: "Mendampingi inspeksi switchgear 20 kV (PMT/LBS/DS/relai) selama siaga nasional PEPARNAS XVII tanpa insiden HSE/K3; menghitung 347 pekerjaan PDKB yang menjaga 18.143,197 kWh dengan penurunan SAIDI >55% & SAIFI 68%." },
-        { lead: "PT INKA (Persero):", body: "Merancang dan memvalidasi panel proteksi kompresor 15 kW 380 VAC (Schneider PM2230 RS-485, CT 300/5 A Kelas 0,5, debounce DOL 7,0 dtk, kontaktor Fuji SC-N2 50 A margin +35% AC-3)." },
+        { lead: "PT PLN (Persero):", body: "Mendampingi inspeksi switchgear 20 kV (PMT/LBS/DS/relai) selama siaga nasional PEPARNAS XVII tanpa insiden HSE/K3; menghitung 347 pekerjaan PDKB yang menjaga 18.143,2 kWh dengan penurunan SAIDI > 55% & SAIFI 68%." },
+        { lead: "PT INKA (Persero):", body: "Merancang dan memvalidasi panel proteksi kompresor 15 kW 380 VAC (Schneider PM2230 RS-485, CT 300/5 A Kelas 0,5, debounce DOL 7,0 dtk, kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, margin +35% AC-3))." },
         { lead: "Ketua Tim Publikasi Solar PV:", body: "Memimpin tim 5 orang memasang 6 titik PJU Solar PV 600 Wp LiFePO4 yang memangkas CAPEX unit 87,6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297)." }
       ]
     },
@@ -986,7 +1059,7 @@
     datacenter: {
       headline: "Memadukan disiplin operasi kritis 20 kV, proteksi termal/arus 380 VAC, serta kesiapan Bahasa Inggris Listening C1.",
       bullets: [
-        { lead: "Rekam Jejak Siaga K3 Tanpa Padam:", body: "Mendukung operasional switchgear distribusi 20 kV bertegangan di PT PLN pada siaga PEPARNAS XVII dengan nol pemadaman dan nol kecelakaan K3." },
+        { lead: "Rekam Jejak Siaga K3 Tanpa Padam:", body: "Mendukung operasional switchgear distribusi 20 kV bertegangan di PT PLN pada siaga PEPARNAS XVII dengan nol pemadaman dan 0 insiden HSE/K3." },
         { lead: "Telemetri Daya & Termal BMS/SCADA:", body: "Membangun metering Schneider PM2230 Modbus RS-485 (CT 300/5 A Kelas 0,5) + pemantauan suhu stator PT100 3 kawat (+/-0,5 \u00b0C) dengan deteksi komunikasi terputus Sparkplug B NDEATH." },
         { lead: "Siap Shift 24/7 & Penempatan Global:", body: "Siap bekerja segera dalam sistem shift 24/7 dan relokasi nasional/global, ditopang akreditasi IABEE Washington Accord & ETS TOEFL ITP 590 (Listening 63/68 C1)." }
       ]
@@ -994,8 +1067,8 @@
     software: {
       headline: "Mengirimkan API enterprise teruji CI (394 tes), firmware IIoT Dual-Core, PWA offline, dan fungsi Cloudflare Edge.",
       bullets: [
-        { lead: "Platform Tata Kelola Biaya Multi-Divisi:", body: "Merancang arsitektur platform tender manufaktur Laravel 11 / PHP 8.3 / MySQL 8.0 yang lolos 394 tes otomatis (>6.255 asersi, 100% lulus) dengan penghematan payload HTTP 304 ETag 85% serta rantai audit SHA-256." },
-        { lead: "Edge IIoT & Machine Learning Lokal:", body: "Merilis telemetri sawah Solar 4G LTE (akurasi Naive Bayes 93,34%, 56 B SRAM, DSpace UII), deteksi dini kebakaran ESP32 3-sensor, hidroponik PHP/MySQL, serta monitor parkir dual-MCU." },
+        { lead: "Platform Tata Kelola Biaya Multi-Divisi:", body: "Merancang arsitektur platform tender manufaktur Laravel 11 / PHP 8.3 / MySQL 8.0 yang lolos 394 tes otomatis (> 6.255 asersi, 100% lulus) dengan penghematan payload HTTP 304 ETag 85% serta rantai audit SHA-256." },
+        { lead: "Edge IIoT & Machine Learning Lokal:", body: "Merilis telemetri sawah Solar 4G LTE (akurasi Naive Bayes 93,34%, 56 B SRAM, DSpace UII), deteksi dini kebakaran ESP32 3 sensor, hidroponik PHP/MySQL, serta monitor parkir dual-MCU." },
         { lead: "Verifikasi DevSecOps & Full-Stack:", body: "Membangun 13 Cloudflare Pages Functions (OpenAPI 3.1 + Remote MCP), 9 Lab Colab (+2 WASM), dan 10/10 workflow CI bertanda SHA dengan 0 CVE." }
       ]
     },
@@ -1004,7 +1077,7 @@
       bullets: [
         { lead: "Tata Kelola SoD & Kriptografi:", body: "Menerapkan Segregation of Duties RBAC governance lintas multi-divisi (peran berjenjang), buku besar bilangan bulat presisi, kunci konkurensi HTTP 409/422, serta rantai hash anti-manipulasi SHA-256 O(1)." },
         { lead: "Segmentasi OT-IT & AppSec:", body: "Memisahkan proteksi fisik L1 (latch NVS, E-Stop NC, isolasi 5 kV) dari lapisan jaringan dan antarmuka L4 mengacu pada Purdue ISA-95, IEC 62443, dan OWASP Top 10:2025." },
-        { lead: "Verifikasi Rantai Pasok & ESG:", body: "Workflow CI bebas bot dengan pinning SHA 40 karakter, SBOM CycloneDX 1.6 (178 komponen, 0 CVE OSV), pemindaian Gitleaks bersih, serta kuantifikasi ESG kelistrikan IEEE 1366 & 87,6% Solar PV." }
+        { lead: "Verifikasi Rantai Pasok & ESG:", body: "Workflow CI bebas bot dengan pinning SHA 40 karakter, SBOM CycloneDX 1.6 (32 komponen, 0 CVE OSV), pemindaian Gitleaks bersih, serta kuantifikasi ESG kelistrikan IEEE 1366 & 87,6% Solar PV." }
       ]
     }
   };
@@ -1053,7 +1126,7 @@
     { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "emc", "opto", "mqtt", "sparkplug", "4g", "lte"], tag: "ESP32 Dual-Core FreeRTOS & 5 kV Isolation", track: "systems", proofId: "iiot" },
     { kw: ["tinyml", "naive bayes", "emlearn", "machine learning", "sensor fusion", "roc", "sensor"], tag: "Edge TinyML & Sensor Fusion (93.34% NB)", track: "systems", proofId: "iiot" },
     { kw: ["python", "scipy", "pandapower", "wasm", "colab", "simulation", "cloudflare"], tag: "Python SciPy / Colab (9 Labs) & Cloudflare Edge", track: "systems", proofId: "labs" },
-    { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord & TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
+    { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord & TOEFL 590 (Listening C1)", track: "hybrid", proofId: "pln" },
   ];
 
   var JD_PROOFS = {
@@ -1068,7 +1141,7 @@
     },
     pln: {
       title: "PT PLN 20 kV Live-Line (PDKB) IEEE 1366 Study & 600 Wp Solar PV",
-      meta: "347 PDKB jobs · 18,143.197 kWh saved · >55% SAIDI cut · 87.6% Solar CAPEX savings (JUPAMU DOI)",
+      meta: "347 PDKB jobs · 18,143.2 kWh saved · > 55% SAIDI cut · 87.6% Solar CAPEX savings (JUPAMU DOI)",
       links: [
         { text: "PLN 20 kV Study", href: "projects/pln-20kv-pdkb/" },
         { text: "KKN RTH Cingkrang", href: "projects/kkn-rth-cingkrang-solar/" },
@@ -1086,8 +1159,8 @@
       ],
     },
     cost: {
-      title: "Multi-Division Manufacturing Cost & Approval Governance [Clean-Room]",
-      meta: "Laravel 11 / PHP 8.3 · 394 automated tests (>6,255 assertions) · SHA-256 chain · -85% ETag",
+      title: "Multi-Division Manufacturing Cost & Approval Governance (Enterprise)",
+      meta: "Laravel 11 / PHP 8.3 · 394 automated tests (> 6,255 assertions) · SHA-256 chain · -85% ETag",
       links: [
         { text: "Case Study", href: "projects/enterprise-cost-governance/" },
         { text: "Lab 04 VaR Audit", href: "labs/04-cost-governance-var-sha256/" },
@@ -1096,7 +1169,7 @@
     },
     iiot: {
       title: "Solar 4G LTE Paddy Telemetry & Edge ML + Forest Fire / Hydroponic Nodes",
-      meta: "93.34% Naive Bayes accuracy (n=50) · emlearn C99 · 5 kV EL817 opto · 3-sensor fusion",
+      meta: "93.34% Naive Bayes accuracy (n=50) · emlearn C99 · 5 kV EL817 opto · 3 sensor fusion",
       links: [
         { text: "Lab 03 TinyML", href: "labs/03-edge-tinyml-emlearn-quantization/" },
         { text: "Lab 08 Hydroponic", href: "labs/08-hydroponic-reservoir-telemetry/" },
@@ -1118,7 +1191,7 @@
       badge: "TRACK A · POWER, PROTECTION & PLC/SCADA",
       cv: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
       cvLabel: "Open Track A CV (2p PDF)",
-      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I built and bench-validated a 15 kW 3-phase motor protection and Dual-Core FreeRTOS Web SCADA panel at PT INKA (Persero), programmed Siemens S7-1200 and TwinCAT 3 PLC suites, and evaluated 347 PT PLN 20 kV live-line (PDKB) jobs preserving 18,143.197 kWh with zero HSE/K3 incidents. Live proofs and 9 Colab labs: https://oktafianbp.github.io/?track=power",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I built and bench-validated a 15 kW 3-phase motor protection and Dual-Core FreeRTOS Web SCADA panel at PT INKA (Persero), programmed Siemens S7-1200 and TwinCAT 3 PLC suites, and evaluated 347 PT PLN 20 kV live-line (PDKB) jobs preserving 18,143.2 kWh with zero HSE/K3 incidents. Live proofs and 9 Colab labs: https://oktafianbp.github.io/?track=power",
     },
     systems: {
       badge: "TRACK B · IIOT, EMBEDDED & ENTERPRISE SOFTWARE",
@@ -1136,7 +1209,7 @@
       badge: "HYBRID · ELECTRICAL, POWER & AUTOMATION ENGINEER",
       cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
       cvLabel: "Open Master Hybrid CV (2p PDF)",
-      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). My work spans 20 kV utility reliability at PT PLN (18,143.197 kWh saved), 15 kW motor protection Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio and 9 Colab labs: https://oktafianbp.github.io/",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). My work spans 20 kV utility reliability at PT PLN (18,143.2 kWh saved), 15 kW motor protection Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio and 9 Colab labs: https://oktafianbp.github.io/",
     },
   };
 
@@ -1144,7 +1217,7 @@
     power: {
       badge: "JALUR A · DAYA LISTRIK, PROTEKSI & PLC/SCADA",
       cvLabel: "Buka CV Jalur A (PDF 2 Hal)",
-      intro: "Saya Oktafian Bayu Prakosa, S.T. (Lulusan Teknik Elektro UII terakreditasi IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Saya membangun panel proteksi motor 3 fasa 15 kW + Web SCADA Dual-Core FreeRTOS di PT INKA (Persero), memprogram suite PLC Siemens S7-1200 & TwinCAT 3, dan mengevaluasi 347 pekerjaan PDKB 20 kV PT PLN yang menyelamatkan 18.143,197 kWh tanpa insiden K3. Portofolio live & 9 lab Colab: https://oktafianbp.github.io/?track=power",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (Lulusan Teknik Elektro UII terakreditasi IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Saya membangun panel proteksi motor 3 fasa 15 kW + Web SCADA Dual-Core FreeRTOS di PT INKA (Persero), memprogram suite PLC Siemens S7-1200 & TwinCAT 3, dan mengevaluasi 347 pekerjaan PDKB 20 kV PT PLN yang menyelamatkan 18.143,2 kWh tanpa insiden HSE/K3. Portofolio live & 9 lab Colab: https://oktafianbp.github.io/?track=power",
     },
     systems: {
       badge: "JALUR B · IIOT, EMBEDDED & PERANGKAT LUNAK ENTERPRISE",
@@ -1159,7 +1232,7 @@
     hybrid: {
       badge: "MASTER HYBRID · ENGINEER SISTEM OT-IT",
       cvLabel: "Buka CV Master Hybrid (PDF 2 Hal)",
-      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Pengalaman mencakup keandalan jaringan 20 kV PT PLN (18.143,197 kWh terselamatkan), proteksi motor 15 kW & Web SCADA PT INKA (Persero), otomasi PLC Siemens S7-1200, serta platform Laravel 11 teraudit (394 tes otomatis). Portofolio interaktif: https://oktafianbp.github.io/",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Pengalaman mencakup keandalan jaringan 20 kV PT PLN (18.143,2 kWh terselamatkan), proteksi motor 15 kW & Web SCADA PT INKA (Persero), otomasi PLC Siemens S7-1200, serta platform Laravel 11 teraudit (394 tes otomatis). Portofolio interaktif: https://oktafianbp.github.io/",
     },
   };
 
@@ -1421,7 +1494,7 @@
     });
 
     if (!matchedTags.length) {
-      matchedTags = ["15 kW IEC 60947 Motor Protection", "20 kV PDKB & IEEE 1366", "Laravel 11 / PHP 8.3 (394 Tests)", "IABEE Washington Accord · TOEFL 590 (C1 L)"];
+      matchedTags = ["15 kW IEC 60947 Motor Protection", "20 kV PDKB & IEEE 1366", "Laravel 11 / PHP 8.3 (394 Tests)", "IABEE Washington Accord · TOEFL 590 (Listening C1)"];
       proofScores.motor = 3; proofScores.pln = 2; proofScores.cost = 1;
     }
 
@@ -1522,6 +1595,15 @@
     });
   }
 
+  function syncJdPresetButtons(activeKey) {
+    var key = JD_PRESETS[activeKey] ? activeKey : "power";
+    jdPresetBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute("data-jd-preset") === key;
+      btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+      btn.classList.toggle("is-active", isMatch);
+    });
+  }
+
   if (jdChipsEl && jdProofsEl) {
     jdPresetBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -1529,9 +1611,7 @@
         var txt = JD_PRESETS[key] || JD_PRESETS.power;
         roleLensActive = true;
         roleLensDismissed = false;
-        jdPresetBtns.forEach(function (x) {
-          x.setAttribute("aria-pressed", x.getAttribute("data-jd-preset") === key ? "true" : "false");
-        });
+        syncJdPresetButtons(key);
         evaluateJdText(txt, key);
         if (btn.classList.contains("hero-lens-pill")) {
           var sec = byId("role-matcher");
@@ -1574,18 +1654,57 @@
         initRole = "software";
         roleLensActive = true;
       }
-      if (roleLensActive) {
-        jdPresetBtns.forEach(function (x) {
-          x.setAttribute("aria-pressed", x.getAttribute("data-jd-preset") === initRole ? "true" : "false");
-        });
-      }
+      syncJdPresetButtons(initRole);
       if (jdInput) jdInput.value = "";
       evaluateJdText(JD_PRESETS[initRole] || JD_PRESETS.power, initRole);
     } catch (_e) {
+      syncJdPresetButtons("power");
       if (jdInput) jdInput.value = "";
       evaluateJdText(JD_PRESETS.power, "power");
     }
   }
+
+  // Interactive panel pin dissection controller supporting multiple instances and Escape reset.
+  function initPanelDissection() {
+    var roots = Array.prototype.slice.call(document.querySelectorAll(".panel-dissection, #panel-dissection"));
+    var visited = [];
+    roots.forEach(function (root) {
+      if (visited.indexOf(root) !== -1) return;
+      visited.push(root);
+      var pins = Array.prototype.slice.call(root.querySelectorAll("[data-panel-pin]"));
+      var panels = Array.prototype.slice.call(root.querySelectorAll("[data-pin-panel]"));
+      if (!pins.length || !panels.length) return;
+
+      function activatePin(targetKey) {
+        pins.forEach(function (pin) {
+          var active = pin.getAttribute("data-panel-pin") === targetKey;
+          pin.setAttribute("aria-expanded", active ? "true" : "false");
+          pin.classList.toggle("is-active", active);
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.getAttribute("data-pin-panel") !== targetKey;
+        });
+      }
+
+      pins.forEach(function (pin) {
+        pin.addEventListener("click", function () {
+          var host = pin.closest(".panel-dissection, #panel-dissection");
+          if (host !== root) return;
+          activatePin(pin.getAttribute("data-panel-pin") || "");
+        });
+        pin.addEventListener("keydown", function (ev) {
+          if (ev.key !== "Escape") return;
+          ev.preventDefault();
+          activatePin(pins[0].getAttribute("data-panel-pin") || "");
+          pin.blur();
+        });
+      });
+
+      var initialPin = pins.filter(function (p) { return p.getAttribute("aria-expanded") === "true"; })[0] || pins[0];
+      activatePin(initialPin.getAttribute("data-panel-pin") || "");
+    });
+  }
+  initPanelDissection();
 
   var projCatBtns = Array.prototype.slice.call(document.querySelectorAll("[data-proj-cat]"));
   var projCards = Array.prototype.slice.call(document.querySelectorAll("[data-proj-item]"));

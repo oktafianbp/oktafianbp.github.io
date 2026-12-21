@@ -311,7 +311,7 @@ L 388.64878 265.044591
 " style="fill: none; stroke: #dcdcd6; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #0b5d4e" x="46.900165" y="45.223053" transform="rotate(-0 46.900165 45.223053)">Signed 6M: 18,143.197 kWh | 15.78 tCO2e avoided</text>
+    <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start; fill: #0b5d4e" x="46.900165" y="45.223053" transform="rotate(-0 46.900165 45.223053)">Signed 6M: 18,143.2 kWh | 15.78 tCO2e avoided</text>
    </g>
    <g id="text_15">
     <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="214.287242" y="14.798437" transform="rotate(-0 214.287242 14.798437)">IEEE 1366 SAIDI Cut across 347 PDKB Jobs (2024)</text>

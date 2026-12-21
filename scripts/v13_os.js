@@ -25,20 +25,20 @@
     ],
     "power-id": [
       "00-12d: Oktafian Bayu Prakosa, S.T., lulusan Teknik Elektro UII terakreditasi IABEE Washington Accord, spesialis proteksi daya dan PLC/SCADA.",
-      "12-26d: Di PT PLN (Persero), mendampingi inspeksi jaringan 20 kV bertegangan tanpa insiden K3 (347 proyek PDKB, 18.143,2 kWh terselamatkan).",
+      "12-26d: Di PT PLN (Persero), mendampingi inspeksi jaringan 20 kV bertegangan tanpa insiden HSE/K3 (347 proyek PDKB, 18.143,2 kWh terselamatkan).",
       "26-42d: Di PT INKA (Persero), membangun panel SCADA motor 15 kW dengan CT 300/5 A, trip >= 29,49 A, debounce DOL 7,0 detik, dan FreeRTOS < 10 ms.",
       "42-60d: Terverifikasi interlock PLC S7-1200 E-Stop NC dan TOEFL ITP 590 (Listening C1). Uji langsung melalui aplikasi /scada/ dan /plc-studio/.",
     ],
     "systems-en": [
       "00-12s: On the OT-IT and Enterprise Software track, Oktafian combines ESP32 FreeRTOS firmware, TinyML, and audited Laravel 11 backends.",
       "12-26s: At PT INKA (Persero), he co-architected a multi-division cost governance API with RBAC Segregation of Duties, SHA-256 chains, and -85% ETag 304 cuts.",
-      "26-42s: Clean-room patterns are validated by 394 tests (>6,255 assertions), HTTP 409 OCC locks, CycloneDX 1.6 SBOM (0 CVEs), and 13 Edge APIs.",
+      "26-42s: Audited enterprise patterns are validated by 394 tests (> 6,255 assertions), HTTP 409 OCC locks, CycloneDX 1.6 SBOM (0 CVEs), and 13 Edge APIs.",
       "42-60s: Defended his UII Solar 4G LTE + Gaussian Naive Bayes thesis at 93.34% field accuracy (n=50). Explore /api-docs/ or POST /api/mcp.",
     ],
     "systems-id": [
       "00-12d: Pada jalur OT-IT dan Perangkat Lunak Enterprise, Oktafian memadukan firmware ESP32 FreeRTOS, TinyML, dan backend Laravel 11 teraudit.",
       "12-26d: Di PT INKA (Persero), merancang platform biaya multi-divisi berbasis RBAC Segregation of Duties, rantai audit SHA-256, dan efisiensi ETag 304 sebesar 85%.",
-      "26-42d: Pola clean-room divalidasi 394 tes otomatis (>6.255 asersi), kunci HTTP 409/422, CycloneDX 1.6 SBOM (0 CVE), serta server Remote MCP.",
+      "26-42d: Pola enterprise teraudit divalidasi 394 tes otomatis (> 6.255 asersi), kunci HTTP 409/422, CycloneDX 1.6 SBOM (0 CVE), serta server Remote MCP.",
       "42-60d: Skripsi UII Solar 4G LTE + Gaussian Naive Bayes mencapai akurasi 93,34% (n=50). Buka /api-docs/ untuk mencoba seluruh endpoint secara langsung.",
     ],
   };
@@ -160,7 +160,7 @@
     pln: [
       {
         q: "How do you prove PDKB live-line fieldwork prevented real losses without inflating incomplete baseline rows?",
-        a: "Out of the PT PLN (Persero) management-approved dataset covering 347 PDKB jobs across a regional 20 kV distribution network, incomplete historical feeder outage rows were explicitly quarantined from baseline math. Confirmed results remain 18,143.197 kWh saved, >55% SAIDI reduction, 68% SAIFI reduction, and 0 HSE/K3 incidents during PEPARNAS XVII standby.",
+        a: "Out of the PT PLN (Persero) management-approved dataset covering 347 PDKB jobs across a regional 20 kV distribution network, incomplete historical feeder outage rows were explicitly quarantined from baseline math. Confirmed results remain 18,143.2 kWh saved, > 55% SAIDI reduction, 68% SAIFI reduction, and 0 HSE/K3 incidents during PEPARNAS XVII standby.",
         trap: "Follow-up Check: Compare IEEE 1366 E_safe = sqrt(3)*V*I*cos(phi)*t directly in the /twin/ Scene A calculator.",
         href: "twin/",
       },
@@ -295,7 +295,7 @@
             { l: "6-Mo Saved", v: "18,143.2 kWh" },
           ],
           nodes: ["20 kV Feeder", "PDKB Shunt", "Load Energized"],
-          flow: "Bypass bridge active: live PMT/LBS maintenance preserving 18,143.197 kWh with 0 unplanned outages.",
+          flow: "Bypass bridge active: live PMT/LBS maintenance preserving 18,143.2 kWh with 0 unplanned outages.",
         },
         {
           id: "outage",
@@ -376,7 +376,7 @@
           kpis: [
             { l: "Startup Peak", v: "153.8 A (4.5 s)" },
             { l: "Timer Guard", v: "4.5 s < 7.0 s" },
-            { l: "Fuji SC-N2", v: "50 A Closed" },
+            { l: "Fuji SC-N2", v: "40 A AC-3 Closed" },
           ],
           nodes: ["153.8 A Surge", "7.0 s Debounce", "Hold Online"],
           flow: "Class 0.5 CTs avoid saturation during DOL startup; 7.0 s debounce suppresses false trip cleanly.",

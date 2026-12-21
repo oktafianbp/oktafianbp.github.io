@@ -65,7 +65,7 @@
         <span id="status-wib-clock">--:-- WIB</span>
       </div>
       <div class="status-telemetry-right">
-        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Inspect 5 core verified academic and industrial proof links">5 Proofs</button>
+        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Inspect 5 core verified academic and industrial proof links">5 Verified Proofs</button>
         <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" data-i18n="top.scorecard" title="Open Neutral Recruiter Evaluation Checklist">Recruiter Checklist</button>
       </div>
     </div>
@@ -88,8 +88,8 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
-          <span id="lang-toggle-label">EN / ID</span>
+        <button type="button" class="hdr-btn" id="lang-toggle" aria-pressed="false" title="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN | ID</span>
         </button>
         <button type="button" class="hdr-btn hdr-desktop-only" id="ask-dossier-btn" aria-haspopup="dialog" aria-controls="ask-dialog" title="Ask project details and availability (key ?)">
           <span data-i18n="nav.ask">Ask</span>
@@ -99,7 +99,7 @@
           <span data-i18n="nav.jump">Search</span>
           <kbd>Ctrl+K</kbd>
         </button>
-        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Light and Dark theme">
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" title="Switch between Light and Dark theme">
           <span id="theme-toggle-label">Dark</span>
         </button>
         <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog" data-i18n="nav.contact">Hire / Contact</button>
@@ -123,7 +123,7 @@
     </div>
     <div class="mobile-drawer-utils">
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-ask-trigger" data-i18n="mobile.ask">Ask Details [?]</button>
-      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN | ID</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger" data-i18n="mobile.search">Quick Search (Ctrl+K)</button>
       <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid" data-i18n="mobile.contact">Contact / Email</button>
     </div>
@@ -243,7 +243,7 @@
           <p class="webgl-stage-sub" data-i18n="proj.3d_sub">Drag to orbit in 3D or scroll down to inspect mechanical, electrical, and control layers live.</p>
         </div>
         <div class="webgl-stage-actions">
-          <button type="button" class="webgl-ctrl-btn" data-3d-scan="project-3d-canvas" data-i18n="app.scan_pulse">Scan Pulse</button>
+          <button type="button" class="webgl-ctrl-btn" data-3d-scan="project-3d-canvas" data-i18n="app.scan_pulse">Trace Signal</button>
           <button type="button" class="webgl-ctrl-btn" data-3d-reset="project-3d-canvas" data-i18n="app.reset_3d">Reset 3D</button>
         </div>
       </div>
@@ -253,39 +253,41 @@
     </div>
 
     
+
+    
     <div class="case-gallery-grid">
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/paddy_field.webp" width="911" height="1094" fetchpriority="high" decoding="async" alt="Field deployed solar LTE telemetry pole in paddy field">
+          <img src="../../assets/media/paddy_field.webp" width="911" height="1094" fetchpriority="high" decoding="async" alt="Field deployed solar LTE telemetry pole in paddy field" data-alt-id="Tiang telemetri sawah surya 4G LTE terpasang di lapangan untuk validasi skripsi UII">
         </div>
         <figcaption>Solar 4G LTE paddy field station deployed for UII thesis validation</figcaption>
       </figure>
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/paddy_wiring.webp" width="718" height="899" loading="lazy" decoding="async" alt="Full solar battery SIM7000E and sensor wiring schematic">
+          <img src="../../assets/media/paddy_wiring.webp" width="718" height="899" loading="lazy" decoding="async" alt="Full solar battery SIM7000E and sensor wiring schematic" data-alt-id="Skematik lengkap pengkabelan panel surya, baterai, SIM7000E, dan sensor">
         </div>
         <figcaption>Solar LiFePO4 MPPT, SIM7000E &amp; soil/RGB wiring schematic</figcaption>
       </figure>
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/paddy_3d_cad.webp" width="775" height="689" loading="lazy" decoding="async" alt="Blender 3D structural enclosure and 2.2 m pole CAD model">
+          <img src="../../assets/media/paddy_3d_cad.webp" width="775" height="689" loading="lazy" decoding="async" alt="Blender 3D structural enclosure and 2.2 m pole CAD model" data-alt-id="Model CAD 3D Blender untuk boks pelindung IP dan tiang 2,2 m">
         </div>
         <figcaption>Weatherproof 2.2 m pole &amp; IP-enclosure 3D CAD assembly</figcaption>
       </figure>
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/fire_hardware.webp" width="619" height="1100" loading="lazy" decoding="async" alt="Assembled ESP32 forest fire early warning perfboard enclosure">
+          <img src="../../assets/media/fire_hardware.webp" width="619" height="1100" loading="lazy" decoding="async" alt="Assembled ESP32 forest fire early warning perfboard enclosure" data-alt-id="Rakitan node peringatan dini kebakaran hutan ESP32 dengan 3 sensor">
         </div>
         <figcaption>Assembled ESP32 multi-sensor fire node (DHT11 + MQ-135 + IR)</figcaption>
       </figure>
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/fire_schematic.webp" width="972" height="730" loading="lazy" decoding="async" alt="ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic">
+          <img src="../../assets/media/fire_schematic.webp" width="972" height="730" loading="lazy" decoding="async" alt="ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic" data-alt-id="Skematik pin ESP32 untuk sensor api, gas MQ-135, DHT11, dan OLED SSD1306">
         </div>
         <figcaption>Multi-sensor ESP32 pin allocation &amp; OLED telemetry schematic</figcaption>
       </figure>
@@ -306,7 +308,7 @@
         </div>
         <div class="panzoom-viewport">
           <div id="pz-1" data-panzoom-target>
-            <img src="../../assets/diagrams/milk_filling_timing_diagram.svg" width="820" height="225" loading="lazy" decoding="async" alt="Siemens S7-1200 milk-filling timing diagram">
+            <img src="../../assets/diagrams/milk_filling_timing_diagram.svg" width="820" height="225" loading="lazy" decoding="async" alt="Siemens S7-1200 milk-filling timing diagram" data-alt-id="Diagram waktu interlock pengisian botol Siemens S7-1200">
           </div>
         </div>
       </div>
@@ -322,7 +324,7 @@
         </div>
         <div class="panzoom-viewport">
           <div id="pz-2" data-panzoom-target>
-            <img src="../../assets/diagrams/colab_06_plc_scan_cycle_timing.svg" width="802" height="309" loading="lazy" decoding="async" alt="Colab scan cycle timing trace and interlock plot">
+            <img src="../../assets/diagrams/colab_06_plc_scan_cycle_timing.svg" width="802" height="309" loading="lazy" decoding="async" alt="Colab scan cycle timing trace and interlock plot" data-alt-id="Grafik jejak waktu siklus scan PLC dan verifikasi interlock Colab">
           </div>
         </div>
       </div>
@@ -338,7 +340,7 @@
         </div>
         <div class="panzoom-viewport">
           <div id="pz-3" data-panzoom-target>
-            <img src="../../assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg" width="751" height="302" loading="lazy" decoding="async" alt="Colab benchmark comparing Gaussian NB vs emlearn TinyML">
+            <img src="../../assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg" width="751" height="302" loading="lazy" decoding="async" alt="Colab benchmark comparing Gaussian NB vs emlearn TinyML" data-alt-id="Grafik perbandingan Colab antara Gaussian NB 56 B dan emlearn TinyML">
           </div>
         </div>
       </div>
@@ -360,7 +362,7 @@
           </div>
           <div class="panzoom-viewport">
             <div id="pz-4" data-panzoom-target>
-              <img src="../../assets/diagrams/3stage_escalation_matrix.svg" width="820" height="190" loading="lazy" decoding="async" alt="3-stage escalation alarm state machine">
+              <img src="../../assets/diagrams/3stage_escalation_matrix.svg" width="820" height="190" loading="lazy" decoding="async" alt="3-stage escalation alarm state machine" data-alt-id="Diagram mesin status eskalasi alarm kebakaran 3 tahap">
             </div>
           </div>
         </div>
@@ -376,7 +378,7 @@
           </div>
           <div class="panzoom-viewport">
             <div id="pz-5" data-panzoom-target>
-              <img src="../../assets/diagrams/colab_05_fire_fusion_roc.svg" width="800" height="302" loading="lazy" decoding="async" alt="Colab multi-sensor fire fusion ROC plot">
+              <img src="../../assets/diagrams/colab_05_fire_fusion_roc.svg" width="800" height="302" loading="lazy" decoding="async" alt="Colab multi-sensor fire fusion ROC plot" data-alt-id="Kurva ROC verifikasi Colab untuk fusi 3 sensor deteksi kebakaran">
             </div>
           </div>
         </div>
@@ -392,7 +394,7 @@
           </div>
           <div class="panzoom-viewport">
             <div id="pz-6" data-panzoom-target>
-              <img src="../../assets/diagrams/system_architecture.svg" width="800" height="180" loading="lazy" decoding="async" alt="ESP32 hydroponic hardened PHP/MySQL architecture">
+              <img src="../../assets/diagrams/system_architecture.svg" width="800" height="180" loading="lazy" decoding="async" alt="ESP32 hydroponic hardened PHP/MySQL architecture" data-alt-id="Diagram arsitektur telemetri hidroponik ESP32 dengan PHP/MySQL aman">
             </div>
           </div>
         </div>
@@ -408,7 +410,7 @@
           </div>
           <div class="panzoom-viewport">
             <div id="pz-7" data-panzoom-target>
-              <img src="../../assets/diagrams/dual_controller_architecture.svg" width="800" height="180" loading="lazy" decoding="async" alt="Dual-controller Arduino Uno and ESP8266 UART parking architecture">
+              <img src="../../assets/diagrams/dual_controller_architecture.svg" width="800" height="180" loading="lazy" decoding="async" alt="Dual-controller Arduino Uno and ESP8266 UART parking architecture" data-alt-id="Diagram arsitektur parkir cerdas dual-mikrokontroler Arduino Uno dan ESP8266 UART">
             </div>
           </div>
         </div>

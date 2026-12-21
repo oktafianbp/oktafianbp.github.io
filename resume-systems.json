@@ -192,7 +192,7 @@
     },
     {
       "name": "20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.197 kWh with > 55% SAIDI and 68% SAIFI reduction.",
+      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.2 kWh with > 55% SAIDI and 68% SAIFI reduction.",
       "highlights": [
         "18,143.2 kWh Saved",
         "0 HSE/K3 Incidents · Zero Outages",
@@ -232,7 +232,7 @@
     },
     {
       "name": "Enterprise Cost Governance & Pricing Automation Platform",
-      "description": "Reduced read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verified 394 PHPUnit tests (> 6,255 assertions) on a Laravel 11 & MySQL 8.0 manufacturing cost governance platform. Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain (public docs use anonymized sample parameters for NDA compliance).",
+      "description": "Eliminated spreadsheet rounding drift and parallel cross-division edit conflicts on a Laravel 11 & MySQL 8.0 manufacturing cost governance platform, cutting read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verifying 394 PHPUnit tests (> 6,255 assertions). Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain (public docs use anonymized sample parameters for NDA compliance).",
       "highlights": [
         "394 PHPUnit Tests",
         "-85% ETag Payload",
@@ -275,7 +275,7 @@
     "version": "20.0.0",
     "track": "systems",
     "lastModified": "2026-12-17T00:00:00Z",
-    "manifestDigest": "c5d71929f3ca",
+    "manifestDigest": "9d5a1864fddd",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "engineeringApps": 5,

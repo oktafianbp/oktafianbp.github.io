@@ -137,9 +137,11 @@
       "cover_w": 269,
       "cover_h": 205,
       "cover_alt": "Optocoupler isolated 15 kW 3-phase motor protection relay interface board",
+      "cover_alt_id": "Papan antarmuka relai proteksi optocoupler terisolasi 5 kV untuk motor 3 fasa 15 kW",
       "cover_caption": "EL817 5 kV opto-isolated contactor interface stage for the 15 kW 380 VAC motor panel",
       "live_app_url": "scada/",
       "live_app_label": "Web SCADA",
+      "live_app_cta": "Test in SCADA Control Room",
       "cv_track": {
         "label": "Track A: Power, Protection & PLC (2p PDF)",
         "url": "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing"
@@ -191,21 +193,24 @@
           "w": 269,
           "h": 665,
           "caption": "RS-485 & MAX31865 PT100 panel wiring harness",
-          "alt": "MAX485 RS485 and MAX31865 PT100 panel wiring harness"
+          "alt": "MAX485 RS485 and MAX31865 PT100 panel wiring harness",
+          "alt_id": "Rangkaian kabel panel MAX485 RS-485 dan PT100 MAX31865"
         },
         {
           "src": "assets/media/motor_shield.webp",
           "w": 142,
           "h": 205,
           "caption": "ESP32 panel expansion board & terminal headers",
-          "alt": "ESP32 expansion board header layout for panel integration"
+          "alt": "ESP32 expansion board header layout for panel integration",
+          "alt_id": "Tata letak papan ekspansi ESP32 dan terminal header untuk integrasi panel"
         },
         {
           "src": "assets/media/motor_optocoupler.webp",
           "w": 269,
           "h": 205,
           "caption": "EL817 5 kV optocoupler contactor drive stage",
-          "alt": "EL817 5 kV optocoupler relay stage driving contactor"
+          "alt": "EL817 5 kV optocoupler relay stage driving contactor",
+          "alt_id": "Tahap relai optocoupler EL817 5 kV penggerak kontaktor"
         }
       ],
       "diagrams": [
@@ -214,21 +219,24 @@
           "w": 860,
           "h": 230,
           "caption": "Dual-Core FreeRTOS & EMC Opto-Isolation Architecture",
-          "alt": "Dual-Core ESP32 EMC separated architecture schematic"
+          "alt": "Dual-Core ESP32 EMC separated architecture schematic",
+          "alt_id": "Skematik arsitektur ESP32 Dual-Core dengan pemisahan EMC"
         },
         {
           "src": "assets/diagrams/inrush_debounce_curve.svg",
           "w": 860,
           "h": 250,
           "caption": "180 A DOL Inrush Envelope vs 7.0 s Debounce Window",
-          "alt": "180 A DOL inrush vs 7.0 second debounce ride-through curve"
+          "alt": "180 A DOL inrush vs 7.0 second debounce ride-through curve",
+          "alt_id": "Kurva lonjakan arus start DOL 180 A dibanding jendela debounce 7,0 detik"
         },
         {
           "src": "assets/diagrams/colab_02_motor_ct_coordination.svg",
           "w": 800,
           "h": 302,
           "caption": "Colab Verification: CT 300/5 A vs 50/5 A Saturation Plot",
-          "alt": "Colab verification chart comparing 300/5 A and 50/5 A CT curves"
+          "alt": "Colab verification chart comparing 300/5 A and 50/5 A CT curves",
+          "alt_id": "Grafik verifikasi Colab membandingkan kurva saturasi CT 300/5 A dan 50/5 A"
         }
       ],
       "next_slug": "pln-20kv-pdkb"
@@ -241,7 +249,7 @@
       "badge": "20 kV UTILITY DISTRIBUTION · IEEE 1366",
       "title": "20 kV Distribution Operations & PDKB Live-Line Reliability",
       "org": "PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024",
-      "summary": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.197 kWh with > 55% SAIDI and 68% SAIFI reduction.",
+      "summary": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.2 kWh with > 55% SAIDI and 68% SAIFI reduction.",
       "metrics": [
         "18,143.2 kWh Saved",
         "0 HSE/K3 Incidents · Zero Outages",
@@ -257,10 +265,12 @@
       "cover_w": 820,
       "cover_h": 230,
       "cover_alt": "PT PLN (Persero) 2024 monthly SAIDI comparison with vs without PDKB live-line maintenance",
+      "cover_alt_id": "Grafik perbandingan SAIDI bulanan 2024 PT PLN (Persero) dengan dan tanpa pemeliharaan bertegangan PDKB",
       "cover_caption": "2024 monthly IEEE 1366 SAIDI comparison with vs without 20 kV PDKB live-line maintenance",
       "cover_is_diagram": true,
       "live_app_url": "twin/",
       "live_app_label": "2.5D Grid Twin",
+      "live_app_cta": "Open 2.5D Grid Twin",
       "cv_track": {
         "label": "Track A: Power, Protection & PLC (2p PDF)",
         "url": "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing"
@@ -278,7 +288,7 @@
       "tradeoffs": [
         {
           "choice": "Energized PDKB Live-Line Execution over Scheduled Feeder Shutdown",
-          "rationale": "Keeps downstream 20 kV distribution transformers energized during insulator/jumper maintenance, preserving 18,143.197 kWh and cutting planned SAIDI > 55%."
+          "rationale": "Keeps downstream 20 kV distribution transformers energized during insulator/jumper maintenance, preserving 18,143.2 kWh and cutting planned SAIDI > 55%."
         },
         {
           "choice": "Customer-Weighted IEEE 1366 Audit (Isolating Incomplete Rows) over Naive Monthly Averages",
@@ -287,19 +297,19 @@
       ],
       "verification_rows": [
         { "metric": "Signed PDKB Live-Line Jobs", "target": "6-Month Regional 20 kV Audit", "verified": "347 jobs", "method": "Signed PT PLN Distribution Log" },
-        { "metric": "Preserved Utility Energy", "target": "E_safe = sqrt(3) x 20 kV x I x PF x t", "verified": "18,143.197 kWh", "method": "IEEE 1366 Ledger + Lab 01" },
+        { "metric": "Preserved Utility Energy", "target": "E_safe = sqrt(3) x 20 kV x I x PF x t", "verified": "18,143.2 kWh", "method": "IEEE 1366 Ledger + Lab 01" },
         { "metric": "SAIDI / SAIFI Improvement", "target": "Customer-Weighted Monthly Index", "verified": "> 55% SAIDI / 68% SAIFI cut", "method": "6-Month Comparative Audit" },
         { "metric": "PEPARNAS XVII Standby Safety", "target": "Zero Outages & Zero HSE/K3", "verified": "0 outages · 0 HSE/K3 incidents", "method": "Field Inspection Attendance" }
       ],
       "what_broke": "Unverified monthly averages can overstate reliability gains if feeder customer counts are unweighted. Weighting every PDKB work order against its actual affected customer count and feeder load isolated true IEEE 1366 SAIDI (> 55% cut) and SAIFI (68% cut) improvements.",
       "outcomes": [
-        "Preserved 18,143.197 kWh of uninterrupted utility energy across 347 signed PDKB live-line interventions.",
+        "Preserved 18,143.2 kWh of uninterrupted utility energy across 347 signed PDKB live-line interventions.",
         "Documented > 55% SAIDI reduction and 68% SAIFI reduction across a regional 20 kV distribution network in PT PLN (Persero).",
         "Maintained zero HSE/K3 safety incidents and zero unscheduled blackouts throughout PEPARNAS XVII 20 kV switchgear standby."
       ],
       "equation": "E_preserved = sqrt(3) x 20 kV x I_feeder x cos(phi) x t_duration | SAIDI_gain = sum(U_i x N_i) / N_total (> 55% reduction)",
       "code_lang": "Python (IEEE 1366 & 20 kV PDKB Reliability Calculator)",
-      "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during 20 kV PDKB live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 3)\n\n# Verified 6-month PT PLN (Persero) / utility distribution operations baseline:\n# 347 signed PDKB jobs -> 18,143.197 kWh preserved | 0 HSE/K3 incidents",
+      "code_snippet": "def compute_pdkb_preserved_energy_kwh(line_kv: float, current_a: float, pf: float, hours: float) -> float:\n    \"\"\"Compute three-phase active energy protected during 20 kV PDKB live-line maintenance.\"\"\"\n    power_kw = (3 ** 0.5) * line_kv * current_a * pf\n    return round(power_kw * hours, 1)\n\n# Verified 6-month PT PLN (Persero) utility distribution baseline:\n# 347 signed PDKB jobs -> 18,143.2 kWh preserved | 0 HSE/K3 incidents",
       "gallery": [],
       "diagrams": [
         {
@@ -307,14 +317,16 @@
           "w": 820,
           "h": 230,
           "caption": "2024 Monthly SAIDI Comparison: With vs Without 20 kV PDKB Live-Line Maintenance",
-          "alt": "PT PLN (Persero) 2024 SAIDI monthly comparison chart"
+          "alt": "PT PLN (Persero) 2024 SAIDI monthly comparison chart",
+          "alt_id": "Grafik perbandingan SAIDI bulanan 2024 PT PLN (Persero)"
         },
         {
           "src": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
           "w": 800,
           "h": 302,
           "caption": "Colab Verification: Pandapower IEEE 1366 Reliability Simulation",
-          "alt": "Colab simulation plot of pandapower IEEE 1366 reliability analysis"
+          "alt": "Colab simulation plot of pandapower IEEE 1366 reliability analysis",
+          "alt_id": "Grafik simulasi Colab analisis keandalan IEEE 1366 pandapower"
         }
       ],
       "next_slug": "kkn-rth-cingkrang-solar"
@@ -343,9 +355,11 @@
       "cover_w": 559,
       "cover_h": 746,
       "cover_alt": "Commissioned 100 Wp LiFePO4 off-grid solar street light pole at RTH Cingkrang, Desa Tepus, Gunung Kidul",
+      "cover_alt_id": "Tiang PJU tenaga surya LiFePO4 100 Wp off-grid terpasang di RTH Cingkrang, Desa Tepus, Gunung Kidul",
       "cover_caption": "Commissioned 100 Wp off-grid LiFePO4 solar street light pole at RTH Cingkrang, Gunung Kidul",
       "live_app_url": "twin/",
       "live_app_label": "2.5D Solar Twin",
+      "live_app_cta": "Open 2.5D Solar Twin",
       "cv_track": {
         "label": "Track A: Power, Protection & PLC (2p PDF)",
         "url": "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing"
@@ -391,14 +405,16 @@
           "w": 559,
           "h": 746,
           "caption": "Commissioned 100 Wp LiFePO4 off-grid solar street light pole and KKN UII engineering team at RTH Cingkrang, Desa Tepus",
-          "alt": "Commissioned 100 Wp off-grid LiFePO4 solar street light pole with KKN UII team at RTH Cingkrang"
+          "alt": "Commissioned 100 Wp off-grid LiFePO4 solar street light pole with KKN UII team at RTH Cingkrang",
+          "alt_id": "Tiang PJU tenaga surya LiFePO4 100 Wp off-grid bersama tim KKN UII di RTH Cingkrang"
         },
         {
           "src": "assets/media/solar_map.webp",
           "w": 713,
           "h": 477,
           "caption": "Geospatial layout of all 6 commissioned poles (Lampu 1 - 6) covering stage, garden, and parking zones at RTH Cingkrang",
-          "alt": "Geospatial site map of 6 commissioned solar street light poles at RTH Cingkrang"
+          "alt": "Geospatial site map of 6 commissioned solar street light poles at RTH Cingkrang",
+          "alt_id": "Peta lokasi geospasial 6 tiang PJU tenaga surya terpasang di RTH Cingkrang"
         }
       ],
       "diagrams": [
@@ -407,7 +423,8 @@
           "w": 800,
           "h": 302,
           "caption": "Colab Verification: pvlib Solar PV Yield & LCOE CAPEX Benchmark",
-          "alt": "Colab simulation plot of pvlib solar PV yield and LCOE comparison"
+          "alt": "Colab simulation plot of pvlib solar PV yield and LCOE comparison",
+          "alt_id": "Grafik simulasi Colab hasil daya panel surya pvlib dan perbandingan LCOE"
         }
       ],
       "next_slug": "enterprise-cost-governance"
@@ -417,10 +434,10 @@
       "num": "04",
       "fig_code": "FIG. 04 / RBAC & SHA-256",
       "cats": "software",
-      "badge": "SHA-256 + SoD RBAC",
+      "badge": "ENTERPRISE COST GOVERNANCE · SHA-256 + SoD RBAC",
       "title": "Enterprise Cost Governance & Pricing Automation Platform",
       "org": "PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present",
-      "summary": "Reduced read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verified 394 PHPUnit tests (> 6,255 assertions) on a Laravel 11 & MySQL 8.0 manufacturing cost governance platform. Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain (public docs use anonymized sample parameters for NDA compliance).",
+      "summary": "Eliminated spreadsheet rounding drift and parallel cross-division edit conflicts on a Laravel 11 & MySQL 8.0 manufacturing cost governance platform, cutting read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verifying 394 PHPUnit tests (> 6,255 assertions). Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain (public docs use anonymized sample parameters for NDA compliance).",
       "metrics": [
         "394 PHPUnit Tests",
         "-85% ETag Payload",
@@ -435,10 +452,12 @@
       "cover_img": "assets/media/p2_portal_concept.webp",
       "cover_w": 1088,
       "cover_h": 771,
-      "cover_alt": "Multi-division manufacturing cost governance and RBAC approval workflow interface",
+      "cover_alt": "Reference UI (Anonymized) for multi-division manufacturing cost governance and RBAC approval workflow",
+      "cover_alt_id": "Antarmuka referensi anonim untuk tata kelola biaya manufaktur multi-divisi dan alur persetujuan RBAC",
       "cover_caption": "Multi-division cost estimation & approval governance UI (anonymized sample parameters for NDA compliance)",
       "live_app_url": "labs/04-cost-governance-var-sha256/",
       "live_app_label": "SHA-256 Verifier",
+      "live_app_cta": "Verify SHA-256 Chain",
       "cv_track": {
         "label": "Track B: IIoT & Enterprise Software (2p PDF)",
         "url": "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing"
@@ -488,7 +507,8 @@
           "w": 1088,
           "h": 771,
           "caption": "Multi-division cost estimation & approval workflow screen (anonymized sample parameters for NDA compliance)",
-          "alt": "Multi-division manufacturing cost governance portal interface"
+          "alt": "Reference UI (Anonymized) of multi-division manufacturing cost governance platform",
+          "alt_id": "Antarmuka referensi anonim untuk platform tata kelola biaya manufaktur multi-divisi"
         }
       ],
       "diagrams": [
@@ -497,21 +517,24 @@
           "w": 760,
           "h": 220,
           "caption": "Multi-Division Sequential Approval & RBAC State Machine (Anonymized Sample)",
-          "alt": "Multi-division cost approval flow and RBAC state machine diagram"
+          "alt": "Multi-division cost approval flow and RBAC state machine diagram",
+          "alt_id": "Diagram alur persetujuan biaya multi-divisi dan mesin status RBAC"
         },
         {
           "src": "assets/diagrams/sha256_audit_lock_anonymized.svg",
           "w": 760,
           "h": 220,
           "caption": "SHA-256 Hash Chain & HTTP 422 Upstream Write Lock (Anonymized Sample)",
-          "alt": "SHA-256 hash chain and HTTP 422 write lock diagram"
+          "alt": "SHA-256 hash chain and HTTP 422 write lock diagram",
+          "alt_id": "Diagram rantai hash SHA-256 dan kunci tulis HTTP 422"
         },
         {
           "src": "assets/diagrams/colab_04_cost_var_sha256_audit.svg",
           "w": 800,
           "h": 302,
           "caption": "Colab Verification: 100k FX Risk VaR Monte Carlo (Anonymized Sample)",
-          "alt": "Colab simulation plot of 100k FX shock VaR and Incoterms waterfall"
+          "alt": "Colab simulation plot of 100k FX shock VaR and Incoterms waterfall",
+          "alt_id": "Grafik simulasi Colab Monte Carlo FX VaR 100 ribu uji dan tangga Incoterms"
         }
       ],
       "next_slug": "s7-1200-plc-edge-iiot"
@@ -540,9 +563,28 @@
       "cover_w": 911,
       "cover_h": 1094,
       "cover_alt": "Field-deployed off-grid 4G LTE solar soil telemetry station in Yogyakarta paddy field",
-      "cover_caption": "2.2 m off-grid solar 4G LTE paddy telemetry pole deployed for UII B.Eng. thesis validation",
+      "cover_alt_id": "Stasiun telemetri sawah tenaga surya 4G LTE off-grid terpasang di lapangan untuk validasi skripsi S.T. UII",
+      "cover_caption": "Photo: UII B.Eng. Thesis sub-project (2.2 m off-grid solar 4G LTE paddy telemetry pole)",
       "live_app_url": "plc-studio/",
       "live_app_label": "PLC Studio",
+      "live_app_cta": "Open S7-1200 PLC Studio",
+      "sub_builds": [
+        {
+          "code": "05A",
+          "title": "Siemens S7-1200 & TwinCAT 3 PLC Suite",
+          "detail": "10 IEC 61131-3 LAD/FBD/SCL modules, hardwired NC E-Stop (%I0.1), 10,000 fuzzer scans (0 overlaps)."
+        },
+        {
+          "code": "05B",
+          "title": "UII Thesis: Solar 4G LTE Paddy Telemetry (Shown in Photo)",
+          "detail": "2.2 m off-grid pole, SIM7000E 4G LTE, 56 B on-device Gaussian Naive Bayes (93.34% accuracy, n = 50)."
+        },
+        {
+          "code": "05C",
+          "title": "ESP32 3 Sensor Forest Fire Early Warning Node",
+          "detail": "IR Flame + DHT11 (>= 30.0 °C) + MQ-135 2-of-3 fusion voting (97.8% sensitivity, -89% false alarms)."
+        }
+      ],
       "cv_track": {
         "label": "Master Hybrid OT-IT (2p PDF)",
         "url": "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing"
@@ -592,35 +634,40 @@
           "w": 911,
           "h": 1094,
           "caption": "Solar 4G LTE paddy field station deployed for UII thesis validation",
-          "alt": "Field deployed solar LTE telemetry pole in paddy field"
+          "alt": "Field deployed solar LTE telemetry pole in paddy field",
+          "alt_id": "Tiang telemetri sawah surya 4G LTE terpasang di lapangan untuk validasi skripsi UII"
         },
         {
           "src": "assets/media/paddy_wiring.webp",
           "w": 718,
           "h": 899,
           "caption": "Solar LiFePO4 MPPT, SIM7000E & soil/RGB wiring schematic",
-          "alt": "Full solar battery SIM7000E and sensor wiring schematic"
+          "alt": "Full solar battery SIM7000E and sensor wiring schematic",
+          "alt_id": "Skematik lengkap pengkabelan panel surya, baterai, SIM7000E, dan sensor"
         },
         {
           "src": "assets/media/paddy_3d_cad.webp",
           "w": 775,
           "h": 689,
           "caption": "Weatherproof 2.2 m pole & IP-enclosure 3D CAD assembly",
-          "alt": "Blender 3D structural enclosure and 2.2 m pole CAD model"
+          "alt": "Blender 3D structural enclosure and 2.2 m pole CAD model",
+          "alt_id": "Model CAD 3D Blender untuk boks pelindung IP dan tiang 2,2 m"
         },
         {
           "src": "assets/media/fire_hardware.webp",
           "w": 619,
           "h": 1100,
           "caption": "Assembled ESP32 multi-sensor fire node (DHT11 + MQ-135 + IR)",
-          "alt": "Assembled ESP32 forest fire early warning perfboard enclosure"
+          "alt": "Assembled ESP32 forest fire early warning perfboard enclosure",
+          "alt_id": "Rakitan node peringatan dini kebakaran hutan ESP32 dengan 3 sensor"
         },
         {
           "src": "assets/media/fire_schematic.webp",
           "w": 972,
           "h": 730,
           "caption": "Multi-sensor ESP32 pin allocation & OLED telemetry schematic",
-          "alt": "ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic"
+          "alt": "ESP32 flame gas DHT11 and SSD1306 OLED wiring schematic",
+          "alt_id": "Skematik pin ESP32 untuk sensor api, gas MQ-135, DHT11, dan OLED SSD1306"
         }
       ],
       "diagrams": [
@@ -629,49 +676,56 @@
           "w": 820,
           "h": 225,
           "caption": "S7-1200 Conveyor vs Fill Valve Mutual-Exclusion Timing",
-          "alt": "Siemens S7-1200 milk-filling timing diagram"
+          "alt": "Siemens S7-1200 milk-filling timing diagram",
+          "alt_id": "Diagram waktu interlock pengisian botol Siemens S7-1200"
         },
         {
           "src": "assets/diagrams/colab_06_plc_scan_cycle_timing.svg",
           "w": 802,
           "h": 309,
           "caption": "Colab Verification: 10k-Scan Safety Fuzzer Trace",
-          "alt": "Colab scan cycle timing trace and interlock plot"
+          "alt": "Colab scan cycle timing trace and interlock plot",
+          "alt_id": "Grafik jejak waktu siklus scan PLC dan verifikasi interlock Colab"
         },
         {
           "src": "assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg",
           "w": 751,
           "h": 302,
           "caption": "Colab Edge ML: Gaussian NB (56 B) vs emlearn RF C99",
-          "alt": "Colab benchmark comparing Gaussian NB vs emlearn TinyML"
+          "alt": "Colab benchmark comparing Gaussian NB vs emlearn TinyML",
+          "alt_id": "Grafik perbandingan Colab antara Gaussian NB 56 B dan emlearn TinyML"
         },
         {
           "src": "assets/diagrams/3stage_escalation_matrix.svg",
           "w": 820,
           "h": 190,
           "caption": "3-Stage IR Flame + MQ-135 + DHT11 Escalation State Machine",
-          "alt": "3-stage escalation alarm state machine"
+          "alt": "3-stage escalation alarm state machine",
+          "alt_id": "Diagram mesin status eskalasi alarm kebakaran 3 tahap"
         },
         {
           "src": "assets/diagrams/colab_05_fire_fusion_roc.svg",
           "w": 800,
           "h": 302,
           "caption": "Colab Verification: 50k-Frame Fire Fusion ROC Curve",
-          "alt": "Colab multi-sensor fire fusion ROC plot"
+          "alt": "Colab multi-sensor fire fusion ROC plot",
+          "alt_id": "Kurva ROC verifikasi Colab untuk fusi 3 sensor deteksi kebakaran"
         },
         {
           "src": "assets/diagrams/system_architecture.svg",
           "w": 800,
           "h": 180,
           "caption": "Hardened PHP/MySQL Hydroponic Telemetry Architecture",
-          "alt": "ESP32 hydroponic hardened PHP/MySQL architecture"
+          "alt": "ESP32 hydroponic hardened PHP/MySQL architecture",
+          "alt_id": "Diagram arsitektur telemetri hidroponik ESP32 dengan PHP/MySQL aman"
         },
         {
           "src": "assets/diagrams/dual_controller_architecture.svg",
           "w": 800,
           "h": 180,
           "caption": "Arduino Uno + ESP8266 UART Dual-MCU Smart Parking Node",
-          "alt": "Dual-controller Arduino Uno and ESP8266 UART parking architecture"
+          "alt": "Dual-controller Arduino Uno and ESP8266 UART parking architecture",
+          "alt_id": "Diagram arsitektur parkir cerdas dual-mikrokontroler Arduino Uno dan ESP8266 UART"
         }
       ],
       "next_slug": "motor-scada"
@@ -728,7 +782,7 @@
       "title": "20 kV Distribution Operations & PDKB Live-Line Study",
       "org": "PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024",
       "summary": "Executed HSE/K3-supervised live 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII zero-outage standby and quantified 347 signed PDKB live-line jobs across a regional 20 kV distribution network under IEEE 1366.",
-      "metrics": "18,143.197 kWh utility energy preserved · > 55% SAIDI & 68% SAIFI cut · 0 HSE/K3 incidents",
+      "metrics": "18,143.2 kWh utility energy preserved · > 55% SAIDI & 68% SAIFI cut · 0 HSE/K3 incidents",
       "stack": [
         "20 kV Switchgear",
         "IEEE 1366",
@@ -893,7 +947,7 @@
       "year": "2024",
       "title": "20 kV Distribution Operations & PDKB Live-Line Study",
       "discipline": "Utility Power / IEEE 1366",
-      "proof": "347 PDKB jobs · 18,143.197 kWh saved · > 55% SAIDI cut · 0 HSE/K3",
+      "proof": "347 PDKB jobs · 18,143.2 kWh saved · > 55% SAIDI cut · 0 HSE/K3",
       "case_url": "projects/pln-20kv-pdkb/",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
@@ -961,7 +1015,7 @@
     },
     {
       "domain": "Power Grid & Solar PV",
-      "standards": "IEEE 1366 (SAIDI/SAIFI), 20 kV K3 Live-Line, PUIL 2020 (SNI 0225:2020)",
+      "standards": "IEEE 1366 (SAIDI/SAIFI), 20 kV HSE/K3 Live-Line, PUIL 2020 (SNI 0225:2020)",
       "stack": "PMT/LBS/DS switchgear, LiFePO4 sizing, pandapower, pvlib, ETAP, MATLAB"
     },
     {
@@ -989,7 +1043,7 @@
     "timeline": [
       {
         "period": "Aug 2026 - Present",
-        "org": "PT Industri Kereta Api (Persero) · Engineering Development Center",
+        "org": "PT Industri Kereta Api (Persero) · Industrial Engineering Development",
         "role": "Electrical & Industrial Software Intern · Madiun",
         "bullets": [
           "Commissioned bench 15 kW 3-phase motor protection & Dual-Core ESP32 Web SCADA panel (Schneider PM2230 RS-485, 300/5 A CTs, PT100, < 10 ms telemetry).",
@@ -998,11 +1052,11 @@
       },
       {
         "period": "Oct - Nov 2024",
-        "org": "PT PLN (Persero) · utility distribution operations",
+        "org": "PT PLN (Persero) · Utility Distribution Operations",
         "role": "20 kV Electrical Distribution Intern · Sukoharjo",
         "bullets": [
-          "Executed K3-supervised inspections across energized 20 kV switchgear, transformers, PMT circuit breakers, LBS/DS, and protection relays during PEPARNAS XVII standby (0 incidents).",
-          "Quantified 347 PDKB live-line operations on an active 20 kV distribution network in a signed utility report, proving 18,143.197 kWh preserved."
+          "Executed HSE/K3-supervised inspections across energized 20 kV switchgear, transformers, PMT circuit breakers, LBS/DS, and protection relays during PEPARNAS XVII standby (0 incidents).",
+          "Quantified 347 PDKB live-line operations on an active 20 kV distribution network in a signed utility report, proving 18,143.2 kWh preserved."
         ]
       },
       {
@@ -1038,14 +1092,14 @@
         "body": "Audited rural public lighting loads, sized a 600 Wp LiFePO4 off-grid array cutting unit CAPEX by 87.6% (Rp 253k vs Rp 2.04M), trained village maintainers, and published peer-reviewed outcomes in JUPAMU (DOI 10.66031/jupamu.v1i3.297)."
       },
       {
-        "tag": "STAR 02 · UTILITY K3 DISCIPLINE",
+        "tag": "STAR 02 · UTILITY HSE/K3 DISCIPLINE",
         "title": "Zero-Incident 20 kV PEPARNAS XVII Utility Standby",
         "body": "Executed live switchgear diagnostics alongside PDKB crews across high-priority 20 kV feeders, protecting 18,143.2 kWh across 347 jobs with zero safety incidents or unscheduled outages."
       },
       {
         "tag": "STAR 03 · OT-IT TRANSLATION",
         "title": "Shop-Floor Contactor Panels to Audited Enterprise APIs",
-        "body": "Aligned electromechanical protection teams and software governance stakeholders under strict NDA boundaries, delivering deterministic FreeRTOS firmware alongside 394-test PHPUnit pipelines."
+        "body": "Problem: 15 kW motor protection hardware and multi-division cost estimation ran in separate teams without a shared verification baseline. Action: aligned electromechanical protection specs and audited Laravel API boundaries under NDA compliance. Result: deterministic FreeRTOS firmware (< 10 ms Web SCADA) alongside 394 PHPUnit tests passing 100%."
       }
     ]
   },
@@ -1059,8 +1113,7 @@
         "Siemens S7-1200",
         "TIA Portal",
         "TwinCAT 3",
-        "Modbus RTU",
-        "ISA-101 / IEC 63303"
+        "Modbus RTU"
       ],
       "jump": "projects/s7-1200-plc-edge-iiot/",
       "cat": "ot",
@@ -1076,8 +1129,7 @@
         "20 kV PDKB",
         "IEC 60947-4-1",
         "PUIL 2020",
-        "IEEE 1366",
-        "ETAP / AutoCAD"
+        "IEEE 1366"
       ],
       "jump": "projects/pln-20kv-pdkb/",
       "cat": "ot",
@@ -1093,8 +1145,7 @@
         "ESP32 FreeRTOS",
         "SIM7000E LTE",
         "PT100 / MAX31865",
-        "MQTT / Sparkplug B",
-        "TinyML emlearn"
+        "MQTT / Sparkplug B"
       ],
       "jump": "projects/motor-scada/",
       "cat": "iiot",
@@ -1104,14 +1155,13 @@
     {
       "code": "SPEC 04 · SOFTWARE",
       "title": "Enterprise Fullstack, DevSecOps & AI Ops",
-      "focus": "Clean-room audited APIs, SHA-256 tamper-evident workflows, Cloudflare Edge functions, Python simulation suites, and CI/CD gates.",
+      "focus": "Audited enterprise APIs, SHA-256 tamper-evident workflows, Cloudflare Edge functions, Python simulation suites, and CI/CD gates.",
       "proof": "394 tests (> 6,255 assertions) · -85% ETag · 10/10 CI green",
       "tools": [
         "Laravel 11 / PHP 8.3",
         "MySQL 8.0",
         "Python / SciPy",
-        "Docker & CI/CD",
-        "Cloudflare Edge"
+        "Docker & CI/CD"
       ],
       "jump": "projects/enterprise-cost-governance/",
       "cat": "software",
@@ -1163,7 +1213,7 @@
           "href": "projects/motor-scada/"
         },
         {
-          "name": "K3 Live-Line Safety Audit",
+          "name": "HSE/K3 Live-Line Safety Audit",
           "count": 1,
           "href": "projects/pln-20kv-pdkb/"
         },

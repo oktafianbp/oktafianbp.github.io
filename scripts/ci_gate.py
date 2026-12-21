@@ -334,6 +334,21 @@ def main() -> int:
             "1-min hr",
             "studio.minutes.my.id",
             "rfc 5545",
+            "fuji sc-n2 50 a",
+            "50 a ac-3",
+            "50 a fuji",
+            "kartasura",
+            "engineering development center",
+            "clean-room",
+            "18.143,197",
+            "18,143.197",
+            "data sintetis",
+            "178 komponen",
+            "mengomisioning",
+            "brankas biaya",
+            "giroskop kompetensi",
+            "kembaran digital",
+            "pindai pulsa",
         )
         low_html = html.lower()
         for leak in PUBLIC_LEAK_TOKENS:
@@ -431,7 +446,19 @@ def main() -> int:
             if re.search(pat, jtxt):
                 errors.append(f"[{jf.relative_to(ROOT)}] PII leaked.")
         low_jtxt = jtxt.lower()
-        for leak in ("cover-letter-studio", "apply studio", "studio.minutes.my.id", "bit.ly/oktafianbp-portfolio", "bit.ly/oktafianbp-portofolio", "freckle-cemetery", "prod_pm2230_v19", "ginka", "rp 500 billion", "rp 20.57m", "20566420.53", "908,834", "908834", "22 personas", "22-persona", "1-min hr", "dummy", "saltmere", "folvra", "industrial os", "vibe-cod", "#0a2420"):
+        for leak in (
+            "cover-letter-studio", "apply studio", "studio.minutes.my.id",
+            "bit.ly/oktafianbp-portfolio", "bit.ly/oktafianbp-portofolio",
+            "freckle-cemetery", "prod_pm2230_v19", "ginka", "rp 500 billion",
+            "rp 20.57m", "20566420.53", "908,834", "908834", "22 personas",
+            "22-persona", "1-min hr", "dummy", "saltmere", "folvra",
+            "industrial os", "vibe-cod", "#0a2420",
+            "fuji sc-n2 50 a", "50 a ac-3", "50 a fuji", "kartasura",
+            "engineering development center", "clean-room", "18.143,197",
+            "18,143.197", "data sintetis", "178 komponen", "mengomisioning",
+            "brankas biaya", "giroskop kompetensi", "kembaran digital",
+            "pindai pulsa",
+        ):
             if leak in low_jtxt:
                 errors.append(f"[{jf.relative_to(ROOT)}] Lapis 0 public leak: {leak!r}")
 

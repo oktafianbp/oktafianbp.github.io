@@ -64,7 +64,7 @@
         <span id="status-wib-clock">--:-- WIB</span>
       </div>
       <div class="status-telemetry-right">
-        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Inspect 5 core verified academic and industrial proof links">5 Proofs</button>
+        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Inspect 5 core verified academic and industrial proof links">5 Verified Proofs</button>
         <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" data-i18n="top.scorecard" title="Open Neutral Recruiter Evaluation Checklist">Recruiter Checklist</button>
       </div>
     </div>
@@ -87,8 +87,8 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
-          <span id="lang-toggle-label">EN / ID</span>
+        <button type="button" class="hdr-btn" id="lang-toggle" aria-pressed="false" title="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN | ID</span>
         </button>
         <button type="button" class="hdr-btn hdr-desktop-only" id="ask-dossier-btn" aria-haspopup="dialog" aria-controls="ask-dialog" title="Ask project details and availability (key ?)">
           <span data-i18n="nav.ask">Ask</span>
@@ -98,7 +98,7 @@
           <span data-i18n="nav.jump">Search</span>
           <kbd>Ctrl+K</kbd>
         </button>
-        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Light and Dark theme">
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" title="Switch between Light and Dark theme">
           <span id="theme-toggle-label">Dark</span>
         </button>
         <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog" data-i18n="nav.contact">Hire / Contact</button>
@@ -122,7 +122,7 @@
     </div>
     <div class="mobile-drawer-utils">
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-ask-trigger" data-i18n="mobile.ask">Ask Details [?]</button>
-      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN | ID</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger" data-i18n="mobile.search">Quick Search (Ctrl+K)</button>
       <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid" data-i18n="mobile.contact">Contact / Email</button>
     </div>
@@ -157,7 +157,7 @@
   <section id="studio-3d-showcase" class="studio-3d-band" aria-label="3D Studio Concept Mockups, X-Ray Blueprint Reveal, Optical Scan & Exploded 3D OT-IT Stack">
   <div class="studio-3d-head">
     <div>
-      <span class="studio-3d-kicker" data-i18n="studio.kicker">00.2 / FUNCTIONAL 3D ENGINEERING SHOWCASE · 6 BLENDER CAD SYSTEMS</span>
+      <span class="studio-3d-kicker" data-i18n="studio.kicker">00.2 / FUNCTIONAL 3D ENGINEERING SHOWCASE · 6 3D SYSTEMS + 1 JAVA MAP (7 GLBS)</span>
       <h2 class="studio-3d-title" data-i18n="studio.heading">Interactive 3D Systems Built From Verified Project Specs</h2>
       <p class="studio-3d-sub" data-i18n="studio.sub" data-models-kb="515.4">6 BLENDER CAD SYSTEMS (+1 3D Java Map = 7 GLBs, 515.4 KB total, lazy-loaded via IntersectionObserver) with adaptive FPS, 1-click sequential automation demos, 0-100% Explode CAD, and instant real-photo fallback.</p>
     </div>
@@ -243,7 +243,7 @@
           <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; IEEE 1366 Audit</summary>
           <div class="pbr-spec-body">
             <span><strong>Scope (Separate from KKN):</strong> Electrical Distribution Internship (Kerja Praktik) at PT PLN (Persero), Oct - Nov 2024, covering a regional 20 kV distribution network.</span>
-            <span><strong>Verified Outcomes:</strong> 18,143.197 kWh preserved, SAIFI -68%, 0 HSE/K3 incidents during PEPARNAS XVII 20 kV standby.</span>
+            <span><strong>Verified Outcomes:</strong> 18,143.2 kWh preserved, SAIFI -68%, 0 HSE/K3 incidents during PEPARNAS XVII 20 kV standby.</span>
           </div>
         </details>
         <div class="studio-3d-actions">
@@ -339,7 +339,7 @@
     </article>
     <article class="studio-3d-card tilt-3d-card" id="vault-3d" data-evidence="enterprise">
       <div class="chamfer-frame studio-3d-media">
-        <img class="studio-3d-img" src="../assets/media/p2_portal_concept.webp" width="1088" height="771" loading="lazy" decoding="async" alt="Clean-room concept screen of the multi-division cost governance portal">
+        <img class="studio-3d-img" src="../assets/media/p2_portal_concept.webp" width="1088" height="771" loading="lazy" decoding="async" alt="Reference UI (Anonymized) of the multi-division cost governance platform" data-alt-id="Antarmuka referensi anonim untuk platform tata kelola biaya multi-divisi">
         <canvas id="showcase-3d-enterprise" class="showcase-3d-canvas" data-pbr-scene="pbr-enterprise-sha256" data-pbr-mode="approve" aria-hidden="true"></canvas>
         <div class="scan-beam" aria-hidden="true"></div>
       </div>
@@ -362,7 +362,7 @@
         </div>
         <div class="showcase-mode-row" role="group" aria-label="Interactive PBR 3D simulation modes">
           <button type="button" class="webgl-ctrl-btn is-active" data-pbr-target="showcase-3d-enterprise" data-pbr-set-mode="approve">6-Div Approval</button><button type="button" class="webgl-ctrl-btn" data-pbr-target="showcase-3d-enterprise" data-pbr-set-mode="etag">HTTP 304 ETag</button>
-          <button type="button" class="webgl-ctrl-btn" data-sc-photo>Clean-Room UI</button>
+          <button type="button" class="webgl-ctrl-btn" data-sc-photo>Reference UI (Anonymized)</button>
         </div>
         <details class="pbr-spec-details" data-monograph-detail>
           <summary data-i18n="pbr.spec_toggle">Technical Spec &amp; Security Controls</summary>

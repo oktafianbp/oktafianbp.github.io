@@ -65,7 +65,7 @@
         <span id="status-wib-clock">--:-- WIB</span>
       </div>
       <div class="status-telemetry-right">
-        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Inspect 5 core verified academic and industrial proof links">5 Proofs</button>
+        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Inspect 5 core verified academic and industrial proof links">5 Verified Proofs</button>
         <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" data-i18n="top.scorecard" title="Open Neutral Recruiter Evaluation Checklist">Recruiter Checklist</button>
       </div>
     </div>
@@ -88,8 +88,8 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
-          <span id="lang-toggle-label">EN / ID</span>
+        <button type="button" class="hdr-btn" id="lang-toggle" aria-pressed="false" title="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN | ID</span>
         </button>
         <button type="button" class="hdr-btn hdr-desktop-only" id="ask-dossier-btn" aria-haspopup="dialog" aria-controls="ask-dialog" title="Ask project details and availability (key ?)">
           <span data-i18n="nav.ask">Ask</span>
@@ -99,7 +99,7 @@
           <span data-i18n="nav.jump">Search</span>
           <kbd>Ctrl+K</kbd>
         </button>
-        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Light and Dark theme">
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" title="Switch between Light and Dark theme">
           <span id="theme-toggle-label">Dark</span>
         </button>
         <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog" data-i18n="nav.contact">Hire / Contact</button>
@@ -123,7 +123,7 @@
     </div>
     <div class="mobile-drawer-utils">
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-ask-trigger" data-i18n="mobile.ask">Ask Details [?]</button>
-      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN | ID</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger" data-i18n="mobile.search">Quick Search (Ctrl+K)</button>
       <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid" data-i18n="mobile.contact">Contact / Email</button>
     </div>
@@ -243,7 +243,7 @@
           <p class="webgl-stage-sub" data-i18n="proj.3d_sub">Drag to orbit in 3D or scroll down to inspect mechanical, electrical, and control layers live.</p>
         </div>
         <div class="webgl-stage-actions">
-          <button type="button" class="webgl-ctrl-btn" data-3d-scan="project-3d-canvas" data-i18n="app.scan_pulse">Scan Pulse</button>
+          <button type="button" class="webgl-ctrl-btn" data-3d-scan="project-3d-canvas" data-i18n="app.scan_pulse">Trace Signal</button>
           <button type="button" class="webgl-ctrl-btn" data-3d-reset="project-3d-canvas" data-i18n="app.reset_3d">Reset 3D</button>
         </div>
       </div>
@@ -253,25 +253,120 @@
     </div>
 
     
+    
+    
+    
+
+<section id="panel-dissection-case" class="panel-dissection" aria-label="Interactive 15 kW Motor Protection Panel Dissection">
+  <div class="panel-dissection-head">
+    <div>
+      <span class="item-kicker" data-i18n="panel.kicker">INTERACTIVE PANEL DISSECTION · 15 kW MOTOR PROTECTION BENCH</span>
+      <h3 class="panel-dissection-title" data-i18n="panel.heading">Inspect 5 Hardware &amp; EMC Decisions Inside the 380 VAC Panel</h3>
+      <p class="panel-dissection-sub" data-i18n="panel.sub">Select any numbered hotspot on the real dual-core schematic below (or use keyboard Tab/Enter) to inspect part selection, electrical margins, and bench photography.</p>
+    </div>
+  </div>
+
+  <div class="panel-dissection-grid">
+    <div class="panel-dissection-stage">
+      <img src="../../assets/diagrams/architecture_dualcore_emc.svg" width="860" height="230" loading="lazy" decoding="async" alt="Dual-Core ESP32 EMC isolated architecture schematic for 15 kW motor protection panel" data-alt-id="Skematik arsitektur ESP32 Dual-Core terisolasi EMC untuk panel proteksi motor 15 kW" class="panel-dissection-svg">
+
+      <button type="button" class="panel-pin" data-panel-pin="pm2230" aria-expanded="true" aria-controls="panel-case-detail-pm2230" style="left:14%;top:36%;" aria-label="Pin 1: Schneider EasyLogic PM2230 RS-485">
+        <span class="panel-pin-dot" aria-hidden="true">1</span>
+      </button>
+      <button type="button" class="panel-pin" data-panel-pin="ct300" aria-expanded="false" aria-controls="panel-case-detail-ct300" style="left:25%;top:44%;" aria-label="Pin 2: 300/5 A Class 0.5 CT METSECT5MA030">
+        <span class="panel-pin-dot" aria-hidden="true">2</span>
+      </button>
+      <button type="button" class="panel-pin" data-panel-pin="contactor" aria-expanded="false" aria-controls="panel-case-detail-contactor" style="left:16%;top:79%;" aria-label="Pin 3: Fuji SC-N2 40 A AC-3 Contactor">
+        <span class="panel-pin-dot" aria-hidden="true">3</span>
+      </button>
+      <button type="button" class="panel-pin" data-panel-pin="esp32" aria-expanded="false" aria-controls="panel-case-detail-esp32" style="left:51%;top:44%;" aria-label="Pin 4: ESP32 Dual-Core FreeRTOS Core 1 vs Core 0">
+        <span class="panel-pin-dot" aria-hidden="true">4</span>
+      </button>
+      <button type="button" class="panel-pin" data-panel-pin="opto" aria-expanded="false" aria-controls="panel-case-detail-opto" style="left:84%;top:37%;" aria-label="Pin 5: EL817 5 kV Opto-Isolation and EMC Wireway Split">
+        <span class="panel-pin-dot" aria-hidden="true">5</span>
+      </button>
+    </div>
+
+    <div class="panel-dissection-details" aria-live="polite">
+      <div id="panel-case-detail-pm2230" class="panel-detail-card" data-pin-panel="pm2230">
+        <div class="panel-detail-copy">
+          <span class="panel-detail-badge mono" data-i18n="panel.pm2230_spec">01 · MODBUS RTU 3-PHASE · FLOAT32 ABCD · 500 ms POLL</span>
+          <h4 data-i18n="panel.pm2230_title">Schneider EasyLogic PM2230 (RS-485)</h4>
+          <p data-i18n="panel.pm2230_why">Measures 3-phase line-to-line voltage (380 VAC), current, and active power over EIA-485-A using big-endian Float32 ABCD registers, isolated on a deterministic 500 ms polling cycle.</p>
+        </div>
+        <figure class="panel-detail-thumb">
+          <img src="../../assets/media/motor_rs485.webp" width="269" height="665" loading="lazy" decoding="async" alt="Schneider PM2230 RS-485 twisted-pair wiring harness inside the 15 kW motor bench panel" data-alt-id="Pengkabelan twisted-pair RS-485 Schneider PM2230 pada panel uji motor 15 kW">
+        </figure>
+      </div>
+
+      <div id="panel-case-detail-ct300" class="panel-detail-card" data-pin-panel="ct300" hidden>
+        <div class="panel-detail-copy">
+          <span class="panel-detail-badge mono" data-i18n="panel.ct300_spec">02 · 60:1 RATIO · 1.4x HEADROOM OVER 180 A DOL INRUSH</span>
+          <h4 data-i18n="panel.ct300_title">300/5 A Class 0.5 CT (METSECT5MA030)</h4>
+          <p data-i18n="panel.ct300_why">Prevents magnetic core saturation during 6x to 7x Direct-On-Line startup surges (180 A vs 25.64 A nominal) where a 50/5 A CT clips the waveform, while preserving Class 0.5 metering precision.</p>
+        </div>
+        <figure class="panel-detail-thumb">
+          <img src="../../assets/media/motor_rs485.webp" width="269" height="665" loading="lazy" decoding="async" alt="Current transformer sensing harness wired to Schneider PM2230 meter" data-alt-id="Rangkaian sensor trafo arus CT 300/5 A terhubung ke meter Schneider PM2230">
+        </figure>
+      </div>
+
+      <div id="panel-case-detail-contactor" class="panel-detail-card" data-pin-panel="contactor" hidden>
+        <div class="panel-detail-copy">
+          <span class="panel-detail-badge mono" data-i18n="panel.contactor_spec">03 · +35% AC-3 MARGIN AT 380-440 VAC (18.5 kW RATED)</span>
+          <h4 data-i18n="panel.contactor_title">Fuji SC-N2 40 A AC-3 Contactor (Ith 60 A)</h4>
+          <p data-i18n="panel.contactor_why">Provides +35% IEC 60947-4-1 AC-3 breaking margin above the 15 kW inductive compressor load, interrupting repeated inductive switching duty without contact welding.</p>
+        </div>
+        <figure class="panel-detail-thumb">
+          <img src="../../assets/media/motor_optocoupler.webp" width="269" height="205" loading="lazy" decoding="async" alt="Contactor control interface driving Fuji SC-N2 40 A AC-3 coil via 5 kV optocoupler stage" data-alt-id="Antarmuka kendali koil kontaktor Fuji SC-N2 40 A AC-3 melalui tahap optocoupler 5 kV">
+        </figure>
+      </div>
+
+      <div id="panel-case-detail-esp32" class="panel-detail-card" data-pin-panel="esp32" hidden>
+        <div class="panel-detail-copy">
+          <span class="panel-detail-badge mono" data-i18n="panel.esp32_spec">04 · CORE 1: 500 ms + 7.0 s DEBOUNCE + NVS · CORE 0: &lt; 10 ms HMI</span>
+          <h4 data-i18n="panel.esp32_title">ESP32 Dual-Core FreeRTOS (Core 1 vs Core 0)</h4>
+          <p data-i18n="panel.esp32_why">Separates deterministic 500 ms overcurrent protection, 7.0 s DOL debounce, and NVS fault latching on Core 1 from Web SCADA networking (&lt; 10 ms) on Core 0 to eliminate 200-800 ms Wi-Fi stalls.</p>
+        </div>
+        <figure class="panel-detail-thumb">
+          <img src="../../assets/media/motor_shield.webp" width="142" height="205" loading="lazy" decoding="async" alt="ESP32 dual-core expansion board and screw terminal headers inside the motor protection panel" data-alt-id="Papan ekspansi ESP32 dual-core dan terminal sekrup di dalam panel proteksi motor">
+        </figure>
+      </div>
+
+      <div id="panel-case-detail-opto" class="panel-detail-card" data-pin-panel="opto" hidden>
+        <div class="panel-detail-copy">
+          <span class="panel-detail-badge mono" data-i18n="panel.opto_spec">05 · 5 kV GALVANIC BARRIER · LEFT 220 VAC VS RIGHT 3.3 V / 5 V</span>
+          <h4 data-i18n="panel.opto_title">EL817 5 kV Opto-Isolation &amp; EMC Wireway Split</h4>
+          <p data-i18n="panel.opto_why">Pairs 5 kV galvanic optocouplers with physically separated left-duct 220 VAC wiring and right-duct 3.3 V / 5 V signal lines so inductive contactor coil spikes never reset the MCU.</p>
+        </div>
+        <figure class="panel-detail-thumb">
+          <img src="../../assets/media/motor_optocoupler.webp" width="269" height="205" loading="lazy" decoding="async" alt="EL817 5 kV galvanic optocoupler isolation stage separating 220 VAC coil circuits from 3.3 V logic" data-alt-id="Tahap isolasi galvanik optocoupler EL817 5 kV yang memisahkan sirkuit koil 220 VAC dari logika 3,3 V">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+    
+
+    
     <div class="case-gallery-grid">
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/motor_rs485.webp" width="269" height="665" fetchpriority="high" decoding="async" alt="MAX485 RS485 and MAX31865 PT100 panel wiring harness">
+          <img src="../../assets/media/motor_rs485.webp" width="269" height="665" fetchpriority="high" decoding="async" alt="MAX485 RS485 and MAX31865 PT100 panel wiring harness" data-alt-id="Rangkaian kabel panel MAX485 RS-485 dan PT100 MAX31865">
         </div>
         <figcaption>RS-485 &amp; MAX31865 PT100 panel wiring harness</figcaption>
       </figure>
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/motor_shield.webp" width="142" height="205" loading="lazy" decoding="async" alt="ESP32 expansion board header layout for panel integration">
+          <img src="../../assets/media/motor_shield.webp" width="142" height="205" loading="lazy" decoding="async" alt="ESP32 expansion board header layout for panel integration" data-alt-id="Tata letak papan ekspansi ESP32 dan terminal header untuk integrasi panel">
         </div>
         <figcaption>ESP32 panel expansion board &amp; terminal headers</figcaption>
       </figure>
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/motor_optocoupler.webp" width="269" height="205" loading="lazy" decoding="async" alt="EL817 5 kV optocoupler relay stage driving contactor">
+          <img src="../../assets/media/motor_optocoupler.webp" width="269" height="205" loading="lazy" decoding="async" alt="EL817 5 kV optocoupler relay stage driving contactor" data-alt-id="Tahap relai optocoupler EL817 5 kV penggerak kontaktor">
         </div>
         <figcaption>EL817 5 kV optocoupler contactor drive stage</figcaption>
       </figure>
@@ -292,7 +387,7 @@
         </div>
         <div class="panzoom-viewport">
           <div id="pz-1" data-panzoom-target>
-            <img src="../../assets/diagrams/architecture_dualcore_emc.svg" width="860" height="230" loading="lazy" decoding="async" alt="Dual-Core ESP32 EMC separated architecture schematic">
+            <img src="../../assets/diagrams/architecture_dualcore_emc.svg" width="860" height="230" loading="lazy" decoding="async" alt="Dual-Core ESP32 EMC separated architecture schematic" data-alt-id="Skematik arsitektur ESP32 Dual-Core dengan pemisahan EMC">
           </div>
         </div>
       </div>
@@ -308,7 +403,7 @@
         </div>
         <div class="panzoom-viewport">
           <div id="pz-2" data-panzoom-target>
-            <img src="../../assets/diagrams/inrush_debounce_curve.svg" width="860" height="250" loading="lazy" decoding="async" alt="180 A DOL inrush vs 7.0 second debounce ride-through curve">
+            <img src="../../assets/diagrams/inrush_debounce_curve.svg" width="860" height="250" loading="lazy" decoding="async" alt="180 A DOL inrush vs 7.0 second debounce ride-through curve" data-alt-id="Kurva lonjakan arus start DOL 180 A dibanding jendela debounce 7,0 detik">
           </div>
         </div>
       </div>
@@ -324,7 +419,7 @@
         </div>
         <div class="panzoom-viewport">
           <div id="pz-3" data-panzoom-target>
-            <img src="../../assets/diagrams/colab_02_motor_ct_coordination.svg" width="800" height="302" loading="lazy" decoding="async" alt="Colab verification chart comparing 300/5 A and 50/5 A CT curves">
+            <img src="../../assets/diagrams/colab_02_motor_ct_coordination.svg" width="800" height="302" loading="lazy" decoding="async" alt="Colab verification chart comparing 300/5 A and 50/5 A CT curves" data-alt-id="Grafik verifikasi Colab membandingkan kurva saturasi CT 300/5 A dan 50/5 A">
           </div>
         </div>
       </div>

@@ -71,7 +71,7 @@
         <span id="status-wib-clock">--:-- WIB</span>
       </div>
       <div class="status-telemetry-right">
-        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Inspect 5 core verified academic and industrial proof links">5 Proofs</button>
+        <button type="button" class="status-mini-btn" id="verify-open-btn" aria-haspopup="dialog" aria-controls="verify-dialog" data-i18n="top.proofs" title="Inspect 5 core verified academic and industrial proof links">5 Verified Proofs</button>
         <button type="button" class="status-mini-btn" id="scorecard-open-btn" data-open-scorecard aria-haspopup="dialog" aria-controls="scorecard-dialog" data-i18n="top.scorecard" title="Open Neutral Recruiter Evaluation Checklist">Recruiter Checklist</button>
       </div>
     </div>
@@ -94,8 +94,8 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="hdr-btn hdr-desktop-only" id="lang-toggle" aria-pressed="false" aria-label="Switch interface language EN / ID">
-          <span id="lang-toggle-label">EN / ID</span>
+        <button type="button" class="hdr-btn" id="lang-toggle" aria-pressed="false" title="Switch interface language EN / ID">
+          <span id="lang-toggle-label">EN | ID</span>
         </button>
         <button type="button" class="hdr-btn hdr-desktop-only" id="ask-dossier-btn" aria-haspopup="dialog" aria-controls="ask-dialog" title="Ask project details and availability (key ?)">
           <span data-i18n="nav.ask">Ask</span>
@@ -105,7 +105,7 @@
           <span data-i18n="nav.jump">Search</span>
           <kbd>Ctrl+K</kbd>
         </button>
-        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch between Light and Dark theme">
+        <button type="button" class="hdr-btn" id="theme-toggle" aria-pressed="false" title="Switch between Light and Dark theme">
           <span id="theme-toggle-label">Dark</span>
         </button>
         <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog" data-i18n="nav.contact">Hire / Contact</button>
@@ -129,7 +129,7 @@
     </div>
     <div class="mobile-drawer-utils">
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-ask-trigger" data-i18n="mobile.ask">Ask Details [?]</button>
-      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN / ID</button>
+      <button type="button" class="hdr-btn mobile-util-btn" id="mobile-lang-trigger">EN | ID</button>
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-cmd-trigger" data-i18n="mobile.search">Quick Search (Ctrl+K)</button>
       <button type="button" class="hdr-btn mobile-util-btn" data-open-contact="hybrid" data-i18n="mobile.contact">Contact / Email</button>
     </div>
@@ -249,7 +249,7 @@
           <p class="webgl-stage-sub" data-i18n="proj.3d_sub">Drag to orbit in 3D or scroll down to inspect mechanical, electrical, and control layers live.</p>
         </div>
         <div class="webgl-stage-actions">
-          <button type="button" class="webgl-ctrl-btn" data-3d-scan="project-3d-canvas" data-i18n="app.scan_pulse">Scan Pulse</button>
+          <button type="button" class="webgl-ctrl-btn" data-3d-scan="project-3d-canvas" data-i18n="app.scan_pulse">Trace Signal</button>
           <button type="button" class="webgl-ctrl-btn" data-3d-reset="project-3d-canvas" data-i18n="app.reset_3d">Reset 3D</button>
         </div>
       </div>
@@ -259,18 +259,20 @@
     </div>
 
     
+
+    
     <div class="case-gallery-grid">
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/solar_pole.webp" width="559" height="746" fetchpriority="high" decoding="async" alt="Commissioned 100 Wp off-grid LiFePO4 solar street light pole with KKN UII team at RTH Cingkrang">
+          <img src="../../assets/media/solar_pole.webp" width="559" height="746" fetchpriority="high" decoding="async" alt="Commissioned 100 Wp off-grid LiFePO4 solar street light pole with KKN UII team at RTH Cingkrang" data-alt-id="Tiang PJU tenaga surya LiFePO4 100 Wp off-grid bersama tim KKN UII di RTH Cingkrang">
         </div>
         <figcaption>Commissioned 100 Wp LiFePO4 off-grid solar street light pole and KKN UII engineering team at RTH Cingkrang, Desa Tepus</figcaption>
       </figure>
       
       <figure class="media-plate">
         <div class="media-plate-imgbox">
-          <img src="../../assets/media/solar_map.webp" width="713" height="477" loading="lazy" decoding="async" alt="Geospatial site map of 6 commissioned solar street light poles at RTH Cingkrang">
+          <img src="../../assets/media/solar_map.webp" width="713" height="477" loading="lazy" decoding="async" alt="Geospatial site map of 6 commissioned solar street light poles at RTH Cingkrang" data-alt-id="Peta lokasi geospasial 6 tiang PJU tenaga surya terpasang di RTH Cingkrang">
         </div>
         <figcaption>Geospatial layout of all 6 commissioned poles (Lampu 1 - 6) covering stage, garden, and parking zones at RTH Cingkrang</figcaption>
       </figure>
@@ -291,7 +293,7 @@
         </div>
         <div class="panzoom-viewport">
           <div id="pz-1" data-panzoom-target>
-            <img src="../../assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg" width="800" height="302" loading="lazy" decoding="async" alt="Colab simulation plot of pvlib solar PV yield and LCOE comparison">
+            <img src="../../assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg" width="800" height="302" loading="lazy" decoding="async" alt="Colab simulation plot of pvlib solar PV yield and LCOE comparison" data-alt-id="Grafik simulasi Colab hasil daya panel surya pvlib dan perbandingan LCOE">
           </div>
         </div>
       </div>

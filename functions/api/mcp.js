@@ -103,7 +103,7 @@ const RESOURCES = [
 ];
 
 const JD_RULES = [
-  { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil"], tag: "20 kV Distribution & PDKB Live-Line (347 jobs, 18,143.197 kWh)", track: "power" },
+  { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil"], tag: "20 kV Distribution & PDKB Live-Line (347 jobs, 18,143.2 kWh)", track: "power" },
   { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability (> 55% SAIDI, 68% SAIFI cut)", track: "power" },
   { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "bess"], tag: "600 Wp Off-Grid Solar PV (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297)", track: "power" },
   { kw: ["motor", "iec 60947", "inrush", "contactor", "ct", "300/5", "pt100", "protection", "pm2230"], tag: "15 kW IEC 60947 Motor Protection (25.64 A In, 29.49 A trip, 7.0 s debounce)", track: "power" },

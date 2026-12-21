@@ -14,7 +14,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 10px;
   margin-top: auto;
   padding-top: 10px;
   border-top: 1px solid var(--border-subtle);
@@ -25,37 +25,45 @@
   align-items: center;
   min-height: 36px;
   padding: 5px 10px;
-  border-radius: 5px;
-  border: 1px solid var(--accent-emerald);
-  background: var(--tint-emerald);
-  color: var(--accent-emerald-dark);
-  font-size: 0.78rem;
+  border-radius: 6px;
+  border: 1px solid #0B5D4E;
+  background: #ECF6F2;
+  color: #064E3B;
+  font-size: 0.76rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 160ms var(--ease-morph), color 160ms var(--ease-morph), border-color 160ms var(--ease-morph);
 }
 
 .spec-action-btn:hover {
-  background: var(--accent-emerald);
+  background: #0B5D4E;
   color: #FFFFFF;
 }
 
 [data-theme="dark"] .spec-action-btn {
-  background: rgba(11, 93, 78, 0.22);
-  color: #7EEAD4;
-  border-color: rgba(126, 234, 212, 0.4);
+  background: #112A24;
+  color: #5EEAD4;
+  border-color: #34D399;
+}
+
+[data-theme="dark"] .spec-action-btn:hover {
+  background: #34D399;
+  color: #0E1114;
 }
 
 .spec-action-link {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  color: var(--accent-emerald);
+  color: #0B5D4E;
   text-decoration: underline;
   text-underline-offset: 2px;
   padding: 4px 2px;
+  white-space: nowrap;
 }
 
 [data-theme="dark"] .spec-action-link {
-  color: #7EEAD4;
+  color: #34D399;
 }
 
 .bench-colab-bar {
@@ -457,12 +465,22 @@ h3[id] {
 
 /* Live Hero OT-IT Sequence Bus (anime.js v4) */
 .hero-bus-wrap {
-  margin-top: 10px;
-  padding: 10px 12px;
+  margin-top: 8px;
+  padding: 8px 10px;
   border-top: 1px solid var(--border-subtle);
   background: #11161c;
   color: #f3f5f7;
   border-radius: 0 0 6px 6px;
+}
+
+.hero-stage-caption {
+  margin: 6px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #CBD5E1;
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-bus-head {
@@ -835,8 +853,9 @@ h3[id] {
 
 .spec-proof {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.74rem;
-  color: var(--accent-emerald);
+  color: #0B5D4E;
   font-weight: 600;
   padding-top: 6px;
   border-top: 1px dashed var(--border-subtle);
@@ -958,13 +977,37 @@ h3[id] {
   font-size: 0.94rem;
   min-height: 44px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 6px 12px;
   list-style: none;
 }
 
 .skill-details-fold > summary::-webkit-details-marker {
   display: none;
+}
+
+.skill-summary-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fold-chevron {
+  flex-shrink: 0;
+  color: var(--accent-emerald);
+  transition: transform 180ms var(--ease-morph);
+}
+
+.skill-details-fold[open] > summary .fold-chevron {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-chevron {
+    transition: none;
+  }
 }
 
 .skill-details-body {
@@ -1384,7 +1427,7 @@ dialog[open] {
     linear-gradient(to bottom, rgba(17, 19, 21, 0.035) 1px, transparent 1px);
   background-size: 28px 28px;
   border-radius: 14px;
-  padding: clamp(14px, 2vw, 22px) clamp(16px, 2.4vw, 28px);
+  padding: clamp(12px, 1.5vw, 18px) clamp(14px, 2vw, 24px);
   box-shadow:
     0 0 0 1px rgba(15, 23, 42, 0.07),
     0 10px 30px -14px rgba(15, 23, 42, 0.08);
@@ -1414,14 +1457,8 @@ dialog[open] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
-  margin-top: 12px;
-}
-
-@media (min-width: 64rem) {
-  .hero-lens-row {
-    flex-wrap: nowrap;
-  }
+  gap: 6px;
+  margin-top: 8px;
 }
 
 .hero-lens-label {
@@ -2111,38 +2148,31 @@ dialog[open] {
   color: var(--ink-muted);
 }
 
-/* Asymmetric 12-Column Precision Bento for Automation Pillars */
+/* Calm Craft Industrial Datasheet Grid for SPES 01-04 (Uniform Surfaces, APCA |Lc| >= 60.8) */
 .spec-bento-v10 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
-@media (min-width: 45rem) {
+@media (min-width: 48rem) {
   .spec-bento-v10 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 64rem) {
-  .spec-bento-v10 {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .spec-bento-slot-1 { grid-column: span 7; }
-  .spec-bento-slot-2 { grid-column: span 5; }
-  .spec-bento-slot-3 { grid-column: span 5; }
-  .spec-bento-slot-4 { grid-column: span 7; }
-}
-
 .spec-bento-v10 .spec-pillar-card {
+  background: #FFFFFF;
+  color: #111315;
   border-radius: 14px;
   padding: 20px 22px;
   border: 0;
+  border-top: 2px solid #0B5D4E;
   box-shadow:
     0 0 0 1px rgba(15, 23, 42, 0.08),
     0 2px 4px -1px rgba(15, 23, 42, 0.05),
     0 12px 28px -10px rgba(15, 23, 42, 0.09);
-  transition: transform 180ms var(--ease-out-quart), box-shadow 180ms var(--ease-out-quart);
+  transition: transform 180ms var(--ease-morph), box-shadow 180ms var(--ease-morph);
 }
 
 .spec-bento-v10 .spec-pillar-card:hover {
@@ -2156,98 +2186,384 @@ dialog[open] {
   gap: 10px;
 }
 
+.spec-bento-top .item-kicker {
+  margin: 0;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ECF6F2;
+  color: #064E3B;
+}
+
 .bento-micro-viz {
   flex-shrink: 0;
 }
 
-/* Slot 1: Dark Carbon Slate Bento Anchor (16.63:1 verified) */
-.spec-bento-slot-1 {
-  background: #11161C !important;
-  color: #F3F5F7;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 16px 36px -14px rgba(17, 22, 28, 0.45) !important;
+.spec-bento-v10 .spec-pillar-card h3 a {
+  color: #111315;
 }
 
-.spec-bento-slot-1 .item-kicker { color: #34D399; }
-.spec-bento-slot-1 h3 a { color: #F3F5F7; }
-.spec-bento-slot-1 p { color: #A3B1C2; }
-.spec-bento-slot-1 .spec-proof { color: #5EEAD4; }
-.spec-bento-slot-1 .spec-tools-mini span {
-  background: rgba(255, 255, 255, 0.07);
-  color: #E2E8F0;
-  border-color: rgba(255, 255, 255, 0.14);
-}
-.spec-bento-slot-1 .spec-card-actions { border-top-color: rgba(255, 255, 255, 0.12); }
-.spec-bento-slot-1 .spec-action-btn {
-  background: #14332D;
-  color: #5EEAD4;
-  border-color: #34D399;
-}
-.spec-bento-slot-1 .spec-action-link { color: #34D399; }
-
-/* Slot 2: Hue-Matched Tinted Emerald Bento (8.81:1 verified) */
-.spec-bento-slot-2 {
-  background: #ECF6F2 !important;
-  color: #064E3B;
+.spec-bento-v10 .spec-pillar-card p {
+  color: #434B54;
 }
 
-.spec-bento-slot-2 .item-kicker { color: #064E3B; }
-.spec-bento-slot-2 h3 a { color: #064E3B; }
-.spec-bento-slot-2 p { color: #145346; }
-.spec-bento-slot-2 .spec-proof { color: #064E3B; }
-.spec-bento-slot-2 .spec-tools-mini span {
-  background: rgba(6, 78, 59, 0.08);
-  color: #064E3B;
-  border-color: rgba(6, 78, 59, 0.22);
+.spec-bento-v10 .spec-tools-mini span {
+  background: #F7F7F4;
+  color: #111315;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 6px;
+  padding: 3px 8px;
 }
 
-/* Slot 4: Hue-Matched Tinted Cobalt Bento (9.38:1 verified) */
+/* Software Pillar (SPES 04): Cobalt top accent and kicker pill only */
 .spec-bento-slot-4 {
-  background: #EEF4FF !important;
+  border-top-color: #1E3A8A !important;
+}
+
+.spec-bento-slot-4 .spec-bento-top .item-kicker {
+  background: #EEF4FF;
   color: #1E3A8A;
 }
 
-.spec-bento-slot-4 .item-kicker { color: #1E3A8A; }
-.spec-bento-slot-4 h3 a { color: #1E3A8A; }
-.spec-bento-slot-4 p { color: #1E40AF; }
-.spec-bento-slot-4 .spec-proof { color: #1E3A8A; }
-.spec-bento-slot-4 .spec-tools-mini span {
-  background: rgba(30, 58, 138, 0.08);
+.spec-bento-slot-4 .spec-proof,
+.spec-bento-slot-4 .spec-action-link {
   color: #1E3A8A;
-  border-color: rgba(30, 58, 138, 0.22);
 }
 
-[data-theme="dark"] .spec-bento-slot-2,
-[data-theme="dark"] .spec-bento-slot-3,
-[data-theme="dark"] .spec-bento-slot-4 {
-  background: #161C24 !important;
+.spec-bento-slot-4 .spec-action-btn {
+  background: #EEF4FF;
+  color: #1E3A8A;
+  border-color: #1E3A8A;
+}
+
+.spec-bento-slot-4 .spec-action-btn:hover {
+  background: #1E3A8A;
+  color: #FFFFFF;
+}
+
+/* Dark Mode: Uniform #161B20 Datasheet Surface across all 4 SPES cards */
+[data-theme="dark"] .spec-bento-v10 .spec-pillar-card {
+  background: #161B20;
   color: #F3F5F7;
+  border-top-color: #34D399;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.09);
 }
 
-[data-theme="dark"] .spec-bento-slot-2 .item-kicker,
-[data-theme="dark"] .spec-bento-slot-2 h3 a,
-[data-theme="dark"] .spec-bento-slot-2 .spec-proof,
-[data-theme="dark"] .spec-bento-slot-4 .item-kicker,
-[data-theme="dark"] .spec-bento-slot-4 h3 a,
-[data-theme="dark"] .spec-bento-slot-4 .spec-proof {
+[data-theme="dark"] .spec-bento-v10 .spec-bento-top .item-kicker {
+  background: #112A24;
+  color: #5EEAD4;
+}
+
+[data-theme="dark"] .spec-bento-v10 .spec-pillar-card h3 a {
   color: #F3F5F7;
 }
 
-[data-theme="dark"] .spec-bento-slot-2 p,
-[data-theme="dark"] .spec-bento-slot-4 p {
-  color: #A0ACB8;
+[data-theme="dark"] .spec-bento-v10 .spec-pillar-card p {
+  color: #AEB9C4;
 }
 
-[data-theme="dark"] .spec-bento-slot-2 .spec-tools-mini span,
-[data-theme="dark"] .spec-bento-slot-4 .spec-tools-mini span {
-  background: rgba(255, 255, 255, 0.07);
-  color: #D6E0EA;
-  border-color: rgba(255, 255, 255, 0.14);
+[data-theme="dark"] .spec-bento-v10 .spec-proof {
+  color: #34D399;
+}
+
+[data-theme="dark"] .spec-bento-v10 .spec-tools-mini span {
+  background: #202730;
+  color: #E2E8F0;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .spec-bento-slot-4 {
+  border-top-color: #7EB8FF !important;
+}
+
+[data-theme="dark"] .spec-bento-slot-4 .spec-bento-top .item-kicker {
+  background: #17253B;
+  color: #93C5FD;
+}
+
+[data-theme="dark"] .spec-bento-slot-4 .spec-proof,
+[data-theme="dark"] .spec-bento-slot-4 .spec-action-link {
+  color: #7EB8FF;
+}
+
+[data-theme="dark"] .spec-bento-slot-4 .spec-action-btn {
+  background: #17253B;
+  color: #93C5FD;
+  border-color: #7EB8FF;
+}
+
+[data-theme="dark"] .spec-bento-slot-4 .spec-action-btn:hover {
+  background: #7EB8FF;
+  color: #0E1114;
+}
+
+/* Signature Interactive Component: Bedah Panel Proteksi Motor 15 kW */
+.panel-dissection {
+  margin-block: 18px 24px;
+  padding: clamp(16px, 2vw, 22px);
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #111315;
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid #0B5D4E;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 10px 24px -12px rgba(15, 23, 42, 0.09);
+}
+
+[data-theme="dark"] .panel-dissection {
+  background: #161B20;
+  color: #F3F5F7;
+  border-color: rgba(255, 255, 255, 0.09);
+  border-top-color: #34D399;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.panel-dissection-head {
+  margin-bottom: 14px;
+}
+
+.panel-dissection-title {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.24rem);
+  line-height: 1.25;
+}
+
+.panel-dissection-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #434B54;
+  max-width: 72ch;
+}
+
+[data-theme="dark"] .panel-dissection-sub {
+  color: #AEB9C4;
+}
+
+.panel-dissection-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.panel-dissection-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: #F7F7F4;
+  overflow: hidden;
+}
+
+.panel-dissection-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panel-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.panel-pin-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #111315;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.32);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 160ms var(--ease-morph), background-color 160ms var(--ease-morph), color 160ms var(--ease-morph);
+}
+
+.panel-pin:hover .panel-pin-dot {
+  transform: scale(1.08);
+  background: #0B5D4E;
+}
+
+.panel-pin[aria-expanded="true"] .panel-pin-dot {
+  background: #0B5D4E;
+  color: #FFFFFF;
+  transform: scale(1.14);
+}
+
+[data-theme="dark"] .panel-pin[aria-expanded="true"] .panel-pin-dot {
+  background: #34D399;
+  color: #0E1114;
+  border-color: #161B20;
+}
+
+.panel-pin:focus-visible {
+  outline: 2px solid #0B5D4E;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+[data-theme="dark"] .panel-pin:focus-visible {
+  outline-color: #5EEAD4;
+}
+
+.panel-detail-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #F7F7F4;
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .panel-detail-card {
+  background: #0E1114;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 44rem) {
+  .panel-detail-card {
+    grid-template-columns: minmax(0, 1fr) 170px;
+  }
+}
+
+.panel-detail-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ECF6F2;
+  color: #064E3B;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+
+[data-theme="dark"] .panel-detail-badge {
+  background: #112A24;
+  color: #5EEAD4;
+}
+
+.panel-detail-copy h4,
+.panel-detail-copy h5 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: #111315;
+}
+
+[data-theme="dark"] .panel-detail-copy h4,
+[data-theme="dark"] .panel-detail-copy h5 {
+  color: #F3F5F7;
+}
+
+.panel-detail-copy p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #434B54;
+}
+
+[data-theme="dark"] .panel-detail-copy p {
+  color: #AEB9C4;
+}
+
+.panel-detail-thumb {
+  margin: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+}
+
+.panel-detail-thumb img {
+  display: block;
+  width: 100%;
+  height: 136px;
+  object-fit: cover;
+}
+
+/* Flagship #05 sub-builds & explicit photo caption */
+.flagship-media-caption {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.flagship-sub-builds {
+  list-style: none;
+  margin: 10px 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.flagship-sub-build-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.flagship-sub-build-item strong {
+  display: block;
+  color: var(--ink-primary);
+  font-size: 0.83rem;
+}
+
+.flagship-sub-build-item span {
+  color: var(--ink-muted);
+}
+
+.flagship-sub-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #ECF6F2;
+  color: #064E3B;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .flagship-sub-num {
+  background: #112A24;
+  color: #5EEAD4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-pin-dot,
+  .spec-bento-v10 .spec-pillar-card {
+    transition: none;
+  }
 }
 
 /* Layered optical elevation on flagship, lab, and CV cards */

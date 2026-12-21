@@ -97,7 +97,7 @@
     },
     {
       "name": "enterprise-manufacturing-cost-governance",
-      "description": "Clean-room reference architecture for multi-division manufacturing cost estimation, Segregation-of-Duties RBAC, Incoterms 2020 cascades, and SHA-256 hash-chained audit logs.",
+      "description": "Enterprise reference architecture for multi-division manufacturing cost estimation, Segregation-of-Duties RBAC, Incoterms 2020 cascades, and SHA-256 hash-chained audit logs.",
       "language": "PHP",
       "stars": 0,
       "forks": 0,
