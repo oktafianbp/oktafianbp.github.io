@@ -2,10 +2,10 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Oktafian Bayu Prakosa, S.T.",
-    "label": "Electrical, Power & Automation Engineer (20 kV Systems, PLC/SCADA & Industrial IIoT)",
+    "label": "Electrical, Automation & Industrial Software Engineer (OT-IT)",
     "email": "ooktafian77@gmail.com",
     "url": "https://oktafianbp.github.io/",
-    "summary": "Oktafian Bayu Prakosa, S.T. (B.Eng. UII, IABEE Washington Accord, TOEFL ITP 590) designs and validates 15 kW 3-phase motor protection panels, PLC/SCADA controls, and 20 kV distribution reliability studies. Across industrial placements and field deployments, his work spans 347 live-line PDKB jobs (18,143.2 kWh avoided, 0 HSE/K3 incidents) and production web software backed by 394 automated tests.",
+    "summary": "Oktafian Bayu Prakosa, S.T. (B.Eng. UII, IABEE Washington Accord, ETS TOEFL ITP 590) designs and validates 15 kW 3-phase motor protection panels, Siemens S7-1200 PLC interlocks, 20 kV distribution reliability studies (-53.4% Window A SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents), and Laravel 11 enterprise cost governance software backed by 394 automated tests.",
     "location": {
       "city": "Madiun",
       "region": "East Java",
@@ -34,10 +34,10 @@
       "name": "PT Industri Kereta Api (Persero)",
       "position": "Engineering Intern",
       "startDate": "2026-08",
-      "summary": "Wired and bench-tested a 15 kW 3-phase motor protection & Dual-Core ESP32 Web SCADA panel and helped build a multi-division manufacturing cost-estimation web platform.",
+      "summary": "Wired and bench-tested a 15 kW 3-phase motor protection and Dual-Core ESP32 Web SCADA panel and co-architected a multi-division manufacturing cost-governance web platform.",
       "highlights": [
-        "15 kW 380 VAC motor protection controller (Schneider PM2230 RS-485, 300/5 A CT, PT100, < 10 ms Web SCADA, 29.49 A trip, 7.0 s DOL debounce).",
-        "Multi-division Laravel 11 / PHP 8.3 manufacturing cost platform: 394 automated tests (> 6,255 assertions, 100% pass), 85% ETag payload cut, RBAC, and tamper-evident cryptographic audit logs."
+        "15 kW 380 VAC motor protection controller: Schneider PM2230 RS-485 (500 ms Core 1 polling, 9600 8N1 default + auto-probe 8E1), 300/5 A CT, PT100, 10 ms Core 0 Web HMI, custom 7.0 s debounce, NVS latch.",
+        "Multi-division Laravel 11 / PHP 8.3 manufacturing cost platform: 394 automated tests (> 6,255 assertions, 100% pass), 85% HTTP 304 ETag payload cut, SoD RBAC, and SHA-256 audit chains."
       ]
     },
     {
@@ -45,10 +45,10 @@
       "position": "Electrical Distribution Engineer Intern",
       "startDate": "2024-10",
       "endDate": "2024-11",
-      "summary": "Joined live 20 kV medium-voltage utility inspections and completed an IEEE 1366 PDKB live-line reliability study across 347 operations.",
+      "summary": "Assisted live 20 kV medium-voltage utility switchgear inspections and conducted an IEEE 1366 PDKB live-line reliability study using uniform Window A (Jan + Mar-Jun).",
       "highlights": [
-        "Evaluated 347 live-line PDKB maintenance operations avoiding 18,143.2 kWh of outage energy, reducing monthly SAIDI > 55% and SAIFI by 68%.",
-        "Zero HSE/K3 safety incidents and zero outages during PEPARNAS national standby."
+        "Window A (5 complete months: Jan + Mar-Jun) aggregate SAIDI decreased 53.4% and SAIFI decreased 68.4% (excluding February where no-PDKB SAIDI baseline is absent).",
+        "Zero HSE/K3 safety incidents and zero outages during PEPARNAS XVII national standby."
       ]
     }
   ],
@@ -84,11 +84,11 @@
   ],
   "publications": [
     {
-      "name": "Off-Grid 600 Wp Solar PV Public Street Lighting Deployment (Gunung Kidul)",
+      "name": "Community-Service Study on Six Solar-Powered LED Lighting Points at RTH Cingkrang, Gunung Kidul",
       "publisher": "JUPAMU Vol. 1 No. 3",
       "releaseDate": "2026-05",
       "url": "https://doi.org/10.66031/jupamu.v1i3.297",
-      "summary": "Led 5-member team deploying six 100 Wp (600 W total) off-grid LiFePO4 solar street lights achieving 87.6% capital cost savings vs grid extension."
+      "summary": "Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran roughly 11 to 12 hours per night, and less on overcast days (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297)."
     }
   ],
   "skills": [
@@ -96,12 +96,12 @@
       "name": "L0 / Field Power & Protection",
       "level": "Core / Applied",
       "keywords": [
-        "IEC 60947-4-1 Motor Panels",
+        "IEC 60947-4-1 AC-3 Motor Panels",
         "20 kV Distribution & PDKB",
         "300/5 A CT & Schneider PM2230",
         "3-Wire PT100 & MAX31865",
         "EL817 5 kV Opto-Isolation",
-        "Off-Grid LiFePO4 Solar PV",
+        "Off-Grid Solar & 12 V 7 Ah SLA",
         "PUIL 2020 (SNI 0225:2020)",
         "HSE/K3 Live-Line Safety Audit",
         "Fuji SC-N2 AC-3 Contactors",
@@ -130,7 +130,7 @@
       "level": "Core / Applied",
       "keywords": [
         "Modbus RTU (EIA/TIA-485-A)",
-        "WebSocket HMI (< 10 ms)",
+        "WebSocket HMI (10 ms Core 0)",
         "ANSI/ISA-101 / IEC 63303 HMI",
         "ANSI/ISA-18.2 Alarm Tiers",
         "SIM7000E 4G LTE / NB-IoT",
@@ -189,16 +189,16 @@
   "projects": [
     {
       "name": "15 kW 3-Phase Motor Protection & Dual-Core SCADA",
-      "description": "Eliminated nuisance trips across 180 A Direct-On-Line (DOL) compressor startups on a 15 kW 3-phase motor protection panel. Deterministic 500 ms Schneider PM2230 RS-485 protection runs isolated on ESP32 Core 1 while Core 0 serves sub-10 ms WebSocket SCADA telemetry through 5 kV EL817 opto-isolation.",
+      "description": "Designed and bench-validated a dual-core ESP32 protection and Web SCADA controller for a 15 kW 3-phase compressor panel. Deterministic 500 ms Schneider PM2230 RS-485 polling (9600 8N1 default + auto-probe 8E1), custom 7.0 s DOL inrush debounce (bench/simulation verified), and NVS fault latching run on Core 1 while Core 0 serves a 10 ms WebSocket HMI through 5 kV EL817 opto-isolation.",
       "highlights": [
-        "< 10 ms SCADA",
-        "180 A DOL Debounce",
+        "10 ms HMI / 500 ms OT",
+        "7.0 s Custom Debounce (Sim)",
         "300/5 A CT + NVS Latch"
       ],
       "keywords": [
         "ESP32 FreeRTOS",
-        "Modbus RTU",
-        "IEC 60947-4-1",
+        "Modbus RTU RS-485",
+        "IEC 60947-4-1 AC-3",
         "Fuji SC-N2"
       ],
       "url": "https://oktafianbp.github.io/projects/motor-scada/",
@@ -209,11 +209,11 @@
     },
     {
       "name": "20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.2 kWh with > 55% SAIDI and 68% SAIFI reduction.",
+      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages and zero HSE/K3 incidents. Evaluated 2024 regional PDKB live-line reliability data using one standardized Window A (Jan + Mar-Jun, 5 complete baseline months), showing -53.4% aggregate SAIDI and -68.4% aggregate SAIFI reductions.",
       "highlights": [
-        "18,143.2 kWh Saved",
-        "0 HSE/K3 Incidents · Zero Outages",
-        "> 55% SAIDI / 68% SAIFI Cut"
+        "-53.4% SAIDI (Window A)",
+        "-68.4% SAIFI (Window A)",
+        "0 HSE/K3 Incidents · Zero Outages"
       ],
       "keywords": [
         "IEEE 1366",
@@ -228,24 +228,24 @@
       "entity": "PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024"
     },
     {
-      "name": "600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang)",
-      "description": "Led a 5-member engineering team from geospatial site mapping and BOM procurement to commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights at RTH Cingkrang, Gunung Kidul. Cut capital cost per pole by 87.6% compared to overhead grid extension and published results in JUPAMU Vol. 1 No. 3 (May 2026).",
+      "name": "Community-Service Solar LED Lighting Study (RTH Cingkrang)",
+      "description": "Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran roughly 11 to 12 hours per night, and less on overcast days (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).",
       "highlights": [
-        "6 x 100 Wp Solar Poles",
-        "87.6% Unit CAPEX Cut",
+        "6 Solar LED Points",
+        "11 to 12 h/night (~1 Week)",
         "JUPAMU DOI 10.66031"
       ],
       "keywords": [
-        "600 Wp Solar PV",
-        "LiFePO4 BESS",
-        "LDR Dusk-to-Dawn",
-        "pvlib LCOE"
+        "Off-Grid Solar LED",
+        "Community Deployment",
+        "Site Mapping",
+        "JUPAMU Publication"
       ],
       "url": "https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/",
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "KKN UII Angkatan 70 (Project Coordinator, 5-Member Team) · Gunung Kidul · Jan - Feb 2025"
+      "entity": "KKN UII Angkatan 70 (Co-Author, Community-Service Team) · Gunung Kidul · Jan - Feb 2025"
     },
     {
       "name": "Enterprise Cost Governance & Pricing Automation Platform",
@@ -268,38 +268,120 @@
       "entity": "PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present"
     },
     {
-      "name": "Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT",
-      "description": "Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations across 10,000 invariant fuzzer scans. Paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3 sensor ESP32 fire escalation hardware.",
+      "name": "Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite",
+      "description": "Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214 DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion, < 63 °C heater hysteresis, < 50 L refill alarm, and a 10,000-scan Python invariant fuzzer (simulation, not PLCSIM).",
       "highlights": [
         "10 IEC 61131-3 Modules",
-        "93.34% Soil Edge ML",
-        "0 Fuzzer Violations"
+        "0 Overlaps (10k Python Sim)",
+        "Hardwired NC E-Stop (%I0.1)"
       ],
       "keywords": [
-        "Siemens S7-1200 / TwinCAT 3",
-        "LAD / FBD / SCL",
-        "SIM7000E 4G LTE",
-        "emlearn TinyML"
+        "Siemens S7-1200",
+        "TIA Portal LAD/FBD/SCL",
+        "Beckhoff TwinCAT 3",
+        "IEC 61131-3"
       ],
-      "url": "https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/",
+      "url": "https://oktafianbp.github.io/projects/s7-1200-plc-suite/",
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "UII Automation & Embedded Systems Labs · 2024 - 2025"
+      "entity": "Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025"
+    },
+    {
+      "name": "Off-Grid Solar 4G LTE Paddy Field Telemetry & Soil Sensing (UII Thesis)",
+      "description": "Co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with Muhammad Nur Salam (archived in UII DSpace 123456789/58423). Powered by a solar panel (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop under load), PWM solar charge controller, 12 V 7 Ah SLA battery, and XL4015 buck converter, running Arduino UNO + SIM7000E 4G LTE/NB-IoT, TCS3200 RGB soil color classification, and FC-28 moisture sensing (93.34% moisture accuracy, n = 50, mean error 6.66%, Thesis Table 5.1 pp. 75-77).",
+      "highlights": [
+        "93.34% FC-28 Acc (n = 50)",
+        "12 V 7 Ah SLA + PWM + XL4015",
+        "UII DSpace 123456789/58423"
+      ],
+      "keywords": [
+        "Arduino UNO",
+        "SIM7000E 4G LTE",
+        "FC-28 & TCS3200",
+        "12 V 7 Ah SLA + XL4015"
+      ],
+      "url": "https://oktafianbp.github.io/projects/solar-paddy-telemetry/",
+      "roles": [
+        "Author / Engineer"
+      ],
+      "entity": "Universitas Islam Indonesia · 2-Person B.Eng. Final Thesis · 2024 - 2025"
+    },
+    {
+      "name": "Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node",
+      "description": "Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into a 3-stage LED/buzzer escalation state machine with SSD1306 OLED live readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.",
+      "highlights": [
+        "Multi-Sensor Fusion Hardware",
+        "97.8% TPR / -89% FP (Simulation)",
+        "3-Stage OLED + Siren Escalation"
+      ],
+      "keywords": [
+        "ESP32 C++",
+        "IR Flame + MQ-135 + DHT11",
+        "SSD1306 OLED",
+        "SciPy ROC (Sim)"
+      ],
+      "url": "https://oktafianbp.github.io/projects/forest-fire-ews/",
+      "roles": [
+        "Author / Engineer"
+      ],
+      "entity": "Universitas Islam Indonesia · 2-Person Team Project · Dec 2024"
+    },
+    {
+      "name": "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
+      "description": "Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir level interlock (>= 20.0 cm low-water alert) streaming into an authenticated, prepared-statement (SQLi-safe) PHP/MySQL web dashboard with live demo videos.",
+      "highlights": [
+        "HC-SR04 >= 20.0 cm Interlock",
+        "Prepared-SQL PHP/MySQL AppSec",
+        "2 Live Hardware Demo Videos"
+      ],
+      "keywords": [
+        "ESP32",
+        "DHT22 + HC-SR04",
+        "PHP / MySQL",
+        "Prepared SQL"
+      ],
+      "url": "https://oktafianbp.github.io/projects/hydroponic-telemetry/",
+      "roles": [
+        "Author / Engineer"
+      ],
+      "entity": "Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025"
+    },
+    {
+      "name": "Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor",
+      "description": "Bench-tested an Arduino Uno + ESP8266 9,600 bps UART bridge multiplexing 4 sensor channels (TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration, and DHT22 thermal alert >= 32.0 °C) to Blynk mobile telemetry. Companion 10,000-trial Monte Carlo simulation (Lab 09) verifies 100.00% simulated IR bay separation and audits UART offset boundary collisions.",
+      "highlights": [
+        "9,600 bps Dual-MCU UART",
+        "100.00% IR Sep (Simulation)",
+        "4 Sensor Modalities + Blynk"
+      ],
+      "keywords": [
+        "Arduino Uno",
+        "ESP8266 UART",
+        "TCRT5000 / LDR / SW-420",
+        "DHT22 + Blynk"
+      ],
+      "url": "https://oktafianbp.github.io/projects/smart-parking-telemetry/",
+      "roles": [
+        "Author / Engineer"
+      ],
+      "entity": "Universitas Islam Indonesia · Embedded Systems · 2024 - 2025"
     }
   ],
   "meta": {
-    "version": "20.0.0",
+    "version": "21.0.0",
     "track": "master",
-    "lastModified": "2026-12-17T00:00:00Z",
-    "manifestDigest": "f31d1499325d",
+    "cvPolicy": "Consolidated Master CV Utama Utuh (EN & ID) + 8-Page Technical Monograph",
+    "lastModified": "2026-12-22T00:00:00Z",
+    "manifestDigest": "9d34871b328d",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "engineeringApps": 5,
-    "mpaPages": 28,
+    "caseStudies": 9,
+    "staticIdRoutes": true,
     "edgeApis": 13,
     "blenderCadGlbs": 7,
     "mcpEndpoint": "https://oktafianbp-portfolio.pages.dev/api/mcp",
-    "policy": "Zero individual course letter grades; zero private PII included."
+    "policy": "Zero individual course letter grades; zero private PII; 100% aligned with claims.json."
   }
 }

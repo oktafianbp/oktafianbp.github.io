@@ -187,16 +187,16 @@
 
   /* 10 Commissioning Missions */
   var missions = [
-    { q: "01. 15 kW DOL pulls 180 A on start vs 25.64 A run. Best CT ratio?", opts: ["50/5 A Class 1", "300/5 A Class 0.5 + 7.0 s debounce", "100/5 A no debounce"], ans: 1, why: "50/5 A saturates at 180 A; 300/5 A stays linear with 7.0 s DOL ride-through." },
+    { q: "01. 15 kW DOL pulls ~180 A on start vs 25.64 A (As-Built; IE3 ref 29.14 A). Best CT + guard?", opts: ["50/5 A Class 1", "300/5 A Class 0.5 + 7.0 s debounce", "100/5 A no debounce"], ans: 1, why: "50/5 A faces high burden/ALF saturation risk at simulated 180 A DOL startup; 300/5 A stays linear with custom 7.0 s debounce (noting ~10% In steady accuracy trade-off)." },
     { q: "02. Hardwired E-Stop contact wiring for IEC 60204 fail-safe wire break?", opts: ["Normally Open (NO)", "Normally Closed (NC) + Rung 0 gating", "Software UI stop only"], ans: 1, why: "NC de-energizes outputs automatically on snapped conductor." },
     { q: "03. Prevent Wi-Fi/TCP reconnects from stalling Modbus protection?", opts: ["Single Arduino delay()", "Pin 500 ms protection on Core 1, HMI on Core 0", "Poll every 5 s"], ans: 1, why: "Dual-core FreeRTOS isolation guarantees Core 1 deterministic deadlines." },
     { q: "04. Milk-filling conveyor Q0.0 vs fill valve Q0.1 mutual exclusion?", opts: ["Lock Q0.0 whenever Q0.1 active", "Open-loop 2 s sleep", "Energize both simultaneously"], ans: 0, why: "NOT Q0.1 contact prevents bottle movement while solenoid pours." },
-    { q: "05. IEC 60947 sustained trip threshold for 25.64 A nominal motor?", opts: ["20.00 A", "29.49 A (115% In)", "180.0 A"], ans: 1, why: "1.15 x 25.64 A = 29.49 A thermal trip ceiling after 7.0 s startup." },
+    { q: "05. As-built firmware sustained trip threshold for 25.64 A prototype motor setpoint?", opts: ["20.00 A", "29.49 A (115% as-built)", "180.0 A"], ans: 1, why: "1.15 x 25.64 A = 29.49 A custom firmware trip ceiling after 7.0 s debounce (IE3 ref: 29.14 A)." },
     { q: "06. Schneider PM2230 reads 0x41CD 0x1EB8. If word-swapped CDAB reads noise, fix?", opts: ["Invert RS-485 A/B", "Switch parser endianness to ABCD", "Multiply by 10"], ans: 1, why: "Big-endian Float32 ABCD reconstructs 25.640 A accurately." },
     { q: "07. Contactor coil driven from 3.3 V MCU GPIO near 380 VAC loads needs?", opts: ["Direct GPIO trace", "EL817 5 kV opto-isolation + Fuji SC-N2 40 A AC-3", "Unshielded breadboard"], ans: 1, why: "Galvanic 5 kV optocoupler + 40 A AC-3 (Ith 60 A, +35% margin) isolate noise & surges." },
     { q: "08. Corrupt CRC-16 trailer in RS-485 response must trigger?", opts: ["Silent zero overwrite", "Reject frame, increment CRC_ERR, keep quality check", "Reboot PLC"], ans: 1, why: "CRC validation prevents phantom current readings from poisoning protection." },
     { q: "09. NVS fault latch after trip should clear only when?", opts: ["Immediately after 100 ms", "On explicit operator Reset with I_rms < 29.49 A", "On page refresh"], ans: 1, why: "Prevents hazardous automatic restart into an unresolved mechanical jam." },
-    { q: "10. Minimum RS-485 inter-frame silent gap at 9,600 bps 8E1?", opts: ["0.1 ms", "t3.5 (>= 4.01 ms)", "500 ms"], ans: 1, why: "Modbus RTU mandates 3.5 character times (~4.01 ms at 9,600 bps)." },
+    { q: "10. Minimum RS-485 inter-frame silent gap at 9,600 bps (8N1 default / 8E1)?", opts: ["0.1 ms", "t3.5 (>= 4.01 ms)", "500 ms"], ans: 1, why: "Modbus RTU mandates 3.5 character times (~4.01 ms at 9,600 bps)." },
   ];
 
   var solved = {};

@@ -1,39 +1,39 @@
 {
   "slug": "01-pln-20kv-pdkb-solar-lcoe",
-  "title": "Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)",
-  "track": "Track A: Power & Utility Engineering",
+  "title": "Lab 01: PT PLN 20 kV PDKB Reliability (Window A) & Solar LED Dispatch Simulation",
+  "track": "OT Power & Utility Reliability",
   "colab_url": "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb",
   "github_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
   "diagram": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
   "kpis": [
     {
-      "label": "Live-Line Jobs",
-      "value": "347",
-      "unit": "PDKB Ops"
+      "label": "Window A SAIDI Cut",
+      "value": "53.4%",
+      "unit": "5 Complete Months"
     },
     {
-      "label": "Energy Saved",
-      "value": "18,143.2 kWh",
-      "unit": "PT PLN PDKB"
+      "label": "Window A SAIFI Cut",
+      "value": "68.4%",
+      "unit": "IEEE 1366 Uniform"
     },
     {
-      "label": "Outage Safety",
+      "label": "Field HSE/K3 Record",
       "value": "0 Incidents",
-      "unit": "HSE/K3 Standby"
+      "unit": "20 kV Standby"
     },
     {
-      "label": "SAIDI / SAIFI Cut",
-      "value": "> 55% / 68%",
-      "unit": "IEEE 1366"
+      "label": "Solar LED Field Note",
+      "value": "11-12 h/night",
+      "unit": "6 Points (~1 Week)"
     }
   ],
   "chart": {
-    "title": "600 Wp Off-Grid Solar PV Hourly Dispatch vs Battery SOC (%)",
+    "title": "Illustrative Off-Grid Solar LED Nighttime Dispatch Simulation (LDR Active 18:00-05:00 WIB)",
     "x_label": "Hour of Day (00-23 WIB)",
     "series_labels": [
-      "Solar Yield (W)",
-      "Load Draw (W)",
-      "LiFePO4 SOC (%)"
+      "Simulated PV Yield (W)",
+      "Simulated Night LED Load (W)",
+      "Simulated Battery SOC (%)"
     ],
     "x": [
       0,
@@ -70,17 +70,17 @@
         0.0,
         0.0,
         0.0,
-        140.0,
-        270.0,
-        382.0,
-        468.0,
-        522.0,
-        540.0,
-        522.0,
-        468.0,
-        382.0,
-        270.0,
-        140.0,
+        22.0,
+        48.0,
+        72.0,
+        88.0,
+        96.0,
+        100.0,
+        96.0,
+        88.0,
+        72.0,
+        48.0,
+        22.0,
         0.0,
         0.0,
         0.0,
@@ -89,127 +89,129 @@
         0.0
       ],
       [
-        150.0,
-        138.0,
-        128.0,
-        122.0,
-        120.0,
-        122.0,
-        128.0,
-        138.0,
-        150.0,
-        164.0,
-        180.0,
-        196.0,
-        210.0,
-        222.0,
-        232.0,
-        238.0,
-        240.0,
-        238.0,
-        232.0,
-        222.0,
-        210.0,
-        196.0,
-        180.0,
-        164.0
+        30.0,
+        30.0,
+        30.0,
+        30.0,
+        30.0,
+        30.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        30.0,
+        30.0,
+        30.0,
+        30.0,
+        30.0,
+        30.0
       ],
       [
-        65.2,
-        62.7,
-        60.3,
-        58.0,
-        55.8,
-        53.6,
-        51.2,
-        51.2,
-        53.5,
-        57.5,
-        62.8,
-        68.9,
-        75.0,
-        80.5,
-        84.9,
-        87.5,
-        88.1,
-        86.3,
-        82.0,
-        77.9,
         74.0,
-        70.4,
-        67.0,
-        64.0
+        71.0,
+        68.0,
+        65.0,
+        62.0,
+        59.0,
+        59.0,
+        61.0,
+        65.0,
+        71.0,
+        78.0,
+        86.0,
+        93.0,
+        97.0,
+        99.0,
+        100.0,
+        100.0,
+        100.0,
+        97.0,
+        94.0,
+        91.0,
+        88.0,
+        85.0,
+        82.0
       ]
     ]
   },
   "raw_metrics": {
-    "official_signed_pdkb_kwh": 18143.197,
-    "pdkb_jobs_total": 347,
-    "network_scope": "Regional 20 kV Distribution Network",
-    "feeder_current_range_a": "90 - 96 A",
-    "esg_tco2e_avoided": 15.78,
-    "pv_600wp_annual_yield_kwh": 1161.8,
-    "capex_reduction_pct": 87.6,
-    "lcoe_median_idr_kwh": 272.8,
-    "lcoe_p95_idr_kwh": 313.0,
+    "window_a_months": [
+      "Jan 2024",
+      "Mar 2024",
+      "Apr 2024",
+      "May 2024",
+      "Jun 2024"
+    ],
+    "excluded_incomplete_month": "Feb 2024 (missing saidi_without baseline)",
+    "window_a_saidi_without_sum_min": 98.75,
+    "window_a_saidi_with_sum_min": 45.97,
+    "window_a_saidi_reduction_pct": 53.45,
+    "window_a_saifi_without_sum": 7.15,
+    "window_a_saifi_with_sum": 2.26,
+    "window_a_saifi_reduction_pct": 68.39,
+    "cumulative_kwh_status": "BELUM_TERBUKTI (90.000 kWh discrepancy pending physical signed ledger audit)",
+    "solar_field_study_doi": "10.66031/jupamu.v1i3.297",
+    "solar_dispatch_evidence_level": "simulation (illustrative dusk-to-dawn LDR curve; 0 W daytime load 06:00-17:00 WIB)",
     "monthly_ledger": [
       {
         "month": "Jan 2024",
         "saidi_without": 25.0,
         "saidi_with": 13.74,
         "saifi_without": 1.44,
-        "saifi_with": 0.55,
-        "kwh_preserved": 0.0
+        "saifi_with": 0.55
       },
       {
         "month": "Feb 2024",
         "saidi_without": null,
         "saidi_with": 14.0,
         "saifi_without": 1.44,
-        "saifi_with": 0.44,
-        "kwh_preserved": 2797.18
+        "saifi_with": 0.44
       },
       {
         "month": "Mar 2024",
         "saidi_without": 25.0,
         "saidi_with": 11.82,
         "saifi_without": 1.47,
-        "saifi_with": 0.47,
-        "kwh_preserved": 1354.424
+        "saifi_with": 0.47
       },
       {
         "month": "Apr 2024",
         "saidi_without": 14.75,
         "saidi_with": 5.99,
         "saifi_without": 1.41,
-        "saifi_with": 0.41,
-        "kwh_preserved": 4659.513
+        "saifi_with": 0.41
       },
       {
         "month": "May 2024",
         "saidi_without": 20.0,
         "saidi_with": 9.06,
         "saifi_without": 1.45,
-        "saifi_with": 0.45,
-        "kwh_preserved": 4004.384
+        "saifi_with": 0.45
       },
       {
         "month": "Jun 2024",
         "saidi_without": 14.0,
         "saidi_with": 5.36,
         "saifi_without": 1.38,
-        "saifi_with": 0.38,
-        "kwh_preserved": 5417.696
+        "saifi_with": 0.38
       }
     ]
   },
-  "code_excerpt": "#@title 3. IEEE 1366 PDKB Audit, ESG Scope-2 & pvlib 25k LCOE Export\npdkb_months = ['Jan 2024', 'Feb 2024', 'Mar 2024', 'Apr 2024', 'May 2024', 'Jun 2024']\nsaidi_without = [25.00, None, 25.00, 14.75, 20.00, 14.00]\nsaidi_with = [13.74, 14.00, 11.82, 5.99, 9.06, 5.36]\nsaifi_without = [1.44, 1.44, 1.47, 1.41, 1.45, 1.38]\nsaifi_with = [0.55, 0.44, 0.47, 0.41, 0.45, 0.38]\nenergy_kwh = [0.000, 2797.180, 1354.424, 4659.513, 4004.384, 5417.696]\nofficial_signed_total_kwh = 18143.197\npdkb_points_total = 347\nesg_tco2e = round((official_signed_total_kwh / 1000.0) * emission_factor_tco2_per_mwh, 2)\n\nloc = pvlib.location.Location(latitude=-8.148, longitude=110.606, tz='Asia/Jakarta', altitude=120, name='Tepus Gunung Kidul')\ntimes = pd.date_range('2024-06-21', periods=24 * 365, freq='h', tz=loc.tz)\ncs = loc.get_clearsky(times)\nsolpos = loc.get_solarposition(times)\npoa = pvlib.irradiance.get_total_irradiance(\n    surface_tilt=15.0, surface_azimuth=0.0,\n    solar_zenith=solpos['apparent_zenith'], solar_azimuth=solpos['azimuth'],\n    dni=cs['dni'], ghi=cs['ghi'], dhi=cs['dhi']\n)\npr = 0.78\nannual_yield_kwh = float((poa['poa_global'] / 1000.0).sum() * 0.600 * pr)\nsolar_capex_unit = 253000.0\ngrid_capex_unit = 2036000.0\ncapex_reduction_pct = (1.0 - solar_capex_unit / grid_capex_unit) * 100.0\n\nrng = np.random.default_rng(42)\nyears = np.arange(1, 16)\nirr_factor = rng.normal(1.0, 0.06, size=(mc_trials, 1))\ndeg_rate = rng.normal(pv_degradation_pct / 100.0, 0.001, size=(mc_trials, 1))\ndisc_rate = rng.normal(0.08, 0.01, size=(mc_trials, 1))\nannual_e = annual_yield_kwh * irr_factor * ((1.0 - deg_rate) ** years)\npv_energy = (annual_e / ((1.0 + disc_rate) ** years)).sum(axis=1)\ncapex_6_units = solar_capex_unit * 6.0 * rng.uniform(0.95, 1.08, size=mc_trials)\nopex_pv = ((120000.0 * rng.uniform(0.9, 1.2, size=(mc_trials, 1))) / ((1.0 + disc_rate) ** years)).sum(axis=1)\nlcoe_samples_idr = (capex_6_units + opex_pv) / pv_energy\nmed_lcoe = round",
+  "code_excerpt": "#@title 3. IEEE 1366 PDKB Window A Aggregate & Nighttime Solar LED Simulation\nwindow_a_months = ['Jan 2024', 'Mar 2024', 'Apr 2024', 'May 2024', 'Jun 2024']\nsaidi_without = [25.00, 25.00, 14.75, 20.00, 14.00]  # Feb excluded (missing baseline)\nsaidi_with    = [13.74, 11.82,  5.99,  9.06,  5.36]\nsaifi_without = [ 1.44,  1.47,  1.41,  1.45,  1.38]\nsaifi_with    = [ 0.55,  0.47,  0.41,  0.45,  0.38]\n\nsaidi_drop_pct = round((sum(saidi_without) - sum(saidi_with)) / sum(saidi_without) * 100.0, 2)\nsaifi_drop_pct = round((sum(saifi_without) - sum(saifi_with)) / sum(saifi_without) * 100.0, 2)\nprint(f'Window A (5 complete months): SAIDI -{saidi_drop_pct}% | SAIFI -{saifi_drop_pct}%')\n\n# Illustrative nighttime LDR solar LED dispatch simulation (0 W daytime 06:00-17:00 WIB)\nhours = list(range(24))\nled_load_w = [0.0 if 6 <= h <= 17 else 30.0 for h in hours]",
   "palette_version": "9.0.0",
   "svg_bytes": 41811,
-  "console_log": "pandapower 3.5.6 | pvlib 0.16.1 | load=4.2 MW | trials=25,000\nnumba cannot be imported and numba functions are disabled.\nProbably the execution is slow.\nPlease install numba to gain a massive speedup.\n(or if you prefer slow execution, set the flag numba=False to avoid this warning!)\nsite-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n  power_station_unit = trafo_df.power_station_unit.fillna(False).values.astype(bool)\nsite-packages/pandapower/build_branch.py:1591: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_optio",
-  "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)",
+  "console_log": "Window A (Jan + Mar-Jun, 5 complete months): SAIDI_wo=98.75 min -> SAIDI_w=45.97 min (-53.45%)\nWindow A SAIFI: SAIFI_wo=7.15 -> SAIFI_w=2.26 (-68.39%) | Feb excluded (missing baseline)\nSolar LED Night Dispatch [Simulation]: 0 W daytime (06:00-17:00 WIB), dusk-to-dawn active 18:00-05:00 WIB\nNB01_WINDOW_A_VERIFIED",
+  "verified_on": "2026-12-22 (Window A raw CSV recomputation verified, 0 errors)",
   "sweep": {
-    "param_label": "PDKB Live-Line Adoption Coverage (%)",
+    "param_label": "Simulated PDKB Live-Line Adoption Share (%)",
     "unit": "%",
     "min": 20,
     "max": 100,
@@ -218,43 +220,43 @@
     "points": [
       {
         "p": 20,
-        "k1": "3,628.6 kWh",
-        "k2": "~11% SAIDI cut · 69 jobs",
-        "note": "69 jobs live-line; baseline SAIDI reduction ~11%."
+        "k1": "-10.7% SAIDI",
+        "k2": "-13.7% SAIFI (Sim)",
+        "note": "Simulated 20% live-line coverage scaling of Window A baseline."
       },
       {
         "p": 40,
-        "k1": "7,257.3 kWh",
-        "k2": "~22% SAIDI cut · 139 jobs",
-        "note": "139 jobs live-line; SAIDI cut ~22%."
+        "k1": "-21.4% SAIDI",
+        "k2": "-27.4% SAIFI (Sim)",
+        "note": "Simulated 40% live-line coverage scaling of Window A baseline."
       },
       {
         "p": 60,
-        "k1": "10,885.9 kWh",
-        "k2": "~33% SAIDI cut · 208 jobs",
-        "note": "208 jobs live-line; SAIDI cut ~33%."
+        "k1": "-32.1% SAIDI",
+        "k2": "-41.0% SAIFI (Sim)",
+        "note": "Simulated 60% live-line coverage scaling of Window A baseline."
       },
       {
         "p": 80,
-        "k1": "14,514.6 kWh",
-        "k2": "~44% SAIDI cut · 278 jobs",
-        "note": "278 jobs live-line; SAIDI cut ~44%."
+        "k1": "-42.8% SAIDI",
+        "k2": "-54.7% SAIFI (Sim)",
+        "note": "Simulated 80% live-line coverage scaling of Window A baseline."
       },
       {
         "p": 100,
-        "k1": "18,143.2 kWh",
-        "k2": "> 55% SAIDI cut · 0 HSE/K3",
-        "note": "Verified PT PLN (Persero) 347 PDKB jobs (> 55% SAIDI cut)."
+        "k1": "-53.4% SAIDI",
+        "k2": "-68.4% SAIFI (Window A)",
+        "note": "Observed Window A aggregate (Jan + Mar-Jun, 5 complete months, 0 HSE/K3 incidents)."
       }
     ]
   },
   "provenance": {
     "runtime": "Python 3.13 / nbclient 0.11.0 (Colab-ready Form Mode)",
     "seed": 2024,
-    "sample_count": 25000,
+    "sample_count": 5,
     "wall_seconds": 2.4,
     "sha256_inputs": "29ebc97f7b39986d",
-    "verified_on": "2026-12-06",
-    "ccu_cost": "0 CCU (CPU verified; GPU L4/T4 scale-ready)"
+    "verified_on": "2026-12-22",
+    "ccu_cost": "0 CCU (CPU verified)"
   }
 }

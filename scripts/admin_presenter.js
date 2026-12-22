@@ -68,11 +68,11 @@
   // 4. Interview Screen-Share Deck Dialog (#deck-dialog)
   var DECK_SLIDES = [
     { k: "01 / POSITIONING", t: "Oktafian Bayu Prakosa, S.T. · Electrical, Power & Automation Engineer", b: "B.Eng. Electrical Engineering (UII - BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00) · ETS TOEFL ITP 590 (Listening 63/68 C1) · Immediate start & global relocation." },
-    { k: "02 / 20 kV POWER & SOLAR", t: "20 kV PDKB Distribution & JUPAMU 2026 Solar PV", b: "347 live-line 20 kV PDKB jobs (18,143.2 kWh preserved, > 55% SAIDI cut, 0 HSE/K3 incidents) + 600 Wp LiFePO4 solar street lighting (-87.6% CAPEX, DOI 10.66031/jupamu.v1i3.297)." },
-    { k: "03 / MOTOR SCADA & EMC", t: "15 kW 3-Phase Motor Protection Panel & SCADA", b: "Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs (180 A DOL anti-saturation), 7.0 s debounce, Fuji SC-N2 40 A AC-3 (Ith 60 A, +35% margin), Dual-Core ESP32 FreeRTOS (< 10 ms HMI, 0 false trips)." },
-    { k: "04 / PLC & SAFETY", t: "Siemens S7-1200 (TIA Portal) & TwinCAT 3 Suite", b: "10 IEC 61131-3 LAD/FBD/SCL modules, hardwired NC E-Stop (%I0.1), mutual exclusion interlocks verified across 10,000 fuzzer cycles with 0 overlap states." },
-    { k: "05 / ENTERPRISE SOFTWARE", t: "Enterprise Cost Governance & Pricing Automation Platform", b: "Laravel 11 / PHP 8.3, Role-Based Access Control (RBAC), SHA-256 tamper-evident audit chain, -85% ETag 304 bandwidth cut, 394 automated tests (> 6,255 assertions), 0 CVEs." },
-    { k: "06 / EMBEDDED IIOT & THESIS", t: "Solar 4G LTE Paddy Telemetry & Edge TinyML", b: "Defended UII DSpace thesis (Handle 123456789/58423): SIM7000E 4G LTE + on-device Gaussian Naive Bayes soil classifier (93.34% accuracy, n=50, Rp 2.30M zero variance)." }
+    { k: "02 / 20 kV POWER & SOLAR", t: "20 kV PDKB Distribution (Window A) & JUPAMU Solar LED Study", b: "Window A (Jan + Mar-Jun, 5 complete months): -53.4% aggregate SAIDI, -68.4% aggregate SAIFI, 0 HSE/K3 incidents + JUPAMU 1(3) community solar LED study (6 points, ~11-12 h/night, DOI 10.66031/jupamu.v1i3.297)." },
+    { k: "03 / MOTOR SCADA & EMC", t: "15 kW 3-Phase Motor Protection Panel & SCADA", b: "Schneider PM2230 RS-485 (500 ms Core 1), 10 ms Core 0 Web HMI, 300/5 A Class 0.5 CTs, custom 7.0 s debounce (as-built 25.64 A / 29.49 A; IE3 ref 29.14 A), Fuji SC-N2 40 A AC-3 (Ith 60 A, +35% margin)." },
+    { k: "04 / PLC & SAFETY", t: "Siemens S7-1200 (TIA Portal) & TwinCAT 3 Suite", b: "10 IEC 61131-3 LAD/FBD/SCL modules, hardwired NC E-Stop (%I0.1), mutual exclusion interlocks verified across 10,000 Python fuzzer scans (simulation, 0 overlaps)." },
+    { k: "05 / ENTERPRISE SOFTWARE", t: "Enterprise Cost Governance & Pricing Automation Platform", b: "Laravel 11 / PHP 8.3, Role-Based Access Control (RBAC), SHA-256 append-only audit chain, -85% ETag 304 bandwidth cut, 394 automated tests (> 6,255 assertions), 0 CVEs." },
+    { k: "06 / EMBEDDED IIOT & THESIS", t: "Solar 4G LTE Paddy Telemetry (UII Thesis)", b: "Defended UII DSpace thesis (Handle 123456789/58423, 2-person team): Arduino UNO + SIM7000E 4G LTE + 12 V 7 Ah SLA + XL4015, 93.34% FC-28 moisture accuracy (n=50, Table 5.1)." }
   ];
   var deckIdx = 0;
   var deckDialog = document.createElement("dialog");

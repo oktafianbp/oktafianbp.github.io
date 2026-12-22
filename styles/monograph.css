@@ -133,6 +133,10 @@ h4 {
   top: 12px;
 }
 
+[data-theme="dark"] .skip-link {
+  color: #0b1210;
+}
+
 :focus-visible {
   outline: 2.5px solid var(--accent-emerald);
   outline-offset: 2px;
@@ -834,6 +838,50 @@ h3 {
   object-fit: cover;
   object-position: center 22%;
   transition: transform 240ms var(--ease-out-quart);
+}
+
+.media-frame.is-svg-diagram img {
+  object-fit: contain;
+  object-position: center;
+  background: var(--bg-surface);
+  padding: 6px;
+}
+
+.catalog-card-thumb {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-stage);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+  margin-bottom: 10px;
+}
+
+.catalog-card-thumb img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.catalog-card-thumb.is-svg-diagram img {
+  object-fit: contain;
+  object-position: center;
+  background: var(--bg-surface);
+  padding: 6px;
+}
+
+.evidence-tier-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-alt);
+  color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .media-frame:hover img {
@@ -1585,10 +1633,16 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
 
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding-block: 36px max(28px, env(safe-area-inset-bottom, 0px));
+  padding-block: 36px calc(92px + env(safe-area-inset-bottom, 0px));
   font-size: 0.86rem;
   color: var(--ink-muted);
   background: var(--bg-white);
+}
+
+@media (min-width: 73.8125rem) {
+  .site-footer {
+    padding-block: 36px 28px;
+  }
 }
 
 .footer-inner {
@@ -2861,6 +2915,19 @@ html[data-theme="dark"] .case-toc-bar.is-sticky-toc a:hover {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: clamp(1.5rem, 3.5vw, 2.75rem);
     align-items: center;
+  }
+  .flagship-grid-2x2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+    align-items: stretch;
+  }
+  .flagship-grid-2x2 .flagship-row,
+  .flagship-grid-2x2 .flagship-card-2x2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    align-content: start;
+    align-items: start;
+    padding: clamp(16px, 2vw, 22px);
   }
   .flagship-row-alt {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);

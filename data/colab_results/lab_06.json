@@ -1,20 +1,20 @@
 {
   "slug": "06-plc-s7-1200-scan-interlock",
-  "title": "Lab 06: Siemens S7-1200 IEC 61131-3 Scan Cycle & 10,000-Step Safety Fuzzer",
-  "track": "Track A: Industrial PLC Automation",
+  "title": "Lab 06: Siemens S7-1200 IEC 61131-3 Scan Cycle & 10,000-Scan Python Fuzzer (Simulation)",
+  "track": "Industrial PLC Automation",
   "colab_url": "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb",
   "github_url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite",
   "diagram": "assets/diagrams/colab_06_plc_scan_cycle_timing.svg",
   "kpis": [
     {
-      "label": "OB1 Scan Cycle",
+      "label": "OB1 Scan Step",
       "value": "10 ms",
-      "unit": "Deterministic"
+      "unit": "Python Simulation"
     },
     {
-      "label": "Invariant Fuzzer",
+      "label": "Python Fuzzer (Sim)",
       "value": "10,000 Scans",
-      "unit": "0 Safety Violations"
+      "unit": "0 Violations (Not PLCSIM)"
     },
     {
       "label": "Library Scope",

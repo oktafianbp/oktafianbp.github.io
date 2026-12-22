@@ -75,7 +75,7 @@ L 0 3.5
      </g>
      <g id="text_1">
       <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(61.954123 279.327719)">Gaussian NB</text>
-      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(61.344748 291.330454)">(ESP32 Prod)</text>
+      <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(55.344748 291.330454)">(Companion Sim)</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -229,7 +229,7 @@ L 386.428096 263.728305
     <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #111315" transform="translate(317.429364 150.385799)">(~6.4 KB)</text>
    </g>
    <g id="text_14">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="216.35815" y="14.798437" transform="rotate(-0 216.35815 14.798437)">Edge ML Classifier Accuracy &amp; ESP32 Footprint</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="216.35815" y="14.798437" transform="rotate(-0 216.35815 14.798437)">Companion Edge ML Sim (Thesis HW: Arduino UNO)</text>
    </g>
    <g id="legend_1">
     <g id="line2d_17">
@@ -239,7 +239,7 @@ L 250.634346 251.80643
 " style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #a14b08; stroke-width: 1.4"/>
     </g>
     <g id="text_15">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="257.034346" y="254.60643" transform="rotate(-0 257.034346 254.60643)">Thesis Field Baseline (93.34%)</text>
+     <text style="font-size: 7.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="255.034346" y="254.60643" transform="rotate(-0 255.034346 254.60643)">Ref: 93.34% (FC-28, Sep.)</text>
     </g>
    </g>
   </g>
@@ -303,7 +303,7 @@ iVBORw0KGgoAAAANSUhEUgAAAbcAAAG3CAYAAAA3lxvrAAAGr0lEQVR4nO3XsQ3CQBAAwTcZNZBTCQEl
      </g>
     </g>
     <g id="text_21">
-     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="430.328899" y="142.263371" transform="rotate(-90 430.328899 142.263371)">Actual Field Class</text>
+     <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="430.328899" y="142.263371" transform="rotate(-90 430.328899 142.263371)">Synthetic Test Class</text>
     </g>
    </g>
    <g id="patch_9">
@@ -339,7 +339,7 @@ L 744.206267 20.798437
     <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="683.4738" y="206.372791" transform="rotate(-0 683.4738 206.372791)">25</text>
    </g>
    <g id="text_26">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="622.741333" y="14.798437" transform="rotate(-0 622.741333 14.798437)">Optical Soil Confusion Matrix (n=50)</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="622.741333" y="14.798437" transform="rotate(-0 622.741333 14.798437)">Companion RGB GNB Matrix (Sim, n=50)</text>
    </g>
   </g>
  </g>

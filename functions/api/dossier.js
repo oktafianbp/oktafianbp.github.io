@@ -5,9 +5,10 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "20.0.0",
+    version: "21.0.0",
     architecture: {
-      mpa_pages: 28,
+      mpa_pages: 48,
+      static_bilingual_routes: "EN root + build-time static /id/",
       engineering_projects: 9,
       public_repos: 10,
       interactive_apps: 5,
@@ -18,7 +19,7 @@ export async function onRequestGet(context) {
     },
     candidate: {
       name: "Oktafian Bayu Prakosa, S.T.",
-      title: "OT-IT Systems Engineer (Electrical Power, PLC/SCADA & Enterprise Software)",
+      title: "Electrical, Automation & Industrial Software Engineer (OT-IT)",
       location: "Madiun, East Java, Indonesia (Open to Nationwide & Global Relocation)",
       email: "ooktafian77@gmail.com",
       accreditation: "B.Eng. Electrical Engineering, Universitas Islam Indonesia (BAN-PT Unggul, IABEE Washington Accord, GPA 3.20/4.00)",
@@ -41,11 +42,15 @@ export async function onRequestGet(context) {
       api_playground: "https://oktafianbp.github.io/api-docs/",
     },
     verified_pdfs: {
-      track_a_electrical_automation: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
-      master_hybrid_cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
-      track_b_iiot_software: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
-      technical_monograph_8p: "https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing",
-      toefl_590_public_cert: "https://drive.google.com/file/d/1EZW2NjuhOxsi83rvCWEHXM0QCuDcUrPr/view?usp=sharing",
+      master_cv_en_unified: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      master_cv_id_unified: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf",
+      technical_monograph_8p: "https://oktafianbp.github.io/assets/docs/Monograph_Oktafian_Bayu_Prakosa_8p.pdf",
+      toefl_590_public_cert: "https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf",
+    },
+    drive_mirrors: {
+      master_cv_en_drive: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
+      master_cv_id_drive: "https://drive.google.com/file/d/1zeiNcqvr-ylQ6Z3YrnSmplN-blAdQ-bl/view?usp=sharing",
+      technical_monograph_8p_drive: "https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing",
     },
     computational_labs: {
       total_colab_notebooks: 9,

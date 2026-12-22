@@ -8,6 +8,7 @@
   <title>Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML) | Engineering Report</title>
   <meta name="description" content="Zero-login interactive simulation report for Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML).">
   <link rel="canonical" href="https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/">
+  
   <link rel="alternate" type="application/json" title="JSON Resume v1.0.0" href="../../resume.json">
   <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -19,7 +20,8 @@
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles/fonts.css?v=20.0.0">
+  
+  <link rel="stylesheet" href="../../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML) | Engineering Report">
   <meta property="og:description" content="Zero-login interactive simulation report for Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML).">
@@ -34,15 +36,15 @@
   <meta name="twitter:description" content="Zero-login interactive simulation report for Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML).">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../../scripts/theme-boot.js?v=20.0.0"></script>
-  <link rel="stylesheet" href="../../styles/tokens.css?v=20.0.0">
+  <script src="../../scripts/theme-boot.js?v=21.0.0"></script>
+  <link rel="stylesheet" href="../../styles/tokens.css?v=21.0.0">
   <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
-  <link rel="stylesheet" href="../../styles/monograph.css?v=20.0.0">
-  <link rel="stylesheet" href="../../styles/v9_atelier.css?v=20.0.0">
-  <link rel="stylesheet" href="../../styles/v13_apps.css?v=20.0.0">
-  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=20.0.0">
-  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=20.0.0">
-  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=20.0.0">
+  <link rel="stylesheet" href="../../styles/monograph.css?v=21.0.0">
+  <link rel="stylesheet" href="../../styles/v9_atelier.css?v=21.0.0">
+  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.0.0">
+  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.0.0">
+  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.0.0">
+  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.0.0">
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)", "description": "Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)", "url": "https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-06"}, {"@type": "Dataset", "name": "Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML) - Verification JSON", "description": "Deterministic exported results for Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML).", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oktafianbp.github.io/data/colab_results/lab_03.json"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}, {"@type": "ListItem", "position": 3, "name": "Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)", "item": "https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/"}]}]}</script>
 
@@ -118,7 +120,7 @@
       <a href="../../index.html#role-matcher" class="mobile-nav-link" data-close-drawer data-i18n="drawer.role_fit">Role Fit &amp; Day-1 Value</a>
       <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer data-i18n="drawer.projects">Verified Engineering Projects (9)</a>
       <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
-      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
+      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Master CV (EN/ID PDF)</a>
     </div>
     <div class="mobile-drawer-utils">
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-ask-trigger" data-i18n="mobile.ask">Ask Details [?]</button>
@@ -146,39 +148,39 @@
   </nav>
 
   <header class="case-hero">
-    <p class="eyebrow">Track B: Edge IIoT &amp; Applied ML · ZERO-LOGIN STATIC ENGINEERING REPORT</p>
+    <p class="eyebrow">Embedded IIoT &amp; Edge ML · ZERO-LOGIN STATIC ENGINEERING REPORT</p>
     <h1>Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)</h1>
     
     <div class="lab-kpi-grid">
       
       <div class="lab-kpi-tile">
-        <span class="meta-label">10-Fold Accuracy</span>
+        <span class="meta-label">FC-28 Moisture Acc</span>
         <strong class="mono">93.34%</strong>
-        <span class="meta-unit">Gaussian NB</span>
+        <span class="meta-unit">n = 50 (Table 5.1)</span>
       </div>
       
       <div class="lab-kpi-tile">
         <span class="meta-label">C99 Footprint</span>
         <strong class="mono">56 B / 4.8 KB</strong>
-        <span class="meta-unit">NB / RF emlearn</span>
+        <span class="meta-unit">NB / RF (Sim)</span>
       </div>
       
       <div class="lab-kpi-tile">
-        <span class="meta-label">MCU Inference</span>
+        <span class="meta-label">MCU Inference (Sim)</span>
         <strong class="mono">0.14 ms</strong>
-        <span class="meta-unit">ESP32 @ 240MHz</span>
+        <span class="meta-unit">Simulated Benchmark</span>
       </div>
       
       <div class="lab-kpi-tile">
-        <span class="meta-label">Solar Telemetry</span>
-        <strong class="mono">4G LTE + LiFePO4</strong>
-        <span class="meta-unit">Field Tested</span>
+        <span class="meta-label">Solar Power Rail</span>
+        <strong class="mono">12 V 7 Ah SLA</strong>
+        <span class="meta-unit">PWM SCC + XL4015</span>
       </div>
       
     </div>
     <div class="case-cta-bar">
       
-      <a class="btn btn-outline btn-sm" href="../../projects/s7-1200-plc-edge-iiot/" data-i18n="lab.cta_case">&lt;- Back to Case Study</a>
+      <a class="btn btn-outline btn-sm" href="../../projects/solar-paddy-telemetry/" data-i18n="lab.cta_case">&lt;- Back to Case Study</a>
       
       <a class="btn btn-primary btn-sm" href="https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb" target="_blank" rel="noopener noreferrer" data-i18n="lab.cta_colab">Run Executable Copy in Google Colab (#@param)</a>
       
@@ -202,15 +204,15 @@
   
   <section class="case-section lab-exec-card" aria-label="10-Second Executive Takeaway and System Summary">
     <span class="item-kicker mono" data-i18n="lab.exec_kicker">10-SECOND EXECUTIVE TAKEAWAY · VERIFIED PROVENANCE</span>
-    <p class="lab-exec-lead"><strong>What This Simulation Proves:</strong> Benchmarks UII Thesis on-device Gaussian Naive Bayes (56 B SRAM, 93.34% accuracy, n = 50) against emlearn C99 Random Forest (4.8 KB) for solar-powered 4G LTE paddy telemetry.</p>
+    <p class="lab-exec-lead"><strong>What This Simulation Proves:</strong> Documents the UII 2-person thesis FC-28 soil moisture accuracy (93.34%, mean error 6.66%, n = 50, Table 5.1 pp. 75-77), TCS3200 RGB soil classification, and an emlearn C99 quantization benchmark (Simulation) for 12 V 7 Ah SLA solar telemetry.</p>
     <div class="lab-exec-grid">
       <div>
         <span class="meta-label">Architecture &amp; Hardware Context</span>
-        <p>2.2 m off-grid solar pole (21.41 V PV -&gt; 12.00 V XL4015, 12 V 7 Ah SLA, ~2.8-day autonomy), SIM7000E 4G LTE/NB-IoT, FC-28 moisture, TCS3200 RGB optical sensor (Rp 2,302,000 BOM).</p>
+        <p>2.2 m off-grid solar pole (measured PV open-loop 17.36-21.41 V, loaded 11.56-12.60 V, 12 V 7 Ah SLA + PWM SCC + XL4015), Arduino UNO + SIM7000E 4G LTE/NB-IoT, FC-28 moisture, and TCS3200 RGB sensor.</p>
       </div>
       <div>
         <span class="meta-label">Key Engineering Trade-Off</span>
-        <p>Zero-malloc C99 Gaussian NB weights run locally in 0.14 ms on 56 B SRAM, avoiding power-hungry cloud streaming over weak rural LTE links.</p>
+        <p>Zero-malloc C99 classifier headers run locally in 56 B SRAM without cloud round-trips over weak rural cellular links; hardware pivoted cleanly from ESP32/LM2596/3 m to Arduino UNO/XL4015/2.2 m (Table 5.5 pp. 80-81).</p>
       </div>
     </div>
     
@@ -221,9 +223,9 @@
         </thead>
         <tbody>
           
-          <tr><td><strong>Field Soil Fertility Accuracy</strong></td><td>10-fold CV + field n = 50</td><td class="mono"><strong>93.34% (UII DSpace 123456789/58423)</strong></td></tr>
+          <tr><td><strong>FC-28 Moisture Calibration</strong></td><td>UII Thesis Table 5.1 (pp. 75-77, n = 50)</td><td class="mono"><strong>93.34% accuracy (6.66% mean error)</strong></td></tr>
           
-          <tr><td><strong>MCU Footprint &amp; Budget</strong></td><td>Zero-malloc C99 header</td><td class="mono"><strong>56 B NB / 4.8 KB RF · Rp 2,302,000</strong></td></tr>
+          <tr><td><strong>Power &amp; Hardware As-Built</strong></td><td>Table 5.3-5.8 (pp. 79-84, 91)</td><td class="mono"><strong>12 V 7 Ah SLA + PWM SCC + XL4015</strong></td></tr>
           
         </tbody>
       </table>
@@ -308,29 +310,29 @@
       <div class="code-panel">
         <div class="code-panel-head"><span>Python 3 (Executed in Notebook)</span><span>0 Errors</span></div>
         <pre class="code-pre"><code><span class="tok-cmt">#@title 3. Export Zero-Malloc GaussianNB (naive_bayes_weights.h) + emlearn Header</span>
-c_model = emlearn.convert(fitted_rf, method=&<span class="tok-cmt">#x27;inline&#x27;)</span>
-c_code = c_model.save(name=&<span class="tok-cmt">#x27;paddy_soil_rf&#x27;)</span>
-c_bytes = len(c_code.encode(&<span class="tok-cmt">#x27;utf-8&#x27;))</span>
+c_model = emlearn.convert(fitted_rf, method='inline')
+c_code = c_model.save(name='paddy_soil_rf')
+c_bytes = len(c_code.encode('utf-<span class="tok-num">8</span>'))
 nb_param_bytes = <span class="tok-num">2</span> * <span class="tok-num">3</span> * <span class="tok-num">2</span> * <span class="tok-num">4</span> + <span class="tok-num">2</span> * <span class="tok-num">4</span>
 
 nb_header = [
-    &<span class="tok-cmt">#x27;/* Deterministic zero-allocation Gaussian Naive Bayes parameters (ESP32 TCS3200/TCS34725) */&#x27;,</span>
-    &<span class="tok-cmt">#x27;#ifndef NAIVE_BAYES_WEIGHTS_H&#x27;,</span>
-    &<span class="tok-cmt">#x27;#define NAIVE_BAYES_WEIGHTS_H&#x27;,</span>
-    &<span class="tok-cmt">#x27;#define NB_NUM_CLASSES 2&#x27;,</span>
-    &<span class="tok-cmt">#x27;#define NB_NUM_FEATURES 3&#x27;,</span>
-    f&<span class="tok-cmt">#x27;static const float NB_LOG_PRIOR[2] = {{{math.log(float(gnb.class_prior_[0])):.6f}f, {math.log(float(gnb.class_prior_[1])):.6f}f}};&#x27;,</span>
-    f&<span class="tok-cmt">#x27;static const float NB_MEAN[2][3] = {{{{{gnb.theta_[0][0]:.4f}f, {gnb.theta_[0][1]:.4f}f, {gnb.theta_[0][2]:.4f}f}}, {{{gnb.theta_[1][0]:.4f}f, {gnb.theta_[1][1]:.4f}f, {gnb.theta_[1][2]:.4f}f}}}};&#x27;,</span>
-    f&<span class="tok-cmt">#x27;static const float NB_VAR[2][3] = {{{{{gnb.var_[0][0]:.4f}f, {gnb.var_[0][1]:.4f}f, {gnb.var_[0][2]:.4f}f}}, {{{gnb.var_[1][0]:.4f}f, {gnb.var_[1][1]:.4f}f, {gnb.var_[1][2]:.4f}f}}}};&#x27;,</span>
-    &<span class="tok-cmt">#x27;#endif /* NAIVE_BAYES_WEIGHTS_H */&#x27;,</span>
+    '/* Deterministic zero-allocation Gaussian Naive Bayes parameters (ESP32 TCS3200/TCS34725) */',
+    '#ifndef NAIVE_BAYES_WEIGHTS_H',
+    '#define NAIVE_BAYES_WEIGHTS_H',
+    '#define NB_NUM_CLASSES <span class="tok-num">2</span>',
+    '#define NB_NUM_FEATURES <span class="tok-num">3</span>',
+    f'static <span class="tok-kw">const</span> <span class="tok-kw">float</span> NB_LOG_PRIOR[<span class="tok-num">2</span>] = {{{math.log(<span class="tok-kw">float</span>(gnb.class_prior_[<span class="tok-num">0</span>])):.6f}f, {math.log(<span class="tok-kw">float</span>(gnb.class_prior_[<span class="tok-num">1</span>])):.6f}f}};',
+    f'static <span class="tok-kw">const</span> <span class="tok-kw">float</span> NB_MEAN[<span class="tok-num">2</span>][<span class="tok-num">3</span>] = {{{{{gnb.theta_[<span class="tok-num">0</span>][<span class="tok-num">0</span>]:.4f}f, {gnb.theta_[<span class="tok-num">0</span>][<span class="tok-num">1</span>]:.4f}f, {gnb.theta_[<span class="tok-num">0</span>][<span class="tok-num">2</span>]:.4f}f}}, {{{gnb.theta_[<span class="tok-num">1</span>][<span class="tok-num">0</span>]:.4f}f, {gnb.theta_[<span class="tok-num">1</span>][<span class="tok-num">1</span>]:.4f}f, {gnb.theta_[<span class="tok-num">1</span>][<span class="tok-num">2</span>]:.4f}f}}}};',
+    f'static <span class="tok-kw">const</span> <span class="tok-kw">float</span> NB_VAR[<span class="tok-num">2</span>][<span class="tok-num">3</span>] = {{{{{gnb.var_[<span class="tok-num">0</span>][<span class="tok-num">0</span>]:.4f}f, {gnb.var_[<span class="tok-num">0</span>][<span class="tok-num">1</span>]:.4f}f, {gnb.var_[<span class="tok-num">0</span>][<span class="tok-num">2</span>]:.4f}f}}, {{{gnb.var_[<span class="tok-num">1</span>][<span class="tok-num">0</span>]:.4f}f, {gnb.var_[<span class="tok-num">1</span>][<span class="tok-num">1</span>]:.4f}f, {gnb.var_[<span class="tok-num">1</span>][<span class="tok-num">2</span>]:.4f}f}}}};',
+    '#endif /* NAIVE_BAYES_WEIGHTS_H */',
 ]
-is_repo = pathlib.Path(&<span class="tok-cmt">#x27;../README.md&#x27;).exists()</span>
-fw_dir = pathlib.Path(&<span class="tok-cmt">#x27;../firmware&#x27;) if is_repo else pathlib.Path(&#x27;.&#x27;)</span>
-doc_dir = pathlib.Path(&<span class="tok-cmt">#x27;../docs&#x27;) if is_repo else pathlib.Path(&#x27;.&#x27;)</span>
+is_repo = pathlib.Path('../README.md').exists()
+fw_dir = pathlib.Path('../firmware') <span class="tok-kw">if</span> is_repo <span class="tok-kw">else</span> pathlib.Path('.')
+doc_dir = pathlib.Path('../docs') <span class="tok-kw">if</span> is_repo <span class="tok-kw">else</span> pathlib.Path('.')
 fw_dir.mkdir(parents=True, exist_ok=True)
 doc_dir.mkdir(parents=True, exist_ok=True)
-(fw_dir / &<span class="tok-cmt">#x27;naive_bayes_weights.h&#x27;).write_text(&#x27;\n&#x27;.join(nb_header) + &#x27;\n&#x27;, encoding=&#x27;utf-8&#x27;)</span>
-print(f&<span class="tok-cmt">#x27;Exported firmware/naive_bayes_weights.h ({nb_param_bytes}B state) &amp; emlearn RF ({c_bytes}B C99 source)&#x27;)</span></code></pre>
+(fw_dir / 'naive_bayes_weights.h').write_text('\n'.join(nb_header) + '\n', encoding='utf-<span class="tok-num">8</span>')
+print(f'Exported firmware/naive_bayes_weights.h ({nb_param_bytes}B state) &amp; emlearn RF ({c_bytes}B C99 source)')</code></pre>
       </div>
     </details>
 
@@ -346,30 +348,30 @@ NB03_EXPORT_OK</code></pre>
       <pre class="code-pre"><code>{
   &#34;slug&#34;: &#34;03-edge-tinyml-emlearn-quantization&#34;,
   &#34;title&#34;: &#34;Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)&#34;,
-  &#34;track&#34;: &#34;Track B: Edge IIoT &amp; Applied ML&#34;,
+  &#34;track&#34;: &#34;Embedded IIoT &amp; Edge ML&#34;,
   &#34;colab_url&#34;: &#34;https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb&#34;,
   &#34;github_url&#34;: &#34;https://github.com/oktafianbp/solar-iot-paddy-field-telemetry&#34;,
   &#34;diagram&#34;: &#34;assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg&#34;,
   &#34;kpis&#34;: [
     {
-      &#34;label&#34;: &#34;10-Fold Accuracy&#34;,
+      &#34;label&#34;: &#34;FC-28 Moisture Acc&#34;,
       &#34;value&#34;: &#34;93.34%&#34;,
-      &#34;unit&#34;: &#34;Gaussian NB&#34;
+      &#34;unit&#34;: &#34;n = 50 (Table 5.1)&#34;
     },
     {
       &#34;label&#34;: &#34;C99 Footprint&#34;,
       &#34;value&#34;: &#34;56 B / 4.8 KB&#34;,
-      &#34;unit&#34;: &#34;NB / RF emlearn&#34;
+      &#34;unit&#34;: &#34;NB / RF (Sim)&#34;
     },
     {
-      &#34;label&#34;: &#34;MCU Inference&#34;,
+      &#34;label&#34;: &#34;MCU Inference (Sim)&#34;,
       &#34;value&#34;: &#34;0.14 ms&#34;,
-      &#34;unit&#34;: &#34;ESP32 @ 240MHz&#34;
+      &#34;unit&#34;: &#34;Simulated Benchmark&#34;
     },
     {
-      &#34;label&#34;: &#34;Solar Telemetry&#34;,
-      &#34;value&#34;: &#34;4G LTE + LiFePO4&#34;,
-      &#34;unit&#34;: &#34;Field Tested&#34;
+      &#34;label&#34;: &#34;Solar Power Rail&#34;,
+      &#34;value&#34;: &#34;12 V 7 Ah SLA&#34;,
+      &#34;unit&#34;: &#34;PWM SCC + XL4015&#34;
     }
   ],
   &#34;chart&#34;: {
@@ -472,9 +474,10 @@ NB03_EXPORT_OK</code></pre>
     ]
   },
   &#34;raw_metrics&#34;: {
-    &#34;dataset_samples&#34;: 50,
-    &#34;cv_folds&#34;: 10,
-    &#34;gnb_accuracy_pct&#34;: 93.34,
+    &#34;fc28_moisture_samples&#34;: 50,
+    &#34;fc28_mean_error_pct&#34;: 6.66,
+    &#34;fc28_moisture_accuracy_pct&#34;: 93.34,
+    &#34;thesis_source&#34;: &#34;UII B.Eng. Thesis Tabel 5.1 pp. 75-77; Tabel 5.3-5.4 pp. 79-80 (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop); Tabel 5.8 p. 84 (12 V 7 Ah SLA + PWM SCC + XL4015)&#34;,
     &#34;gnb_state_bytes&#34;: 56,
     &#34;emlearn_rf_c99_bytes&#34;: 4868
   },
@@ -571,7 +574,7 @@ NB03_EXPORT_OK</code></pre>
             <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
-            <li><a href="../../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
+            <li><a href="../../index.html#dossier" data-i18n="footer.cvs">Master CV (EN/ID PDF)</a></li>
             <li><a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer" data-i18n="footer.toefl">ETS TOEFL ITP 590 PDF</a></li>
             <li><a href="../../resume.json" target="_blank" rel="noopener noreferrer">JSON Resume</a></li>
           </ul>
@@ -649,9 +652,9 @@ NB03_EXPORT_OK</code></pre>
         <div class="contact-field">
           <label for="contact-track">Target Role Track</label>
           <select id="contact-track">
-            <option value="hybrid">Electrical, Power &amp; Automation Engineer (Hybrid)</option>
-            <option value="power">Track A: Electrical, Power Protection &amp; PLC/SCADA</option>
-            <option value="systems">Track B: IIoT, Embedded &amp; Enterprise Software</option>
+            <option value="hybrid">Electrical, Automation &amp; Industrial Software (OT-IT)</option>
+            <option value="power">Power Distribution, Protection &amp; PLC/SCADA Focus</option>
+            <option value="systems">IIoT, Embedded Firmware &amp; Enterprise Software Focus</option>
             <option value="risk">Advisory: Technology Risk, OT Governance &amp; Audit</option>
           </select>
         </div>
@@ -672,7 +675,7 @@ NB03_EXPORT_OK</code></pre>
         <button type="button" class="hdr-btn" id="contact-copy-email">Copy Email Address</button>
         <button type="button" class="hdr-btn" id="contact-copy-inmail">Copy LinkedIn InMail</button>
         <button type="button" class="hdr-btn" id="contact-dl-ics">Download Invite (.ics)</button>
-        <a class="hdr-btn" id="contact-open-pdf" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Matching ATS CV PDF</a>
+        <a class="hdr-btn" id="contact-open-pdf" href="../../assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf" target="_blank" rel="noopener noreferrer">Master CV (EN PDF)</a>
       </div>
       <details id="contact-d1-details" class="contact-d1-details">
         <summary data-i18n="contact.direct_summary">Or Send a Direct Message Online</summary>
@@ -741,11 +744,11 @@ NB03_EXPORT_OK</code></pre>
       <p class="item-org" data-i18n="verify.sub">Every headline figure in this portfolio links to an independently verifiable publisher DOI, university repository, ETS credential, or automated CI verification pipeline.</p>
       <div class="verify-list">
         <div class="verify-row">
-          <div><strong data-i18n="verify.r1_t">01 · Peer-Reviewed Solar PV Publication (JUPAMU DOI)</strong><span data-i18n="verify.r1_d">600 Wp off-grid LiFePO4 street lighting, 87.6% CAPEX cut, Vol. 1 No. 3 May 2026 · DOI: 10.66031/jupamu.v1i3.297</span></div>
+          <div><strong data-i18n="verify.r1_t">01 · Peer-Reviewed Community Solar LED Study (JUPAMU DOI)</strong><span data-i18n="verify.r1_d">Co-authored study on 6 solar-powered LED lighting points at RTH Cingkrang (~11-12 h/night over ~1 week test), Vol. 1 No. 3 · DOI: 10.66031/jupamu.v1i3.297</span></div>
           <a class="btn btn-outline btn-sm" href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer" data-i18n="verify.r1_cta">Verify DOI -&gt;</a>
         </div>
         <div class="verify-row">
-          <div><strong data-i18n="verify.r2_t">02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span data-i18n="verify.r2_d">Solar 4G LTE + on-device Gaussian Naive Bayes soil classifier (93.34%, n=50, Rp 2,302,000) · Handle: 123456789/58423</span></div>
+          <div><strong data-i18n="verify.r2_t">02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span data-i18n="verify.r2_d">Solar 4G LTE paddy telemetry (93.34% FC-28 moisture accuracy, n=50, Table 5.1; 12 V 7 Ah SLA + PWM SCC + XL4015) · Handle: 123456789/58423</span></div>
           <a class="btn btn-outline btn-sm" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer" data-i18n="verify.r2_cta">Verify DSpace -&gt;</a>
         </div>
         <div class="verify-row">
@@ -757,7 +760,7 @@ NB03_EXPORT_OK</code></pre>
           <a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/1CcKF1Rx9FG0MWGyoltRwYh8qVrMhT_oG/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="verify.r4_cta">Verify Cert -&gt;</a>
         </div>
         <div class="verify-row">
-          <div><strong data-i18n="verify.r5_t">05 · Signed PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span data-i18n="verify.r5_d">347 PLN PDKB jobs (18,143.2 kWh saved, 0 HSE/K3 incidents) + INKA 15 kW Motor SCADA &amp; 394-test Cost Platform</span></div>
+          <div><strong data-i18n="verify.r5_t">05 · PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span data-i18n="verify.r5_d">PLN 20 kV PDKB Window A (-53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3) + INKA 15 kW Motor SCADA &amp; 394-test Cost Platform</span></div>
           <a class="btn btn-outline btn-sm" href="../../projects/motor-scada/" data-i18n="verify.r5_cta">Case Studies -&gt;</a>
         </div>
       </div>
@@ -816,17 +819,17 @@ NB03_EXPORT_OK</code></pre>
         <button type="button" class="hdr-btn" id="scorecard-reset-btn" data-i18n="scorecard.reset">Reset All</button>
       </div>
       <div id="scorecard-list" class="scorecard-list">
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="deg" value="B.Eng. Electrical Engineering (IABEE Washington Accord, GPA 3.20/4.00)"><span><strong data-i18n="sc.deg_t">B.Eng. Electrical Engineering (IABEE):</strong> <span data-i18n="sc.deg_d">BAN-PT Unggul &amp; IABEE Washington Accord, GPA 3.20/4.00 (<a href="../../#about">Academic Record</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="power" value="20 kV Power Distribution &amp; PDKB Field Safety (347 jobs, 18,143.2 kWh saved, 0 HSE/K3 incidents)"><span><strong data-i18n="sc.power_t">20 kV Power &amp; Distribution Reliability:</strong> <span data-i18n="sc.power_d">Utility distribution placement, 347 PDKB jobs, 18,143.2 kWh saved, 0 HSE/K3 incidents (<a href="../../projects/pln-20kv-pdkb/">20 kV Study</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="plc" value="PLC / SCADA &amp; 15 kW Motor Protection (IEC 60947, Siemens S7-1200, Modbus RS-485)"><span><strong data-i18n="sc.plc_t">PLC / SCADA &amp; Motor Protection:</strong> <span data-i18n="sc.plc_d">15 kW 300/5 A CT + Dual-Core FreeRTOS &lt; 10 ms + Siemens S7-1200 (<a href="../../projects/motor-scada/">Motor SCADA</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="deg" value="B.Eng. Electrical Engineering (IABEE Washington Accord, GPA 3.20/4.00)"><span><strong data-i18n="sc.deg_t">B.Eng. Electrical Engineering (IABEE):</strong> <span data-i18n="sc.deg_d">BAN-PT Unggul &amp; IABEE Washington Accord, GPA 3.20/4.00 (<a href="../../index.html#about">Academic Record</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="power" value="20 kV Power Distribution &amp; PDKB Field Safety (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents)"><span><strong data-i18n="sc.power_t">20 kV Power &amp; Distribution Reliability:</strong> <span data-i18n="sc.power_d">Utility distribution placement, Window A -53.4% SAIDI &amp; -68.4% SAIFI, 0 HSE/K3 incidents (<a href="../../projects/pln-20kv-pdkb/">20 kV Study</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="plc" value="PLC / SCADA &amp; 15 kW Motor Protection (IEC 60947 AC-3, Siemens S7-1200, Modbus RS-485)"><span><strong data-i18n="sc.plc_t">PLC / SCADA &amp; Motor Protection:</strong> <span data-i18n="sc.plc_d">15 kW 300/5 A CT + Dual-Core FreeRTOS (10 ms Core 0 HMI / 500 ms Core 1) + Siemens S7-1200 (<a href="../../projects/motor-scada/">Motor SCADA</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="systems" data-key="sw" value="Embedded IIoT &amp; Audited Enterprise Software (Laravel 11 / PHP 8.3, 394 tests, tamper-evident audit)"><span><strong data-i18n="sc.sw_t">Embedded IIoT &amp; Tested Fullstack:</strong> <span data-i18n="sc.sw_d">394 automated tests, RBAC separation, cryptographic audit logs, 0 CVEs (<a href="../../projects/enterprise-cost-governance/">Cost Governance</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="toefl" value="English Proficiency TOEFL ITP >= 550 (Verified Score 590 Silver, Listening 63/68 C1)"><span><strong data-i18n="sc.toefl_t">English Proficiency (TOEFL &gt;= 550):</strong> <span data-i18n="sc.toefl_d">ETS TOEFL ITP 590 Silver, Listening 63/68 C1 (<a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">TOEFL PDF</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="reloc" value="Immediate Start, Shift Work &amp; Relocation Ready (Indonesia / Global)"><span><strong data-i18n="sc.reloc_t">Immediate Start, Shift &amp; Relocation:</strong> <span data-i18n="sc.reloc_d">Available immediately for site shift work, nationwide Indonesia, or global relocation (<a href="../../#dossier">Contact</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="reloc" value="Immediate Start, Shift Work &amp; Relocation Ready (Indonesia / Global)"><span><strong data-i18n="sc.reloc_t">Immediate Start, Shift &amp; Relocation:</strong> <span data-i18n="sc.reloc_d">Available immediately for site shift work, nationwide Indonesia, or global relocation (<a href="../../index.html#dossier">Contact</a>)</span></span></label>
       </div>
       <div id="scorecard-preview-box" class="scorecard-preview-box" aria-live="polite">
         <div class="scorecard-preview-head">
           <span class="mono" data-i18n="scorecard.preview_label">LIVE 5-LINE HIRING MANAGER PREVIEW</span>
-          <a id="scorecard-rec-cv" class="btn btn-outline btn-sm scorecard-rec-cv" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="scorecard.rec_master">Recommended CV: Master Hybrid (2p PDF) -&gt;</a>
+          <a id="scorecard-rec-cv" class="btn btn-outline btn-sm scorecard-rec-cv" href="../../assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n="scorecard.rec_master">Consolidated Master CV (2p PDF)</a>
         </div>
         <pre id="scorecard-preview-text" class="scorecard-preview-text"></pre>
       </div>
@@ -840,23 +843,23 @@ NB03_EXPORT_OK</code></pre>
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../../scripts/main.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v9_kinetic.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v11_flagship.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v12_copilot.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v13_os.js?v=20.0.0" defer></script>
+  <script src="../../scripts/main.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v9_kinetic.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v11_flagship.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v12_copilot.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v13_os.js?v=21.0.0" defer></script>
   
-  <script src="../../scripts/v14_3d_studio.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v15_webgl_core.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v15_scenes.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v17_three_pbr_core.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v16_3d_experience.js?v=20.0.0" defer></script>
+  <script src="../../scripts/v14_3d_studio.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v15_webgl_core.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v15_scenes.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v17_three_pbr_core.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v16_3d_experience.js?v=21.0.0" defer></script>
   
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
-<script src="../../scripts/simulators.js?v=20.0.0" defer></script>
-<script src="../../scripts/lab_workbench.js?v=20.0.0" defer></script>
+<script src="../../scripts/simulators.js?v=21.0.0" defer></script>
+<script src="../../scripts/lab_workbench.js?v=21.0.0" defer></script>
 
   
 </body>

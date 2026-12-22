@@ -1,7 +1,7 @@
 {
   "slug": "09-smart-parking-safety-telemetry",
-  "title": "Lab 09: Dual-MCU Smart Parking UART Multiplex & Safety Baselines",
-  "track": "Track B: Embedded Hardware & Telemetry",
+  "title": "Lab 09: Dual-MCU Smart Parking UART Multiplex & Safety Baselines (Simulation)",
+  "track": "Embedded Hardware & Telemetry",
   "colab_url": "https://colab.research.google.com/github/oktafianbp/iot-smart-parking-safety-telemetry/blob/main/notebooks/09_smart_parking_uart_multiplex_and_safety.ipynb",
   "github_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry",
   "diagram": "assets/diagrams/colab_09_smart_parking_uart.svg",
@@ -10,7 +10,7 @@
     {
       "label": "IR Bay Separation",
       "value": "100.00%",
-      "unit": "10k Trials"
+      "unit": "Simulation (10k Trials)"
     },
     {
       "label": "UART Burst Latency",

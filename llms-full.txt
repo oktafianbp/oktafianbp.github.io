@@ -1,76 +1,117 @@
-# Oktafian Bayu Prakosa, S.T. - Electrical, Power & Automation Engineer
+# Oktafian Bayu Prakosa, S.T.
 
-> Canonical Web: https://oktafianbp.github.io/
-> Dedicated Engineering Apps: /scada/ | /plc-studio/ | /twin/ | /design-system/ | /api-docs/
-> Curated Hubs: /3d-showcase/ (7 Blender CAD GLBs: 6 Systems + 1 Java Map) | /projects/ (9 Projects Archive) | /notes/ (4 Engineering Field Notes)
-> 3D CAD Assets: 7 Modular Meshopt-Compressed Blender CAD GLBs (6 Industrial Systems + 1 Java Map, lazy-loaded via IntersectionObserver, 0 GSAP, <= 20 draw calls/scene)
-> Cloudflare Edge Mirror: https://oktafianbp-portfolio.pages.dev/ (13 Live Edge APIs including POST /api/mcp Remote MCP Server and GET /api/calc-motor)
-> A2A Agent Card: https://oktafianbp.github.io/.well-known/agent-card.json
-> OpenAPI 3.1 Spec: https://oktafianbp-portfolio.pages.dev/api/openapi.json
-> Remote MCP Server: https://oktafianbp-portfolio.pages.dev/api/mcp
-> JSON Resume v1.0.0: https://oktafianbp.github.io/resume.json
-> Full Dossier Markdown: https://oktafianbp.github.io/llms-full.txt
-> Email: ooktafian77@gmail.com | Location: Madiun, East Java, Indonesia | Status: Immediately Available, Open to Global Relocation
+> Electrical, Automation & Industrial Software Engineer (OT-IT). B.Eng. Electrical Engineering UII (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20 / 4.00) and ETS TOEFL ITP 590 (Silver, Cert. No. 1507638, Listening 63/68 C1). Portfolio verified against claims.json across 20 kV PT PLN PDKB reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3), 15 kW 3-phase motor protection Dual-Core Web SCADA (PT INKA), Siemens S7-1200 PLC interlocks, and 394-test Laravel 11 cost governance APIs. Immediately available for Indonesia and global relocation.
 
-## Verified Academic & English Credentials
-- B.Eng. (S.T.) Electrical Engineering, Universitas Islam Indonesia (BAN-PT Unggul & IABEE Accredited, Full Signatory of the IEA Washington Accord, GPA 3.20 / 4.00). Individual course letter grades omitted by policy.
-- ETS TOEFL ITP Level 1: 590 (Silver, Cert. No. 1507638, 07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
-- Peer-Reviewed Publication: JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297 (600 Wp Solar PV, 87.6% CAPEX cut).
+## Primary Hubs & Machine-Readable Endpoints
+- [Portfolio Overview (EN)](https://oktafianbp.github.io/): Canonical English engineering portfolio and executive summary.
+- [Portfolio Overview (ID)](https://oktafianbp.github.io/id/): Build-time static Indonesian engineering portfolio.
+- [All 9 Case Studies Archive](https://oktafianbp.github.io/projects/): Dedicated technical case studies across OT power, PLC/SCADA, IIoT, and enterprise software.
+- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): Illustrative exploded 3D reconstructions (7 GLBs) with verified bench photos.
+- [9 Engineering Simulation Labs](https://oktafianbp.github.io/labs/): Zero-login static verification reports (+2 Pyodide Python WASM modules).
+- [4 Engineering Field Notes](https://oktafianbp.github.io/notes/): First-principles monographs on CT sizing, dual-core EMC, IEEE 1366 Window A, and SHA-256 governance.
+- [Full Dossier Markdown](https://oktafianbp.github.io/llms-full.txt): Extended machine-readable dossier with all 9 case studies, 9 labs, and Purdue L0-L4 skills.
+- [JSON Resume v1.0.0](https://oktafianbp.github.io/resume.json): Standardized machine-readable resume aligned with claims.json.
+- [A2A Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json): Agent-to-Agent discovery descriptor (v21.0.0).
+- [OpenAPI 3.1 Specification](https://oktafianbp-portfolio.pages.dev/api/openapi.json): Contract covering 13 Cloudflare Edge APIs.
+- [Remote MCP Server](https://oktafianbp-portfolio.pages.dev/api/mcp): Stateless JSON-RPC 2.0 MCP endpoint (5 tools).
 
-## Primary MPA Routes (28 HTML Pages + 2 Pyodide WASM Labs)
-- Interactive Workspaces: https://oktafianbp.github.io/scada/ | https://oktafianbp.github.io/plc-studio/ | https://oktafianbp.github.io/twin/ | https://oktafianbp.github.io/design-system/ | https://oktafianbp.github.io/api-docs/
-- Dedicated Hubs: https://oktafianbp.github.io/3d-showcase/ | https://oktafianbp.github.io/projects/ | https://oktafianbp.github.io/notes/
-- Case Studies: https://oktafianbp.github.io/projects/motor-scada/ | https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | https://oktafianbp.github.io/projects/enterprise-cost-governance/ | https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/
-- Engineering Simulation Labs (9 Public + 2 WASM): https://oktafianbp.github.io/labs/
-- GitHub (Canonical): https://github.com/oktafianbp | GitLab (Mirror): https://gitlab.com/oktafianbp | LinkedIn: https://www.linkedin.com/in/oktafianbp
+## Interactive Engineering Workspaces
+- [ISA-101 SCADA Control Room](https://oktafianbp.github.io/scada/): Interactive 20 kV switchgear & 15 kW motor protection mimic.
+- [Siemens S7-1200 PLC Studio](https://oktafianbp.github.io/plc-studio/): IEC 61131-3 scan-cycle stepper, Modbus RTU CRC-16 decoder, and 10 missions.
+- [2.5D Digital Twins](https://oktafianbp.github.io/twin/): Interactive simulation scenes for PT PLN 20 kV PDKB, RTH Cingkrang Night Solar LED, and UII Paddy Telemetry.
+- [Design System & SBOM Foundry](https://oktafianbp.github.io/design-system/): W3C DTCG OKLCH tokens, APCA contrast checker, and CycloneDX 1.6 SBOM.
+- [Edge API & MCP Playground](https://oktafianbp.github.io/api-docs/): Interactive Try-It console for all 13 Cloudflare Edge endpoints.
 
-## 2-Page ATS PDF Downloads (Google Drive)
-- Master Hybrid CV (EN): https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing
-- Master Hybrid CV (Bahasa Indonesia): https://drive.google.com/file/d/1zeiNcqvr-ylQ6Z3YrnSmplN-blAdQ-bl/view?usp=sharing
-- Track A (Electrical, Power & PLC): https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing
-- Track B (IIoT & Enterprise Software): https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing
-- 8-Page Engineering Monograph: https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing
+## Dedicated Engineering Case Studies (9 Systems)
+- [01 - 15 kW 3-Phase Motor Protection & Dual-Core SCADA](https://oktafianbp.github.io/projects/motor-scada/): PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present (10 ms HMI / 500 ms OT | 7.0 s Custom Debounce (Sim)).
+- [02 - 20 kV Distribution Operations & PDKB Live-Line Reliability](https://oktafianbp.github.io/projects/pln-20kv-pdkb/): PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024 (-53.4% SAIDI (Window A) | -68.4% SAIFI (Window A)).
+- [03 - Community-Service Solar LED Lighting Study (RTH Cingkrang)](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/): KKN UII Angkatan 70 (Co-Author, Community-Service Team) · Gunung Kidul · Jan - Feb 2025 (6 Solar LED Points | 11 to 12 h/night (~1 Week)).
+- [04 - Enterprise Cost Governance & Pricing Automation Platform](https://oktafianbp.github.io/projects/enterprise-cost-governance/): PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present (394 PHPUnit Tests | -85% ETag Payload).
+- [05 - Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite](https://oktafianbp.github.io/projects/s7-1200-plc-suite/): Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025 (10 IEC 61131-3 Modules | 0 Overlaps (10k Python Sim)).
+- [06 - Off-Grid Solar 4G LTE Paddy Field Telemetry & Soil Sensing (UII Thesis)](https://oktafianbp.github.io/projects/solar-paddy-telemetry/): Universitas Islam Indonesia · 2-Person B.Eng. Final Thesis · 2024 - 2025 (93.34% FC-28 Acc (n = 50) | 12 V 7 Ah SLA + PWM + XL4015).
+- [07 - Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node](https://oktafianbp.github.io/projects/forest-fire-ews/): Universitas Islam Indonesia · 2-Person Team Project · Dec 2024 (Multi-Sensor Fusion Hardware | 97.8% TPR / -89% FP (Simulation)).
+- [08 - ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry](https://oktafianbp.github.io/projects/hydroponic-telemetry/): Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025 (HC-SR04 >= 20.0 cm Interlock | Prepared-SQL PHP/MySQL AppSec).
+- [09 - Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor](https://oktafianbp.github.io/projects/smart-parking-telemetry/): Universitas Islam Indonesia · Embedded Systems · 2024 - 2025 (9,600 bps Dual-MCU UART | 100.00% IR Sep (Simulation)).
 
-Manifest Digest (SHA-256): f31d1499325d
+## Consolidated Master CV Utama Utuh (2-Page ATS PDF) & 8-Page Monograph
+- [Master Engineering CV (EN, 2-Page ATS PDF)](https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf): Consolidated English ATS resume.
+- [Master CV Bahasa Indonesia (ID, 2-Page ATS PDF)](https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf): Consolidated Indonesian ATS resume.
+- [8-Page Technical Engineering Monograph (PDF)](https://oktafianbp.github.io/assets/docs/Monograph_Oktafian_Bayu_Prakosa_8p.pdf): Extended technical dossier with Retrospective ADRs.
+
+## Verified External Anchors & Contact
+- [JUPAMU Publication DOI 10.66031/jupamu.v1i3.297](https://doi.org/10.66031/jupamu.v1i3.297): Co-authored community-service study on six solar-powered LED lighting points at RTH Cingkrang (~11 to 12 hours per night over ~1 week test).
+- [UII DSpace Thesis Archive](https://dspace.uii.ac.id/handle/123456789/58423): Solar 4G LTE paddy field telemetry (FC-28 93.34% moisture accuracy, n = 50, Table 5.1; 12 V 7 Ah SLA + PWM SCC + XL4015).
+- [ETS TOEFL ITP 590 Certificate (PDF)](https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf): Silver Cert. No. 1507638 (07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
+- [GitHub](https://github.com/oktafianbp): Canonical repositories | [GitLab](https://gitlab.com/oktafianbp) | [LinkedIn](https://www.linkedin.com/in/oktafianbp) | Email: ooktafian77@gmail.com.
+
+Manifest Digest (SHA-256): 9d34871b328d | Pages: 48 HTML (+2 WASM) | Version: 21.0.0
 
 ---
 
-## Flagship Case Studies (Detailed)
+## All 9 Dedicated Engineering Case Studies
 
 ### 01 - 15 kW 3-Phase Motor Protection & Dual-Core SCADA (PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present)
-- URL: https://oktafianbp.github.io/projects/motor-scada/ | Repo: https://github.com/oktafianbp/industrial-3phase-motor-protection-scada
-- Summary: Eliminated nuisance trips across 180 A Direct-On-Line (DOL) compressor startups on a 15 kW 3-phase motor protection panel. Deterministic 500 ms Schneider PM2230 RS-485 protection runs isolated on ESP32 Core 1 while Core 0 serves sub-10 ms WebSocket SCADA telemetry through 5 kV EL817 opto-isolation.
-- Metrics: < 10 ms SCADA | 180 A DOL Debounce | 300/5 A CT + NVS Latch
-- Stack: ESP32 FreeRTOS, Modbus RTU, IEC 60947-4-1, Fuji SC-N2
-- Decision (ADR): Pinned Schneider PM2230 RS-485 polling (Float32 ABCD decode), MAX31865 PT100 filtering, 7.0 s inrush debouncing, and NVS persistent fault latching strictly to FreeRTOS Core 1, passing frames via mutex-guarded queues to Core 0 WebSocket HMI tasks.
+- URL (EN): https://oktafianbp.github.io/projects/motor-scada/ | URL (ID): https://oktafianbp.github.io/id/projects/motor-scada/ | Repo: https://github.com/oktafianbp/industrial-3phase-motor-protection-scada
+- Summary: Designed and bench-validated a dual-core ESP32 protection and Web SCADA controller for a 15 kW 3-phase compressor panel. Deterministic 500 ms Schneider PM2230 RS-485 polling (9600 8N1 default + auto-probe 8E1), custom 7.0 s DOL inrush debounce (bench/simulation verified), and NVS fault latching run on Core 1 while Core 0 serves a 10 ms WebSocket HMI through 5 kV EL817 opto-isolation.
+- Metrics: 10 ms HMI / 500 ms OT | 7.0 s Custom Debounce (Sim) | 300/5 A CT + NVS Latch
+- Stack: ESP32 FreeRTOS, Modbus RTU RS-485, IEC 60947-4-1 AC-3, Fuji SC-N2
+- Decision (ADR): Retrospective ADR: Pinned Schneider PM2230 RS-485 polling (9600 8N1 default with auto-probe 8E1, Float32 ABCD/CDAB decode), MAX31865 PT100 filtering, custom 7.0 s fixed-time debounce, and NVS persistent fault latching strictly to FreeRTOS Core 1, passing frames via mutex-guarded buffers to Core 0 WebSocket HMI tasks.
 
 ### 02 - 20 kV Distribution Operations & PDKB Live-Line Reliability (PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024)
-- URL: https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
-- Summary: Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages. Audited 347 signed PDKB live-line jobs across a regional 20 kV distribution network, preserving 18,143.2 kWh with > 55% SAIDI and 68% SAIFI reduction.
-- Metrics: 18,143.2 kWh Saved | 0 HSE/K3 Incidents · Zero Outages | > 55% SAIDI / 68% SAIFI Cut
+- URL (EN): https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | URL (ID): https://oktafianbp.github.io/id/projects/pln-20kv-pdkb/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
+- Summary: Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages and zero HSE/K3 incidents. Evaluated 2024 regional PDKB live-line reliability data using one standardized Window A (Jan + Mar-Jun, 5 complete baseline months), showing -53.4% aggregate SAIDI and -68.4% aggregate SAIFI reductions.
+- Metrics: -53.4% SAIDI (Window A) | -68.4% SAIFI (Window A) | 0 HSE/K3 Incidents · Zero Outages
 - Stack: IEEE 1366, 20 kV Switchgear, PUIL 2020, pandapower
-- Decision (ADR): Verified customer-weighted SAIDI/SAIFI reductions across all 347 signed PDKB jobs using three-phase active energy accounting (E_safe = sqrt(3) x 20 kV x I x cos(phi) x t) and modeled feeder continuity in pandapower.
+- Decision (ADR): Retrospective ADR: Applied Window A (Jan + Mar-Jun, 5 complete baseline months) uniformly across both IEEE 1366 indices: aggregate SAIDI dropped from 98.75 to 45.97 min/customer (-53.4%) and aggregate SAIFI dropped from 7.15 to 2.26 (-68.4%). Removed the mismatched feeder-current energy formula and modeled voltage profiles in pandapower (simulation).
 
-### 03 - 600 Wp Off-Grid LiFePO4 Solar PV Street Lighting (RTH Cingkrang) (KKN UII Angkatan 70 (Project Coordinator, 5-Member Team) · Gunung Kidul · Jan - Feb 2025)
-- URL: https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
-- Summary: Led a 5-member engineering team from geospatial site mapping and BOM procurement to commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights at RTH Cingkrang, Gunung Kidul. Cut capital cost per pole by 87.6% compared to overhead grid extension and published results in JUPAMU Vol. 1 No. 3 (May 2026).
-- Metrics: 6 x 100 Wp Solar Poles | 87.6% Unit CAPEX Cut | JUPAMU DOI 10.66031
-- Stack: 600 Wp Solar PV, LiFePO4 BESS, LDR Dusk-to-Dawn, pvlib LCOE
-- Decision (ADR): Led a 5-member multidisciplinary KKN UII team to design, discharge-test, and commission six standalone 100 Wp + 128-LED + LiFePO4 solar poles with automatic LDR dusk-to-dawn switching instead of extending grid wiring.
+### 03 - Community-Service Solar LED Lighting Study (RTH Cingkrang) (KKN UII Angkatan 70 (Co-Author, Community-Service Team) · Gunung Kidul · Jan - Feb 2025)
+- URL (EN): https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/ | URL (ID): https://oktafianbp.github.io/id/projects/kkn-rth-cingkrang-solar/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering
+- Summary: Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran roughly 11 to 12 hours per night, and less on overcast days (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).
+- Metrics: 6 Solar LED Points | 11 to 12 h/night (~1 Week) | JUPAMU DOI 10.66031
+- Stack: Off-Grid Solar LED, Community Deployment, Site Mapping, JUPAMU Publication
+- Decision (ADR): Retrospective ADR: Deployed six standalone solar-powered LED lighting fixtures with dusk-to-dawn photo-control across RTH Cingkrang and reported field observations strictly within what the ~1-week test directly observed (roughly 11 to 12 h per night, shorter on overcast days).
 
 ### 04 - Enterprise Cost Governance & Pricing Automation Platform (PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present)
-- URL: https://oktafianbp.github.io/projects/enterprise-cost-governance/ | Repo: https://github.com/oktafianbp/enterprise-manufacturing-cost-governance
+- URL (EN): https://oktafianbp.github.io/projects/enterprise-cost-governance/ | URL (ID): https://oktafianbp.github.io/id/projects/enterprise-cost-governance/ | Repo: https://github.com/oktafianbp/enterprise-manufacturing-cost-governance
 - Summary: Eliminated spreadsheet rounding drift and parallel cross-division edit conflicts on a Laravel 11 & MySQL 8.0 manufacturing cost governance platform, cutting read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verifying 394 PHPUnit tests (> 6,255 assertions). Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain (public docs use anonymized sample parameters for NDA compliance).
 - Metrics: 394 PHPUnit Tests | -85% ETag Payload | SHA-256 + SoD RBAC
 - Stack: Laravel 11 / PHP 8.3, MySQL 8.0, OWASP Top 10:2025, SHA-256 Chain
-- Decision (ADR): Implemented integer minor-unit arithmetic to eliminate rounding drift, InnoDB row locking (lockForUpdate()) returning HTTP 409/422 on concurrent or frozen states, multi-tier Role-Based Access Control (RBAC) enforcing Segregation of Duties, and an append-only SHA-256 audit hash chain.
+- Decision (ADR): Retrospective ADR: Implemented integer minor-unit arithmetic to eliminate rounding drift, InnoDB row locking (lockForUpdate()) returning HTTP 409/422 on concurrent or frozen states, multi-tier Role-Based Access Control (RBAC) enforcing Segregation of Duties, and an append-only SHA-256 audit hash chain (with Rev B roadmap for HMAC/WORM/external anchoring).
 
-### 05 - Siemens S7-1200 PLC & Solar 4G LTE Edge IIoT (UII Automation & Embedded Systems Labs · 2024 - 2025)
-- URL: https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/ | Repo: https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite
-- Summary: Verified 10 deterministic IEC 61131-3 PLC modules (Siemens S7-1200 & Beckhoff TwinCAT 3) with zero safety violations across 10,000 invariant fuzzer scans. Paired with field-deployed solar 4G LTE soil telemetry (93.34% accuracy, n = 50) and 3 sensor ESP32 fire escalation hardware.
-- Metrics: 10 IEC 61131-3 Modules | 93.34% Soil Edge ML | 0 Fuzzer Violations
-- Stack: Siemens S7-1200 / TwinCAT 3, LAD / FBD / SCL, SIM7000E 4G LTE, emlearn TinyML
-- Decision (ADR): Coded rung-0 NC E-Stop interlocks in Siemens S7-1200 LAD/SCL + TwinCAT 3 ST tested across 10,000 invariant fuzzer cycles, alongside compiled Gaussian Naive Bayes weights (56 B SRAM) and 3 sensor ROC fusion.
+### 05 - Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite (Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025)
+- URL (EN): https://oktafianbp.github.io/projects/s7-1200-plc-suite/ | URL (ID): https://oktafianbp.github.io/id/projects/s7-1200-plc-suite/ | Repo: https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite
+- Summary: Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214 DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion, < 63 °C heater hysteresis, < 50 L refill alarm, and a 10,000-scan Python invariant fuzzer (simulation, not PLCSIM).
+- Metrics: 10 IEC 61131-3 Modules | 0 Overlaps (10k Python Sim) | Hardwired NC E-Stop (%I0.1)
+- Stack: Siemens S7-1200, TIA Portal LAD/FBD/SCL, Beckhoff TwinCAT 3, IEC 61131-3
+- Decision (ADR): Retrospective ADR: Implemented a latched `Filling_Active` state bit triggered by bottle photoelectric detection (%I0.2) to stop conveyor %Q0.0 cleanly before energizing %Q0.1 and starting the 5 s TON timer, preventing the classic cyclic deadlock caused by gating the timer directly on `NOT Q0.0`.
+
+### 06 - Off-Grid Solar 4G LTE Paddy Field Telemetry & Soil Sensing (UII Thesis) (Universitas Islam Indonesia · 2-Person B.Eng. Final Thesis · 2024 - 2025)
+- URL (EN): https://oktafianbp.github.io/projects/solar-paddy-telemetry/ | URL (ID): https://oktafianbp.github.io/id/projects/solar-paddy-telemetry/ | Repo: https://github.com/oktafianbp/solar-iot-paddy-field-telemetry
+- Summary: Co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with Muhammad Nur Salam (archived in UII DSpace 123456789/58423). Powered by a solar panel (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop under load), PWM solar charge controller, 12 V 7 Ah SLA battery, and XL4015 buck converter, running Arduino UNO + SIM7000E 4G LTE/NB-IoT, TCS3200 RGB soil color classification, and FC-28 moisture sensing (93.34% moisture accuracy, n = 50, mean error 6.66%, Thesis Table 5.1 pp. 75-77).
+- Metrics: 93.34% FC-28 Acc (n = 50) | 12 V 7 Ah SLA + PWM + XL4015 | UII DSpace 123456789/58423
+- Stack: Arduino UNO, SIM7000E 4G LTE, FC-28 & TCS3200, 12 V 7 Ah SLA + XL4015
+- Decision (ADR): Retrospective ADR: Executed three documented hardware pivots during field integration (Table 5.5 pp. 80-81): replaced NodeMCU ESP32 with Arduino UNO for stable 5 V sensor interfacing, upgraded LM2596 to XL4015 for higher buck current margin under SIM7000E bursts, and reduced mast height from 3.0 m to 2.2 m for wind stability.
+
+### 07 - Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node (Universitas Islam Indonesia · 2-Person Team Project · Dec 2024)
+- URL (EN): https://oktafianbp.github.io/projects/forest-fire-ews/ | URL (ID): https://oktafianbp.github.io/id/projects/forest-fire-ews/ | Repo: https://github.com/oktafianbp/esp32-forest-fire-early-warning
+- Summary: Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into a 3-stage LED/buzzer escalation state machine with SSD1306 OLED live readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.
+- Metrics: Multi-Sensor Fusion Hardware | 97.8% TPR / -89% FP (Simulation) | 3-Stage OLED + Siren Escalation
+- Stack: ESP32 C++, IR Flame + MQ-135 + DHT11, SSD1306 OLED, SciPy ROC (Sim)
+- Decision (ADR): Retrospective ADR: Implemented a 2-of-3 / 3-of-3 multi-sensor escalation ladder on ESP32 with local SSD1306 OLED telemetry and staged LED/buzzer outputs, paired with a reproducible SciPy Monte Carlo ROC simulation (Lab 05) to evaluate threshold margins.
+
+### 08 - ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry (Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025)
+- URL (EN): https://oktafianbp.github.io/projects/hydroponic-telemetry/ | URL (ID): https://oktafianbp.github.io/id/projects/hydroponic-telemetry/ | Repo: https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry
+- Summary: Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir level interlock (>= 20.0 cm low-water alert) streaming into an authenticated, prepared-statement (SQLi-safe) PHP/MySQL web dashboard with live demo videos.
+- Metrics: HC-SR04 >= 20.0 cm Interlock | Prepared-SQL PHP/MySQL AppSec | 2 Live Hardware Demo Videos
+- Stack: ESP32, DHT22 + HC-SR04, PHP / MySQL, Prepared SQL
+- Decision (ADR): Retrospective ADR: Paired ESP32 HTTP telemetry ingestion with parameterized PHP/MySQL prepared statements, deterministic reservoir distance hysteresis (>= 20.0 cm alert), and automated Lab 08 ultrasonic noise/interlock verification.
+
+### 09 - Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor (Universitas Islam Indonesia · Embedded Systems · 2024 - 2025)
+- URL (EN): https://oktafianbp.github.io/projects/smart-parking-telemetry/ | URL (ID): https://oktafianbp.github.io/id/projects/smart-parking-telemetry/ | Repo: https://github.com/oktafianbp/iot-smart-parking-safety-telemetry
+- Summary: Bench-tested an Arduino Uno + ESP8266 9,600 bps UART bridge multiplexing 4 sensor channels (TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration, and DHT22 thermal alert >= 32.0 °C) to Blynk mobile telemetry. Companion 10,000-trial Monte Carlo simulation (Lab 09) verifies 100.00% simulated IR bay separation and audits UART offset boundary collisions.
+- Metrics: 9,600 bps Dual-MCU UART | 100.00% IR Sep (Simulation) | 4 Sensor Modalities + Blynk
+- Stack: Arduino Uno, ESP8266 UART, TCRT5000 / LDR / SW-420, DHT22 + Blynk
+- Decision (ADR): Retrospective ADR: Partitioned sensor acquisition (Arduino Uno) from Wi-Fi/Blynk networking (ESP8266) across a 9,600 bps UART link (25.0 ms 4-channel burst time) and added a formal boundary audit in Lab 09 catching the 24-code overlap when raw LDR ADC exceeds 999.
 
 ---
 
@@ -79,47 +120,47 @@ Manifest Digest (SHA-256): f31d1499325d
   - Summary: Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.
 - **Dual-Core ESP32 Partitioning and 5 kV EMC Isolation for Sub-10 ms Web SCADA**: https://oktafianbp.github.io/notes/esp32-dualcore-emc-isolation/ (EMBEDDED RTOS · EMC HARDENING)
   - Summary: How isolating Wi-Fi/WebSocket networking on Core 0 from deterministic RS-485 Modbus RTU and trip logic on Core 1 eliminates jitter and prevents brownout resets next to 380 VAC contactors.
-- **Quantifying 20 kV Live-Line PDKB Reliability Gains with IEEE 1366 SAIDI and SAIFI**: https://oktafianbp.github.io/notes/pln-20kv-pdkb-ieee1366-saidi/ (20 KV UTILITY POWER · IEEE 1366)
-  - Summary: Lessons from evaluating 347 energized 20 kV live-line maintenance jobs at PT PLN (Persero) across a regional 20 kV distribution network with 18,143.2 kWh saved and 0 HSE/K3 incidents.
-- **Enforcing role-based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks**: https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/ (ENTERPRISE GOVERNANCE · DEVSECOPS)
+- **Quantifying 20 kV Live-Line PDKB Reliability Gains with IEEE 1366 SAIDI and SAIFI (Window A)**: https://oktafianbp.github.io/notes/pln-20kv-pdkb-ieee1366-saidi/ (20 KV UTILITY POWER · IEEE 1366)
+  - Summary: Lessons from evaluating 20 kV live-line maintenance (PDKB) at PT PLN (Persero) using Window A (Jan + Mar-Jun, 5 complete baseline months): -53.4% aggregate SAIDI, -68.4% aggregate SAIFI, and 0 HSE/K3 incidents.
+- **Enforcing Role-Based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks**: https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/ (ENTERPRISE GOVERNANCE · DEVSECOPS)
   - Summary: Architectural patterns from a multi-division manufacturing cost estimation and pricing automation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.
 
 ---
 
 ## 9 Verified Computational Colab Pro Labs (Zero-Login Reports)
-- **Lab 01: PT PLN 20 kV PDKB Reliability (Part A) & KKN RTH Cingkrang Solar LCOE (Part B)**: https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/
-  - KPIs: Live-Line Jobs: 347 PDKB Ops, Energy Saved: 18,143.2 kWh PT PLN PDKB, Outage Safety: 0 Incidents HSE/K3 Standby, SAIDI / SAIFI Cut: > 55% / 68% IEEE 1366
-  - Provenance: verified 2026-12-06, seed=2024, samples=25000, sha256=29ebc97f7b39986d
-- **Lab 02: 15 kW Motor DOL Inrush Envelope & CT 300/5 A vs 50/5 A Coordination**: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/ | Live WASM: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/wasm/
-  - KPIs: Nominal Current: 25.64 A 15 kW, 380 VAC, IEC Trip Threshold: >= 29.49 A 1.15x In, DOL Inrush Peak: 180.0 A 0-4.5 s, Trip Latch Speed: < 10 ms FreeRTOS Core 1
+- **Lab 01: PT PLN 20 kV PDKB Reliability (Window A) & Solar LED Dispatch Simulation**: https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/
+  - KPIs: Window A SAIDI Cut: 53.4% 5 Complete Months, Window A SAIFI Cut: 68.4% IEEE 1366 Uniform, Field HSE/K3 Record: 0 Incidents 20 kV Standby, Solar LED Field Note: 11-12 h/night 6 Points (~1 Week)
+  - Provenance: verified 2026-12-22, seed=2024, samples=5, sha256=29ebc97f7b39986d
+- **Lab 02: 15 kW Motor DOL Inrush Simulation & CT 300/5 A vs 50/5 A Coordination**: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/ | Live WASM: https://oktafianbp.github.io/labs/02-iec60947-motor-inrush-ct/wasm/
+  - KPIs: As-Built Baseline: 25.64 A IE3 Ref: 29.14 A, Custom Overcurrent: >= 29.49 A 7.0 s Fixed (Non-IEC), DOL Inrush (Sim): 180.0 A Simulated 0-4.5 s, Core 0 HMI / Core 1: 10 ms / 500 ms Web Tick / OT Poll
   - Provenance: verified 2026-12-06, seed=60947, samples=10000, sha256=270d1ba6c257c556
 - **Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)**: https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/
-  - KPIs: 10-Fold Accuracy: 93.34% Gaussian NB, C99 Footprint: 56 B / 4.8 KB NB / RF emlearn, MCU Inference: 0.14 ms ESP32 @ 240MHz, Solar Telemetry: 4G LTE + LiFePO4 Field Tested
+  - KPIs: FC-28 Moisture Acc: 93.34% n = 50 (Table 5.1), C99 Footprint: 56 B / 4.8 KB NB / RF (Sim), MCU Inference (Sim): 0.14 ms Simulated Benchmark, Solar Power Rail: 12 V 7 Ah SLA PWM SCC + XL4015
   - Provenance: verified 2026-12-06, seed=2025, samples=5000, sha256=ab0fdbe95f828289
 - **Lab 04: 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics**: https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/
   - KPIs: Monte Carlo Trials: 100,000 CIF / FOB FX, Automated Verification: 394 Tests 6,255 Assertions, Concurrency Guard: HTTP 409 (63/64) lockForUpdate(), Payload Optimization: -85% HTTP ETag 304
   - Provenance: verified 2026-12-06, seed=37001, samples=100000, sha256=b3a41a149300ae9b
 - **Lab 05: Multi-Sensor Fire Fusion ROC Optimizer (50k Drift/Noise Simulation)**: https://oktafianbp.github.io/labs/05-fire-multisensor-roc-calibration/
-  - KPIs: Monte Carlo Frames: 50,000 Temp + MQ135 + IR, Fusion Sensitivity: 97.8% True Positive Rate, False Alarm Cut: -89% vs Single MQ135, Exported Artifact: C99 Header ESP32 Thresholds
+  - KPIs: Synthetic Frames: 50,000 Simulation (Monte Carlo), Fusion Sensitivity: 97.8% Simulation (Synthetic ROC), False Alarm Cut: -89% Simulation vs Single MQ135, Exported Artifact: C99 Header ESP32 Thresholds
   - Provenance: verified 2026-12-06, seed=135, samples=20000, sha256=cd4d0092bbeae088
-- **Lab 06: Siemens S7-1200 IEC 61131-3 Scan Cycle & 10,000-Step Safety Fuzzer**: https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/ | Live WASM: https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/wasm/
-  - KPIs: OB1 Scan Cycle: 10 ms Deterministic, Invariant Fuzzer: 10,000 Scans 0 Safety Violations, Library Scope: 10 Modules S7-1200 + TwinCAT 3, Interlock Guard: E-Stop / Pasteur IEC 61131-3
+- **Lab 06: Siemens S7-1200 IEC 61131-3 Scan Cycle & 10,000-Scan Python Fuzzer (Simulation)**: https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/ | Live WASM: https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/wasm/
+  - KPIs: OB1 Scan Step: 10 ms Python Simulation, Python Fuzzer (Sim): 10,000 Scans 0 Violations (Not PLCSIM), Library Scope: 10 Modules S7-1200 + TwinCAT 3, Interlock Guard: E-Stop / Pasteur IEC 61131-3
   - Provenance: verified 2026-12-06, seed=61131, samples=5000, sha256=20f9b0e322d894af
 - **Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) & Web Security Lab**: https://oktafianbp.github.io/labs/07-design-system-oklch-apca/
-  - KPIs: DTCG Contrast Audit: 11/12 PASS WCAG 2.2 + APCA, Light / Dark Mode: 17.35:1 Primary Ink, Lockout Defense: HTTP 429 5 tries / 15m, Web Lighthouse: 100 / 100 Accessible & Fast
+  - KPIs: DTCG Contrast Audit: 11/12 PASS WCAG 2.2 + APCA, Light / Dark Mode: 17.35:1 Primary Ink, Lockout Defense: HTTP 429 5 tries / 15m, Lighthouse Audit: 100 / 100 A11y / BP / SEO
   - Provenance: verified 2026-12-15, seed=202510, samples=44, sha256=06dc6070142acbdf
 - **Lab 08: ESP32 Hydroponic Ultrasonic Interlock & DHT22 Telemetry**: https://oktafianbp.github.io/labs/08-hydroponic-reservoir-telemetry/
-  - KPIs: Interlock Threshold: 20.0 cm HC-SR04 Ullage, Scan Period: 2.0 s ESP32 Poll, Temp-Drift Max: 0.47 cm Error, SQLi/XSS Blocked: 100% Prepared SQL
+  - KPIs: Interlock Threshold: 20.0 cm HC-SR04 Ullage, Scan Period: 2.0 s ESP32 Poll, Temp-Drift Max: 0.475 cm Error (Sim), SQLi/XSS Blocked: 100% Prepared SQL
   - Provenance: verified 2026-12-06, seed=42, samples=43200, sha256=484a1e98a740a185
-- **Lab 09: Dual-MCU Smart Parking UART Multiplex & Safety Baselines**: https://oktafianbp.github.io/labs/09-smart-parking-safety-telemetry/
-  - KPIs: IR Bay Separation: 100.00% 10k Trials, UART Burst Latency: 25.0 ms UART @ 9,600 bps, Auto-Light Duty: 14 h LDR >= 600, Thermal Alert: 32.0 °C DHT22 Alert
+- **Lab 09: Dual-MCU Smart Parking UART Multiplex & Safety Baselines (Simulation)**: https://oktafianbp.github.io/labs/09-smart-parking-safety-telemetry/
+  - KPIs: IR Bay Separation: 100.00% Simulation (10k Trials), UART Burst Latency: 25.0 ms UART @ 9,600 bps, Auto-Light Duty: 14 h LDR >= 600, Thermal Alert: 32.0 °C DHT22 Alert
   - Provenance: verified 2026-12-06, seed=77, samples=10000, sha256=414fed20cba3c283
 
 ---
 
 ## Complete Verified Skill Matrix (Purdue L0 to L4, Zero Fake % Bars)
-- **L0 / Field Power & Protection** | Core: IEC 60947-4-1 Motor Panels, 20 kV Distribution & PDKB, 300/5 A CT & Schneider PM2230, 3-Wire PT100 & MAX31865, EL817 5 kV Opto-Isolation, Off-Grid LiFePO4 Solar PV | Applied: PUIL 2020 (SNI 0225:2020), HSE/K3 Live-Line Safety Audit, Fuji SC-N2 AC-3 Contactors, PWM SCC & XL4015 Buck DC-DC, AutoCAD Electrical | Exposure: ETAP Load-Flow / Protection, LTspice & Proteus, Blender 3D IP Enclosures
+- **L0 / Field Power & Protection** | Core: IEC 60947-4-1 AC-3 Motor Panels, 20 kV Distribution & PDKB, 300/5 A CT & Schneider PM2230, 3-Wire PT100 & MAX31865, EL817 5 kV Opto-Isolation, Off-Grid Solar & 12 V 7 Ah SLA | Applied: PUIL 2020 (SNI 0225:2020), HSE/K3 Live-Line Safety Audit, Fuji SC-N2 AC-3 Contactors, PWM SCC & XL4015 Buck DC-DC, AutoCAD Electrical | Exposure: ETAP Load-Flow / Protection, LTspice & Proteus, Blender 3D IP Enclosures
 - **L1 / PLC & Embedded Control** | Core: Siemens SIMATIC S7-1200, TIA Portal (LAD / FBD / SCL), IEC 61131-3 Safety Interlocks, ESP32 Dual-Core FreeRTOS, Arduino C/C++ Firmware | Applied: Beckhoff TwinCAT 3 (ST), S7-PLCSIM Validation, NVS Flash Fault Latching, HC-SR04 / TCRT5000 / DHT22, MQ-135 / IR Flame / SSD1306 | Exposure: TwinSAFE & Scope View, ESP8266 Dual-MCU UART, PID Thermal & Level Loops
-- **L2 / Fieldbus, SCADA & IIoT** | Core: Modbus RTU (EIA/TIA-485-A), WebSocket HMI (< 10 ms), ANSI/ISA-101 / IEC 63303 HMI, ANSI/ISA-18.2 Alarm Tiers, SIM7000E 4G LTE / NB-IoT | Applied: MQTT & Sparkplug B Tags, MikroTik VLAN / Routing (UKK), Wireshark Packet Diagnostics, Blynk Cloud & SMS Push, 9,600 bps UART Multiplexing | Exposure: IEC 62443-3-2 Segmentation, NIST SP 800-82 Rev. 3, OPC UA Concepts
-- **L3 / Enterprise Fullstack & AppSec** | Core: Laravel 11 / PHP 8.3, MySQL 8.0 (InnoDB / SQL), REST API (OpenAPI 3.1), HTML5 / Modern CSS / Vanilla JS, PHPUnit & Pytest (394+ Tests) | Applied: OWASP Top 10:2025 / ASVS 5.0, SHA-256 Append-Only Audit, RBAC & SoD Write-Locks, ETag Caching & SSE, W3C DTCG OKLCH & WCAG 2.2 AA | Exposure: RBAC Governance Controls, RFC 7807 Problem JSON, OpenAPI 3.1 & Edge API Contracts
+- **L2 / Fieldbus, SCADA & IIoT** | Core: Modbus RTU (EIA/TIA-485-A), WebSocket HMI (10 ms Core 0), ANSI/ISA-101 / IEC 63303 HMI, ANSI/ISA-18.2 Alarm Tiers, SIM7000E 4G LTE / NB-IoT | Applied: MQTT & Sparkplug B Tags, MikroTik VLAN / Routing (UKK), Wireshark Packet Diagnostics, Blynk Cloud & SMS Push, 9,600 bps UART Multiplexing | Exposure: IEC 62443-3-2 Segmentation, NIST SP 800-82 Rev. 3, OPC UA Concepts
+- **L3 / Enterprise Fullstack & AppSec** | Core: Laravel 11 / PHP 8.3, MySQL 8.0 (InnoDB / SQL), REST API (OpenAPI 3.1), HTML5 / Modern CSS / Vanilla JS, PHPUnit & Pytest (394+ Tests) | Applied: OWASP Top 10:2025 / ASVS 5.0, SHA-256 Append-Only Audit, RBAC & SoD Write-Locks, ETag Caching & SSE, W3C DTCG OKLCH & WCAG 2.2 AA | Exposure: RBAC Governance Controls, RFC 9457 Problem JSON, OpenAPI 3.1 & Edge API Contracts
 - **L4 / Edge Cloud, Data & AI Automation** | Core: Python (NumPy / SciPy / Matplotlib), GitHub Actions CI/CD (SHA-Pinned), GitLab CI/CD & Dual-Forge, Google Colab Pro Notebooks, Gaussian Naive Bayes / TinyML | Applied: pandapower & pvlib, emlearn C99 Quantization, Monte Carlo VaR (100k Trials), Cloudflare Pages Functions, Playwright + axe-core QA, Docker & Linux CLI, marimo Pyodide WASM | Exposure: MATLAB / Simulink, CycloneDX 1.6 SBOM & Gitleaks, Docs-as-Code (Jinja2 / PDF/A)

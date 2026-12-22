@@ -47,24 +47,24 @@
   }
 
   if (slug === "01-pln-20kv-pdkb-solar-lcoe") {
-    var b1 = makeBox("Interactive 20 kV PDKB Energy & 600 Wp Solar CAPEX Optimizer [SIMULATED]");
+    var b1 = makeBox("Interactive Window A SAIDI & Exploratory Solar LED Night Estimator [SIMULATION]");
     b1.innerHTML +=
       '<div class="kv-grid">' +
-      '<div class="kv-box"><label class="kv-key" for="l1-jobs">PDKB Jobs/Year: <span id="l1-jobs-v">347</span></label><input id="l1-jobs" type="range" min="50" max="600" value="347" style="width:100%;"></div>' +
-      '<div class="kv-box"><label class="kv-key" for="l1-poles">Solar Streetlight Poles: <span id="l1-poles-v">6</span></label><input id="l1-poles" type="range" min="2" max="50" value="6" style="width:100%;"></div>' +
-      '<div class="kv-box"><div class="kv-key">Projected kWh Saved</div><div class="kv-val mono" id="l1-out-kwh">18,143.2 kWh</div></div>' +
-      '<div class="kv-box"><div class="kv-key">Solar CAPEX Cut vs Grid</div><div class="kv-val mono" id="l1-out-capex">87.6% (Rp 10.70M saved)</div></div>' +
+      '<div class="kv-box"><label class="kv-key" for="l1-jobs">PDKB Adoption Share (%): <span id="l1-jobs-v">100</span>%</label><input id="l1-jobs" type="range" min="20" max="100" step="10" value="100" style="width:100%;"></div>' +
+      '<div class="kv-box"><label class="kv-key" for="l1-poles">Solar LED Points (15 W x 11.5 h sim): <span id="l1-poles-v">6</span></label><input id="l1-poles" type="range" min="2" max="50" value="6" style="width:100%;"></div>' +
+      '<div class="kv-box"><div class="kv-key">Window A SAIDI Reduction</div><div class="kv-val mono" id="l1-out-kwh">-53.4% (98.75 -> 45.97 min)</div></div>' +
+      '<div class="kv-box"><div class="kv-key">Sim Night Energy (85% eff)</div><div class="kv-val mono" id="l1-out-capex">1,217.6 Wh/night (Sim)</div></div>' +
       '</div>';
     mount.appendChild(b1);
     var upd1 = function () {
-      var jobs = Number(byId("l1-jobs").value);
+      var share = Number(byId("l1-jobs").value);
       var poles = Number(byId("l1-poles").value);
-      byId("l1-jobs-v").textContent = jobs;
+      byId("l1-jobs-v").textContent = share;
       byId("l1-poles-v").textContent = poles;
-      var kwh = jobs * (18143.197 / 347);
-      var savedM = (poles * (2036000 - 253000)) / 1e6;
-      byId("l1-out-kwh").textContent = kwh.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " kWh";
-      byId("l1-out-capex").textContent = "87.6% (Rp " + savedM.toFixed(2) + "M saved)";
+      var cutPct = (53.45 * share / 100.0).toFixed(1);
+      var nightWh = (poles * 15.0 * 11.5 / 0.85).toFixed(1);
+      byId("l1-out-kwh").textContent = "-" + cutPct + "% SAIDI (Window A Sim)";
+      byId("l1-out-capex").textContent = Number(nightWh).toLocaleString("en-US") + " Wh/night (Sim)";
     };
     byId("l1-jobs").addEventListener("input", upd1);
     byId("l1-poles").addEventListener("input", upd1);

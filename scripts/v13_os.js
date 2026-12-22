@@ -19,14 +19,14 @@
   var BRIEF_SCRIPTS = {
     "power-en": [
       "00-12s: Oktafian Bayu Prakosa, S.T. is an IABEE Washington Accord Electrical Engineer focused on power protection and PLC/SCADA.",
-      "12-26s: At PT PLN (Persero), he assisted energized 20 kV PDKB fieldwork with zero HSE/K3 incidents across 347 jobs saving 18,143.2 kWh.",
-      "26-42s: At PT INKA (Persero), he commissioned a 15 kW compressor SCADA panel (300/5 A CTs, 29.49 A trip, 7.0 s DOL debounce, < 10 ms FreeRTOS HMI).",
+      "12-26s: At PT PLN (Persero), he assisted energized 20 kV PDKB fieldwork with zero HSE/K3 incidents (Window A: -53.4% SAIDI, -68.4% SAIFI).",
+      "26-42s: At PT INKA (Persero), he wired and bench-tested a 15 kW motor SCADA panel (300/5 A CTs, custom 7.0 s debounce, 500 ms Core 1 guard, 10 ms Core 0 HMI).",
       "42-60s: Paired with Siemens S7-1200 NC E-Stop interlocks and ETS TOEFL 590 (Listening C1), open /scada/ or /plc-studio/ to inspect live.",
     ],
     "power-id": [
       "00-12d: Oktafian Bayu Prakosa, S.T., lulusan Teknik Elektro UII terakreditasi IABEE Washington Accord, spesialis proteksi daya dan PLC/SCADA.",
-      "12-26d: Di PT PLN (Persero), mendampingi inspeksi jaringan 20 kV bertegangan tanpa insiden HSE/K3 (347 proyek PDKB, 18.143,2 kWh terselamatkan).",
-      "26-42d: Di PT INKA (Persero), membangun panel SCADA motor 15 kW dengan CT 300/5 A, trip >= 29,49 A, debounce DOL 7,0 detik, dan FreeRTOS < 10 ms.",
+      "12-26d: Di PT PLN (Persero), mendampingi inspeksi jaringan 20 kV bertegangan tanpa insiden HSE/K3 (Jendela A: SAIDI -53,4%, SAIFI -68,4%).",
+      "26-42d: Di PT INKA (Persero), merakit dan menguji bangku panel SCADA motor 15 kW (CT 300/5 A, tunda 7,0 dtk, Core 1 500 ms, HMI Core 0 10 ms).",
       "42-60d: Terverifikasi interlock PLC S7-1200 E-Stop NC dan TOEFL ITP 590 (Listening C1). Uji langsung melalui aplikasi /scada/ dan /plc-studio/.",
     ],
     "systems-en": [
@@ -160,14 +160,14 @@
     pln: [
       {
         q: "How do you prove PDKB live-line fieldwork prevented real losses without inflating incomplete baseline rows?",
-        a: "Out of the PT PLN (Persero) management-approved dataset covering 347 PDKB jobs across a regional 20 kV distribution network, incomplete historical feeder outage rows were explicitly quarantined from baseline math. Confirmed results remain 18,143.2 kWh saved, > 55% SAIDI reduction, 68% SAIFI reduction, and 0 HSE/K3 incidents during PEPARNAS XVII standby.",
-        trap: "Follow-up Check: Compare IEEE 1366 E_safe = sqrt(3)*V*I*cos(phi)*t directly in the /twin/ Scene A calculator.",
+        a: "From the PT PLN (Persero) internship reliability dataset, February lacked a no-PDKB SAIDI baseline so we explicitly locked uniform Window A (Jan + Mar-Jun, 5 complete months): aggregate SAIDI fell 53.4% and SAIFI fell 68.4% with 0 HSE/K3 incidents during PEPARNAS XVII standby. Cumulative kWh and unit count remain qualitative until reconciled against the signed report.",
+        trap: "Follow-up Check: Inspect the Window A IEEE 1366 breakdown directly in /twin/ Scene A and Lab 01.",
         href: "twin/",
       },
       {
-        q: "Why choose LiFePO4 600 Wp off-grid lighting in Gunung Kidul instead of extending 220 VAC overhead lines?",
-        a: "Grid extension to scattered RTH poles cost Rp 2,036,000/unit vs Rp 253,000/unit off-grid LiFePO4 (87.6% CAPEX cut, JUPAMU DOI 10.66031/jupamu.v1i3.297), delivering 20-36 hr reserve over 11-12 hr/night LDR control.",
-        trap: "Follow-up Check: Inspect the JUPAMU time-of-day dispatch curve in Lab 01.",
+        q: "What did the RTH Cingkrang community-service solar lighting study measure?",
+        a: "As co-author (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297), we evaluated six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul over roughly one week of testing: lamps operated ~11 to 12 h per night and shorter on overcast days. Earlier overstated cost/capacity claims were retired after primary-source audit.",
+        trap: "Follow-up Check: Inspect the nighttime LED simulation and primary paper notes in Lab 01.",
         href: "labs/01-pln-20kv-pdkb-solar-lcoe/",
       },
     ],
@@ -290,12 +290,12 @@
           tone: "#5EEAD4",
           lineColor: "#5EEAD4",
           kpis: [
-            { l: "SAIDI (Jun)", v: "5.36 min/cust" },
-            { l: "SAIFI Reduction", v: "68% cut" },
-            { l: "6-Mo Saved", v: "18,143.2 kWh" },
+            { l: "Window A SAIDI", v: "-53.4% (5 mo)" },
+            { l: "Window A SAIFI", v: "-68.4% (5 mo)" },
+            { l: "HSE / K3", v: "0 Incidents" },
           ],
           nodes: ["20 kV Feeder", "PDKB Shunt", "Load Energized"],
-          flow: "Bypass bridge active: live PMT/LBS maintenance preserving 18,143.2 kWh with 0 unplanned outages.",
+          flow: "Bypass bridge active: live PMT/LBS maintenance maintaining 20 kV continuity with 0 unplanned outages (Window A: -53.4% SAIDI).",
         },
         {
           id: "outage",
@@ -304,9 +304,9 @@
           tone: "#F59E0B",
           lineColor: "#F59E0B",
           kpis: [
-            { l: "SAIDI Baseline", v: "14.00 min/cust" },
-            { l: "SAIFI Baseline", v: "1.38 freq" },
-            { l: "Outage Loss", v: "18.14 MWh lost" },
+            { l: "Window A SAIDI", v: "98.75 min/cust" },
+            { l: "Window A SAIFI", v: "7.15 freq" },
+            { l: "Status", v: "Planned Outage" },
           ],
           nodes: ["20 kV Breaker", "Switch OPEN", "Feeder OFF"],
           flow: "Conventional maintenance forces upstream breaker trip, interrupting critical feeder continuity.",

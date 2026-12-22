@@ -1,7 +1,7 @@
 {
   "slug": "07-design-system-oklch-apca",
   "title": "Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) & Web Security Lab",
-  "track": "Track B: Frontend Engineering & DevSecOps",
+  "track": "Frontend Engineering & DevSecOps",
   "colab_url": "https://colab.research.google.com/github/oktafianbp/oktafianbp.github.io/blob/main/notebooks/07_oklch_apca_tokens_and_security_lab.ipynb",
   "github_url": "https://github.com/oktafianbp/oktafianbp.github.io",
   "diagram": "assets/diagrams/colab_07_oklch_apca_matrix.svg",
@@ -22,9 +22,9 @@
       "unit": "5 tries / 15m"
     },
     {
-      "label": "Web Lighthouse",
+      "label": "Lighthouse Audit",
       "value": "100 / 100",
-      "unit": "Accessible & Fast"
+      "unit": "A11y / BP / SEO"
     }
   ],
   "chart": {

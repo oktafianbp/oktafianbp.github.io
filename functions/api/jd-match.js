@@ -5,7 +5,7 @@
  * Synchronized 1:1 with oktafianbp.github.io #role-matcher and automation/career_os_cli.py.
  */
 const PRESETS = {
-  power: "Electrical Power Distribution Engineer - 20 kV switchgear, PDKB live-line maintenance, IEEE 1366 SAIDI SAIFI reliability, PUIL 2020, IEC 60947 motor protection, ETAP, Solar PV LiFePO4, TOEFL >= 550.",
+  power: "Electrical Power Distribution Engineer - 20 kV switchgear, PDKB live-line maintenance, IEEE 1366 SAIDI SAIFI reliability, PUIL 2020, IEC 60947 motor protection, ETAP, Solar PV off-grid lighting, TOEFL >= 550.",
   automation: "Industrial Automation & PLC/SCADA Engineer - Siemens S7-1200 TIA Portal (LAD FBD SCL), Beckhoff TwinCAT 3, Modbus RTU RS-485, ANSI/ISA-101 HMI, IEC 61131-3 interlocks, E-Stop NC safety.",
   datacenter: "Data Center Critical Infrastructure & Controls Engineer - 20 kV / 380 VAC electrical distribution, BMS/SCADA Modbus RS-485, PT100 thermal telemetry, 300/5 A CT coordination, shift-ready, C1 English listening.",
   software: "Industrial IoT & Full-Stack Systems Engineer - ESP32 Dual-Core FreeRTOS, MQTT Sparkplug B, Laravel 11 PHP 8.3, MySQL 8.0, Python SciPy, Docker, GitLab CI/CD, OWASP Top 10:2025, Cloudflare Edge.",
@@ -15,7 +15,7 @@ const PRESETS = {
 const RULES = [
   { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu"], tag: "20 kV Distribution & PDKB Live-Line", track: "power", proofId: "pln" },
   { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability (SAIDI/SAIFI) & ESG", track: "power", proofId: "pln" },
-  { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "600 Wp Solar PV & LiFePO4 (87.6% CAPEX)", track: "power", proofId: "pln" },
+  { kw: ["solar", "pv", "plts", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "Community-Service Solar LED Lighting Study (JUPAMU DOI)", track: "power", proofId: "pln" },
   { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3", "thermal"], tag: "15 kW IEC 60947 Motor Protection & CT Sizing", track: "power", proofId: "motor" },
   { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC", track: "power", proofId: "plc" },
   { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA / HMI", track: "power", proofId: "motor" },
@@ -26,7 +26,7 @@ const RULES = [
   { kw: ["sbom", "cyclonedx", "ci/cd", "devsecops", "github actions", "gitlab", "docker", "osv", "gitleaks"], tag: "CycloneDX 1.6 SBOM & DevSecOps CI/CD", track: "systems", proofId: "labs" },
   { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Automated Tests)", track: "systems", proofId: "cost" },
   { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "emc", "opto", "mqtt", "sparkplug", "4g", "lte"], tag: "ESP32 Dual-Core FreeRTOS & 5 kV Isolation", track: "systems", proofId: "iiot" },
-  { kw: ["tinyml", "naive bayes", "emlearn", "machine learning", "sensor fusion", "roc", "sensor"], tag: "Edge TinyML & Sensor Fusion (93.34% NB)", track: "systems", proofId: "iiot" },
+  { kw: ["tinyml", "naive bayes", "emlearn", "machine learning", "sensor fusion", "roc", "sensor"], tag: "Edge ML & Sensor Telemetry (93.34% FC-28, n = 50)", track: "systems", proofId: "iiot" },
   { kw: ["python", "scipy", "pandapower", "wasm", "colab", "simulation", "cloudflare"], tag: "Python SciPy / Colab (9 Labs) & Cloudflare Edge", track: "systems", proofId: "labs" },
   { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord & TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
 ];
@@ -42,7 +42,7 @@ const PROOFS = {
   },
   pln: {
     id: "pln",
-    title: "PT PLN 20 kV Live-Line (PDKB) IEEE 1366 Study & 600 Wp Solar PV",
+    title: "PT PLN 20 kV Live-Line (PDKB) IEEE 1366 Study & JUPAMU Solar LED Study",
     org: "PT PLN (Persero) & JUPAMU DOI",
     case_study: "https://oktafianbp.github.io/projects/pln-20kv-pdkb/",
     colab: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb",
@@ -51,7 +51,7 @@ const PROOFS = {
     id: "plc",
     title: "Siemens SIMATIC S7-1200 (TIA Portal) & Beckhoff TwinCAT 3 Suite",
     org: "10 IEC 61131-3 LAD/FBD/SCL Modules",
-    case_study: "https://oktafianbp.github.io/projects/s7-1200-plc-edge-iiot/",
+    case_study: "https://oktafianbp.github.io/projects/s7-1200-plc-suite/",
     wasm_lab: "https://oktafianbp.github.io/labs/06-plc-s7-1200-scan-interlock/wasm/",
     colab: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb",
   },
@@ -64,9 +64,9 @@ const PROOFS = {
   },
   iiot: {
     id: "iiot",
-    title: "Solar 4G LTE Paddy Telemetry & Edge ML + Forest Fire / Hydroponic Nodes",
-    org: "UII Thesis (93.34% Naive Bayes, n=50)",
-    case_study: "https://oktafianbp.github.io/labs/03-edge-tinyml-emlearn-quantization/",
+    title: "Solar 4G LTE Paddy Telemetry & Forest Fire / Hydroponic Nodes",
+    org: "UII Thesis (93.34% FC-28 Moisture, n=50)",
+    case_study: "https://oktafianbp.github.io/projects/solar-paddy-telemetry/",
     colab: "https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb",
   },
   labs: {
@@ -80,27 +80,27 @@ const PROOFS = {
 
 const TRACKS = {
   power: {
-    code: "TRACK_A",
-    badge: "TRACK A · POWER, PROTECTION & PLC/SCADA",
-    cv_pdf: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
-    portfolio: "https://oktafianbp.github.io/?track=power",
+    code: "MASTER_OT_IT",
+    badge: "MASTER CV (OT-IT) · POWER, PROTECTION & PLC/SCADA",
+    cv_pdf: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+    portfolio: "https://oktafianbp.github.io/",
   },
   systems: {
-    code: "TRACK_B",
-    badge: "TRACK B · IIOT, EMBEDDED & ENTERPRISE SOFTWARE",
-    cv_pdf: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
-    portfolio: "https://oktafianbp.github.io/?track=systems",
+    code: "MASTER_OT_IT",
+    badge: "MASTER CV (OT-IT) · IIOT, EMBEDDED & ENTERPRISE SOFTWARE",
+    cv_pdf: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+    portfolio: "https://oktafianbp.github.io/",
   },
   risk: {
-    code: "MASTER",
-    badge: "MASTER HYBRID · OT CYBER, RISK & GOVERNANCE",
-    cv_pdf: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
+    code: "MASTER_OT_IT",
+    badge: "MASTER CV (OT-IT) · OT CYBER, RISK & GOVERNANCE",
+    cv_pdf: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
     portfolio: "https://oktafianbp.github.io/",
   },
   hybrid: {
-    code: "MASTER",
-    badge: "MASTER HYBRID · OT-IT SYSTEMS ENGINEER",
-    cv_pdf: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
+    code: "MASTER_OT_IT",
+    badge: "MASTER CV (OT-IT) · ELECTRICAL, AUTOMATION & INDUSTRIAL SOFTWARE",
+    cv_pdf: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
     portfolio: "https://oktafianbp.github.io/",
   },
 };
@@ -144,7 +144,7 @@ function evaluate(rawText, origin) {
 
   const meta = TRACKS[win];
   return {
-    version: "20.0.0",
+    version: "21.0.0",
     candidate: "Oktafian Bayu Prakosa, S.T.",
     deterministic: true,
     fit_verdict: matched.length >= 4 ? "STRONG_FIT" : (matched.length >= 1 ? "DIRECT_FIT" : "BASELINE"),

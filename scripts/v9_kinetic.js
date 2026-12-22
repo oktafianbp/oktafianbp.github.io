@@ -277,8 +277,8 @@
       id: "Alur sistem Dual-Core ESP32: proteksi Core 1 terisolasi dari Web SCADA Core 0 melalui optocoupler 5 kV."
     },
     photo: {
-      en: "Field hardware photos: 5 kV EL817 optocoupler relay stage, 600 Wp solar pole, and enterprise governance boundary.",
-      id: "Foto perangkat keras lapangan: relay optocoupler 5 kV EL817, tiang PJU surya 600 Wp, dan batas tata kelola enterprise."
+      en: "Field hardware photos: 5 kV EL817 optocoupler relay stage, RTH Cingkrang solar lighting, and enterprise governance boundary.",
+      id: "Foto perangkat keras lapangan: relay optocoupler 5 kV EL817, PJU surya RTH Cingkrang, dan batas tata kelola enterprise."
     },
     "3d": {
       en: "Interactive 3D Blender CAD active: drag to orbit the 15 kW motor panel and inspect components.",
@@ -417,8 +417,8 @@
   var dfInspector = byId("drawflow-inspector");
   var dfEditor = null;
   var DF_META = {
-    1: { code: "L0 · FIELD PROCESS", title: "20 kV Grid, CTs, PT100 & Sensors", proto: "Analog 4-20 mA / PT100 3-Wire / 300:5 A CT", std: "IEC 60947-4-1, IEC 60751, PUIL 2020", proof: "347 PT PLN PDKB jobs (18,143.2 kWh saved) + 600 Wp LiFePO4 Solar PV", href: "projects/pln-20kv-pdkb/", colab: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" },
-    2: { code: "L1 · BASIC CONTROL", title: "Siemens S7-1200 & ESP32 Core 1", proto: "IEC 61131-3 LAD/FBD/SCL · 500 ms FreeRTOS Loop", std: "IEC 61131-3, Hardwired NC E-Stop", proof: "10 PLC modules + 7.0 s DOL debounce + Fuji SC-N2 contactor latch", href: "projects/s7-1200-plc-edge-iiot/", colab: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb", wasm: "labs/06-plc-s7-1200-scan-interlock/wasm/" },
+    1: { code: "L0 · FIELD PROCESS", title: "20 kV Grid, CTs, PT100 & Sensors", proto: "Analog 4-20 mA / PT100 3-Wire / 300:5 A CT", std: "IEC 60947-4-1, IEC 60751, PUIL 2020", proof: "PT PLN 20 kV PDKB (Window A: -53.4% SAIDI, 0 K3) + 6-point RTH Cingkrang Solar LED study", href: "projects/pln-20kv-pdkb/", colab: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb" },
+    2: { code: "L1 · BASIC CONTROL", title: "Siemens S7-1200 & ESP32 Core 1", proto: "IEC 61131-3 LAD/FBD/SCL · 500 ms FreeRTOS Loop", std: "IEC 61131-3, Hardwired NC E-Stop", proof: "10 PLC modules + 7.0 s DOL debounce + Fuji SC-N2 contactor latch", href: "projects/s7-1200-plc-suite/", colab: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb", wasm: "labs/06-plc-s7-1200-scan-interlock/wasm/" },
     3: { code: "L2 · AREA SUPERVISORY", title: "Modbus RS-485, Web SCADA & MQTT", proto: "EIA/TIA-485-A (FC 0x03) · WebSocket · Sparkplug B", std: "ANSI/ISA-101 (IEC 63303), ISA-18.2", proof: "< 10 ms Core 0 Web SCADA HMI + SIM7000E 4G LTE / NB-IoT uplink", href: "projects/motor-scada/", colab: "https://colab.research.google.com/github/oktafianbp/industrial-3phase-motor-protection-scada/blob/main/notebooks/02_iec60947_motor_inrush_and_ct_coordination.ipynb", wasm: "labs/02-iec60947-motor-inrush-ct/wasm/" },
     4: { code: "L3 · ENTERPRISE / MES", title: "Multi-Division Cost API & SHA-256 Chain", proto: "REST OpenAPI 3.1 · SSE · ETag · InnoDB", std: "OWASP Top 10:2025, ASVS 5.0, RBAC governance", proof: "394 tests (> 6,255 assertions), -85% ETag cut (Reference Architecture)", href: "projects/enterprise-cost-governance/", colab: "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb" },
     5: { code: "L4 · CLOUD & AI ANALYTICS", title: "9 Colab Pro Labs + Cloudflare Edge", proto: "Python NumPy/SciPy/pandapower · Pyodide WASM · Workers", std: "ISO 24495-1, JSON Resume v1.0, CycloneDX 1.6", proof: "9 zero-login reports + 2 live WASM labs + /api/edge-telemetry", href: "labs/", colab: "https://drive.google.com/drive/folders/13OV6KaH694IMKn8PABqcTNGs_1F2qb9l" },
@@ -812,11 +812,17 @@
   var contactPdfBtn = byId("contact-open-pdf");
   var lastContactFocus = null;
 
+  function getLocalCvPdf() {
+    var rootDir = (document.body && document.body.dataset && document.body.dataset.root) || "";
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+    return rootDir + (isId ? "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf" : "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf");
+  }
+
   var TRACK_INFO = {
-    hybrid: { label: "Electrical, Power & Automation Engineer (Hybrid)", pdf: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" },
-    power: { label: "Electrical, Power Protection & PLC/SCADA (Track A)", pdf: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing" },
-    systems: { label: "IIoT, Embedded & Enterprise Software (Track B)", pdf: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing" },
-    risk: { label: "Technology Risk, OT Governance & Advisory", pdf: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" },
+    hybrid: { label: "Electrical, Automation & Industrial Software Engineer (OT-IT)", pdf: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf" },
+    power: { label: "Power Distribution, Protection & PLC/SCADA Engineering", pdf: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf" },
+    systems: { label: "IIoT, Embedded Firmware & Enterprise Software Engineering", pdf: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf" },
+    risk: { label: "Technology Risk, OT Governance & Advisory", pdf: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf" },
   };
 
   function buildOutreachCopy() {
@@ -846,7 +852,7 @@
         "mailto:ooktafian77@gmail.com?subject=" + encodeURIComponent(c.subject) +
         "&body=" + encodeURIComponent(c.body);
     }
-    if (contactPdfBtn) contactPdfBtn.href = c.info.pdf;
+    if (contactPdfBtn) contactPdfBtn.href = getLocalCvPdf();
   }
 
   function openContactModal(track) {
@@ -997,11 +1003,11 @@
 
   var ROLE_VALUE_PROPS = {
     power: {
-      headline: "Field-tested on live 20 kV utility feeders at PT PLN and 15 kW IEC 60947 motor protection panels at PT INKA (Persero).",
+      headline: "Field-tested on live 20 kV utility feeders at PT PLN and 15 kW motor protection panels at PT INKA (Persero).",
       bullets: [
-        { lead: "PT PLN (Persero):", body: "Zero-incident 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII standby; quantified 347 PDKB live-line jobs preserving 18,143.2 kWh with > 55% SAIDI & 68% SAIFI reduction." },
-        { lead: "PT INKA (Persero):", body: "Designed & bench-validated 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs, 7.0 s DOL debounce, Fuji SC-N2 40 A AC-3 / Ith 60 A, +35% margin)." },
-        { lead: "Peer-Reviewed Solar PV Lead:", body: "Directed 5-member team deploying six 100 Wp (600 Wp) off-grid LiFePO4 street lights cutting unit CAPEX by 87.6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297)." }
+        { lead: "PT PLN (Persero):", body: "Zero-incident 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII standby; Window A (Jan + Mar-Jun) aggregate SAIDI fell 53.4% and SAIFI fell 68.4%." },
+        { lead: "PT INKA (Persero):", body: "Wired & bench-tested 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs, custom 7.0 s DOL debounce, Fuji SC-N2 40 A AC-3 / Ith 60 A)." },
+        { lead: "Community-Service Solar Study (JUPAMU):", body: "Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul (~11-12 h/night over ~1-week test, JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297)." }
       ]
     },
     automation: {
@@ -1033,7 +1039,7 @@
       bullets: [
         { lead: "Cryptographic & SoD Governance:", body: "Enforced role-based Segregation of Duties (RBAC) across multi-divisions, fixed-precision integer ledgers, HTTP 409/422 concurrency locks, and O(1) append-only SHA-256 tamper-evident hash chains." },
         { lead: "OT-IT Segmentation & AppSec:", body: "Separated L1 physical protection (NVS latch, NC E-Stop, 5 kV galvanic optocouplers) from L4 network/UI layers, aligned with Purdue ISA-95, IEC 62443, and OWASP Top 10:2025." },
-        { lead: "Supply-Chain & ESG Verification:", body: "Zero-bot 40-char SHA-pinned CI, CycloneDX 1.6 SBOM (32 components, 0 OSV CVEs), Gitleaks hygiene, plus IEEE 1366 utility reliability & 87.6% off-grid Solar PV ESG quantification." }
+        { lead: "Supply-Chain & Reliability Verification:", body: "Zero-bot 40-char SHA-pinned CI, CycloneDX 1.6 SBOM (32 components, 0 OSV CVEs), Gitleaks hygiene, plus IEEE 1366 utility reliability (Window A: -53.4% SAIDI, -68.4% SAIFI)." }
       ]
     }
   };
@@ -1041,11 +1047,11 @@
   var activeRolePropKey = "power";
   var ROLE_VALUE_PROPS_ID = {
     power: {
-      headline: "Teruji di penyulang 20 kV PT PLN dan panel proteksi motor IEC 60947 15 kW di PT INKA (Persero).",
+      headline: "Teruji di penyulang 20 kV PT PLN dan panel proteksi motor 15 kW di PT INKA (Persero).",
       bullets: [
-        { lead: "PT PLN (Persero):", body: "Mendampingi inspeksi switchgear 20 kV (PMT/LBS/DS/relai) selama siaga nasional PEPARNAS XVII tanpa insiden HSE/K3; menghitung 347 pekerjaan PDKB yang menjaga 18.143,2 kWh dengan penurunan SAIDI > 55% & SAIFI 68%." },
-        { lead: "PT INKA (Persero):", body: "Merancang dan memvalidasi panel proteksi kompresor 15 kW 380 VAC (Schneider PM2230 RS-485, CT 300/5 A Kelas 0,5, debounce DOL 7,0 dtk, kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, margin +35% AC-3))." },
-        { lead: "Ketua Tim Publikasi Solar PV:", body: "Memimpin tim 5 orang memasang 6 titik PJU Solar PV 600 Wp LiFePO4 yang memangkas CAPEX unit 87,6% (JUPAMU Vol. 1 No. 3, DOI 10.66031/jupamu.v1i3.297)." }
+        { lead: "PT PLN (Persero):", body: "Mendampingi inspeksi switchgear 20 kV (PMT/LBS/DS/relai) selama siaga nasional PEPARNAS XVII tanpa insiden HSE/K3; analisis Jendela A (Jan + Mar-Jun) menunjukkan SAIDI agregat turun 53,4% & SAIFI turun 68,4%." },
+        { lead: "PT INKA (Persero):", body: "Merakit dan menguji bangku panel proteksi kompresor 15 kW 380 VAC (Schneider PM2230 RS-485, CT 300/5 A Kelas 0,5, tunda DOL 7,0 dtk, kontaktor Fuji SC-N2 40 A AC-3 / Ith 60 A)." },
+        { lead: "Rekan Penulis Kajian PJU Surya (JUPAMU):", body: "Rekan penulis kajian pengabdian masyarakat tentang enam titik penerangan LED tenaga surya di RTH Cingkrang, Gunung Kidul (~11-12 jam/malam selama uji ~1 pekan, JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297)." }
       ]
     },
     automation: {
@@ -1077,7 +1083,7 @@
       bullets: [
         { lead: "Tata Kelola SoD & Kriptografi:", body: "Menerapkan Segregation of Duties RBAC governance lintas multi-divisi (peran berjenjang), buku besar bilangan bulat presisi, kunci konkurensi HTTP 409/422, serta rantai hash anti-manipulasi SHA-256 O(1)." },
         { lead: "Segmentasi OT-IT & AppSec:", body: "Memisahkan proteksi fisik L1 (latch NVS, E-Stop NC, isolasi 5 kV) dari lapisan jaringan dan antarmuka L4 mengacu pada Purdue ISA-95, IEC 62443, dan OWASP Top 10:2025." },
-        { lead: "Verifikasi Rantai Pasok & ESG:", body: "Workflow CI bebas bot dengan pinning SHA 40 karakter, SBOM CycloneDX 1.6 (32 komponen, 0 CVE OSV), pemindaian Gitleaks bersih, serta kuantifikasi ESG kelistrikan IEEE 1366 & 87,6% Solar PV." }
+        { lead: "Verifikasi Rantai Pasok & Keandalan:", body: "Workflow CI bebas bot dengan pinning SHA 40 karakter, SBOM CycloneDX 1.6 (32 komponen, 0 CVE OSV), pemindaian Gitleaks bersih, serta analisis keandalan kelistrikan IEEE 1366 (Jendela A: SAIDI -53,4%, SAIFI -68,4%)." }
       ]
     }
   };
@@ -1103,7 +1109,7 @@
   var jdPresetBtns = Array.prototype.slice.call(document.querySelectorAll("[data-jd-preset]"));
 
   var JD_PRESETS = {
-    power: "Electrical Power Distribution Engineer - 20 kV switchgear, PDKB live-line maintenance, IEEE 1366 SAIDI SAIFI reliability, PUIL 2020, IEC 60947 motor protection, ETAP, Solar PV LiFePO4, TOEFL >= 550.",
+    power: "Electrical Power Distribution Engineer - 20 kV switchgear, PDKB live-line maintenance, IEEE 1366 SAIDI SAIFI reliability, PUIL 2020, IEC 60947 motor protection, ETAP, Solar PV, TOEFL >= 550.",
     automation: "Industrial Automation & PLC/SCADA Engineer - Siemens S7-1200 TIA Portal (LAD FBD SCL), Beckhoff TwinCAT 3, Modbus RTU RS-485, ANSI/ISA-101 HMI, IEC 61131-3 interlocks, E-Stop NC safety.",
     datacenter: "Data Center Critical Infrastructure & Controls Engineer - 20 kV/400V electrical distribution, BMS/SCADA Modbus RS485, PT100 thermal telemetry, 300/5 A CT coordination, shift-ready, C1 English listening.",
     software: "Industrial IoT & Full-Stack Systems Engineer - ESP32 Dual-Core FreeRTOS, MQTT Sparkplug B, Laravel 11 PHP 8.3, MySQL 8.0, Python SciPy, Docker, GitLab CI/CD, OWASP Top 10:2025, Cloudflare Edge.",
@@ -1113,7 +1119,7 @@
   var JD_RULES = [
     { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu"], tag: "20 kV Distribution & PDKB Live-Line", track: "power", proofId: "pln" },
     { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability (SAIDI/SAIFI) & ESG", track: "power", proofId: "pln" },
-    { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "600 Wp Solar PV & LiFePO4 (87.6% CAPEX)", track: "power", proofId: "pln" },
+    { kw: ["solar", "pv", "plts", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "Off-Grid Solar LED & PV Telemetry Studies", track: "power", proofId: "pln" },
     { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3", "thermal"], tag: "15 kW IEC 60947 Motor Protection & CT Sizing", track: "power", proofId: "motor" },
     { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC", track: "power", proofId: "plc" },
     { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA / HMI", track: "power", proofId: "motor" },
@@ -1140,8 +1146,8 @@
       ],
     },
     pln: {
-      title: "PT PLN 20 kV Live-Line (PDKB) IEEE 1366 Study & 600 Wp Solar PV",
-      meta: "347 PDKB jobs · 18,143.2 kWh saved · > 55% SAIDI cut · 87.6% Solar CAPEX savings (JUPAMU DOI)",
+      title: "PT PLN 20 kV Live-Line (PDKB) IEEE 1366 Study & RTH Cingkrang Solar LED Study",
+      meta: "Window A (Jan + Mar-Jun): -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 · Co-author JUPAMU 1(3) DOI",
       links: [
         { text: "PLN 20 kV Study", href: "projects/pln-20kv-pdkb/" },
         { text: "KKN RTH Cingkrang", href: "projects/kkn-rth-cingkrang-solar/" },
@@ -1151,9 +1157,9 @@
     },
     plc: {
       title: "Siemens SIMATIC S7-1200 (TIA Portal) & Beckhoff TwinCAT 3 Suite",
-      meta: "10 LAD/FBD/SCL modules · 0 overlap interlocks · hardwired NC E-Stop (%I0.1)",
+      meta: "10 LAD/FBD/SCL modules · 0 overlap interlocks (Simulation) · hardwired NC E-Stop (%I0.1)",
       links: [
-        { text: "Case Study", href: "projects/s7-1200-plc-edge-iiot/" },
+        { text: "Case Study", href: "projects/s7-1200-plc-suite/" },
         { text: "Run Python WASM", href: "labs/06-plc-s7-1200-scan-interlock/wasm/" },
         { text: "Open Colab NB #06", href: "https://colab.research.google.com/github/oktafianbp/siemens-s7-1200-plc-automation-suite/blob/main/notebooks/06_iec61131_plc_scan_cycle_and_safety_interlocks.ipynb", ext: true },
       ],
@@ -1188,51 +1194,51 @@
 
   var JD_TRACK_META = {
     power: {
-      badge: "TRACK A · POWER, PROTECTION & PLC/SCADA",
-      cv: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
-      cvLabel: "Open Track A CV (2p PDF)",
-      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I built and bench-validated a 15 kW 3-phase motor protection and Dual-Core FreeRTOS Web SCADA panel at PT INKA (Persero), programmed Siemens S7-1200 and TwinCAT 3 PLC suites, and evaluated 347 PT PLN 20 kV live-line (PDKB) jobs preserving 18,143.2 kWh with zero HSE/K3 incidents. Live proofs and 9 Colab labs: https://oktafianbp.github.io/?track=power",
+      badge: "MASTER CV (OT-IT) · POWER, PROTECTION & PLC/SCADA",
+      cv: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      cvLabel: "Open Consolidated Master CV (2p PDF)",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I wired and bench-tested a 15 kW 3-phase motor protection and Dual-Core FreeRTOS Web SCADA panel at PT INKA (Persero), programmed Siemens S7-1200 and TwinCAT 3 PLC suites, and assisted 20 kV live-line (PDKB) reliability analysis at PT PLN (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents). Live proofs and 9 Colab labs: https://oktafianbp.github.io/",
     },
     systems: {
-      badge: "TRACK B · IIOT, EMBEDDED & ENTERPRISE SOFTWARE",
-      cv: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
-      cvLabel: "Open Track B CV (2p PDF)",
-      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I co-architected a multi-division Laravel 11 / MySQL 8.0 manufacturing cost governance platform backed by 394 automated tests, SHA-256 audit chains, and -85% ETag caching, alongside Dual-Core ESP32 FreeRTOS Web SCADA (< 10 ms) and 4G LTE Edge ML telemetry (93.34% accuracy). Portfolio and 9 Colab labs: https://oktafianbp.github.io/?track=systems",
+      badge: "MASTER CV (OT-IT) · IIOT, EMBEDDED & ENTERPRISE SOFTWARE",
+      cv: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      cvLabel: "Open Consolidated Master CV (2p PDF)",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). I co-architected a multi-division Laravel 11 / MySQL 8.0 manufacturing cost governance platform backed by 394 automated tests, SHA-256 audit chains, and -85% ETag caching, alongside Dual-Core ESP32 FreeRTOS Web SCADA (10 ms Core 0 HMI) and 4G LTE solar paddy telemetry (FC-28 93.34%, 12 V 7 Ah SLA). Portfolio and 9 Colab labs: https://oktafianbp.github.io/",
     },
     risk: {
-      badge: "MASTER HYBRID · OT CYBER, RISK & GOVERNANCE",
-      cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
-      cvLabel: "Open Master Hybrid CV (2p PDF)",
+      badge: "MASTER CV (OT-IT) · OT CYBER, RISK & GOVERNANCE",
+      cv: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      cvLabel: "Open Consolidated Master CV (2p PDF)",
       intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1), bridging industrial OT protection (PT PLN 20 kV PDKB, PT INKA 15 kW SCADA, Purdue L0-L4 segmentation) with audited enterprise software (role-based Segregation of Duties (RBAC), OWASP Top 10:2025, SHA-256 tamper-evident ledger, 394 automated tests, CycloneDX 1.6 SBOM). Live dossier: https://oktafianbp.github.io/",
     },
     hybrid: {
-      badge: "HYBRID · ELECTRICAL, POWER & AUTOMATION ENGINEER",
-      cv: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
-      cvLabel: "Open Master Hybrid CV (2p PDF)",
-      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). My work spans 20 kV utility reliability at PT PLN (18,143.2 kWh saved), 15 kW motor protection Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio and 9 Colab labs: https://oktafianbp.github.io/",
+      badge: "MASTER CV (OT-IT) · ELECTRICAL, AUTOMATION & INDUSTRIAL SOFTWARE",
+      cv: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      cvLabel: "Open Consolidated Master CV (2p PDF)",
+      intro: "I am Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590, Listening 63/68 C1). My work spans 20 kV utility reliability at PT PLN (Window A: -53.4% SAIDI, 0 HSE/K3), 15 kW motor protection Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC automation, and audited Laravel 11 enterprise software (394 tests). Interactive portfolio and 9 Colab labs: https://oktafianbp.github.io/",
     },
   };
 
   var JD_TRACK_META_ID = {
     power: {
-      badge: "JALUR A · DAYA LISTRIK, PROTEKSI & PLC/SCADA",
-      cvLabel: "Buka CV Jalur A (PDF 2 Hal)",
-      intro: "Saya Oktafian Bayu Prakosa, S.T. (Lulusan Teknik Elektro UII terakreditasi IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Saya membangun panel proteksi motor 3 fasa 15 kW + Web SCADA Dual-Core FreeRTOS di PT INKA (Persero), memprogram suite PLC Siemens S7-1200 & TwinCAT 3, dan mengevaluasi 347 pekerjaan PDKB 20 kV PT PLN yang menyelamatkan 18.143,2 kWh tanpa insiden HSE/K3. Portofolio live & 9 lab Colab: https://oktafianbp.github.io/?track=power",
+      badge: "MASTER CV UTUH (OT-IT) · DAYA LISTRIK, PROTEKSI & PLC/SCADA",
+      cvLabel: "Buka Master CV Utuh (PDF 2 Hal)",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (Lulusan Teknik Elektro UII terakreditasi IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Saya merakit dan menguji bangku panel proteksi motor 3 fasa 15 kW + Web SCADA Dual-Core FreeRTOS di PT INKA (Persero), memprogram suite PLC Siemens S7-1200 & TwinCAT 3, dan mendampingi kajian keandalan PDKB 20 kV PT PLN (Jendela A: SAIDI -53,4%, SAIFI -68,4%, 0 insiden HSE/K3). Portofolio live & 9 lab Colab: https://oktafianbp.github.io/id/",
     },
     systems: {
-      badge: "JALUR B · IIOT, EMBEDDED & PERANGKAT LUNAK ENTERPRISE",
-      cvLabel: "Buka CV Jalur B (PDF 2 Hal)",
-      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Saya merancang platform tata kelola biaya multi-divisi Laravel 11 / MySQL 8.0 dengan 394 tes otomatis, rantai audit SHA-256, dan hemat payload ETag 85%, serta Web SCADA Dual-Core ESP32 FreeRTOS (< 10 ms) dan telemetri Edge ML 4G LTE (akurasi 93,34%). Portofolio & 9 lab Colab: https://oktafianbp.github.io/?track=systems",
+      badge: "MASTER CV UTUH (OT-IT) · IIOT, EMBEDDED & PERANGKAT LUNAK ENTERPRISE",
+      cvLabel: "Buka Master CV Utuh (PDF 2 Hal)",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Saya merancang platform tata kelola biaya multi-divisi Laravel 11 / MySQL 8.0 dengan 394 tes otomatis, rantai audit SHA-256, dan hemat payload ETag 85%, serta Web SCADA Dual-Core ESP32 FreeRTOS (HMI Core 0 10 ms) dan telemetri sawah surya 4G LTE (FC-28 93,34%, SLA 12 V 7 Ah). Portofolio & 9 lab Colab: https://oktafianbp.github.io/id/",
     },
     risk: {
-      badge: "MASTER HYBRID · OT CYBER, RISIKO TEKNOLOGI & TATA KELOLA",
-      cvLabel: "Buka CV Master Hybrid (PDF 2 Hal)",
-      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1), menjembatani proteksi OT industri (PDKB 20 kV PT PLN, SCADA 15 kW PT INKA, segmentasi Purdue L0-L4) dengan perangkat lunak enterprise teraudit (SoD RBAC governance, OWASP Top 10:2025, rantai SHA-256, 394 tes otomatis, SBOM CycloneDX 1.6). Dossier live: https://oktafianbp.github.io/",
+      badge: "MASTER CV UTUH (OT-IT) · OT CYBER, RISIKO TEKNOLOGI & TATA KELOLA",
+      cvLabel: "Buka Master CV Utuh (PDF 2 Hal)",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1), menjembatani proteksi OT industri (PDKB 20 kV PT PLN, SCADA 15 kW PT INKA, segmentasi Purdue L0-L4) dengan perangkat lunak enterprise teraudit (SoD RBAC governance, OWASP Top 10:2025, rantai SHA-256, 394 tes otomatis, SBOM CycloneDX 1.6). Dossier live: https://oktafianbp.github.io/id/",
     },
     hybrid: {
-      badge: "MASTER HYBRID · ENGINEER SISTEM OT-IT",
-      cvLabel: "Buka CV Master Hybrid (PDF 2 Hal)",
-      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Pengalaman mencakup keandalan jaringan 20 kV PT PLN (18.143,2 kWh terselamatkan), proteksi motor 15 kW & Web SCADA PT INKA (Persero), otomasi PLC Siemens S7-1200, serta platform Laravel 11 teraudit (394 tes otomatis). Portofolio interaktif: https://oktafianbp.github.io/",
+      badge: "MASTER CV UTUH (OT-IT) · ENGINEER ELEKTRO, OTOMASI & SOFTWARE INDUSTRI",
+      cvLabel: "Buka Master CV Utuh (PDF 2 Hal)",
+      intro: "Saya Oktafian Bayu Prakosa, S.T. (IABEE Washington Accord, ETS TOEFL ITP 590 Listening C1). Pengalaman mencakup keandalan jaringan 20 kV PT PLN (Jendela A: SAIDI -53,4%, 0 insiden HSE/K3), proteksi motor 15 kW & Web SCADA PT INKA (Persero), otomasi PLC Siemens S7-1200, serta platform Laravel 11 teraudit (394 tes otomatis). Portofolio interaktif: https://oktafianbp.github.io/id/",
     },
   };
 
@@ -1260,28 +1266,28 @@
       projCats: ["power"],
       projTitles: ["15 kW 3-Phase Motor"],
       labSlugs: ["01-pln-20kv-pdkb-solar-lcoe", "02-iec60947-motor-inrush-ct"],
-      cvId: "cv-link-track-a"
+      cvId: "cv-link-master"
     },
     automation: {
-      workIds: ["work-motor-scada", "work-s7-1200-plc-edge-iiot"],
+      workIds: ["work-motor-scada", "work-s7-1200-plc-suite"],
       projCats: ["plc"],
       projTitles: ["Dual-Controller Smart Parking"],
       labSlugs: ["02-iec60947-motor-inrush-ct", "06-plc-s7-1200-scan-interlock"],
-      cvId: "cv-link-track-a"
+      cvId: "cv-link-master"
     },
     datacenter: {
       workIds: ["work-motor-scada", "work-pln-20kv-pdkb"],
       projCats: ["power", "plc"],
       projTitles: [],
       labSlugs: ["01-pln-20kv-pdkb-solar-lcoe", "02-iec60947-motor-inrush-ct", "06-plc-s7-1200-scan-interlock"],
-      cvId: "cv-link-track-a"
+      cvId: "cv-link-master"
     },
     software: {
-      workIds: ["work-enterprise-cost-governance", "work-motor-scada", "work-s7-1200-plc-edge-iiot"],
+      workIds: ["work-enterprise-cost-governance", "work-motor-scada", "work-s7-1200-plc-suite"],
       projCats: ["software"],
       projTitles: ["Solar 4G LTE", "Hydroponic"],
       labSlugs: ["03-edge-tinyml-emlearn-quantization", "04-cost-governance-var-sha256", "07-design-system-oklch-apca", "08-hydroponic-reservoir-telemetry"],
-      cvId: "cv-link-track-b"
+      cvId: "cv-link-master"
     },
     risk: {
       workIds: ["work-enterprise-cost-governance", "work-pln-20kv-pdkb", "work-motor-scada"],
@@ -1531,7 +1537,7 @@
       }
     }
     if (jdCvLink) {
-      jdCvLink.href = meta.cv;
+      jdCvLink.href = getLocalCvPdf();
       jdCvLink.textContent = isId ? metaId.cvLabel : meta.cvLabel;
     }
     if (jdIcsLink) {

@@ -180,7 +180,7 @@
       state.plot = new window.uPlot({
         width: w,
         height: 220,
-        title: "Real-Time 3-Phase Current vs IEC 60947 Trip (29.49 A)",
+        title: "Real-Time 3-Phase Current vs Custom 7.0 s Trip (29.49 A)",
         scales: { x: { time: false } },
         axes: [
           { stroke: "#A6B1BC", grid: { stroke: "#222B35" }, font: "12px monospace" },
@@ -243,7 +243,7 @@
         sysBadge.textContent = "BAD_COMM_FAILURE (NDEATH)";
       } else {
         sysBadge.className = "alarm-badge alarm-normal mono";
-        sysBadge.textContent = "SYS NORMAL · " + (energized ? state.iAvg.toFixed(2) : "0.00") + " A";
+        sysBadge.textContent = "SYS NORMAL · " + (energized ? state.iAvg.toFixed(2) : "0.00") + " A (As-Built)";
       }
     }
 

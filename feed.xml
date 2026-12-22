@@ -11,7 +11,7 @@
     <link href="https://github.com/oktafianbp/oktafianbp.github.io"/>
     <id>https://github.com/oktafianbp/oktafianbp.github.io#2026-12-17T09:35:46Z</id>
     <updated>2026-12-17T09:35:46Z</updated>
-    <summary>Interactive Electrical, Power &amp; Automation Engineering Portfolio (28 MPA Pages + 2 Live Pyodide WASM Apps, 9 Colab Labs, 7 Blender CAD GLBs) - Oktafian Bayu Prakosa, S.T.</summary>
+    <summary>Interactive Electrical, Automation &amp; Industrial Software Engineering Portfolio (46 Canonical MPA Pages across EN &amp; /id/ + 2 Live Pyodide WASM Apps, 9 Colab Labs, 7 Blender CAD GLBs) - Oktafian Bayu Prakosa, S.T.</summary>
   </entry>
   <entry>
     <title>oktafianbp (Profile Integrity &amp; Hygiene CI: success)</title>
@@ -46,7 +46,7 @@
     <link href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"/>
     <id>https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering#2026-12-17T05:55:26Z</id>
     <updated>2026-12-17T05:55:26Z</updated>
-    <summary>20 kV live-line (PDKB) IEEE 1366 SAIDI/SAIFI reliability study and JUPAMU 2026 peer-reviewed 600 Wp off-grid LiFePO4 solar PV street lighting engineering suite.</summary>
+    <summary>20 kV live-line (PDKB) IEEE 1366 SAIDI/SAIFI reliability study (Window A: -53.4% SAIDI, -68.4% SAIFI) and RTH Cingkrang solar-powered LED lighting study (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).</summary>
   </entry>
   <entry>
     <title>industrial-3phase-motor-protection-scada (Protection &amp; Modbus Verification CI: success)</title>

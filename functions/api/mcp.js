@@ -9,7 +9,7 @@ const CORS_HEADERS = {
 const PROTOCOL_VERSION = "2025-03-26";
 const SERVER_INFO = {
   name: "oktafianbp-dossier",
-  version: "20.0.0",
+  version: "21.0.0",
 };
 
 const TOOLS = [
@@ -45,7 +45,7 @@ const TOOLS = [
   },
   {
     name: "query_verified_evidence",
-    description: "Query the source-grounded bilingual engineering dossier (EN/ID) covering PT PLN 20 kV PDKB, JUPAMU 600 Wp Solar PV, 15 kW Motor SCADA, Siemens S7-1200, Laravel SHA-256 governance, UII TinyML thesis, MADR ADRs, and STAR stories.",
+    description: "Query the source-grounded bilingual engineering dossier (EN/ID) covering PT PLN 20 kV PDKB (Window A SAIDI/SAIFI), RTH Cingkrang solar LED study (JUPAMU DOI), 15 kW Motor SCADA, Siemens S7-1200, Laravel SHA-256 governance, UII paddy telemetry thesis, MADR ADRs, and STAR stories.",
     inputSchema: {
       type: "object",
       properties: {
@@ -58,14 +58,14 @@ const TOOLS = [
   },
   {
     name: "solve_iec60947_motor",
-    description: "Deterministic IEC 60947-4-1 3-phase induction motor protection and CT ratio calculator anchored to Oktafian's 15 kW compressor SCADA benchmark (25.64 A nominal, 29.49 A 1.15x trip, 7.0 s DOL debounce).",
+    description: "Deterministic 3-phase induction motor realistic IE3 sizing and CT ratio calculator (default 15 kW @ 380 V, PF 0.85, eta 0.92 -> P_in 16.30 kW, I_nom 29.14 A). Rejects unphysical efficiency >= 1.0.",
     inputSchema: {
       type: "object",
       properties: {
-        power_kw: { type: "number", description: "3-phase active electrical input or shaft power in kW (0.5 to 1000, default 15)." },
-        voltage_v: { type: "number", description: "Line-to-line RMS voltage in VAC (110 to 35000, default 380)." },
-        pf: { type: "number", description: "Power factor cos(phi) between 0.2 and 1.0 (default 0.889)." },
-        efficiency: { type: "number", description: "Motor efficiency eta (1.0 when power_kw is electrical input as in the 15 kW SCADA bench; or 0.75-0.97 for mechanical shaft kW)." },
+        power_kw: { type: "number", description: "3-phase mechanical shaft power in kW (0.5 to 1000, default 15)." },
+        voltage_v: { type: "number", description: "Line-to-line RMS voltage in VAC (100 to 35000, default 380)." },
+        pf: { type: "number", description: "Power factor cos(phi) between 0.1 and 1.0 (default 0.85)." },
+        efficiency: { type: "number", description: "Motor efficiency eta strictly between 0.1 and 1.0 (default 0.92; >= 1.0 rejected)." },
       },
       additionalProperties: false,
     },
@@ -103,15 +103,15 @@ const RESOURCES = [
 ];
 
 const JD_RULES = [
-  { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil"], tag: "20 kV Distribution & PDKB Live-Line (347 jobs, 18,143.2 kWh)", track: "power" },
-  { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability (> 55% SAIDI, 68% SAIFI cut)", track: "power" },
-  { kw: ["solar", "pv", "plts", "lifepo4", "renewable", "lcoe", "bess"], tag: "600 Wp Off-Grid Solar PV (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297)", track: "power" },
-  { kw: ["motor", "iec 60947", "inrush", "contactor", "ct", "300/5", "pt100", "protection", "pm2230"], tag: "15 kW IEC 60947 Motor Protection (25.64 A In, 29.49 A trip, 7.0 s debounce)", track: "power" },
-  { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC (0 overlap states)", track: "power" },
-  { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "isa-18.2", "bms", "controls", "telemetry"], tag: "Modbus RTU RS-485 & < 10 ms Dual-Core Web SCADA", track: "power" },
+  { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil"], tag: "20 kV Distribution & PDKB Live-Line Reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents)", track: "power" },
+  { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability Audit (Window A 5 complete months: -53.4% SAIDI, -68.4% SAIFI)", track: "power" },
+  { kw: ["solar", "pv", "plts", "renewable", "lcoe", "bess"], tag: "Community-Service Solar LED Lighting Study (6 points, 11-12 h/night, JUPAMU DOI 10.66031/jupamu.v1i3.297)", track: "power" },
+  { kw: ["motor", "iec 60947", "inrush", "contactor", "ct", "300/5", "pt100", "protection", "pm2230"], tag: "15 kW 3-Phase Motor Protection Bench (as-built 25.64 A / 29.49 A, 7.0 s custom debounce, Fuji SC-N2 40 A AC-3)", track: "power" },
+  { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC (0 overlap states in Python fuzzer simulation)", track: "power" },
+  { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "isa-18.2", "bms", "controls", "telemetry"], tag: "Modbus RTU RS-485 (500 ms Core 1) & 10 ms Core 0 Web SCADA HMI", track: "power" },
   { kw: ["purdue", "isa-95", "iec 62443", "iso 37001", "rbac", "sha-256", "sha256", "owasp", "audit", "governance", "risk"], tag: "OT-IT Governance, RBAC Segregation of Duties & Append-Only SHA-256 Chain", track: "systems" },
   { kw: ["laravel", "php", "mysql", "fullstack", "backend", "api", "rest", "etag", "software", "web", "mcp"], tag: "Laravel 11 / PHP 8.3 / MySQL 8.0 Enterprise Cost Governance (394 tests, -85% ETag)", track: "systems" },
-  { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "mqtt", "sparkplug", "tinyml", "naive bayes"], tag: "ESP32 FreeRTOS & On-Device TinyML (93.34% accuracy, n=50)", track: "systems" },
+  { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "mqtt", "sparkplug", "tinyml", "naive bayes"], tag: "ESP32 FreeRTOS & Solar Paddy Telemetry (93.34% FC-28 moisture accuracy, n=50, 12 V 7 Ah SLA)", track: "systems" },
   { kw: ["toefl", "english", "iabee", "washington accord", "relocation"], tag: "UII IABEE Washington Accord + ETS TOEFL ITP 590 (Listening 63/68 C1)", track: "master" },
 ];
 
@@ -120,11 +120,12 @@ const STOP_RE = /^(?:what|when|where|which|who|why|how|does|have|has|had|with|fr
 function computeMotorProtection(powerKw, voltageV, pf, eff) {
   const kw = Number.isFinite(powerKw) ? powerKw : 15;
   const v = Number.isFinite(voltageV) ? voltageV : 380;
-  const cosPhi = Number.isFinite(pf) ? pf : 0.889;
-  const eta = Number.isFinite(eff) ? eff : 1.0;
-  if (kw <= 0 || kw > 1000 || v < 100 || v > 35000 || cosPhi <= 0.1 || cosPhi > 1 || eta <= 0.1 || eta > 1) {
-    return { error: "Invalid electrical bounds: require 0 < power_kw <= 1000, 100 <= voltage_v <= 35000, 0.1 < pf <= 1, 0.1 < efficiency <= 1." };
+  const cosPhi = Number.isFinite(pf) ? pf : 0.85;
+  const eta = Number.isFinite(eff) ? eff : 0.92;
+  if (kw <= 0 || kw > 1000 || v < 100 || v > 35000 || cosPhi <= 0.1 || cosPhi > 1 || eta <= 0.1 || eta >= 1) {
+    return { error: "Invalid electrical bounds: require 0 < power_kw <= 1000, 100 <= voltage_v <= 35000, 0.1 < pf <= 1, and 0.1 < efficiency < 1.0." };
   }
+  const pInputKw = Number((kw / eta).toFixed(2));
   const iNom = (kw * 1000) / (Math.sqrt(3) * v * cosPhi * eta);
   const iNomRounded = Number(iNom.toFixed(2));
   const iTrip115 = Number((iNomRounded * 1.15).toFixed(2));
@@ -135,17 +136,18 @@ function computeMotorProtection(powerKw, voltageV, pf, eff) {
   const stdContactors = [12, 18, 25, 32, 40, 50, 65, 80, 95, 125, 150, 220, 300];
   const recContactor = stdContactors.find((c) => c >= iNom * 1.35) || Math.ceil(iNom * 1.35);
   return {
-    standard: "IEC 60947-4-1 / Class 10A Thermal Overload Benchmark",
-    inputs: { power_kw: Number(kw.toFixed(3)), voltage_v: Number(v.toFixed(1)), pf: Number(cosPhi.toFixed(3)), efficiency: Number(eta.toFixed(3)) },
+    standard: "Realistic IE3 Nameplate Sizing & IEC 60947-4-1 AC-3 Reference",
+    inputs: { shaft_power_kw: Number(kw.toFixed(3)), voltage_v: Number(v.toFixed(1)), pf: Number(cosPhi.toFixed(3)), efficiency: Number(eta.toFixed(3)) },
     results: {
+      p_input_kw: pInputKw,
       i_nominal_a: iNomRounded,
-      i_trip_115pct_a: iTrip115,
+      i_overcurrent_115pct_a: iTrip115,
       i_dol_inrush_6x_a: Number((iNom * 6.0).toFixed(1)),
       i_dol_inrush_7x_a: Number(iInrush7x.toFixed(1)),
-      recommended_ct_ratio: `${recCt}/5 A (Class 0.5 avoids core saturation during 7x DOL startup)`,
+      recommended_ct_ratio: `${recCt}/5 A (note: 300/5 A runs at ~10% primary rating at ~29 A, reducing low-end metering accuracy)`,
       recommended_ac3_contactor_a: recContactor,
-      dol_debounce_window_s: 7.0,
-      pt_inka_bench_reference: "15 kW @ 380 VAC, cos(phi)*eta = 0.889 -> 25.64 A nominal, >= 29.49 A trip, 300/5 A METSECT5MA030 CT (1.4x over 7x DOL), Fuji SC-N2 40 A AC-3 (Ith 60 A) contactor, 7.0 s debounce",
+      custom_debounce_window_s: 7.0,
+      as_built_prototype_note: "As-built firmware constants were 25.64 A nominal / 29.49 A overcurrent / 16.50 kW P_total with 7.0 s custom fixed-time debounce (non-IEC inverse curve); Rev B updates margins for realistic IE3 P_in ~ 16.30 kW / I_nom ~ 29.14 A.",
     },
     interactive_apps: {
       scada: "https://oktafianbp.github.io/scada/",
@@ -355,11 +357,14 @@ export async function onRequestPost(context) {
         };
       }
     } else if (name === "solve_iec60947_motor") {
+      const kwArg = args.power_kw !== undefined ? args.power_kw : args.kw;
+      const vArg = args.voltage_v !== undefined ? args.voltage_v : args.v;
+      const effArg = args.efficiency !== undefined ? args.efficiency : args.eff;
       const res = computeMotorProtection(
-        args.power_kw !== undefined ? Number(args.power_kw) : 15,
-        args.voltage_v !== undefined ? Number(args.voltage_v) : 380,
-        args.pf !== undefined ? Number(args.pf) : 0.889,
-        args.efficiency !== undefined ? Number(args.efficiency) : 1.0
+        kwArg !== undefined ? Number(kwArg) : 15,
+        vArg !== undefined ? Number(vArg) : 380,
+        args.pf !== undefined ? Number(args.pf) : 0.85,
+        effArg !== undefined ? Number(effArg) : 0.92
       );
       if (res.error) return rpcErr(id, -32602, res.error);
       outObj = res;

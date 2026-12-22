@@ -184,7 +184,7 @@
         document.documentElement.lang === "id"
           ? "Ajukan pertanyaan (EN atau ID) mengenai proyek PT PLN 20 kV PDKB, SCADA Motor 15 kW PT INKA, PLC Siemens S7-1200, API Laravel 11 / SHA-256, Skripsi Solar 4G LTE UII, TOEFL 590, atau kesiapan penempatan."
           : "Ask any question in English or Bahasa Indonesia about Oktafian's PT PLN 20 kV PDKB work, PT INKA 15 kW Motor SCADA, Siemens S7-1200 PLC, Laravel 11 / SHA-256 governance, UII Solar 4G LTE thesis, TOEFL 590, or availability.",
-        [{ label: document.documentElement.lang === "id" ? "Lihat Semua 11 Proyek GitHub" : "All 11 GitHub Projects", href: "index.html#all-projects" }]
+        [{ label: document.documentElement.lang === "id" ? "Lihat Semua 9 Proyek Terverifikasi" : "All 9 Verified Projects", href: "index.html#work" }]
       );
     }
     if (typeof askDialog.showModal === "function" && !askDialog.open) askDialog.showModal();
@@ -397,33 +397,33 @@
   // Interactive Before vs After Fault & Impact Split-Slider (#compare-lab).
   var COMPARE_SCENARIOS = {
     motor: {
-      delta: "Modbus Latency: 200-800 ms stall -> < 10 ms deterministic Core 0/1",
+      delta: "Core 1 Modbus 500 ms deterministic / Core 0 Web HMI 10 ms tick",
       before: {
         tag: "BEFORE · NAIVE SINGLE-LOOP + 50/5 A CT",
-        title: "Stalled Protection & CT Saturation at 180 A DOL Startup",
-        stats: ["200-800 ms Wi-Fi stall", "50/5 A CT saturates @ 180 A", "220 VAC EMI garbles RS-485"],
-        svg: '<rect x="14" y="20" width="236" height="44" rx="6" fill="#450A0A" stroke="#F87171"/><text x="132" y="46" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="12">BLOCKING HTTP + MODBUS LOOP</text><polyline fill="none" stroke="#FCA5A5" stroke-width="2" points="16,96 72,96 86,74 102,112 120,76 142,108 184,96 246,96"/><text x="16" y="128" fill="#FECACA" font-family="monospace" font-size="11">180 A INRUSH -> CT CLIPPED + FALSE TRIP</text>'
+        title: "Stalled Protection & CT Burden/ALF Saturation Risk at 180 A DOL (Sim)",
+        stats: ["200-800 ms Wi-Fi stall", "50/5 A CT burden/ALF saturation risk (Sim)", "220 VAC EMI garbles RS-485"],
+        svg: '<rect x="14" y="20" width="236" height="44" rx="6" fill="#450A0A" stroke="#F87171"/><text x="132" y="46" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="12">BLOCKING HTTP + MODBUS LOOP</text><polyline fill="none" stroke="#FCA5A5" stroke-width="2" points="16,96 72,96 86,74 102,112 120,76 142,108 184,96 246,96"/><text x="16" y="128" fill="#FECACA" font-family="monospace" font-size="11">180 A INRUSH -> SATURATION RISK (SIM)</text>'
       },
       after: {
         tag: "AFTER · DUAL-CORE ESP32 + 300/5 A CLASS 0.5 + 5 kV EL817",
-        title: "Deterministic 500 ms Core 1 Safety & < 10 ms Core 0 Web SCADA",
-        stats: ["< 10 ms WebSocket HMI", "300/5 A linear through 180 A", "7.0 s Debounce + NVS Latch"],
-        svg: '<rect x="14" y="20" width="112" height="44" rx="6" fill="#064E3B" stroke="#34D399"/><text x="70" y="46" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="11">CORE 1: 500 ms</text><rect x="138" y="20" width="112" height="44" rx="6" fill="#0B5D4E" stroke="#5EEAD4"/><text x="194" y="46" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11">CORE 0: &lt; 10 ms</text><polyline fill="none" stroke="#34D399" stroke-width="2.2" points="16,104 54,104 68,78 96,94 148,96 246,96"/><text x="16" y="128" fill="#5EEAD4" font-family="monospace" font-size="11">CLEAN 25.64 A STEADY · TRIP @ 29.49 A</text>'
+        title: "Core 1 Modbus 500 ms Deterministic & Core 0 Web HMI 10 ms Tick",
+        stats: ["10 ms Core 0 Web HMI / 500 ms Core 1", "300/5 A (~10% In steady accuracy note)", "Custom 7.0 s Debounce + NVS Latch"],
+        svg: '<rect x="14" y="20" width="112" height="44" rx="6" fill="#064E3B" stroke="#34D399"/><text x="70" y="46" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="11">CORE 1: 500 ms</text><rect x="138" y="20" width="112" height="44" rx="6" fill="#0B5D4E" stroke="#5EEAD4"/><text x="194" y="46" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11">CORE 0: 10 ms</text><polyline fill="none" stroke="#34D399" stroke-width="2.2" points="16,104 54,104 68,78 96,94 148,96 246,96"/><text x="16" y="128" fill="#5EEAD4" font-family="monospace" font-size="11">AS-BUILT 25.64 A · TRIP @ 29.49 A</text>'
       }
     },
     pln: {
-      delta: "Reliability: SAIDI 14.00 -> 5.36 min/cust (> 55% cut) · 18,143.2 kWh preserved",
+      delta: "Reliability (Window A: Jan + Mar-Jun): SAIDI -53.4% & SAIFI -68.4% · 0 HSE/K3 incidents",
       before: {
         tag: "BEFORE · SCHEDULED 20 kV FEEDER SHUTDOWN",
         title: "Planned Blackouts Across Regional 20 kV Distribution Feeders",
-        stats: ["SAIDI: 14.00-25.00 min/cust", "SAIFI: 1.38-1.47x interruptions", "Zero revenue on disconnected load"],
-        svg: '<rect x="18" y="34" width="210" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="123" y="50" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIDI NO-PDKB: 14.00 min/cust</text><rect x="18" y="72" width="196" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="116" y="88" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIFI NO-PDKB: 1.38 interruptions</text><text x="18" y="124" fill="#FECACA" font-family="monospace" font-size="11">PLANNED DE-ENERGIZED BLACKOUT</text>'
+        stats: ["SAIDI: 14.00-25.00 min/cust", "SAIFI: 1.38-1.47x interruptions", "Zero continuity on disconnected load"],
+        svg: '<rect x="18" y="34" width="210" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="123" y="50" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIDI NO-PDKB: 98.75 min (5-mo)</text><rect x="18" y="72" width="196" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="116" y="88" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIFI NO-PDKB: 7.15 (5-mo)</text><text x="18" y="124" fill="#FECACA" font-family="monospace" font-size="11">PLANNED DE-ENERGIZED BLACKOUT</text>'
       },
       after: {
-        tag: "AFTER · 20 kV PDKB LIVE-LINE (347 JOBS, 0 HSE/K3 INCIDENTS)",
-        title: "Energized Maintenance Preserving 18,143.2 kWh",
-        stats: ["> 55% SAIDI cut (5.36 min)", "68% SAIFI cut (0.38x)", "0 outages during PEPARNAS XVII"],
-        svg: '<rect x="18" y="34" width="84" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="112" y="50" fill="#5EEAD4" font-family="monospace" font-size="11">PDKB: 5.36 min (-62%)</text><rect x="18" y="72" width="54" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="82" y="88" fill="#5EEAD4" font-family="monospace" font-size="11">SAIFI: 0.38 (-72%)</text><text x="18" y="124" fill="#5EEAD4" font-family="monospace" font-size="11">347 PDKB JOBS · 0 HSE/K3 INCIDENTS</text>'
+        tag: "AFTER · 20 kV PDKB LIVE-LINE (WINDOW A · 0 HSE/K3 INCIDENTS)",
+        title: "Energized Maintenance Preserving 20 kV Feeder Continuity",
+        stats: ["-53.4% SAIDI (Window A)", "-68.4% SAIFI (Window A)", "0 outages during PEPARNAS XVII"],
+        svg: '<rect x="18" y="34" width="98" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="124" y="50" fill="#5EEAD4" font-family="monospace" font-size="11">PDKB: 45.97 min (-53.4%)</text><rect x="18" y="72" width="62" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="88" y="88" fill="#5EEAD4" font-family="monospace" font-size="11">SAIFI: 2.26 (-68.4%)</text><text x="18" y="124" fill="#5EEAD4" font-family="monospace" font-size="11">WINDOW A (5 MO) · 0 HSE/K3</text>'
       }
     },
     audit: {
@@ -432,13 +432,61 @@
         tag: "BEFORE · MANUAL SPREADSHEETS + IEEE-754 FLOAT",
         title: "Silent Overwrites, Rounding Drift & Unverified Approval State",
         stats: ["IEEE-754 multi-car rounding drift", "Mutable updated_at overwrites", "Full payload re-downloads"],
-        svg: '<rect x="16" y="32" width="224" height="32" rx="5" fill="#450A0A" stroke="#F87171"/><text x="128" y="52" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">UNHASHED ROW -> SILENT MUTATION</text><text x="16" y="92" fill="#FECACA" font-family="monospace" font-size="11">NO RBAC governance SEGREGATION LOCK</text><text x="16" y="120" fill="#FECACA" font-family="monospace" font-size="11">0.0001 FLOAT DRIFT X 2,000 UNITS</text>'
+        svg: '<rect x="16" y="32" width="224" height="32" rx="5" fill="#450A0A" stroke="#F87171"/><text x="128" y="52" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">UNHASHED ROW -> SILENT MUTATION</text><text x="16" y="92" fill="#FECACA" font-family="monospace" font-size="11">NO RBAC SEGREGATION LOCK</text><text x="16" y="120" fill="#FECACA" font-family="monospace" font-size="11">0.0001 FLOAT DRIFT X 2,000 UNITS</text>'
       },
       after: {
         tag: "AFTER · LARAVEL 11 ACID + SHA-256 CHAIN + HTTP 409/422",
         title: "Immutable Cryptographic Audit Trail & 394 Passing Tests",
         stats: ["O(1) SHA-256 tamper proof", "HTTP 409 OCC + HTTP 422 Lock", "-85% HTTP 304 ETag bandwidth"],
         svg: '<rect x="16" y="32" width="66" height="32" rx="5" fill="#0B5D4E" stroke="#34D399"/><text x="49" y="52" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="10">GENESIS</text><line x1="82" y1="48" x2="100" y2="48" stroke="#34D399" stroke-width="2"/><rect x="100" y="32" width="66" height="32" rx="5" fill="#0B5D4E" stroke="#34D399"/><text x="133" y="52" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="10">SHA-256</text><line x1="166" y1="48" x2="184" y2="48" stroke="#34D399" stroke-width="2"/><rect x="184" y="32" width="66" height="32" rx="5" fill="#064E3B" stroke="#5EEAD4"/><text x="217" y="52" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="10">SEALED</text><text x="16" y="120" fill="#5EEAD4" font-family="monospace" font-size="11">394 PHPUNIT TESTS (&gt;6,255 ASSERTS)</text>'
+      }
+    }
+  };
+
+  var COMPARE_SCENARIOS_ID = {
+    motor: {
+      delta: "Modbus Core 1 deterministik 500 ms / Web HMI Core 0 tick 10 ms",
+      before: {
+        tag: "SEBELUM · LOOP TUNGGAL + CT 50/5 A",
+        title: "Proteksi Macet & Risiko Saturasi Burden/ALF CT pada Start DOL 180 A (Sim)",
+        stats: ["Hambatan Wi-Fi 200-800 ms", "Risiko saturasi burden/ALF CT 50/5 A (Sim)", "EMI 220 VAC mengganggu RS-485"],
+        svg: COMPARE_SCENARIOS.motor.before.svg
+      },
+      after: {
+        tag: "SESUDAH · ESP32 DUAL-CORE + CT 300/5 A KELAS 0,5 + EL817 5 kV",
+        title: "Modbus Core 1 Deterministik 500 ms & Web HMI Core 0 Tick 10 ms",
+        stats: ["HMI Web Core 0 10 ms / Core 1 500 ms", "CT 300/5 A (catatan akurasi ~10% In)", "Debounce Khusus 7,0 dtk + Latch NVS"],
+        svg: COMPARE_SCENARIOS.motor.after.svg
+      }
+    },
+    pln: {
+      delta: "Keandalan (Jendela A: Jan + Mar-Jun): SAIDI -53,4% & SAIFI -68,4% · 0 insiden HSE/K3",
+      before: {
+        tag: "SEBELUM · PEMADAMAN PENYULANG 20 kV TERJADWAL",
+        title: "Pemadaman Terencana pada Penyulang Distribusi 20 kV Regional",
+        stats: ["SAIDI: 14,00-25,00 mnt/plg", "SAIFI: 1,38-1,47x gangguan", "Nol kontinuitas saat penyulang padam"],
+        svg: COMPARE_SCENARIOS.pln.before.svg
+      },
+      after: {
+        tag: "SESUDAH · PDKB 20 kV BERTEGANGAN (JENDELA A · 0 INSIDEN HSE/K3)",
+        title: "Pemeliharaan Bertegangan Menjaga Kontinuitas Penyulang 20 kV",
+        stats: ["-53,4% SAIDI (Jendela A)", "-68,4% SAIFI (Jendela A)", "0 padam selama PEPARNAS XVII"],
+        svg: COMPARE_SCENARIOS.pln.after.svg
+      }
+    },
+    audit: {
+      delta: "Tata Kelola: Drift float -> 394 tes otomatis, rantai SHA-256 & ETag -85%",
+      before: {
+        tag: "SEBELUM · SPREADSHEET MANUAL + FLOAT IEEE-754",
+        title: "Timpa Senyap, Drift Pembulatan & Status Persetujuan Tanpa Bukti",
+        stats: ["Drift pembulatan float multi-gerbong", "Timpa kolom updated_at tanpa jejak", "Unduh ulang payload penuh"],
+        svg: COMPARE_SCENARIOS.audit.before.svg
+      },
+      after: {
+        tag: "SESUDAH · LARAVEL 11 ACID + RANTAI SHA-256 + HTTP 409/422",
+        title: "Jejak Audit Kriptografi & 394 Tes Otomatis Lulus",
+        stats: ["Verifikasi rantai SHA-256 O(1)", "HTTP 409 OCC + Kunci HTTP 422", "Hemat bandwidth HTTP 304 ETag -85%"],
+        svg: COMPARE_SCENARIOS.audit.after.svg
       }
     }
   };
@@ -457,16 +505,16 @@
     if (!isId) return svgStr;
     return svgStr
       .replace("BLOCKING HTTP + MODBUS LOOP", "LOOP HTTP + MODBUS MEMBLOKIR")
-      .replace("180 A INRUSH -> CT CLIPPED + FALSE TRIP", "INRUSH 180 A -> CT JENUH + TRIP PALSU")
-      .replace("CLEAN 25.64 A STEADY · TRIP @ 29.49 A", "STABIL 25,64 A BERSIH · TRIP @ 29,49 A")
-      .replace("SAIDI NO-PDKB: 14.00 min/cust", "SAIDI TANPA PDKB: 14,00 mnt/plg")
-      .replace("SAIFI NO-PDKB: 1.38 interruptions", "SAIFI TANPA PDKB: 1,38 gangguan")
+      .replace("180 A INRUSH -> SATURATION RISK (SIM)", "INRUSH 180 A -> RISIKO SATURASI (SIM)")
+      .replace("AS-BUILT 25.64 A · TRIP @ 29.49 A", "AS-BUILT 25,64 A · TRIP @ 29,49 A")
+      .replace("SAIDI NO-PDKB: 98.75 min (5-mo)", "SAIDI TANPA PDKB: 98,75 mnt (5 bln)")
+      .replace("SAIFI NO-PDKB: 7.15 (5-mo)", "SAIFI TANPA PDKB: 7,15 (5 bln)")
       .replace("PLANNED DE-ENERGIZED BLACKOUT", "PEMADAMAN TERJADWAL TANPA PDKB")
-      .replace("PDKB: 5.36 min (-62%)", "PDKB: 5,36 mnt (-62%)")
-      .replace("SAIFI: 0.38 (-72%)", "SAIFI: 0,38 (-72%)")
-      .replace("347 PDKB JOBS · ZERO K3 INCIDENTS", "347 PROYEK PDKB · 0 INSIDEN K3")
+      .replace("PDKB: 45.97 min (-53.4%)", "PDKB: 45,97 mnt (-53,4%)")
+      .replace("SAIFI: 2.26 (-68.4%)", "SAIFI: 2,26 (-68,4%)")
+      .replace("WINDOW A (5 MO) · 0 HSE/K3", "JENDELA A (5 BLN) · 0 K3")
       .replace("UNHASHED ROW -> SILENT MUTATION", "BARIS TANPA HASH -> MUTASI SENYAP")
-      .replace("NO RBAC governance SEGREGATION LOCK", "TANPA KUNCI PEMISAHAN RBAC governance")
+      .replace("NO RBAC SEGREGATION LOCK", "TANPA KUNCI PEMISAHAN RBAC")
       .replace("0.0001 FLOAT DRIFT X 2,000 UNITS", "DRIFT FLOAT 0,0001 X 2.000 UNIT")
       .replace("394 PHPUNIT TESTS (&gt;6,255 ASSERTS)", "394 TES PHPUNIT (&gt;6.255 ASERSI)");
   }
@@ -484,13 +532,12 @@
 
   function loadCompareCase(key) {
     activeCompareKey = key || "motor";
-    var sc = COMPARE_SCENARIOS[activeCompareKey] || COMPARE_SCENARIOS.motor;
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+    var pool = isId ? COMPARE_SCENARIOS_ID : COMPARE_SCENARIOS;
+    var sc = pool[activeCompareKey] || pool.motor;
     renderCompareCard(cmpBefore, sc.before, "cmp-before");
     renderCompareCard(cmpAfter, sc.after, "cmp-after");
     if (cmpDelta) cmpDelta.textContent = sc.delta;
-    if (typeof window.OBP_TRANSLATE_TREE === "function" && cmpStage && cmpStage.parentElement) {
-      window.OBP_TRANSLATE_TREE(cmpStage.parentElement);
-    }
   }
   window.addEventListener("obp:langchange", function () {
     if (cmpStage) loadCompareCase(activeCompareKey);
@@ -527,57 +574,56 @@
     setCompareSplit(52);
   }
 
-  // Interactive Engineering ROI Estimator (Workbench Tab 06 #sim-roi-estimator).
-  var roiJobs = byId("roi-pdkb-jobs");
-  var roiCur = byId("roi-feeder-a");
+  // Interactive Engineering Scenario Estimator (Workbench Tab 06 #sim-roi-estimator, Simulation).
+  var roiBaselineSaidi = byId("roi-baseline-saidi");
+  var roiLampW = byId("roi-lamp-w");
   var roiPoles = byId("roi-solar-poles");
   var roiReqs = byId("roi-etag-reqs");
 
   function updateRoiEstimator() {
-    if (!roiJobs || !roiCur || !roiPoles || !roiReqs) return;
-    var jobs = parseInt(roiJobs.value, 10);
-    var cur = parseInt(roiCur.value, 10);
+    if (!roiBaselineSaidi || !roiLampW || !roiPoles || !roiReqs) return;
+    var baseSaidi = parseFloat(roiBaselineSaidi.value);
+    var lampW = parseFloat(roiLampW.value);
     var poles = parseInt(roiPoles.value, 10);
     var reqs = parseInt(roiReqs.value, 10);
 
-    byId("roi-pdkb-jobs-val").textContent = jobs + " jobs";
-    byId("roi-feeder-a-val").textContent = cur + " A";
-    byId("roi-solar-poles-val").textContent = poles + " poles";
-    byId("roi-etag-reqs-val").textContent = reqs.toLocaleString("en-US") + " reqs";
+    if (byId("roi-baseline-saidi-val")) byId("roi-baseline-saidi-val").textContent = baseSaidi.toFixed(1) + " min";
+    if (byId("roi-lamp-w-val")) byId("roi-lamp-w-val").textContent = lampW.toFixed(0) + " W";
+    if (byId("roi-solar-poles-val")) byId("roi-solar-poles-val").textContent = poles + " points";
+    if (byId("roi-etag-reqs-val")) byId("roi-etag-reqs-val").textContent = reqs.toLocaleString("en-US") + " reqs";
 
-    // Scaled against PT PLN 20 kV PDKB empirical ratio (~52.28 kWh/job at 93 A, ~1,133.56 IDR/kWh).
-    var kwh = Math.round((jobs * (cur / 93.0) * 52.285));
-    var idrSavedM = (kwh * 1133.56) / 1e6;
-    var solarSavedM = (poles * (2036000 - 253000)) / 1e6;
-    // Assume 10 KB average JSON response cut by 85% via HTTP 304 ETag.
+    // Window A empirical SAIDI ratio (-53.45%) + exploratory 11.5 h night LED energy + 85% HTTP 304 ETag bandwidth cut.
+    var saidiSaved = baseSaidi * 0.5345;
+    var nightKwh = (poles * lampW * 11.5) / 1000.0;
+    var monthlyKwh = nightKwh * 30.0;
     var bwSavedMb = Math.round((reqs * 10 * 0.85) / 1024);
 
-    byId("roi-kwh-out").textContent = kwh.toLocaleString("en-US") + " kWh";
-    byId("roi-pln-rp-out").textContent = "Rp " + idrSavedM.toFixed(2) + "M";
-    byId("roi-solar-rp-out").textContent = "Rp " + solarSavedM.toFixed(2) + "M (87.6%)";
-    byId("roi-bw-out").textContent = bwSavedMb.toLocaleString("en-US") + " MB / mo (-85%)";
+    if (byId("roi-kwh-out")) byId("roi-kwh-out").textContent = saidiSaved.toFixed(1) + " min/cust (-53.4%)";
+    if (byId("roi-pln-rp-out")) byId("roi-pln-rp-out").textContent = nightKwh.toFixed(2) + " kWh / night";
+    if (byId("roi-solar-rp-out")) byId("roi-solar-rp-out").textContent = monthlyKwh.toFixed(1) + " kWh / mo (Sim)";
+    if (byId("roi-bw-out")) byId("roi-bw-out").textContent = bwSavedMb.toLocaleString("en-US") + " MB / mo (-85%)";
   }
 
-  if (roiJobs) {
-    [roiJobs, roiCur, roiPoles, roiReqs].forEach(function (el) { el.addEventListener("input", updateRoiEstimator); });
+  if (roiBaselineSaidi) {
+    [roiBaselineSaidi, roiLampW, roiPoles, roiReqs].forEach(function (el) { el.addEventListener("input", updateRoiEstimator); });
     var roiReset = byId("roi-preset-pln");
     if (roiReset) {
       roiReset.addEventListener("click", function () {
-        roiJobs.value = "347"; roiCur.value = "93"; roiPoles.value = "24"; roiReqs.value = "50000";
+        roiBaselineSaidi.value = "98.8"; roiLampW.value = "20"; roiPoles.value = "6"; roiReqs.value = "50000";
         updateRoiEstimator();
-        toast("Reset ROI Estimator to documented PT PLN / JUPAMU / PT INKA baselines.");
+        toast("Reset Scenario Estimator to Window A / 6-point LED / ETag defaults.");
       });
     }
     var roiCopy = byId("roi-copy-summary");
     if (roiCopy) {
       roiCopy.addEventListener("click", function () {
         var txt =
-          "Engineering ROI Estimate (Grounded in Oktafian's PT PLN / JUPAMU / PT INKA baselines):\n" +
-          "- 20 kV PDKB: " + byId("roi-kwh-out").textContent + " / " + byId("roi-pln-rp-out").textContent + " preserved\n" +
-          "- Off-Grid Solar PV: " + byId("roi-solar-rp-out").textContent + " CAPEX savings\n" +
+          "Engineering Scenario Estimate (Simulation based on Window A SAIDI -53.4%, 11.5 h LED duty, HTTP 304 ETag):\n" +
+          "- 20 kV PDKB SAIDI Avoided: " + byId("roi-kwh-out").textContent + "\n" +
+          "- Exploratory Night LED Load: " + byId("roi-pln-rp-out").textContent + " (" + byId("roi-solar-rp-out").textContent + ")\n" +
           "- API HTTP 304 ETag: " + byId("roi-bw-out").textContent + "\n" +
           "Interactive Workbench: https://oktafianbp.github.io/#sim-roi-estimator";
-        copyStr(txt, "Copied ROI Estimate summary to clipboard.");
+        copyStr(txt, "Copied Scenario Estimate summary to clipboard.");
       });
     }
     updateRoiEstimator();
@@ -622,12 +668,12 @@
     },
     {
       kicker: "SLIDE 03 · PT PLN UTILITY DISTRIBUTION & JUPAMU 2026",
-      title: "20 kV PDKB Utility Operations & 87.6% Off-Grid Solar PV Savings",
-      summary: "Executed live 20 kV switchgear inspections (0 HSE/K3 incidents) and published peer-reviewed solar street lighting.",
+      title: "20 kV PDKB Utility Operations & RTH Cingkrang Solar LED Study",
+      summary: "Assisted live 20 kV switchgear inspections (0 HSE/K3 incidents) and co-authored a community-service study on six solar-powered LED lighting points.",
       stats: [
-        "347 PT PLN PDKB jobs on an active 20 kV distribution network: > 55% SAIDI & 68% SAIFI reduction",
-        "18,143.2 kWh preserved over 6 months (0 PEPARNAS XVII outages)",
-        "Led 5-member team commissioning 600 Wp LiFePO4 solar PV poles (87.6% CAPEX cut, DOI 10.66031)"
+        "PT PLN 20 kV PDKB (Window A: Jan + Mar-Jun): -53.4% aggregate SAIDI & -68.4% SAIFI",
+        "Zero HSE/K3 safety incidents and zero outages during PEPARNAS XVII national standby",
+        "Co-authored JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297): 6 solar LED points, ~11-12 h/night (~1-week test)"
       ],
       jumpLabel: "Open 20 kV & Solar Explorer",
       simTab: "sim-power-pdkb"
@@ -639,7 +685,7 @@
       stats: [
         "10 LAD/FBD/SCL modules on CPU 1214 DC/DC/DC + TwinCAT 3 Structured Text",
         "Automated bottle-filling interlock (%Q0.0 Conveyor vs %Q0.1 5 s Fill Valve = 0 overlap states)",
-        "Verified across 10,000 simulated scan cycles + in-browser Pyodide WASM fuzzer"
+        "Verified across 10,000 simulated Python scan cycles (Simulation) + in-browser Pyodide WASM fuzzer"
       ],
       jumpLabel: "Jump to Live PLC Auto-Cycle",
       simTab: "sim-plc-s7",
@@ -647,12 +693,12 @@
     },
     {
       kicker: "SLIDE 05 · ENTERPRISE GOVERNANCE & EDGE IIOT",
-      title: "Multi-Division Cost API (394 Tests) & 4G LTE Solar ML Thesis (93.34%)",
-      summary: "Clean-room RBAC governance / SHA-256 financial governance alongside low-power embedded field ML.",
+      title: "Multi-Division Cost API (394 Tests) & 4G LTE Solar Telemetry Thesis (93.34%)",
+      summary: "Anonymized RBAC governance / SHA-256 audit architecture alongside low-power embedded field telemetry.",
       stats: [
         "Laravel 11 / MySQL 8.0: RBAC Segregation of Duties, HTTP 409/422, SHA-256 chain, -85% ETag",
         "394 PHPUnit tests (> 6,255 assertions, 100% pass) + 29 smoke checks (anonymized NDA-safe samples)",
-        "UII Thesis: 2.2 m Solar 4G LTE + Gaussian Naive Bayes (93.34%, n=50, Rp 2.30M BOM) + Fire/Hydro/Parking"
+        "UII Thesis (2-person team): 2.2 m Solar 4G LTE (12 V 7 Ah SLA + PWM SCC), FC-28 93.34% (n = 50, mean error 6.66%)"
       ],
       jumpLabel: "Inspect SHA-256 Tamper Twin",
       simTab: "sim-cost-governance"

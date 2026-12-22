@@ -8,6 +8,7 @@
   <title>Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce | Engineering Field Note</title>
   <meta name="description" content="Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.">
   <link rel="canonical" href="https://oktafianbp.github.io/notes/ct-300-5-inrush-iec60947/">
+  
   <link rel="alternate" type="application/json" title="JSON Resume v1.0.0" href="../../resume.json">
   <link rel="alternate" type="application/atom+xml" title="Oktafian Bayu Prakosa Engineering Releases" href="../../feed.xml">
   <link rel="manifest" href="../../manifest.webmanifest">
@@ -19,7 +20,8 @@
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/source-serif-4-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles/fonts.css?v=20.0.0">
+  
+  <link rel="stylesheet" href="../../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce | Engineering Field Note">
   <meta property="og:description" content="Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.">
@@ -34,15 +36,15 @@
   <meta name="twitter:description" content="Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../../scripts/theme-boot.js?v=20.0.0"></script>
-  <link rel="stylesheet" href="../../styles/tokens.css?v=20.0.0">
+  <script src="../../scripts/theme-boot.js?v=21.0.0"></script>
+  <link rel="stylesheet" href="../../styles/tokens.css?v=21.0.0">
   
-  <link rel="stylesheet" href="../../styles/monograph.css?v=20.0.0">
-  <link rel="stylesheet" href="../../styles/v9_atelier.css?v=20.0.0">
-  <link rel="stylesheet" href="../../styles/v13_apps.css?v=20.0.0">
+  <link rel="stylesheet" href="../../styles/monograph.css?v=21.0.0">
+  <link rel="stylesheet" href="../../styles/v9_atelier.css?v=21.0.0">
+  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.0.0">
   
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce", "description": "Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.", "url": "https://oktafianbp.github.io/notes/ct-300-5-inrush-iec60947/", "datePublished": "2026-11-18", "dateModified": "2026-12-17T08:30:00+07:00", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce", "description": "Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.", "url": "https://oktafianbp.github.io/notes/ct-300-5-inrush-iec60947/", "datePublished": "2026-11-18", "dateModified": "2026-12-22T08:30:00+07:00", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}}</script>
 
 </head>
 <body data-root="../../">
@@ -116,7 +118,7 @@
       <a href="../../index.html#role-matcher" class="mobile-nav-link" data-close-drawer data-i18n="drawer.role_fit">Role Fit &amp; Day-1 Value</a>
       <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer data-i18n="drawer.projects">Verified Engineering Projects (9)</a>
       <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
-      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Download 2-Page ATS CVs</a>
+      <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Master CV (EN/ID PDF)</a>
     </div>
     <div class="mobile-drawer-utils">
       <button type="button" class="hdr-btn mobile-util-btn" id="mobile-ask-trigger" data-i18n="mobile.ask">Ask Details [?]</button>
@@ -153,18 +155,18 @@
   <div class="note-prose-body" style="max-width:74ch;margin:22px 0;">
     
     <section style="margin-bottom:22px;">
-      <h2 style="font-size:1.18rem;margin:0 0 8px;">1. The Real-World Failure Mode: Undersized CTs During DOL Startup</h2>
-      <p style="line-height:1.72;margin:0;">For a 15 kW 3-phase 380 VAC induction motor operating at combined cos(phi) * eta = 0.889, nominal full-load current is I_nom = 15000 / (sqrt(3) * 380 * 0.889) = 25.64 A. Many junior engineers instinctively select a 50/5 A or 100/5 A current transformer because it matches steady-state running current. On a Direct-On-Line (DOL) starter, however, locked-rotor inrush peaks between 6x and 7x I_nom (153.8 A to 179.5 A, modeled at 180 A nominal). A 50/5 A metering CT saturates hard into its knee point during the first 100 ms, clipping the waveform delivered to the Schneider PM2230 meter and distorting true RMS overcurrent telemetry.</p>
+      <h2 style="font-size:1.18rem;margin:0 0 8px;">1. Sizing Trade-Offs: As-Built Prototype Constants vs Realistic IE3 Nameplate</h2>
+      <p style="line-height:1.72;margin:0;">The initial firmware prototype hardcoded I_nom = 25.64 A (15,000 W / (sqrt(3) * 380 V * 0.889), effectively assuming eta = 1.00) with a 29.49 A overcurrent threshold and 16.50 kW P_total cutoff. Against a realistic IE3 15 kW 380 V nameplate (PF = 0.85, eta = 0.92), nominal electrical input power is already 16.30 kW and full-load current is 29.14 A, leaving only ~1.2% margin to 29.49 A. Rev B documents updating setpoints to the physical motor nameplate while keeping 300/5 A CTs (METSECT5MA030) for DOL inrush headroom (noting the low-end accuracy caveat of running a 300/5 A CT at ~10% primary rating under steady load).</p>
     </section>
     
     <section style="margin-bottom:22px;">
       <h2 style="font-size:1.18rem;margin:0 0 8px;">2. Sizing the 300/5 A Class 0.5 CT and 40 A AC-3 Contactor Margin</h2>
-      <p style="line-height:1.72;margin:0;">Selecting a 300/5 A Class 0.5 current transformer (METSECT5MA030, 1.4x over 7x DOL 179.5 A) provides a 60:1 ratio with linear headroom well above the 180 A DOL inrush transient while maintaining Class 0.5 metering precision at the 25.64 A running point. On the switching path, the Fuji Electric SC-N2 40 A AC-3 contactor (Ith 60 A) at 380-440 VAC satisfies IEC 60947-4-1 utilization category AC-3 breaking duty (+35% margin above 15 kW, &gt;= 34.6 A). Every discrete command and feedback line crosses 5 kV EL817 optocouplers so inductive coil kickback cannot reset the logic controller.</p>
+      <p style="line-height:1.72;margin:0;">Using a 300/5 A Class 0.5 current transformer (METSECT5MA030) provides linear headroom above simulated 6x-7x DOL inrush (~180 A), though operating at ~25-29 A places steady-state current around 8.5%-10% of CT primary rating (a documented metering accuracy trade-off). On the switching path, the Fuji Electric SC-N2 40 A AC-3 contactor (Ith 60 A) at 380-440 VAC satisfies IEC 60947-4-1 AC-3 breaking duty (+35% margin above 15 kW). Discrete command lines cross 5 kV EL817 optocouplers; Rev B adds a 5 V to 3.3 V level shifter on MAX485 RX (GPIO 16).</p>
     </section>
     
     <section style="margin-bottom:22px;">
-      <h2 style="font-size:1.18rem;margin:0 0 8px;">3. Deterministic 115% Trip Threshold and 7.0 s Inrush Debounce</h2>
-      <p style="line-height:1.72;margin:0;">Thermal overload trip is set at 115% of nominal current (29.49 A). Without time-delay discrimination, a 180 A DOL startup would immediately latch an overcurrent fault. Implementing a deterministic 7.0 s startup debounce window inside the Core 1 FreeRTOS protection task allows the rotor to accelerate past slip without nuisance trips, while any sustained overload &gt;= 29.49 A beyond the window triggers an immediate NVS-persisted trip latch, opens contactor K1, and requires an explicit operator reset after inspection.</p>
+      <h2 style="font-size:1.18rem;margin:0 0 8px;">3. Custom 7.0 s Fixed-Time Debounce (Distinguished from IEC Inverse Curves)</h2>
+      <p style="line-height:1.72;margin:0;">The as-built firmware applies a custom 7.0 s fixed-time debounce window inside the Core 1 FreeRTOS task (500 ms poll loop) before latching an NVS overcurrent fault. This custom fixed-time logic is explicitly distinguished from standardized IEC 60947-4-1 Class 10A/20 inverse time-current thermal overload curves, and was verified via bench injection and simulation rather than oscilloscope capture on a production compressor.</p>
     </section>
     
   </div>
@@ -204,7 +206,7 @@
             <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
-            <li><a href="../../index.html#dossier" data-i18n="footer.cvs">2-Page ATS CVs (PDF)</a></li>
+            <li><a href="../../index.html#dossier" data-i18n="footer.cvs">Master CV (EN/ID PDF)</a></li>
             <li><a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer" data-i18n="footer.toefl">ETS TOEFL ITP 590 PDF</a></li>
             <li><a href="../../resume.json" target="_blank" rel="noopener noreferrer">JSON Resume</a></li>
           </ul>
@@ -282,9 +284,9 @@
         <div class="contact-field">
           <label for="contact-track">Target Role Track</label>
           <select id="contact-track">
-            <option value="hybrid">Electrical, Power &amp; Automation Engineer (Hybrid)</option>
-            <option value="power">Track A: Electrical, Power Protection &amp; PLC/SCADA</option>
-            <option value="systems">Track B: IIoT, Embedded &amp; Enterprise Software</option>
+            <option value="hybrid">Electrical, Automation &amp; Industrial Software (OT-IT)</option>
+            <option value="power">Power Distribution, Protection &amp; PLC/SCADA Focus</option>
+            <option value="systems">IIoT, Embedded Firmware &amp; Enterprise Software Focus</option>
             <option value="risk">Advisory: Technology Risk, OT Governance &amp; Audit</option>
           </select>
         </div>
@@ -305,7 +307,7 @@
         <button type="button" class="hdr-btn" id="contact-copy-email">Copy Email Address</button>
         <button type="button" class="hdr-btn" id="contact-copy-inmail">Copy LinkedIn InMail</button>
         <button type="button" class="hdr-btn" id="contact-dl-ics">Download Invite (.ics)</button>
-        <a class="hdr-btn" id="contact-open-pdf" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer">Matching ATS CV PDF</a>
+        <a class="hdr-btn" id="contact-open-pdf" href="../../assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf" target="_blank" rel="noopener noreferrer">Master CV (EN PDF)</a>
       </div>
       <details id="contact-d1-details" class="contact-d1-details">
         <summary data-i18n="contact.direct_summary">Or Send a Direct Message Online</summary>
@@ -374,11 +376,11 @@
       <p class="item-org" data-i18n="verify.sub">Every headline figure in this portfolio links to an independently verifiable publisher DOI, university repository, ETS credential, or automated CI verification pipeline.</p>
       <div class="verify-list">
         <div class="verify-row">
-          <div><strong data-i18n="verify.r1_t">01 · Peer-Reviewed Solar PV Publication (JUPAMU DOI)</strong><span data-i18n="verify.r1_d">600 Wp off-grid LiFePO4 street lighting, 87.6% CAPEX cut, Vol. 1 No. 3 May 2026 · DOI: 10.66031/jupamu.v1i3.297</span></div>
+          <div><strong data-i18n="verify.r1_t">01 · Peer-Reviewed Community Solar LED Study (JUPAMU DOI)</strong><span data-i18n="verify.r1_d">Co-authored study on 6 solar-powered LED lighting points at RTH Cingkrang (~11-12 h/night over ~1 week test), Vol. 1 No. 3 · DOI: 10.66031/jupamu.v1i3.297</span></div>
           <a class="btn btn-outline btn-sm" href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer" data-i18n="verify.r1_cta">Verify DOI -&gt;</a>
         </div>
         <div class="verify-row">
-          <div><strong data-i18n="verify.r2_t">02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span data-i18n="verify.r2_d">Solar 4G LTE + on-device Gaussian Naive Bayes soil classifier (93.34%, n=50, Rp 2,302,000) · Handle: 123456789/58423</span></div>
+          <div><strong data-i18n="verify.r2_t">02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span data-i18n="verify.r2_d">Solar 4G LTE paddy telemetry (93.34% FC-28 moisture accuracy, n=50, Table 5.1; 12 V 7 Ah SLA + PWM SCC + XL4015) · Handle: 123456789/58423</span></div>
           <a class="btn btn-outline btn-sm" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer" data-i18n="verify.r2_cta">Verify DSpace -&gt;</a>
         </div>
         <div class="verify-row">
@@ -390,7 +392,7 @@
           <a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/1CcKF1Rx9FG0MWGyoltRwYh8qVrMhT_oG/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="verify.r4_cta">Verify Cert -&gt;</a>
         </div>
         <div class="verify-row">
-          <div><strong data-i18n="verify.r5_t">05 · Signed PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span data-i18n="verify.r5_d">347 PLN PDKB jobs (18,143.2 kWh saved, 0 HSE/K3 incidents) + INKA 15 kW Motor SCADA &amp; 394-test Cost Platform</span></div>
+          <div><strong data-i18n="verify.r5_t">05 · PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span data-i18n="verify.r5_d">PLN 20 kV PDKB Window A (-53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3) + INKA 15 kW Motor SCADA &amp; 394-test Cost Platform</span></div>
           <a class="btn btn-outline btn-sm" href="../../projects/motor-scada/" data-i18n="verify.r5_cta">Case Studies -&gt;</a>
         </div>
       </div>
@@ -449,17 +451,17 @@
         <button type="button" class="hdr-btn" id="scorecard-reset-btn" data-i18n="scorecard.reset">Reset All</button>
       </div>
       <div id="scorecard-list" class="scorecard-list">
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="deg" value="B.Eng. Electrical Engineering (IABEE Washington Accord, GPA 3.20/4.00)"><span><strong data-i18n="sc.deg_t">B.Eng. Electrical Engineering (IABEE):</strong> <span data-i18n="sc.deg_d">BAN-PT Unggul &amp; IABEE Washington Accord, GPA 3.20/4.00 (<a href="../../#about">Academic Record</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="power" value="20 kV Power Distribution &amp; PDKB Field Safety (347 jobs, 18,143.2 kWh saved, 0 HSE/K3 incidents)"><span><strong data-i18n="sc.power_t">20 kV Power &amp; Distribution Reliability:</strong> <span data-i18n="sc.power_d">Utility distribution placement, 347 PDKB jobs, 18,143.2 kWh saved, 0 HSE/K3 incidents (<a href="../../projects/pln-20kv-pdkb/">20 kV Study</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="plc" value="PLC / SCADA &amp; 15 kW Motor Protection (IEC 60947, Siemens S7-1200, Modbus RS-485)"><span><strong data-i18n="sc.plc_t">PLC / SCADA &amp; Motor Protection:</strong> <span data-i18n="sc.plc_d">15 kW 300/5 A CT + Dual-Core FreeRTOS &lt; 10 ms + Siemens S7-1200 (<a href="../../projects/motor-scada/">Motor SCADA</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="deg" value="B.Eng. Electrical Engineering (IABEE Washington Accord, GPA 3.20/4.00)"><span><strong data-i18n="sc.deg_t">B.Eng. Electrical Engineering (IABEE):</strong> <span data-i18n="sc.deg_d">BAN-PT Unggul &amp; IABEE Washington Accord, GPA 3.20/4.00 (<a href="../../index.html#about">Academic Record</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="power" value="20 kV Power Distribution &amp; PDKB Field Safety (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents)"><span><strong data-i18n="sc.power_t">20 kV Power &amp; Distribution Reliability:</strong> <span data-i18n="sc.power_d">Utility distribution placement, Window A -53.4% SAIDI &amp; -68.4% SAIFI, 0 HSE/K3 incidents (<a href="../../projects/pln-20kv-pdkb/">20 kV Study</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="plc" value="PLC / SCADA &amp; 15 kW Motor Protection (IEC 60947 AC-3, Siemens S7-1200, Modbus RS-485)"><span><strong data-i18n="sc.plc_t">PLC / SCADA &amp; Motor Protection:</strong> <span data-i18n="sc.plc_d">15 kW 300/5 A CT + Dual-Core FreeRTOS (10 ms Core 0 HMI / 500 ms Core 1) + Siemens S7-1200 (<a href="../../projects/motor-scada/">Motor SCADA</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="systems" data-key="sw" value="Embedded IIoT &amp; Audited Enterprise Software (Laravel 11 / PHP 8.3, 394 tests, tamper-evident audit)"><span><strong data-i18n="sc.sw_t">Embedded IIoT &amp; Tested Fullstack:</strong> <span data-i18n="sc.sw_d">394 automated tests, RBAC separation, cryptographic audit logs, 0 CVEs (<a href="../../projects/enterprise-cost-governance/">Cost Governance</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="toefl" value="English Proficiency TOEFL ITP >= 550 (Verified Score 590 Silver, Listening 63/68 C1)"><span><strong data-i18n="sc.toefl_t">English Proficiency (TOEFL &gt;= 550):</strong> <span data-i18n="sc.toefl_d">ETS TOEFL ITP 590 Silver, Listening 63/68 C1 (<a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">TOEFL PDF</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="reloc" value="Immediate Start, Shift Work &amp; Relocation Ready (Indonesia / Global)"><span><strong data-i18n="sc.reloc_t">Immediate Start, Shift &amp; Relocation:</strong> <span data-i18n="sc.reloc_d">Available immediately for site shift work, nationwide Indonesia, or global relocation (<a href="../../#dossier">Contact</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="reloc" value="Immediate Start, Shift Work &amp; Relocation Ready (Indonesia / Global)"><span><strong data-i18n="sc.reloc_t">Immediate Start, Shift &amp; Relocation:</strong> <span data-i18n="sc.reloc_d">Available immediately for site shift work, nationwide Indonesia, or global relocation (<a href="../../index.html#dossier">Contact</a>)</span></span></label>
       </div>
       <div id="scorecard-preview-box" class="scorecard-preview-box" aria-live="polite">
         <div class="scorecard-preview-head">
           <span class="mono" data-i18n="scorecard.preview_label">LIVE 5-LINE HIRING MANAGER PREVIEW</span>
-          <a id="scorecard-rec-cv" class="btn btn-outline btn-sm scorecard-rec-cv" href="https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="scorecard.rec_master">Recommended CV: Master Hybrid (2p PDF) -&gt;</a>
+          <a id="scorecard-rec-cv" class="btn btn-outline btn-sm scorecard-rec-cv" href="../../assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf" target="_blank" rel="noopener noreferrer" data-i18n="scorecard.rec_master">Consolidated Master CV (2p PDF)</a>
         </div>
         <pre id="scorecard-preview-text" class="scorecard-preview-text"></pre>
       </div>
@@ -473,11 +475,11 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../../scripts/main.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v9_kinetic.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v11_flagship.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v12_copilot.js?v=20.0.0" defer></script>
-  <script src="../../scripts/v13_os.js?v=20.0.0" defer></script>
+  <script src="../../scripts/main.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v9_kinetic.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v11_flagship.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v12_copilot.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v13_os.js?v=21.0.0" defer></script>
   
   
   

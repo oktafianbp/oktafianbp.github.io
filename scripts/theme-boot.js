@@ -7,11 +7,42 @@
     root.dataset.theme = "light";
   }
 
-  // Apply critical above-the-fold Indonesian strings synchronously on DOMContentLoaded to prevent ?lang=id CLS.
+  // Pure build-time static /id/ pages need zero runtime JS text hydration.
+  if (root.getAttribute("data-static-lang") === "id") {
+    root.lang = "id";
+    return;
+  }
+
+  // Compatibility redirect: ?lang=id on pages with static /id/ builds redirects cleanly before paint.
   var isId = false;
   try {
-    var qLang = new URLSearchParams(window.location.search).get("lang");
-    isId = qLang === "id" || (!qLang && localStorage.getItem("obp-lang") === "id");
+    var sp = new URLSearchParams(window.location.search);
+    var qLang = sp.get("lang");
+    var rawPath = window.location.pathname || "/";
+    var normPath = rawPath.replace(/\/index\.html$/i, "/");
+    var legacySlugMap = {
+      "/projects/pln-20kv-pdkb-solar/": "/projects/pln-20kv-pdkb/",
+      "/projects/pln-20kv-pdkb-solar": "/projects/pln-20kv-pdkb/",
+      "/projects/s7-1200-plc-edge-iiot/": "/projects/s7-1200-plc-suite/",
+      "/projects/s7-1200-plc-edge-iiot": "/projects/s7-1200-plc-suite/"
+    };
+    if (legacySlugMap[normPath]) normPath = legacySlugMap[normPath];
+    if (qLang === "id" && window.location.protocol !== "file:") {
+      var target = null;
+      if (normPath === "/") target = "/id/";
+      else if (/^\/(?:projects(?:\/[^\/]+)?\/?|3d-showcase\/?)$/.test(normPath)) {
+        target = "/id" + (normPath.endsWith("/") ? normPath : (normPath + "/"));
+      }
+      if (target) {
+        sp.delete("lang");
+        var qs = sp.toString();
+        localStorage.setItem("obp-lang", "id");
+        window.location.replace(target + (qs ? "?" + qs : "") + (window.location.hash || ""));
+        return;
+      }
+    }
+    var hasStaticIdSibling = (normPath === "/" || /^\/(?:projects(?:\/[^\/]+)?\/?|3d-showcase\/?)$/.test(normPath));
+    isId = qLang === "id" || (!qLang && !hasStaticIdSibling && localStorage.getItem("obp-lang") === "id");
   } catch (_e2) {}
   if (!isId) return;
 
@@ -30,34 +61,24 @@
     "nav.jump": "Cari",
     "nav.contact": "Kontak / Rekrut",
     "nav.menu": "Menu",
-    "hero.kicker": "TEKNIK ELEKTRO, TENAGA LISTRIK & OTOMASI · INDONESIA / GLOBAL",
-    "hero.h1": "Engineer Elektro, Tenaga & Otomasi: Sistem 20 kV, Proteksi Motor & IIoT Industri.",
-    "hero.lead": "Oktafian Bayu Prakosa, S.T. (Teknik Elektro UII terakreditasi IABEE Washington Accord, TOEFL ITP 590) merancang panel proteksi motor 3 fasa 15 kW, sistem kendali PLC/SCADA, serta kajian keandalan distribusi 20 kV. Pengalaman proyek industri mencakup 347 operasi PDKB bertegangan (18.143,2 kWh terselamatkan, nol insiden HSE/K3) dan perangkat lunak web terverifikasi 394 tes otomatis.",
-    "hero.cta_primary": "Unduh CV ATS (PDF)",
-    "hero.cta_secondary": "Telusuri Sistem Unggulan",
+    "hero.kicker": "TEKNIK ELEKTRO, OTOMASI & PERANGKAT LUNAK INDUSTRI (OT-IT) · INDONESIA / GLOBAL",
+    "hero.h1": "Insinyur Elektro, Otomasi & Perangkat Lunak Industri: Daya 20 kV, Proteksi Motor, PLC/SCADA & API Teraudit.",
+    "hero.lead": "Oktafian Bayu Prakosa, S.T. (Teknik Elektro UII terakreditasi IABEE Washington Accord, ETS TOEFL ITP 590) merancang panel proteksi motor 3 fasa 15 kW, interlock PLC Siemens S7-1200, studi keandalan distribusi 20 kV (SAIDI Jendela A -53,4%, SAIFI -68,4%, 0 insiden HSE/K3), serta platform tata kelola biaya Laravel 11 terverifikasi 394 tes otomatis.",
+    "hero.cta_primary": "Unduh Master CV (PDF)",
+    "hero.cta_secondary": "Telusuri 9 Studi Kasus",
     "hero.cta_gmail": "Hubungi / Jadwal",
     "hero.lens_label": "Lensa Peran:",
     "hero.mode_hr": "Ringkasan Eksekutif",
     "hero.mode_full": "Mode Teknis Lengkap",
-    "hero.proof_strip": "SCADA Motor 15 kW (IEC 60947) · Keandalan PDKB 20 kV (IEEE 1366) · IABEE Washington Accord · ETS TOEFL ITP 590 (Listening C1)",
+    "hero.proof_strip": "SCADA Motor 15 kW (PT INKA) · Keandalan PDKB 20 kV (PT PLN, Jendela A) · IABEE Washington Accord · ETS TOEFL ITP 590 (Listening C1)",
     "hero.plate_kicker": "TAMPILAN SISTEM 3D INTERAKTIF",
     "hero.btn_load_3d": "Muat Visual 3D",
-    "hero.btn_scan": "Pindai",
+    "hero.btn_scan": "Uji Alur Sinyal",
     "hero.btn_top": "Sudut Atas",
     "top.engine3d": "Mode 3D: Penuh",
-    "hero.stage_caption_default": "Aktif: Skematik EMC Dual-Core 15 kW & bus sinyal OT-IT (nominal 25,64 A, HMI < 10 ms). Klik tombol untuk melihat efek simulasinya.",
+    "hero.stage_caption_default": "Aktif: Skematik EMC Dual-Core 15 kW & bus sinyal OT-IT (as-built 25,64 A, HMI Core 0 10 ms / OT Core 1 500 ms). Klik tombol untuk melihat simulasinya.",
     "matcher.kicker": "01 / NILAI HARI-1 KANDIDAT · RENCANA 30-60-90 HARI · PENCOCOK PERAN",
     "matcher.heading": "Nilai Kerja & Pengalaman Nyata Oktafian Sejak Hari Pertama"
-  };
-  var CRIT_PILLS = {
-    "20 kV Power & Grid": "Daya 20 kV & Jaringan",
-    "PLC / SCADA": "PLC / SCADA",
-    "Data Center Controls": "Kontrol Data Center",
-    "IIoT & Fullstack": "IIoT & Fullstack",
-    "OT Governance & Risk": "Tata Kelola & Risiko OT",
-    "System Flow": "Alur Sistem",
-    "Field Photos": "Foto Lapangan",
-    "Inspect Case 01": "Periksa Kasus 01"
   };
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -68,16 +89,6 @@
       if (k && CRIT_I18N[k]) {
         if (el.dataset && !el.dataset.obpEnOrig) el.dataset.obpEnOrig = el.textContent;
         el.textContent = CRIT_I18N[k];
-      }
-    }
-    var pills = document.querySelectorAll(".hero-lens-pill, .plate-tab-btn, .plate-caption-bar a");
-    for (var j = 0; j < pills.length; j += 1) {
-      var p = pills[j];
-      var raw = (p.textContent || "").replace(/\s+/g, " ").trim();
-      if (CRIT_PILLS[raw]) {
-        if (p.dataset && !p.dataset.obpEn) p.dataset.obpEn = raw;
-        p.textContent = CRIT_PILLS[raw];
-        if (p.dataset) p.dataset.obpId = CRIT_PILLS[raw];
       }
     }
     var langLbl = document.getElementById("lang-toggle-label");

@@ -633,6 +633,11 @@ html.motion-paused .rotor-spin {
 }
 
 /* Data tables on dark instrument surfaces */
+.app-canvas .table-scroll {
+  background: #0d1217;
+  border-color: #26313D;
+}
+
 .app-dark-table {
   width: 100%;
   border-collapse: collapse;

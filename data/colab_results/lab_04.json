@@ -1,7 +1,7 @@
 {
   "slug": "04-cost-governance-var-sha256",
   "title": "Lab 04: 100k FX Risk VaR, HTTP 409 Lock & SHA-256 Audit Forensics",
-  "track": "Track B / C: Enterprise Backend & Big 4 Tech Risk",
+  "track": "Enterprise Governance & Audit",
   "colab_url": "https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb",
   "github_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
   "diagram": "assets/diagrams/colab_04_cost_var_sha256_audit.svg",

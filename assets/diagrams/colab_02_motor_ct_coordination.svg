@@ -352,7 +352,7 @@ L 401.103588 265.044591
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="223.695895" y="14.798437" transform="rotate(-0 223.695895 14.798437)">IEC 60947-4-1 DOL Ride-Through vs Sustained Fault</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="223.695895" y="14.798437" transform="rotate(-0 223.695895 14.798437)">Custom 7.0 s DOL Ride-Through vs Sustained Fault (Sim)</text>
    </g>
    <g id="legend_1">
     <g id="line2d_32">
@@ -380,7 +380,7 @@ L 231.0709 54.416437
 " style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #b91c1c; stroke-width: 1.4"/>
     </g>
     <g id="text_20">
-     <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="237.3109" y="57.146437" transform="rotate(-0 237.3109 57.146437)">Trip Threshold 29.49 A</text>
+     <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="237.3109" y="57.146437" transform="rotate(-0 237.3109 57.146437)">As-Built Trip 29.49 A (IE3 ref 29.14 A)</text>
     </g>
     <g id="patch_6">
      <path d="M 215.4709 68.847047 
@@ -686,9 +686,9 @@ L 792.81128 265.044591
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_39">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="615.403588" y="14.798437" transform="rotate(-0 615.403588 14.798437)">CT Burden Saturation Analysis: 300/5 A vs 50/5 A</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="615.403588" y="14.798437" transform="rotate(-0 615.403588 14.798437)">CT Burden / ALF Saturation Model: 300/5 A vs 50/5 A (Sim)</text>
    </g>
-   <g id="legend_2">
+   <g id="legend_2" transform="translate(-82, 0)">
     <g id="line2d_69">
      <path d="M 624.676186 218.318935 
 L 632.476186 218.318935 
@@ -696,7 +696,7 @@ L 640.276186 218.318935
 " style="fill: none; stroke: #0b5d4e; stroke-width: 2.2; stroke-linecap: square"/>
     </g>
     <g id="text_40">
-     <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="646.516186" y="221.048935" transform="rotate(-0 646.516186 221.048935)">300/5 A CT (Linear past 180 A DOL)</text>
+     <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="646.516186" y="221.048935" transform="rotate(-0 646.516186 221.048935)">300/5 A CT (Linear @ 180 A Sim; ~10% In)</text>
     </g>
     <g id="line2d_70">
      <path d="M 624.676186 230.019544 
@@ -705,7 +705,7 @@ L 640.276186 230.019544
 " style="fill: none; stroke-dasharray: 7.03,3.04; stroke-dashoffset: 0; stroke: #b91c1c; stroke-width: 1.9"/>
     </g>
     <g id="text_41">
-     <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="646.516186" y="232.749544" transform="rotate(-0 646.516186 232.749544)">50/5 A CT (Saturates above 67.5 A)</text>
+     <text style="font-size: 7.8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="646.516186" y="232.749544" transform="rotate(-0 646.516186 232.749544)">50/5 A CT (Sat. risk &gt; 67.5 A, burden-dep.)</text>
     </g>
     <g id="line2d_71">
      <path d="M 624.676186 241.720154 

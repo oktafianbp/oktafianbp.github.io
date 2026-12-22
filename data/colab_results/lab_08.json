@@ -1,7 +1,7 @@
 {
   "slug": "08-hydroponic-reservoir-telemetry",
   "title": "Lab 08: ESP32 Hydroponic Ultrasonic Interlock & DHT22 Telemetry",
-  "track": "Track B: Embedded IIoT & AppSec",
+  "track": "Embedded IIoT & AppSec",
   "colab_url": "https://colab.research.google.com/github/oktafianbp/esp32-hydroponic-reservoir-telemetry/blob/main/notebooks/08_hydroponic_ultrasonic_interlock_and_climate.ipynb",
   "github_url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry",
   "diagram": "assets/diagrams/colab_08_hydroponic_interlock.svg",
@@ -19,8 +19,8 @@
     },
     {
       "label": "Temp-Drift Max",
-      "value": "0.47",
-      "unit": "cm Error"
+      "value": "0.475",
+      "unit": "cm Error (Sim)"
     },
     {
       "label": "SQLi/XSS Blocked",

@@ -110,32 +110,34 @@
   } catch (_e) {}
 
   // 3. Interactive Field Fault-Diagnosis Drill (#troubleshoot-drill).
+  var ROOT_DIR = (document.body && document.body.dataset && document.body.dataset.root) || "";
   var DRILL_CASES = [
     {
       id: "drill-ct",
-      kicker: "CASE 01 · IEC 60947-4-1 POWER PROTECTION",
-      prompt: "A 15 kW (25.64 A nominal) compressor draws ~180 A during DOL start and false-trips at t = 1.8 s. What fixes it?",
+      kicker: "CASE 01 · MOTOR PROTECTION & CT COORDINATION",
+      prompt: "A 15 kW compressor (as-built setpoint 25.64 A; IE3 ref 29.14 A) draws ~180 A DOL startup inrush and false-trips at t = 1.8 s. What mitigates it?",
       options: [
         { k: "a", label: "Replace relay with higher software poll rate", ok: false },
-        { k: "b", label: "Size 300/5 A Class 0.5 CT + 7.0 s DOL debounce", ok: true },
+        { k: "b", label: "Use 300/5 A Class 0.5 CT + custom 7.0 s DOL debounce (noting ~10% steady load)", ok: true },
         { k: "c", label: "Remove thermal trip latch completely", ok: false }
       ],
-      explanation: "A 50/5 A CT magnetically saturates at 6x-7x DOL inrush. METSECT5MA030 (300/5 A Class 0.5) keeps sensing linear while a 7.0 s startup window avoids nuisance trips without weakening >= 29.49 A sustained overload protection.",
+      explanation: "A 300/5 A Class 0.5 CT (METSECT5MA030) prevents saturation at 180 A DOL startup (trade-off: ~10% primary utilization at steady load) while a custom 7.0 s startup debounce rides through normal acceleration before sustained overload tripping.",
       href: "projects/motor-scada/",
-      hrefLabel: "Inspect Motor SCADA Study ->"
+      hrefLabel: "Inspect Motor SCADA Study"
     },
     {
       id: "drill-rtos",
       kicker: "CASE 02 · ESP32 FREERTOS & 220 VAC EMC",
       prompt: "Single-loop Wi-Fi reconnects stall Schneider PM2230 RS-485 protection by 600 ms. How was isolation achieved?",
       options: [
-        { k: "a", label: "Pin 500 ms Modbus + NVS to Core 1, HMI < 10 ms to Core 0", ok: true },
+        { k: "a", label: "Pin 500 ms Modbus + NVS to Core 1, HMI 10 ms to Core 0", ok: true },
         { k: "b", label: "Increase Modbus baud rate to 921600 over same duct", ok: false },
         { k: "c", label: "Disable Watchdog timer during MQTT publish", ok: false }
       ],
       explanation: "Pinning deterministic 500 ms protection + NVS latching to Core 1 prevents Wi-Fi/HTTP stalls on Core 0 from delaying trips, paired with left/right 220 VAC vs 3.3 V/5 V duct separation and 5 kV EL817 optocouplers.",
       href: "labs/02-iec60947-motor-inrush-ct/wasm/",
-      hrefLabel: "Run Motor WASM Twin ->"
+      isLab: true,
+      hrefLabel: "Run Motor WASM Twin"
     },
     {
       id: "drill-plc",
@@ -148,7 +150,52 @@
       ],
       explanation: "With a Normally Closed (NC) hardware E-Stop on %I0.1, any broken conductor interrupts loop current (0 state) and immediately de-energizes Conveyor (%Q0.0) and Fill Valve (%Q0.1) in one PLC scan cycle.",
       href: "labs/06-plc-s7-1200-scan-interlock/wasm/",
-      hrefLabel: "Run PLC WASM Interlock ->"
+      isLab: true,
+      hrefLabel: "Run PLC WASM Interlock"
+    }
+  ];
+
+  var DRILL_CASES_ID = [
+    {
+      id: "drill-ct",
+      kicker: "KASUS 01 · PROTEKSI MOTOR & KOORDINASI CT",
+      prompt: "Kompresor 15 kW (setelan as-built 25,64 A; acuan IE3 29,14 A) menarik lonjakan start DOL ~180 A dan memicu trip palsu pada t = 1,8 dtk. Apa mitigasinya?",
+      options: [
+        { k: "a", label: "Ganti relai dengan frekuensi polling perangkat lunak lebih tinggi", ok: false },
+        { k: "b", label: "Gunakan CT 300/5 A Kelas 0,5 + debounce start DOL khusus 7,0 dtk (catatan ~10% beban tunak)", ok: true },
+        { k: "c", label: "Hapus seluruh pengunci trip termal", ok: false }
+      ],
+      explanation: "CT 300/5 A Kelas 0,5 (METSECT5MA030) mencegah saturasi saat lonjakan start DOL 180 A (kompromi: pemanfaatan primer ~10% pada beban tunak), sedangkan debounce waktu tetap khusus 7,0 dtk menoleransi akselerasi normal sebelum trip beban lebih berlanjut.",
+      href: "projects/motor-scada/",
+      hrefLabel: "Buka Studi SCADA Motor"
+    },
+    {
+      id: "drill-rtos",
+      kicker: "KASUS 02 · ESP32 FREERTOS & EMC 220 VAC",
+      prompt: "Koneksi ulang Wi-Fi pada loop tunggal menghambat proteksi RS-485 Schneider PM2230 selama 600 ms. Bagaimana isolasinya dicapai?",
+      options: [
+        { k: "a", label: "Pin Modbus 500 ms + NVS di Core 1, HMI 10 ms di Core 0", ok: true },
+        { k: "b", label: "Naikkan baud rate Modbus ke 921600 di duct yang sama", ok: false },
+        { k: "c", label: "Matikan timer Watchdog saat pengiriman MQTT", ok: false }
+      ],
+      explanation: "Mengunci proteksi deterministik 500 ms + pengunci NVS pada Core 1 mencegah jeda Wi-Fi/HTTP di Core 0 menunda trip, dipadukan pemisahan duct kiri/kanan 220 VAC vs 3,3 V/5 V dan optocoupler EL817 5 kV.",
+      href: "labs/02-iec60947-motor-inrush-ct/wasm/",
+      isLab: true,
+      hrefLabel: "Jalankan WASM Motor"
+    },
+    {
+      id: "drill-plc",
+      kicker: "KASUS 03 · INTERLOCK FAIL-SAFE IEC 61131-3",
+      prompt: "Kabel lapangan Emergency Stop terputus saat katup pengisi %Q0.1 aktif. Logika input mana yang berhenti secara fail-safe?",
+      options: [
+        { k: "a", label: "Bit latch perangkat lunak Normally Open (NO)", ok: false },
+        { k: "b", label: "Timer debounce TON di layar HMI", ok: false },
+        { k: "c", label: "Perangkat keras Normally Closed (NC) %I0.1 memutus semua koil", ok: true }
+      ],
+      explanation: "Dengan E-Stop perangkat keras Normally Closed (NC) pada %I0.1, kabel putus langsung memutus arus loop (status 0) dan mematikan Konveyor (%Q0.0) serta Katup Pengisi (%Q0.1) dalam satu siklus pindai PLC.",
+      href: "labs/06-plc-s7-1200-scan-interlock/wasm/",
+      isLab: true,
+      hrefLabel: "Jalankan WASM Interlock PLC"
     }
   ];
 
@@ -156,12 +203,22 @@
   var drillScoreBadge = byId("drill-score-badge");
   var solvedDrills = {};
 
-  function updateDrillBadge() {
-    if (drillScoreBadge) drillScoreBadge.textContent = Object.keys(solvedDrills).length + " / 3 SOLVED";
+  function isIdLangDrill() {
+    return (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
   }
 
-  if (drillGrid) {
-    DRILL_CASES.forEach(function (dc) {
+  function updateDrillBadge() {
+    if (!drillScoreBadge) return;
+    var n = Object.keys(solvedDrills).length;
+    drillScoreBadge.textContent = isIdLangDrill() ? (n + " / 3 TERJAWAB") : (n + " / 3 SOLVED");
+  }
+
+  function renderDrillCards() {
+    if (!drillGrid) return;
+    var isId = isIdLangDrill();
+    var pool = isId ? DRILL_CASES_ID : DRILL_CASES;
+    drillGrid.innerHTML = "";
+    pool.forEach(function (dc) {
       var card = document.createElement("article");
       card.className = "drill-card";
       var k = document.createElement("span"); k.className = "item-kicker"; k.textContent = dc.kicker;
@@ -186,12 +243,14 @@
           verdict.className = "drill-verdict " + (opt.ok ? "is-pass" : "is-hint");
           verdict.innerHTML = "";
           var b = document.createElement("strong");
-          b.textContent = opt.ok ? "VERIFIED ROOT CAUSE: " : "CHECK FIRST PRINCIPLES: ";
+          b.textContent = opt.ok
+            ? (isId ? "AKAR MASALAH TERVERIFIKASI: " : "VERIFIED ROOT CAUSE: ")
+            : (isId ? "PERIKSA PRINSIP FISIKA: " : "CHECK FIRST PRINCIPLES: ");
           var p = document.createElement("span");
           p.textContent = dc.explanation + " ";
           var a = document.createElement("a");
           a.className = "text-link";
-          a.href = dc.href;
+          a.href = dc.isLab ? (ROOT_DIR + dc.href) : dc.href;
           a.textContent = dc.hrefLabel;
           verdict.appendChild(b);
           verdict.appendChild(p);
@@ -213,6 +272,8 @@
     });
     updateDrillBadge();
   }
+  renderDrillCards();
+  window.addEventListener("obp:langchange", renderDrillCards);
 
   // 4. Neutral Recruiter Evaluation Checklist Modal (#scorecard-dialog) with Live 5-Line Preview & CV Match.
   var scDialog = byId("scorecard-dialog");
@@ -228,19 +289,28 @@
   var SC_KEY = "obp-v19-checklist";
   var CV_TRACKS = {
     power: {
-      url: "https://drive.google.com/file/d/1tiPmJgoyLAP9XfcEZM0nBLsyCc5D6bwI/view?usp=sharing",
-      en: "Recommended CV: Track A Power & PLC (2p PDF) ->",
-      id: "CV Paling Cocok: Jalur A Daya & PLC (PDF 2 Hal) ->"
+      relEn: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      relId: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf",
+      urlEn: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      urlId: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf",
+      en: "Recommended CV: Consolidated Master CV (EN, 2p PDF)",
+      id: "Master CV Utama Utuh (ID, PDF 2 Hal)"
     },
     systems: {
-      url: "https://drive.google.com/file/d/1PtOSmcjJRThDcM6ObIvc1a5kSLR0LA5e/view?usp=sharing",
-      en: "Recommended CV: Track B Software & IIoT (2p PDF) ->",
-      id: "CV Paling Cocok: Jalur B Software & IIoT (PDF 2 Hal) ->"
+      relEn: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      relId: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf",
+      urlEn: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      urlId: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf",
+      en: "Recommended CV: Consolidated Master CV (EN, 2p PDF)",
+      id: "Master CV Utama Utuh (ID, PDF 2 Hal)"
     },
     hybrid: {
-      url: "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing",
-      en: "Recommended CV: Master Hybrid OT-IT (2p PDF) ->",
-      id: "CV Paling Cocok: Master Hybrid OT-IT (PDF 2 Hal) ->"
+      relEn: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      relId: "assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf",
+      urlEn: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+      urlId: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf",
+      en: "Recommended CV: Consolidated Master CV (EN, 2p PDF)",
+      id: "Master CV Utama Utuh (ID, PDF 2 Hal)"
     }
   };
 
@@ -270,15 +340,15 @@
     var lines = isId ? [
       "Kandidat: Oktafian Bayu Prakosa, S.T. (S1 Teknik Elektro UII IABEE, IPK 3,20/4,00, TOEFL ITP 590 Listening C1)",
       "Kesesuaian Lowongan (" + selected.length + "/" + scChecks.length + "): " + matchedText,
-      "Bukti Utama: PT PLN 20 kV (347 proyek PDKB, 18.143,2 kWh, 0 insiden HSE/K3) | PT INKA 15 kW SCADA & API Biaya (394 tes) | JUPAMU DOI",
+      "Bukti Utama: PT PLN 20 kV PDKB (Jendela A: SAIDI -53,4%, SAIFI -68,4%, 0 insiden HSE/K3) | PT INKA 15 kW SCADA & API Biaya (394 tes) | JUPAMU DOI",
       "Ketersediaan: Siap bergabung segera, siap shift/relokasi Indonesia & global" + (noteStr ? " | Catatan: " + noteStr : ""),
-      "Portofolio & CV: https://oktafianbp.github.io/ | CV PDF: " + cvInfo.url
+      "Portofolio & CV: https://oktafianbp.github.io/id/ | Master CV PDF: " + cvInfo.urlId
     ] : [
       "Candidate: Oktafian Bayu Prakosa, S.T. (B.Eng. Electrical UII IABEE, GPA 3.20/4.00, ETS TOEFL ITP 590 Listening C1)",
       "Role Fit (" + selected.length + "/" + scChecks.length + "): " + matchedText,
-      "Verified Proof: PT PLN 20 kV (347 PDKB jobs, 18,143.2 kWh, 0 HSE/K3 incidents) | PT INKA 15 kW SCADA & Cost API (394 tests) | JUPAMU DOI",
+      "Verified Proof: PT PLN 20 kV PDKB (Window A: SAIDI -53.4%, SAIFI -68.4%, 0 HSE/K3 incidents) | PT INKA 15 kW SCADA & Cost API (394 tests) | JUPAMU DOI",
       "Availability: Immediate start, shift & nationwide/global relocation ready" + (noteStr ? " | Notes: " + noteStr : ""),
-      "Portfolio & CV: https://oktafianbp.github.io/ | Matching CV PDF: " + cvInfo.url
+      "Portfolio & CV: https://oktafianbp.github.io/ | Master CV PDF: " + cvInfo.urlEn
     ];
     return { text: lines.join("\n"), count: selected.length, bestTrack: bestTrack, cvInfo: cvInfo, isId: isId };
   }
@@ -292,7 +362,7 @@
     }
     if (scPreviewText) scPreviewText.textContent = brief.text;
     if (scRecCv) {
-      scRecCv.href = brief.cvInfo.url;
+      scRecCv.href = ROOT_DIR + (brief.isId ? brief.cvInfo.relId : brief.cvInfo.relEn);
       scRecCv.textContent = brief.isId ? brief.cvInfo.id : brief.cvInfo.en;
       scRecCv.classList.toggle("is-highlighted", brief.count > 0);
     }

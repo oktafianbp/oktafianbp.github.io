@@ -1057,14 +1057,25 @@
     try { localStorage.setItem(STORAGE_KEY, mode); } catch (_e) {}
     updateGlobalModeBtn();
     if (mode === "eco") {
-      stages.slice().forEach(function (s) { releaseStageGl(s); });
+      stages.slice().forEach(function (s) {
+        releaseStageGl(s);
+        ensureOptInButton(s);
+      });
       document.querySelectorAll(".webgl-stage-shell .webgl-hud-status").forEach(function (el) {
-        el.textContent = lang() === "id" ? "Mode Eco 2D aktif" : "Eco 2D Fallback Active";
+        el.textContent = lang() === "id" ? "Mode Eco 2D aktif (klik Muat Visual 3D)" : "Eco 2D Mode Active (click Load 3D Visual)";
       });
     } else {
-      stages.forEach(function (s) { if (s.visible) drawStageFrame(s, performance.now() / 1000, 0.016); });
+      stages.forEach(function (s) {
+        s.userOptIn = true;
+        ensureOptInButton(s);
+        if (s.visible) drawStageFrame(s, performance.now() / 1000, 0.016);
+      });
+      document.querySelectorAll(".webgl-stage-shell .webgl-hud-status").forEach(function (el) {
+        el.textContent = lang() === "id" ? "Orbit Interaktif Aktif" : "Interactive Orbit Active";
+      });
       ensureLoop();
     }
+    try { window.dispatchEvent(new CustomEvent("obp:3dmode", { detail: { mode: mode } })); } catch (_e2) {}
   }
 
   function mountCanvas(canvas) {
@@ -1194,7 +1205,13 @@
 
     var nodes = document.querySelectorAll("canvas[data-3d-scene]");
     for (var i = 0; i < nodes.length; i += 1) {
-      mountCanvas(nodes[i]);
+      var st = mountCanvas(nodes[i]);
+      if (st && mode === "eco") ensureOptInButton(st);
+    }
+    if (mode === "eco") {
+      document.querySelectorAll(".webgl-stage-shell .webgl-hud-status").forEach(function (el) {
+        el.textContent = lang() === "id" ? "Mode Eco 2D aktif (klik Muat Visual 3D)" : "Eco 2D Mode Active (click Load 3D Visual)";
+      });
     }
     ensureLoop();
   }

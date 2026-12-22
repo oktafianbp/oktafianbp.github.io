@@ -1,0 +1,475 @@
+{
+  "$schema_note": "Single Source of Truth (SSOT) Claims Ledger v1.0.0 - Frozen in Fase 1",
+  "version": "1.0.0",
+  "policy": {
+    "belum_terbukti_public_rule": "FORBIDDEN_AS_FIXED_PUBLIC_NUMBER",
+    "simulation_label_mandatory": true,
+    "zero_em_en_dash": true,
+    "bipm_si_hour_unit": "h"
+  },
+  "recompute_targets": {
+    "pln_pdkb_csv": "../power-grid-pdkb-and-solar-pv-engineering/data/pln_20kv_pdkb_2024.csv",
+    "pln_expected_csv_kwh_sum": 18233.197,
+    "pln_legacy_hardcoded_kwh": 18143.197,
+    "pln_discrepancy_kwh": 90.0,
+    "pln_window_a_months": ["January", "March", "April", "May", "June"],
+    "pln_window_a_saidi_wo": 98.75,
+    "pln_window_a_saidi_w": 45.97,
+    "pln_window_a_saidi_drop_pct": 53.45,
+    "pln_window_a_saidi_display_pct": 53.4,
+    "pln_window_a_saifi_wo": 7.15,
+    "pln_window_a_saifi_w": 2.26,
+    "pln_window_a_saifi_drop_pct": 68.39,
+    "pln_window_a_saifi_display_pct": 68.4,
+    "motor_ie3_kw": 15.0,
+    "motor_ie3_v": 380.0,
+    "motor_ie3_pf": 0.85,
+    "motor_ie3_eta": 0.92,
+    "motor_ie3_pin_kw": 16.3,
+    "motor_ie3_inom_a": 29.14,
+    "thesis_fc28_counts": { "5.71": 14, "7.14": 13, "6.25": 10, "7.50": 13 },
+    "thesis_fc28_n": 50,
+    "thesis_fc28_mean_error_pct": 6.66,
+    "thesis_fc28_accuracy_pct": 93.34,
+    "thesis_rab_table58_sum_idr": 1676100,
+    "thesis_rab_table38_pv_idr": 580000,
+    "thesis_rab_combined_sum_idr": 2256100,
+    "thesis_rab_printed_total_idr": 2302000,
+    "thesis_rab_discrepancy_idr": 45900
+  },
+  "claims": [
+    {
+      "ID": "C1.1",
+      "klaim": "Klaim lama KKN Surya RTH Cingkrang (hemat 87,6%, perluasan jaringan PLN / grid extension, 6 x 100 Wp / 600 Wp terpasang, IoT terpasang, Rp 2.036.601 vs Rp 253.000/tiang, First-authored, LCOE/yield 600 Wp)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "src/build_web_portfolio.py",
+        "src/build_og_cards.py",
+        "src/verify_sync.py",
+        "src/web_templates/app_twin.html.j2",
+        "src/web_templates/partials/simulators_and_labs.html.j2",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/data/i18n_id.json",
+        "github_repositories/oktafianbp.github.io/data/i18n_phrases_id.json",
+        "github_repositories/oktafianbp.github.io/data/adrs.json",
+        "github_repositories/oktafianbp.github.io/data/dossier_qa.json",
+        "github_repositories/oktafianbp.github.io/data/pdkb_metrics.json",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_01.json",
+        "github_repositories/oktafianbp.github.io/scripts/app_twin.js",
+        "github_repositories/oktafianbp.github.io/scripts/simulators.js",
+        "github_repositories/oktafianbp.github.io/functions/api/card.svg.js",
+        "github_repositories/oktafianbp.github.io/functions/api/jd-match.js",
+        "github_repositories/oktafianbp.github.io/functions/api/mcp.js",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/src/offgrid_pv_sizer.py",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/data/jupamu_600w_solar_sizing.csv",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/README.md",
+        "github_repositories/profile-README/README.md",
+        "github_repositories/gitlab-profile-kit/README.md"
+      ],
+      "sumber_file_dan_halaman": "JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297 (Penulis 1: Hasbi Nur Prasetyo Wisudawan; Penulis 2: Oktafian Bayu Prakosa): Rp 2.036.601 adalah sistem surya manual pembanding (panel 100 Wp, 2 aki 12 V 12 Ah, inverter), bukan perluasan jaringan PLN; Rp 253.000 biaya modul; dimensi 350 x 235 mm (~16,45 Wp @ 20% STC) kontradiktif dengan 600 W; baterai 60.000 vs 30.000 mAh; IoT usulan pengembangan; uji ~1 pekan",
+      "rumus_hitung_ulang": "(2036601 - 253000) / 2036601 = 87.58% (manual solar comparison, NOT PLN grid); 0.35 m * 0.235 m * 1000 W/m^2 * 0.20 = 16.45 Wp",
+      "tingkat_bukti": "publikasi",
+      "izin_publikasi": "PUBLIK_TERBATAS_PAPER",
+      "keputusan": "TURUNKAN_DAN_GANTI_TEKS_RESMI",
+      "approved_replacement_en": "Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran roughly 11 to 12 hours per night, and less on overcast days (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).",
+      "approved_replacement_id": "Rekan penulis kajian pengabdian masyarakat tentang enam titik penerangan LED tenaga surya di RTH Cingkrang, Gunung Kidul. Selama pengujian sekitar satu pekan, lampu menyala kira-kira 11 sampai 12 jam per malam, dan lebih singkat saat mendung (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297)."
+    },
+    {
+      "ID": "C1.2",
+      "klaim": "Profil beban siang hari 150-240 W (07:00-17:00 WIB) pada grafik surya Lab 01",
+      "semua_lokasi_tayang": [
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_01.json",
+        "github_repositories/oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/index.html"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/oktafianbp.github.io/data/colab_results/lab_01.json (L67-L93)",
+      "rumus_hitung_ulang": "Beban PJU malam 18:00-05:00 WIB (> 0 W) dan siang 06:00-17:00 WIB (0 W)",
+      "tingkat_bukti": "simulasi",
+      "izin_publikasi": "PUBLIK_SIMULASI",
+      "keputusan": "PERBAIKI_KURVA_MALAM_DAN_LABEL_SIMULASI"
+    },
+    {
+      "ID": "C2.1",
+      "klaim": "Total energi terselamatkan PDKB 20 kV PT PLN (18.143,197 kWh / 18.143,2 kWh vs jumlah baris CSV 18.233,197 kWh; turunan 15,78 tCO2e)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "src/cover_letter_en.html",
+        "src/build_all_documents.py",
+        "src/web_templates/app_twin.html.j2",
+        "src/web_templates/partials/simulators_and_labs.html.j2",
+        "github_repositories/oktafianbp.github.io/data/pdkb_metrics.json",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_01.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/data/adrs.json",
+        "github_repositories/oktafianbp.github.io/data/engineering_notes.json",
+        "github_repositories/oktafianbp.github.io/data/dossier_qa.json",
+        "github_repositories/oktafianbp.github.io/scripts/simulators.js",
+        "github_repositories/oktafianbp.github.io/functions/api/card.svg.js",
+        "github_repositories/oktafianbp.github.io/functions/api/mcp.js",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/data/pln_20kv_pdkb_2024.csv",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/src/ieee1366_pdkb_analyzer.py",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/docs/20kv_switchgear_k3_sop_summary.md",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/README.md",
+        "github_repositories/profile-README/README.md",
+        "github_repositories/gitlab-profile-kit/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/power-grid-pdkb-and-solar-pv-engineering/data/pln_20kv_pdkb_2024.csv (L1-L7: Jan=0.000, Feb=2797.180, Mar=1354.424, Apr=4659.513, May=4004.384, Jun=5417.696) vs OFFICIAL_SIGNED_6M_TOTAL_KWH=18143.197 di ieee1366_pdkb_analyzer.py (L7). Laporan KP fisik bertanda tangan belum diverifikasi halaman per halaman.",
+      "rumus_hitung_ulang": "SUM(Jan..Jun CSV) = 0.000 + 2797.180 + 1354.424 + 4659.513 + 4004.384 + 5417.696 = 18233.197 kWh; discrepancy = 18233.197 - 18143.197 = +90.000 kWh",
+      "tingkat_bukti": "BELUM_TERBUKTI",
+      "izin_publikasi": "TERBATAS_AGREGAT_KP",
+      "keputusan": "TURUNKAN_KE_KUALITATIF_DAN_BLOKIR_ANGKA_PASTI_DI_CI",
+      "raw_audit_values": {
+        "csv_rows_kwh": {
+          "January": 0.0,
+          "February": 2797.18,
+          "March": 1354.424,
+          "April": 4659.513,
+          "May": 4004.384,
+          "June": 5417.696
+        },
+        "csv_sum_kwh": 18233.197,
+        "legacy_hardcoded_kwh": 18143.197,
+        "discrepancy_kwh": 90.0
+      }
+    },
+    {
+      "ID": "C2.2",
+      "klaim": "Penurunan agregat SAIDI 53,4% dan SAIFI 68,4% pada PDKB 20 kV PT PLN (Jendela A seragam 5 bulan lengkap: Jan + Mar-Jun)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "src/cover_letter_en.html",
+        "src/build_all_documents.py",
+        "src/web_templates/app_twin.html.j2",
+        "src/web_templates/partials/simulators_and_labs.html.j2",
+        "github_repositories/oktafianbp.github.io/data/pdkb_metrics.json",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_01.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/functions/api/mcp.js",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/src/ieee1366_pdkb_analyzer.py",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/README.md",
+        "github_repositories/profile-README/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/power-grid-pdkb-and-solar-pv-engineering/data/pln_20kv_pdkb_2024.csv (L2, L4-L7; catatan metodologi: Februari tidak memiliki baseline saidi_without dan Januari tercatat 0,000 kWh)",
+      "rumus_hitung_ulang": "Window A (Jan+Mar+Apr+May+Jun): SAIDI_wo=25.00+25.00+14.75+20.00+14.00=98.75, SAIDI_w=13.74+11.82+5.99+9.06+5.36=45.97 -> (98.75-45.97)/98.75 = 53.45% (53.4%); SAIFI_wo=1.44+1.47+1.41+1.45+1.38=7.15, SAIFI_w=0.55+0.47+0.41+0.45+0.38=2.26 -> (7.15-2.26)/7.15 = 68.39% (68.4%)",
+      "tingkat_bukti": "lapangan",
+      "izin_publikasi": "TERBATAS_AGREGAT_KP",
+      "keputusan": "TAYANG_JENDELA_A_53_4_DAN_68_4_HAPUS_GT_55"
+    },
+    {
+      "ID": "C2.3",
+      "klaim": "Jumlah 347 pekerjaan/titik PDKB dan rumus daya sqrt(3) * 20 kV * I (90-96 A) * 0,85 * t",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "src/cover_letter_en.html",
+        "src/build_all_documents.py",
+        "src/web_templates/app_twin.html.j2",
+        "src/web_templates/partials/simulators_and_labs.html.j2",
+        "github_repositories/oktafianbp.github.io/data/pdkb_metrics.json",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_01.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/scripts/simulators.js",
+        "github_repositories/oktafianbp.github.io/functions/api/card.svg.js",
+        "github_repositories/oktafianbp.github.io/functions/api/mcp.js",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/src/ieee1366_pdkb_analyzer.py",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/docs/20kv_switchgear_k3_sop_summary.md",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/README.md",
+        "github_repositories/profile-README/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/power-grid-pdkb-and-solar-pv-engineering/data/pln_20kv_pdkb_2024.csv (L7) & ieee1366_pdkb_analyzer.py (L8, L11-L18); definisi unit 347 belum dicocokkan terhadap laporan KP fisik.",
+      "rumus_hitung_ulang": "sqrt(3) * 20 kV * 93 A * 0.85 * 2 h = 5476.74 kWh/pekerjaan vs 18143.2 / 347 = 52.29 kWh (kontradiksi ~104.7x)",
+      "tingkat_bukti": "BELUM_TERBUKTI",
+      "izin_publikasi": "TERBATAS_AGREGAT_KP",
+      "keputusan": "HAPUS_RUMUS_90_96A_DAN_BLOKIR_ANGKA_347_DI_CI"
+    },
+    {
+      "ID": "C2.4",
+      "klaim": "Operasi lapangan distribusi 20 kV PT PLN & siaga PEPARNAS XVII dengan 0 insiden HSE/K3 dan 0 padam pada penyulang penugasan",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/docs/20kv_switchgear_k3_sop_summary.md",
+        "github_repositories/power-grid-pdkb-and-solar-pv-engineering/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/power-grid-pdkb-and-solar-pv-engineering/docs/20kv_switchgear_k3_sop_summary.md (L10)",
+      "rumus_hitung_ulang": "N/A (catatan kejadian keselamatan K3 & kontinuitas siaga)",
+      "tingkat_bukti": "lapangan",
+      "izin_publikasi": "TERBATAS_AGREGAT_KP",
+      "keputusan": "TAYANG"
+    },
+    {
+      "ID": "C3.1",
+      "klaim": "Konstanta arus nominal prototipe firmware 25,64 A (PF 0,889 / eta 1,00 teoritis) vs acuan realistis IE3 15 kW 380 V (PF 0,85 / eta 0,92 -> I_nom 29,14 A, P_in 16,30 kW)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "src/web_templates/partials/simulators_and_labs.html.j2",
+        "github_repositories/oktafianbp.github.io/functions/api/calc-motor.js",
+        "github_repositories/oktafianbp.github.io/functions/api/mcp.js",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_02.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/data/engineering_notes.json",
+        "github_repositories/industrial-3phase-motor-protection-scada/docs/FMEA_and_IEC60947_sizing.md",
+        "github_repositories/industrial-3phase-motor-protection-scada/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/industrial-3phase-motor-protection-scada/firmware/sistemproteksimotor_pm2230.ino (L150-L189) vs pembanding datasheet IE3 15 kW 400 V (SEVA-tec & Baldor 27,7-29,6 A); foto nameplate motor aktual belum tersedia di lokal",
+      "rumus_hitung_ulang": "As-built firmware: 15000/(sqrt(3)*380*0.889*1.00)=25.64 A; IE3 realistis 380 V (PF 0.85, eta 0.92): P_in=15/0.92=16.30 kW, I_nom=16304.35/(sqrt(3)*380*0.85)=29.14 A",
+      "tingkat_bukti": "bench",
+      "izin_publikasi": "TERBATAS_ARSITEKTUR_REFERENSI_NDA",
+      "keputusan": "PISAHKAN_UI_SEKS_05_1_ASBUILT_VS_IE3_HAPUS_ETA_1_00"
+    },
+    {
+      "ID": "C3.2",
+      "klaim": "Ambang proteksi firmware as-built 29,49 A, 16,50 kW, dan tunda tetap 7,0 s (tanpa label IEC Trip Threshold / Ambang Trip IEC)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "src/web_templates/partials/simulators_and_labs.html.j2",
+        "github_repositories/oktafianbp.github.io/scripts/simulators.js",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_02.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/industrial-3phase-motor-protection-scada/firmware/sistemproteksimotor_pm2230.ino",
+        "github_repositories/industrial-3phase-motor-protection-scada/docs/FMEA_and_IEC60947_sizing.md",
+        "github_repositories/industrial-3phase-motor-protection-scada/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/industrial-3phase-motor-protection-scada/firmware/sistemproteksimotor_pm2230.ino (OVERCURRENT_A=29.49f, OVERLOAD_POWER_KW=16.50f, FAULT_VALIDATION_MS=7000UL)",
+      "rumus_hitung_ulang": "25.64 * 1.15 = 29.49 A; margin 16.50 kW terhadap P_in IE3 16.30 kW hanya +1.2% (revisi ke Rev B); tunda 7.0 s adalah timer tetap buatan sendiri (bukan kurva inverse-time IEC 60947-4-1)",
+      "tingkat_bukti": "bench",
+      "izin_publikasi": "TERBATAS_ARSITEKTUR_REFERENSI_NDA",
+      "keputusan": "HAPUS_LABEL_IEC_TRIP_THRESHOLD_CATAT_ASBUILT_DAN_REV_B"
+    },
+    {
+      "ID": "C3.3",
+      "klaim": "Pemilihan CT 300/5 A (METSECT5MA030) pada beban ~25-30 A serta analisis saturasi CT 50/5 A",
+      "semua_lokasi_tayang": [
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_02.json",
+        "github_repositories/oktafianbp.github.io/data/engineering_notes.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/industrial-3phase-motor-protection-scada/docs/FMEA_and_IEC60947_sizing.md",
+        "github_repositories/industrial-3phase-motor-protection-scada/docs/adr/0002-iec60947-300-5a-ct-and-dol-debounce.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/industrial-3phase-motor-protection-scada/docs/FMEA_and_IEC60947_sizing.md (L10)",
+      "rumus_hitung_ulang": "Rasio beban CT 300/5 A pada 25.64-29.14 A = 8.5%-9.7% In (< 10% batas bawah standar akurasi umum IEC 61869-2)",
+      "tingkat_bukti": "simulasi",
+      "izin_publikasi": "TERBATAS_ARSITEKTUR_REFERENSI_NDA",
+      "keputusan": "CATAT_BATASAN_AKURASI_10_PERSEN_DAN_BINGKAI_SIMULASI_BURDEN"
+    },
+    {
+      "ID": "C3.4",
+      "klaim": "Ketahanan lonjakan start DOL 180 A selama tunda 7,0 s",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_02.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/data/adrs.json",
+        "github_repositories/industrial-3phase-motor-protection-scada/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/oktafianbp.github.io/data/colab_results/lab_02.json (L193-L202) & tests/test_protection_engine.py (L41-L52); belum ada rekaman osiloskop/PM2230 motor kompresor 15 kW nyata",
+      "rumus_hitung_ulang": "6x-7x I_nom (~154-180 A) dalam simulasi kurva eksponensial & uji bangku FSM < 7.0 s",
+      "tingkat_bukti": "simulasi",
+      "izin_publikasi": "TERBATAS_ARSITEKTUR_REFERENSI_NDA",
+      "keputusan": "TURUNKAN_KE_LABEL_SIMULASI_DAN_UJI_BANGKU"
+    },
+    {
+      "ID": "C3.5",
+      "klaim": "Definisi < 10 ms (Core 0 WEB_HANDLER_MS=10UL) terpisah dari siklus polling proteksi Core 1 (500 ms) dan latch trip (7,0 s)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_02.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/functions/api/card.svg.js",
+        "github_repositories/industrial-3phase-motor-protection-scada/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/industrial-3phase-motor-protection-scada/firmware/sistemproteksimotor_pm2230.ino (WEB_HANDLER_MS=10UL, SENSOR_POLL_MS=500UL, FAULT_VALIDATION_MS=7000UL) & lab_02.json (L28)",
+      "rumus_hitung_ulang": "Core 0 Web HMI tick = 10 ms; Core 1 sensor poll = 500 ms; Core 1 sustained fault latch = 7000 ms",
+      "tingkat_bukti": "bench",
+      "izin_publikasi": "TERBATAS_ARSITEKTUR_REFERENSI_NDA",
+      "keputusan": "HAPUS_TRIP_LATCH_SPEED_LT_10MS_PISAHKAN_HMI_VS_PROTEKSI"
+    },
+    {
+      "ID": "C3.6",
+      "klaim": "Proteksi level tegangan 5 V -> 3,3 V pada pin GPIO ESP32 (Proyek 01 MAX485 GPIO 16, Proyek 07 MQ-135 GPIO 32, Proyek 08 HC-SR04 GPIO 22, Proyek 09 UART Uno->ESP8266)",
+      "semua_lokasi_tayang": [
+        "src/portofolio_teknis.html",
+        "Skematik SVG Proyek 01, 07, 08, 09",
+        "Tabel FMEA/Batasan Kasus 01, 07, 08, 09",
+        "README Repo 01, 07, 08, 09"
+      ],
+      "sumber_file_dan_halaman": "sistemproteksimotor_pm2230.ino, EWS_Kebakaran_Hutan.ino, hydroponic-iot-monitor.ino, smart-parking-arduino-uno.ino / smart-parking-esp8266.ino",
+      "rumus_hitung_ulang": "V_max pin GPIO ESP32/ESP8266 = 3.3 V; sinyal 5 V memerlukan level shifter / resistor divider (1k/2k atau 10k/20k) atau suplai 3.3 V natif pada Rev B",
+      "tingkat_bukti": "bench",
+      "izin_publikasi": "TERBATAS_ARSITEKTUR_REFERENSI_NDA",
+      "keputusan": "DOKUMENTASIKAN_ASBUILT_JUJUR_WAJIBKAN_LEVEL_SHIFTER_REV_B"
+    },
+    {
+      "ID": "C4.1",
+      "klaim": "Akurasi 93,34% Skripsi Telemetri Sawah UII (definisi tunggal: akurasi pembacaan sensor kelembapan tanah FC-28, n = 50, galat rata-rata 6,66% terhadap Soil Meter referensi; tegangan surya open loop 17,36-21,41 V dan close loop berbeban 11,56-12,60 V)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "src/web_templates/partials/simulators_and_labs.html.j2",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_03.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/data/adrs.json",
+        "github_repositories/oktafianbp.github.io/functions/api/card.svg.js",
+        "github_repositories/oktafianbp.github.io/functions/api/jd-match.js",
+        "github_repositories/oktafianbp.github.io/functions/api/mcp.js",
+        "github_repositories/solar-iot-paddy-field-telemetry/README.md",
+        "github_repositories/profile-README/README.md"
+      ],
+      "sumber_file_dan_halaman": "Laporan Tugas Akhir UII (disahkan 26 Juli 2025, penyusun Muhammad Nur Salam & Oktafian Bayu Prakosa, dspace.uii.ac.id/handle/123456789/58423): Tabel 5.1 (n = 50, hal. 75-77, galat rata-rata 6,66%); Tabel 5.2 (6 sampel warna tanah TCS3200, hal. 78) & Gambar 5.1-5.3 (hal. 72-74); Tabel 5.3 open loop (17,36-21,41 V, hal. 79); Tabel 5.4 close loop berbeban (11,56-12,60 V, hal. 80)",
+      "rumus_hitung_ulang": "50 baris Tabel 5.1 (hal. 75-77): (14*5.71 + 13*7.14 + 10*6.25 + 13*7.50) / 50 = 332.76 / 50 = 6.6552% -> 6.66% mean error; 100% - 6.66% = 93.34%",
+      "tingkat_bukti": "lapangan",
+      "izin_publikasi": "PUBLIK",
+      "keputusan": "TAYANG_TERVERIFIKASI_DEFINISI_TUNGGAL_FC28_HAPUS_KONFLASI_10FOLD_NB",
+      "halaman_pdf": "Tabel 5.1 (hal. 75-77), Tabel 5.2 (hal. 78), Gambar 5.1-5.3 (hal. 72-74), Tabel 5.3 (hal. 79), Tabel 5.4 (hal. 80)"
+    },
+    {
+      "ID": "C4.2",
+      "klaim": "Realisasi hardware Skripsi Sawah UII: Arduino UNO (pivot dari NodeMCU ESP32) + SIM7000E + Panel Surya + PWM SCC + Baterai 12 V 7 Ah SLA + Buck XL4015 (pivot dari LM2596) + Tiang 2,2 m (pivot dari 3 m)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_03.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/data/i18n_id.json",
+        "github_repositories/oktafianbp.github.io/data/i18n_phrases_id.json",
+        "github_repositories/solar-iot-paddy-field-telemetry/README.md"
+      ],
+      "sumber_file_dan_halaman": "Laporan Tugas Akhir UII: Tabel 5.5 Pemenuhan Spesifikasi Sistem (hal. 80-81); Tabel 5.8 RAB (hal. 84: Baterai 12V 7Ah); Lampiran foto fisik panel aktual (hal. 91: Arduino Uno, PWM Solar Charge Controller, XL4015, aki SLA 12 V 7 Ah)",
+      "rumus_hitung_ulang": "N/A (verifikasi spesifikasi realisasi Tabel 5.5 hal. 80-81, Tabel 5.8 hal. 84, dan foto fisik Lampiran hal. 91)",
+      "tingkat_bukti": "lapangan",
+      "izin_publikasi": "PUBLIK",
+      "keputusan": "TAYANG_TERVERIFIKASI_SERAGAMKAN_ARDUINO_UNO_PWM_SLA_12V_7AH_XL4015"
+    },
+    {
+      "ID": "C4.3",
+      "klaim": "Klaim lama zero-variance BOM / nol varians Rp 2.302.000 pada RAB Skripsi Sawah UII",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "src/web_templates/app_twin.html.j2",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/solar-iot-paddy-field-telemetry/README.md"
+      ],
+      "sumber_file_dan_halaman": "Laporan Tugas Akhir UII: Tabel 5.8 (hal. 84, jumlah 8 baris tercetak = Rp 1.676.100; total tercetak = Rp 2.302.000) vs Tabel 3.8 (hal. 58, baris Panel Surya = Rp 580.000; 1.676.100 + 580.000 = Rp 2.256.100, selisih Rp 45.900)",
+      "rumus_hitung_ulang": "80000 + 735000 + 65000 + 10000 + 150000 + 440000 + 20000 + 176100 = 1676100; + 580000 (Panel Surya Tabel 3.8) = 2256100 vs tercetak 2302000 (selisih 45900)",
+      "tingkat_bukti": "BELUM_TERBUKTI",
+      "izin_publikasi": "PUBLIK",
+      "keputusan": "HAPUS_ZERO_VARIANCE_BOM_DAN_TURUNKAN_ANGKA_2_302_000_KE_KUALITATIF"
+    },
+    {
+      "ID": "C5.1",
+      "klaim": "Sensitivitas fusi 97,8% dan reduksi alarm palsu -89% (Proyek 07 / Lab 05 ROC sintetis 50.000 frame)",
+      "semua_lokasi_tayang": [
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_05.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/esp32-forest-fire-early-warning/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/oktafianbp.github.io/data/colab_results/lab_05.json (L10-L25, L63-L69)",
+      "rumus_hitung_ulang": "Monte Carlo 50,000 synthetic frames (Temp + MQ135 + IR 2-of-3 majority fusion)",
+      "tingkat_bukti": "simulasi",
+      "izin_publikasi": "PUBLIK_SIMULASI",
+      "keputusan": "WAJIB_LABEL_SIMULASI_DI_SEMUA_KANAL"
+    },
+    {
+      "ID": "C5.2",
+      "klaim": "Verifikasi invariant fuzzer 10.000 pindai 0 pelanggaran keselamatan (Proyek 05 / Lab 06 fuzzer Python, bukan Siemens S7-PLCSIM)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_06.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/functions/api/card.svg.js",
+        "github_repositories/siemens-s7-1200-plc-automation-suite/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/oktafianbp.github.io/data/colab_results/lab_06.json (L3, L15-L18, L146-L152)",
+      "rumus_hitung_ulang": "fuzz_cycles = 10000, safety_violations = 0 (Python FSM property fuzzer, terpisah dari TIA Portal S7-PLCSIM)",
+      "tingkat_bukti": "simulasi",
+      "izin_publikasi": "PUBLIK_SIMULASI",
+      "keputusan": "WAJIB_LABEL_SIMULASI_PYTHON_FUZZER_BUKAN_PLCSIM"
+    },
+    {
+      "ID": "C5.3",
+      "klaim": "Kurva inrush eksponensial DOL 180 A (Proyek 01 / Lab 02)",
+      "semua_lokasi_tayang": [
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_02.json",
+        "github_repositories/oktafianbp.github.io/scripts/simulators.js",
+        "github_repositories/industrial-3phase-motor-protection-scada/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/oktafianbp.github.io/data/colab_results/lab_02.json (L33-L199)",
+      "rumus_hitung_ulang": "I(t) = 180 * exp(-t / 1.15) + I_nom * (1 - exp(-t / 1.15)); max_consec_above_trip_sec = 4.5 s < 7.0 s",
+      "tingkat_bukti": "simulasi",
+      "izin_publikasi": "TERBATAS_ARSITEKTUR_REFERENSI_NDA",
+      "keputusan": "WAJIB_LABEL_SIMULASI_DI_SEMUA_KANAL"
+    },
+    {
+      "ID": "C5.4",
+      "klaim": "Pemisahan slot parkir IR TCRT5000 100,00% (Proyek 09 / Lab 09 Monte Carlo 10.000 uji)",
+      "semua_lokasi_tayang": [
+        "github_repositories/oktafianbp.github.io/data/colab_results/lab_09.json",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/iot-smart-parking-safety-telemetry/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/oktafianbp.github.io/data/colab_results/lab_09.json (L11-L15, L165-L209)",
+      "rumus_hitung_ulang": "Monte Carlo n = 10,000 synthetic ADC trials @ thresh = 850 (FP = 0, FN = 0 -> 100.00%)",
+      "tingkat_bukti": "simulasi",
+      "izin_publikasi": "PUBLIK_SIMULASI",
+      "keputusan": "WAJIB_LABEL_SIMULASI_DI_SEMUA_KANAL"
+    },
+    {
+      "ID": "B1.1",
+      "klaim": "Platform Tata Kelola Biaya Manufaktur Enterprise di PT Industri Kereta Api (Persero): 394 tes otomatis (> 6.255 assertions, 100% lulus), 29 cek Chromium, pemangkasan payload HTTP 304 ETag -85%, dan batasan jujur rantai SHA-256 tanpa kunci kriptografis (DBA write-access caveat + mitigasi Rev B HMAC/WORM/external anchor)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/data/engineering_notes.json",
+        "github_repositories/enterprise-manufacturing-cost-governance/README.md"
+      ],
+      "sumber_file_dan_halaman": "github_repositories/enterprise-manufacturing-cost-governance/README.md & docs/OWASP_SECURITY_CONTROLS.md & src/TamperEvidentAuditChain.php",
+      "rumus_hitung_ulang": "N/A (laporan eksekusi PHPUnit/Chromium terverifikasi + evaluasi kriptografi D9)",
+      "tingkat_bukti": "bench",
+      "izin_publikasi": "TERBATAS_ARSITEKTUR_REFERENSI_NDA",
+      "keputusan": "TAYANG_DENGAN_BATASAN_DBA_SHA256_DAN_REV_B"
+    },
+    {
+      "ID": "B2.1",
+      "klaim": "Kredensial Akademik & Sertifikasi: S.T. Teknik Elektro UII (IPK 3,20/4,00, BAN-PT Unggul, IABEE Washington Accord), ETS TOEFL ITP 590 (Listening 63/68 C1, Cert 1507638), UKK Network Technician PT BEON x MikroTik (SRK/479)",
+      "semua_lokasi_tayang": [
+        "src/cv_ats.html",
+        "src/cv_ats_id.html",
+        "src/portofolio_teknis.html",
+        "github_repositories/oktafianbp.github.io/data/portfolio_content.json",
+        "github_repositories/oktafianbp.github.io/functions/api/dossier.js"
+      ],
+      "sumber_file_dan_halaman": "assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf (Cert 1507638); Sertifikat UKK SRK/479; Ijazah/Transkrip UII",
+      "rumus_hitung_ulang": "N/A (dokumen resmi terverifikasi)",
+      "tingkat_bukti": "lapangan",
+      "izin_publikasi": "PUBLIK",
+      "keputusan": "TAYANG"
+    }
+  ]
+}

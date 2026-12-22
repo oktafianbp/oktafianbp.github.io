@@ -1,30 +1,30 @@
 {
   "slug": "03-edge-tinyml-emlearn-quantization",
   "title": "Lab 03: Edge ML Soil Nitrogen Classifier (Gaussian NB vs emlearn C99 TinyML)",
-  "track": "Track B: Edge IIoT & Applied ML",
+  "track": "Embedded IIoT & Edge ML",
   "colab_url": "https://colab.research.google.com/github/oktafianbp/solar-iot-paddy-field-telemetry/blob/main/notebooks/03_edge_ml_naive_bayes_vs_emlearn_tinyml.ipynb",
   "github_url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry",
   "diagram": "assets/diagrams/colab_03_edge_ml_tinyml_benchmark.svg",
   "kpis": [
     {
-      "label": "10-Fold Accuracy",
+      "label": "FC-28 Moisture Acc",
       "value": "93.34%",
-      "unit": "Gaussian NB"
+      "unit": "n = 50 (Table 5.1)"
     },
     {
       "label": "C99 Footprint",
       "value": "56 B / 4.8 KB",
-      "unit": "NB / RF emlearn"
+      "unit": "NB / RF (Sim)"
     },
     {
-      "label": "MCU Inference",
+      "label": "MCU Inference (Sim)",
       "value": "0.14 ms",
-      "unit": "ESP32 @ 240MHz"
+      "unit": "Simulated Benchmark"
     },
     {
-      "label": "Solar Telemetry",
-      "value": "4G LTE + LiFePO4",
-      "unit": "Field Tested"
+      "label": "Solar Power Rail",
+      "value": "12 V 7 Ah SLA",
+      "unit": "PWM SCC + XL4015"
     }
   ],
   "chart": {
@@ -127,9 +127,10 @@
     ]
   },
   "raw_metrics": {
-    "dataset_samples": 50,
-    "cv_folds": 10,
-    "gnb_accuracy_pct": 93.34,
+    "fc28_moisture_samples": 50,
+    "fc28_mean_error_pct": 6.66,
+    "fc28_moisture_accuracy_pct": 93.34,
+    "thesis_source": "UII B.Eng. Thesis Tabel 5.1 pp. 75-77; Tabel 5.3-5.4 pp. 79-80 (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop); Tabel 5.8 p. 84 (12 V 7 Ah SLA + PWM SCC + XL4015)",
     "gnb_state_bytes": 56,
     "emlearn_rf_c99_bytes": 4868
   },

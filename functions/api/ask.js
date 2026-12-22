@@ -106,7 +106,7 @@ async function handleQuery(rawQuery, mode, context) {
 
   if (!q) {
     return new Response(JSON.stringify({
-      version: "20.0.0",
+      version: "21.0.0",
       grounded: true,
       hallucination_risk: "0%",
       candidate: "Oktafian Bayu Prakosa, S.T.",
@@ -121,7 +121,7 @@ async function handleQuery(rawQuery, mode, context) {
   const bestRow = ranked[0];
   if (!bestRow || bestRow.score < 3) {
     return new Response(JSON.stringify({
-      version: "20.0.0",
+      version: "21.0.0",
       grounded: true,
       hallucination_risk: "0%",
       matched_intent: null,
@@ -172,7 +172,7 @@ async function handleQuery(rawQuery, mode, context) {
     .map((it) => ({ id: it.id, q_en: it.q_en, q_id: it.q_id }));
 
   return new Response(JSON.stringify({
-    version: "20.0.0",
+    version: "21.0.0",
     grounded: true,
     hallucination_risk: "0%",
     synthesis_mode: synthesisMode,

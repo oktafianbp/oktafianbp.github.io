@@ -5180,7 +5180,7 @@ L 795.231496 272.191316
 " style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_17">
-    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="461.759381" y="14.798437" transform="rotate(-0 461.759381 14.798437)">Siemens S7-1200 IEC 61131-3 Timing &amp; Interlock Trace (10,000-Scan Fuzz: 0 Violations)</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #111315" x="461.759381" y="14.798437" transform="rotate(-0 461.759381 14.798437)">Siemens S7-1200 IEC 61131-3 Timing &amp; Interlock Trace (10,000-Scan Python Sim: 0 Violations)</text>
    </g>
   </g>
  </g>

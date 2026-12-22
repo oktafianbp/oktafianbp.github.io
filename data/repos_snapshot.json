@@ -153,7 +153,7 @@
     },
     {
       "name": "power-grid-pdkb-and-solar-pv-engineering",
-      "description": "20 kV live-line (PDKB) IEEE 1366 SAIDI/SAIFI reliability study and JUPAMU 2026 peer-reviewed 600 W off-grid LiFePO4 solar PV street lighting engineering suite.",
+      "description": "20 kV live-line (PDKB) IEEE 1366 Window A reliability study and RTH Cingkrang community solar LED lighting study (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).",
       "language": "Python",
       "stars": 0,
       "forks": 0,

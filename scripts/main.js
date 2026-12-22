@@ -60,6 +60,7 @@
   function applyTheme(mode, announce) {
     var isDark = mode === "dark";
     var rootEl = document.documentElement;
+    var isId = rootEl.lang === "id" || rootEl.getAttribute("data-static-lang") === "id";
     rootEl.classList.add("theme-switching");
     rootEl.dataset.theme = isDark ? "dark" : "light";
     // Flush styles synchronously so dark/light palette snaps atomically without mid-transition contrast drop.
@@ -67,13 +68,27 @@
     rootEl.classList.remove("theme-switching");
     if (themeBtn) {
       themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
-      themeBtn.setAttribute("title", isDark ? "Switch to Drafting Paper Light theme" : "Switch to Carbon Dark theme");
+      themeBtn.setAttribute(
+        "title",
+        isId
+          ? (isDark ? "Ubah ke tema Terang" : "Ubah ke tema Gelap")
+          : (isDark ? "Switch to Drafting Paper Light theme" : "Switch to Carbon Dark theme")
+      );
     }
-    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    if (themeLabel) themeLabel.textContent = isId ? (isDark ? "Terang" : "Gelap") : (isDark ? "Light" : "Dark");
     try { localStorage.setItem("obp-theme-v9", isDark ? "dark" : "light"); } catch (_e) {}
-    if (announce) showToast(isDark ? "Carbon Dark theme active." : "Drafting Paper Light theme active.");
+    if (announce) {
+      showToast(
+        isId
+          ? (isDark ? "Tema Gelap aktif." : "Tema Terang aktif.")
+          : (isDark ? "Carbon Dark theme active." : "Drafting Paper Light theme active.")
+      );
+    }
   }
   applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+  window.addEventListener("obp:langchange", function () {
+    applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+  });
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -191,22 +206,12 @@
         btn.classList.toggle("is-active", isMatch);
         btn.classList.toggle("active", isMatch);
       });
-      // Adapt primary Hero CV CTA & dossier card highlight to exact role track
+      // Keep Consolidated Master CV card highlighted regardless of role lens
       var heroCta = document.querySelector(".hero-ctas .btn-primary");
-      var cvA = byId("cv-link-track-a");
-      var cvB = byId("cv-link-track-b");
       var cvM = byId("cv-link-master");
-      if (cvM) cvM.classList.remove("cv-card-primary");
-      if (cvA) cvA.classList.toggle("cv-card-primary", normTrack === "power" || normTrack === "datacenter");
-      if (cvB) cvB.classList.toggle("cv-card-primary", normTrack === "systems");
-      if (heroCta) {
-        if (normTrack === "systems" && cvB) {
-          heroCta.setAttribute("href", "#cv-link-track-b");
-          heroCta.textContent = "Download Track B CV (PDF)";
-        } else if ((normTrack === "power" || normTrack === "datacenter") && cvA) {
-          heroCta.setAttribute("href", "#cv-link-track-a");
-          heroCta.textContent = "Download Track A CV (PDF)";
-        }
+      if (cvM) cvM.classList.add("cv-card-primary");
+      if (heroCta && cvM) {
+        heroCta.setAttribute("href", "#cv-link-master");
       }
       // Prioritize 20 kV reliability & 15 kW motor protection first for datacenter track
       if (normTrack === "datacenter") {
@@ -237,7 +242,7 @@
   var i18nEn = {};
   var i18nId = null;
   var i18nPhrasesId = null;
-  var curLang = "en";
+  var curLang = document.documentElement.getAttribute("data-static-lang") === "id" ? "id" : "en";
   var SKIP_TAGS = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, SVG: 1, TEXTAREA: 1, INPUT: 1, KBD: 1 };
 
   var modelsKbRaw = "515.4";
@@ -326,11 +331,13 @@
     [/\bPassed\b/g, "Lolos"],
     [/\bHealthy\b/g, "Sehat"],
     [/\bReady\b/g, "Siap"],
-    [/\b18,143\.2\s*kWh\b/g, "18.143,2 kWh"],
     [/\b25\.64\s*A\b/g, "25,64 A"],
     [/\b29\.49\s*A\b/g, "29,49 A"],
+    [/\b29\.14\s*A\b/g, "29,14 A"],
+    [/\b16\.30\s*kW\b/g, "16,30 kW"],
     [/\b7\.0\s*s\b/g, "7,0 dtk"],
-    [/\b87\.6%/g, "87,6%"],
+    [/\b53\.4%/g, "53,4%"],
+    [/\b68\.4%/g, "68,4%"],
     [/\b93\.34%/g, "93,34%"],
     [/\bEast Java\b/g, "Jawa Timur"],
     [/\bCentral Java\b/g, "Jawa Tengah"],
@@ -490,16 +497,27 @@
       document.title = origDocTitle;
       return;
     }
-    var p = (window.location.pathname || "").toLowerCase();
+    var p = (window.location.pathname || "").toLowerCase().replace(/\/index\.html$/, "/");
     if (p.indexOf("/scada/") !== -1) document.title = "Ruang Kontrol SCADA ISA-101 | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/plc-studio/") !== -1) document.title = "Studio PLC Siemens S7-1200 & Modbus | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/twin/") !== -1) document.title = "Simulasi Digital 2.5D | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/design-system/") !== -1) document.title = "Sistem Desain, Kontras APCA & SBOM | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/api-docs/") !== -1) document.title = "Dokumentasi OpenAPI 3.1 & Server MCP | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/3d-showcase/") !== -1) document.title = "Galeri 3D Blender CAD (7 GLB: 6 Sistem + 1 Peta Jawa) | Oktafian Bayu Prakosa, S.T.";
-    else if (p.indexOf("/notes/") !== -1) document.title = "Catatan Lapangan Rekayasa | Oktafian Bayu Prakosa, S.T.";
-    else if (p.indexOf("/labs/") !== -1) document.title = "Laporan Simulasi Rekayasa (9 Lab) | Oktafian Bayu Prakosa, S.T.";
-    else if (p.indexOf("/projects/") !== -1) document.title = "Studi Kasus Rekayasa | Oktafian Bayu Prakosa, S.T.";
+    else if (p === "/notes/") document.title = "Catatan Lapangan Rekayasa | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/notes/") !== -1) {
+      var nParts = origDocTitle.split("|");
+      var nHead = normPhrase(nParts[0] || "");
+      var nMapped = (i18nPhrasesId && i18nPhrasesId[nHead]) || nHead;
+      document.title = (nMapped || "Catatan Lapangan") + " | Catatan Lapangan Rekayasa";
+    } else if (p === "/labs/") document.title = "Laporan Simulasi Rekayasa (9 Lab) | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/labs/") !== -1) {
+      var lParts = origDocTitle.split("|");
+      var lHead = normPhrase(lParts[0] || "");
+      var lMapped = (i18nPhrasesId && i18nPhrasesId[lHead]) || lHead;
+      document.title = (lMapped || "Laporan Lab") + " | Laporan Rekayasa";
+    } else if (p === "/projects/") document.title = "Studi Kasus Rekayasa | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/projects/") !== -1) document.title = origDocTitle;
     else document.title = "Oktafian Bayu Prakosa, S.T. | Engineer Elektro, Tenaga & Otomasi";
   }
 
@@ -574,6 +592,13 @@
   }
 
   function toggleLang() {
+    var altUrl = langBtn && langBtn.getAttribute("data-alt-lang-url");
+    if (altUrl) {
+      var next = curLang === "en" ? "id" : "en";
+      try { localStorage.setItem("obp-lang", next); } catch (_e) {}
+      window.location.href = altUrl;
+      return;
+    }
     applyLanguage(curLang === "en" ? "id" : "en", true);
   }
   if (langBtn) langBtn.addEventListener("click", toggleLang);
@@ -582,9 +607,27 @@
     toggleLang();
   });
   try {
-    var qLang = new URLSearchParams(window.location.search).get("lang");
-    if (qLang === "id" || (!qLang && localStorage.getItem("obp-lang") === "id")) {
-      applyLanguage("id", false);
+    var isStaticIdPage = document.documentElement.getAttribute("data-static-lang") === "id";
+    if (isStaticIdPage) {
+      curLang = "id";
+      document.documentElement.lang = "id";
+      [langBtn, mobileLangBtn].filter(Boolean).forEach(function (b) {
+        b.setAttribute("aria-pressed", "true");
+      });
+      if (langLabel) langLabel.textContent = "ID | EN";
+      try { localStorage.setItem("obp-lang", "id"); } catch (_e) {}
+    } else {
+      var qLang = new URLSearchParams(window.location.search).get("lang");
+      var altOnLoad = langBtn && langBtn.getAttribute("data-alt-lang-url");
+      if (qLang === "id") {
+        if (altOnLoad) {
+          window.location.replace(altOnLoad + (window.location.hash || ""));
+        } else {
+          applyLanguage("id", false);
+        }
+      } else if (!altOnLoad && localStorage.getItem("obp-lang") === "id") {
+        applyLanguage("id", false);
+      }
     }
   } catch (_e) {}
 
@@ -692,9 +735,13 @@
     { label: "Flagship Works Overview", meta: "Home", keys: "top work portfolio", run: function () { navTo("index.html#work"); } },
     { label: "Case Study 01: 15 kW Motor SCADA", meta: "Project", keys: "motor scada pm2230 modbus", run: function () { navTo("projects/motor-scada/"); } },
     { label: "Case Study 02: 20 kV Distribution & PDKB Reliability (Intern)", meta: "Project", keys: "pln pdkb saidi saifi 20kv distribution", run: function () { navTo("projects/pln-20kv-pdkb/"); } },
-    { label: "Case Study 03: 600 Wp Off-Grid Solar PV (RTH Cingkrang)", meta: "Project", keys: "kkn solar pv jupamu cingkrang tepus lifepo4", run: function () { navTo("projects/kkn-rth-cingkrang-solar/"); } },
+    { label: "Case Study 03: Solar-Powered LED Street Lighting Study (RTH Cingkrang)", meta: "Project", keys: "kkn solar led jupamu cingkrang tepus", run: function () { navTo("projects/kkn-rth-cingkrang-solar/"); } },
     { label: "Case Study 04: Enterprise Cost Governance (Reference Architecture)", meta: "Project", keys: "laravel sha256 rbac audit governance", run: function () { navTo("projects/enterprise-cost-governance/"); } },
-    { label: "Case Study 05: S7-1200 PLC & Edge IIoT", meta: "Project", keys: "siemens plc twincat paddy fire", run: function () { navTo("projects/s7-1200-plc-edge-iiot/"); } },
+    { label: "Case Study 05: Siemens S7-1200 PLC Automation Suite", meta: "Project", keys: "siemens plc twincat bottling interlock", run: function () { navTo("projects/s7-1200-plc-suite/"); } },
+    { label: "Case Study 06: Solar 4G LTE Paddy Telemetry & Soil Classifier (UII Thesis)", meta: "Project", keys: "thesis paddy solar fc28 tcs3200 sla naive bayes", run: function () { navTo("projects/solar-paddy-telemetry/"); } },
+    { label: "Case Study 07: ESP32 Multi-Sensor Forest Fire Early Warning", meta: "Project", keys: "fire ews esp32 mq135 dht11 ir flame", run: function () { navTo("projects/forest-fire-ews/"); } },
+    { label: "Case Study 08: ESP32 Hydroponic Climate & Ultrasonic Telemetry", meta: "Project", keys: "hydroponic esp32 dht22 hcsr04 php mysql", run: function () { navTo("projects/hydroponic-telemetry/"); } },
+    { label: "Case Study 09: Dual-Controller Smart Parking Safety Telemetry", meta: "Project", keys: "parking arduino esp8266 uart tcrt5000 ldr", run: function () { navTo("projects/smart-parking-telemetry/"); } },
     { label: "All Verified Skills & Specializations (L0-L4)", meta: "Skills", keys: "skills matrix specialization plc scada laravel python puil", run: function () { navTo("index.html#skills-matrix"); } },
     { label: "All 9 Zero-Login Colab Engineering Reports (+2 WASM)", meta: "Labs", keys: "colab pandapower pvlib tinyml var roc hydroponic parking wasm marimo", run: function () { navTo("labs/"); } },
     { label: "Live Python WASM: Lab 02 Motor Inrush (marimo)", meta: "WASM", keys: "wasm pyodide marimo motor inrush ct", run: function () { navTo("labs/02-iec60947-motor-inrush-ct/wasm/"); } },
@@ -921,11 +968,11 @@
   if (briefEnBtn) {
     briefEnBtn.addEventListener("click", function () {
       copyText(
-        "Oktafian Bayu Prakosa, S.T. | Electrical, Power & Automation Engineer (IABEE Electrical Engineering, IEA Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) 20 kV Distribution & PDKB: 347 live-line jobs across a regional 20 kV distribution network (> 55% SAIDI cut, 18,143.2 kWh preserved, 0 HSE/K3 incidents).\n" +
-        "2) 15 kW Motor Protection & SCADA (PT INKA (Persero)): Dual-Core ESP32 SCADA (< 10 ms HMI, IEC 60947-4-1) + audited enterprise Laravel 11 cost governance (394 automated tests, -85% ETag, SHA-256 chain).\n" +
-        "3) Published 600 Wp Solar PV (87.6% CAPEX cut, DOI 10.66031/jupamu.v1i3.297) & 9 zero-login Colab reports (+2 Pyodide WASM).\n" +
-        "Portfolio & CVs: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
+        "Oktafian Bayu Prakosa, S.T. | Electrical, Automation & Industrial Software Engineer (IABEE Electrical Engineering, IEA Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
+        "1) 20 kV Distribution & PDKB (PT PLN Intern): Window A (Jan + Mar-Jun) aggregate SAIDI -53.4%, SAIFI -68.4%, 0 HSE/K3 incidents, 0 outages during PEPARNAS XVII.\n" +
+        "2) 15 kW Motor Protection & Enterprise Software (PT INKA Intern): Dual-Core ESP32 SCADA (10 ms Core 0 HMI, 500 ms Core 1 guard, 7.0 s debounce) + Laravel 11 cost governance (394 tests, -85% ETag, SHA-256 chain).\n" +
+        "3) Co-authored JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297), UII Solar Paddy Thesis (FC-28 93.34%, 12 V 7 Ah SLA), Siemens S7-1200 PLC, & 9 zero-login Colab reports.\n" +
+        "Portfolio & Master CV: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
         "Copied 10-second English hiring brief to clipboard."
       );
     });
@@ -934,11 +981,11 @@
   if (briefIdBtn) {
     briefIdBtn.addEventListener("click", function () {
       copyText(
-        "Oktafian Bayu Prakosa, S.T. | Engineer Elektro, Tenaga & Otomasi (S1 Teknik Elektro UII terakreditasi IABEE Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) Distribusi 20 kV & PDKB: 347 pekerjaan bertegangan melayani jaringan distribusi 20 kV regional (SAIDI turun > 55%, 18.143,2 kWh terselamatkan, 0 insiden HSE/K3).\n" +
-        "2) PT INKA (Persero): Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (< 10 ms HMI, IEC 60947-4-1) + API tata kelola biaya enterprise teraudit Laravel 11 (394 tes otomatis, -85% ETag, rantai SHA-256).\n" +
-        "3) Publikasi PLTS 600 Wp (hemat CAPEX 87,6%, DOI 10.66031/jupamu.v1i3.297) & 9 laporan Colab tanpa login (+2 Pyodide WASM).\n" +
-        "Portofolio & CV: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
+        "Oktafian Bayu Prakosa, S.T. | Engineer Elektro, Otomasi & Perangkat Lunak Industri (S1 Teknik Elektro UII terakreditasi IABEE Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
+        "1) Distribusi 20 kV & PDKB (Magang PT PLN): Jendela A (Jan + Mar-Jun) SAIDI turun 53,4%, SAIFI turun 68,4%, 0 insiden HSE/K3, 0 padam saat PEPARNAS XVII.\n" +
+        "2) PT INKA (Persero): Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (HMI Core 0 10 ms, Core 1 500 ms, tunda 7,0 dtk) + API tata kelola biaya Laravel 11 (394 tes, -85% ETag, rantai SHA-256).\n" +
+        "3) Rekan penulis JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297), Skripsi Sawah Surya UII (FC-28 93,34%, SLA 12 V 7 Ah), PLC S7-1200, & 9 laporan Colab.\n" +
+        "Portofolio & Master CV: https://oktafianbp.github.io/id/ | Email: ooktafian77@gmail.com",
         "Ringkasan HRD Bahasa Indonesia berhasil disalin."
       );
     });
@@ -1271,7 +1318,7 @@
     var spAdmin = new URLSearchParams(window.location.search || "");
     if (spAdmin.get("admin") === "1") {
       var admScript = document.createElement("script");
-      admScript.src = ROOT + "scripts/admin_presenter.js?v=20.0.0";
+      admScript.src = ROOT + "scripts/admin_presenter.js?v=21.0.0";
       admScript.defer = true;
       document.head.appendChild(admScript);
     }

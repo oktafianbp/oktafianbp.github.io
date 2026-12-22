@@ -1,5 +1,5 @@
 {
-  "version": "20.0.0",
+  "version": "21.0.0",
   "policy": "Zero hallucination, zero private PII, zero per-course letter grades. Every fact traces verbatim to CV, LinkedIn, PT INKA (Persero), PT PLN (Persero), UII Thesis, MADR ADRs, and JUPAMU DOI.",
   "intents": [
     {
@@ -105,23 +105,20 @@
         "pdkb",
         "saidi",
         "saifi",
-        "kwh",
-        "18143",
-        "18,143",
-        "surakarta",
-        "pdkb",
         "peparnas",
-        "k3",
         "switchgear",
-        "live line"
+        "live-line",
+        "window a",
+        "53.4",
+        "68.4"
       ],
       "q_en": "What were the verified PT PLN 20 kV PDKB & PEPARNAS XVII results?",
       "q_id": "Apa hasil terukur magang PT PLN 20 kV PDKB dan siaga PEPARNAS XVII?",
-      "a_en": "At PT PLN (Persero) (Oct-Nov 2024), Oktafian assisted HSE/K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. In a management-approved report covering 347 PDKB live-line jobs across a regional 20 kV distribution network, PDKB cut SAIDI > 55% and SAIFI 68%, preserving 18,143.2 kWh (isolating incomplete baseline rows honestly).",
-      "a_id": "Di PT PLN (Persero) (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden HSE/K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Analisis laporan resmi atas 347 pekerjaan PDKB (jaringan distribusi 20 kV regional) membuktikan penurunan SAIDI > 55% dan SAIFI 68%, menyelamatkan 18.143,2 kWh energi utilitas.",
+      "a_en": "At PT PLN (Persero) (Oct-Nov 2024), Oktafian assisted HSE/K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. Using uniform Window A (Jan + Mar-Jun, excluding February where the no-PDKB SAIDI baseline is absent), aggregate SAIDI fell 53.4% and SAIFI fell 68.4%. Cumulative kWh and unit count remain qualitative pending physical signed-report reconciliation.",
+      "a_id": "Di PT PLN (Persero) (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden HSE/K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Dengan metode Jendela A seragam (Jan + Mar-Jun, mengecualikan Februari yang tidak memiliki baseline SAIDI tanpa PDKB), SAIDI agregat turun 53,4% dan SAIFI turun 68,4%. Total kWh kumulatif dan jumlah pekerjaan ditahan sebagai deskripsi kualitatif hingga rekonsiliasi laporan fisik selesai.",
       "citations": [
         {
-          "label": "20 kV & Solar Case Study",
+          "label": "20 kV PDKB Case Study",
           "href": "projects/pln-20kv-pdkb/"
         },
         {
@@ -130,7 +127,7 @@
         },
         {
           "label": "Grid Lab 01",
-          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
+          "href": "labs/01-pln-20kv-pdkb-lcoe/"
         }
       ],
       "followups": [
@@ -142,25 +139,21 @@
     {
       "id": "jupamu_solar_pv",
       "keywords": [
-        "solar",
-        "pv",
-        "plts",
-        "600 w",
-        "600 wp",
         "jupamu",
-        "doi",
-        "lifepo4",
+        "solar",
+        "led",
+        "plts",
+        "cingkrang",
+        "tepus",
         "gunung kidul",
-        "capex",
-        "87.6",
-        "kkn",
-        "pju",
-        "street light"
+        "doi",
+        "10.66031",
+        "kkn"
       ],
-      "q_en": "Tell me about the JUPAMU 2026 peer-reviewed Solar PV publication.",
-      "q_id": "Bagaimana detail publikasi ilmiah PLTS 600 Wp di JUPAMU 2026?",
-      "a_en": "Oktafian led a 5-member multidisciplinary team in Gunung Kidul commissioning six 100 Wp (600 Wp total) off-grid LiFePO4 solar street lights with automatic LDR dusk-to-dawn control (11-12 hr/night, 20-36 hr reserve). Unit cost reached Rp 253,000 vs Rp 2,036,000 for grid extension (87.6% CAPEX savings), published in JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297.",
-      "a_id": "Oktafian memimpin tim 5 anggota di Gunung Kidul merancang dan mengoperasikan 6 titik PJU PLTS off-grid 100 Wp (total 600 Wp, baterai LiFePO4 cadangan 20-36 jam, kontrol LDR 11-12 jam/malam) dengan efisiensi CAPEX 87,6% (Rp 253.000 vs Rp 2.036.000 tarik jaringan), terbit di JUPAMU Vol. 1 No. 3 (Mei 2026), DOI 10.66031/jupamu.v1i3.297.",
+      "q_en": "Tell me about the JUPAMU 2026 community-service solar lighting publication.",
+      "q_id": "Bagaimana detail publikasi pengabdian masyarakat PJU LED surya di JUPAMU 2026?",
+      "a_en": "Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran roughly 11 to 12 hours per night, and less on overcast days (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297; First Author: Hasbi Nur Prasetyo Wisudawan; Co-Author: Oktafian Bayu Prakosa).",
+      "a_id": "Rekan penulis kajian pengabdian masyarakat tentang enam titik penerangan LED tenaga surya di RTH Cingkrang, Gunung Kidul. Selama pengujian sekitar satu pekan, lampu menyala kira-kira 11 sampai 12 jam per malam, dan lebih singkat saat mendung (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297; Penulis 1: Hasbi Nur Prasetyo Wisudawan; Rekan Penulis: Oktafian Bayu Prakosa).",
       "citations": [
         {
           "label": "Verify DOI 10.66031",
@@ -168,17 +161,17 @@
           "ext": true
         },
         {
-          "label": "2.5D Solar PV Twin (/twin/)",
-          "href": "twin/"
+          "label": "RTH Cingkrang Case Study",
+          "href": "projects/kkn-rth-cingkrang-solar/"
         },
         {
-          "label": "Solar LCOE Lab 01",
-          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
+          "label": "Lab 01 Night Simulation",
+          "href": "labs/01-pln-20kv-pdkb-lcoe/"
         }
       ],
       "followups": [
         "star_kkn_solar_leadership",
-        "adr_0004_pdkb_lifepo4",
+        "adr_0004_pdkb_window_a",
         "pln_pdkb_results"
       ]
     },
@@ -206,8 +199,8 @@
       "a_id": "Oktafian memprogram 10 modul LAD/FBD/SCL pada Siemens TIA Portal (CPU 1214) dan Beckhoff TwinCAT 3 Structured Text. Lini pengisian botol otomatisnya menerapkan E-Stop Normally Closed (%I0.1 fail-safe bila kabel putus), interlock mutual-exclusion Konveyor (%Q0.0) vs Katup Isi (%Q0.1) dengan 0 overlap di 10.000 scan, pemanas < 63 °C, dan alarm level < 50 L.",
       "citations": [
         {
-          "label": "PLC Case Study",
-          "href": "projects/s7-1200-plc-edge-iiot/"
+          "label": "PLC S7-1200 Case Study",
+          "href": "projects/s7-1200-plc-suite/"
         },
         {
           "label": "Live PLC Studio (/plc-studio/)",
@@ -275,25 +268,21 @@
       "keywords": [
         "thesis",
         "skripsi",
+        "uii",
+        "dspace",
+        "58423",
         "paddy",
         "sawah",
         "93.34",
-        "naive bayes",
-        "sim7000e",
-        "4g",
-        "lte",
+        "fc-28",
         "tcs3200",
-        "2302000",
-        "2.30m",
-        "dspace",
-        "emlearn",
-        "tinyml",
-        "56 b"
+        "sla",
+        "naive bayes"
       ],
-      "q_en": "How did the UII solar 4G LTE thesis achieve 93.34% on-device ML accuracy?",
-      "q_id": "Bagaimana detail skripsi IoT sawah 4G LTE tenaga surya & Naive Bayes 93,34%?",
-      "a_en": "Oktafian's defended UII undergraduate thesis deployed an off-grid 2.2 m solar telemetry pole (21.41 V solar open-loop regulated to 12.00 V via XL4015, ~2.8-day autonomy) combining SIM7000E 4G LTE/NB-IoT, FC-28 moisture, and TCS3200 optical RGB sensing. An on-device Gaussian Naive Bayes classifier (6 classes, 56 B SRAM weights) achieved 93.34% field accuracy (n = 50, mean error 6.66%) at an exact Rp 2,302,000 zero-variance BOM, archived openly in UII DSpace (handle 123456789/58423).",
-      "a_id": "Skripsi UII Oktafian membangun tiang telemetri sawah 2,2 m bertenaga surya penuh (21,41 V teregulasi 12,00 V via XL4015, otonomi ~2,8 hari) dengan SIM7000E 4G LTE, sensor kelembapan FC-28, dan TCS3200 RGB. Klasifikasi Gaussian Naive Bayes langsung di perangkat (56 B SRAM) mencapai akurasi lapangan 93,34% (n = 50) tepat sesuai anggaran Rp 2.302.000, tersimpan terbuka di UII DSpace.",
+      "q_en": "What are the verified hardware and accuracy results of the UII solar paddy telemetry thesis?",
+      "q_id": "Apa hasil terverifikasi perangkat keras dan akurasi skripsi telemetri sawah surya UII?",
+      "a_en": "In a 2-person undergraduate thesis team at UII (Muhammad Nur Salam & Oktafian Bayu Prakosa, UII DSpace 123456789/58423), we deployed a 2.2 m solar telemetry pole powered by a 12 V 7 Ah SLA battery, PWM solar charge controller, and XL4015 buck converter (measured open-loop PV 17.36-21.41 V, loaded 11.56-12.60 V) with Arduino UNO + SIM7000E 4G LTE/NB-IoT. FC-28 soil moisture testing achieved 93.34% accuracy (6.66% mean error across n = 50, Table 5.1 pp. 75-77), paired with TCS3200 RGB color classification (Table 5.2 p. 78).",
+      "a_id": "Dalam tim 2 orang skripsi Teknik Elektro UII (Muhammad Nur Salam & Oktafian Bayu Prakosa, UII DSpace 123456789/58423), kami membangun tiang telemetri sawah surya 2,2 m bertenaga aki SLA 12 V 7 Ah, PWM SCC, dan konverter buck XL4015 (tegangan PV open-loop 17,36-21,41 V, berbeban 11,56-12,60 V) dengan Arduino UNO + SIM7000E 4G LTE/NB-IoT. Pengujian kelembapan tanah FC-28 mencapai akurasi 93,34% (galat rata-rata 6,66%, n = 50, Tabel 5.1 hal. 75-77), didampingi klasifikasi warna tanah TCS3200 RGB (Tabel 5.2 hal. 78).",
       "citations": [
         {
           "label": "UII DSpace Handle",
@@ -301,12 +290,12 @@
           "ext": true
         },
         {
-          "label": "Interactive TinyML Lab 03",
-          "href": "labs/03-edge-tinyml-emlearn-quantization/"
+          "label": "Thesis Case Study",
+          "href": "projects/solar-paddy-telemetry/"
         },
         {
-          "label": "2.5D Paddy Twin (/twin/)",
-          "href": "twin/"
+          "label": "Interactive TinyML Lab 03",
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
         }
       ],
       "followups": [
@@ -510,8 +499,8 @@
       ],
       "q_en": "Why is Oktafian suited for Big 4 Technology Risk, OT Security, or ESG?",
       "q_id": "Mengapa cocok untuk Big 4 Technology Risk, OT Security, atau ESG?",
-      "a_en": "He pairs hands-on Purdue L0-L2 OT safety (20 kV PT PLN live switchgear, 5 kV EL817 opto-isolation, hardwired NC PLC interlocks) with enterprise controls: role-based Segregation of Duties (RBAC) across multi-tier roles, OWASP Top 10:2025, append-only SHA-256 tamper detection verified by 394 tests, CycloneDX 1.6 SBOM governance, plus quantified Scope-2 reliability (18,143.2 kWh) and 87.6% off-grid Solar PV ESG economics.",
-      "a_id": "Ia memadukan penguasaan OT lapangan Purdue L0-L2 (20 kV PLN, opto-isolasi 5 kV, interlock PLC NC) dengan tata kelola TI: role-based Segregation of Duties (RBAC) peran berjenjang, OWASP Top 10:2025, audit SHA-256 anti-ubah (394 tes), CycloneDX 1.6 SBOM, serta kuantifikasi ESG kelistrikan 18.143,2 kWh dan efisiensi PLTS 87,6%.",
+      "a_en": "Oktafian bridges physical OT safety (Purdue L0-L2 electrical protection, hardwired NC PLC interlocks) with audited IT governance: role-based Segregation of Duties (RBAC) across multi-tier roles, OWASP Top 10:2025, append-only SHA-256 tamper-detection chains verified by 394 tests (including honest threat-model notes for Rev B HMAC/WORM hardening), CycloneDX 1.6 SBOM governance, plus IEEE 1366 20 kV reliability analysis (Window A: -53.4% SAIDI, -68.4% SAIFI).",
+      "a_id": "Oktafian menjembatani keselamatan OT fisik (proteksi listrik Purdue L0-L2, interlock PLC NC) dengan tata kelola TI teraudit: Segregation of Duties berbasis peran (RBAC), OWASP Top 10:2025, rantai audit SHA-256 yang diverifikasi 394 tes (termasuk catatan jujur model ancaman untuk penguatan HMAC/WORM Rev B), CycloneDX 1.6 SBOM, serta analisis keandalan distribusi 20 kV IEEE 1366 (Jendela A: SAIDI -53,4%, SAIFI -68,4%).",
       "citations": [
         {
           "label": "Cost Governance Study",
@@ -583,8 +572,8 @@
       ],
       "q_en": "Which CV PDF should HR download and how to schedule an interview?",
       "q_id": "CV PDF mana yang paling cocok diunduh HRD dan bagaimana menjadwalkan interview?",
-      "a_en": "Three role-tailored 2-page ATS PDFs are ready on Google Drive: Track A (Power, Protection & PLC/SCADA), Track B (IIoT & Industrial Software), and Master Hybrid (MNC & Big 4). You can email ooktafian77@gmail.com, open the prefilled Gmail/D1 Inbox dialog, download an instant .vcf contact card or .ics interview invite, or personalize links with ?company=...&role=....",
-      "a_id": "Tersedia 3 varian CV ATS 2 halaman di Google Drive: Track A (Power, Proteksi & PLC), Track B (IIoT & Software), dan Master Hybrid. Anda dapat langsung membuka dialog Hire / Contact (Gmail atau Inbox D1), mengunduh kartu kontak .vcf, atau mengunduh undangan kalender .ics.",
+      "a_en": "A single Consolidated Master CV (2-page ATS PDF, available in English and Indonesian editions) plus an 8-Page Technical Engineering Monograph are hosted on Google Drive, covering all PT INKA, PT PLN, PLC/SCADA, IIoT, and enterprise software experience in full. Email ooktafian77@gmail.com or open the Contact dialog directly.",
+      "a_id": "Tersedia Satu Master CV Utama Utuh (PDF ATS 2 halaman versi Bahasa Inggris dan Bahasa Indonesia) disertai Monograf Teknis 8 Halaman di Google Drive yang memuat utuh seluruh pengalaman PT INKA, PT PLN, PLC/SCADA, IIoT, dan perangkat lunak enterprise. Hubungi ooktafian77@gmail.com atau buka dialog Kontak.",
       "citations": [
         {
           "label": "Download 2p ATS CVs",
@@ -759,7 +748,7 @@
         },
         {
           "label": "PLC S7-1200 Case Study",
-          "href": "projects/s7-1200-plc-edge-iiot/"
+          "href": "projects/s7-1200-plc-suite/"
         }
       ],
       "followups": [
@@ -769,29 +758,35 @@
       ]
     },
     {
-      "id": "adr_0004_pdkb_lifepo4",
+      "id": "adr_0004_pdkb_window_a",
       "keywords": [
+        "adr",
         "adr-0004",
-        "adr 0004",
-        "lead acid",
-        "battery",
-        "baterai",
-        "grid extension",
-        "tarik jaringan"
+        "pdkb",
+        "window a",
+        "saidi",
+        "saifi",
+        "february",
+        "baseline",
+        "jupamu",
+        "solar"
       ],
-      "q_en": "ADR-0004: Why choose off-grid LiFePO4 600 Wp over 220 VAC grid extension or lead-acid?",
-      "q_id": "ADR-0004: Mengapa memilih PLTS LiFePO4 600 Wp ketimbang tarik jaringan PLN atau aki lead-acid?",
-      "a_en": "Extending 220 VAC overhead distribution to dispersed peripheral green-space poles in Gunung Kidul cost Rp 2,036,000 per pole vs Rp 253,000 for 100 Wp modular off-grid units (87.6% CAPEX reduction). LiFePO4 was chosen over lead-acid for deeper cycle tolerance, higher thermal stability, and 20-36 hr autonomous reserve under 11-12 hr/night dusk-to-dawn LDR scheduling.",
-      "a_id": "Penarikan kabel 220 VAC ke area RTH/desa membutuhkan biaya Rp 2.036.000/unit dibanding Rp 253.000/unit PLTS otonom 100 Wp (hemat 87,6% CAPEX). Baterai LiFePO4 dipilih daripada lead-acid karena usia siklus jauh lebih panjang, stabilitas termal lebih tinggi, dan cadangan energi 20-36 jam.",
+      "q_en": "Retrospective ADR-0004: Why lock Window A (Jan + Mar-Jun) for PDKB metrics and downgrade inconsistent solar paper claims?",
+      "q_id": "ADR Retrospektif-0004: Mengapa mengunci Jendela A (Jan + Mar-Jun) untuk PDKB dan menurunkan klaim surya yang tidak konsisten?",
+      "a_en": "In the PT PLN internship CSV, February lacks a no-PDKB SAIDI baseline while cumulative kWh shows a 90 kWh discrepancy against the sum of monthly rows. Locking uniform Window A (5 complete months: -53.4% SAIDI, -68.4% SAIFI) and holding unverified cumulative totals qualitative prevents over-reporting. Similarly, auditing the JUPAMU 1(3) paper exposed internal panel/battery specification contradictions and showed the cited baseline was a manual solar system rather than a utility line extension, so all unsupported cost/capacity claims were retired.",
+      "a_id": "Pada CSV magang PT PLN, Februari tidak memiliki baseline SAIDI tanpa PDKB sedangkan total kWh kumulatif berselisih 90 kWh terhadap penjumlahan bulanan. Mengunci Jendela A seragam (5 bulan lengkap: SAIDI -53,4%, SAIFI -68,4%) serta menahan angka kumulatif yang belum terverifikasi fisik mencegah klaim berlebih. Begitu pula audit primer makalah JUPAMU 1(3) mengungkap kontradiksi spesifikasi panel/baterai dan bahwa angka pembanding adalah sistem surya manual, bukan tarikan jaringan utilitas, sehingga seluruh klaim biaya/kapasitas yang tidak didukung diturunkan.",
       "citations": [
         {
-          "label": "JUPAMU Paper DOI",
-          "href": "https://doi.org/10.66031/jupamu.v1i3.297",
-          "ext": true
+          "label": "PLN 20 kV Case Study",
+          "href": "projects/pln-20kv-pdkb/"
         },
         {
-          "label": "2.5D Solar Twin (/twin/)",
-          "href": "twin/"
+          "label": "RTH Cingkrang Case Study",
+          "href": "projects/kkn-rth-cingkrang-solar/"
+        },
+        {
+          "label": "Lab 01 Verification",
+          "href": "labs/01-pln-20kv-pdkb-lcoe/"
         }
       ],
       "followups": [
@@ -1160,8 +1155,8 @@
       ],
       "q_en": "STAR Story: Keeping 20 kV Distribution Reliable Under High-Stakes Event Standby",
       "q_id": "Cerita STAR: Siaga Andal Jaringan 20 kV PT PLN Saat Event Nasional PEPARNAS XVII",
-      "a_en": "Situation: During PT PLN (Persero) utility distribution operations internship & PEPARNAS XVII multi-venue national standby, feeder reliability was mission-critical. Task: Assist HSE/K3-governed energized 20 kV inspections and analyze 347 PDKB jobs across a regional 20 kV distribution network. Action: Checked MV transformers, PMT/LBS/DS switches, protection relays, and audited incomplete PDKB baseline rows transparently rather than inflating results. Result: Zero HSE/K3 safety incidents, zero outages, and > 55% SAIDI / 18,143.2 kWh savings verified.",
-      "a_id": "Situasi: Siaga event nasional PEPARNAS XVII di PT PLN (Persero) menuntut nol gangguan pasokan. Tugas: Mendampingi inspeksi jaringan 20 kV bertegangan berstandar HSE/K3 dan menganalisis 347 pekerjaan PDKB pada jaringan distribusi 20 kV regional. Aksi: Memeriksa trafo, PMT/LBS/DS, relai proteksi, dan memisahkan baris baseline tak lengkap secara jujur. Hasil: 0 insiden HSE/K3, 0 padam, SAIDI turun > 55% (18.143,2 kWh terselamatkan).",
+      "a_en": "Situation: During PT PLN (Persero) utility distribution internship and PEPARNAS XVII multi-venue national standby, feeder reliability was mission-critical. Task: Assist HSE/K3-governed energized 20 kV inspections and audit PDKB reliability logs. Action: Checked MV transformers, PMT/LBS/DS switches, protection relays, and excluded incomplete February SAIDI baselines transparently using uniform Window A (Jan + Mar-Jun). Result: Zero HSE/K3 safety incidents, zero outages during PEPARNAS XVII, and -53.4% aggregate SAIDI / -68.4% SAIFI verified across Window A.",
+      "a_id": "Situasi: Siaga event nasional PEPARNAS XVII di PT PLN (Persero) menuntut nol gangguan pasokan. Tugas: Mendampingi inspeksi jaringan 20 kV bertegangan berstandar HSE/K3 dan mengaudit catatan keandalan PDKB. Aksi: Memeriksa trafo, PMT/LBS/DS, relai proteksi, serta mengecualikan baseline Februari yang tidak lengkap secara transparan dengan Jendela A seragam (Jan + Mar-Jun). Hasil: 0 insiden HSE/K3, 0 padam saat PEPARNAS XVII, dan penurunan SAIDI agregat -53,4% / SAIFI -68,4% pada Jendela A.",
       "citations": [
         {
           "label": "PT PLN Case Study",
@@ -1246,19 +1241,18 @@
       "id": "star_kkn_solar_leadership",
       "keywords": [
         "star",
-        "leadership",
-        "lead",
-        "tim",
-        "team",
-        "5-member",
-        "gunung kidul",
-        "village",
-        "desa"
+        "kkn",
+        "solar",
+        "led",
+        "cingkrang",
+        "jupamu",
+        "community",
+        "team"
       ],
-      "q_en": "STAR Story: Leading Cross-Disciplinary Solar PV Field Commissioning & Publication",
-      "q_id": "Cerita STAR: Memimpin Tim Lintas Disiplin Pemasangan PJU PLTS & Publikasi JUPAMU",
-      "a_en": "Situation: Unlit peripheral village roads faced Rp 2,036,000/unit grid-extension barriers. Task: Lead a 5-member multidisciplinary team from electrical sizing to physical pole commissioning and scientific publication. Action: Engineered 6x 100 Wp (600 Wp) off-grid LiFePO4 + LDR controllers for 11-12 hr/night duty, documented maintenance training for residents, and co-authored the economic/reliability paper. Result: 87.6% CAPEX savings (Rp 253k/unit) and peer-reviewed JUPAMU publication.",
-      "a_id": "Situasi: Jalan desa terpencil terkendala biaya tarik listrik PLN Rp 2.036.000/titik. Tugas: Memimpin tim 5 anggota lintas jurusan dari perhitungan daya hingga pemasangan tiang dan publikasi ilmiah. Aksi: Merancang 6 titik PJU PLTS off-grid 100 Wp LiFePO4 + kontrol otomatis LDR serta pelatihan warga. Hasil: Hemat CAPEX 87,6% (Rp 253 rb/unit) dan terbit di jurnal JUPAMU.",
+      "q_en": "STAR Story: Community-Service Solar LED Lighting Study at RTH Cingkrang (JUPAMU)",
+      "q_id": "Cerita STAR: Kajian Pengabdian Masyarakat PJU LED Surya RTH Cingkrang (JUPAMU)",
+      "a_en": "Situation: RTH Cingkrang in Gunung Kidul needed evening lighting across community gathering zones. Task: Collaborate with the KKN UII team to deploy and test six solar-powered LED lighting points and co-author the field evaluation paper. Action: Installed six autonomous solar LED units, observed roughly one week of dusk-to-dawn operation, and documented findings with First Author Hasbi Nur Prasetyo Wisudawan. Result: Lamps operated roughly 11 to 12 h per night (shorter on overcast days), published in JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297).",
+      "a_id": "Situasi: RTH Cingkrang di Gunung Kidul membutuhkan penerangan malam hari untuk area kegiatan warga. Tugas: Berkolaborasi bersama tim KKN UII memasang dan menguji enam titik penerangan LED tenaga surya serta menjadi rekan penulis artikel evaluasi lapangan. Aksi: Memasang enam unit LED surya otonom, mengamati operasi selama sekitar satu pekan, dan menyusun laporan bersama Penulis 1 Hasbi Nur Prasetyo Wisudawan. Hasil: Lampu menyala kira-kira 11 sampai 12 jam per malam (lebih singkat saat mendung), terbit di JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297).",
       "citations": [
         {
           "label": "Verify JUPAMU DOI",
@@ -1266,13 +1260,13 @@
           "ext": true
         },
         {
-          "label": "2.5D Solar Twin (/twin/)",
-          "href": "twin/"
+          "label": "RTH Cingkrang Case Study",
+          "href": "projects/kkn-rth-cingkrang-solar/"
         }
       ],
       "followups": [
         "jupamu_solar_pv",
-        "adr_0004_pdkb_lifepo4",
+        "adr_0004_pdkb_window_a",
         "pln_pdkb_results"
       ]
     },
@@ -1288,12 +1282,12 @@
       ],
       "q_en": "How were IEEE 1366 SAIDI/SAIFI & incomplete utility rows handled honestly?",
       "q_id": "Bagaimana perhitungan IEEE 1366 SAIDI/SAIFI dan pemisahan data baseline PLN?",
-      "a_en": "SAIDI measures customer minutes interrupted divided by total customers served across the regional 20 kV distribution network, while SAIFI tracks interruption frequency. Rather than fabricating missing feeder outage durations in older baseline logs, Oktafian explicitly quarantined incomplete rows in the Python verification dataset while confirming 18,143.2 kWh preserved across 347 PDKB live-line operations.",
-      "a_id": "SAIDI mengukur total menit padam dibagi jumlah pelanggan pada jaringan distribusi 20 kV regional, sedangkan SAIFI mengukur frekuensi padam. Alih-alih mengarang data baseline lama yang tidak lengkap, Oktafian mengisolasi baris rumpang tersebut di skrip Python sambil membuktikan 18.143,2 kWh terselamatkan dari 347 operasi PDKB bertegangan.",
+      "a_en": "SAIDI measures customer minutes interrupted divided by total customers served, while SAIFI tracks interruption frequency. Rather than fabricating missing February no-PDKB SAIDI values or extrapolating inconsistent cumulative totals, Oktafian locked uniform Window A (Jan + Mar-Jun, 5 complete months) in Python: aggregate SAIDI dropped from 98.75 to 45.97 min (-53.45%) and SAIFI dropped from 7.15 to 2.26 (-68.39%).",
+      "a_id": "SAIDI mengukur total menit padam dibagi jumlah pelanggan, sedangkan SAIFI mengukur frekuensi padam. Alih-alih mengarang baseline SAIDI Februari yang tidak tersedia atau mengekstrapolasi total kumulatif yang belum cocok, Oktafian mengunci Jendela A seragam (Jan + Mar-Jun, 5 bulan lengkap) di Python: SAIDI agregat turun dari 98,75 menjadi 45,97 menit (-53,45%) dan SAIFI turun dari 7,15 menjadi 2,26 (-68,39%).",
       "citations": [
         {
           "label": "Grid & Solar Lab 01",
-          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
+          "href": "labs/01-pln-20kv-pdkb-lcoe/"
         },
         {
           "label": "2.5D Utility Twin (/twin/)",

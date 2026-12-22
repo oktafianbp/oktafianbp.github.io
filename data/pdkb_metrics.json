@@ -1,61 +1,63 @@
 {
-  "official_signed_pdkb_kwh": 18143.197,
-  "pdkb_jobs_total": 347,
-  "network_scope": "Regional 20 kV Distribution Network",
-  "feeder_current_range_a": "90 - 96 A",
-  "esg_tco2e_avoided": 15.78,
-  "pv_600wp_annual_yield_kwh": 1161.8,
-  "capex_reduction_pct": 87.6,
-  "lcoe_median_idr_kwh": 272.8,
-  "lcoe_p95_idr_kwh": 313.0,
+  "window_a_method": "Aggregate Window A (Jan + Mar-Jun, 5 complete baseline months; Feb excluded because saidi_without is missing)",
+  "window_a_saidi_without_sum_min": 98.75,
+  "window_a_saidi_with_sum_min": 45.97,
+  "window_a_saidi_reduction_pct": 53.45,
+  "window_a_saifi_without_sum": 7.15,
+  "window_a_saifi_with_sum": 2.26,
+  "window_a_saifi_reduction_pct": 68.39,
+  "network_scope": "Regional 20 kV Distribution Network (anonymized academic internship summary)",
+  "cumulative_kwh_status": "BELUM_TERBUKTI (90.000 kWh discrepancy between monthly CSV sum and legacy summary; omitted from public numeric claims until verified against physical signed ledger)",
+  "operation_count_status": "BELUM_TERBUKTI (definition and unit reconciliation pending physical signed ledger)",
+  "hse_k3_incidents": 0,
   "monthly_ledger": [
     {
       "month": "Jan 2024",
+      "included_in_window_a": true,
       "saidi_without": 25.0,
       "saidi_with": 13.74,
       "saifi_without": 1.44,
-      "saifi_with": 0.55,
-      "kwh_preserved": 0.0
+      "saifi_with": 0.55
     },
     {
       "month": "Feb 2024",
+      "included_in_window_a": false,
       "saidi_without": null,
       "saidi_with": 14.0,
       "saifi_without": 1.44,
-      "saifi_with": 0.44,
-      "kwh_preserved": 2797.18
+      "saifi_with": 0.44
     },
     {
       "month": "Mar 2024",
+      "included_in_window_a": true,
       "saidi_without": 25.0,
       "saidi_with": 11.82,
       "saifi_without": 1.47,
-      "saifi_with": 0.47,
-      "kwh_preserved": 1354.424
+      "saifi_with": 0.47
     },
     {
       "month": "Apr 2024",
+      "included_in_window_a": true,
       "saidi_without": 14.75,
       "saidi_with": 5.99,
       "saifi_without": 1.41,
-      "saifi_with": 0.41,
-      "kwh_preserved": 4659.513
+      "saifi_with": 0.41
     },
     {
       "month": "May 2024",
+      "included_in_window_a": true,
       "saidi_without": 20.0,
       "saidi_with": 9.06,
       "saifi_without": 1.45,
-      "saifi_with": 0.45,
-      "kwh_preserved": 4004.384
+      "saifi_with": 0.45
     },
     {
       "month": "Jun 2024",
+      "included_in_window_a": true,
       "saidi_without": 14.0,
       "saidi_with": 5.36,
       "saifi_without": 1.38,
-      "saifi_with": 0.38,
-      "kwh_preserved": 5417.696
+      "saifi_with": 0.38
     }
   ]
 }

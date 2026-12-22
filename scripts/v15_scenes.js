@@ -394,7 +394,7 @@
     }, 9.5);
   });
 
-  /* 6. 20 kV PDKB & 600 Wp SOLAR PV STREETLIGHT DIORAMA (/twin/) */
+  /* 6. 20 kV PDKB & SOLAR LED STREETLIGHT DIORAMA (/twin/) */
   OBP.registerScene("twin-grid-solar-3d", function (h, ctx) {
     var hr = Number(ctx.state.hour != null ? ctx.state.hour : 13);
     var isDay = hr >= 6 && hr <= 17;
@@ -409,7 +409,7 @@
       h.addMesh(M.cyl1, { pos: [ix, 0.92, -0.3], scl: [0.12, 0.2, 0.12], color: "#BAE6FD", emissive: "#0284C7", metal: 0.3 });
     });
 
-    // 600 Wp Solar PV Streetlight Pole + Tilted Solar Array + LiFePO4 Box + Night LED Cone
+    // Illustrative Solar LED Streetlight Pole + Tilted Solar Panel + Enclosure + Night LED Cone
     h.addMesh(M.cyl1, { pos: [1.05, -0.05, 0.25], scl: [0.16, 1.75, 0.16], color: "#CBD5E1", metal: 0.85 });
     h.addMesh(M.box1, { pos: [1.05, 0.88, 0.25], rot: [0.38, -0.25, 0], scl: [1.1, 0.06, 0.72], color: "#1D4ED8", emissive: isDay ? "#1E40AF" : "#0B1530", rim: "#FDE68A", metal: 0.65 });
     h.addMesh(M.box1, { pos: [1.05, -0.3, 0.36], scl: [0.34, 0.4, 0.26], color: "#0F766E", metal: 0.55 });

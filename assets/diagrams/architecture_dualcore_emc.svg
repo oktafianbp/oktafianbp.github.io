@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 230" width="860" height="230" role="img" aria-label="Dual-Core FreeRTOS Motor Protection and EMC Panel Isolation Architecture">
   <rect width="860" height="230" fill="#F7F7F4" rx="6"/>
-  <text x="20" y="24" font-family="Georgia, Cambria, serif" font-size="14" font-weight="700" fill="#111315">Fig 1.1: Dual-Core FreeRTOS Protection &amp; EMC Isolation Architecture (Firmware v1.0.0-iec60947)</text>
+  <text x="20" y="24" font-family="Georgia, Cambria, serif" font-size="14" font-weight="700" fill="#111315">Fig 1.1: Dual-Core FreeRTOS Protection &amp; EMC Isolation Architecture (Firmware v1.0.0)</text>
 
   <rect x="16" y="38" width="250" height="176" fill="#FFFFFF" stroke="#D4D8DC" stroke-width="1.2" rx="4"/>
   <text x="26" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0B5D4E">FIELD POWER &amp; SENSING (380 VAC)</text>
@@ -26,7 +26,7 @@
 
   <rect x="304" y="142" width="270" height="62" fill="#FFFFFF" stroke="#0B5D4E" stroke-width="1.2" rx="3"/>
   <text x="312" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0B5D4E">Core 0: Async SCADA &amp; Telemetry Task</text>
-  <text x="312" y="175" font-family="Consolas, monospace" font-size="10" fill="#434B54">&lt; 10 ms Local Web SCADA (STA + SoftAP)</text>
+  <text x="312" y="175" font-family="Consolas, monospace" font-size="10" fill="#434B54">10 ms Core 0 Web SCADA Tick (STA + SoftAP)</text>
   <text x="312" y="191" font-family="Consolas, monospace" font-size="10" fill="#434B54">2 s ThingsBoard MQTT + Left-Duct Relays</text>
 
   <rect x="612" y="38" width="232" height="176" fill="#FFFFFF" stroke="#D4D8DC" stroke-width="1.2" rx="4"/>

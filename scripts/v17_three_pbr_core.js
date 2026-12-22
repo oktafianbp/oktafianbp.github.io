@@ -11,6 +11,7 @@
   var slots = [];
   var manifestPromise = null;
   var threeLoading = null;
+  var glbBufferCache = {};
   var scrollParallaxBound = false;
   var scrollParallaxRaf = 0;
   var sharedRenderer = null;
@@ -66,12 +67,12 @@
     "pbr-pln-pdkb": [
       { mode: "pdkb", exp: 0, en: "Step 1/3: 20 kV Energized Feeder Online", id: "Tahap 1/3: Penyulang 20 kV Bertegangan Aktif" },
       { mode: "pdkb", exp: 0.35, en: "Step 2/3: PDKB Boom & Bypass Jumper Live (0 HSE/K3 incidents)", id: "Tahap 2/3: Boom PDKB & Jumper Bypass Aktif (0 insiden HSE/K3)" },
-      { mode: "pdkb", exp: 0, en: "Step 3/3: PMT/LBS Verified (18,143.2 kWh Saved)", id: "Tahap 3/3: PMT/LBS Terjaga (18.143,2 kWh Aman)" },
+      { mode: "pdkb", exp: 0, en: "Step 3/3: PMT/LBS Verified (Window A: -53.4% SAIDI)", id: "Tahap 3/3: PMT/LBS Terjaga (Jendela A: SAIDI -53,4%)" },
     ],
     "pbr-kkn-cingkrang": [
-      { mode: "day", hour: 11, exp: 0, en: "Step 1/3: 11:00 WIB Solar Charge 600 Wp -> LiFePO4", id: "Tahap 1/3: 11:00 WIB Pengisian Surya 600 Wp -> LiFePO4" },
+      { mode: "day", hour: 11, exp: 0, en: "Step 1/3: 11:00 WIB Daytime Solar Charging (Illustrative)", id: "Tahap 1/3: 11:00 WIB Pengisian Surya Siang (Ilustratif)" },
       { mode: "night", hour: 18, exp: 0.2, en: "Step 2/3: 18:00 WIB Dusk LDR Trigger", id: "Tahap 2/3: 18:00 WIB Pemicu LDR Senja" },
-      { mode: "night", hour: 21, exp: 0, en: "Step 3/3: 21:00 WIB 6 Instanced Poles Active (-87.6%)", id: "Tahap 3/3: 21:00 WIB 6 Tiang PJU Menyala (-87,6%)" },
+      { mode: "night", hour: 21, exp: 0, en: "Step 3/3: 21:00 WIB 6 LED Points Active (~11-12 h/night)", id: "Tahap 3/3: 21:00 WIB 6 Titik LED Menyala (~11-12 jam/malam)" },
     ],
     "pbr-plc-s71200": [
       { mode: "run", exp: 0, en: "Step 1/4: Q0.0 Conveyor Transport -> I0.2 Sensor", id: "Tahap 1/4: Konveyor Q0.0 -> Sensor I0.2" },
@@ -154,6 +155,19 @@
       });
     }
     return threeLoading;
+  }
+
+  function fetchGlbBuffer(url) {
+    if (!glbBufferCache[url]) {
+      glbBufferCache[url] = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error("GLB HTTP " + r.status);
+        return r.arrayBuffer();
+      }).catch(function (err) {
+        delete glbBufferCache[url];
+        throw err;
+      });
+    }
+    return glbBufferCache[url];
   }
 
   function loadManifest() {
@@ -579,7 +593,7 @@
     if (k === "pbr-pln-pdkb") {
       var out = st.mode === "outage";
       return [
-        { pos: [-0.28, 2.26 + exp * 0.55, -0.42], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : (isId ? "20 kV PDKB AKTIF · 347 TITIK · 0 INSIDEN HSE/K3" : "20 kV PDKB LIVE · 347 JOBS · 0 HSE/K3 INCIDENTS"), col: out ? "#FDA4AF" : "#FDE68A" },
+        { pos: [-0.28, 2.26 + exp * 0.55, -0.42], text: out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE") : (isId ? "20 kV PDKB AKTIF · SAIDI -53,4% · 0 K3" : "20 kV PDKB LIVE · SAIDI -53.4% · 0 HSE/K3"), col: out ? "#FDA4AF" : "#FDE68A" },
         { pos: [-1.62, 0.64 + exp * 0.20, -0.35], text: out ? "PMT OPEN" : "PMT / LBS CLOSED", col: out ? "#FDA4AF" : "#5EEAD4" },
       ];
     }
@@ -590,7 +604,7 @@
         { pos: [-1.42, 0.42 + exp * 0.25, -1.04], text: isId ? "PANGGUNG" : "STAGE", col: "#CBD5E1" },
         { pos: [1.22, 0.38 + exp * 0.20, -0.78], text: isId ? "TAMAN" : "GARDEN", col: "#86EFAC" },
         { pos: [0.0, -0.15 + exp * 0.14, 1.38], text: isId ? "PARKIR" : "PARKING", col: "#93C5FD" },
-        { pos: [0.0, 1.66 + exp * 0.52, 0.0], text: ng ? "RTH CINGKRANG · LDR ON (6x100 Wp)" : "RTH CINGKRANG · LiFePO4 CHARGE", col: ng ? "#FDE68A" : "#5EEAD4" },
+        { pos: [0.0, 1.66 + exp * 0.52, 0.0], text: ng ? "RTH CINGKRANG · 6 LED POINTS (~11-12 h)" : "RTH CINGKRANG · DAYTIME SOLAR CHARGE", col: ng ? "#FDE68A" : "#5EEAD4" },
       ];
     }
     if (k === "pbr-plc-s71200") {
@@ -749,7 +763,7 @@
         if (MeshoptDecoder && typeof loader.setMeshoptDecoder === "function") {
           loader.setMeshoptDecoder(MeshoptDecoder);
         }
-        loader.load(getRootPrefix() + rel, function (gltf) {
+        var onParsed = function (gltf) {
           slot.base = createBaseScene(slot.kind === "pbr-java-career-map" ? 0x090f17 : 0x0b1017, true);
           slot.modelRoot = gltf.scene;
           slot.nodes = indexGlbNodes(gltf.scene);
@@ -760,7 +774,8 @@
           slot.loading = false;
           bindScrollParallaxForSlot(slot);
           kickLoop();
-        }, undefined, function () {
+        };
+        var onErr = function () {
           slot.loading = false;
           var media = slot.canvas.closest(".studio-3d-media");
           if (media) media.classList.add("is-photo-mode");
@@ -769,7 +784,11 @@
             heroWrap.classList.remove("is-3d-live");
             heroWrap.classList.add("is-2d-fallback");
           }
-        });
+        };
+        var fullUrl = getRootPrefix() + rel;
+        fetchGlbBuffer(fullUrl).then(function (buf) {
+          loader.parse(buf.slice(0), "", onParsed, onErr);
+        }).catch(onErr);
       });
     });
   }
@@ -1254,8 +1273,8 @@
           var isId = lang() === "id";
           var desc = {
             uii: isId ? "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (IABEE Washington Accord), Skripsi 4G LTE/NB-IoT 93,34%, Lab PLC S7-1200, TOEFL ITP 590." : "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (IABEE Washington Accord), 4G LTE/NB-IoT Thesis 93.34%, S7-1200 Lab, TOEFL ITP 590.",
-            pln: isId ? "Operasi Distribusi PT PLN (Kerja Praktik, Okt - Nov 2024): 347 pekerjaan PDKB 20 kV, 18.143,2 kWh terselamatkan, SAIDI > 55%, SAIFI 68%, 0 insiden HSE/K3." : "Utility Distribution Placement at PT PLN (Oct - Nov 2024): 347 live-line 20 kV PDKB jobs, 18,143.2 kWh saved, > 55% SAIDI, 68% SAIFI, 0 HSE/K3 incidents.",
-            kkn: isId ? "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Koordinator tim 5 orang, 6 tiang PJU surya 100 Wp LiFePO4, hemat CAPEX 87,6%, JUPAMU DOI 10.66031." : "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): 5-member team coordinator, 6 x 100 Wp LiFePO4 solar poles, 87.6% CAPEX cut, JUPAMU DOI 10.66031.",
+            pln: isId ? "Operasi Distribusi PT PLN (Kerja Praktik, Okt - Nov 2024): PDKB 20 kV (Jendela A: SAIDI -53,4%, SAIFI -68,4%), 0 insiden HSE/K3." : "Utility Distribution Placement at PT PLN (Oct - Nov 2024): 20 kV PDKB (Window A: SAIDI -53.4%, SAIFI -68.4%), 0 HSE/K3 incidents.",
+            kkn: isId ? "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Rekan penulis kajian 6 titik PJU LED surya (~11-12 jam/malam, uji ~1 pekan), JUPAMU DOI 10.66031." : "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Co-authored 6-point solar LED lighting study (~11-12 h/night, ~1-week test), JUPAMU DOI 10.66031.",
             inka: isId ? "Pengembangan Rekayasa PT INKA (Magang, Agu 2026 - Kini): Proteksi Motor 3 fasa 15 kW Web SCADA Dual-Core + Platform Estimasi Biaya Multi-Divisi (394 tes)." : "Industrial Engineering Placement at PT INKA (Aug 2026 - Present): 15 kW 3-Phase Motor Protection Web SCADA + Multi-Division Cost Platform (394 tests).",
           };
           infoEl.textContent = desc[key] || desc.inka;
@@ -1287,6 +1306,32 @@
     });
     window.addEventListener("obp:viewmode", refreshScrollTriggersDebounced);
     document.addEventListener("visibilitychange", kickLoop);
+    if (isEco()) {
+      document.querySelectorAll(".studio-3d-media").forEach(function (m) {
+        m.classList.add("is-photo-mode");
+      });
+    }
+    window.addEventListener("obp:3dmode", function () {
+      if (isEco()) {
+        document.querySelectorAll(".studio-3d-media").forEach(function (m) {
+          m.classList.add("is-photo-mode");
+        });
+      } else {
+        document.querySelectorAll(".studio-3d-media.is-photo-mode").forEach(function (m) {
+          m.classList.remove("is-photo-mode");
+        });
+        slots.forEach(function (s) {
+          var r = s.canvas && s.canvas.getBoundingClientRect ? s.canvas.getBoundingClientRect() : null;
+          if (r && r.width > 0 && r.height > 0) s.visible = true;
+          if (s.visible && !s.loaded && !s.loading) loadSlotModel(s);
+          if (s.visible && s.loaded) renderSlot(s, performance.now() / 1000);
+        });
+      }
+      if (typeof window.OBP_SET_HERO_CAPTION === "function") {
+        window.OBP_SET_HERO_CAPTION(isEco() ? "eco" : "full3d");
+      }
+      kickLoop();
+    });
     var modeBtn = document.getElementById("engine3d-mode-btn");
     if (modeBtn) modeBtn.addEventListener("click", function () {
       window.setTimeout(function () {

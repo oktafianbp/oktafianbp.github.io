@@ -179,8 +179,8 @@
     }
     var width = Math.max(260, Math.min(540, (mount.clientWidth || 460) - 20));
     var plotTitle = isIdLang()
-      ? "Grafik Arus Fasa vs Trip IEC 60947 (29,49 A)"
-      : "Phase Current Trace vs IEC 60947 Trip (29.49 A)";
+      ? "Grafik Arus As-Built vs Trip Khusus 7,0 dtk (29,49 A)"
+      : "As-Built Current Trace vs Custom 7.0 s Trip (29.49 A)";
     if (!motorPlot) {
       mount.innerHTML = "";
       motorPlot = new window.uPlot({
@@ -221,7 +221,7 @@
       : '<polyline fill="none" stroke="' + rxColor + '" stroke-width="2" points="94,68 270,68 274,52 292,52 296,68 308,52 328,52 332,68 352,52 380,52 384,68 520,68"/><text x="415" y="58" text-anchor="middle" fill="' + rxColor + '" font-family="monospace" font-size="12">SLAVE 01 (' + (cdab ? "CDAB" : "ABCD") + ")</text>";
 
     wf.innerHTML =
-      '<text x="10" y="16" fill="#A6B1BC" font-family="monospace" font-size="12">RS-485 HALF-DUPLEX TIMING (9600 8E1)</text>' +
+      '<text x="10" y="16" fill="#A6B1BC" font-family="monospace" font-size="12">RS-485 HALF-DUPLEX TIMING (9600 8N1 DEFAULT / 8E1)</text>' +
       '<text x="10" y="38" fill="#60A5FA" font-family="monospace" font-size="12">TX / DE</text>' +
       '<polyline fill="none" stroke="#60A5FA" stroke-width="2" points="94,40 118,40 122,24 248,24 252,40 520,40"/>' +
       '<text x="185" y="37" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">FC03 + CRC16</text>' +
@@ -506,22 +506,22 @@
           syncSboButton();
           renderMotorState();
           stopAutoFat(true);
-          showToast("IEC 60947 Auto-FAT 5/5 stages PASS.");
+          showToast("As-Built Motor Protection Auto-FAT 5/5 stages PASS.");
         }, 6800));
       });
     }
     renderMotorState();
   }
 
-  // Lab 02: Part A: PT PLN (Persero) 20 kV PDKB | Part B: KKN RTH Cingkrang 600 Wp Solar PV.
+  // Lab 02: Part A: PT PLN (Persero) 20 kV PDKB (Window A: Jan + Mar-Jun) | Part B: Exploratory Night LED Energy Sizer.
   var PLN_LEDGER = {
-    jan: { customers: "Regional 20 kV Network", saidi: "25.00 vs 13.74 min", saifi: "1.44x vs 0.55x", kwh: "0.000 kWh", rp: "0 Outages (Switching)" },
-    feb: { customers: "Regional 20 kV Network", saidi: "56 Outages Avoided", saifi: "1.44x vs 0.44x", kwh: "2,797.180 kWh", rp: "0 HSE/K3 Incidents" },
-    mar: { customers: "Regional 20 kV Network", saidi: "25.00 vs 11.82 min", saifi: "1.47x vs 0.47x", kwh: "1,354.424 kWh", rp: "0 HSE/K3 Incidents" },
-    apr: { customers: "Regional 20 kV Network", saidi: "14.75 vs 5.99 min", saifi: "1.41x vs 0.41x", kwh: "4,659.513 kWh", rp: "0 HSE/K3 Incidents" },
-    may: { customers: "Regional 20 kV Network", saidi: "20.00 vs 9.06 min", saifi: "1.45x vs 0.45x", kwh: "4,004.384 kWh", rp: "0 HSE/K3 Incidents" },
-    jun: { customers: "Regional 20 kV Network", saidi: "14.00 vs 5.36 min", saifi: "1.38x vs 0.38x", kwh: "5,417.696 kWh", rp: "0 HSE/K3 Incidents" },
-    total: { customers: "Regional 20 kV Network", saidi: "> 55% SAIDI cut", saifi: "68% SAIFI cut", kwh: "18,143.2 kWh", rp: "0 HSE/K3 Incidents" }
+    jan: { customers: "Regional 20 kV Network", saidi: "25.00 vs 13.74 min", saifi: "1.44x vs 0.55x", kwh: "0.000 kWh (Switching)", rp: "0 Outages (Switching)" },
+    feb: { customers: "Regional 20 kV Network", saidi: "Excluded (No SAIDI baseline)", saifi: "1.44x vs 0.44x", kwh: "Monthly row (BELUM_TERBUKTI total)", rp: "0 HSE/K3 Incidents" },
+    mar: { customers: "Regional 20 kV Network", saidi: "25.00 vs 11.82 min", saifi: "1.47x vs 0.47x", kwh: "Window A Month (Reconciling)", rp: "0 HSE/K3 Incidents" },
+    apr: { customers: "Regional 20 kV Network", saidi: "14.75 vs 5.99 min", saifi: "1.41x vs 0.41x", kwh: "Window A Month (Reconciling)", rp: "0 HSE/K3 Incidents" },
+    may: { customers: "Regional 20 kV Network", saidi: "20.00 vs 9.06 min", saifi: "1.45x vs 0.45x", kwh: "Window A Month (Reconciling)", rp: "0 HSE/K3 Incidents" },
+    jun: { customers: "Regional 20 kV Network", saidi: "14.00 vs 5.36 min", saifi: "1.38x vs 0.38x", kwh: "Window A Month (Reconciling)", rp: "0 HSE/K3 Incidents" },
+    total: { customers: "Regional 20 kV Network", saidi: "-53.4% SAIDI (Window A: 5 mo)", saifi: "-68.4% SAIFI (Window A: 5 mo)", kwh: "Qualitative (90 kWh reconciliation pending)", rp: "0 HSE/K3 Incidents" }
   };
   var SAIDI_SERIES = [
     { key: "jan", lbl: "Jan", wo: 25.0, w: 13.74 },
@@ -531,30 +531,30 @@
     { key: "jun", lbl: "Jun", wo: 14.0, w: 5.36 }
   ];
   var pdkbSel = byId("pdkb-month-select");
-  function fmtIdr(n) { return "Rp " + Math.round(n).toLocaleString("en-US"); }
   function updatePowerLab() {
     if (!pdkbSel) return;
     var rec = PLN_LEDGER[pdkbSel.value] || PLN_LEDGER.total;
-    byId("pdkb-customers-out").textContent = rec.customers;
-    byId("pdkb-saidi-out").textContent = rec.saidi;
-    byId("pdkb-saifi-out").textContent = rec.saifi;
-    byId("pdkb-kwh-out").textContent = rec.kwh;
-    byId("pdkb-rp-out").textContent = rec.rp;
-    var cur = parseFloat(byId("pdkb-current").value);
-    var hrs = parseFloat(byId("pdkb-hours").value);
-    var eSafe = Math.sqrt(3) * 20.0 * cur * 0.85 * hrs;
-    byId("pdkb-current-val").textContent = cur.toFixed(0) + " A";
-    byId("pdkb-hours-val").textContent = hrs.toFixed(1) + " hr";
-    byId("pdkb-esafe-out").textContent = eSafe.toFixed(2) + " kWh";
-    var poles = parseInt(byId("solar-poles").value, 10);
-    var sol = poles * 253000;
-    var grd = poles * 2036000;
-    byId("solar-poles-val").textContent = poles + " poles (" + (poles * 100) + " Wp)";
-    byId("solar-capex-out").textContent = fmtIdr(sol) + " vs " + fmtIdr(grd);
-    byId("solar-saved-out").textContent = fmtIdr(grd - sol) + " (87.6% cut)";
+    if (byId("pdkb-customers-out")) byId("pdkb-customers-out").textContent = rec.customers;
+    if (byId("pdkb-saidi-out")) byId("pdkb-saidi-out").textContent = rec.saidi;
+    if (byId("pdkb-saifi-out")) byId("pdkb-saifi-out").textContent = rec.saifi;
+    if (byId("pdkb-kwh-out")) byId("pdkb-kwh-out").textContent = rec.kwh;
+    if (byId("pdkb-rp-out")) byId("pdkb-rp-out").textContent = rec.rp;
+    var polesEl = byId("solar-poles");
+    var lampWEl = byId("solar-lamp-w");
+    var nightHEl = byId("solar-night-h");
+    var poles = polesEl ? parseInt(polesEl.value, 10) : 6;
+    var lampW = lampWEl ? parseFloat(lampWEl.value) : 20.0;
+    var nightH = nightHEl ? parseFloat(nightHEl.value) : 11.5;
+    var nightWh = poles * lampW * nightH;
+    var battWh = nightWh / 0.85;
+    if (byId("solar-poles-val")) byId("solar-poles-val").textContent = poles + " points";
+    if (byId("solar-lamp-w-val")) byId("solar-lamp-w-val").textContent = lampW.toFixed(0) + " W";
+    if (byId("solar-night-h-val")) byId("solar-night-h-val").textContent = nightH.toFixed(1) + " h";
+    if (byId("solar-capex-out")) byId("solar-capex-out").textContent = Math.round(nightWh) + " Wh / night";
+    if (byId("solar-saved-out")) byId("solar-saved-out").textContent = Math.round(battWh) + " Wh (Simulation @ 85% eff.)";
     var svg = byId("pdkb-svg-chart");
     if (svg) {
-      var out = '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">SAIDI (min/cust): NO PDKB vs WITH PDKB</text>';
+      var out = '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">WINDOW A SAIDI (min/cust): NO PDKB vs WITH PDKB (-53.4%)</text>';
       for (var i = 0; i < SAIDI_SERIES.length; i += 1) {
         var d = SAIDI_SERIES[i];
         var gx = 30 + i * 100;
@@ -565,14 +565,14 @@
         out += '<rect x="' + (gx + 30) + '" y="' + (104 - hW).toFixed(1) + '" width="26" height="' + hW.toFixed(1) + '" fill="' + col + '" rx="2"/>';
         out += '<text x="' + (gx + 28) + '" y="122" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">' + d.lbl + "</text>";
       }
-      var pct = Math.max(12, Math.round(490 * (sol / grd)));
-      out += '<text x="14" y="144" fill="#A6B1BC" font-family="monospace" font-size="12">SOLAR CAPEX SHARE: 12.4% OF GRID EXTENSION</text>';
+      var pct = Math.max(12, Math.min(490, Math.round(490 * (nightH / 14.0))));
+      out += '<text x="14" y="144" fill="#A6B1BC" font-family="monospace" font-size="12">EXPLORATORY NIGHT LED DUTY (SIMULATION): ' + nightH.toFixed(1) + ' h (' + Math.round(nightWh) + ' Wh)</text>';
       out += '<rect x="14" y="152" width="490" height="12" rx="3" fill="#334155"/><rect x="14" y="152" width="' + pct + '" height="12" rx="3" fill="#34D399"/>';
       svg.innerHTML = out;
     }
   }
   if (pdkbSel) {
-    [pdkbSel, byId("pdkb-current"), byId("pdkb-hours"), byId("solar-poles")].forEach(function (el) {
+    [pdkbSel, byId("solar-poles"), byId("solar-lamp-w"), byId("solar-night-h")].forEach(function (el) {
       if (el) el.addEventListener("input", updatePowerLab);
     });
     updatePowerLab();
@@ -1075,12 +1075,13 @@
     }
   }
 
-  // Offline-Capable IEC 60947-4-1 Motor & CT Quick Sizing Calculator (#iec60947-calc-box).
+  // Offline-Capable Realistic IE3 Motor & CT Sizing Calculator (#iec60947-calc-box).
   var iecBox = byId("iec60947-calc-box");
   var iecKw = byId("iec-kw");
   var iecV = byId("iec-v");
   var iecPf = byId("iec-pf");
   var iecEff = byId("iec-eff");
+  var iecPin = byId("iec-pin");
   var iecInom = byId("iec-inom");
   var iecTrip = byId("iec-trip");
   var iecInrush = byId("iec-inrush");
@@ -1095,17 +1096,19 @@
     var v = parseLocaleNum(iecV.value);
     var pf = parseLocaleNum(iecPf.value);
     var eff = parseLocaleNum(iecEff.value);
-    if (!isFinite(kw) || kw <= 0 || kw > 1000 || !isFinite(v) || v < 100 || v > 35000 || !isFinite(pf) || pf <= 0.1 || pf > 1.0 || !isFinite(eff) || eff <= 0.1 || eff > 1.0) {
+    if (!isFinite(kw) || kw <= 0 || kw > 1000 || !isFinite(v) || v < 100 || v > 35000 || !isFinite(pf) || pf <= 0.1 || pf > 1.0 || !isFinite(eff) || eff <= 0.1 || eff >= 1.0) {
+      if (iecPin) iecPin.textContent = "--";
       if (iecInom) iecInom.textContent = isIdLang() ? "Tidak valid" : "Invalid";
       if (iecTrip) iecTrip.textContent = "--";
       if (iecInrush) iecInrush.textContent = "--";
       if (iecCt) iecCt.textContent = "--";
       if (iecAc3) iecAc3.textContent = "--";
       if (iecApiStatus) iecApiStatus.textContent = isIdLang()
-        ? "Di luar batas IEC (kW 0,1-1000, V 100-35000, PF/Eff 0,1-1,0)."
-        : "Out of IEC bounds (kW 0.1-1000, V 100-35000, PF/Eff 0.1-1.0).";
+        ? "Di luar batas fisika (kW 0,1-1000, V 100-35000, PF 0,1-1,0, Eff < 1,0)."
+        : "Out of physical bounds (kW 0.1-1000, V 100-35000, PF 0.1-1.0, Eff < 1.0).";
       return null;
     }
+    var pInKw = kw / eff;
     var iNom = (kw * 1000) / (Math.sqrt(3) * v * pf * eff);
     var iNomRounded = Number(iNom.toFixed(2));
     var iTrip = Number((iNomRounded * 1.15).toFixed(2));
@@ -1116,12 +1119,18 @@
     var stdContactors = [12, 18, 25, 32, 40, 50, 65, 80, 95, 125, 150, 220, 300];
     var contactorA = stdContactors.find(function (c) { return c >= iNom * 1.35; }) || Math.ceil(iNom * 1.35);
 
+    if (iecPin) iecPin.textContent = fmtNum(pInKw, 2) + " kW";
     if (iecInom) iecInom.textContent = fmtNum(iNomRounded, 2) + " A";
     if (iecTrip) iecTrip.textContent = fmtNum(iTrip, 2) + " A (" + fmtNum(1.15, 2) + "x)";
     if (iecInrush) iecInrush.textContent = fmtNum(iInrush6, 1) + " - " + fmtNum(iInrush7, 1) + " A (DOL)";
     if (iecCt) iecCt.textContent = ctPrimary + "/5 A";
     if (iecAc3) iecAc3.textContent = contactorA + " A (AC-3)";
-    return { kw: kw, v: v, pf: pf, eff: eff, iNom: iNomRounded, ctPrimary: ctPrimary, contactorA: contactorA };
+    if (iecApiStatus && /Out of physical bounds|Di luar batas fisika/i.test(iecApiStatus.textContent || "")) {
+      iecApiStatus.textContent = isIdLang()
+        ? "Input valid (kalkulasi lokal aktif)."
+        : "Valid parameters (local IE3 calculation updated).";
+    }
+    return { kw: kw, v: v, pf: pf, eff: eff, pInKw: Number(pInKw.toFixed(2)), iNom: iNomRounded, ctPrimary: ctPrimary, contactorA: contactorA };
   }
 
   window.addEventListener("obp:langchange", function () {

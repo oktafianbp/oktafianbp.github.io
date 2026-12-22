@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v13.0 - /twin/ 2.5D Isometric Vector Digital Twin & Naive Bayes Classifier */
+/* Oktafian Bayu Prakosa v21.0 - /twin/ 2.5D Isometric Vector Digital Twin (Simulation) */
 (function () {
   "use strict";
 
@@ -28,18 +28,18 @@
   });
 
   function updatePdkb() {
-    var cur = Number((byId("tw-pdkb-i") && byId("tw-pdkb-i").value) || 90.96);
+    var cur = Number((byId("tw-pdkb-i") && byId("tw-pdkb-i").value) || 50);
     var pf = Number((byId("tw-pdkb-pf") && byId("tw-pdkb-pf").value) || 0.85);
-    var hr = Number((byId("tw-pdkb-hr") && byId("tw-pdkb-hr").value) || 6.78);
-    if (byId("tw-pdkb-i-lbl")) byId("tw-pdkb-i-lbl").textContent = cur.toFixed(2);
+    var hr = Number((byId("tw-pdkb-hr") && byId("tw-pdkb-hr").value) || 2.0);
+    if (byId("tw-pdkb-i-lbl")) byId("tw-pdkb-i-lbl").textContent = cur.toFixed(1);
     if (byId("tw-pdkb-pf-lbl")) byId("tw-pdkb-pf-lbl").textContent = pf.toFixed(2);
-    if (byId("tw-pdkb-hr-lbl")) byId("tw-pdkb-hr-lbl").textContent = hr.toFixed(2);
+    if (byId("tw-pdkb-hr-lbl")) byId("tw-pdkb-hr-lbl").textContent = hr.toFixed(1);
 
     var pKw = (Math.sqrt(3) * 20.0 * cur * pf);
     var eKwh = pKw * hr;
     if (byId("tw-pdkb-kwh")) byId("tw-pdkb-kwh").textContent = eKwh.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " kWh";
     if (byId("twin-pdkb-svg-txt")) {
-      byId("twin-pdkb-svg-txt").textContent = "20 kV · " + cur.toFixed(2) + " A · PF " + pf.toFixed(2) + " · E_safe = " + eKwh.toFixed(1) + " kWh";
+      byId("twin-pdkb-svg-txt").textContent = "[SIMULATION] 20 kV · " + cur.toFixed(1) + " A · PF " + pf.toFixed(2) + " · " + hr.toFixed(1) + " h = " + eKwh.toFixed(1) + " kWh";
     }
   }
   ["tw-pdkb-i", "tw-pdkb-pf", "tw-pdkb-hr"].forEach(function (id) {
@@ -50,26 +50,25 @@
     var hr = Number((byId("tw-solar-hr") && byId("tw-solar-hr").value) || 12);
     if (byId("tw-solar-hr-lbl")) byId("tw-solar-hr-lbl").textContent = ("00" + hr).slice(-2);
     var isDay = hr >= 6 && hr <= 17;
-    var pvW = isDay ? Math.round(540 * Math.sin(((hr - 6) / 11) * Math.PI)) : 0;
-    var ledW = isDay ? 0 : 90;
+    var pvW = isDay ? Math.round(100 * Math.sin(((hr - 6) / 11) * Math.PI)) : 0;
+    var ledW = isDay ? 0 : 30;
     var nightHr = hr >= 18 ? (hr - 17) : (hr + 7);
-    var soc = isDay ? Math.min(98, 52 + Math.round((hr - 6) * 4.2)) : Math.max(38, Math.round(98 - nightHr * 3.8));
-    var revHr = Math.round((soc / 100) * 36);
-    if (byId("tw-solar-watts")) byId("tw-solar-watts").textContent = "+" + pvW + " W PV / " + ledW + " W LED";
-    if (byId("tw-solar-soc")) byId("tw-solar-soc").textContent = soc + "% (" + revHr + " hr)";
+    var soc = isDay ? Math.min(100, 59 + Math.round((hr - 6) * 3.8)) : Math.max(59, Math.round(100 - nightHr * 3.2));
+    if (byId("tw-solar-watts")) byId("tw-solar-watts").textContent = "+" + pvW + " W PV / " + ledW + " W LED (Sim)";
+    if (byId("tw-solar-soc")) byId("tw-solar-soc").textContent = soc + "% (Sim)";
     if (byId("twin-solar-sky")) byId("twin-solar-sky").setAttribute("fill", isDay ? "#102136" : "#070B10");
     if (byId("twin-solar-sun")) byId("twin-solar-sun").setAttribute("fill", isDay ? "#FDE68A" : "#64748B");
     if (byId("twin-led-glow")) byId("twin-led-glow").setAttribute("fill", isDay ? "rgba(100,116,139,0.12)" : "rgba(253, 230, 138, 0.42)");
     if (byId("twin-solar-svg-txt")) {
-      byId("twin-solar-svg-txt").textContent = ("00" + hr).slice(-2) + ":00 WIB · PV " + pvW + " W · LED " + (isDay ? "OFF (LDR Day)" : "ON (" + ledW + " W)");
+      byId("twin-solar-svg-txt").textContent = "[SIMULATION] " + ("00" + hr).slice(-2) + ":00 WIB · PV " + pvW + " W · LED " + (isDay ? "OFF (0 W Day)" : "ON (" + ledW + " W Night)");
     }
   }
   if (byId("tw-solar-hr")) byId("tw-solar-hr").addEventListener("input", updateSolar);
 
   var CITATIONS = {
-    ieee: 'O. B. Prakosa et al., "Implementation of Solar Panel Public Street Lighting to Optimize Village Infrastructure," JUPAMU, vol. 1, no. 3, May 2026, doi: 10.66031/jupamu.v1i3.297.',
-    bibtex: '@article{prakosa2026jupamu,\n  author={Prakosa, Oktafian Bayu and others},\n  title={Implementation of Solar Panel Public Street Lighting to Optimize Village Infrastructure},\n  journal={JUPAMU},\n  volume={1},\n  number={3},\n  year={2026},\n  doi={10.66031/jupamu.v1i3.297}\n}',
-    ris: 'TY  - JOUR\nAU  - Prakosa, Oktafian Bayu\nTI  - Implementation of Solar Panel Public Street Lighting to Optimize Village Infrastructure\nJO  - JUPAMU\nVL  - 1\nIS  - 3\nPY  - 2026\nDO  - 10.66031/jupamu.v1i3.297\nER  -',
+    ieee: 'H. N. P. Wisudawan, O. B. Prakosa et al., "Implementasi Penerangan Jalan Umum Berbasis Panel Surya untuk Optimalisasi Infrastruktur Desa," JUPAMU, vol. 1, no. 3, May 2026, doi: 10.66031/jupamu.v1i3.297.',
+    bibtex: '@article{wisudawan2026jupamu,\n  author={Wisudawan, Hasbi Nur Prasetyo and Prakosa, Oktafian Bayu and others},\n  title={Implementasi Penerangan Jalan Umum Berbasis Panel Surya untuk Optimalisasi Infrastruktur Desa},\n  journal={JUPAMU},\n  volume={1},\n  number={3},\n  year={2026},\n  doi={10.66031/jupamu.v1i3.297}\n}',
+    ris: 'TY  - JOUR\nAU  - Wisudawan, Hasbi Nur Prasetyo\nAU  - Prakosa, Oktafian Bayu\nTI  - Implementasi Penerangan Jalan Umum Berbasis Panel Surya untuk Optimalisasi Infrastruktur Desa\nJO  - JUPAMU\nVL  - 1\nIS  - 3\nPY  - 2026\nDO  - 10.66031/jupamu.v1i3.297\nER  -',
   };
   document.querySelectorAll("[data-copy-cite]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -80,7 +79,6 @@
     });
   });
 
-  /* Gaussian Naive Bayes Classifier (Simulated 3-feature model matching UII thesis domain) */
   function gaussLogLik(x, mu, sd) {
     var z = (x - mu) / sd;
     return -0.5 * z * z - Math.log(sd);
@@ -99,8 +97,8 @@
       { name: "Irrigation / Flood Alert", m: [42, 2.5, 0.38], s: [18, 3.0, 0.08] },
     ];
     if (water > 20.0) {
-      if (byId("tw-pad-class")) byId("tw-pad-class").textContent = "DEPTH > 20 cm ALERT";
-      if (byId("twin-paddy-svg-txt")) byId("twin-paddy-svg-txt").textContent = "WATER LEVEL <= 20 cm LIMIT EXCEEDED (" + water.toFixed(1) + " cm)";
+      if (byId("tw-pad-class")) byId("tw-pad-class").textContent = "DEPTH > 20 cm ALERT (Sim)";
+      if (byId("twin-paddy-svg-txt")) byId("twin-paddy-svg-txt").textContent = "[SIM] WATER LEVEL > 20 cm ALERT (" + water.toFixed(1) + " cm)";
       return;
     }
     var logs = classes.map(function (c) {
@@ -112,8 +110,8 @@
     var bestIdx = 0;
     for (var i = 1; i < exps.length; i += 1) { if (exps[i] > exps[bestIdx]) bestIdx = i; }
     var probPct = Math.round((exps[bestIdx] / sum) * 100);
-    if (byId("tw-pad-class")) byId("tw-pad-class").textContent = classes[bestIdx].name + " (" + probPct + "%)";
-    if (byId("twin-paddy-svg-txt")) byId("twin-paddy-svg-txt").textContent = "GAUSSIAN NB PREDICTION: " + classes[bestIdx].name.toUpperCase() + " · " + probPct + "%";
+    if (byId("tw-pad-class")) byId("tw-pad-class").textContent = classes[bestIdx].name + " (" + probPct + "% Sim)";
+    if (byId("twin-paddy-svg-txt")) byId("twin-paddy-svg-txt").textContent = "[SIM] GAUSSIAN NB: " + classes[bestIdx].name.toUpperCase() + " · " + probPct + "%";
   }
   ["tw-pad-moist", "tw-pad-water", "tw-pad-green"].forEach(function (id) {
     if (byId(id)) byId(id).addEventListener("input", updatePaddy);
