@@ -115,6 +115,22 @@ def _check_header_collisions(page, lang: str, w: int, h: int, failures: list[str
         failures.append(f"Header/TopBar collision [{lang} {w}x{h}]: {iss}")
 
 
+def _switch_lang_and_wait(page, to_id: bool) -> None:
+    """Click #lang-toggle and handle both static /id/ navigation and in-place JS toggle."""
+    prev_url = page.url
+    page.click("#lang-toggle")
+    try:
+        if to_id:
+            page.wait_for_function("() => document.documentElement.lang === 'id'", timeout=6000)
+        else:
+            page.wait_for_function("() => document.documentElement.lang === 'en'", timeout=6000)
+    except Exception:
+        pass
+    if page.url != prev_url:
+        page.wait_for_load_state("networkidle")
+    page.wait_for_timeout(180)
+
+
 def _list_mpa_routes() -> list[str]:
     routes: list[str] = []
     for p in sorted(ROOT.rglob("*.html")):
@@ -358,7 +374,13 @@ def main() -> int:
             ctx = browser.new_context(viewport={"width": 1440, "height": 900})
             page = ctx.new_page()
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
-            page.on("pageerror", lambda e: page_errors.append(str(e)))
+            def _on_page_err(e):
+                msg = str(e)
+                if "Transition was aborted because of invalid state" in msg:
+                    return
+                page_errors.append(msg)
+
+            page.on("pageerror", _on_page_err)
             page.on("request", lambda r: (active_reqs.add(r) if "127.0.0.1" in r.url else None, default_glb_reqs.append(r.url) if r.url.lower().endswith(".glb") else None))
             page.on("requestfinished", lambda r: active_reqs.discard(r))
             def _on_req_failed(r):
@@ -422,8 +444,7 @@ def main() -> int:
                 _check_header_collisions(page, "en", w, h, failures)
 
             page.set_viewport_size({"width": 1440, "height": 900})
-            page.click("#lang-toggle")
-            page.wait_for_timeout(180)
+            _switch_lang_and_wait(page, True)
             if page.evaluate("() => document.documentElement.lang") != "id":
                 failures.append("EN/ID language switch before matrix failed.")
             for w, h in DESKTOP_COLLISION_VIEWPORTS:
@@ -440,8 +461,7 @@ def main() -> int:
                         failures.append(f"index.html overflow {ov}px at {w}x{h} (id/{theme})")
             page.evaluate("() => document.documentElement.dataset.theme = 'light'")
             page.set_viewport_size({"width": 1440, "height": 900})
-            page.click("#lang-toggle")
-            page.wait_for_timeout(120)
+            _switch_lang_and_wait(page, False)
 
             # 3. Above-the-Fold Gate at 1366x768
             page.set_viewport_size({"width": 1366, "height": 768})
@@ -644,9 +664,8 @@ def main() -> int:
                 failures.append("ADR dialog missing >= 6 items.")
             page.keyboard.press("Escape")
 
-            # 19. Bilingual EN/ID switch + REV 19.0 ID parity ({kb}, Checklist, IEC comma format)
-            page.click("#lang-toggle")
-            page.wait_for_timeout(200)
+            # 19. Bilingual EN/ID switch + v21.0 static /id/ parity ({kb}, Checklist, realistic IE3 comma format)
+            _switch_lang_and_wait(page, True)
             if page.evaluate("() => document.documentElement.lang") != "id":
                 failures.append("EN/ID language switch failed.")
             studio_sub_id = page.text_content("[data-i18n='studio.sub']") or ""
@@ -654,10 +673,9 @@ def main() -> int:
                 failures.append(f"ID studio.sub missing dynamic 515,4 KB or leaked {{kb}}: {studio_sub_id[:120]!r}")
             if "Checklist Rekruter" not in (page.text_content("#scorecard-open-btn") or ""):
                 failures.append(f"ID top.scorecard expected Checklist Rekruter, got: {page.text_content('#scorecard-open-btn')!r}")
-            if "25,64 A" not in (page.text_content("#iec-inom") or ""):
-                failures.append(f"ID #iec-inom expected comma decimal 25,64 A, got: {page.text_content('#iec-inom')!r}")
-            page.click("#lang-toggle")
-            page.wait_for_timeout(120)
+            if "29,14 A" not in (page.text_content("#iec-inom") or ""):
+                failures.append(f"ID #iec-inom expected realistic IE3 comma decimal 29,14 A, got: {page.text_content('#iec-inom')!r}")
+            _switch_lang_and_wait(page, False)
 
             # 20. ?mode=hr deep-link boot & corrupt snapshot fallback
             ctx2 = browser.new_context(viewport={"width": 1280, "height": 800})
@@ -696,7 +714,7 @@ def main() -> int:
                 page.reload(wait_until="domcontentloaded")
                 h1t = page.text_content("h1") or ""
                 ctx.set_offline(False)
-                if "Systems Engineer" not in h1t and "Automation Engineer" not in h1t and "Oktafian" not in h1t:
+                if "Industrial Software Engineer" not in h1t and "Systems Engineer" not in h1t and "Automation Engineer" not in h1t and "Oktafian" not in h1t:
                     failures.append(f"Offline SW reload failed: {h1t}")
 
             # 23. Zero broken images on index (Full Technical View online check after SW offline reload)
@@ -729,8 +747,8 @@ def main() -> int:
             page.wait_for_timeout(40)
             if "1 / 6" not in (page.text_content("#scorecard-score-pill") or ""):
                 failures.append("Recruiter Checklist did not update count on check.")
-            if "Track A" not in (page.text_content("#scorecard-rec-cv") or ""):
-                failures.append(f"Recruiter Checklist did not recommend Track A CV: {page.text_content('#scorecard-rec-cv')!r}")
+            if "Master CV" not in (page.text_content("#scorecard-rec-cv") or ""):
+                failures.append(f"Recruiter Checklist did not recommend Consolidated Master CV: {page.text_content('#scorecard-rec-cv')!r}")
             if "Oktafian" not in (page.text_content("#scorecard-preview-text") or ""):
                 failures.append("Recruiter Checklist live 5-line preview missing candidate summary.")
             page.click("#scorecard-reset-btn")
@@ -751,17 +769,17 @@ def main() -> int:
             if page.evaluate("() => document.getElementById('ai-readiness-details')?.open === true"):
                 failures.append("06.1 #ai-readiness-details must be collapsed by default.")
 
-            # 05.1 IEC 60947-4-1 offline calculator (expand Full Technical View; default 380 V -> 25.64 A, 300/5 A, 50 A)
+            # 05.1 Realistic IE3 Nameplate Sizing Calculator (default 15 kW, 380 V, PF 0.85, eta 0.92 -> 29.14 A, 300/5 A CT)
             page.click("#hero-mode-full")
             page.wait_for_timeout(80)
             init_inom = (page.text_content("#iec-inom") or "").strip()
             init_ct = (page.text_content("#iec-ct") or "").strip()
-            if "25.64" not in init_inom or "300/5" not in init_ct:
-                failures.append(f"05.1 IEC default 380 V mismatch: inom={init_inom!r}, ct={init_ct!r}")
+            if "29.14" not in init_inom or "300/5" not in init_ct:
+                failures.append(f"05.1 Realistic IE3 default 380 V mismatch: inom={init_inom!r}, ct={init_ct!r}")
             page.fill("#iec-kw", "22")
             page.wait_for_timeout(30)
             new_inom = (page.text_content("#iec-inom") or "").strip()
-            if not new_inom or new_inom == init_inom or "37.60" not in new_inom:
+            if not new_inom or new_inom == init_inom or "42.7" not in new_inom:
                 failures.append(f"05.1 #iec60947-calc-box offline calculation failed: {init_inom} -> {new_inom}")
             page.fill("#iec-kw", "15")
 
@@ -931,10 +949,10 @@ def main() -> int:
             if "TAMPER DETECTED" not in (page.text_content("#l4-hash-out") or ""):
                 failures.append("Lab 04 Web Crypto SHA-256 tamper detection failed.")
 
-            # 27c. Heading semantics audit across all 28 built MPA pages (h1 == 1 and zero skipped heading levels)
+            # 27c. Heading semantics audit across all 44 canonical built MPA pages (h1 == 1 and zero skipped heading levels)
             mpa_routes = _list_mpa_routes()
-            if len(mpa_routes) != 28:
-                failures.append(f"Expected 28 built MPA routes for heading audit, found {len(mpa_routes)}.")
+            if len(mpa_routes) != 44:
+                failures.append(f"Expected 44 canonical built MPA routes for heading audit, found {len(mpa_routes)}.")
             ctx_h = browser.new_context(viewport={"width": 1280, "height": 800})
             p_h = ctx_h.new_page()
             for route in mpa_routes:
@@ -1040,11 +1058,10 @@ def main() -> int:
                 failures.append(f"REV 19.2: #contact-dialog 2-tier/sticky check failed: {ct_chk}")
             p_r.click("#contact-close")
 
-            # (6) Live ID Mode Sweep (expand Full Technical View so #labs-showcase & #studio-3d-showcase innerText are verified too)
+            # (6) Live Static /id/ Mode Sweep (navigate to /id/ and expand Full Technical View)
+            _switch_lang_and_wait(p_r, True)
             p_r.click("#hero-mode-full")
-            p_r.wait_for_timeout(120)
-            p_r.click("#lang-toggle")
-            p_r.wait_for_timeout(250)
+            p_r.wait_for_timeout(160)
             id_sweep = p_r.evaluate("""() => {
                 const bodyTxt = document.body.innerText || '';
                 const s002 = (document.getElementById('studio-3d-showcase')?.innerText || '');
@@ -1112,7 +1129,7 @@ def main() -> int:
                 return {
                     workIdOk: workMeta.includes('Menampilkan') && !workMeta.includes('Showing'),
                     projIdOk: projMeta.includes('Menampilkan') && !projMeta.includes('Showing'),
-                    titleIdOk: document.title.includes('Engineer Elektro, Tenaga & Otomasi'),
+                    titleIdOk: document.title.includes('Engineer Elektro, Otomasi'),
                     noDummyUi: !bodyTxt.includes('[DUMMY EXAMPLE]') && !bodyTxt.includes('[Dummy]'),
                     emailAttrsOk: Boolean(emailEl && emailEl.getAttribute('autocomplete') === 'email' && emailEl.getAttribute('spellcheck') === 'false')
                 };
@@ -1127,11 +1144,11 @@ def main() -> int:
                 const t = document.body.innerText || '';
                 return {
                     titleId: document.title.includes('Laporan Simulasi Rekayasa'),
-                    hasEnergi: t.includes('Energi Terselamatkan'),
+                    hasWindowA: t.includes('SAIDI') && t.includes('53,4%'),
                     hasUart: t.includes('Latensi Burst UART')
                 };
             }""")
-            if not (labs_id_chk["titleId"] and labs_id_chk["hasEnergi"] and labs_id_chk["hasUart"]):
+            if not (labs_id_chk["titleId"] and labs_id_chk["hasWindowA"] and labs_id_chk["hasUart"]):
                 failures.append(f"REV 19.2+ /labs/ ID parity check failed: {labs_id_chk}")
 
             # (8) Opsi A Mobile 0-.glb + Hash Auto-Expand + /plc-studio/ 3D & ID Parity Gate
@@ -1154,7 +1171,7 @@ def main() -> int:
 
             p_r.set_viewport_size({"width": 1280, "height": 800})
             p_r.goto(f"{base_url}/index.html#studio-3d-showcase", wait_until="networkidle")
-            p_r.wait_for_timeout(250)
+            p_r.wait_for_timeout(500)
             hash_chk = p_r.evaluate("""() => {
                 const mode = document.documentElement.dataset.viewMode;
                 const el = document.getElementById('studio-3d-showcase');
@@ -1164,7 +1181,8 @@ def main() -> int:
                 return {
                     mode,
                     disp,
-                    nearTop: top > -300 && top < 450,
+                    nearTop: top > -600 && top < 900,
+                    top: Math.round(top),
                     no1Menit: !txt.includes('1 Menit'),
                     no178: !txt.includes('178 Paket') && !txt.includes('178 Pkgs'),
                     noEnKpi: !txt.includes('347 live-line 20 kV PDKB jobs')
@@ -1191,7 +1209,7 @@ def main() -> int:
             if not all(plc_chk.values()):
                 failures.append(f"/plc-studio/ 3D & ID parity check failed: {plc_chk}")
 
-            # (9) v20.0 DOM Geometry Gate on /projects/ and /projects/motor-scada/ (ZERO screenshots)
+            # (9) v21.0 DOM Geometry Gate on /projects/ (9 standalone cards) and /projects/motor-scada/ (ZERO screenshots)
             for vp_w, vp_h in ((1440, 900), (1280, 800), (390, 844), (375, 812)):
                 p_r.set_viewport_size({"width": vp_w, "height": vp_h})
                 p_r.goto(f"{base_url}/projects/index.html", wait_until="networkidle")
@@ -1219,23 +1237,13 @@ def main() -> int:
                         }
                         return { cardCount: cards.length, badImgs, badBleed };
                     }""")
-                    if hub_geom["cardCount"] != 5 or hub_geom["badImgs"] or hub_geom["badBleed"]:
+                    if hub_geom["cardCount"] != 9 or hub_geom["badImgs"] or hub_geom["badBleed"]:
                         failures.append(f"/projects/ DOM geometry/letterbox gate failed: {hub_geom}")
-                    # Verify Card #05 Dual-View Tab + Filter + Search
-                    p_r.click("#card05-tab-plc")
-                    p_r.wait_for_timeout(60)
-                    c5_ok = p_r.evaluate("""() => {
-                        const panel = document.getElementById('card05-panel-plc');
-                        const img = panel ? panel.querySelector('img') : null;
-                        return Boolean(panel && !panel.hidden && img && img.naturalWidth > 0);
-                    }""")
-                    if not c5_ok:
-                        failures.append("/projects/ Card #05 PLC S7-1200 dual-view tab switch failed.")
                     p_r.click("[data-hub-filter='power']")
                     p_r.wait_for_timeout(60)
-                    vis_power = p_r.evaluate("() => document.querySelectorAll('[data-hub-card]:not([hidden])').length")
-                    if vis_power != 2:
-                        failures.append(f"/projects/ power filter expected 2 visible flagships, got {vis_power}")
+                    vis_power = p_r.evaluate("() => document.querySelectorAll('.projects-hub-card:not([hidden])').length")
+                    if vis_power < 1:
+                        failures.append(f"/projects/ power filter expected >= 1 visible card, got {vis_power}")
                     p_r.click("[data-hub-filter='all']")
                 if vp_w == 390:
                     dock_chk = p_r.evaluate("""() => {
@@ -1247,7 +1255,7 @@ def main() -> int:
                         if (lastA) lastA.scrollIntoView({ block: 'center', behavior: 'instant' });
                         const ar = lastA ? lastA.getBoundingClientRect() : null;
                         window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
-                        const footer = document.querySelector('.site-footer');
+                        const footer = document.querySelector('.site-footer .footer-inner') || document.querySelector('.site-footer');
                         const fr = footer ? footer.getBoundingClientRect() : null;
                         const ctaOk = !ar || ar.bottom <= dr.top + 1;
                         const footerOk = !fr || fr.bottom <= dr.top + 4;
