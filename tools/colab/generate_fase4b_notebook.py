@@ -379,18 +379,46 @@ def audit_notebook_text(raw_text: str) -> list[str]:
     return errs
 
 
+def verify_embedded_payload(actual_nb: dict, expected_items: list[tuple[str, bytes]]) -> list[str]:
+    """Verify Cell 4 base64 ZIP integrity and byte-for-byte source parity (OS/zlib independent)."""
+    errs: list[str] = []
+    meta_sha = actual_nb.get("metadata", {}).get("fase4b_payload_sha256")
+    cell4 = next((c for c in actual_nb.get("cells", []) if c.get("id") == "fase4b-cell-04-unpack"), None)
+    if cell4 is None:
+        return ["Missing cell fase4b-cell-04-unpack."]
+    src = "".join(cell4.get("source", []))
+    m_exp = re.search(r"EXPECTED_PAYLOAD_SHA256\s*=\s*'([0-9a-f]{64})'", src)
+    if not m_exp:
+        return ["Missing EXPECTED_PAYLOAD_SHA256 in fase4b-cell-04-unpack."]
+    cell_sha = m_exp.group(1)
+    if meta_sha != cell_sha:
+        errs.append(f"Metadata SHA-256 ({meta_sha}) != Cell 4 SHA-256 ({cell_sha}).")
+    chunks = re.findall(r"^\s+'([A-Za-z0-9+/=]+)',\s*$", src, flags=re.MULTILINE)
+    if not chunks:
+        return errs + ["Missing PAYLOAD_B64_CHUNKS in fase4b-cell-04-unpack."]
+    raw_zip = base64.b64decode("".join(chunks))
+    zip_sha = hashlib.sha256(raw_zip).hexdigest()
+    if zip_sha != cell_sha:
+        errs.append(f"Embedded ZIP SHA-256 ({zip_sha}) != Cell 4 EXPECTED_PAYLOAD_SHA256 ({cell_sha}).")
+    with zipfile.ZipFile(io.BytesIO(raw_zip), "r") as zf:
+        actual_items = sorted((name, zf.read(name).replace(b"\r\n", b"\n")) for name in zf.namelist())
+    exp_map = dict(expected_items)
+    act_map = dict(actual_items)
+    if sorted(act_map.keys()) != sorted(exp_map.keys()):
+        errs.append(f"Embedded file list drift: actual={sorted(act_map.keys())} != expected={sorted(exp_map.keys())}")
+    else:
+        for name, exp_bytes in expected_items:
+            if act_map[name] != exp_bytes:
+                errs.append(f"Embedded source content drift in {name}.")
+    return errs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate or verify tools/colab/fase4b_cad_build.ipynb")
     parser.add_argument("--verify", action="store_true", help="Verify existing notebook hash, hygiene, and zero drift")
     args = parser.parse_args()
 
-    nb, expected_sha, manifest_files = build_notebook_dict()
-    rendered = json.dumps(nb, indent=2, ensure_ascii=True) + "\n"
-    hygiene_errs = audit_notebook_text(rendered)
-    if hygiene_errs:
-        for e in hygiene_errs:
-            print("[FAIL]", e)
-        return 1
+    expected_items = collect_cad_sources()
 
     if args.verify:
         if not OUT_NB.is_file():
@@ -403,10 +431,12 @@ def main() -> int:
                 print("[FAIL]", e)
             return 1
         actual_nb = json.loads(actual_text)
-        actual_sha = actual_nb.get("metadata", {}).get("fase4b_payload_sha256")
-        if actual_sha != expected_sha:
-            print(f"[FAIL] Notebook payload SHA-256 drift: actual={actual_sha} != expected={expected_sha}")
+        payload_errs = verify_embedded_payload(actual_nb, expected_items)
+        if payload_errs:
+            for e in payload_errs:
+                print("[FAIL]", e)
             return 1
+        actual_sha = actual_nb.get("metadata", {}).get("fase4b_payload_sha256", "")
         for cell in actual_nb.get("cells", []):
             if cell.get("cell_type") == "code":
                 if cell.get("outputs") or cell.get("execution_count") is not None:
@@ -415,8 +445,16 @@ def main() -> int:
         if "accelerator" in actual_nb.get("metadata", {}):
             print("[FAIL] Notebook metadata must remain CPU-only (no GPU accelerator key).")
             return 1
-        print(f"[PASS] fase4b_cad_build.ipynb verified: SHA-256={actual_sha[:16]}... ({len(manifest_files)} sources, 0 outputs, 0 PII/dash)")
+        print(f"[PASS] fase4b_cad_build.ipynb verified: SHA-256={actual_sha[:16]}... ({len(expected_items)} sources, 0 outputs, 0 PII/dash)")
         return 0
+
+    nb, expected_sha, manifest_files = build_notebook_dict()
+    rendered = json.dumps(nb, indent=2, ensure_ascii=True) + "\n"
+    hygiene_errs = audit_notebook_text(rendered)
+    if hygiene_errs:
+        for e in hygiene_errs:
+            print("[FAIL]", e)
+        return 1
 
     OUT_NB.write_text(rendered, encoding="utf-8", newline="\n")
     print(f"[GENERATED] {OUT_NB} ({len(rendered) / 1024.0:.1f} KB, SHA-256={expected_sha}, {len(manifest_files)} clean sources)")
