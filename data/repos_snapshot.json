@@ -13,7 +13,7 @@
   "repos": [
     {
       "name": "oktafianbp.github.io",
-      "description": "Interactive Electrical, Power & Automation Engineering Portfolio (30 MPA Pages, 9 Colab Labs & 2 Live Pyodide WASM Apps) - Oktafian Bayu Prakosa, S.T.",
+      "description": "Interactive Electrical, Power & Automation Engineering Portfolio (44 MPA Pages, 10 3D GLBs, 9 Colab Labs & 2 Live Pyodide WASM Apps) - Oktafian Bayu Prakosa, S.T.",
       "language": "HTML",
       "stars": 0,
       "forks": 0,
@@ -164,7 +164,6 @@
         "20kv",
         "electrical-engineering",
         "ieee-1366",
-        "lifepo4",
         "medium-voltage",
         "power-systems",
         "renewable-energy",
@@ -264,7 +263,7 @@
     },
     {
       "name": "esp32-hydroponic-reservoir-telemetry",
-      "description": "Real-time hydroponic climate and ultrasonic reservoir depth telemetry system using ESP32, DHT22, HC-SR04, hardware low-water interlocks, and an authenticated PHP/MySQL portal.",
+      "description": "Real-time hydroponic climate and ultrasonic reservoir depth telemetry system using ESP32, DHT22, HC-SR04, low-water threshold alerts, prepared-SQL PHP/MySQL ingest, and session-authenticated dashboard.",
       "language": "Jupyter Notebook",
       "stars": 0,
       "forks": 0,

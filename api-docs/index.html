@@ -17,11 +17,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-600.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  
-  <link rel="stylesheet" href="../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="OpenAPI 3.1 Playground &amp; Remote MCP Server Console | Oktafian Bayu Prakosa, S.T.">
   <meta property="og:description" content="Live Try-It console for 13 Cloudflare Edge APIs and stateless JSON-RPC 2.0 Remote MCP Server tools.">
@@ -36,17 +31,22 @@
   <meta name="twitter:description" content="Live Try-It console for 13 Cloudflare Edge APIs and stateless JSON-RPC 2.0 Remote MCP Server tools.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../scripts/theme-boot.js?v=21.0.0"></script>
-  <link rel="stylesheet" href="../styles/tokens.css?v=21.0.0">
+  <script src="../scripts/theme-boot.js?v=21.3.1"></script>
+  <link rel="stylesheet" href="../styles/core.min.css?v=21.3.1">
   
-  <link rel="stylesheet" href="../styles/monograph.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v9_atelier.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=21.0.0">
+  <link rel="stylesheet" href="../styles/deferred.min.css?v=21.3.1">
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "OpenAPI 3.1 Playground & Remote MCP Server Console | Oktafian Bayu Prakosa, S.T.", "description": "Live Try-It console for 13 Cloudflare Edge APIs and stateless JSON-RPC 2.0 Remote MCP Server tools.", "url": "https://oktafianbp.github.io/api-docs/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-22T08:30:00+07:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "OpenAPI 3.1 Playground & Remote MCP Server Console", "item": "https://oktafianbp.github.io/api-docs/"}]}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  
+  
+  
+  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.3.1">
+  <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=21.3.1">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=21.3.1">
+  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=21.3.1">
+  
+  
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "OpenAPI 3.1 Playground & Remote MCP Server Console | Oktafian Bayu Prakosa, S.T.", "description": "Live Try-It console for 13 Cloudflare Edge APIs and stateless JSON-RPC 2.0 Remote MCP Server tools.", "url": "https://oktafianbp.github.io/api-docs/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-23T08:30:00+07:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "OpenAPI 3.1 Playground & Remote MCP Server Console", "item": "https://oktafianbp.github.io/api-docs/"}]}]}</script>
 
 </head>
 <body data-root="../">
@@ -304,7 +304,7 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (10 GLBs)</a></li>
             <li><a href="../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
@@ -369,7 +369,7 @@
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 09)</h2>
       <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
@@ -577,20 +577,20 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=21.0.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=21.0.0" defer></script>
-  <script src="../scripts/v11_flagship.js?v=21.0.0" defer></script>
-  <script src="../scripts/v12_copilot.js?v=21.0.0" defer></script>
-  <script src="../scripts/v13_os.js?v=21.0.0" defer></script>
+  <script src="../scripts/main.js?v=21.3.1" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=21.3.1" defer></script>
+  <script src="../scripts/v11_flagship.js?v=21.3.1" defer></script>
+  <script src="../scripts/v12_copilot.js?v=21.3.1" defer></script>
+  <script src="../scripts/v13_os.js?v=21.3.1" defer></script>
   
-  <script src="../scripts/v14_3d_studio.js?v=21.0.0" defer></script>
-  <script src="../scripts/v15_webgl_core.js?v=21.0.0" defer></script>
-  <script src="../scripts/v15_scenes.js?v=21.0.0" defer></script>
-  <script src="../scripts/v17_three_pbr_core.js?v=21.0.0" defer></script>
-  <script src="../scripts/v16_3d_experience.js?v=21.0.0" defer></script>
+  <script src="../scripts/v14_3d_studio.js?v=21.3.1" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=21.3.1" defer></script>
+  <script src="../scripts/v15_scenes.js?v=21.3.1" defer></script>
+  <script src="../scripts/v17_three_pbr_core.js?v=21.3.1" defer></script>
+  <script src="../scripts/v16_3d_experience.js?v=21.3.1" defer></script>
   
   
-<script src="../scripts/app_api_docs.js?v=21.0.0" defer></script>
+<script src="../scripts/app_api_docs.js?v=21.3.1" defer></script>
 
   
 </body>

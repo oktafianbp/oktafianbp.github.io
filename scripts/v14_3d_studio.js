@@ -72,11 +72,44 @@
       img: "assets/diagrams/milk_filling_timing_diagram.svg",
       title_en: "Siemens S7-1200 CPU 1214C Automated Filling PLC",
       title_id: "PLC Siemens S7-1200 CPU 1214C Lini Pengisian Otomatis",
-      spec_en: "%I0.1 NC E-Stop · %I0.2 Photoelectric · %Q0.0/%Q0.1 Mutual Exclusion · 10,000-Scan Fuzzer (0 Overlaps)",
-      spec_id: "%I0.1 E-Stop NC · %I0.2 Fotolistrik · Interlock %Q0.0/%Q0.1 · Fuzzer 10.000 Scan (0 Konflik)",
-      href: "plc-studio/",
-      cta_en: "Open PLC Studio ->",
-      cta_id: "Buka Studio PLC ->",
+      spec_en: "%I0.1 NC E-Stop · %I0.2 Photoelectric · %Q0.0/%Q0.1 Mutual Exclusion · 10,000-Scan Fuzzer (0 Overlaps, Sim)",
+      spec_id: "%I0.1 E-Stop NC · %I0.2 Fotolistrik · Interlock %Q0.0/%Q0.1 · Fuzzer 10.000 Scan (0 Konflik, Sim)",
+      href: "projects/s7-1200-plc-suite/",
+      cta_en: "Open PLC Case Study ->",
+      cta_id: "Buka Studi Kasus PLC ->",
+    },
+    {
+      id: "fire",
+      img: "assets/media/fire_hardware.webp",
+      title_en: "ESP32 Multi-Sensor Forest Fire Early Warning Node",
+      title_id: "Node Peringatan Dini Kebakaran Hutan 3 Sensor ESP32",
+      spec_en: "IR Flame + MQ-135 + DHT11 + OLED SSD1306 · ROC 97.8% TPR / -89% FP (Simulation) · Rev B ADC Divider",
+      spec_id: "Api IR + MQ-135 + DHT11 + OLED SSD1306 · ROC 97,8% TPR / -89% FP (Simulasi) · Pembagi ADC Rev B",
+      href: "projects/forest-fire-ews/",
+      cta_en: "Open Fire EWS Study ->",
+      cta_id: "Buka Studi EWS ->",
+    },
+    {
+      id: "hydroponic",
+      img: "assets/diagrams/pinout_08_hydroponic_telemetry.svg",
+      title_en: "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
+      title_id: "Telemetri Iklim & Tandon Ultrasonik Hidroponik ESP32",
+      spec_en: "DHT22 + HC-SR04 >= 20.0 cm Interlock · Prepared-SQL PHP/MySQL · Rev B 1 kOhm / 2 kOhm ECHO Divider",
+      spec_id: "DHT22 + Interlock HC-SR04 >= 20,0 cm · PHP/MySQL Prepared-SQL · Pembagi ECHO 1 kOhm / 2 kOhm Rev B",
+      href: "projects/hydroponic-telemetry/",
+      cta_en: "Open Hydroponic Study ->",
+      cta_id: "Buka Studi Hidroponik ->",
+    },
+    {
+      id: "parking",
+      img: "assets/diagrams/pinout_09_smart_parking.svg",
+      title_en: "Dual-Controller Smart Parking Occupancy & Thermal Monitor",
+      title_id: "Monitor Okupansi & Keamanan Termal Parkir Cerdas Dual-MCU",
+      spec_en: "Arduino Uno + ESP8266 9,600 bps UART · TCRT5000 100.00% Sep (Sim) · LDR + SW-420 + DHT22",
+      spec_id: "Arduino Uno + ESP8266 UART 9.600 bps · Pemisahan TCRT5000 100,00% (Sim) · LDR + SW-420 + DHT22",
+      href: "projects/smart-parking-telemetry/",
+      cta_en: "Open Smart Parking Study ->",
+      cta_id: "Buka Studi Parkir Cerdas ->",
     },
   ];
 
@@ -105,8 +138,8 @@
       sub: "500 ms Loop · 7.0 s DOL · <=2 ms Scan",
       proto_en: "IEC 61131-3 LAD/FBD/SCL OB1 scan + FreeRTOS Core 1 pinned protection task",
       proto_id: "Siklus OB1 IEC 61131-3 LAD/FBD/SCL + task proteksi deterministik Core 1 FreeRTOS",
-      proof_en: "29.49 A thermal trip latch in NVS + Fuji SC-N2 40 A AC-3 (Ith 60 A, +35% margin)",
-      proof_id: "Latch trip arus >= 29,49 A ke NVS + kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, margin +35%)",
+      proof_en: "29.49 A overcurrent trip latch in NVS + Fuji SC-N2 40 A AC-3 (Ith 60 A, +37.3% IE3 / +56.0% as-built)",
+      proof_id: "Latch trip arus >= 29,49 A ke NVS + kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, +37,3% IE3 / +56,0% as-built)",
       dials: [
         { lbl_en: "Nominal Current", lbl_id: "Arus Nominal", val: "25.64 A", angle: 16 },
         { lbl_en: "DOL Debounce", lbl_id: "Debounce DOL", val: "7.0 s", angle: 34 },
@@ -118,13 +151,13 @@
       tag: "L2 · WEB SCADA",
       name_en: "ESP32 Core 0 HMI & Modbus",
       name_id: "HMI Web SCADA Core 0 & Modbus",
-      sub: "< 10 ms Push · ISA-101 · RS-485 9600",
-      proto_en: "RS-485 Schneider PM2230 RTU, SoftAP 192.168.4.1, Sparkplug B / ThingsBoard MQTT",
-      proto_id: "RS-485 Schneider PM2230 RTU, SoftAP 192.168.4.1, Sparkplug B / MQTT",
-      proof_en: "Non-blocking < 10 ms live SLD telemetry isolated cleanly from trip logic",
-      proof_id: "Telemetri SLD WebSocket < 10 ms terisolasi penuh tanpa mengganggu logika trip",
+      sub: "10 ms Core 0 Web HMI · ISA-101 · RS-485 9600",
+      proto_en: "RS-485 Schneider PM2230 RTU, SoftAP 192.168.4.1, ThingsBoard MQTT",
+      proto_id: "RS-485 Schneider PM2230 RTU, SoftAP 192.168.4.1, MQTT ThingsBoard",
+      proof_en: "Non-blocking 10 ms Core 0 Web HMI telemetry isolated cleanly from trip logic",
+      proof_id: "Telemetri Web HMI Core 0 10 ms terisolasi penuh tanpa mengganggu logika trip",
       dials: [
-        { lbl_en: "HMI Latency", lbl_id: "Latensi HMI", val: "< 10 ms", angle: -32 },
+        { lbl_en: "Core 0 Web HMI", lbl_id: "Web HMI Core 0", val: "10 ms", angle: -32 },
         { lbl_en: "RS-485 Baud", lbl_id: "Baud RS-485", val: "9600 bps", angle: 22 },
         { lbl_en: "Line Freq", lbl_id: "Frekuensi", val: "50.00 Hz", angle: 0 },
       ],
@@ -297,7 +330,10 @@
       var beams = Array.prototype.slice.call(document.querySelectorAll("#studio-3d-showcase .scan-beam"));
       var boxes = Array.prototype.slice.call(document.querySelectorAll("#studio-3d-showcase .studio-3d-media"));
       if (prefersReduced()) {
-        boxes.forEach(function (b) { b.classList.toggle("is-ink-locked"); });
+        var nextPressed = scanBtn.getAttribute("aria-pressed") !== "true";
+        scanBtn.setAttribute("aria-pressed", nextPressed ? "true" : "false");
+        scanBtn.classList.toggle("is-active", nextPressed);
+        boxes.forEach(function (b) { b.classList.toggle("is-ink-locked", nextPressed); });
         if (hud) hud.textContent = lang() === "id" ? "X-Ray Terbuka (Reduced Motion)" : "X-Ray Toggled (Reduced Motion)";
         return;
       }
@@ -330,7 +366,10 @@
             scanBtn.setAttribute("aria-pressed", "false");
             scanBtn.classList.remove("is-active");
             if (hud) {
-              hud.textContent = lang() === "id" ? "Scan Selesai · 5/5 Pelat 3D OK" : "Scan Complete · 5/5 3D Plates Verified";
+              var nPlates = boxes.length || 9;
+              hud.textContent = lang() === "id"
+                ? ("Scan Selesai · " + nPlates + "/" + nPlates + " Pelat 3D OK")
+                : ("Scan Complete · " + nPlates + "/" + nPlates + " 3D Plates Verified");
             }
           }, 420);
         }

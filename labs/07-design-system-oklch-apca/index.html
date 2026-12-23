@@ -17,11 +17,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/source-serif-4-600.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  
-  <link rel="stylesheet" href="../../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) &amp; Web Security Lab | Engineering Report">
   <meta property="og:description" content="Zero-login interactive simulation report for Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) &amp; Web Security Lab.">
@@ -36,15 +31,28 @@
   <meta name="twitter:description" content="Zero-login interactive simulation report for Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) &amp; Web Security Lab.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../../scripts/theme-boot.js?v=21.0.0"></script>
-  <link rel="stylesheet" href="../../styles/tokens.css?v=21.0.0">
-  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
-  <link rel="stylesheet" href="../../styles/monograph.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v9_atelier.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.0.0">
+  <script src="../../scripts/theme-boot.js?v=21.3.1"></script>
+  <link rel="stylesheet" href="../../styles/core.min.css?v=21.3.1">
+  
+  <link rel="stylesheet" href="../../styles/deferred.min.css?v=21.3.1">
+  
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  
+  
+  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.3.1" media="print" data-defer-css>
+  <noscript>
+    
+    <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css">
+    <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1">
+    <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.3.1">
+    <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.3.1">
+    <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.3.1">
+  </noscript>
+  
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) & Web Security Lab", "description": "Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) & Web Security Lab", "url": "https://oktafianbp.github.io/labs/07-design-system-oklch-apca/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-15"}, {"@type": "Dataset", "name": "Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) & Web Security Lab - Verification JSON", "description": "Deterministic exported results for Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) & Web Security Lab.", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oktafianbp.github.io/data/colab_results/lab_07.json"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}, {"@type": "ListItem", "position": 3, "name": "Lab 07: Accessible Design Audit (W3C DTCG OKLCH/APCA) & Web Security Lab", "item": "https://oktafianbp.github.io/labs/07-design-system-oklch-apca/"}]}]}</script>
 
@@ -155,8 +163,8 @@
       
       <div class="lab-kpi-tile">
         <span class="meta-label">DTCG Contrast Audit</span>
-        <strong class="mono">11/12 PASS</strong>
-        <span class="meta-unit">WCAG 2.2 + APCA</span>
+        <strong class="mono">12/12 PASS</strong>
+        <span class="meta-unit">WCAG 2.2 + APCA &gt;= 60.8</span>
       </div>
       
       <div class="lab-kpi-tile">
@@ -362,8 +370,8 @@ NB07_EXPORT_OK</code></pre>
   &#34;kpis&#34;: [
     {
       &#34;label&#34;: &#34;DTCG Contrast Audit&#34;,
-      &#34;value&#34;: &#34;11/12 PASS&#34;,
-      &#34;unit&#34;: &#34;WCAG 2.2 + APCA&#34;
+      &#34;value&#34;: &#34;12/12 PASS&#34;,
+      &#34;unit&#34;: &#34;WCAG 2.2 + APCA &gt;= 60.8&#34;
     },
     {
       &#34;label&#34;: &#34;Light / Dark Mode&#34;,
@@ -434,7 +442,7 @@ NB07_EXPORT_OK</code></pre>
     ]
   },
   &#34;raw_metrics&#34;: {
-    &#34;pairs_passed&#34;: 11,
+    &#34;pairs_passed&#34;: 12,
     &#34;total_pairs&#34;: 12,
     &#34;lockout_blocked_requests&#34;: 20,
     &#34;pairs&#34;: [
@@ -503,12 +511,12 @@ NB07_EXPORT_OK</code></pre>
         &#34;PASS&#34;: true
       },
       {
-        &#34;Pair&#34;: &#34;Dark Muted Ink on Slate&#34;,
-        &#34;FG&#34;: &#34;#A6B1BC&#34;,
+        &#34;Pair&#34;: &#34;Dark Muted Ink on Slate (v20.1+ Upgraded)&#34;,
+        &#34;FG&#34;: &#34;#AEB9C4&#34;,
         &#34;BG&#34;: &#34;#161B20&#34;,
-        &#34;WCAG&#34;: 7.95,
-        &#34;Abs_APCA_Lc&#34;: 57.9,
-        &#34;PASS&#34;: false
+        &#34;WCAG&#34;: 8.7,
+        &#34;Abs_APCA_Lc&#34;: 62.4,
+        &#34;PASS&#34;: true
       },
       {
         &#34;Pair&#34;: &#34;Dark Emerald on Slate&#34;,
@@ -519,12 +527,12 @@ NB07_EXPORT_OK</code></pre>
         &#34;PASS&#34;: true
       },
       {
-        &#34;Pair&#34;: &#34;Dark Cobalt on Slate&#34;,
-        &#34;FG&#34;: &#34;#60A5FA&#34;,
+        &#34;Pair&#34;: &#34;Dark Cobalt on Slate (v20.1+ Upgraded)&#34;,
+        &#34;FG&#34;: &#34;#7EB8FF&#34;,
         &#34;BG&#34;: &#34;#161B20&#34;,
-        &#34;WCAG&#34;: 6.82,
-        &#34;Abs_APCA_Lc&#34;: 51.0,
-        &#34;PASS&#34;: false
+        &#34;WCAG&#34;: 8.41,
+        &#34;Abs_APCA_Lc&#34;: 60.8,
+        &#34;PASS&#34;: true
       },
       {
         &#34;Pair&#34;: &#34;Tektronix Scope Trace&#34;,
@@ -625,7 +633,7 @@ NB07_EXPORT_OK</code></pre>
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (10 GLBs)</a></li>
             <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
@@ -690,7 +698,7 @@ NB07_EXPORT_OK</code></pre>
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 09)</h2>
       <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
@@ -898,23 +906,23 @@ NB07_EXPORT_OK</code></pre>
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../../scripts/main.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v9_kinetic.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v11_flagship.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v12_copilot.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v13_os.js?v=21.0.0" defer></script>
+  <script src="../../scripts/main.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v9_kinetic.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v11_flagship.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v12_copilot.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v13_os.js?v=21.3.1" defer></script>
   
-  <script src="../../scripts/v14_3d_studio.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v15_webgl_core.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v15_scenes.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v17_three_pbr_core.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v16_3d_experience.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v14_3d_studio.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v15_webgl_core.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v15_scenes.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v17_three_pbr_core.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v16_3d_experience.js?v=21.3.1" defer></script>
   
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
-<script src="../../scripts/simulators.js?v=21.0.0" defer></script>
-<script src="../../scripts/lab_workbench.js?v=21.0.0" defer></script>
+<script src="../../scripts/simulators.js?v=21.3.1" defer></script>
+<script src="../../scripts/lab_workbench.js?v=21.3.1" defer></script>
 
   
 </body>

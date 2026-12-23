@@ -19,11 +19,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-600.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  
-  <link rel="stylesheet" href="../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="All 9 Engineering Projects &amp; Case Studies | Oktafian Bayu Prakosa, S.T.">
   <meta property="og:description" content="Complete archive of 9 dedicated electrical, automation, embedded IIoT, and industrial software engineering case studies.">
@@ -38,15 +33,26 @@
   <meta name="twitter:description" content="Complete archive of 9 dedicated electrical, automation, embedded IIoT, and industrial software engineering case studies.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../scripts/theme-boot.js?v=21.0.0"></script>
-  <link rel="stylesheet" href="../styles/tokens.css?v=21.0.0">
+  <script src="../scripts/theme-boot.js?v=21.3.1"></script>
+  <link rel="stylesheet" href="../styles/core.min.css?v=21.3.1">
   
-  <link rel="stylesheet" href="../styles/monograph.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v9_atelier.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.0.0">
+  <link rel="stylesheet" href="../styles/deferred.min.css?v=21.3.1">
+  
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Complete Verified Engineering Projects Archive (9 Systems)", "url": "https://oktafianbp.github.io/projects/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T."}, "dateModified": "2026-12-22T08:30:00+07:00"}</script>
+  
+  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.3.1" media="print" data-defer-css>
+  
+  <noscript>
+    
+    
+    <link rel="stylesheet" href="../styles/v13_apps.css?v=21.3.1">
+    
+  </noscript>
+  
+  
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Complete Verified Engineering Projects Archive (9 Systems)", "url": "https://oktafianbp.github.io/projects/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T."}, "dateModified": "2026-12-23T08:30:00+07:00"}</script>
 
 </head>
 <body data-root="../">
@@ -170,7 +176,7 @@
     </div>
 
     <div class="item-actions" style="margin-top:14px;">
-      <a class="btn btn-primary btn-sm" href="../3d-showcase/" data-i18n="proj.hub_cta_3d">Inspect 3D CAD Gallery (7 GLBs: 6 Systems + 1 Java Map)</a>
+      <a class="btn btn-primary btn-sm" href="../3d-showcase/" data-i18n="proj.hub_cta_3d">Inspect 3D CAD Gallery (10 GLBs: 9 Systems + 1 Java Map)</a>
       <a class="btn btn-outline btn-sm" href="../labs/" data-i18n="proj.hub_cta_labs">9 Simulation Reports (+2 WASM)</a>
       <a class="btn btn-outline btn-sm" href="../notes/" data-i18n="proj.hub_cta_notes">4 Engineering Field Notes</a>
     </div>
@@ -196,7 +202,7 @@
     <div class="projects-hub-grid" id="hub-flagship-grid">
       
       
-      <article class="projects-hub-card" data-hub-card data-hub-domains="plc" data-hub-search="15 kw 3-phase motor protection &amp; dual-core scada pt industri kereta api (persero) (engineering intern) · aug 2026 - present industrial automation &amp; embedded designed and bench-validated a dual-core esp32 protection and web scada controller for a 15 kw 3-phase compressor panel. deterministic 500 ms schneider pm2230 rs-485 polling (9600 8n1 default + auto-probe 8e1), custom 7.0 s dol inrush debounce (bench/simulation verified), and nvs fault latching run on core 1 while core 0 serves a 10 ms websocket hmi through 5 kv el817 opto-isolation. esp32 freertos modbus rtu rs-485 iec 60947-4-1 ac-3 fuji sc-n2 10 ms hmi / 500 ms ot 7.0 s custom debounce (sim) 300/5 a ct + nvs latch">
+      <article class="projects-hub-card" data-hub-card data-hub-domains="plc" data-hub-search="15 kw 3-phase motor protection &amp; dual-core scada pt industri kereta api (persero) (engineering intern) · aug 2026 - present industrial automation &amp; embedded designed and bench-validated a dual-core esp32 protection and web scada controller for a 15 kw 3-phase compressor panel (schneider pm2230 rs-485, 300/5 a cts, 3-wire pt100 + max31865, fuji sc-n2 40 a ac-3, lcd 16x2 i2c, 5 v active buzzer, and green no / red nc 220 v pilot lamps). deterministic 500 ms modbus polling, custom 7.0 s continuous fault debounce, and nvs fault latching run on core 1 while core 0 serves a 10 ms web hmi through 5 kv el817 opto-isolation. esp32 freertos modbus rtu rs-485 iec 60947-4-1 ac-3 fuji sc-n2 10 ms hmi / 500 ms ot 7.0 s custom debounce (sim) 300/5 a ct + nvs latch">
         <a href="motor-scada/" class="projects-hub-media" aria-label="Open 15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA case study">
           <img src="../assets/media/motor_optocoupler.webp" width="269" height="205" fetchpriority="high" decoding="async" alt="Optocoupler isolated 15 kW 3-phase motor protection relay interface board" data-alt-id="Papan antarmuka relai proteksi optocoupler terisolasi 5 kV untuk motor 3 fasa 15 kW">
           <span class="projects-hub-fig mono">FIG. 01 / IEC 60947-4-1</span>
@@ -206,7 +212,7 @@
           <span class="item-kicker">01 · INDUSTRIAL AUTOMATION &amp; EMBEDDED</span>
           <h3><a href="motor-scada/">15 kW 3-Phase Motor Protection &amp; Dual-Core SCADA</a></h3>
           <p class="item-org">PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present</p>
-          <p class="item-summary projects-hub-summary">Designed and bench-validated a dual-core ESP32 protection and Web SCADA controller for a 15 kW 3-phase compressor panel. Deterministic 500 ms Schneider PM2230 RS-485 polling (9600 8N1 default + auto-probe 8E1), custom 7.0 s DOL inrush debounce (bench/simulation verified), and NVS fault latching run on Core 1 while Core 0 serves a 10 ms WebSocket HMI through 5 kV EL817 opto-isolation.</p>
+          <p class="item-summary projects-hub-summary">Designed and bench-validated a dual-core ESP32 protection and Web SCADA controller for a 15 kW 3-phase compressor panel (Schneider PM2230 RS-485, 300/5 A CTs, 3-wire PT100 + MAX31865, Fuji SC-N2 40 A AC-3, LCD 16x2 I2C, 5 V Active Buzzer, and Green NO / Red NC 220 V pilot lamps). Deterministic 500 ms Modbus polling, custom 7.0 s continuous fault debounce, and NVS fault latching run on Core 1 while Core 0 serves a 10 ms Web HMI through 5 kV EL817 opto-isolation.</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>10 ms HMI / 500 ms OT</li><li>7.0 s Custom Debounce (Sim)</li><li>300/5 A CT + NVS Latch</li>
           </ul>
@@ -221,7 +227,7 @@
       </article>
       
       
-      <article class="projects-hub-card" data-hub-card data-hub-domains="power" data-hub-search="20 kv distribution operations &amp; pdkb live-line reliability pt pln (persero) (electrical distribution intern) · oct - nov 2024 20 kv utility distribution · ieee 1366 supported hse/k3-supervised live 20 kv switchgear standby (pmt, lbs, ds, and protection relays) during peparnas xvii with zero unplanned outages and zero hse/k3 incidents. evaluated 2024 regional pdkb live-line reliability data using one standardized window a (jan + mar-jun, 5 complete baseline months), showing -53.4% aggregate saidi and -68.4% aggregate saifi reductions. ieee 1366 20 kv switchgear puil 2020 pandapower -53.4% saidi (window a) -68.4% saifi (window a) 0 hse/k3 incidents · zero outages">
+      <article class="projects-hub-card" data-hub-card data-hub-domains="power" data-hub-search="20 kv distribution operations &amp; pdkb live-line reliability pt pln (persero) (electrical distribution intern) · oct - nov 2024 20 kv utility distribution · ieee 1366 supported hse/k3-supervised live 20 kv switchgear standby (pmt, lbs, air-break ds, hot-stick live-line bypass, and protection relays) during peparnas xvii with zero unplanned outages and zero hse/k3 incidents. evaluated 2024 regional pdkb live-line reliability data using one standardized window a (jan + mar-jun, 5 complete baseline months), showing -53.45% (rounded -53.4%) aggregate saidi and -68.39% (rounded -68.4%) aggregate saifi reductions. ieee 1366 20 kv switchgear puil 2020 pandapower -53.4% saidi (window a) -68.4% saifi (window a) 0 hse/k3 incidents · zero outages">
         <a href="pln-20kv-pdkb/" class="projects-hub-media is-svg-diagram" aria-label="Open 20 kV Distribution Operations &amp; PDKB Live-Line Reliability case study">
           <img src="../assets/diagrams/saidi_comparison_2024.svg" width="820" height="230" fetchpriority="high" decoding="async" alt="PT PLN (Persero) 2024 monthly SAIDI comparison with vs without PDKB live-line maintenance" data-alt-id="Grafik perbandingan SAIDI bulanan 2024 PT PLN (Persero) dengan dan tanpa pemeliharaan bertegangan PDKB">
           <span class="projects-hub-fig mono">FIG. 02 / IEEE 1366</span>
@@ -231,7 +237,7 @@
           <span class="item-kicker">02 · 20 kV UTILITY DISTRIBUTION · IEEE 1366</span>
           <h3><a href="pln-20kv-pdkb/">20 kV Distribution Operations &amp; PDKB Live-Line Reliability</a></h3>
           <p class="item-org">PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024</p>
-          <p class="item-summary projects-hub-summary">Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages and zero HSE/K3 incidents. Evaluated 2024 regional PDKB live-line reliability data using one standardized Window A (Jan + Mar-Jun, 5 complete baseline months), showing -53.4% aggregate SAIDI and -68.4% aggregate SAIFI reductions.</p>
+          <p class="item-summary projects-hub-summary">Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, Air-Break DS, hot-stick live-line bypass, and protection relays) during PEPARNAS XVII with zero unplanned outages and zero HSE/K3 incidents. Evaluated 2024 regional PDKB live-line reliability data using one standardized Window A (Jan + Mar-Jun, 5 complete baseline months), showing -53.45% (rounded -53.4%) aggregate SAIDI and -68.39% (rounded -68.4%) aggregate SAIFI reductions.</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>-53.4% SAIDI (Window A)</li><li>-68.4% SAIFI (Window A)</li><li>0 HSE/K3 Incidents · Zero Outages</li>
           </ul>
@@ -240,7 +246,7 @@
             <a class="btn btn-primary btn-sm" href="pln-20kv-pdkb/" data-i18n="proj.hub_btn_case">Read Case Study</a>
             <a class="btn btn-outline btn-sm" href="../twin/">2.5D Grid Twin</a>
             <a class="btn btn-outline btn-sm" href="../labs/01-pln-20kv-pdkb-solar-lcoe/" data-i18n="proj.hub_btn_lab">Colab Report</a>
-            <a class="text-link" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="text-link" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/ieee1366_pdkb_analyzer.py" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </article>
@@ -265,7 +271,7 @@
             <a class="btn btn-primary btn-sm" href="kkn-rth-cingkrang-solar/" data-i18n="proj.hub_btn_case">Read Case Study</a>
             <a class="btn btn-outline btn-sm" href="../twin/">2.5D Solar Twin</a>
             <a class="btn btn-outline btn-sm" href="../labs/01-pln-20kv-pdkb-solar-lcoe/" data-i18n="proj.hub_btn_lab">Colab Report</a>
-            <a class="text-link" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="text-link" href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/offgrid_pv_sizer.py" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </article>
@@ -296,7 +302,7 @@
       </article>
       
       
-      <article class="projects-hub-card" data-hub-card data-hub-domains="plc" data-hub-search="siemens s7-1200 (cpu 1214) &amp; beckhoff twincat 3 plc suite universitas islam indonesia · industrial automation lab · jan 2025 industrial plc automation · iec 61131-3 programmed 10 deterministic iec 61131-3 plc modules in siemens tia portal (s7-1200 cpu 1214 dc/dc/dc, lad/fbd/scl) and beckhoff twincat 3 structured text. features an automated milk-filling line enforcing hardwired nc e-stop (%i0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion, &lt; 63 °c heater hysteresis, &lt; 50 l refill alarm, and a 10,000-scan python invariant fuzzer (simulation, not plcsim). siemens s7-1200 tia portal lad/fbd/scl beckhoff twincat 3 iec 61131-3 10 iec 61131-3 modules 0 overlaps (10k python sim) hardwired nc e-stop (%i0.1)">
+      <article class="projects-hub-card" data-hub-card data-hub-domains="plc" data-hub-search="siemens s7-1200 (cpu 1214) &amp; beckhoff twincat 3 plc suite universitas islam indonesia · industrial automation lab · jan 2025 industrial plc automation · iec 61131-3 programmed 10 deterministic iec 61131-3 plc modules in siemens tia portal (s7-1200 cpu 1214c dc/dc/dc, lad/fbd/scl) and beckhoff twincat 3 structured text. features an automated milk-filling line enforcing hardwired nc e-stop (%i0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion (%q0.0 / %q0.1), &lt; 63.0 °c heater (%q0.4), &lt; 50.0 l refill valve (%q0.6) &amp; alarm (%q0.5), and a 10,000-scan python invariant fuzzer (simulation, not plcsim). siemens s7-1200 tia portal lad/fbd/scl beckhoff twincat 3 iec 61131-3 10 iec 61131-3 modules 0 overlaps (10k python sim) hardwired nc e-stop (%i0.1)">
         <a href="s7-1200-plc-suite/" class="projects-hub-media is-svg-diagram" aria-label="Open Siemens S7-1200 (CPU 1214) &amp; Beckhoff TwinCAT 3 PLC Suite case study">
           <img src="../assets/diagrams/milk_filling_timing_diagram.svg" width="820" height="225" loading="lazy" decoding="async" alt="Siemens S7-1200 conveyor and 5 s filling valve mutual-exclusion timing diagram" data-alt-id="Diagram waktu interlock saling kunci konveyor dan katup pengisian 5 detik Siemens S7-1200">
           <span class="projects-hub-fig mono">FIG. 05 / IEC 61131-3 PLC</span>
@@ -306,7 +312,7 @@
           <span class="item-kicker">05 · INDUSTRIAL PLC AUTOMATION · IEC 61131-3</span>
           <h3><a href="s7-1200-plc-suite/">Siemens S7-1200 (CPU 1214) &amp; Beckhoff TwinCAT 3 PLC Suite</a></h3>
           <p class="item-org">Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025</p>
-          <p class="item-summary projects-hub-summary">Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214 DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion, &lt; 63 °C heater hysteresis, &lt; 50 L refill alarm, and a 10,000-scan Python invariant fuzzer (simulation, not PLCSIM).</p>
+          <p class="item-summary projects-hub-summary">Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion (%Q0.0 / %Q0.1), &lt; 63.0 °C heater (%Q0.4), &lt; 50.0 L refill valve (%Q0.6) &amp; alarm (%Q0.5), and a 10,000-scan Python invariant fuzzer (Simulation, Not PLCSIM).</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>10 IEC 61131-3 Modules</li><li>0 Overlaps (10k Python Sim)</li><li>Hardwired NC E-Stop (%I0.1)</li>
           </ul>
@@ -321,7 +327,7 @@
       </article>
       
       
-      <article class="projects-hub-card" data-hub-card data-hub-domains="iiot" data-hub-search="off-grid solar 4g lte paddy field telemetry &amp; soil sensing (uii thesis) universitas islam indonesia · 2-person b.eng. final thesis · 2024 - 2025 off-grid solar iiot · uii dspace thesis co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with muhammad nur salam (archived in uii dspace 123456789/58423). powered by a solar panel (17.36-21.41 v open-loop, 11.56-12.60 v closed-loop under load), pwm solar charge controller, 12 v 7 ah sla battery, and xl4015 buck converter, running arduino uno + sim7000e 4g lte/nb-iot, tcs3200 rgb soil color classification, and fc-28 moisture sensing (93.34% moisture accuracy, n = 50, mean error 6.66%, thesis table 5.1 pp. 75-77). arduino uno sim7000e 4g lte fc-28 &amp; tcs3200 12 v 7 ah sla + xl4015 93.34% fc-28 acc (n = 50) 12 v 7 ah sla + pwm + xl4015 uii dspace 123456789/58423">
+      <article class="projects-hub-card" data-hub-card data-hub-domains="iiot" data-hub-search="off-grid solar 4g lte paddy field telemetry &amp; soil sensing (uii thesis) universitas islam indonesia · 2-person b.eng. final thesis · 2024 - 2025 off-grid solar iiot · uii dspace thesis co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with muhammad nur salam (uii dspace 123456789/58423). powered by a solar panel (17.36-21.41 v open-loop, 11.56-12.60 v closed-loop under load), pwm solar charge controller, 12 v 7 ah sla battery, and xl4015 buck converter, running arduino uno, sim7000e 4g lte/nb-iot, microsd card spi data logger (d10-d13), tcs3200 optical soil color sensing, and fc-28 soil moisture sensing (93.34% accuracy, n = 50, mean error 6.66%, thesis table 5.1 pp. 75-77). arduino uno sim7000e 4g lte fc-28 &amp; tcs3200 12 v 7 ah sla + xl4015 93.34% fc-28 acc (n = 50) 12 v 7 ah sla + pwm + xl4015 uii dspace 123456789/58423">
         <a href="solar-paddy-telemetry/" class="projects-hub-media" aria-label="Open Off-Grid Solar 4G LTE Paddy Field Telemetry &amp; Soil Sensing (UII Thesis) case study">
           <img src="../assets/media/paddy_field.webp" width="911" height="1094" loading="lazy" decoding="async" alt="Field-deployed 2.2 m off-grid solar 4G LTE paddy field telemetry pole from the UII B.Eng. thesis" data-alt-id="Tiang telemetri sawah surya 4G LTE off-grid setinggi 2,2 m yang dipasang di lapangan untuk skripsi S.T. UII">
           <span class="projects-hub-fig mono">FIG. 06 / UII B.ENG. THESIS</span>
@@ -331,7 +337,7 @@
           <span class="item-kicker">06 · OFF-GRID SOLAR IIOT · UII DSPACE THESIS</span>
           <h3><a href="solar-paddy-telemetry/">Off-Grid Solar 4G LTE Paddy Field Telemetry &amp; Soil Sensing (UII Thesis)</a></h3>
           <p class="item-org">Universitas Islam Indonesia · 2-Person B.Eng. Final Thesis · 2024 - 2025</p>
-          <p class="item-summary projects-hub-summary">Co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with Muhammad Nur Salam (archived in UII DSpace 123456789/58423). Powered by a solar panel (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop under load), PWM solar charge controller, 12 V 7 Ah SLA battery, and XL4015 buck converter, running Arduino UNO + SIM7000E 4G LTE/NB-IoT, TCS3200 RGB soil color classification, and FC-28 moisture sensing (93.34% moisture accuracy, n = 50, mean error 6.66%, Thesis Table 5.1 pp. 75-77).</p>
+          <p class="item-summary projects-hub-summary">Co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with Muhammad Nur Salam (UII DSpace 123456789/58423). Powered by a solar panel (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop under load), PWM solar charge controller, 12 V 7 Ah SLA battery, and XL4015 buck converter, running Arduino UNO, SIM7000E 4G LTE/NB-IoT, MicroSD Card SPI Data Logger (D10-D13), TCS3200 optical soil color sensing, and FC-28 soil moisture sensing (93.34% accuracy, n = 50, mean error 6.66%, Thesis Table 5.1 pp. 75-77).</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>93.34% FC-28 Acc (n = 50)</li><li>12 V 7 Ah SLA + PWM + XL4015</li><li>UII DSpace 123456789/58423</li>
           </ul>
@@ -346,7 +352,7 @@
       </article>
       
       
-      <article class="projects-hub-card" data-hub-card data-hub-domains="iiot" data-hub-search="autonomous esp32 multi-sensor forest fire early warning node universitas islam indonesia · 2-person team project · dec 2024 embedded safety hardware · esp32 co-built a standalone perfboard-soldered esp32 fire early-warning prototype with muhammad daffa aqil fusing ir flame (&lt; 2000 adc), dht11 temperature (&gt;= 30.0 °c), and mq-135 gas (&gt; 1800 adc) into a 3-stage led/buzzer escalation state machine with ssd1306 oled live readout. companion 50,000-frame synthetic roc simulation (lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds. esp32 c++ ir flame + mq-135 + dht11 ssd1306 oled scipy roc (sim) multi-sensor fusion hardware 97.8% tpr / -89% fp (simulation) 3-stage oled + siren escalation">
+      <article class="projects-hub-card" data-hub-card data-hub-domains="iiot" data-hub-search="autonomous esp32 multi-sensor forest fire early warning node universitas islam indonesia · 2-person team project · dec 2024 embedded safety hardware · esp32 co-built a standalone perfboard-soldered esp32 fire early-warning prototype with muhammad daffa aqil fusing ir flame (&lt; 2000 adc), dht11 temperature (&gt;= 30.0 °c), and mq-135 gas (&gt; 1800 adc) into stage 0 safe plus 3-stage escalation (`stage 1 advisory -&gt; stage 2 danger -&gt; stage 3 confirmed siren`) with ssd1306 oled readout. companion 50,000-frame synthetic roc simulation (lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds. esp32 c++ ir flame + mq-135 + dht11 ssd1306 oled scipy roc (sim) multi-sensor fusion hardware 97.8% tpr / -89% fp (simulation) 3-stage oled + siren escalation">
         <a href="forest-fire-ews/" class="projects-hub-media" aria-label="Open Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node case study">
           <img src="../assets/media/fire_hardware.webp" width="619" height="1100" loading="lazy" decoding="async" alt="Assembled ESP32 multi-sensor forest fire early warning perfboard enclosure with OLED readout" data-alt-id="Rakitan papan perfboard node peringatan dini kebakaran hutan ESP32 dengan layar OLED">
           <span class="projects-hub-fig mono">FIG. 07 / SENSOR FUSION</span>
@@ -356,7 +362,7 @@
           <span class="item-kicker">07 · EMBEDDED SAFETY HARDWARE · ESP32</span>
           <h3><a href="forest-fire-ews/">Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node</a></h3>
           <p class="item-org">Universitas Islam Indonesia · 2-Person Team Project · Dec 2024</p>
-          <p class="item-summary projects-hub-summary">Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (&lt; 2000 ADC), DHT11 temperature (&gt;= 30.0 °C), and MQ-135 gas (&gt; 1800 ADC) into a 3-stage LED/buzzer escalation state machine with SSD1306 OLED live readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.</p>
+          <p class="item-summary projects-hub-summary">Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (&lt; 2000 ADC), DHT11 temperature (&gt;= 30.0 °C), and MQ-135 gas (&gt; 1800 ADC) into Stage 0 Safe plus 3-stage escalation (`Stage 1 Advisory -&gt; Stage 2 Danger -&gt; Stage 3 Confirmed Siren`) with SSD1306 OLED readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>Multi-Sensor Fusion Hardware</li><li>97.8% TPR / -89% FP (Simulation)</li><li>3-Stage OLED + Siren Escalation</li>
           </ul>
@@ -371,7 +377,7 @@
       </article>
       
       
-      <article class="projects-hub-card" data-hub-card data-hub-domains="iiot" data-hub-search="esp32 hydroponic climate &amp; ultrasonic reservoir telemetry universitas islam indonesia · electronic systems design · 2024 - 2025 iiot telemetry + hardened php/mysql engineered a real-time esp32 hydroponic telemetry node combining dht22 climate sensing and an hc-sr04 ultrasonic reservoir level interlock (&gt;= 20.0 cm low-water alert) streaming into an authenticated, prepared-statement (sqli-safe) php/mysql web dashboard with live demo videos. esp32 dht22 + hc-sr04 php / mysql prepared sql hc-sr04 &gt;= 20.0 cm interlock prepared-sql php/mysql appsec 2 live hardware demo videos">
+      <article class="projects-hub-card" data-hub-card data-hub-domains="iiot" data-hub-search="esp32 hydroponic climate &amp; ultrasonic reservoir telemetry universitas islam indonesia · electronic systems design · 2024 - 2025 iiot telemetry + hardened php/mysql engineered a real-time esp32 hydroponic telemetry node combining dht22 climate sensing and an hc-sr04 ultrasonic reservoir low-water threshold (`&gt;= 20.0 cm` `&#39;kurang&#39;` / `&lt; 20.0 cm` `&#39;cukup&#39;`) streaming into a prepared-statement (sqli-safe) php/mysql ingest endpoint (`post_data.php`, `docs/schema.sql`) and session-authenticated web dashboard (`view_data.php` via `login.php`), backed by 2 live hardware demo videos. esp32 dht22 + hc-sr04 php / mysql prepared sql hc-sr04 &gt;= 20.0 cm interlock prepared-sql php/mysql appsec 2 live hardware demo videos">
         <a href="hydroponic-telemetry/" class="projects-hub-media is-svg-diagram" aria-label="Open ESP32 Hydroponic Climate &amp; Ultrasonic Reservoir Telemetry case study">
           <img src="../assets/diagrams/system_architecture.svg" width="800" height="180" loading="lazy" decoding="async" alt="ESP32 hydroponic telemetry architecture with hardened prepared-statement PHP and MySQL portal" data-alt-id="Diagram arsitektur telemetri hidroponik ESP32 dengan portal PHP dan MySQL aman">
           <span class="projects-hub-fig mono">FIG. 08 / IIOT + APPSEC</span>
@@ -381,7 +387,7 @@
           <span class="item-kicker">08 · IIOT TELEMETRY + HARDENED PHP/MYSQL</span>
           <h3><a href="hydroponic-telemetry/">ESP32 Hydroponic Climate &amp; Ultrasonic Reservoir Telemetry</a></h3>
           <p class="item-org">Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025</p>
-          <p class="item-summary projects-hub-summary">Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir level interlock (&gt;= 20.0 cm low-water alert) streaming into an authenticated, prepared-statement (SQLi-safe) PHP/MySQL web dashboard with live demo videos.</p>
+          <p class="item-summary projects-hub-summary">Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir low-water threshold (`&gt;= 20.0 cm` `&#39;KURANG&#39;` / `&lt; 20.0 cm` `&#39;CUKUP&#39;`) streaming into a prepared-statement (SQLi-safe) PHP/MySQL ingest endpoint (`post_data.php`, `docs/schema.sql`) and session-authenticated web dashboard (`view_data.php` via `login.php`), backed by 2 live hardware demo videos.</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>HC-SR04 &gt;= 20.0 cm Interlock</li><li>Prepared-SQL PHP/MySQL AppSec</li><li>2 Live Hardware Demo Videos</li>
           </ul>
@@ -396,7 +402,7 @@
       </article>
       
       
-      <article class="projects-hub-card" data-hub-card data-hub-domains="iiot" data-hub-search="dual-controller smart parking occupancy &amp; thermal safety monitor universitas islam indonesia · embedded systems · 2024 - 2025 dual-mcu embedded hardware bench-tested an arduino uno + esp8266 9,600 bps uart bridge multiplexing 4 sensor channels (tcrt5000 ir bay occupancy, ldr dark-zone lighting, sw-420 vibration, and dht22 thermal alert &gt;= 32.0 °c) to blynk mobile telemetry. companion 10,000-trial monte carlo simulation (lab 09) verifies 100.00% simulated ir bay separation and audits uart offset boundary collisions. arduino uno esp8266 uart tcrt5000 / ldr / sw-420 dht22 + blynk 9,600 bps dual-mcu uart 100.00% ir sep (simulation) 4 sensor modalities + blynk">
+      <article class="projects-hub-card" data-hub-card data-hub-domains="iiot" data-hub-search="dual-controller smart parking occupancy &amp; thermal safety monitor universitas islam indonesia · embedded systems · 2024 - 2025 dual-mcu embedded hardware bench-tested an arduino uno + esp8266 9,600 bps uart bridge multiplexing 4 sensor channels (tcrt5000 ir bay occupancy, ldr dark-zone lighting, sw-420 vibration, and dht22 thermal alert &gt;= 32.0 °c) with local leds (`d8-d11`) and `d12 alarm buzzer` fault alerting to blynk telemetry. companion 10,000-trial monte carlo simulation (lab 09) verifies 100.00% simulated ir bay separation and audits all 4 uart offset domains. arduino uno esp8266 uart tcrt5000 / ldr / sw-420 dht22 + blynk 9,600 bps dual-mcu uart 100.00% ir sep (simulation) 4 sensor modalities + blynk">
         <a href="smart-parking-telemetry/" class="projects-hub-media is-svg-diagram" aria-label="Open Dual-Controller Smart Parking Occupancy &amp; Thermal Safety Monitor case study">
           <img src="../assets/diagrams/dual_controller_architecture.svg" width="800" height="180" loading="lazy" decoding="async" alt="Dual-controller Arduino Uno and ESP8266 9,600 bps UART smart parking telemetry architecture" data-alt-id="Diagram arsitektur parkir cerdas dual-mikrokontroler Arduino Uno dan ESP8266 UART 9.600 bps">
           <span class="projects-hub-fig mono">FIG. 09 / DUAL-MCU UART</span>
@@ -406,7 +412,7 @@
           <span class="item-kicker">09 · DUAL-MCU EMBEDDED HARDWARE</span>
           <h3><a href="smart-parking-telemetry/">Dual-Controller Smart Parking Occupancy &amp; Thermal Safety Monitor</a></h3>
           <p class="item-org">Universitas Islam Indonesia · Embedded Systems · 2024 - 2025</p>
-          <p class="item-summary projects-hub-summary">Bench-tested an Arduino Uno + ESP8266 9,600 bps UART bridge multiplexing 4 sensor channels (TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration, and DHT22 thermal alert &gt;= 32.0 °C) to Blynk mobile telemetry. Companion 10,000-trial Monte Carlo simulation (Lab 09) verifies 100.00% simulated IR bay separation and audits UART offset boundary collisions.</p>
+          <p class="item-summary projects-hub-summary">Bench-tested an Arduino Uno + ESP8266 9,600 bps UART bridge multiplexing 4 sensor channels (TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration, and DHT22 thermal alert &gt;= 32.0 °C) with local LEDs (`D8-D11`) and `D12 Alarm Buzzer` fault alerting to Blynk telemetry. Companion 10,000-trial Monte Carlo simulation (Lab 09) verifies 100.00% simulated IR bay separation and audits all 4 UART offset domains.</p>
           <ul class="outcome-list projects-hub-metrics">
             <li>9,600 bps Dual-MCU UART</li><li>100.00% IR Sep (Simulation)</li><li>4 Sensor Modalities + Blynk</li>
           </ul>
@@ -460,7 +466,7 @@
               <a href="../projects/pln-20kv-pdkb/">Case Study</a>
                · <a href="../labs/01-pln-20kv-pdkb-solar-lcoe/">Grid Lab 01</a>
               
-               · <a href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
+               · <a href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/ieee1366_pdkb_analyzer.py" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
@@ -473,7 +479,7 @@
               <a href="../projects/kkn-rth-cingkrang-solar/">Case Study</a>
                · <a href="../labs/01-pln-20kv-pdkb-solar-lcoe/">Solar Lab 01</a>
               
-               · <a href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
+               · <a href="https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/offgrid_pv_sizer.py" target="_blank" rel="noopener noreferrer">GitHub</a>
             </td>
           </tr>
           
@@ -585,7 +591,7 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (10 GLBs)</a></li>
             <li><a href="../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
@@ -650,7 +656,7 @@
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 09)</h2>
       <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
@@ -858,11 +864,11 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=21.0.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=21.0.0" defer></script>
-  <script src="../scripts/v11_flagship.js?v=21.0.0" defer></script>
-  <script src="../scripts/v12_copilot.js?v=21.0.0" defer></script>
-  <script src="../scripts/v13_os.js?v=21.0.0" defer></script>
+  <script src="../scripts/main.js?v=21.3.1" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=21.3.1" defer></script>
+  <script src="../scripts/v11_flagship.js?v=21.3.1" defer></script>
+  <script src="../scripts/v12_copilot.js?v=21.3.1" defer></script>
+  <script src="../scripts/v13_os.js?v=21.3.1" defer></script>
   
   
   

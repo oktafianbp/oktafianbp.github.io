@@ -1,17 +1,17 @@
 # Oktafian Bayu Prakosa, S.T.
 
-> Electrical, Automation & Industrial Software Engineer (OT-IT). B.Eng. Electrical Engineering UII (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20 / 4.00) and ETS TOEFL ITP 590 (Silver, Cert. No. 1507638, Listening 63/68 C1). Portfolio verified against claims.json across 20 kV PT PLN PDKB reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3), 15 kW 3-phase motor protection Dual-Core Web SCADA (PT INKA), Siemens S7-1200 PLC interlocks, and 394-test Laravel 11 cost governance APIs. Immediately available for Indonesia and global relocation.
+> Electrical, Automation & Industrial Software Engineer (OT-IT). B.Eng. Electrical Engineering UII (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20 / 4.00) and ETS TOEFL ITP 590 (Silver, Cert. No. 1507638, Listening 63/68 C1). Portfolio verified against claims.json across 20 kV PT PLN (Persero) PDKB reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3), 15 kW 3-phase motor protection Dual-Core Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC interlocks, and 394-test Laravel 11 cost governance APIs. Immediately available for Indonesia and global relocation.
 
 ## Primary Hubs & Machine-Readable Endpoints
 - [Portfolio Overview (EN)](https://oktafianbp.github.io/): Canonical English engineering portfolio and executive summary.
 - [Portfolio Overview (ID)](https://oktafianbp.github.io/id/): Build-time static Indonesian engineering portfolio.
 - [All 9 Case Studies Archive](https://oktafianbp.github.io/projects/): Dedicated technical case studies across OT power, PLC/SCADA, IIoT, and enterprise software.
-- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): Illustrative exploded 3D reconstructions (7 GLBs) with verified bench photos.
+- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): Illustrative exploded 3D reconstructions (10 GLBs: 9 Systems + 1 Java Map) with Cycles Studio Posters, Wireframe/X-Ray inspection, and verified bench photos.
 - [9 Engineering Simulation Labs](https://oktafianbp.github.io/labs/): Zero-login static verification reports (+2 Pyodide Python WASM modules).
 - [4 Engineering Field Notes](https://oktafianbp.github.io/notes/): First-principles monographs on CT sizing, dual-core EMC, IEEE 1366 Window A, and SHA-256 governance.
 - [Full Dossier Markdown](https://oktafianbp.github.io/llms-full.txt): Extended machine-readable dossier with all 9 case studies, 9 labs, and Purdue L0-L4 skills.
 - [JSON Resume v1.0.0](https://oktafianbp.github.io/resume.json): Standardized machine-readable resume aligned with claims.json.
-- [A2A Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json): Agent-to-Agent discovery descriptor (v21.0.0).
+- [A2A Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json): Agent-to-Agent discovery descriptor (v21.3.1).
 - [OpenAPI 3.1 Specification](https://oktafianbp-portfolio.pages.dev/api/openapi.json): Contract covering 13 Cloudflare Edge APIs.
 - [Remote MCP Server](https://oktafianbp-portfolio.pages.dev/api/mcp): Stateless JSON-RPC 2.0 MCP endpoint (5 tools).
 
@@ -36,7 +36,7 @@
 ## Consolidated Master CV Utama Utuh (2-Page ATS PDF) & 8-Page Monograph
 - [Master Engineering CV (EN, 2-Page ATS PDF)](https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf): Consolidated English ATS resume.
 - [Master CV Bahasa Indonesia (ID, 2-Page ATS PDF)](https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf): Consolidated Indonesian ATS resume.
-- [8-Page Technical Engineering Monograph (PDF)](https://oktafianbp.github.io/assets/docs/Monograph_Oktafian_Bayu_Prakosa_8p.pdf): Extended technical dossier with Retrospective ADRs.
+- [8-Page Technical Engineering Monograph (PDF)](https://oktafianbp.github.io/assets/docs/Monograph_Oktafian_Bayu_Prakosa_8p.pdf): Extended technical dossier with architecture decision records (ADRs).
 
 ## Verified External Anchors & Contact
 - [JUPAMU Publication DOI 10.66031/jupamu.v1i3.297](https://doi.org/10.66031/jupamu.v1i3.297): Co-authored community-service study on six solar-powered LED lighting points at RTH Cingkrang (~11 to 12 hours per night over ~1 week test).
@@ -44,4 +44,4 @@
 - [ETS TOEFL ITP 590 Certificate (PDF)](https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf): Silver Cert. No. 1507638 (07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
 - [GitHub](https://github.com/oktafianbp): Canonical repositories | [GitLab](https://gitlab.com/oktafianbp) | [LinkedIn](https://www.linkedin.com/in/oktafianbp) | Email: ooktafian77@gmail.com.
 
-Manifest Digest (SHA-256): 9d34871b328d | Pages: 48 HTML (+2 WASM) | Version: 21.0.0
+Manifest Digest (SHA-256): 3b8435dbc5fb | Pages: 48 HTML (+2 WASM) | Version: 21.3.1

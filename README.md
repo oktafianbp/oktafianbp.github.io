@@ -16,6 +16,6 @@ Mirrored on Cloudflare Pages at **[https://oktafianbp-portfolio.pages.dev/](http
 
 ## Supporting Links & Verification Surfaces
 
-- **Case Studies & Archive:** [All 9 Projects](https://oktafianbp.github.io/projects/) · [3D CAD Gallery (7 Blender CAD GLBs: 6 Systems + Java Map)](https://oktafianbp.github.io/3d-showcase/) · [9 Colab & WASM Labs](https://oktafianbp.github.io/labs/) · [4 Field Notes](https://oktafianbp.github.io/notes/)
+- **Case Studies & Archive:** [All 9 Projects](https://oktafianbp.github.io/projects/) · [3D CAD Gallery (10 Blender CAD GLBs: 9 Systems + 1 Java Map)](https://oktafianbp.github.io/3d-showcase/) · [CAD-as-Code Pipeline (Blender 4.2 LTS)](https://github.com/oktafianbp/oktafianbp.github.io/tree/main/tools/blender-cad) · [Open in Colab (Reproducible CAD Build)](https://colab.research.google.com/github/oktafianbp/oktafianbp.github.io/blob/main/tools/colab/fase4b_cad_build.ipynb) · [9 Colab & WASM Labs](https://oktafianbp.github.io/labs/) · [4 Field Notes](https://oktafianbp.github.io/notes/)
 - **Machine-Readable Dossier:** [JSON Resume](https://oktafianbp.github.io/resume.json) · [OpenAPI 3.1](https://oktafianbp-portfolio.pages.dev/api/openapi.json) · [Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json)
 - **Profiles:** [GitHub](https://github.com/oktafianbp) · [GitLab Mirror](https://gitlab.com/oktafianbp) · [LinkedIn](https://www.linkedin.com/in/oktafianbp)

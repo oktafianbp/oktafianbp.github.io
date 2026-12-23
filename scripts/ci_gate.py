@@ -119,6 +119,10 @@ REQUIRED_ROOT_FILES = [
     "data/vendor_sri.json",
     "data/ssot_manifest.json",
     "data/models_manifest.json",
+    "data/node_contract.json",
+    "tools/blender-cad/build_all.py",
+    "tools/colab/fase4b_cad_build.ipynb",
+    "tools/colab/generate_fase4b_notebook.py",
     "styles/tokens.css",
     "styles/monograph.css",
     "styles/v9_atelier.css",
@@ -474,7 +478,7 @@ def main() -> int:
         if h1_count != 1:
             errors.append(f"[{rel_page}] Expected 1 <h1>, found {h1_count}.")
 
-        ids = re.findall(r'\bid="([^"]+)"', prose_only)
+        ids = re.findall(r'(?<![\w-])id="([^"]+)"', prose_only)
         dupes = [k for k, v in collections.Counter(ids).items() if v > 1]
         if dupes:
             errors.append(f"[{rel_page}] Duplicate IDs: {dupes}")
@@ -707,14 +711,6 @@ def main() -> int:
         for u_lbl, u_pat in FORBIDDEN_UNVERIFIED_PATTERNS:
             if re.search(u_pat, jtxt, re.I):
                 errors.append(f"[JSON C1-C5 Gate:{jf.relative_to(ROOT)}] Blocked pattern ({u_lbl}): {u_pat}")
-
-    # Scan WASM HTML bundles for C1-C5 / dash leaks
-    for wf in sorted((ROOT / "labs").glob("*/wasm/index.html")):
-        wtxt = wf.read_text(encoding="utf-8", errors="ignore")
-        w_title_and_nb = "\n".join(re.findall(r"<title>.*?</title>|notebookCode:\s*\".*?\"|app_title\":\s*\".*?\"", wtxt, re.S))
-        for u_lbl, u_pat in FORBIDDEN_UNVERIFIED_PATTERNS:
-            if re.search(u_pat, w_title_and_nb, re.I):
-                errors.append(f"[WASM C1-C5 Gate:{wf.relative_to(ROOT)}] Blocked pattern ({u_lbl}): {u_pat}")
         low_jtxt = jtxt.lower()
         for leak in (
             "cover-letter-studio", "apply studio", "studio.minutes.my.id",
@@ -732,6 +728,14 @@ def main() -> int:
         ):
             if leak in low_jtxt:
                 errors.append(f"[{jf.relative_to(ROOT)}] Lapis 0 public leak: {leak!r}")
+
+    # Scan WASM HTML bundles for C1-C5 / dash leaks
+    for wf in sorted((ROOT / "labs").glob("*/wasm/index.html")):
+        wtxt = wf.read_text(encoding="utf-8", errors="ignore")
+        w_title_and_nb = "\n".join(re.findall(r"<title>.*?</title>|notebookCode:\s*\".*?\"|app_title\":\s*\".*?\"", wtxt, re.S))
+        for u_lbl, u_pat in FORBIDDEN_UNVERIFIED_PATTERNS:
+            if re.search(u_pat, w_title_and_nb, re.I):
+                errors.append(f"[WASM C1-C5 Gate:{wf.relative_to(ROOT)}] Blocked pattern ({u_lbl}): {u_pat}")
 
     # Verify JSON Resume v1.0.0 schema basics
     rj = ROOT / "resume.json"
@@ -778,6 +782,121 @@ def main() -> int:
     ):
         if colab_svg not in ref_corpus or not (ROOT / colab_svg).exists():
             errors.append(f"Missing v9.0 Colab SVG: {colab_svg}")
+
+    for pinout_svg in (
+        "assets/diagrams/pinout_01_motor_scada.svg",
+        "assets/diagrams/pinout_02_pln_20kv_pdkb.svg",
+        "assets/diagrams/pinout_03_kkn_rth_cingkrang.svg",
+        "assets/diagrams/pinout_04_enterprise_cost_governance.svg",
+        "assets/diagrams/pinout_05_s7_1200_plc.svg",
+        "assets/diagrams/pinout_06_solar_paddy_telemetry.svg",
+        "assets/diagrams/pinout_07_forest_fire_ews.svg",
+        "assets/diagrams/pinout_08_hydroponic_telemetry.svg",
+        "assets/diagrams/pinout_09_smart_parking.svg",
+    ):
+        if pinout_svg not in ref_corpus or not (ROOT / pinout_svg).exists():
+            errors.append(f"Missing Fase 4 Pinout SVG: {pinout_svg}")
+
+    mm_path = ROOT / "data" / "models_manifest.json"
+    if mm_path.exists():
+        mm_data = json.loads(mm_path.read_text(encoding="utf-8"))
+        mm_models = mm_data.get("models") or {}
+        if len(mm_models) < 10:
+            errors.append(f"Expected 10 illustrative GLBs in models_manifest.json, found {len(mm_models)}.")
+        total_glb_kb = sum((ROOT / m["file"]).stat().st_size / 1024.0 for m in mm_models.values() if (ROOT / m["file"]).exists())
+        if total_glb_kb > 1200.0:
+            errors.append(f"Total 10 GLB size {total_glb_kb:.1f} KB exceeded 1200.0 KB ceiling.")
+        total_poster_kb = 0.0
+        for mk, mv in mm_models.items():
+            glb_p = ROOT / mv["file"]
+            if not glb_p.exists():
+                errors.append(f"Missing GLB file for {mk}: {mv['file']}")
+            else:
+                sz_kb = glb_p.stat().st_size / 1024.0
+                b_kb = float(mv.get("budget_kb", 250.0))
+                if sz_kb > b_kb:
+                    errors.append(f"GLB {mv['file']} ({sz_kb:.1f} KB) exceeded per-model ceiling {b_kb:.1f} KB.")
+            if int(mv.get("primitives", 0)) > 14:
+                errors.append(f"GLB {mk} primitives={mv.get('primitives')} exceeded <= 14.")
+            poster_rel = mv.get("poster")
+            if not poster_rel or not (ROOT / poster_rel).exists():
+                errors.append(f"Missing Studio Poster WebP for {mk}: {poster_rel}")
+            else:
+                p_kb = (ROOT / poster_rel).stat().st_size / 1024.0
+                total_poster_kb += p_kb
+                if p_kb >= 25.0:
+                    errors.append(f"Poster {poster_rel} ({p_kb:.1f} KB) exceeded < 25.0 KB cap.")
+        if total_poster_kb >= 250.0:
+            errors.append(f"Total 10 Studio Poster WebP size ({total_poster_kb:.1f} KB) exceeded < 250.0 KB cap.")
+
+        # Verify frozen node_contract.json against promoted GLBs (after GLTFLoader sanitization)
+        nc_path = ROOT / "data" / "node_contract.json"
+        if nc_path.exists():
+            import struct
+            nc = json.loads(nc_path.read_text(encoding="utf-8")).get("models", {})
+            for sk, spec in nc.items():
+                glb_p = ROOT / spec["file"]
+                if not glb_p.exists():
+                    continue
+                raw_b = glb_p.read_bytes()
+                clen = struct.unpack("<I", raw_b[12:16])[0]
+                g = json.loads(raw_b[20:20 + clen].decode("utf-8"))
+                exts = g.get("extensionsUsed", [])
+                if "EXT_meshopt_compression" not in exts or "KHR_meshopt_compression" in exts:
+                    errors.append(f"GLB {spec['file']} invalid meshopt extension set: {exts}")
+                if len(g.get("images", [])) != 0:
+                    errors.append(f"GLB {spec['file']} must have images == 0.")
+                seen_n: dict[str, int] = {}
+                s_nodes: set[str] = set()
+                h_nodes: set[str] = set()
+                for n in g.get("nodes", []):
+                    nm = n.get("name", "")
+                    if not nm:
+                        continue
+                    sn = re.sub(r"[\.\:/\[\]]", "", re.sub(r"\s", "_", nm))
+                    if sn in seen_n:
+                        seen_n[sn] += 1
+                        sn = f"{sn}_{seen_n[sn]}"
+                    else:
+                        seen_n[sn] = 0
+                    s_nodes.add(sn)
+                    if (n.get("extras") or {}).get("housing"):
+                        h_nodes.add(sn)
+                miss_n = [rn for rn in spec.get("required_nodes", []) if rn not in s_nodes]
+                if miss_n:
+                    errors.append(f"GLB {spec['file']} missing node_contract required_nodes: {miss_n}")
+                miss_h = [hn for hn in spec.get("housing_nodes", []) if hn not in h_nodes]
+                if miss_h:
+                    errors.append(f"GLB {spec['file']} missing housing_nodes: {miss_h}")
+
+    # Verify mirrored CAD-as-Code tools/ hygiene + Colab notebook SHA-256 parity (0 drift, 0 PII, 0 dashes)
+    tools_root = ROOT / "tools"
+    if tools_root.is_dir():
+        for bad_dir in ("node_modules", "_staging_build", "_raw_build", "__pycache__"):
+            if list(tools_root.rglob(bad_dir)):
+                errors.append(f"Forbidden build/npm artifact inside public tools/: {bad_dir}")
+        if list(tools_root.rglob("*.glb")):
+            errors.append("Forbidden .glb binary inside public tools/.")
+        for tf in tools_root.rglob("*"):
+            if tf.is_file() and tf.suffix.lower() in {".py", ".ipynb", ".json", ".md"}:
+                ttxt = tf.read_text(encoding="utf-8", errors="ignore")
+                if "\u2014" in ttxt or "\u2013" in ttxt:
+                    errors.append(f"[tools/{tf.relative_to(tools_root)}] Forbidden em-dash or en-dash.")
+        gen_nb = tools_root / "colab" / "generate_fase4b_notebook.py"
+        if gen_nb.is_file():
+            import subprocess
+            v_res = subprocess.run([sys.executable, str(gen_nb), "--verify"], capture_output=True, text=True, check=False)
+            if v_res.returncode != 0:
+                errors.append(f"Colab notebook verify failed: {(v_res.stdout + v_res.stderr).strip()}")
+
+    # Verify mandatory ILLUSTRATIVE 3D disclosure on EN & ID 3D showcase pages
+    for sc_rel, must_lbl in (
+        ("3d-showcase/index.html", "ILLUSTRATIVE 3D"),
+        ("id/3d-showcase/index.html", "3D ILUSTRATIF"),
+    ):
+        sc_p = ROOT / sc_rel
+        if sc_p.is_file() and must_lbl not in sc_p.read_text(encoding="utf-8").upper():
+            errors.append(f"[{sc_rel}] Missing mandatory {must_lbl} label.")
 
     # Verify Cloudflare Pages _headers CSS preload versions match built index.html (zero double-download)
     headers_path = ROOT / "_headers"

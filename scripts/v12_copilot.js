@@ -31,11 +31,11 @@
 
   // 2. Stateless Personalized Company & Role Share-Link Engine (?role=&company=).
   var ROLE_LABELS = {
-    power: "Power & 20 kV Grid",
-    automation: "PLC / SCADA Automation",
+    power: "20 kV Power & Grid",
+    automation: "PLC / SCADA",
     datacenter: "Data Center Controls",
-    software: "IIoT & Enterprise Fullstack",
-    risk: "Big 4 OT Cyber & Tech Risk"
+    software: "IIoT & Fullstack",
+    risk: "OT Governance & Risk"
   };
   var activeRoleKey = "power";
   var companyBanner = byId("company-brief-banner");

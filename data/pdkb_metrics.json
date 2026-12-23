@@ -7,7 +7,7 @@
   "window_a_saifi_with_sum": 2.26,
   "window_a_saifi_reduction_pct": 68.39,
   "network_scope": "Regional 20 kV Distribution Network (anonymized academic internship summary)",
-  "cumulative_kwh_status": "BELUM_TERBUKTI (90.000 kWh discrepancy between monthly CSV sum and legacy summary; omitted from public numeric claims until verified against physical signed ledger)",
+  "cumulative_kwh_status": "BELUM_TERBUKTI (90.0 kWh discrepancy between monthly CSV sum and legacy summary; omitted from public numeric claims until verified against physical signed ledger)",
   "operation_count_status": "BELUM_TERBUKTI (definition and unit reconciliation pending physical signed ledger)",
   "hse_k3_incidents": 0,
   "monthly_ledger": [

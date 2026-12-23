@@ -350,10 +350,18 @@
     kickLoop();
   }
 
+  function scheduleBoot() {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(boot, { timeout: 2200 });
+    } else {
+      window.setTimeout(boot, 1100);
+    }
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
+    document.addEventListener("DOMContentLoaded", scheduleBoot, { once: true });
   } else {
-    boot();
+    scheduleBoot();
   }
 
   window.OBP3D_V16 = {

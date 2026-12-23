@@ -1,0 +1,325 @@
+{
+  "version": "21.2.0",
+  "scale_policy": "Normalized Studio Diorama Scale",
+  "sanitization_rule": "Three.js GLTFLoader PropertyBinding.sanitizeNodeName (spaces to _, strip . : / [ ])",
+  "models": {
+    "pbr-motor-inka": {
+      "file": "assets/models/motor-15kw-scada.glb",
+      "explode_nodes": [
+        "grp_chassis",
+        "grp_contactor_scn2",
+        "grp_ct_busbar",
+        "grp_el817_barrier",
+        "grp_esp32_pm2230",
+        "grp_motor_15kw"
+      ],
+      "trace_nodes": [
+        "grp_rotor_shaft",
+        "grp_plunger",
+        "led_contactor_plunger",
+        "led_core1",
+        "led_pt100",
+        "fx_opto_wall"
+      ],
+      "required_nodes": [
+        "fx_opto_wall",
+        "grp_chassis",
+        "grp_contactor_scn2",
+        "grp_ct_busbar",
+        "grp_el817_barrier",
+        "grp_esp32_pm2230",
+        "grp_motor_15kw",
+        "grp_plunger",
+        "grp_rotor_shaft",
+        "led_contactor_plunger",
+        "led_core1",
+        "led_pt100"
+      ],
+      "housing_nodes": [
+        "grp_chassis_shell"
+      ],
+      "has_xray": true,
+      "baseline_kb": 145.5
+    },
+    "pbr-pln-pdkb": {
+      "file": "assets/models/pln-20kv-pdkb.glb",
+      "explode_nodes": [
+        "grp_crossarm",
+        "grp_pdkb_truck",
+        "grp_pmt_lbs"
+      ],
+      "trace_nodes": [
+        "grp_pdkb_truck",
+        "grp_pdkb_bucket",
+        "led_pmt_status",
+        "fx_wires_20kv",
+        "fx_jumper_bypass"
+      ],
+      "required_nodes": [
+        "fx_jumper_bypass",
+        "fx_wires_20kv",
+        "grp_crossarm",
+        "grp_pdkb_bucket",
+        "grp_pdkb_truck",
+        "grp_pmt_lbs",
+        "led_pmt_status"
+      ],
+      "housing_nodes": [
+        "grp_pmt_lbs_shell"
+      ],
+      "has_xray": true,
+      "baseline_kb": 78.0
+    },
+    "pbr-kkn-cingkrang": {
+      "file": "assets/models/kkn-rth-cingkrang.glb",
+      "explode_nodes": [
+        "grp_cones_all",
+        "grp_lamps_all",
+        "grp_zone_panggung",
+        "grp_zone_parkir",
+        "grp_zone_taman"
+      ],
+      "trace_nodes": [
+        "led_lamps_all",
+        "fx_cones_all"
+      ],
+      "required_nodes": [
+        "fx_cones_all",
+        "grp_cones_all",
+        "grp_lamps_all",
+        "grp_zone_panggung",
+        "grp_zone_parkir",
+        "grp_zone_taman",
+        "led_lamps_all"
+      ],
+      "housing_nodes": [],
+      "has_xray": false,
+      "baseline_kb": 75.1
+    },
+    "pbr-plc-s71200": {
+      "file": "assets/models/plc-s71200-line.glb",
+      "explode_nodes": [
+        "grp_conveyor",
+        "grp_heater_tank",
+        "grp_plc_rack"
+      ],
+      "trace_nodes": [
+        "inst_bottle_1",
+        "fx_fill_level",
+        "fx_fluid_stream",
+        "fx_laser_i02",
+        "led_i01_estop",
+        "led_i02_sensor",
+        "led_q00_conv",
+        "led_q01_fill",
+        "led_q04_heat"
+      ],
+      "required_nodes": [
+        "fx_fill_level",
+        "fx_fluid_stream",
+        "fx_laser_i02",
+        "grp_conveyor",
+        "grp_heater_tank",
+        "grp_plc_rack",
+        "inst_bottle_1",
+        "led_i01_estop",
+        "led_i02_sensor",
+        "led_q00_conv",
+        "led_q01_fill",
+        "led_q04_heat"
+      ],
+      "housing_nodes": [
+        "grp_heater_tank_shell"
+      ],
+      "has_xray": true,
+      "baseline_kb": 59.8
+    },
+    "pbr-enterprise-sha256": {
+      "file": "assets/models/cost-governance-vault.glb",
+      "explode_nodes": [
+        "grp_etag_ring",
+        "grp_sha256_vault",
+        "inst_div_1",
+        "inst_div_2",
+        "inst_div_3",
+        "inst_div_4",
+        "inst_div_5",
+        "inst_div_6"
+      ],
+      "trace_nodes": [
+        "grp_sha256_vault",
+        "grp_etag_ring",
+        "led_div_1",
+        "led_div_2",
+        "led_div_3",
+        "led_div_4",
+        "led_div_5",
+        "led_div_6",
+        "led_sha256_core",
+        "fx_etag_torus"
+      ],
+      "required_nodes": [
+        "fx_etag_torus",
+        "grp_etag_ring",
+        "grp_sha256_vault",
+        "inst_div_1",
+        "inst_div_2",
+        "inst_div_3",
+        "inst_div_4",
+        "inst_div_5",
+        "inst_div_6",
+        "led_div_1",
+        "led_div_2",
+        "led_div_3",
+        "led_div_4",
+        "led_div_5",
+        "led_div_6",
+        "led_sha256_core"
+      ],
+      "housing_nodes": [
+        "grp_sha256_vault_shell"
+      ],
+      "has_xray": true,
+      "baseline_kb": 39.9
+    },
+    "pbr-thesis-paddy": {
+      "file": "assets/models/skripsi-sawah-4g.glb",
+      "explode_nodes": [
+        "grp_ip_box_door",
+        "grp_ip_internals",
+        "grp_soil_probes",
+        "grp_solar_panel"
+      ],
+      "trace_nodes": [
+        "fx_rf_ring",
+        "led_soil_scan"
+      ],
+      "required_nodes": [
+        "fx_rf_ring",
+        "grp_ip_box_door",
+        "grp_ip_internals",
+        "grp_soil_probes",
+        "grp_solar_panel",
+        "led_soil_scan"
+      ],
+      "housing_nodes": [
+        "grp_ip_box_door",
+        "grp_ip_box_shell"
+      ],
+      "has_xray": true,
+      "baseline_kb": 96.0
+    },
+    "pbr-java-career-map": {
+      "file": "assets/models/peta-jawa-3d.glb",
+      "explode_nodes": [],
+      "trace_nodes": [
+        "led_pin_uii",
+        "led_pin_pln",
+        "led_pin_kkn",
+        "led_pin_inka",
+        "fx_ring_uii",
+        "fx_ring_pln",
+        "fx_ring_kkn",
+        "fx_ring_inka"
+      ],
+      "required_nodes": [
+        "fx_ring_inka",
+        "fx_ring_kkn",
+        "fx_ring_pln",
+        "fx_ring_uii",
+        "led_pin_inka",
+        "led_pin_kkn",
+        "led_pin_pln",
+        "led_pin_uii"
+      ],
+      "housing_nodes": [],
+      "has_xray": false,
+      "baseline_kb": 21.1
+    },
+    "pbr-fire-ews": {
+      "file": "assets/models/forest-fire-ews.glb",
+      "explode_nodes": [
+        "grp_esp32_pcb",
+        "grp_front_lid",
+        "grp_sensors"
+      ],
+      "trace_nodes": [
+        "led_stage1_green",
+        "led_stage2_yellow",
+        "led_stage3_red",
+        "fx_buzzer_ring"
+      ],
+      "required_nodes": [
+        "fx_buzzer_ring",
+        "grp_esp32_pcb",
+        "grp_front_lid",
+        "grp_sensors",
+        "led_stage1_green",
+        "led_stage2_yellow",
+        "led_stage3_red"
+      ],
+      "housing_nodes": [
+        "grp_front_lid",
+        "grp_base_enclosure_shell"
+      ],
+      "has_xray": true,
+      "baseline_kb": 78.8
+    },
+    "pbr-hydroponic": {
+      "file": "assets/models/hydroponic-telemetry.glb",
+      "explode_nodes": [
+        "grp_esp32_box",
+        "grp_nft_rack"
+      ],
+      "trace_nodes": [
+        "fx_water_level",
+        "fx_sonar_cone",
+        "led_water_ok",
+        "led_water_low"
+      ],
+      "required_nodes": [
+        "fx_sonar_cone",
+        "fx_water_level",
+        "grp_esp32_box",
+        "grp_nft_rack",
+        "led_water_low",
+        "led_water_ok"
+      ],
+      "housing_nodes": [
+        "grp_reservoir_shell",
+        "grp_esp32_box_shell"
+      ],
+      "has_xray": true,
+      "baseline_kb": 63.8
+    },
+    "pbr-smart-parking": {
+      "file": "assets/models/smart-parking-dual-mcu.glb",
+      "explode_nodes": [
+        "grp_car_bay1",
+        "grp_dual_mcu_box"
+      ],
+      "trace_nodes": [
+        "grp_car_bay1",
+        "fx_uart_bus",
+        "led_bay_occupied",
+        "led_bay_free",
+        "led_thermal_warn",
+        "led_park_lamp"
+      ],
+      "required_nodes": [
+        "fx_uart_bus",
+        "grp_car_bay1",
+        "grp_dual_mcu_box",
+        "led_bay_free",
+        "led_bay_occupied",
+        "led_park_lamp",
+        "led_thermal_warn"
+      ],
+      "housing_nodes": [
+        "grp_dual_mcu_box_shell"
+      ],
+      "has_xray": true,
+      "baseline_kb": 58.0
+    }
+  }
+}

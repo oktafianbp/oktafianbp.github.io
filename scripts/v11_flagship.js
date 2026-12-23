@@ -264,9 +264,9 @@
       ]
     },
     risk: {
-      headline: "Structured 90-Day Engineering Onboarding Blueprint (OT Cyber, Risk & ESG Governance)",
+      headline: "Structured 90-Day Engineering Onboarding Blueprint (OT Governance & Technology Risk)",
       steps: [
-        { lead: "Days 1-30 (Control Mapping):", body: "Baseline Purdue L0-L4 zone boundaries, role-based Segregation of Duties (RBAC) matrices, and utility ESG Scope-2 data pipelines." },
+        { lead: "Days 1-30 (Control Mapping):", body: "Baseline Purdue L0-L4 zone boundaries, role-based Segregation of Duties (RBAC) matrices, and IEEE 1366 utility reliability pipelines." },
         { lead: "Days 31-60 (Audit & Evidence):", body: "Verify cryptographic ledger integrity, HTTP 409/422 approval gates, and SBOM/CVE supply-chain compliance across teams." },
         { lead: "Days 61-90 (Executive Reporting):", body: "Present defensible board-ready risk findings uniting physical OT constraints with measurable financial/compliance controls." }
       ]
@@ -313,9 +313,9 @@
       ]
     },
     risk: {
-      headline: "Cetak Biru Onboarding Rekayasa 90 Hari (Risiko Teknologi OT & Tata Kelola ESG)",
+      headline: "Cetak Biru Onboarding Rekayasa 90 Hari (Tata Kelola & Risiko Teknologi OT)",
       steps: [
-        { lead: "Hari 1-30 (Pemetaan Kontrol):", body: "Menetapkan batas zona Purdue L0-L4, matriks Segregation of Duties RBAC governance, dan jalur data energi Scope-2." },
+        { lead: "Hari 1-30 (Pemetaan Kontrol):", body: "Menetapkan batas zona Purdue L0-L4, matriks Segregation of Duties RBAC governance, dan jalur data keandalan IEEE 1366." },
         { lead: "Hari 31-60 (Audit & Bukti):", body: "Memverifikasi integritas buku besar kriptografi SHA-256, kunci persetujuan HTTP 409/422, serta kepatuhan SBOM/CVE lintas tim." },
         { lead: "Hari 61-90 (Laporan Eksekutif):", body: "Menyampaikan temuan risiko teraudit yang menyatukan batasan fisik OT dengan kontrol finansial dan kepatuhan terukur." }
       ]

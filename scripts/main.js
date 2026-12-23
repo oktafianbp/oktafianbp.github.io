@@ -174,9 +174,9 @@
     if (workEmpty) workEmpty.hidden = shown > 0;
     if (filterMeta) {
       if (document.documentElement.lang === "id") {
-        filterMeta.textContent = "Menampilkan " + shown + " dari " + workRows.length + " studi kasus unggulan (terhubung ke Galeri 3D CAD: 6 Sistem 3D + 1 Peta Jawa, 7 GLB). Klik judul mana pun untuk melihat batasan, ADR, dan bukti lapangan.";
+        filterMeta.textContent = "Menampilkan " + shown + " dari " + workRows.length + " studi kasus utama (plus 5 proyek mandiri di bawah; terhubung ke Galeri 3D CAD: 9 Sistem 3D + 1 Peta Jawa, 10 GLB). Klik judul mana pun untuk melihat batasan, ADR, dan bukti lapangan.";
       } else {
-        filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " flagship case studies (linked to the 3D CAD Gallery: 6 Systems + 1 Java Map, 7 GLBs). Click any title for constraints, ADRs, and field evidence.";
+        filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " primary case studies (plus 5 standalone projects below; linked to the 3D CAD Gallery: 9 Systems + 1 Java Map, 10 GLBs). Click any title for constraints, ADRs, and field evidence.";
       }
     }
   }
@@ -245,7 +245,7 @@
   var curLang = document.documentElement.getAttribute("data-static-lang") === "id" ? "id" : "en";
   var SKIP_TAGS = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, SVG: 1, TEXTAREA: 1, INPUT: 1, KBD: 1 };
 
-  var modelsKbRaw = "515.4";
+  var modelsKbRaw = "669.6";
   (function captureInitialModelsKb() {
     var kbEl = document.querySelector("[data-models-kb]");
     if (!kbEl) return;
@@ -503,7 +503,7 @@
     else if (p.indexOf("/twin/") !== -1) document.title = "Simulasi Digital 2.5D | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/design-system/") !== -1) document.title = "Sistem Desain, Kontras APCA & SBOM | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/api-docs/") !== -1) document.title = "Dokumentasi OpenAPI 3.1 & Server MCP | Oktafian Bayu Prakosa, S.T.";
-    else if (p.indexOf("/3d-showcase/") !== -1) document.title = "Galeri 3D Blender CAD (7 GLB: 6 Sistem + 1 Peta Jawa) | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/3d-showcase/") !== -1) document.title = "Galeri 3D Blender CAD (10 GLB: 9 Sistem + 1 Peta Jawa) | Oktafian Bayu Prakosa, S.T.";
     else if (p === "/notes/") document.title = "Catatan Lapangan Rekayasa | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/notes/") !== -1) {
       var nParts = origDocTitle.split("|");
@@ -752,7 +752,7 @@
     { label: "Interactive SCADA Workbench", meta: "Bench", keys: "simulator twin waveform", run: function () { navTo("index.html#simulators"); } },
     { label: "Experience, STAR Leadership & Coursework", meta: "About", keys: "timeline star pln inka iabee toefl", run: function () { navTo("index.html#about"); } },
     { label: "MADR v4 Architecture Decisions (6)", meta: "Modal", keys: "adr decisions trade-off", run: openAdrModal },
-    { label: "Download 2-Page ATS CVs & Monograph", meta: "CV", keys: "resume pdf track a b master", run: function () { navTo("index.html#dossier"); } },
+    { label: "Download Unified Master CV (EN/ID) & 8-Page Monograph", meta: "CV", keys: "resume pdf master cv monograph dossier", run: function () { navTo("index.html#dossier"); } },
     { label: "Toggle Light / Carbon Dark Theme", meta: "Action", keys: "theme mode color", run: function () { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true); } },
     { label: "Switch Language (EN / ID)", meta: "Action", keys: "language bahasa indonesia", run: toggleLang },
     { label: "Copy Email (ooktafian77@gmail.com)", meta: "Action", keys: "email contact copy", run: function () { copyText("ooktafian77@gmail.com", "Copied ooktafian77@gmail.com to clipboard."); } }
@@ -1123,16 +1123,16 @@
       "#sim-naive-bayes": 1,
       "#labs-showcase": 1,
       "#telemetry": 1,
-      "#all-projects": 1,
     };
-    function scrollToHashAfterExpand(hashStr) {
+    function scrollToHashAfterExpand(hashStr, instant) {
       var targetId = String(hashStr || "").replace(/^#/, "");
       if (!targetId) return;
       var el = document.getElementById(targetId);
       if (!el) return;
+      var beh = instant ? "auto" : "smooth";
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          el.scrollIntoView({ behavior: beh, block: "start" });
         });
       });
     }
@@ -1158,7 +1158,13 @@
     var qHash = window.location.hash || "";
     if (qSearch.indexOf("mode=full") !== -1 || fullOnlyHashes[qHash]) {
       setReadingMode("full");
-      if (fullOnlyHashes[qHash]) scrollToHashAfterExpand(qHash);
+      if (fullOnlyHashes[qHash]) {
+        scrollToHashAfterExpand(qHash, true);
+        window.addEventListener("load", function () {
+          var targetEl = document.getElementById(qHash.replace(/^#/, ""));
+          if (targetEl) targetEl.scrollIntoView({ behavior: "auto", block: "start" });
+        }, { once: true });
+      }
     } else {
       setReadingMode("hr");
     }
@@ -1311,6 +1317,83 @@
         window.setTimeout(function () { btn.textContent = orig; }, 1600);
       });
     });
+
+    // Tri-Modal Case Study Viewer (3D Illustrative | Pinout SVG | Field Photo) + ?view=pinout|photo Deep-Link
+    Array.prototype.slice.call(document.querySelectorAll("[data-trimodal-stage]")).forEach(function (stage) {
+      var tabs = Array.prototype.slice.call(stage.querySelectorAll("[data-trimodal-tab]"));
+      var panels = Array.prototype.slice.call(stage.querySelectorAll("[data-trimodal-panel]"));
+      if (!tabs.length || !panels.length) return;
+
+      function activateView(viewName, syncUrl) {
+        var valid = tabs.some(function (t) { return t.getAttribute("data-trimodal-tab") === viewName; });
+        var target = valid ? viewName : "3d";
+        tabs.forEach(function (t) {
+          var on = t.getAttribute("data-trimodal-tab") === target;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.setAttribute("tabindex", on ? "0" : "-1");
+        });
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute("data-trimodal-panel") !== target;
+        });
+        if (syncUrl && window.history && typeof window.history.replaceState === "function") {
+          try {
+            var u = new URL(window.location.href);
+            if (target === "3d") u.searchParams.delete("view");
+            else u.searchParams.set("view", target);
+            window.history.replaceState(null, "", u.pathname + u.search + u.hash);
+          } catch (_e) {}
+        }
+        if (target === "3d") {
+          window.dispatchEvent(new Event("resize"));
+        }
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener("click", function () {
+          activateView(tab.getAttribute("data-trimodal-tab"), true);
+        });
+        tab.addEventListener("keydown", function (ev) {
+          if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft" && ev.key !== "Home" && ev.key !== "End") return;
+          ev.preventDefault();
+          var nextIdx = idx;
+          if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+          else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (ev.key === "Home") nextIdx = 0;
+          else if (ev.key === "End") nextIdx = tabs.length - 1;
+          tabs[nextIdx].focus();
+          activateView(tabs[nextIdx].getAttribute("data-trimodal-tab"), true);
+        });
+      });
+
+      try {
+        var qv = new URLSearchParams(window.location.search || "").get("view");
+        if (qv === "pinout" || qv === "photo" || qv === "3d") {
+          activateView(qv, false);
+          if (qv !== "3d") {
+            var evSec = byId("case-evidence");
+            if (evSec && typeof evSec.scrollIntoView === "function") {
+              window.setTimeout(function () { evSec.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+            }
+          }
+        }
+      } catch (_e) {}
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll("[data-copy-view-link]")).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var view = btn.getAttribute("data-copy-view-link") || "pinout";
+        var u = new URL(window.location.href);
+        u.searchParams.set("view", view);
+        u.hash = "case-evidence";
+        var isId = document.documentElement.lang === "id";
+        copyText(u.toString(), isId ? "Tautan langsung tampilan disalin." : "Direct view link copied to clipboard.");
+      });
+    });
+
+    Array.prototype.slice.call(document.querySelectorAll("[data-print-case]")).forEach(function (btn) {
+      btn.addEventListener("click", function () { window.print(); });
+    });
   })();
 
   // Strictly lazy-load private presenter module ONLY when ?admin=1 is explicitly active.
@@ -1318,7 +1401,7 @@
     var spAdmin = new URLSearchParams(window.location.search || "");
     if (spAdmin.get("admin") === "1") {
       var admScript = document.createElement("script");
-      admScript.src = ROOT + "scripts/admin_presenter.js?v=21.0.0";
+      admScript.src = ROOT + "scripts/admin_presenter.js?v=21.1.0";
       admScript.defer = true;
       document.head.appendChild(admScript);
     }

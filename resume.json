@@ -105,8 +105,7 @@
         "PUIL 2020 (SNI 0225:2020)",
         "HSE/K3 Live-Line Safety Audit",
         "Fuji SC-N2 AC-3 Contactors",
-        "PWM SCC & XL4015 Buck DC-DC",
-        "AutoCAD Electrical"
+        "PWM SCC & XL4015 Buck DC-DC"
       ]
     },
     {
@@ -119,7 +118,7 @@
         "ESP32 Dual-Core FreeRTOS",
         "Arduino C/C++ Firmware",
         "Beckhoff TwinCAT 3 (ST)",
-        "S7-PLCSIM Validation",
+        "Python 10k-Scan PLC Fuzzer (Sim)",
         "NVS Flash Fault Latching",
         "HC-SR04 / TCRT5000 / DHT22",
         "MQ-135 / IR Flame / SSD1306"
@@ -134,7 +133,7 @@
         "ANSI/ISA-101 / IEC 63303 HMI",
         "ANSI/ISA-18.2 Alarm Tiers",
         "SIM7000E 4G LTE / NB-IoT",
-        "MQTT & Sparkplug B Tags",
+        "MQTT Telemetry (ThingsBoard)",
         "MikroTik VLAN / Routing (UKK)",
         "Wireshark Packet Diagnostics",
         "Blynk Cloud & SMS Push",
@@ -153,7 +152,7 @@
         "OWASP Top 10:2025 / ASVS 5.0",
         "SHA-256 Append-Only Audit",
         "RBAC & SoD Write-Locks",
-        "ETag Caching & SSE",
+        "HTTP 304 ETag Caching",
         "W3C DTCG OKLCH & WCAG 2.2 AA"
       ]
     },
@@ -189,7 +188,7 @@
   "projects": [
     {
       "name": "15 kW 3-Phase Motor Protection & Dual-Core SCADA",
-      "description": "Designed and bench-validated a dual-core ESP32 protection and Web SCADA controller for a 15 kW 3-phase compressor panel. Deterministic 500 ms Schneider PM2230 RS-485 polling (9600 8N1 default + auto-probe 8E1), custom 7.0 s DOL inrush debounce (bench/simulation verified), and NVS fault latching run on Core 1 while Core 0 serves a 10 ms WebSocket HMI through 5 kV EL817 opto-isolation.",
+      "description": "Designed and bench-validated a dual-core ESP32 protection and Web SCADA controller for a 15 kW 3-phase compressor panel (Schneider PM2230 RS-485, 300/5 A CTs, 3-wire PT100 + MAX31865, Fuji SC-N2 40 A AC-3, LCD 16x2 I2C, 5 V Active Buzzer, and Green NO / Red NC 220 V pilot lamps). Deterministic 500 ms Modbus polling, custom 7.0 s continuous fault debounce, and NVS fault latching run on Core 1 while Core 0 serves a 10 ms Web HMI through 5 kV EL817 opto-isolation.",
       "highlights": [
         "10 ms HMI / 500 ms OT",
         "7.0 s Custom Debounce (Sim)",
@@ -209,7 +208,7 @@
     },
     {
       "name": "20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages and zero HSE/K3 incidents. Evaluated 2024 regional PDKB live-line reliability data using one standardized Window A (Jan + Mar-Jun, 5 complete baseline months), showing -53.4% aggregate SAIDI and -68.4% aggregate SAIFI reductions.",
+      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, Air-Break DS, hot-stick live-line bypass, and protection relays) during PEPARNAS XVII with zero unplanned outages and zero HSE/K3 incidents. Evaluated 2024 regional PDKB live-line reliability data using one standardized Window A (Jan + Mar-Jun, 5 complete baseline months), showing -53.45% (rounded -53.4%) aggregate SAIDI and -68.39% (rounded -68.4%) aggregate SAIFI reductions.",
       "highlights": [
         "-53.4% SAIDI (Window A)",
         "-68.4% SAIFI (Window A)",
@@ -269,7 +268,7 @@
     },
     {
       "name": "Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite",
-      "description": "Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214 DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion, < 63 °C heater hysteresis, < 50 L refill alarm, and a 10,000-scan Python invariant fuzzer (simulation, not PLCSIM).",
+      "description": "Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion (%Q0.0 / %Q0.1), < 63.0 °C heater (%Q0.4), < 50.0 L refill valve (%Q0.6) & alarm (%Q0.5), and a 10,000-scan Python invariant fuzzer (Simulation, Not PLCSIM).",
       "highlights": [
         "10 IEC 61131-3 Modules",
         "0 Overlaps (10k Python Sim)",
@@ -289,7 +288,7 @@
     },
     {
       "name": "Off-Grid Solar 4G LTE Paddy Field Telemetry & Soil Sensing (UII Thesis)",
-      "description": "Co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with Muhammad Nur Salam (archived in UII DSpace 123456789/58423). Powered by a solar panel (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop under load), PWM solar charge controller, 12 V 7 Ah SLA battery, and XL4015 buck converter, running Arduino UNO + SIM7000E 4G LTE/NB-IoT, TCS3200 RGB soil color classification, and FC-28 moisture sensing (93.34% moisture accuracy, n = 50, mean error 6.66%, Thesis Table 5.1 pp. 75-77).",
+      "description": "Co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with Muhammad Nur Salam (UII DSpace 123456789/58423). Powered by a solar panel (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop under load), PWM solar charge controller, 12 V 7 Ah SLA battery, and XL4015 buck converter, running Arduino UNO, SIM7000E 4G LTE/NB-IoT, MicroSD Card SPI Data Logger (D10-D13), TCS3200 optical soil color sensing, and FC-28 soil moisture sensing (93.34% accuracy, n = 50, mean error 6.66%, Thesis Table 5.1 pp. 75-77).",
       "highlights": [
         "93.34% FC-28 Acc (n = 50)",
         "12 V 7 Ah SLA + PWM + XL4015",
@@ -309,7 +308,7 @@
     },
     {
       "name": "Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node",
-      "description": "Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into a 3-stage LED/buzzer escalation state machine with SSD1306 OLED live readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.",
+      "description": "Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into Stage 0 Safe plus 3-stage escalation (`Stage 1 Advisory -> Stage 2 Danger -> Stage 3 Confirmed Siren`) with SSD1306 OLED readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.",
       "highlights": [
         "Multi-Sensor Fusion Hardware",
         "97.8% TPR / -89% FP (Simulation)",
@@ -329,7 +328,7 @@
     },
     {
       "name": "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
-      "description": "Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir level interlock (>= 20.0 cm low-water alert) streaming into an authenticated, prepared-statement (SQLi-safe) PHP/MySQL web dashboard with live demo videos.",
+      "description": "Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir low-water threshold (`>= 20.0 cm` `'KURANG'` / `< 20.0 cm` `'CUKUP'`) streaming into a prepared-statement (SQLi-safe) PHP/MySQL ingest endpoint (`post_data.php`, `docs/schema.sql`) and session-authenticated web dashboard (`view_data.php` via `login.php`), backed by 2 live hardware demo videos.",
       "highlights": [
         "HC-SR04 >= 20.0 cm Interlock",
         "Prepared-SQL PHP/MySQL AppSec",
@@ -349,7 +348,7 @@
     },
     {
       "name": "Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor",
-      "description": "Bench-tested an Arduino Uno + ESP8266 9,600 bps UART bridge multiplexing 4 sensor channels (TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration, and DHT22 thermal alert >= 32.0 °C) to Blynk mobile telemetry. Companion 10,000-trial Monte Carlo simulation (Lab 09) verifies 100.00% simulated IR bay separation and audits UART offset boundary collisions.",
+      "description": "Bench-tested an Arduino Uno + ESP8266 9,600 bps UART bridge multiplexing 4 sensor channels (TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration, and DHT22 thermal alert >= 32.0 °C) with local LEDs (`D8-D11`) and `D12 Alarm Buzzer` fault alerting to Blynk telemetry. Companion 10,000-trial Monte Carlo simulation (Lab 09) verifies 100.00% simulated IR bay separation and audits all 4 UART offset domains.",
       "highlights": [
         "9,600 bps Dual-MCU UART",
         "100.00% IR Sep (Simulation)",
@@ -369,18 +368,18 @@
     }
   ],
   "meta": {
-    "version": "21.0.0",
+    "version": "21.3.1",
     "track": "master",
     "cvPolicy": "Consolidated Master CV Utama Utuh (EN & ID) + 8-Page Technical Monograph",
-    "lastModified": "2026-12-22T00:00:00Z",
-    "manifestDigest": "9d34871b328d",
+    "lastModified": "2026-12-23T00:00:00Z",
+    "manifestDigest": "3b8435dbc5fb",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "engineeringApps": 5,
     "caseStudies": 9,
     "staticIdRoutes": true,
     "edgeApis": 13,
-    "blenderCadGlbs": 7,
+    "blenderCadGlbs": 10,
     "mcpEndpoint": "https://oktafianbp-portfolio.pages.dev/api/mcp",
     "policy": "Zero individual course letter grades; zero private PII; 100% aligned with claims.json."
   }

@@ -44,7 +44,7 @@
       "key": "l2",
       "code": "L2 · SCADA",
       "title": "HMI & Telemetri Seluler",
-      "desc": "HMI WebSocket Core 0 (tick 10 ms), tingkat alarm ISA-101/18.2, tag kualitas Sparkplug B, SIM7000E 4G LTE.",
+      "desc": "HMI WebSocket Core 0 (tick 10 ms), tingkat alarm ISA-101/18.2, telemetri MQTT ThingsBoard, SIM7000E 4G LTE.",
       "jump": "#simulators"
     },
     {
@@ -67,7 +67,7 @@
       "badge": "OTOMASI INDUSTRI & TERTANAM",
       "title": "Proteksi Motor 3 Fasa 15 kW & Web SCADA Dual-Core",
       "org": "PT Industri Kereta Api (Persero) (Magang Rekayasa) · Agu 2026 - Sekarang",
-      "summary": "Merancang dan memvalidasi bangku uji pengendali proteksi dan Web SCADA berbasis ESP32 dual-core untuk panel motor kompresor 3 fasa 15 kW. Polling Modbus RS-485 Schneider PM2230 500 ms (bawaan 9600 8N1 + auto-probe 8E1), debounce start DOL khusus 7,0 dtk (terverifikasi uji bangku/simulasi), serta pengunci gangguan NVS berjalan terpisah di Core 1 sementara Core 0 melayani WebSocket HMI 10 ms melalui isolasi optocoupler EL817 5 kV.",
+      "summary": "Merancang dan memvalidasi bangku uji pengendali proteksi dan Web SCADA ESP32 dual-core untuk panel kompresor 3 fasa 15 kW (Schneider PM2230 RS-485, CT 300/5 A, PT100 3-kawat + MAX31865, Fuji SC-N2 40 A AC-3, LCD 16x2 I2C, Buzzer Aktif 5 V, dan lampu pilot 220 V Hijau NO / Merah NC). Polling Modbus 500 ms, debounce gangguan kontinu 7,0 dtk, serta latch NVS berjalan di Core 1 sementara Core 0 melayani Web HMI 10 ms melalui isolasi optocoupler EL817 5 kV.",
       "metrics": [
         "HMI 10 ms / OT 500 ms",
         "Debounce Khusus 7,0 dtk (Sim)",
@@ -80,25 +80,34 @@
         "label": "Master CV Utuh (ID, PDF Langsung)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf"
       },
-      "context": "Kompresor udara industri 15 kW menarik lonjakan arus start Direct-On-Line (DOL) tinggi (dimodelkan 6x-7x nominal, puncak ~180 A). Prototipe firmware as-built menetapkan arus nominal 25,64 A (15.000 W / (sqrt(3) * 380 V * 0,889), secara implisit mengasumsikan efisiensi 1,00) dengan ambang arus lebih 29,49 A dan batas daya P_total 16,50 kW. Terhadap acuan nameplate IE3 15 kW 380 V realistis (PF = 0,85, efisiensi = 0,92), daya input listrik nominal sudah mencapai 16,30 kW dan arus beban penuh 29,14 A. Konstanta as-built dicatat jujur apa adanya, sedangkan perbaikan margin masuk pada Rev B.",
+      "context": "Kompresor udara industri 15 kW 380 VAC menarik lonjakan arus start Direct-On-Line (DOL) tinggi (dimodelkan 6x-7x nominal, puncak ~180 A). Prototipe firmware as-built (`sistemproteksimotor_pm2230.ino`) menetapkan arus nominal 25,64 A (15.000 W / (sqrt(3) * 380 V * 0,889), implisit mengasumsikan efisiensi 1,00) dengan ambang arus lebih 29,49 A, jendela tegangan 342-399 V L-L, batas P_total 16,50 kW, dan PT100 100,0 °C. Terhadap acuan nameplate IE3 15 kW 380 V realistis (PF = 0,85, efisiensi = 0,92), daya input listrik nominal sudah 16,30 kW dan arus beban penuh 29,14 A. BOM as-built memuat ESP32, Schneider PM2230, 3x CT 300/5 A, MAX31865 PT100, Fuji SC-N2 40 A AC-3, relai opto EL817, LCD 16x2 I2C (GPIO 21/22), Buzzer Aktif 5 V (GPIO 27), dan lampu pilot 220 V Hijau NO / Merah NC via relai SPDT (GPIO 32), tanpa E-Stop, tanpa PSU 24 VDC DIN, dan tanpa busbar tembaga pada prototipe as-built.",
       "constraints": [
-        "Menjaga pemindaian gangguan arus, tegangan, dan PT100 deterministik 500 ms di Core 1 sementara Core 0 menjalankan loop WebSocket HMI 10 ms tanpa terhambat Wi-Fi.",
-        "Menoleransi lonjakan arus start DOL 180 A (uji bangku/simulasi) melalui debounce waktu tetap khusus 7,0 dtk (dibedakan secara tegas dari kurva trip termal terbalik IEC 60947-4-1).",
-        "Mempertahankan isolasi galvanik 5 kV (EL817) antara koil kontaktor 220 VAC (Fuji SC-N2 40 A AC-3, Ith 60 A) dan jalur telemetri tegangan rendah; Rev B menambahkan pembagi tegangan 5 V ke 3,3 V pada MAX485 RX (GPIO 16)."
+        "Menjaga pemindaian Modbus RTU 500 ms (bawaan 9600 8N1 + auto-probe 8E1) dan PT100 deterministik di Core 1 FreeRTOS sementara Core 0 melayani loop WebSocket HMI 10 ms dan telemetri MQTT ThingsBoard tanpa jeda TCP.",
+        "Menoleransi lonjakan start DOL 180 A (uji bangku/simulasi) melalui jendela validasi gangguan kontinu 7,0 dtk (`FAULT_VALIDATION_MS = 7000UL`, dibedakan tegas dari kurva termal terbalik IEC 60947-4-1) serta latch segera `SENSOR_ERROR` saat RS-485/PT100 putus (`2500 ms`).",
+        "Mempertahankan isolasi galvanik 5 kV (EL817) antara koil kontaktor Fuji SC-N2 220 VAC (`Pin::MOTOR_RELAY = 26`, `ACTIVE_LOW = false`) / relai SPDT lampu pilot (`Pin::LAMP_RELAY = 32`) dan jalur logika ESP32; Rev B menambahkan pembagi tegangan 5 V ke 3,3 V pada MAX485 RO -> GPIO 16."
       ],
-      "decision": "Retrospective ADR: Mengunci polling RS-485 Schneider PM2230 (bawaan 9600 8N1 dengan auto-probe 8E1, dekode Float32 ABCD/CDAB), pembacaan PT100 MAX31865, debounce waktu tetap khusus 7,0 dtk, serta pengunci gangguan NVS secara ketat di Core 1 FreeRTOS, lalu meneruskan data lewat buffer ber-mutex ke tugas HMI Core 0.",
+      "decision": "Keputusan Arsitektur: Mengunci polling RS-485 Schneider PM2230 (dekode Float32 ABCD/CDAB), diagnostik PT100 MAX31865, validasi 5 parameter kontinu 7,0 dtk (`evaluateParameterFault()` + `updateProtection()`), dan latch NVS persisten secara ketat di Core 1 FreeRTOS, lalu meneruskan snapshot ber-mutex ke tugas WebSocket HMI Core 0 dan LCD 16x2 I2C.",
       "tradeoffs": [
         {
-          "choice": "CT 300/5 A Kelas 0,5 (METSECT5MA030) dengan Catatan Keterbatasan Akurasi Beban Rendah",
-          "rationale": "Menghindari saturasi inti saat puncak start DOL simulasi 180 A, namun arus tunak ~25-29 A hanya bekerja pada ~8,5%-10% rating primer 300 A (keterbatasan akurasi ukur arus rendah dicatat secara transparan)."
+          "choice": "ADR-01: CT 300/5 A Kelas 0,5 (METSECT5MA030) dengan Keterbukaan Akurasi Beban Rendah",
+          "decision": "Memilih CT 300/5 A pada masukan arus Schneider PM2230 guna menjaga ruang ukur saat puncak start DOL simulasi 180 A.",
+          "rejected": "CT metering 50/5 A yang cepat jenuh di atas 2x-3x arus primer selama puncak inrush DOL 180 A.",
+          "consequence": "Mencegah saturasi inti saat lonjakan start 180 A, namun arus tunak 25,64-29,14 A hanya memanfaatkan 8,5%-9,7% rating primer 300 A (di bawah lutut akurasi 10% IEC 61869-2), dicatat transparan untuk pemisahan CT di Rev B.",
+          "rationale": "Menghindari saturasi inti saat puncak start DOL 180 A sembari mencatat jujur batasan akurasi beban rendah 8,5%-9,7%."
         },
         {
-          "choice": "Pemisahan Core FreeRTOS Dual-Core dibanding Loop Tunggal",
+          "choice": "ADR-02: Pemisahan Core FreeRTOS Dual-Core (Core 1 OT / Core 0 HMI)",
+          "decision": "Mengunci `SENSOR_POLL_MS = 500UL`, `updateProtection()`, dan aktuasi relai di Core 1, sambil mengisolasi Wi-Fi, `WEB_HANDLER_MS = 10UL` WebSocket HMI, dan koneksi ulang MQTT di Core 0.",
+          "rejected": "Loop tunggal Arduino yang mencampur pembacaan Modbus RTU dengan percobaan ulang TCP/WebSocket yang memblokir.",
+          "consequence": "Menghilangkan jeda koneksi ulang Wi-Fi 200-800 ms dari jalur proteksi Core 1, dengan konsekuensi disiplin mutex ketat dan Task Watchdog 10 dtk (`WATCHDOG_SEC = 10UL`).",
           "rationale": "Memisahkan proteksi 500 ms di Core 1 dari jeda koneksi ulang Wi-Fi/TCP 200-800 ms di Core 0."
         },
         {
-          "choice": "Kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) + Optocoupler EL817 5 kV & Level Shifter Rev B",
-          "rationale": "Memberikan margin pemutusan AC-3 +35% di atas 15 kW pada 380-440 VAC sembari menahan lonjakan koil induktif; Rev B menambahkan pembagi tegangan 5 V ke 3,3 V pada MAX485 RX (GPIO 16) dan kalibrasi ulang ambang trip terhadap IE3 realistis (29,14 A / 16,30 kW)."
+          "choice": "ADR-03: Kontaktor Fuji SC-N2 40 A AC-3 (+37,3% IE3 / +56,0% As-Built), EL817 5 kV & Level Shifter Rev B",
+          "decision": "Menetapkan kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) via relai optocoupler EL817 5 kV, dilengkapi LCD 16x2 I2C, Buzzer Aktif 5 V, dan lampu pilot 220 V Hijau NO / Merah NC.",
+          "rejected": "Kontaktor 32 A AC-3 dengan margin termal sempit (~9,8% di atas IE3 29,14 A) dan driver relai tanpa isolasi galvanik.",
+          "consequence": "Memberikan margin pemutusan AC-3 +37,3% terhadap IE3 29,14 A (+56,0% terhadap 25,64 A as-built) sembari menahan lonjakan koil induktif; Rev B menambahkan pembagi tegangan 5 V -> 3,3 V pada MAX485 RO (GPIO 16) dan kalibrasi ulang setpoint IE3 16,30 kW / 29,14 A.",
+          "rationale": "Margin AC-3 +37,3% vs IE3 29,14 A (+56,0% vs 25,64 A as-built) plus isolasi 5 kV EL817 dan peta peningkatan Rev B."
         }
       ],
       "verification_rows": [
@@ -107,42 +116,48 @@
           "target": "IE3 Realistis: PF 0,85, eta 0,92 @ 380 V",
           "verified": "As-built: 25,64 A | Acuan IE3: 29,14 A / 16,30 kW",
           "method": "Audit Firmware + Kalkulator Lab 02",
-          "tier": "Uji Bangku"
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Ambang Arus Lebih Waktu Tetap Khusus",
-          "target": "Debounce khusus 7,0 dtk (non-IEC)",
-          "verified": ">= 29,49 A / >= 16,50 kW P_total (Latch NVS)",
-          "method": "Injeksi Bangku Core 1 (Rev B atur margin)",
-          "tier": "Uji Bangku"
+          "metric": "Debounce Kontinu 7,0 dtk (5 Parameter) & Guard Comm",
+          "target": "Gangguan berkelanjutan 7,0 dtk + guard 2,5 dtk",
+          "verified": ">= 29,49 A / >= 16,50 kW / 342-399 V / >= 100,0 °C (Latch NVS)",
+          "method": "Injeksi Bangku Core 1 (`updateProtection()`)",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Lonjakan Start DOL (Uji Bangku / Simulasi)",
-          "target": "Toleransi lonjakan 6x-7x simulasi",
-          "verified": "Puncak 180 A ditahan < 7,0 dtk (Bangku / Sim)",
-          "method": "Simulasi Lab 02 + Injeksi Bangku",
-          "tier": "Simulasi"
+          "metric": "Ketahanan Lonjakan Start DOL",
+          "target": "Lonjakan simulasi 6x-7x < 7,0 dtk",
+          "verified": "Puncak 180 A ditahan tanpa trip palsu",
+          "method": "Simulasi Lab 02 + Pytest Proteksi",
+          "tier": "Simulasi",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "Kontaktor Utama AC-3",
-          "target": "Margin AC-3 +35% @ 380-440 VAC",
-          "verified": "Fuji SC-N2 40 A AC-3 (Ith 60 A)",
-          "method": "BOM Hardware & Datasheet",
-          "tier": "Uji Bangku"
+          "metric": "Margin Kontaktor AC-3 & HMI Lokal",
+          "target": "Fuji SC-N2 40 A AC-3 + EL817 5 kV",
+          "verified": "+37,3% vs IE3 29,14 A (+56,0% vs 25,64 A) + LCD/Buzzer/Lampu",
+          "method": "Verifikasi BOM Hardware & Datasheet",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
           "metric": "Pemisahan Loop Core 0 HMI vs Core 1 OT",
-          "target": "Tick HMI terpisah dari polling OT",
-          "verified": "Tick Web Core 0 10 ms / Polling Core 1 500 ms",
-          "method": "Kode FreeRTOS (WEB_HANDLER_MS / SENSOR_POLL_MS)",
-          "tier": "Uji Bangku"
+          "target": "Nol jeda TCP pada pemindaian OT Core 1",
+          "verified": "Web HMI Core 0 10 ms / Modbus RTU Core 1 500 ms",
+          "method": "Kode FreeRTOS (`WEB_HANDLER_MS` / `SENSOR_POLL_MS`)",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Batas Termal & Tegangan",
-          "target": "PT100 & -10% / +5% V_LL",
-          "verified": ">= 100,0 °C / 342-399 VAC",
-          "method": "Uji Bangku MAX31865 + PM2230",
-          "tier": "Uji Bangku"
+          "metric": "CI Otomatis Firmware & Logika Proteksi",
+          "target": "Nol regresi kompilasi/logika",
+          "verified": "Pytest mesin status proteksi & CI lulus 100%",
+          "method": "GitHub Actions (`Protection & Modbus CI`)",
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
         }
       ],
       "what_broke": "Prototipe single-core awal mengalami jeda TCP 200-800 ms saat WebSocket aktif, dan audit konstanta 25,64 A / 16,50 kW terhadap fisika motor IE3 menunjukkan asumsi efisiensi 1,00 menyisakan margin terlalu sempit terhadap daya input nyata 16,30 kW. Pemisahan Core 0/1 mengatasi jeda polling, sedangkan Rev B memperbaiki margin IE3 dan proteksi level 5 V ke 3,3 V MAX485.",
@@ -150,13 +165,52 @@
         "Memisahkan tick WebSocket HMI Core 0 (10 ms) dari polling Modbus RTU Core 1 (500 ms, bawaan 9600 8N1 + auto-probe 8E1).",
         "Mendokumentasikan 5 parameter auto-trip as-built (arus >= 29,49 A, tegangan < 342 V atau > 399 V, P_total >= 16,50 kW, PT100 >= 100,0 °C) dengan debounce khusus 7,0 dtk dan latch NVS.",
         "Menyusun peta perbaikan Rev B: kalibrasi ulang nameplate IE3 (29,14 A / 16,30 kW), catatan akurasi CT beban rendah, serta proteksi RX 5 V ke 3,3 V MAX485."
-      ]
+      ],
+      "svg_tab_label": "Pinout & Pengkabelan SVG",
+      "photo_tab_label": "Foto Lapangan",
+      "static_btn_label": "Foto / Tampilan Statis",
+      "static_evidence_badge": "FOTO UJI BANGKU TERPASANG",
+      "static_schematic_badge": "SKEMATIK TEKNIS",
+      "sec2_3d_sub": "Rekonstruksi 3D ilustratif panel proteksi motor 15 kW (tanpa E-Stop, PSU 24 V, atau busbar pada prototipe as-built). Geser untuk memutar, aktifkan X-Ray Housing, atau periksa Pinout SVG sinkron firmware dan foto uji bangku.",
+      "fmea_title": "Matriks FMEA, Risiko & Fail-Safe (Panel Motor 15 kW)",
+      "fmea_rows": [
+        {
+          "mode": "Kabel PT100 Putus / Hubung Singkat atau Gangguan SPI MAX31865",
+          "impact": "Suhu kumparan macet atau NaN menyembunyikan panas lebih isolasi motor (> 100,0 °C).",
+          "mitigation": "Monitor kesehatan mengecek `rtdDataFresh()` (`RTD_STALE_MS = 2500UL`) dan flag MAX31865 -> `latchSensorError()` segera memutus Fuji SC-N2 serta menyalakan buzzer 5 V + lampu Merah NC.",
+          "status": "Terverifikasi As-Built"
+        },
+        {
+          "mode": "Bus RS-485 Terputus / Timeout CRC Modbus",
+          "impact": "Hilangnya pembacaan arus 3 fasa, tegangan, dan daya P_total saat kompresor berbeban.",
+          "mitigation": "`meterDataFresh()` (`METER_STALE_MS = 2500UL`) mendeteksi frame basi -> `Health::FAULT` memanggil `latchSensorError()` untuk memutus `Pin::MOTOR_RELAY` (GPIO 26).",
+          "status": "Terverifikasi As-Built"
+        },
+        {
+          "mode": "Lonjakan EMI Koil Kontaktor / Pengelasan Kontak (Weld)",
+          "impact": "Reset MCU saat switching induktif atau kegagalan memutus beban 15 kW.",
+          "mitigation": "Optocoupler EL817 5 kV memisahkan lonjakan koil 220 VAC; Fuji SC-N2 40 A AC-3 memberi margin +37,3% IE3 (+56,0% as-built); Rev B menambah MCCB hulu + umpan balik kontak bantu.",
+          "status": "As-Built + Rev B"
+        },
+        {
+          "mode": "Siklus Listrik Padam-Nyala Pasca-Trip Arus/Suhu Lebih",
+          "impact": "Motor menyala ulang otomatis sebelum operator memeriksa akar gangguan.",
+          "mitigation": "`persistLatch(true)` menyimpan status trip ke flash NVS ESP32; reboot memulihkan kunci `TRIPPED` hingga `requestReset()` manual saat `measurementsSafe() == true`.",
+          "status": "Terverifikasi As-Built"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built (Rev A · Panel Bangku Uji Terpasang)",
+        "rev_a": "Konstanta firmware 25,64 A nominal / 29,49 A arus lebih / 16,50 kW P_total (implisit eta = 1,00); MAX485 RO langsung ke GPIO 16; satu CT 300/5 A untuk ukur & proteksi; LCD 16x2 I2C, buzzer 5 V, lampu pilot 220 V Hijau NO / Merah NC; tanpa E-Stop, PSU 24 VDC DIN, maupun busbar tembaga.",
+        "rev_b_label": "Target Hardened (Rev B · Spesifikasi Produksi)",
+        "rev_b": "Rekalibrasi batas trip terhadap nameplate IE3 15 kW (29,14 A nominal / 16,30 kW P_in, menaikkan P_total di atas 18,7 kW); pasang pembagi 5 V -> 3,3 V pada MAX485 RO (GPIO 16); pisahkan CT metering & proteksi; tambah relai keselamatan E-Stop NC dan supervisi kontak bantu kontaktor."
+      }
     },
     "pln-20kv-pdkb": {
       "badge": "DISTRIBUSI UTILITAS 20 kV · IEEE 1366",
       "title": "Operasi Distribusi 20 kV & Keandalan PDKB Bertegangan",
       "org": "PT PLN (Persero) (Kerja Praktik Distribusi Listrik) · Okt - Nov 2024",
-      "summary": "Mendukung siaga switchgear 20 kV bertegangan (PMT, LBS, DS, dan relai proteksi) di bawah pengawasan HSE/K3 selama PEPARNAS XVII dengan nol pemadaman tak terencana dan nol insiden HSE/K3. Mengevaluasi data keandalan PDKB 2024 memakai satu Jendela A seragam (Jan + Mar-Jun, 5 bulan lengkap), menunjukkan penurunan agregat SAIDI 53,4% dan SAIFI 68,4%.",
+      "summary": "Mendukung siaga switchgear 20 kV bertegangan (PMT, LBS, DS pemisah udara, bypass hot-stick, dan relai proteksi) di bawah pengawasan HSE/K3 selama PEPARNAS XVII dengan nol pemadaman tak terencana dan nol insiden HSE/K3. Mengevaluasi data keandalan PDKB 2024 memakai satu Jendela A seragam (Jan + Mar-Jun, 5 bulan lengkap), menunjukkan penurunan agregat SAIDI 53,45% (dibulatkan 53,4%) dan SAIFI 68,39% (dibulatkan 68,4%).",
       "metrics": [
         "SAIDI -53,4% (Jendela A)",
         "SAIFI -68,4% (Jendela A)",
@@ -171,57 +225,121 @@
       },
       "context": "Pemeliharaan penyulang tegangan menengah 20 kV lazimnya memaksa pemadaman terencana kecuali dikerjakan melalui Pekerjaan Dalam Keadaan Bertegangan (PDKB). Selama Kerja Praktik di PT PLN (Persero) (Okt - Nov 2024), saya mendampingi inspeksi distribusi lapangan serta mengevaluasi ringkasan akademik teranonimisasi indeks keandalan PDKB 2024 (tanpa menyebut identitas penyulang, gardu, atau data pelanggan sensitif demi kepatuhan NDA).",
       "constraints": [
-        "Kepatuhan penuh prosedur HSE/K3 di sekitar transformator 20 kV bertegangan, PMT, LBS, DS, dan relai proteksi selama siaga acara nasional PEPARNAS XVII.",
-        "Menggunakan SATU jendela bulanan seragam (Jendela A: Jan + Mar-Jun, 5 bulan dengan baseline SAIDI & SAIFI lengkap); Februari tidak memiliki baseline saidi_without sehingga dikecualikan dari kedua agregat.",
-        "Menurunkan angka total kWh kumulatif dan jumlah titik pekerjaan yang belum terverifikasi dokumen fisik menjadi uraian kualitatif akurat (selisih 90,000 kWh pada CSV bulanan dicatat transparan di claims.json)."
+        "Kepatuhan penuh prosedur HSE/K3 di sekitar transformator 20 kV bertegangan, PMT, LBS, DS pemisah udara, bypass hot-stick, dan relai proteksi selama siaga acara nasional PEPARNAS XVII.",
+        "Menggunakan SATU jendela bulanan seragam (Jendela A: Jan + Mar-Jun, 5 bulan dengan baseline SAIDI & SAIFI lengkap); Februari tidak memiliki baseline `saidi_without` sehingga dikecualikan dari kedua agregat.",
+        "Menurunkan angka total kWh kumulatif dan jumlah titik pekerjaan yang belum terverifikasi dokumen fisik menjadi uraian kualitatif akurat (selisih 90,0 kWh pada CSV bulanan dicatat transparan di `claims.json`)."
       ],
-      "decision": "Retrospective ADR: Menerapkan Jendela A (Jan + Mar-Jun, 5 bulan lengkap) secara seragam pada kedua indeks IEEE 1366: agregat SAIDI turun dari 98,75 menjadi 45,97 menit/pelanggan (-53,4%) dan agregat SAIFI turun dari 7,15 menjadi 2,26 (-68,4%). Menghapus rumus daya arus penyulang yang tidak sebanding skala dan memodelkan profil tegangan di pandapower (simulasi).",
+      "decision": "Keputusan Arsitektur: Menyeragamkan pelaporan IEEE 1366 pada Jendela A (Jan + Mar-Jun, 5 bulan lengkap): agregat SAIDI turun dari 98,75 menjadi 45,97 menit/pelanggan (-53,45%, dibulatkan -53,4%) dan SAIFI turun dari 7,15 menjadi 2,26 (-68,39%, dibulatkan -68,4%). Mengkarantina total kWh kumulatif dan jumlah operasi yang belum terekonsiliasi sambil memodelkan profil tegangan penyulang radial di pandapower (simulasi).",
       "tradeoffs": [
         {
-          "choice": "Eksekusi PDKB Bertegangan dibanding Pemadaman Penyulang Terjadwal",
-          "rationale": "Menjaga gardu distribusi 20 kV tetap menyala saat pemeliharaan isolator/jumper, menurunkan SAIDI Jendela A 53,4% dan SAIFI 68,4%."
+          "choice": "ADR-01: Pemeliharaan Bertegangan PDKB dibanding Pemadaman Penyulang Terjadwal",
+          "decision": "Mempertahankan penyulang distribusi 20 kV tetap bertegangan lewat prosedur hot-stick terisolasi dan jumper bypass saat penggantian isolator/perangkat keras.",
+          "rejected": "Memutus PMT penyulang 20 kV hulu untuk pemeliharaan rutin yang memadamkan seluruh gardu distribusi hilir.",
+          "consequence": "Menurunkan SAIDI Jendela A sebesar 53,45% (-53,4%) dan SAIFI 68,39% (-68,4%), dengan kewajiban disiplin jarak aman K3 PDKB, pengujian APD dielektrik, dan pemblokiran auto-recloser.",
+          "rationale": "Menjaga gardu distribusi 20 kV tetap menyala saat pemeliharaan isolator/jumper, menurunkan SAIDI Jendela A 53,45% dan SAIFI 68,39%."
         },
         {
-          "choice": "Jendela A Seragam (5 Bulan Lengkap) dibanding Jendela Bulanan Campuran",
-          "rationale": "Mengecualikan Februari (tanpa baseline saidi_without) dari agregat SAIDI maupun SAIFI agar kedua KPI memiliki penyebut identik yang dapat diaudit; Januari tercatat 0 kWh pada CSV mentah."
+          "choice": "ADR-02: Jendela A Seragam (5 Bulan Lengkap) dibanding Penyebut Bulanan Campuran",
+          "decision": "Mengecualikan Februari (tanpa baseline `saidi_without`) secara identik pada agregat SAIDI dan SAIFI agar kedua KPI IEEE 1366 berbagi penyebut 5 bulan yang dapat diaudit.",
+          "rejected": "Menghitung SAIFI pada 6 bulan sementara SAIDI pada 5 bulan yang membias rasio keandalan antar eksposur pelanggan yang tidak setara.",
+          "consequence": "Menghasilkan KPI matematis yang dapat direproduksi otomatis di CI (`ieee1366_pdkb_analyzer.py`), sembari mencatat transparan bahwa Januari tercatat 0,0 kWh di CSV mentah.",
+          "rationale": "Mengecualikan Februari dari kedua agregat agar SAIDI dan SAIFI berbagi penyebut 5 bulan yang identik."
+        },
+        {
+          "choice": "ADR-03: Karantina Total kWh & Jumlah Operasi Belum Terverifikasi vs Menayangkan Angka Judul",
+          "decision": "Menahan angka total kWh kumulatif dan jumlah titik operasi dari klaim publik setelah terdeteksi selisih penjumlahan 90,0 kWh pada baris CSV mentah.",
+          "rejected": "Menayangkan total kWh lama dan rumus daya arus penyulang 20 kV yang tidak sebanding skala sebelum rekonsiliasi buku log KP fisik bertanda tangan.",
+          "consequence": "Menjaga 100% integritas audit di hadapan penguji utilitas dan kepatuhan NDA, sehingga seluruh klaim publik bertumpu pada Jendela A dan rekor 0 insiden HSE/K3.",
+          "rationale": "Menahan total kWh belum terekonsiliasi (selisih 90,0 kWh CSV) menjaga kredibilitas teknis dan kepatuhan NDA."
         }
       ],
       "verification_rows": [
         {
           "metric": "Penurunan Agregat SAIDI Jendela A",
           "target": "Jan + Mar-Jun (5 bulan lengkap)",
-          "verified": "98,75 -> 45,97 mnt (-53,45% / -53,4%)",
-          "method": "Hitung Ulang CSV Mentah (ci_gate.py)",
-          "tier": "CI Otomatis"
+          "verified": "98,75 -> 45,97 mnt (-53,45%, dibulatkan -53,4%)",
+          "method": "Hitung Ulang CSV Mentah (`ieee1366_pdkb_analyzer.py`)",
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
         },
         {
           "metric": "Penurunan Agregat SAIFI Jendela A",
-          "target": "Jan + Mar-Jun (jendela seragam)",
-          "verified": "7,15 -> 2,26 (-68,39% / -68,4%)",
-          "method": "Hitung Ulang CSV Mentah (ci_gate.py)",
-          "tier": "CI Otomatis"
+          "target": "Jan + Mar-Jun (penyebut seragam)",
+          "verified": "7,15 -> 2,26 (-68,39%, dibulatkan -68,4%)",
+          "method": "Hitung Ulang CSV Mentah (`ieee1366_pdkb_analyzer.py`)",
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Keselamatan Siaga PEPARNAS XVII",
-          "target": "Nol Padam & Nol Insiden HSE/K3",
-          "verified": "0 padam · 0 insiden HSE/K3",
-          "method": "Kehadiran Inspeksi Lapangan",
-          "tier": "CI Otomatis"
+          "metric": "Kesinambungan & Keselamatan Siaga PEPARNAS XVII",
+          "target": "Nol Padam & Nol Insiden K3",
+          "verified": "0 padam tak terencana · 0 insiden HSE/K3",
+          "method": "Kehadiran Siaga Lapangan (PT PLN UP3 Surakarta)",
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Total kWh Kumulatif & Jumlah Operasi",
-          "target": "Verifikasi Laporan KP Fisik",
-          "verified": "Kualitatif (menunggu verifikasi fisik)",
-          "method": "Kebijakan BELUM_TERBUKTI claims.json",
-          "tier": "Uji Bangku"
+          "metric": "Gerbang Pengecualian Februari & Paritas Jendela A",
+          "target": "Cegah distorsi jendela campuran di CI",
+          "verified": "Asersi otomatis lulus (`5/5` bulan cocok)",
+          "method": "GitHub Actions (`ci_gate.py` & pytest)",
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
+        },
+        {
+          "metric": "Audit Karantina kWh Kumulatif & Jumlah Operasi",
+          "target": "Rekonsiliasi Laporan KP Fisik Bertanda Tangan",
+          "verified": "Kualitatif (selisih 90,0 kWh CSV ditandai transparan)",
+          "method": "Audit BELUM_TERBUKTI `claims.json`",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         }
       ],
-      "what_broke": "Audit baris CSV bulanan menemukan Februari tidak memiliki baseline saidi_without, penjumlahan kWh bulanan berselisih 90,000 kWh terhadap ringkasan lama, dan rumus arus penyulang 20 kV tidak cocok skala terhadap rata-rata per operasi. Penetapan Jendela A seragam serta penahanan angka kumulatif yang belum terverifikasi menjaga 100% integritas matematis.",
+      "what_broke": "Audit baris CSV bulanan menemukan Februari tidak memiliki baseline `saidi_without`, penjumlahan kWh bulanan berselisih 90,0 kWh terhadap ringkasan lama, dan rumus arus penyulang 20 kV tidak cocok skala terhadap rata-rata per operasi. Penetapan Jendela A seragam (SAIDI -53,45% / -53,4% dan SAIFI -68,39% / -68,4%) serta karantina angka kumulatif yang belum terverifikasi menjaga 100% integritas matematis.",
       "outcomes": [
-        "Memverifikasi penurunan agregat SAIDI 53,4% (98,75 ke 45,97 menit/pelanggan) dan SAIFI 68,4% (7,15 ke 2,26) pada Jendela A (Jan + Mar-Jun, 5 bulan lengkap).",
-        "Mendukung kesinambungan suplai distribusi 20 kV dengan nol insiden HSE/K3 dan nol pemadaman tak terencana selama siaga PEPARNAS XVII.",
-        "Memublikasikan skrip Python verifikasi IEEE 1366 Jendela A serta simulasi profil tegangan penyulang radial pandapower."
-      ]
+        "Memverifikasi penurunan agregat SAIDI 53,45% (dibulatkan 53,4%: 98,75 ke 45,97 menit/pelanggan) dan SAIFI 68,39% (dibulatkan 68,4%: 7,15 ke 2,26) pada Jendela A seragam (Jan + Mar-Jun, 5 bulan lengkap).",
+        "Mendukung kontinuitas suplai distribusi 20 kV selama siaga PEPARNAS XVII pada PMT, LBS, DS pemisah udara, dan relai proteksi dengan nol insiden HSE/K3 dan nol pemadaman tak terencana.",
+        "Memublikasikan skrip Python verifikasi IEEE 1366 Jendela A (`ieee1366_pdkb_analyzer.py`) serta simulasi profil tegangan penyulang radial pandapower."
+      ],
+      "svg_tab_label": "Diagram Satu Garis (SLD)",
+      "photo_tab_label": "Poster Statis / Skematik",
+      "static_btn_label": "Poster Statis / Skematik",
+      "static_evidence_badge": "RENDER 3D ILUSTRATIF",
+      "static_schematic_badge": "SKEMATIK TEKNIS",
+      "sec2_3d_sub": "Rekonstruksi 3D ilustratif bay switchgear PDKB 20 kV teranonimisasi (PMT, LBS, DS Pemisah Udara, dan jumper bypass bertegangan). Geser untuk memutar, aktifkan X-Ray Housing, atau periksa Diagram Satu Garis (SLD) dan poster Cycles statis.",
+      "fmea_title": "Matriks Jarak Aman & Mitigasi Kegagalan PDKB 20 kV (HSE/K3)",
+      "fmea_rows": [
+        {
+          "mode": "Pelanggaran Jarak Aman / Bahaya Busur Listrik 20 kV",
+          "impact": "Sengatan listrik fatal atau luka bakar busur listrik di dekat konduktor 20 kV terbuka.",
+          "mitigation": "Menerapkan jarak aman minimum PUIL 2020 / SOP PDKB PLN, hot-stick teruji dielektrik, selimut isolasi, serta briefing K3 pra-pekerjaan.",
+          "status": "SOP Lapangan Diterapkan"
+        },
+        {
+          "mode": "Auto-Reclose Tak Terduga Saat Pekerjaan Bertegangan",
+          "impact": "Gangguan sesaat memicu penutupan balik otomatis PMT ke zona kerja regu PDKB.",
+          "mitigation": "Koordinasi dispatcher wajib memblokir fungsi auto-recloser (`79` block) dan mencatat izin kerja LOTO sebelum kontak jalur.",
+          "status": "SOP Lapangan Diterapkan"
+        },
+        {
+          "mode": "Arus Balik (Backfeed) dari Penyulang Hilir / Manuver",
+          "impact": "Tegangan tak terduga muncul pada segmen bay dari jaringan lingkar 20 kV atau genset pelanggan.",
+          "mitigation": "Verifikasi celah udara terbuka pada DS (Disconnecting Switch), konfirmasi status LBS, dan uji tegangan memakai detektor 20 kV sebelum disentuh.",
+          "status": "SOP Lapangan Diterapkan"
+        },
+        {
+          "mode": "Baseline Bulanan Tak Lengkap Membias KPI Keandalan",
+          "impact": "Persentase SAIDI/SAIFI melenceng bila bulan tanpa `saidi_without` (Februari) ikut dirata-rata.",
+          "mitigation": "Gerbang CI Python otomatis (`ieee1366_pdkb_analyzer.py`) memaksa filter Jendela A seragam dan menggagalkan CI jika angka karantina muncul.",
+          "status": "Dijaga Gerbang CI"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "Rekam Lapangan Kerja Praktik (Rev A · Okt - Nov 2024)",
+        "rev_a": "Siaga switchgear 20 kV bertegangan (PMT, LBS, DS pemisah udara, relai proteksi) di bawah pengawasan HSE/K3 selama PEPARNAS XVII (0 padam, 0 insiden HSE/K3) dan penelaahan manual spreadsheet PDKB 2024 teranonimisasi.",
+        "rev_b_label": "Pipeline Analitik Teraudit (Rev B · CI Reproduksibel)",
+        "rev_b": "Skrip Python deterministik IEEE 1366 Jendela A (`ieee1366_pdkb_analyzer.py`) + simulasi profil tegangan penyulang radial pandapower + karantina otomatis `claims.json` memblokir total kWh/operasi yang belum terekonsiliasi."
+      }
     },
     "kkn-rth-cingkrang-solar": {
       "badge": "KAJIAN PJU LED SURYA PENGABDIAN · DOI JUPAMU",
@@ -242,49 +360,74 @@
       },
       "context": "Rekan penulis kajian pengabdian masyarakat tentang enam titik penerangan LED tenaga surya di RTH Cingkrang, Gunung Kidul pada program KKN UII Angkatan 70 (Jan - Feb 2025). Pemasangan menjangkau zona panggung, taman, dan parkir RTH Cingkrang. Hasil dipublikasikan di JUPAMU Vol. 1 No. 3 (Mei 2026), DOI 10.66031/jupamu.v1i3.297 (penulis pertama: Hasbi Nur Prasetyo Wisudawan; rekan penulis: Oktafian Bayu Prakosa).",
       "constraints": [
-        "Memetakan dan menerangi tiga zona publik (panggung, taman, dan parkir) di RTH Cingkrang melalui enam titik penerangan LED tenaga surya mandiri.",
-        "Mengamati durasi nyala malam hari selama pengujian sekitar satu pekan, termasuk penurunan durasi nyala saat cuaca mendung.",
-        "Menjaga kejujuran bukti primer: tidak menayangkan spesifikasi daya panel/baterai, persentase penghematan biaya, maupun klaim IoT terpasang karena makalah memuat kontradiksi spesifikasi internal dan menempatkan IoT sebatas usulan pengembangan."
+        "Memetakan dan menerangi tiga zona publik (panggung, taman, dan parkir) di RTH Cingkrang melalui enam titik penerangan LED tenaga surya mandiri yang terpisah mutlak dari infrastruktur jaringan PT PLN.",
+        "Mengamati durasi nyala malam hari secara jujur selama pengujian sekitar satu pekan (~11 sampai 12 jam/malam, dengan catatan tegas lebih singkat saat cuaca mendung).",
+        "Menjaga disiplin sumber primer: tidak menayangkan daya panel/baterai, persentase penghematan biaya, maupun klaim IoT terpasang karena makalah JUPAMU memuat kontradiksi spesifikasi internal dan menempatkan IoT sebatas pengembangan lanjutan."
       ],
-      "decision": "Retrospective ADR: Memasang enam unit penerangan LED tenaga surya mandiri dengan sakelar gelap-terang otomatis di RTH Cingkrang dan melaporkan hasil secara ketat sesuai pengamatan uji ~1 pekan (sekitar 11 sampai 12 jam per malam, lebih singkat saat mendung).",
+      "decision": "Keputusan Arsitektur: Memasang enam unit penerangan LED tenaga surya mandiri dengan sakelar gelap-terang LDR analog (nol biaya langganan Wi-Fi/GSM desa) di RTH Cingkrang, terpisah penuh dari jaringan PLN, dan melaporkan hasil uji lapangan secara ketat sesuai pengamatan ~1 pekan (~11 sampai 12 jam/malam, lebih singkat saat mendung).",
       "tradeoffs": [
         {
-          "choice": "Unit Lampu LED Surya Mandiri dibanding Instalasi Kabel Terpusat",
-          "rationale": "Mempermudah pemasangan di tiga zona ruang terbuka yang tersebar dalam jadwal singkat KKN sekaligus meminimalkan beban perawatan warga."
+          "choice": "ADR-01: Unit Lampu LED Surya Mandiri per Tiang dibanding Galian Kabel Terpusat",
+          "decision": "Memasang enam luminer LED surya mandiri pada zona panggung, taman, dan parkir dengan pondasi tiang masing-masing.",
+          "rejected": "Kabinet baterai terpusat dengan galian kabel AC/DC bawah tanah melintasi jalur ruang terbuka selama jadwal KKN yang singkat.",
+          "consequence": "Menghilangkan risiko galian sipil, titik kegagalan kabel tunggal, dan perizinan sambungan PLN, sembari menerima penuaan baterai individual per tiang.",
+          "rationale": "Mempermudah pemasangan di tiga zona tersebar selama jadwal singkat KKN tanpa risiko titik gagal kabel terpusat."
         },
         {
-          "choice": "Pelaporan Konservatif Mengikuti Audit Sumber Primer Makalah",
-          "rationale": "Menurunkan angka spesifikasi dan rasio biaya yang bertentangan di makalah menjaga kredibilitas teknis hingga bukti lapangan dan koreksi resmi disepakati bersama penulis pertama."
+          "choice": "ADR-02: Kontrol Gelap-Terang LDR Analog dibanding Node IoT Seluler / Wi-Fi",
+          "decision": "Mempertahankan sakelar fotosel LDR analog pasif tanpa beban biaya pulsa SIM, langganan cloud, atau pemeliharaan firmware oleh pengelola desa.",
+          "rejected": "Menambahkan modul IoT ESP32/GSM pada penerangan ruang terbuka desa yang tidak memiliki pos anggaran operasional IT rutin.",
+          "consequence": "Memaksimalkan kemudahan operasi pasca-serah-terima dengan OPEX bulanan nol bagi warga RTH Cingkrang; diagnostik jarak jauh dicatat jujur sebagai pengembangan opsional.",
+          "rationale": "OPEX bulanan nol memastikan pengelola desa dapat mengoperasikan 6 titik lampu secara mandiri; IoT tetap usulan masa depan."
+        },
+        {
+          "choice": "ADR-03: Pelaporan Primer Konservatif vs Mengulang Kontradiksi Spesifikasi Makalah",
+          "decision": "Hanya menayangkan pengamatan lapangan yang terverifikasi langsung (6 titik, 3 zona, uji ~1 pekan, ~11-12 jam/malam, lebih singkat saat mendung) beserta atribusi rekan penulis.",
+          "rejected": "Mengulang angka daya/baterai yang saling bertentangan, rasio biaya kit surya manual, atau klaim penghematan jaringan PLN.",
+          "consequence": "Menjaga 100% kredibilitas akademik dan rekayasa dalam uji tuntas teknis sembari menghormati publikasi JUPAMU Vol. 1 No. 3 (DOI 10.66031/jupamu.v1i3.297).",
+          "rationale": "Menurunkan spesifikasi dan rasio biaya yang bertentangan menjaga kredibilitas teknis hingga bukti primer terekonsiliasi."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Jumlah Titik Penerangan",
+          "metric": "Jumlah Titik & Cakupan Zona",
           "target": "Zona Panggung, Taman & Parkir",
-          "verified": "6 titik lampu LED tenaga surya",
-          "method": "Pemasangan & Peta Lokasi",
-          "tier": "Lapangan"
+          "verified": "6 titik lampu LED surya mandiri terpetakan",
+          "method": "Pemasangan Lapangan & Peta Lokasi Geospasial",
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Durasi Nyala Teramati",
-          "target": "Pengujian Lapangan ~1 Pekan",
-          "verified": "Kira-kira 11-12 jam/malam (lebih singkat saat mendung)",
+          "metric": "Durasi Nyala Malam Teramati",
+          "target": "Uji Lapangan ~1 Pekan",
+          "verified": "Kira-kira 11 sampai 12 jam/malam (lebih singkat saat mendung)",
           "method": "Observasi Lapangan (JUPAMU 1(3))",
-          "tier": "Lapangan"
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Catatan Publikasi",
+          "metric": "Jangkar Publikasi Terpeer-Review",
           "target": "Artikel Pengabdian Terbit",
-          "verified": "JUPAMU Vol. 1 No. 3 (Rekan Penulis)",
-          "method": "DOI 10.66031/jupamu.v1i3.297",
-          "tier": "Lapangan"
+          "verified": "JUPAMU Vol. 1 No. 3 (Rekan Penulis, DOI 10.66031)",
+          "method": "DOI Penerbit 10.66031/jupamu.v1i3.297",
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Cakupan Telemetri IoT",
-          "target": "Kejujuran Ruang Lingkup",
-          "verified": "Usulan pengembangan saja (tidak terpasang)",
-          "method": "Verifikasi Makalah Primer",
-          "tier": "Uji Bangku"
+          "metric": "Pemisahan PLN & Integritas Klaim C1.1",
+          "target": "Nol klaim jaringan PLN / watt tak terverifikasi",
+          "verified": "100% terpisah dari PLN; IoT dicatat usulan lanjutan",
+          "method": "Audit Makalah Primer & `claims.json` C1.1",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "Model Sensitivitas Otonomi Malam",
+          "target": "Derating mendung 18:00-05:00 WIB",
+          "verified": "Kurva cadangan DoD & mendung berparameter (Sim)",
+          "method": "Python `offgrid_pv_sizer.py` & Lab 01",
+          "tier": "Simulasi",
+          "badge_code": "SIMULATION"
         }
       ],
       "what_broke": "Audit sumber primer makalah JUPAMU menemukan kontradiksi internal antara dimensi panel dan daya tertera serta ketidakselarasan basis pembanding biaya (sistem surya manual, bukan jaringan PLN). Seluruh klaim turunan yang tidak konsisten telah diturunkan ke temuan uji lapangan ~1 pekan yang dapat dipertanggungjawabkan.",
@@ -292,7 +435,46 @@
         "Menjadi rekan penulis kajian pengabdian masyarakat enam titik penerangan LED tenaga surya di RTH Cingkrang, Gunung Kidul.",
         "Mencatat durasi nyala kira-kira 11 sampai 12 jam per malam selama uji sekitar satu pekan, dan lebih singkat saat mendung.",
         "Terbit di JUPAMU Vol. 1 No. 3 (DOI: 10.66031/jupamu.v1i3.297) dengan sitasi penulis pertama yang akurat dan batasan teknis jujur."
-      ]
+      ],
+      "svg_tab_label": "Tata Letak & Pengkabelan Lokasi SVG",
+      "photo_tab_label": "Foto Lapangan",
+      "static_btn_label": "Foto / Tampilan Statis",
+      "static_evidence_badge": "FOTO PEMASANGAN LAPANGAN",
+      "static_schematic_badge": "SKEMATIK TEKNIS",
+      "sec2_3d_sub": "Rekonstruksi 3D ilustratif satu titik tiang lampu LED surya mandiri di RTH Cingkrang (terpisah mutlak dari jaringan listrik PT PLN). Geser untuk memutar, ganti preset pencahayaan, atau periksa Tata Letak & Pengkabelan Lokasi SVG dan foto pemasangan lapangan.",
+      "fmea_title": "Matriks Keandalan Lapangan, Keselamatan & Tata Kelola (RTH Cingkrang)",
+      "fmea_rows": [
+        {
+          "mode": "Penurunan Iradiansi Saat Mendung Beberapa Hari",
+          "impact": "Pengisian baterai siang hari tak penuh sehingga durasi nyala malam turun di bawah 11 jam.",
+          "mitigation": "Pemutus tegangan rendah baterai menjaga umur sel; penurunan durasi saat mendung dicatat jujur di JUPAMU 1(3) dan dimodelkan lewat derating sensitivitas.",
+          "status": "Teramati Lapangan"
+        },
+        {
+          "mode": "Masuknya Air Hujan Tropis & Beban Angin Tiang",
+          "impact": "Korosi kelembapan di dalam rumah lampu atau kemiringan tiang pada tanah taman/parkir.",
+          "mitigation": "Rumah luminer luar ruang tersegel dipasang pada tiang berjangkar tersebar di 3 zona terpetakan (panggung, taman, parkir).",
+          "status": "Terpasang Lapangan"
+        },
+        {
+          "mode": "Terbengkalainya Pemeliharaan Pasca-Serah-Terima KKN",
+          "impact": "Instalasi desa cepat mati apabila paket data cloud, kata sandi, atau pengendali rumit kedaluwarsa.",
+          "mitigation": "Kontrol gelap-terang LDR analog otonom tanpa langganan bulanan, tanpa akun cloud, dan cukup perawatan pembersihan fisik berkala.",
+          "status": "Kontrol Desain"
+        },
+        {
+          "mode": "Salah Atribusi Spesifikasi / Utilitas (PLN vs KKN)",
+          "impact": "Mencampuradukkan lampu surya KKN dengan pekerjaan distribusi 20 kV PT PLN atau spesifikasi watt tak terverifikasi.",
+          "mitigation": "Pemisahan mutlak dari PT PLN, sitasi penulis pertama transparan, serta blokir otomatis `claims.json` C1.1 di gerbang CI.",
+          "status": "Dijaga Gerbang CI"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "Implementasi Lapangan (Rev A · KKN UII Jan - Feb 2025)",
+        "rev_a": "Enam titik lampu LED surya analog mandiri dipasang di zona panggung, taman, dan parkir RTH Cingkrang, Gunung Kidul; uji lapangan ~1 pekan (~11-12 jam/malam, lebih singkat saat mendung); terpisah penuh dari jaringan PT PLN.",
+        "rev_b_label": "Usulan Pengukuran Lanjutan (Rev B · Proposal Rekayasa)",
+        "rev_b": "Lakukan pencatatan arus/iradiansi DC terkalibrasi via clamp meter selama siklus penuh 30 hari hujan/cerah untuk memverifikasi kapasitas Wh dan margin DoD sebelum mengevaluasi opsi suar kesehatan LoRa/NB-IoT berdaya rendah."
+      }
     },
     "enterprise-cost-governance": {
       "badge": "TATA KELOLA BIAYA ENTERPRISE · SHA-256 + SoD RBAC",
@@ -311,7 +493,7 @@
         "label": "Master CV Utuh (ID, PDF Langsung)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf"
       },
-      "context": "Estimasi biaya manufaktur multi-divisi di PT INKA (Persero) memerlukan persetujuan berjenjang lintas Engineering, Marketing, Logistik, SDM, Keuangan, dan Komite Eksekutif. Spreadsheet bersama menimbulkan galat pembulatan titik-ambang, timpaan paralel, serta jejak audit pasca-persetujuan yang lemah.",
+      "context": "Estimasi biaya manufaktur multi-divisi di PT INKA (Persero) bergantung pada persetujuan berjenjang lintas enam departemen (Engineering, Marketing, Logistik, SDM, Keuangan, dan Komite Eksekutif) yang mencakup rekap BOM, eskalasi Incoterms 2020 (EXW ke DDP), dan sensitivitas kurs valas. Spreadsheet bersama sebelumnya memicu galat pembulatan IEEE-754, timpaan paralel antar divisi, serta jejak audit pasca-persetujuan yang lemah. Platform referensi Laravel 11 / PHP 8.3 / MySQL 8.0 ini menggantikan berkas manual dengan satuan minor integer, kunci status SoD RBAC (`DRAFT -> UNDER_REVIEW -> APPROVED`), caching HTTP 304 ETag SHA-256 kuat, dan rantai audit SHA-256 append-only (seluruh artefak publik memakai parameter sampel anonim demi kepatuhan NDA ketat).",
       "constraints": [
         "Nol data harga internal perusahaan, kode produksi internal, kredensial, atau skema rahasia yang tampil di artefak publik (parameter sampel teranonimisasi demi kepatuhan NDA).",
         "Mencegah kondisi balap (race condition) saat beberapa divisi menyunting penawaran BOM secara bersamaan.",
@@ -320,60 +502,120 @@
       "decision": "Retrospective ADR: Menerapkan aritmetika satuan minor bilangan bulat, penguncian baris InnoDB (`lockForUpdate()`) yang mengembalikan HTTP 409/422 pada status konflik atau terkunci, pemisahan tugas RBAC multi-divisi, serta rantai hash audit SHA-256 append-only (dengan peta mitigasi Rev B berupa HMAC/WORM/jangkar eksternal).",
       "tradeoffs": [
         {
-          "choice": "Aritmetika Satuan Minor Integer dibanding IEEE-754 Floating Point",
-          "rationale": "Menghapus akumulasi galat pembulatan pada eskalasi Incoterms 2020 (EXW ke DDP) dan rekap BOM skala besar."
+          "choice": "ADR-01: Aritmetika Satuan Minor Integer dibanding IEEE-754 Floating Point",
+          "decision": "Menyimpan dan menjumlahkan seluruh baris biaya BOM serta eskalasi Incoterms 2020 (EXW -> DDP) dalam bilangan bulat satuan minor pada MySQL 8.0 dan PHP 8.3.",
+          "rejected": "Aritmetika titik-ambang biner (`DOUBLE` / PHP `float`) warisan spreadsheet bersama.",
+          "consequence": "Menghapus akumulasi galat pembulatan lintas mata uang serta menjamin kanonikalisasi SHA-256 deterministik, dengan konversi skala eksplisit di batas UI/CSV.",
+          "rationale": "Menghapus akumulasi galat pembulatan pada eskalasi Incoterms 2020 dan rekap BOM skala besar."
         },
         {
-          "choice": "Rantai Hash SHA-256 Append-Only + Keterbukaan Model Ancaman",
-          "rationale": "Menandai perubahan 1 byte secara langsung dalam memori O(1); namun karena admin DB dengan hak tulis penuh secara teoretis dapat menghitung ulang rantai tanpa kunci, Rev B mendokumentasikan pemisahan kunci HMAC, penyimpanan WORM, atau penjangkaran hash eksternal."
+          "choice": "ADR-02: Rantai SHA-256 Append-Only + Keterbukaan Batas Ancaman DBA",
+          "decision": "Merangkai setiap transisi status memakai `lockForUpdate()` pada ekor ledger, payload JSON kanonis terurut, peran aktor, dan stempel waktu UTC ISO-8601 (memori verifikasi O(1)).",
+          "rejected": "Kolom `updated_at` biasa tanpa tautan kriptografis, atau mengklaim SHA-256 tanpa kunci kebal terhadap admin DBA root.",
+          "consequence": "Menangkap perubahan 1 byte level aplikasi secara instan; karena DBA berhak tulis penuh secara teoretis bisa menghitung ulang rantai tanpa kunci, Rev B menetapkan HMAC-SHA256 ber-KMS eksternal atau penyimpanan WORM.",
+          "rationale": "Menangkap ubahan 1 byte dalam memori O(1) sembari jujur menjelaskan batas ancaman DBA dan peta Rev B HMAC/WORM."
         },
         {
-          "choice": "Caching HTTP 304 ETag SHA-256 dibanding Serialisasi JSON Penuh",
-          "rationale": "Memangkas bandwidth API dasbor baca sebesar 85% tanpa mengorbankan konsistensi status penawaran."
+          "choice": "ADR-03: Caching HTTP 304 ETag SHA-256 (`If-None-Match`) + Kunci Konkurensi HTTP 409/422",
+          "decision": "Menghitung ETag kuat deterministik untuk dasbor baca (-85% payload) serta menegakkan penguncian baris InnoDB + gerbang konflik (`409 Conflict`, `422 Unprocessable Entity` pada status beku).",
+          "rejected": "Polling JSON penuh tanpa cache dan mekanisme last-write-wins yang menimpa suntingan paralel 6 divisi.",
+          "consequence": "Mencegah timpaan lintas divisi dan mutasi pasca-persetujuan sambil memangkas bandwidth baca 85%, menuntut klien menghormati `If-None-Match` dan menangani retry HTTP 409.",
+          "rationale": "Memangkas bandwidth API baca 85% sekaligus menegakkan konkurensi deterministik (409) dan kunci persetujuan eksekutif (422)."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Rangkaian Tes Otomatis",
-          "target": "Gerbang End-to-End & Keamanan",
-          "verified": "394 tes (> 6.255 asersi, 100% lulus)",
+          "metric": "Rangkaian Tes PHPUnit Otomatis",
+          "target": "Gerbang End-to-End, SoD RBAC & AppSec",
+          "verified": "394 tes (> 6.255 asersi, lulus 100%)",
           "method": "Pipeline CI PHPUnit",
-          "tier": "CI Otomatis"
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "Penghematan Payload API",
-          "target": "Caching Baca Bersyarat",
+          "metric": "Penghematan Payload API Baca Bersyarat",
+          "target": "ETag SHA-256 Kuat `If-None-Match`",
           "verified": "-85% payload via HTTP 304 ETag",
           "method": "Benchmark HTTP ETag",
-          "tier": "Uji Bangku"
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Kunci Konkurensi & Beku",
+          "metric": "Kunci Konkurensi & Beku Eksekutif",
           "target": "64 Penulis Serentak (Simulasi)",
-          "verified": "1 HTTP 200 / 63 HTTP 409 + kunci HTTP 422",
-          "method": "InnoDB lockForUpdate() + Lab 04",
-          "tier": "Simulasi"
+          "verified": "1 HTTP 200 / 63 HTTP 409 + kunci beku HTTP 422",
+          "method": "InnoDB `lockForUpdate()` + Lab 04",
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "Integritas Jejak Audit",
-          "target": "Deteksi Tamper O(1) + Cakupan Rev B",
+          "metric": "Deteksi Tamper Rantai Audit SHA-256",
+          "target": "Memori O(1) + Keterbukaan Batas DBA",
           "verified": "100% ubahan 1 byte tertangkap (tanpa kunci; HMAC/WORM Rev B)",
           "method": "Rantai SHA-256 + Lab 04 Web Crypto",
-          "tier": "Uji Bangku"
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "Model Sensitivitas FX Risk VaR (Anonim)",
+          "target": "Monte Carlo 100.000 Uji Guncangan Kurs",
+          "verified": "VaR 95% / 99% & tangga Incoterms terverifikasi (Sim)",
+          "method": "Lab 04 SciPy Monte Carlo (Parameter Sampel)",
+          "tier": "Simulasi",
+          "badge_code": "SIMULATION"
         }
       ],
-      "what_broke": "Prototipe awal sempat mengizinkan penyetuju dalam satu divisi melompati status peninjauan berjenjang saat klik bersamaan. Penegakan mesin status eksplisit ditambah kunci HTTP 422 pada status UNDER_REVIEW dan APPROVED menutup seluruh vektor konflik teruji.",
+      "what_broke": "Prototipe awal mengungkap dua cacat konkurensi halus: (1) penyetuju dalam satu divisi dapat mengklik paralel dan melewati urutan peninjauan berjenjang, serta (2) membaca ekor `AuditLedger::latest('seq')` tanpa `lockForUpdate()` berisiko memecah rantai SHA-256 saat dua persetujuan berjalan bersamaan. Penambahan penguncian pesimis InnoDB pada baris `CostEstimate` maupun ekor `AuditLedger`, disertai kunci HTTP 409/422 dan hashing JSON kanonis + UTC ISO-8601, menutup seluruh vektor cacat di 394 tes PHPUnit.",
       "outcomes": [
         "Memverifikasi 394 tes PHPUnit E2E dan > 6.255 asersi lulus 100% pada pipeline CI otomatis.",
         "Mencapai penghematan payload respons 85% pada dasbor baca melalui negosiasi HTTP 304 ETag.",
         "Rantai hash SHA-256 append-only menandai mutasi 1 byte secara langsung, disertai keterbukaan mitigasi Rev B HMAC/WORM."
-      ]
+      ],
+      "svg_tab_label": "Arsitektur Sistem SVG",
+      "photo_tab_label": "UI Referensi",
+      "static_btn_label": "Tampilan UI Referensi",
+      "static_evidence_badge": "UI REFERENSI ANONIM",
+      "static_schematic_badge": "SKEMATIK TEKNIS",
+      "sec2_3d_sub": "Model 3D ilustratif alur persetujuan RBAC multi-divisi dan rantai audit SHA-256 (100% parameter sampel anonim demi kepatuhan NDA). Geser untuk memutar, aktifkan X-Ray Housing, atau periksa Arsitektur Sistem SVG dan UI Referensi.",
+      "fmea_title": "Matriks Model Ancaman & Tata Kelola Konkurensi (OWASP / SoD)",
+      "fmea_rows": [
+        {
+          "mode": "Timpaan Paralel Multi-Divisi / Percabangan Rantai Hash",
+          "impact": "Kehilangan suntingan diam-diam atau rantai SHA-256 bercabang saat dua persetujuan berjalan serentak.",
+          "mitigation": "`lockForUpdate()` InnoDB pada baris `CostEstimate` maupun ekor `AuditLedger` + `If-None-Match` / tolak HTTP 409 (simulasi 64 penulis: 1x 200, 63x 409).",
+          "status": "Terverifikasi As-Built"
+        },
+        {
+          "mode": "Mutasi Diam-Diam Pasca-Persetujuan oleh Peran Sah",
+          "impact": "Harga BOM berubah setelah tanda tangan eksekutif tanpa kejadian audit baru.",
+          "mitigation": "Gerbang mesin status mengembalikan HTTP 422 pada status `UNDER_REVIEW`/`APPROVED` + rantai SHA-256 mendeteksi ubahan 1 byte dalam memori O(1).",
+          "status": "Terverifikasi As-Built"
+        },
+        {
+          "mode": "Penulisan Ulang Tabel Penuh oleh DBA Berhak Root",
+          "impact": "Operator basis data root mengubah baris lama lalu menghitung ulang rantai SHA-256 tanpa kunci dari awal.",
+          "mitigation": "Batas kepercayaan SHA-256 tanpa kunci diungkap jujur; Rev B meningkatkan ke HMAC-SHA256 ber-KMS eksternal, log WORM jarak jauh, atau penjangkaran hash periodik.",
+          "status": "Diungkap + Rev B"
+        },
+        {
+          "mode": "Kebocoran NDA / Skema Harga Rahasia Perusahaan",
+          "impact": "Terbukanya tarif komersial, skema produksi internal, atau margin tender di repositori publik.",
+          "mitigation": "100% parameter sampel anonim dan arsitektur referensi di artefak publik + gerbang CI Gitleaks & audit NDA.",
+          "status": "Dijaga Gerbang CI"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built (Rev A · Arsitektur Teruji 394 Tes)",
+        "rev_a": "Laravel 11 / PHP 8.3 / penguncian baris InnoDB MySQL 8.0, aritmetika satuan minor integer, SoD RBAC lintas 6 divisi, gerbang HTTP 409/422, HTTP 304 ETag (-85% payload), rantai SHA-256 append-only tanpa kunci (verifikasi O(1)), dan 394 tes PHPUnit (> 6.255 asersi).",
+        "rev_b_label": "Target Hardened (Rev B · Jangkar Kepercayaan Eksternal)",
+        "rev_b": "Tingkatkan segel ledger ke HMAC-SHA256 kelolaan KMS (kunci di luar akses admin DB), alirkan digest tersegel ke bucket WORM append-only atau otoritas stempel waktu eksternal, serta aktifkan peringatan audit rantai harian otomatis."
+      }
     },
     "s7-1200-plc-suite": {
       "badge": "OTOMASI PLC INDUSTRI · IEC 61131-3",
       "title": "Rangkaian PLC Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3",
       "org": "Universitas Islam Indonesia · Lab Otomasi Industri · Jan 2025",
-      "summary": "Memprogram 10 modul PLC IEC 61131-3 deterministik di Siemens TIA Portal (S7-1200 CPU 1214 DC/DC/DC, LAD/FBD/SCL) dan Structured Text Beckhoff TwinCAT 3. Mencakup lini pengisian susu otomatis dengan E-Stop NC perangkat keras (%I0.1), jeda isi 5 dtk, saling kunci konveyor vs katup, pemanas < 63 °C, alarm isi ulang < 50 L, dan fuzzer invarian Python 10.000 pindai (simulasi, bukan PLCSIM).",
+      "summary": "Memprogram 10 modul PLC IEC 61131-3 deterministik di Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) dan Structured Text Beckhoff TwinCAT 3. Mencakup lini pengisian susu otomatis dengan E-Stop NC perangkat keras (%I0.1), jeda isi 5 dtk, saling kunci konveyor vs katup (%Q0.0 / %Q0.1), pemanas < 63,0 °C (%Q0.4), katup isi ulang < 50,0 L (%Q0.6 Refill_Valve) & alarm (%Q0.5), serta fuzzer invarian Python 10.000 pindai (Simulasi, Bukan PLCSIM).",
       "metrics": [
         "10 Modul IEC 61131-3",
         "0 Tumpang Tindih (Sim Python 10k)",
@@ -388,49 +630,74 @@
       },
       "context": "Lini pengisian botol otomatis menuntut saling kunci ketat antara konveyor (%Q0.0) dan katup pengisian (%Q0.1) di bawah kendali E-Stop Normally Closed (NC) perangkat keras agar kabel putus tidak pernah menyalakan aktuator secara tidak aman. Proyek ini dipisahkan secara tegas dari proyek IIoT tertanam agar fokus murni pada otomasi PLC IEC 61131-3.",
       "constraints": [
-        "Menjamin konveyor %Q0.0 dan katup isi %Q0.1 tidak pernah aktif bersamaan, dengan E-Stop NC %I0.1 memutus semua keluaran pada jaringan pertama.",
-        "Menjaga suhu tangki pasteurisasi (>= 63,0 °C melalui pemanas %Q0.4) dan volume minimum tangki (>= 50 L melalui pompa isi ulang %Q0.6 & alarm %Q0.5).",
-        "Menyatakan batas verifikasi secara jujur: TIA Portal S7-PLCSIM memvalidasi eksekusi ladder visual (terekam di YouTube), sedangkan fuzzer 10.000 pindai adalah simulasi Python (kode SCL Siemens tidak dapat dikompilasi penuh di CI tanpa TIA Portal)."
+        "Menjamin konveyor `%Q0.0` dan katup pengisian `%Q0.1` tidak pernah aktif bersamaan, dengan E-Stop NC `%I0.1` memutus seluruh aktuator pada Rung 0 dalam 1 siklus scan.",
+        "Menjaga suhu tangki pasteurisasi (`>= 63,0 °C` via `%Q0.4 Tank_Heater`, skala `%IW64` `0-27648`) dan volume minimum tangki (`>= 50,0 L` via `%Q0.6 Refill_Valve` dan `%Q0.5 Alarm_Beacon`, skala `%IW66`).",
+        "Menyatakan batas verifikasi secara tegas: validasi offline TIA Portal LAD/FBD/SCL memverifikasi eksekusi visual (terekam di YouTube), sedangkan fuzzer 10.000 pindai adalah simulasi mesin status Python (Bukan PLCSIM; SCL Siemens tidak dapat dikompilasi headless di CI tanpa TIA Portal)."
       ],
-      "decision": "Retrospective ADR: Menggunakan bit pengunci `Filling_Active` yang dipicu sensor fotolistrik (%I0.2) untuk menghentikan konveyor %Q0.0 terlebih dahulu sebelum mengaktifkan %Q0.1 dan pewaktu TON 5 dtk, mencegah deadlock siklus scan akibat penguncian timer langsung pada `NOT Q0.0`.",
+      "decision": "Keputusan Arsitektur: Menerapkan bit pengunci `#statDwellActive` berpicu tepi naik dari sensor botol fotolistrik `%I0.2` untuk menghentikan konveyor `%Q0.0` secara bersih sebelum mengaktifkan `%Q0.1` dan pewaktu `tonFillDwell` (`PT := T#5S`), menghilangkan deadlock siklus scan serta memadukan kode verbatim `FB_MilkFillingLine.scl` dengan fuzzer invarian Python 10.000 pindai (Simulasi, Bukan PLCSIM).",
       "tradeoffs": [
         {
-          "choice": "E-Stop Normally Closed (%I0.1 NC) Perangkat Keras dibanding Kontak NO",
-          "rationale": "Kabel putus atau terminal longgar langsung memutus Network 1 sehingga konveyor, katup, pemanas, dan pompa berhenti secara fail-safe."
+          "choice": "ADR-01: E-Stop Normally Closed (`%I0.1 NC`) Perangkat Keras dibanding Kontak NO",
+          "decision": "Menggunakan kontak darurat Normally Closed (`TRUE` saat sehat) yang dievaluasi paling awal dengan gerbang `RETURN` segera pada Rung 0.",
+          "rejected": "Kontak E-Stop Normally Open di mana kabel putus, terminal longgar, atau suplai 24 VDC hilang membuat tombol darurat gagal bekerja diam-diam.",
+          "consequence": "Setiap kabel putus menjatuhkan `%I0.1` ke `FALSE` dan menghentikan `%Q0.0`, `%Q0.1`, `%Q0.4`, serta `%Q0.6 Refill_Valve` dalam 1 scan sembari menyalakan alarm `%Q0.5`.",
+          "rationale": "Kabel putus langsung menjatuhkan Rung 0 dan mematikan konveyor, katup, pemanas, dan %Q0.6 Refill_Valve secara fail-safe."
         },
         {
-          "choice": "Bit Pengunci Filling_Active dibanding Penguncian Timer Langsung `NOT Q0.0`",
-          "rationale": "Menghilangkan deadlock siklus scan saat konveyor sedang berjalan sehingga transisi jeda isi 5 dtk selalu deterministik."
+          "choice": "ADR-02: Bit Pengunci Tepi Naik `#statDwellActive` dibanding Gerbang Timer `NOT %Q0.0`",
+          "decision": "Menangkap tepi naik `%I0.2` (`#iBottleSensor AND NOT #statPrevBottle`) ke `#statDwellActive`, lalu menetapkan `#qConveyor := #statRunLatch AND NOT #statDwellActive` dan `#qFillValve := #statRunLatch AND #statDwellActive AND NOT #qConveyor`.",
+          "rejected": "Mengikat pewaktu 5 dtk langsung pada `#iBottleSensor AND NOT #qConveyor`, yang memicu deadlock ketika konveyor sedang berjalan.",
+          "consequence": "Menjamin transisi jeda isi 5 dtk deterministik dan nol tumpang tindih `%Q0.0`/`%Q0.1` sepanjang 10.000 pindai fuzzer acak.",
+          "rationale": "Menghilangkan deadlock siklus scan saat konveyor berjalan sehingga transisi jeda isi 5 dtk selalu deterministik."
+        },
+        {
+          "choice": "ADR-03: Anggaran Siklus Scan Deterministik & Fuzzer Invarian Python 10k Pindai (CI)",
+          "decision": "Membangun fuzzer mesin status Python tanpa dependensi (`Lab 06` + Pyodide WASM) yang mencerminkan semantik scan `FB_MilkFillingLine.scl` untuk menjalankan 10.000 injeksi acak pada setiap commit GitHub Actions.",
+          "rejected": "Hanya mengandalkan pemeriksaan visual desktop TIA Portal manual tanpa cakupan regresi CI otomatis.",
+          "consequence": "Memberikan verifikasi invarian cepat dan berulang di CI (0 pelanggaran dari 10.000 pindai) dengan label jujur Simulasi Python (Bukan PLCSIM).",
+          "rationale": "Menyediakan uji invarian CI deterministik 10.000 pindai tanpa runner Windows TIA Portal, berlabel tegas Simulasi."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Fuzzer Keselamatan PLC (Simulasi)",
-          "target": "0 Tumpang Tindih Konveyor/Katup",
-          "verified": "10.000 pindai · 0 pelanggaran (Sim Python)",
-          "method": "Fuzzer Python WASM Lab 06 (Bukan PLCSIM)",
-          "tier": "Simulasi"
+          "metric": "Fuzzer Invarian Keselamatan 10.000 Pindai",
+          "target": "0 Tumpang Tindih Konveyor/Katup (`%Q0.0` & `%Q0.1`)",
+          "verified": "10.000 pindai · 0 pelanggaran (Sim Python, Bukan PLCSIM)",
+          "method": "Fuzzer Python Lab 06 + Pyodide WASM",
+          "tier": "Simulasi",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "Cakupan Kendali PLC",
-          "target": "LAD / FBD / SCL + TwinCAT 3",
-          "verified": "10 modul + video demo TIA Portal",
-          "method": "TIA Portal S7-PLCSIM + YouTube",
-          "tier": "Simulasi"
+          "metric": "Suite Kendali Multi-Bahasa IEC 61131-3",
+          "target": "10 Modul (LAD / FBD / SCL + TwinCAT 3)",
+          "verified": "10 modul (`FB_MilkFillingLine.scl` + `FC_AnalogScaling.scl`) + video TIA",
+          "method": "Validasi Offline TIA Portal + Demo YouTube",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Prioritas Fail-Safe E-Stop",
-          "target": "Putus Rung-0 NC Saat Kabel Putus",
-          "verified": "%I0.1 NC mematikan seluruh %Q dalam 1 scan",
-          "method": "FB_MilkFillingLine.scl + Lab 06",
-          "tier": "Uji Bangku"
+          "metric": "Prioritas E-Stop NC Perangkat Keras (`%I0.1`)",
+          "target": "Putus semua `%Q` dalam 1 scan saat kabel putus",
+          "verified": "`IF NOT #iStopNC` mematikan `%Q0.0/%Q0.1/%Q0.4/%Q0.6` & mengunci `%Q0.5`",
+          "method": "Verbatim `FB_MilkFillingLine.scl` + `/plc-studio/`",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Interlock Termal & Level Tangki",
-          "target": "Pemanas < 63,0 °C / Isi Ulang < 50 L",
-          "verified": "Pemanas %Q0.4 + Isi Ulang %Q0.5/%Q0.6 Terverifikasi",
-          "method": "SCL & /plc-studio/ Interaktif",
-          "tier": "Uji Bangku"
+          "metric": "Interlock Termal & Level Tangki (`%IW64`/`%IW66`)",
+          "target": "Pemanas `< 63,0 °C` (`%Q0.4`) / Isi Ulang `< 50,0 L` (`%Q0.6`)",
+          "verified": "`%Q0.4 Tank_Heater`, `%Q0.6 Refill_Valve`, `%Q0.5 Alarm` terverifikasi",
+          "method": "Logika SCL & `/plc-studio/` Interaktif",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "Suite CI Python Otomatis & Paritas WASM",
+          "target": "Nol regresi invarian scan & CRC-16",
+          "verified": "Pytest fuzzer + paritas WASM browser lulus 100%",
+          "method": "GitHub Actions (`siemens-s7-1200-plc-automation-suite`)",
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
         }
       ],
       "what_broke": "Ringkasan SCL lama yang mengikat timer langsung ke `NOT Q0_0_Conveyor` menimbulkan deadlock saat konveyor berjalan. Audit langsung ke berkas repositori `plc_scl/FB_MilkFillingLine.scl` memastikan penggunaan bit `Filling_Active` menyelesaikan transisi secara bersih.",
@@ -438,13 +705,52 @@
         "Menghasilkan 10 modul IEC 61131-3 di Siemens TIA Portal (S7-1200 CPU 1214) dan Structured Text Beckhoff TwinCAT 3.",
         "Menuntaskan 10.000 pindai fuzzer invarian Python (simulasi) dengan 0 pelanggaran saling kunci maupun E-Stop.",
         "Menampilkan kode verbatim `FB_MilkFillingLine.scl` lengkap dengan simulator Ladder/SCL browser di `/plc-studio/`."
-      ]
+      ],
+      "svg_tab_label": "Pinout & Pengkabelan SVG",
+      "photo_tab_label": "Poster Statis / Skematik",
+      "static_btn_label": "Poster Statis / Skematik",
+      "static_evidence_badge": "RENDER 3D ILUSTRATIF",
+      "static_schematic_badge": "SKEMATIK TEKNIS",
+      "sec2_3d_sub": "Rekonstruksi 3D ilustratif lini pengisian susu Siemens S7-1200 CPU 1214C DC/DC/DC (tanpa foto panel fisik; diverifikasi melalui video demo offline TIA Portal LAD/FBD/SCL dan fuzzer invarian Python 10.000 pindai). Geser untuk memutar, aktifkan X-Ray Housing, atau periksa Pinout SVG.",
+      "fmea_title": "Matriks FMEA Keselamatan & Interlock PLC (S7-1200 CPU 1214C)",
+      "fmea_rows": [
+        {
+          "mode": "Kabel E-Stop Putus / Terminal 24 VDC Longgar (`%I0.1`)",
+          "impact": "Operator tidak dapat menghentikan konveyor atau katup saat terjadi kemacetan mekanis.",
+          "mitigation": "Logika NC perangkat keras menjatuhkan `%I0.1` ke `FALSE` -> Rung 0 mematikan `%Q0.0`, `%Q0.1`, `%Q0.4`, `%Q0.6`, menyalakan `%Q0.5` Alarm, dan langsung `RETURN`.",
+          "status": "Terverifikasi SCL + Sim"
+        },
+        {
+          "mode": "Tumpang Tindih Konveyor & Katup Isi (`%Q0.0` AND `%Q0.1`)",
+          "impact": "Tumpahan susu, tabrakan botol, dan kontaminasi higienis pada stasiun pengisian.",
+          "mitigation": "Latch `#statDwellActive` + interlock eksplisit `NOT #qConveyor` teruji 0 tumpang tindih pada 10.000 pindai acak.",
+          "status": "Lulus Fuzzer 10k"
+        },
+        {
+          "mode": "Tangki Pasteurisasi Kering / Volume Rendah (`< 50,0 L`)",
+          "impact": "Pemanas terbakar kering atau pengisian botol kurang takaran dari tangki kosong.",
+          "mitigation": "Masukan analog `%IW66` (skala `0-27648` terklamp) mengaktifkan `%Q0.6 Refill_Valve` dan `%Q0.5 Alarm_Beacon` di bawah `50,0 L`.",
+          "status": "Terverifikasi SCL"
+        },
+        {
+          "mode": "Osilasi (Chattering) Suhu / Level di Ambang Batas (`63,0 °C` / `50,0 L`)",
+          "impact": "Siklus on/off katup dan pemanas terlalu cepat memperpendek umur mekanis aktuator.",
+          "mitigation": "As-built memakai ambang tegas (`< 63,0 °C`, `< 50,0 L`); Rev B menetapkan deadband histeresis (`63,0/65,0 °C`, `50/55 L`) + relai keselamatan PLd/SIL2.",
+          "status": "As-Built + Rev B"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built (Rev A · 10 Modul IEC 61131-3 + Fuzzer Python)",
+        "rev_a": "10 modul Siemens TIA Portal (S7-1200 CPU 1214C LAD/FBD/SCL) & TwinCAT 3 ST (`FB_MilkFillingLine.scl`, `FC_AnalogScaling.scl`), `%I0.0..%I0.2`, `%IW64/%IW66`, `%Q0.0..%Q0.6 Refill_Valve`, video demo offline TIA Portal, dan fuzzer invarian Python 10k pindai (Simulasi, Bukan PLCSIM).",
+        "rev_b_label": "Target Hardened (Rev B · Spesifikasi Lantai Produksi)",
+        "rev_b": "Tambahkan deadband histeresis termal (`63,0 / 65,0 °C`) dan level (`50,0 / 55,0 L`) untuk menekan chattering katup/pemanas, pasangkan monitor E-Stop software dengan relai keselamatan perangkat keras ISO 13849-1 Cat. 3 / PLd, serta diagnostik putus kabel 4-20 mA (`< 3,6 mA`)."
+      }
     },
     "solar-paddy-telemetry": {
       "badge": "IIOT SURYA OFF-GRID · SKRIPSI DSPACE UII",
       "title": "Telemetri Sawah Tenaga Surya 4G LTE & Sensor Tanah (Skripsi UII)",
       "org": "Universitas Islam Indonesia · Tugas Akhir S1 (Tim 2 Orang) · 2024 - 2025",
-      "summary": "Merancang dan memasang tiang telemetri sawah tenaga surya 2,2 m bersama Muhammad Nur Salam (arsip UII DSpace 123456789/58423). Ditenagai panel surya (open-loop 17,36-21,41 V, close-loop berbeban 11,56-12,60 V), PWM SCC, aki SLA 12 V 7 Ah, dan buck XL4015, menjalankan Arduino UNO + SIM7000E 4G LTE/NB-IoT, klasifikasi warna tanah TCS3200, serta sensor kelembapan FC-28 (akurasi kelembapan 93,34%, n = 50, galat rata-rata 6,66%, Tabel 5.1 hal. 75-77).",
+      "summary": "Merancang dan memasang tiang telemetri sawah tenaga surya 2,2 m bersama Muhammad Nur Salam (DSpace UII 123456789/58423). Ditenagai panel surya (open-loop 17,36-21,41 V, close-loop berbeban 11,56-12,60 V), PWM SCC, aki SLA 12 V 7 Ah, dan buck XL4015, menjalankan Arduino UNO, SIM7000E 4G LTE/NB-IoT, Data Logger MicroSD SPI (D10-D13), sensor warna tanah TCS3200, serta kelembapan tanah FC-28 (akurasi 93,34%, n = 50, galat rata-rata 6,66%, Tabel 5.1 hal. 75-77).",
       "metrics": [
         "Akurasi FC-28 93,34% (n = 50)",
         "SLA 12 V 7 Ah + PWM + XL4015",
@@ -457,51 +763,84 @@
         "label": "Master CV Utuh (ID, PDF Langsung)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf"
       },
-      "context": "Lahan persawahan jauh dari jaringan listrik PLN maupun cakupan Wi-Fi. Bersama rekan tugas akhir Muhammad Nur Salam, saya merancang, merakit, dan menguji lapangan stasiun telemetri surya mandiri setinggi 2,2 m yang mengirim data kelembapan tanah (FC-28), kategori warna kesuburan tanah (TCS3200), dan ketinggian air melalui SIM7000E 4G LTE/NB-IoT ke Android (Blynk) dan notifikasi SMS.",
+      "context": "Lahan persawahan jauh dari jaringan listrik PLN maupun cakupan Wi-Fi. Bersama rekan tugas akhir Muhammad Nur Salam, saya merancang, merakit, dan menguji lapangan stasiun telemetri surya mandiri setinggi 2,2 m yang mengukur kelembapan tanah (FC-28), kategori warna kesuburan tanah (TCS3200), dan pencatatan lokal MicroSD Card SPI (`D10-D13`), lalu mengirim paket data melalui SIM7000E 4G LTE/NB-IoT ke Android (Blynk) dan notifikasi SMS.",
       "constraints": [
-        "Menjaga pasokan DC stabil dari panel surya (terukur open-loop 17,36-21,41 V Tabel 5.3 hal. 79; close-loop berbeban 11,56-12,60 V Tabel 5.4 hal. 80) melalui PWM SCC, aki SLA 12 V 7 Ah, dan konverter buck XL4015 (Tabel 5.8 hal. 84).",
-        "Memvalidasi akurasi kelembapan tanah FC-28 terhadap alat ukur acuan pada n = 50 sampel lapangan (galat rata-rata 6,66%, akurasi 93,34%, Tabel 5.1 hal. 75-77) serta mengklasifikasi 6 sampel warna tanah TCS3200 (Tabel 5.2 hal. 78).",
-        "Menyajikan kredit tim dan audit anggaran secara jujur: tim 2 orang (Muhammad Nur Salam & Oktafian Bayu Prakosa); frasa BOM nol-varians dihapus setelah audit primer menemukan selisih penjumlahan Rp 45.900 antara Tabel 5.8 dan Tabel 3.8."
+        "Menjaga pasokan DC 5 V / 12 V stabil dari panel surya (terukur open-loop 17,36-21,41 V Tabel 5.3 hal. 79; close-loop berbeban 11,56-12,60 V Tabel 5.4 hal. 80) melalui PWM SCC, aki SLA 12 V 7 Ah (84 Wh nominal), dan buck XL4015 (Tabel 5.8 hal. 84).",
+        "Memvalidasi akurasi kelembapan tanah FC-28 terhadap Soil Meter acuan pada n = 50 sampel lapangan (galat rata-rata 6,66%, akurasi 93,34%, Tabel 5.1 hal. 75-77), mengklasifikasi 6 sampel warna tanah TCS3200 (Tabel 5.2 hal. 78), serta menyimpan log lokal pada MicroSD SPI (`D10-D13`).",
+        "Menyajikan kredit tim dan audit anggaran secara jujur: tim 2 orang (Muhammad Nur Salam & Oktafian Bayu Prakosa); frasa BOM nol-varians dihapus setelah audit primer menemukan selisih Rp 45.900 antara Tabel 5.8 dan Tabel 3.8."
       ],
-      "decision": "Retrospective ADR: Melakukan tiga penyesuaian perangkat keras nyata selama integrasi lapangan (Tabel 5.5 hal. 80-81): mengganti NodeMCU ESP32 ke Arduino UNO demi kompatibilitas sensor 5 V, mengganti LM2596 ke XL4015 untuk arus puncak modul seluler SIM7000E, serta menurunkan tinggi tiang dari 3,0 m menjadi 2,2 m agar lebih kokoh di tanah sawah.",
+      "decision": "Keputusan Arsitektur: Menjalankan tiga pivot perangkat keras terdokumentasi saat integrasi lapangan (Tabel 5.5 hal. 80-81): beralih dari NodeMCU ESP32 ke Arduino UNO demi kompatibilitas sensor 5 V natif, menaikkan LM2596 ke XL4015 untuk stabilitas arus puncak TX 4G SIM7000E dari rel SLA 12 V 7 Ah + PWM SCC, memasang pencatatan lokal MicroSD SPI (`D10-D13`), serta menurunkan tinggi tiang dari 3,0 m menjadi 2,2 m agar kokoh di tanah sawah.",
       "tradeoffs": [
         {
-          "choice": "Arduino UNO + Buck XL4015 dibanding NodeMCU ESP32 + LM2596 Awal",
-          "rationale": "Terdokumentasi pada Tabel 5.5 Skripsi (hal. 80-81): mengatasi ketidaksesuaian level tegangan sensor 5 V dan penurunan tegangan saat lonjakan kirim SIM7000E."
+          "choice": "ADR-01: Pivot Arduino UNO + Buck XL4015 dibanding NodeMCU ESP32 + LM2596 Awal",
+          "decision": "Mengganti pengendali ke Arduino UNO (logika 5 V natif) dan regulator buck ke XL4015 (rating 5 A) untuk rel SIM7000E dan sensor (Tabel 5.5 Skripsi hal. 80-81).",
+          "rejected": "Rancangan awal NodeMCU ESP32 + LM2596 yang membutuhkan konversi level 5 V -> 3,3 V multi-kanal dan mengalami brownout saat lonjakan registrasi seluler SIM7000E.",
+          "consequence": "Menstabilkan tegangan bus berbeban di 11,56-12,60 V (Tabel 5.4) serta menyederhanakan pengkabelan 5 V FC-28/TCS3200/MicroSD, dengan batas SRAM ATmega328P sebesar 2 KB.",
+          "rationale": "Mengatasi ketidaksesuaian level sensor 5 V dan penurunan tegangan saat lonjakan transmisi SIM7000E (Tabel 5.5)."
         },
         {
-          "choice": "Aki SLA 12 V 7 Ah + PWM SCC (As-Built Terverifikasi)",
-          "rationale": "Tabel 5.8 (hal. 84) dan Lampiran (hal. 91) membuktikan perangkat lapangan memakai aki SLA 12 V 7 Ah dan PWM SCC (bukan paket baterai litium/MPPT yang sebelumnya keliru tertulis)."
+          "choice": "ADR-02: Aki SLA 12 V 7 Ah + PWM SCC dibanding Paket Litium / MPPT",
+          "decision": "Memilih aki SLA 12 V 7 Ah yang mudah diperoleh lokal (84 Wh nominal, ~42 Wh terpakai pada 50% DoD) dipasangkan dengan PWM solar charge controller (Tabel 5.8 hal. 84 & Lampiran hal. 91).",
+          "rejected": "Paket baterai litium berbiaya lebih tinggi beserta BMS dan MPPT yang suku cadangnya lebih sulit diganti di wilayah pertanian pedesaan.",
+          "consequence": "Menjaga kemudahan pengadaan dan penggantian lapangan dengan regulasi terukur 17,36-21,41 V open-loop dan 11,56-12,60 V berbeban, menerima bobot boks lebih berat dan rugi konversi PWM dibanding MPPT.",
+          "rationale": "Aki SLA 12 V 7 Ah + PWM SCC menyeimbangkan ketersediaan suku cadang pedesaan dan margin daya harian terverifikasi."
+        },
+        {
+          "choice": "ADR-03: Buffering Lokal MicroSD SPI (`D10-D13`) + Retry Seluler vs Cloud-Only",
+          "decision": "Mengintegrasikan Data Logger MicroSD Card SPI (`D10` CS, `D11` MOSI, `D12` MISO, `D13` SCK) mendampingi pengiriman SIM7000E Blynk/SMS dengan buffer statis ringkas (`TINY_GSM_RX_BUFFER 256`).",
+          "rejected": "Telemetri langsung ke cloud tanpa penyimpanan non-volatil lokal yang menghilangkan data secara permanen saat blank-spot 4G/NB-IoT sawah.",
+          "consequence": "Menjaga kontinuitas deret waktu lapangan saat sinyal seluler melemah dan siklus anggaran daya harian, dengan keharusan disiplin memori statis pada SRAM 2 KB.",
+          "rationale": "Mencegah kehilangan data permanen saat sinyal seluler sawah melemah sembari menjaga SRAM ATmega328P tetap deterministik."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Akurasi Kelembapan Tanah FC-28",
-          "target": "Uji Lapangan Terkalibrasi (n = 50)",
-          "verified": "93,34% (galat rata-rata 6,66%)",
+          "metric": "Akurasi Kelembapan Tanah FC-28 (Definisi Tunggal)",
+          "target": "Uji Lapangan Terkalibrasi (`n = 50`)",
+          "verified": "Akurasi 93,34% (galat rata-rata 6,66%)",
           "method": "Tabel 5.1 Skripsi UII (hal. 75-77)",
-          "tier": "Lapangan"
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Klasifikasi Warna Tanah TCS3200",
+          "metric": "Klasifikasi Warna Tanah Optik TCS3200",
           "target": "Subur / Kurang Subur / Tidak Subur",
-          "verified": "6 sampel lapangan tampil di Blynk",
+          "verified": "6 sampel tanah lapangan tampil di Blynk",
           "method": "Tabel 5.2 Skripsi UII (hal. 78)",
-          "tier": "Lapangan"
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Tegangan Surya Open / Close Loop",
-          "target": "Pengisian & Regulasi Beban Off-Grid",
-          "verified": "17,36-21,41 V open / 11,56-12,60 V beban",
-          "method": "Tabel 5.3-5.4 Skripsi UII (hal. 79-80)",
-          "tier": "Uji Bangku"
+          "metric": "Tegangan Panel Surya Open-Loop",
+          "target": "Ruang Tegangan Pembangkitan Siang",
+          "verified": "17,36-21,41 V open-loop",
+          "method": "Tabel 5.3 Skripsi UII (hal. 79)",
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Perangkat Keras Daya & MCU As-Built",
-          "target": "Konfigurasi Pasca-Pivot Lapangan",
-          "verified": "Arduino UNO + SIM7000E + SLA 12 V 7 Ah + XL4015",
-          "method": "Tabel 5.5 & 5.8 Skripsi UII (hal. 80-84)",
-          "tier": "Simulasi"
+          "metric": "Tegangan Bus Baterai Berbeban (Close-Loop)",
+          "target": "Stabilitas SLA 12 V 7 Ah Saat Beban SIM7000E",
+          "verified": "11,56-12,60 V close-loop berbeban",
+          "method": "Tabel 5.4 Skripsi UII (hal. 80)",
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
+        },
+        {
+          "metric": "Integrasi Pasca-Pivot & MicroSD SPI",
+          "target": "Arduino UNO + XL4015 + SLA + MicroSD (D10-D13)",
+          "verified": "Tiang 2,2 m terpasang & diarsipkan di DSpace 58423",
+          "method": "Tabel 5.5 & 5.8 Skripsi UII (hal. 80-84, 91)",
+          "tier": "Lapangan",
+          "badge_code": "FIELD"
+        },
+        {
+          "metric": "Benchmark Memori Edge TinyML Pendamping",
+          "target": "Kelayakan SRAM 2 KB ATmega328P",
+          "verified": "Gaussian NB 56 B vs emlearn RF 4,8 KB (Simulasi)",
+          "method": "Benchmark Kuantisasi Lab 03",
+          "tier": "Simulasi",
+          "badge_code": "SIMULATION"
         }
       ],
       "what_broke": "Integrasi awal memakai NodeMCU ESP32 dan regulator LM2596 mengalami ketidakstabilan saat lonjakan transmisi SIM7000E, sementara tiang 3,0 m kurang stabil di tanah lunak. Pivot ke Arduino UNO, XL4015, dan tiang 2,2 m (Tabel 5.5) menstabilkan operasi lapangan.",
@@ -509,13 +848,52 @@
         "Menyelesaikan Skripsi S1 Teknik Elektro UII tersimpan terbuka di DSpace (handle 123456789/58423) bersama Muhammad Nur Salam.",
         "Mencatat akurasi kelembapan FC-28 93,34% (n = 50, galat 6,66%, Tabel 5.1) dan 6 sampel klasifikasi warna tanah TCS3200 (Tabel 5.2).",
         "Menyertakan studi simulasi perbandingan ukuran memori TinyML (Gaussian NB 56 B vs emlearn RF 4,8 KB) di Lab 03."
-      ]
+      ],
+      "svg_tab_label": "Pinout & Pengkabelan SVG",
+      "photo_tab_label": "Foto Lapangan",
+      "static_btn_label": "Foto / Tampilan Statis",
+      "static_evidence_badge": "FOTO PEMASANGAN LAPANGAN",
+      "static_schematic_badge": "SKEMATIK TEKNIS",
+      "sec2_3d_sub": "Rekonstruksi 3D ilustratif tiang telemetri sawah surya pasca-pivot 2,2 m (Arduino UNO, SIM7000E, PWM SCC, SLA 12 V 7 Ah, XL4015, MicroSD SPI D10-D13, FC-28, TCS3200). Geser untuk memutar, aktifkan X-Ray Housing, atau periksa Pinout SVG dan foto lapangan.",
+      "fmea_title": "Matriks FMEA Lapangan Pertanian Off-Grid (Tiang Surya 2,2 m)",
+      "fmea_rows": [
+        {
+          "mode": "Penurunan Tegangan Lonjakan TX 4G LTE SIM7000E",
+          "impact": "Brownout/reboot MCU saat registrasi jaringan atau pengiriman SMS berarus puncak (~2 A).",
+          "mitigation": "Meningkatkan LM2596 ke buck arus tinggi XL4015 dari aki SLA 12 V 7 Ah (terukur stabil 11,56-12,60 V berbeban, Tabel 5.4).",
+          "status": "Terverifikasi Lapangan"
+        },
+        {
+          "mode": "Blank-Spot Seluler Pedesaan / Putus Sesi APN",
+          "impact": "Hilangnya sampel kelembapan dan kesuburan tanah jika unggahan cloud gagal.",
+          "mitigation": "Data Logger MicroSD Card SPI (`D10-D13`) menyimpan baris telemetri secara lokal di tiang tanpa bergantung jaringan Blynk/SMS.",
+          "status": "Perangkat As-Built"
+        },
+        {
+          "mode": "Oksidasi / Elektrolisis Probe Resistif FC-28",
+          "impact": "Pergeseran akurasi kelembapan tanah perlahan saat terendam lumpur sawah jangka panjang.",
+          "mitigation": "Dikalibrasi terhadap Soil Meter acuan (`n = 50`, galat 6,66%, akurasi 93,34%, Tabel 5.1); Rev B beralih ke probe kapasitif anti-korosi.",
+          "status": "Terkalibrasi + Rev B"
+        },
+        {
+          "mode": "Kehabisan SRAM 2 KB ATmega328P / Fragmentasi Heap",
+          "impact": "Firmware macet diam-diam bila buffer TinyGSM, SD, dan Blynk beralokasi dinamis.",
+          "mitigation": "Pembatasan `TINY_GSM_RX_BUFFER = 256`, nol pertumbuhan `String` dinamis di loop, serta benchmark pendamping Lab 03 Gaussian NB 56 B tanpa malloc.",
+          "status": "Firmware + Lab 03"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "Stasiun Lapangan As-Built (Rev A · Perangkat Pasca-Pivot)",
+        "rev_a": "Tiang 2,2 m (pivot dari 3,0 m), Arduino UNO (pivot dari ESP32), buck XL4015 (pivot dari LM2596), aki SLA 12 V 7 Ah + PWM SCC, SIM7000E 4G LTE/NB-IoT, Data Logger MicroSD SPI (`D10-D13`), FC-28 (`93,34%`, `n = 50`), dan sensor warna tanah TCS3200 (6 sampel lapangan).",
+        "rev_b_label": "Target Hardened (Rev B · Peningkatan Multi-Musim)",
+        "rev_b": "Ganti probe resistif FC-28 dengan probe kapasitif kedap air untuk mencegah korosi elektrolisis, tambahkan power gating MOSFET + jadwal deep-sleep agar otonomi saat mendung lebih panjang, dan evaluasi MCU 32-bit dengan pengondisian level 3,3 V."
+      }
     },
     "forest-fire-ews": {
       "badge": "PERANGKAT KESELAMATAN TERTANAM · ESP32",
       "title": "Node Peringatan Dini Kebakaran Hutan 3 Sensor ESP32 Mandiri",
       "org": "Universitas Islam Indonesia · Proyek Tim 2 Orang · Des 2024",
-      "summary": "Merakit prototipe peringatan dini kebakaran hutan berbasis ESP32 pada papan perfboard bersama Muhammad Daffa Aqil dengan fusi 3 sensor: Api IR (< 2000 ADC), suhu DHT11 (>= 30,0 °C), dan gas MQ-135 (> 1800 ADC) dalam mesin status eskalasi 3 tahap berlayar OLED SSD1306. Simulasi ROC sintetis 50.000 frame (Lab 05) memodelkan sensitivitas 97,8% dan penurunan alarm palsu 89% dibanding sensor tunggal.",
+      "summary": "Merakit prototipe peringatan dini kebakaran hutan ESP32 pada papan perfboard bersama Muhammad Daffa Aqil dengan fusi tiga sensor: Api IR (< 2000 ADC), suhu DHT11 (>= 30,0 °C), dan gas MQ-135 (> 1800 ADC) dalam Stage 0 Aman ditambah eskalasi 3 tahap (`Tahap 1 Waspada -> Tahap 2 Bahaya -> Tahap 3 Sirine Terkonfirmasi`) berlayar OLED SSD1306. Simulasi ROC sintetis 50.000 frame (Lab 05) memodelkan sensitivitas 97,8% dan penurunan alarm palsu 89%.",
       "metrics": [
         "Hardware Fusi 3 Sensor",
         "TPR 97,8% / FP -89% (Simulasi)",
@@ -530,49 +908,74 @@
       },
       "context": "Detektor kebakaran sensor tunggal rentan alarm palsu di luar ruang akibat pantulan cahaya matahari atau fluktuasi kelembapan. Bersama rekan tim Muhammad Daffa Aqil, saya menyolder dan memprogram unit ESP32 mandiri yang memadukan deteksi api IR, kenaikan suhu DHT11, dan gas MQ-135 ke tampilan OLED SSD1306 dan alarm bertahap.",
       "constraints": [
-        "Memadukan tiga modalitas sensor (api IR ADC < 2000, DHT11 >= 30,0 °C, gas MQ-135 ADC > 1800) ke mesin status Aman / Waspada / Evakuasi.",
-        "Memberi label eksplisit Simulasi pada seluruh angka ROC sintetis (sensitivitas 97,8%, reduksi alarm palsu 89% dari 50.000 frame sintetis) agar tidak disalahartikan sebagai uji bakar lapangan.",
-        "Mencatat proteksi tegangan ADC 5 V ke 3,3 V secara jujur: keluaran analog MQ-135 berdaya 5 V berpotensi melebihi 3,3 V pada asap pekat; Rev B mewajibkan pembagi tegangan sebelum pin ADC ESP32."
+        "Memadukan tiga modalitas fisik (Api IR `GPIO 34 < 2000`, DHT11 `GPIO 13 >= 30,0 °C`, MQ-135 `GPIO 32 > 1800`) ke `Stage 0 Aman` + eskalasi 3 tahap (`Tahap 1 Waspada -> Tahap 2 Bahaya -> Tahap 3 Sirine Terkonfirmasi`).",
+        "Memberi label eksplisit Simulasi pada seluruh metrik ROC sintetis (sensitivitas 97,8%, reduksi alarm palsu 89% dari 50.000 frame di Lab 05) agar tidak disalahartikan sebagai uji bakar hutan lapangan.",
+        "Melindungi pin ADC 3,3 V ESP32 (`GPIO 32`) dari lonjakan analog 5 V MQ-135: Rev B mewajibkan pembagi resistif `10 kOhm / 18 kOhm` (`V_adc = 5,0 V * 18/(10+18) = 3,21 V <= 3,3 V`) plus dioda clamp Schottky 3,3 V."
       ],
-      "decision": "Retrospective ADR: Menerapkan eskalasi voting 2-dari-3 dan 3-dari-3 pada ESP32 dengan layar OLED SSD1306 lokal, didampingi simulasi ROC Monte Carlo SciPy (Lab 05) untuk menelaah margin ambang batas.",
+      "decision": "Keputusan Arsitektur: Menerapkan voting multi-sensor lokal otonom (`abnormalCount = tempHigh + gasHigh + fireDetected`, `Stage 0 Aman` hingga `Tahap 3 Sirine Terkonfirmasi`) pada ESP32 berlayar OLED SSD1306 tanpa bergantung Wi-Fi hutan, disertai pembagi ADC Rev B `10 kOhm / 18 kOhm` dan simulasi ROC SciPy (Lab 05).",
       "tradeoffs": [
         {
-          "choice": "Voting Multi-Sensor 3 Tahap dibanding Ambang Gas Tunggal",
+          "choice": "ADR-01: Stage 0 Aman + Eskalasi Multi-Sensor 3 Tahap dibanding Ambang Gas Tunggal",
+          "decision": "Menghitung gangguan aktif lintas api IR, panas DHT11, dan gas MQ-135 (`abnormalCount = 0..3`) untuk memisahkan status waspada (`Tahap 1`), bahaya (`Tahap 2`), dan sirine penuh (`Tahap 3`).",
+          "rejected": "Memicu sirine evakuasi instan dari lonjakan gas MQ-135 tunggal akibat fluktuasi kelembapan, debu, atau asap masakan jauh.",
+          "consequence": "Dimodelkan pada 50.000 frame sintetis (Simulasi Lab 05) menekan alarm palsu 89% dengan sensitivitas 97,8%, sambil menerima tambahan jumlah pin dan kalibrasi sensor.",
           "rationale": "Dimodelkan dalam simulasi Monte Carlo 50.000 frame (Lab 05) menurunkan alarm palsu 89% dengan sensitivitas simulasi 97,8%."
         },
         {
-          "choice": "Keterbukaan Proteksi Level ADC MQ-135 pada Rev B",
-          "rationale": "Sensor MQ-135 berdaya 5 V dapat mendekati 5 V pada konsentrasi gas tinggi sehingga berisiko bagi pin 3,3 V ESP32; Rev B menambahkan pembagi tegangan 10 kOhm / 18 kOhm."
+          "choice": "ADR-02: Pembagi `10 kOhm / 18 kOhm` Rev B (`3,21 V`) + Clamp Schottky 3,3 V pada MQ-135",
+          "decision": "Menetapkan pembagi tegangan seri `10 kOhm` / shunt `18 kOhm` (`5,0 V * 18/28 = 3,21 V <= 3,3 V`) dan dioda clamp Schottky 3,3 V sebelum `GPIO 32` ESP32.",
+          "rejected": "Mempertahankan sambungan langsung as-built keluaran analog MQ-135 berdaya 5 V ke masukan ADC maksimum 3,3 V ESP32.",
+          "consequence": "Menghilangkan stres tegangan lebih GPIO saat asap pekat sembari menjaga 97% rentang dinamik ADC ESP32 (`0-3,21 V`).",
+          "rationale": "Membatasi keluaran analog 5 V MQ-135 ke 3,21 V <= 3,3 V pada GPIO 32 ESP32 sambil mempertahankan resolusi ADC."
+        },
+        {
+          "choice": "ADR-03: Peringatan Lokal Otonom OLED + LED + Sirine dibanding Cloud-Only",
+          "decision": "Menjalankan pembacaan sensor, tampilan OLED SSD1306, tiga LED status (`GPIO 2/4/15`), dan eskalasi buzzer (`GPIO 23`) 100% otonom di node tanpa menunggu Wi-Fi.",
+          "rejected": "Peringatan berbasis cloud di mana putusnya jaringan Wi-Fi hutan membungkam alarm lokal visual maupun suara.",
+          "consequence": "Menjamin peringatan lokal tanpa latensi di pos kehutanan terpencil meski internet mati total; telemetri LoRa/Blynk menjadi opsi non-blocking pada Rev B.",
+          "rationale": "Menjamin fungsi alarm lokal tetap menyala ketika cakupan Wi-Fi di kawasan hutan tidak tersedia."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Rakitan Hardware Prototipe",
-          "target": "Perfboard Mandiri + OLED + Sirine",
-          "verified": "Uji bangku 3 tahap alarm berhasil",
-          "method": "Uji Bangku & Foto Hardware",
-          "tier": "Uji Bangku"
+          "metric": "Rakitan Hardware Perfboard Tersolder",
+          "target": "ESP32 Otonom + Multi-Sensor + OLED + Sirine",
+          "verified": "Prototipe perfboard teruji bangku (tim 2 orang)",
+          "method": "Uji Bangku Hardware + Bukti Foto",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Sensitivitas Fusi ROC (Simulasi)",
+          "metric": "Logika Stage 0 Aman + Eskalasi 3 Tahap",
+          "target": "Pemetaan deterministik `abnormalCount` 0..3",
+          "verified": "Stage 0 Aman / Tahap 1 Waspada / Tahap 2 Bahaya / Tahap 3 Sirine",
+          "method": "Uji Bangku Firmware (`EWS_Kebakaran_Hutan.ino`)",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "Sensitivitas Fusi ROC (Lab 05)",
           "target": "50.000 Frame Sintetis Drift/Derau",
-          "verified": "TPR 97,8% (Simulasi)",
+          "verified": "TPR 97,8% (Simulasi, Bukan Uji Bakar Lapangan)",
           "method": "Monte Carlo SciPy Lab 05",
-          "tier": "Simulasi"
+          "tier": "Simulasi",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "Reduksi Alarm Palsu (Simulasi)",
+          "metric": "Reduksi Alarm Palsu (Lab 05)",
           "target": "Voting 2-dari-3 vs MQ-135 Tunggal",
           "verified": "-89% alarm palsu (Simulasi)",
           "method": "Monte Carlo SciPy Lab 05",
-          "tier": "Simulasi"
+          "tier": "Simulasi",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "Proteksi Pin ADC 3,3 V ESP32",
-          "target": "Keamanan Antarmuka 5 V MQ-135",
-          "verified": "Pembagi tegangan wajib di Rev B",
-          "method": "Audit FMEA Hardware",
-          "tier": "Uji Bangku"
+          "metric": "Kompilasi Firmware ESP32 & Audit ADC Rev B",
+          "target": "`V_adc <= 3,3 V` + nol error kompilasi",
+          "verified": "CI `arduino-cli` ESP32 lulus; pembagi `3,21 V <= 3,3 V` terverifikasi",
+          "method": "GitHub Actions CI + Audit FMEA Rev B",
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
         }
       ],
       "what_broke": "Skematik awal masih menampilkan blok Arduino Uno dari tahap eksperimen pertama sebelum beralih ke ESP32, dan koneksi MQ-135 awal belum mencantumkan pembagi tegangan 5 V ke 3,3 V. Keduanya telah diberi keterangan jujur beserta perbaikan Rev B.",
@@ -580,13 +983,52 @@
         "Merakit dan menguji prototipe perfboard ESP32 3 sensor peringatan dini kebakaran dengan tampilan OLED SSD1306 dan eskalasi 3 tahap.",
         "Memublikasikan simulasi ROC sintetis 50.000 frame (Lab 05, berlabel Simulasi) dengan sensitivitas 97,8% dan penurunan alarm palsu 89%.",
         "Mendokumentasikan proteksi pembagi tegangan 5 V ke 3,3 V Rev B pada antarmuka ADC MQ-135."
-      ]
+      ],
+      "svg_tab_label": "Pinout & Pengkabelan SVG",
+      "photo_tab_label": "Foto Lapangan",
+      "static_btn_label": "Foto / Tampilan Statis",
+      "static_evidence_badge": "FOTO HARDWARE UJI BANGKU",
+      "static_schematic_badge": "SKEMATIK TEKNIS",
+      "sec2_3d_sub": "Rekonstruksi 3D ilustratif node peringatan dini kebakaran hutan ESP32 multi-sensor tersolder (Api IR, DHT11, MQ-135, OLED SSD1306, 3 LED, Buzzer). Geser untuk memutar, aktifkan X-Ray Housing, atau periksa Pinout SVG (pembagi ADC Rev B 10 kOhm / 18 kOhm) dan foto uji bangku.",
+      "fmea_title": "Matriks FMEA Sensor & Keselamatan Kelistrikan (EWS Kebakaran ESP32)",
+      "fmea_rows": [
+        {
+          "mode": "Lonjakan Analog 5 V MQ-135 Masuk ke `GPIO 32` ESP32",
+          "impact": "Tegangan > 3,6 V membebani dioda clamp ADC ESP32 saat konsentrasi asap sangat pekat.",
+          "mitigation": "Rev B menambahkan pembagi `10 kOhm / 18 kOhm` (`V_adc = 3,21 V <= 3,3 V`) + dioda clamp Schottky ke rel 3,3 V.",
+          "status": "Diungkap + Rev B"
+        },
+        {
+          "mode": "Pemicu Palsu Sensor Tunggal (Pantulan Matahari / Debu)",
+          "impact": "Sirine evakuasi palsu menurunkan kepercayaan petugas jaga hutan.",
+          "mitigation": "Voting 2-dari-3 (`Tahap 2`) dan 3-dari-3 (`Tahap 3`) memangkas alarm palsu sintetis -89% pada Simulasi Lab 05.",
+          "status": "Firmware + Sim Lab 05"
+        },
+        {
+          "mode": "Galat Baca `NaN` Jalur Tunggal DHT11",
+          "impact": "Perbandingan `NaN` merusak tampilan OLED atau melewatkan deteksi panas.",
+          "mitigation": "Guard firmware `if (isnan(temperature) || isnan(humidity)) return;` melewati siklus rusak dengan bersih dan mencoba ulang loop berikutnya.",
+          "status": "Firmware As-Built"
+        },
+        {
+          "mode": "Loop Blocking `delay(200)` pada Sirine Tahap 3",
+          "impact": "Jeda blocking 2,0 dtk menahan penyegaran sensor selama 5 siklus bunyi sirine.",
+          "mitigation": "Dicatat jujur di Rev A; Rev B mengubah pulsa Tahap 3 menjadi timer non-blocking `millis()` agar OLED/sensor tetap responsif penuh.",
+          "status": "As-Built + Rev B"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "Prototipe Bangku As-Built (Rev A · Perfboard Tersolder)",
+        "rev_a": "ESP32 + Api IR (`GPIO 34 < 2000`) + DHT11 (`GPIO 13 >= 30,0 °C`) + MQ-135 (`GPIO 32 > 1800`, AO 5 V langsung) + OLED SSD1306 (`GPIO 21/22`) + 3 LED (`GPIO 2/4/15`) + Buzzer (`GPIO 23`); Stage 0 Aman + eskalasi Tahap 1/2/3 (`EWS_Kebakaran_Hutan.ino`).",
+        "rev_b_label": "Node Lapangan Hardened (Rev B · Spesifikasi Listrik & Firmware)",
+        "rev_b": "Tambahkan pembagi resistif `10 kOhm / 18 kOhm` (`3,21 V <= 3,3 V`) + clamp Schottky 3,3 V pada MQ-135 `GPIO 32`, ganti `delay(200)` Tahap 3 ke timer non-blocking `millis()`, tingkatkan DHT11 ke SHT31/DHT22 terlindung IP, dan opsional uplink LoRaWAN."
+      }
     },
     "hydroponic-telemetry": {
       "badge": "TELEMETRI IIOT + PHP/MYSQL AMAN",
       "title": "Telemetri Iklim & Tandon Ultrasonik Hidroponik ESP32",
       "org": "Universitas Islam Indonesia · Perancangan Sistem Elektronika · 2024 - 2025",
-      "summary": "Merancang node telemetri hidroponik ESP32 yang memadukan sensor iklim DHT22 dan interlock level tandon ultrasonik HC-SR04 (peringatan air rendah >= 20,0 cm) terhubung ke dasbor web PHP/MySQL berparameter prepared statement (aman dari SQL injection) lengkap dengan 2 video demo hardware.",
+      "summary": "Merancang node telemetri hidroponik ESP32 yang memadukan sensor iklim DHT22 dan ambang level tandon ultrasonik HC-SR04 (`>= 20,0 cm` `'KURANG'` / `< 20,0 cm` `'CUKUP'`) terhubung ke endpoint ingest PHP/MySQL prepared statement aman SQLi (`post_data.php`, `docs/schema.sql`) serta dasbor web ber-sesi login (`view_data.php` via `login.php`), dilengkapi 2 video demo hardware langsung.",
       "metrics": [
         "Interlock HC-SR04 >= 20,0 cm",
         "AppSec PHP/MySQL Prepared SQL",
@@ -599,65 +1041,139 @@
         "label": "Master CV Utuh (ID, PDF Langsung)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf"
       },
-      "context": "Pompa sirkulasi hidroponik berisiko rusak bila permukaan air nutrisi turun di bawah ambang hisap, sementara portal IoT sederhana sering rentan SQL injection akibat penggabungan string kueri mentah.",
+      "context": "Pompa sirkulasi hidroponik Nutrient Film Technique (NFT) berisiko terbakar kering bila permukaan air nutrisi turun di bawah kedalaman hisap, sementara portal IoT akademik lazim rentan injeksi SQL mentah dan overdrive sinyal ultrasonik 5 V ke mikrokontroler 3,3 V. Sistem ini menggabungkan node telemetri ESP32 (iklim DHT22 `GPIO 15` + ultrasonik HC-SR04 `TRIG GPIO 23` / `ECHO GPIO 22` + LED status `GPIO 12/14`) dengan tabel MySQL ternormalisasi (`docs/schema.sql`: `sensor_data.data`), ingest PHP/MySQLi berparameter (`post_data.php`), dan portal pemantauan ber-sesi login (`view_data.php` dilindungi `login.php`). Bukti fisik tersedia melalui dua video demo YouTube, sementara Rev B memisahkan secara jujur ambang titik tunggal & ingest tanpa token as-built dari histeresis deadband, filter median, token bearer/HMAC, serta pembagi ECHO `1 kOhm / 2 kOhm`.",
       "constraints": [
-        "Memicu interlock peringatan air rendah ketika jarak ultrasonik HC-SR04 >= 20,0 cm bersamaan dengan pencatatan suhu/kelembapan DHT22.",
-        "Mengamankan endpoint PHP/MySQL menggunakan prepared statement berparameter (`mysqli_prepare`) serta validasi rentang numerik.",
-        "Melindungi pin GPIO 3,3 V ESP32 dari pulsa ECHO 5 V HC-SR04 memakai pembagi tegangan resistif 1 kOhm / 2 kOhm (skema Rev B)."
+        "Mengevaluasi jarak muka air setiap 2,0 dtk lewat HC-SR04 (`Distance_cm = t_echo_us * 0,034 / 2`) bersama suhu/kelembapan DHT22, memicu peringatan air rendah as-built titik tunggal pada `>= 20,0 cm` (`led2_status = 1`, `status_air = 'KURANG'`).",
+        "Menutup celah injeksi SQL dan input rusak pada `post_data.php` memakai `FILTER_VALIDATE_FLOAT` dan `mysqli_prepare` ke `docs/schema.sql` (`sensor_data.data`), sembari mencatat jujur bahwa `post_data.php` as-built tanpa token API (sedangkan `view_data.php` ber-sesi `login.php`) dan Rev B menambahkan token bearer/HMAC serta `password_hash()`.",
+        "Melindungi pin 3,3 V ESP32 `GPIO 22` dari pulsa `ECHO` 5 V HC-SR04 memakai pembagi resistif Rev B `1 kOhm / 2 kOhm` (`V_echo = 5,0 V * 2/(1+2) = 3,33 V`), serta meredam riak permukaan lewat filter median 5 sampel dan deadband histeresis `>= 20,0 / <= 18,0 cm` pada Rev B."
       ],
-      "decision": "Retrospective ADR: Memadukan pengiriman HTTP ESP32 dengan prepared statement PHP/MySQL, histeresis jarak tandon (>= 20,0 cm), dan verifikasi derau ultrasonik pada Lab 08.",
+      "decision": "Keputusan Arsitektur: Membangun stack telemetri LAMP/MySQLi ringan berbekal `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` (`docs/schema.sql`) dan `view_data.php` ber-sesi login, mencatat ambang titik tunggal `>= 20,0 cm` Rev A secara jujur, serta menetapkan histeresis deadband Rev B (`>= 20,0 / <= 18,0 cm`), filter median 5 sampel, pembagi ECHO `1 kOhm / 2 kOhm`, dan autentikasi token ingest.",
       "tradeoffs": [
         {
-          "choice": "Prepared Statement PHP/MySQL dibanding Kueri String Mentah",
-          "rationale": "Menutup celah SQL injection pada rute pencatatan sensor sembari menjaga kemudahan pemasangan pada stack LAMP/XAMPP."
+          "choice": "ADR-01: Prepared Statement PHP/MySQLi (`docs/schema.sql`) dibanding Gabung String SQL",
+          "decision": "Memakai validasi `FILTER_VALIDATE_FLOAT` dan `mysqli_prepare` / `bind_param('dddiis', ...)` di `post_data.php` menuju `sensor_data.data`, ditambah `htmlspecialchars()` pada `view_data.php` ber-sesi login.",
+          "rejected": "Menyisipkan `$_POST` langsung ke string `mysqli_query()` yang rentan injeksi SQL dan XSS.",
+          "consequence": "Memblokir 100% payload SQLi/rusak pada pengujian CI dengan instalasi LAMP sederhana; Rev B menambahkan token bearer/HMAC pada `post_data.php` dan mengganti SHA-256 `login.php` ke `password_hash()` (Argon2id/bcrypt).",
+          "rationale": "Menutup celah injeksi SQL pada rute pencatatan sensor sambil mencatat peningkatan token API dan Argon2id pada Rev B."
         },
         {
-          "choice": "Pembagi Tegangan Resistif pada ECHO 5 V HC-SR04 -> GPIO 3,3 V ESP32",
-          "rationale": "Mencegah kelebihan tegangan 5 V pada pin masukan ESP32 tanpa merusak tepi pulsa mikrodetik pengukuran waktu tempuh ultrasonik."
+          "choice": "ADR-02: Pembagi Tegangan ECHO `1 kOhm / 2 kOhm` Rev B (`3,33 V`) dibanding 5 V Langsung",
+          "decision": "Menetapkan pembagi resistif seri `1 kOhm` / shunt `2 kOhm` (`5,0 V * 2/3 = 3,33 V`) antara `ECHO` HC-SR04 dan `GPIO 22` ESP32 (atau modul 3,3 V `HC-SR04P` / kedap air `JSN-SR04T`).",
+          "rejected": "Memasukkan pulsa TTL 5 V mentah ke `GPIO 22` ESP32 dalam operasi hidroponik terus-menerus.",
+          "consequence": "Mencegah overdrive tegangan pada dioda ESD ESP32 tanpa merusak ketajaman tepi pulsa mikrodetik (konstanta RC < 50 ns) pengukuran waktu tempuh ultrasonik.",
+          "rationale": "Mencegah kelebihan tegangan 5 V pada GPIO 22 ESP32 sembari menjaga ketajaman pulsa ultrasonik."
+        },
+        {
+          "choice": "ADR-03: Deadband Histeresis (`>= 20,0 / <= 18,0 cm`, Rev B) dibanding PID untuk Pompa NFT",
+          "decision": "Menggunakan ambang tunggal `>= 20,0 cm` di Rev A dan menetapkan deadband histeresis `2,0 cm` (`LOW >= 20,0 cm`, `CLEAR <= 18,0 cm`) plus filter median 5 sampel untuk kendali pompa/isi ulang Rev B.",
+          "rejected": "Menerapkan pengendali PID kontinu dan katup proporsional PWM pada pompa celup NFT on/off berukuran kecil.",
+          "consequence": "Pompa celup NFT adalah aktuator biner yang cepat aus bila mengalami short-cycling; pita histeresis `2,0 cm` mencegah relai bergetar saat permukaan beriak tanpa kerumitan tuning PID atau biaya katup proporsional.",
+          "rationale": "Pompa NFT biner cukup memakai deadband histeresis agar terhindar dari short-cycling tanpa kompleksitas PID."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Interlock Level Tandon",
-          "target": "Batas Air Rendah HC-SR04",
-          "verified": "Ambang peringatan >= 20,0 cm",
-          "method": "Uji Bangku + Lab 08",
-          "tier": "Uji Bangku"
+          "metric": "Interlock Air Rendah Tandon HC-SR04",
+          "target": "Batas titik tunggal Rev A pada `20,0 cm`",
+          "verified": "`< 20,0 cm` `'CUKUP'` / `>= 20,0 cm` `'KURANG'` (`led1`/`led2`)",
+          "method": "Uji Bangku Hardware + Audit `post_data.php`",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Keamanan Backend AppSec",
-          "target": "Nol Kueri SQL Mentah",
-          "verified": "100% prepared statement + CI sintaks PHP",
-          "method": "Audit Kode + GitHub Actions",
-          "tier": "CI Otomatis"
+          "metric": "Keamanan AppSec PHP/MySQLi & Skema",
+          "target": "Nol SQL mentah + filter float ketat",
+          "verified": "Lulus `php -l` + `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` (`docs/schema.sql`)",
+          "method": "GitHub Actions (`Hydroponic PHP Security CI`)",
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "Keamanan Logika 5 V ke 3,3 V",
-          "target": "Pembatas Tegangan ECHO HC-SR04",
-          "verified": "Pembagi 1 kOhm / 2 kOhm ditetapkan",
-          "method": "Pinout & Skema Rev B",
-          "tier": "CI Otomatis"
+          "metric": "Kompilasi Firmware ESP32 & Audit `3,33 V` Rev B",
+          "target": "Nol galat build + batas ECHO aman",
+          "verified": "CI `arduino-cli` ESP32 lulus; pembagi `1 kOhm / 2 kOhm` (`3,33 V`) terverifikasi",
+          "method": "GitHub Actions CI + Audit Pinout Rev B",
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "Bukti Demo Hardware",
-          "target": "Telemetri End-to-End Langsung",
-          "verified": "2 rekaman video demo YouTube",
-          "method": "Tangkapan Dasbor Langsung",
-          "tier": "Uji Bangku"
+          "metric": "Bukti Demo Hardware End-to-End Langsung",
+          "target": "Demo ESP32 -> Dasbor PHP/MySQL Bekerja",
+          "verified": "2 rekaman video demo hardware YouTube (tertaut di Seksi 2)",
+          "method": "Rekaman Demonstrasi Bangku Uji",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "Simulasi Evaporasi 24 Jam & Drift Termal Akustik",
+          "target": "Kuantifikasi galat kecepatan bunyi DHT22",
+          "verified": "Pemicu `>= 20,0 cm`; drift termal maks `0,475 cm` (Sim)",
+          "method": "Simulasi SciPy Lab 08 (seed=42)",
+          "tier": "Simulasi",
+          "badge_code": "SIMULATION"
         }
       ],
-      "what_broke": "Pembacaan ultrasonik awal sempat memunculkan lonjakan sesaat akibat riak permukaan air tandon. Penerapan filter median antar sampel gema HC-SR04 menstabilkan jarak ukur dan menghilangkan peringatan palsu.",
+      "what_broke": "Audit langsung terhadap `post_data.php` dan perilaku bangku uji menyoroti dua celah keandalan: (1) pembanding titik tunggal `>= 20,0 cm` tanpa deadband maupun filter median rentan berkedip bila riak permukaan berada tepat di `20,0 cm`, serta (2) meski `post_data.php` menutup SQLi lewat `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` dan `view_data.php` dilindungi sesi login, `post_data.php` as-built belum memakai token bearer/HMAC dan jalur `ECHO` HC-SR04 belum memakai pembagi `1 kOhm / 2 kOhm`. Keempat butir dipisah tegas antara As-Built (Rev A) dan Rev B.",
       "outcomes": [
-        "Menghasilkan perangkat pemantauan hidroponik ESP32 + DHT22 + HC-SR04 dengan interlock air rendah >= 20,0 cm.",
-        "Mengamankan portal PHP/MySQL dengan prepared statement berparameter serta memublikasikan 2 video demo langsung.",
-        "Mendokumentasikan analisis interlock ultrasonik Lab 08 dan proteksi pin ECHO 5 V ke 3,3 V."
-      ]
+        "Menghasilkan node telemetri hidroponik ESP32 + DHT22 + HC-SR04 (`>= 20,0 cm` `'KURANG'`) disertai 2 video demo hardware langsung di YouTube.",
+        "Mengamankan lapisan ingest LAMP (`post_data.php`, `docs/schema.sql`) memakai `FILTER_VALIDATE_FLOAT` dan `mysqli_prepare` ditambah `view_data.php` ber-sesi login, lulus CI PHP/firmware otomatis.",
+        "Mendokumentasikan peningkatan Rev B: deadband histeresis `>= 20,0 / <= 18,0 cm` (dibanding PID), filter median 5 sampel, pembagi ECHO `1 kOhm / 2 kOhm` (`3,33 V`), token ingest bearer/HMAC, dan `password_hash()`."
+      ],
+      "svg_tab_label": "Pinout & Pengkabelan SVG",
+      "photo_tab_label": "Poster Statis / Skematik",
+      "static_btn_label": "Poster Statis / Skematik",
+      "static_evidence_badge": "RENDER 3D ILUSTRATIF",
+      "static_schematic_badge": "SKEMATIK TEKNIS",
+      "sec2_3d_sub": "Rekonstruksi 3D ilustratif monitor iklim dan tandon ultrasonik hidroponik ESP32 (tanpa foto statis; dibuktikan lewat 2 video demo hardware langsung di YouTube, CI PHP/MySQLi, dan simulasi Lab 08). Geser untuk memutar, aktifkan X-Ray Housing, atau periksa Pinout SVG dan poster Cycles.",
+      "demo_videos": [
+        {
+          "label": "Demo Video 1 (YouTube)",
+          "url": "https://youtu.be/wnlTxblHokY"
+        },
+        {
+          "label": "Demo Video 2 (YouTube)",
+          "url": "https://youtu.be/6qaqLRQbFCo"
+        }
+      ],
+      "fmea_title": "Matriks FMEA Perangkat Tandon & AppSec (Telemetri Hidroponik)",
+      "fmea_rows": [
+        {
+          "mode": "`ECHO` 5 V HC-SR04 Melampaui Batas 3,3 V `GPIO 22` ESP32",
+          "impact": "Stres dioda clamp jangka panjang atau kerusakan pin masukan GPIO ESP32.",
+          "mitigation": "Rev B memasang pembagi resistif `1 kOhm / 2 kOhm` (`3,33 V`) atau modul 3,3 V `HC-SR04P` / ultrasonik kedap air `JSN-SR04T`.",
+          "status": "Diungkap + Rev B"
+        },
+        {
+          "mode": "Riak Permukaan / Lonjakan Gema Dekat `20,0 cm`",
+          "impact": "Peringatan `'KURANG'` berkedip palsu atau short-cycling relai pada ambang tunggal Rev A.",
+          "mitigation": "Lab 08 mengkuantifikasi drift termal kecepatan bunyi DHT22 (`0,475 cm` maks); Rev B menambah filter median 5 sampel + histeresis `>= 20,0 / <= 18,0 cm`.",
+          "status": "Sim + Spek Rev B"
+        },
+        {
+          "mode": "Injeksi SQL / Payload Numerik Rusak pada `post_data.php`",
+          "impact": "Kerusakan basis data, bypass autentikasi, atau XSS tersimpan pada dasbor operator.",
+          "mitigation": "`FILTER_VALIDATE_FLOAT`, `mysqli_prepare` (`docs/schema.sql`), dan `htmlspecialchars()` terverifikasi lulus 100% di CI PHP.",
+          "status": "Terverifikasi CI As-Built"
+        },
+        {
+          "mode": "Endpoint Tulis `post_data.php` Tanpa Token & SHA-256 `login.php`",
+          "impact": "Klien LAN bisa mengirim baris sensor palsu atau memecahkan hash SHA-256 kata sandi secara luring.",
+          "mitigation": "As-built membatasi bacaan dasbor lewat sesi `login.php`; Rev B mewajibkan token API bearer/HMAC pada `post_data.php`, TLS, dan `password_hash()` (Argon2id/bcrypt).",
+          "status": "Diungkap + Rev B"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built (Rev A · Node Bangku + Portal Prepared-SQL)",
+        "rev_a": "Ambang titik tunggal (`< 20,0 cm` `'CUKUP'` vs `>= 20,0 cm` `'KURANG'`), `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` di `post_data.php` (tanpa token API as-built), `view_data.php` ber-sesi `login.php`, skema `docs/schema.sql` (`sensor_data.data`), dan 2 video demo hardware YouTube.",
+        "rev_b_label": "Target Hardened (Rev B · Telemetri & Kendali Pompa Produksi)",
+        "rev_b": "Tambahkan deadband histeresis `>= 20,0 / <= 18,0 cm` + filter median 5 sampel untuk mencegah short-cycling pompa NFT, pasang pembagi ECHO `1 kOhm / 2 kOhm` (`3,33 V`) atau `JSN-SR04T` kedap air, wajibkan token bearer/HMAC + TLS di `post_data.php`, dan migrasikan `login.php` ke `password_hash()`."
+      }
     },
     "smart-parking-telemetry": {
       "badge": "PERANGKAT TERTANAM DUAL-MCU",
       "title": "Monitor Okupansi & Keamanan Termal Parkir Cerdas Dual-MCU",
       "org": "Universitas Islam Indonesia · Sistem Tertanam · 2024 - 2025",
-      "summary": "Menguji bangku jembatan UART 9.600 bps Arduino Uno + ESP8266 yang menggabungkan 4 kanal sensor (okupansi IR TCRT5000, lampu otomatis LDR, getaran SW-420, serta peringatan termal DHT22 >= 32,0 °C) ke telemetri Blynk. Simulasi Monte Carlo 10.000 uji (Lab 09) memverifikasi pemisahan slot IR simulasi 100,00% dan mengaudit tabrakan kode offset UART.",
+      "summary": "Menguji bangku jembatan UART 9.600 bps Arduino Uno + ESP8266 yang menggabungkan 4 kanal sensor (okupansi IR TCRT5000, lampu otomatis LDR, getaran SW-420, serta peringatan termal DHT22 >= 32,0 °C) lengkap dengan LED lokal (`D8-D11`) dan `Buzzer Alarm D12` ke telemetri Blynk. Simulasi Monte Carlo 10.000 uji (Lab 09) memverifikasi pemisahan slot IR simulasi 100,00% dan mengaudit seluruh domain 4 kanal UART.",
       "metrics": [
         "UART Dual-MCU 9.600 bps",
         "Pemisahan IR 100,00% (Simulasi)",
@@ -672,57 +1188,138 @@
       },
       "context": "Papan ESP8266 standar hanya memiliki satu pin ADC analog, tidak mencukupi untuk membaca sensor IR reflektif TCRT5000 dan sensor cahaya LDR secara bersamaan di samping DHT22 dan SW-420.",
       "constraints": [
-        "Memisahkan akuisisi sensor analog/digital pada Arduino Uno (6 kanal ADC 10-bit) dan mengirim paket berkode offset via UART 9.600 bps 8N1 ke gateway Wi-Fi ESP8266.",
-        "Memberi label eksplisit Simulasi pada metrik pemisahan slot IR 100,00% (hasil simulasi Monte Carlo 10.000 uji di Lab 09).",
-        "Menurunkan tegangan jalur TX 5 V Arduino Uno ke 3,3 V sebelum RX ESP8266 memakai pembagi tegangan resistif serta membatasi nilai ADC LDR <= 999 untuk mencegah tabrakan kode offset +1000/+2000."
+        "Memisahkan akuisisi sensor (`A0` LDR, `A1` TCRT5000, `D6` DHT22, `D7` SW-420) dan peringatan lokal (`D8-D11` LED status + `Buzzer Alarm D12`) pada Arduino Uno, mengirim frame offset 4 kanal lewat UART 9.600 bps 8N1 (`240 bit = 4 ch x 6 B x 10-bit = 25,0 ms`) ke ESP8266.",
+        "Memberi label eksplisit Simulasi pada metrik pemisahan slot IR TCRT5000 100,00% (`<= 850` ADC, hasil simulasi Monte Carlo 10.000 uji di Lab 09).",
+        "Melindungi RX 3,3 V ESP8266 (`GPIO 14`) dari TX 5 V Uno (`D2`) memakai pembagi Rev B `1 kOhm / 2 kOhm`, menyelesaikan alias pin `D6` (`DHTPIN` vs `pinIRd`), dan membatasi SELURUH 4 domain UART (`V0_LDR: 0..999`, `V1_TCRT: 0..1023`, `V2_DHT: 0..99`, `V3_SW420: 0..1`) agar nol tabrakan kode."
       ],
-      "decision": "Retrospective ADR: Memisahkan akuisisi sensor (Arduino Uno) dari jaringan Wi-Fi/Blynk (ESP8266) melalui tautan UART 9.600 bps (waktu kirim 4 kanal 25,0 ms) serta menambahkan audit batas kode di Lab 09 yang menemukan 24 kode tumpang tindih saat ADC LDR > 999.",
+      "decision": "Keputusan Arsitektur: Memisahkan pencuplikan sensor 5 V deterministik plus aktuasi lokal LED `D8-D11` / `Buzzer Alarm D12` (Arduino Uno) dari jaringan Wi-Fi/Blynk yang bersifat blocking (ESP8266) melalui tautan UART 9.600 bps 8N1 (`25,0 ms` untuk `240 bit`), sambil mengaudit dan membatasi seluruh domain 4 kanal di Lab 09.",
       "tradeoffs": [
         {
-          "choice": "Pemisahan Dual-MCU Arduino Uno + ESP8266 UART dibanding Multiplexer Analog",
-          "rationale": "Memanfaatkan perangkat laboratorium standar untuk memisahkan pencuplikan ADC waktu nyata dari jeda koneksi ulang Wi-Fi."
+          "choice": "ADR-01: Pemisahan Dual-MCU (Sensor Real-Time Uno + Buzzer `D12` vs Wi-Fi Blocking ESP8266)",
+          "decision": "Mendedikasikan Arduino Uno (6x ADC 10-bit, 5 V natif) untuk pembacaan sensor kontinu serta aktuasi lokal LED `D8-D11` + `Buzzer Alarm D12`, sementara koneksi ulang Wi-Fi/Blynk ditangani ESP8266 lewat UART SoftwareSerial.",
+          "rejected": "ESP8266 tunggal dengan multiplexer analog eksternal di mana retry Wi-Fi/Blynk memblokir alarm lokal.",
+          "consequence": "Menjaga LED slot dan buzzer bahaya `D12` tetap aktif saat Wi-Fi terputus, dengan kebutuhan pembagi tegangan Rev B `1 kOhm / 2 kOhm` (5 V -> 3,3 V) pada jembatan serial.",
+          "rationale": "Memisahkan pencuplikan ADC 5 V dan aktuasi lokal LED / Buzzer Alarm D12 dari jeda koneksi ulang Wi-Fi ESP8266."
         },
         {
-          "choice": "Pembatasan Offset (<= 999) + Pembagi Tegangan UART 5 V ke 3,3 V",
-          "rationale": "Menutup temuan audit Lab 09 di mana nilai ADC 10-bit 1000-1023 pada V0 (+1000) bertabrakan dengan V1 (+2000), sekaligus melindungi RX 3,3 V ESP8266."
+          "choice": "ADR-02: Pembatasan Domain Penuh 4 Kanal UART (`V0..V3`) + Pembagi `1 kOhm / 2 kOhm` Rev B",
+          "decision": "Mengaudit setiap pita offset (`V0_LDR +1000` dibatasi `0..999`, `V1_TCRT +2000` `0..1023`, `V2_DHT +200` dibatasi `0..99` agar tak menabrak `V3_SW420 +300` `0..1`) dan menetapkan pembagi UART `1 kOhm / 2 kOhm`.",
+          "rejected": "Pengodean offset tanpa batas di mana `LDR 1000..1023` menabrak `V1 +2000` dan `DHT >= 100` menabrak `V3 +300`, serta koneksi TX 5 V langsung ke RX 3,3 V.",
+          "consequence": "Menutup seluruh 24 kode tumpang tindih `V0/V1` dan melindungi `GPIO 14` ESP8266 (`3,33 V`); Rev B beralih ke paket ber-CRC-8 eksplisit.",
+          "rationale": "Menutup batas tabrakan seluruh 4 kanal offset (V0..V3) sambil menurunkan TX 5 V Uno ke 3,33 V di RX ESP8266."
+        },
+        {
+          "choice": "ADR-03: Kalibrasi Cahaya Sekitar TCRT5000 (`<= 850`) & Logika Gangguan Buzzer `D12`",
+          "decision": "Mengkalibrasi okupansi IR reflektif TCRT5000 terhadap baseline bangku (`1000` kosong vs `550` terisi, ambang `<= 850`, teruji `100,00%` Monte Carlo Lab 09) serta mengaitkan `Buzzer Alarm D12` pada pemicu DHT22 `>= 32,0 °C` dan getaran SW-420.",
+          "rejected": "Mengandalkan keluaran komparator digital (`pinIRd`) tanpa kalibrasi yang rentan gangguan cahaya sekitar dan berbenturan pin dengan `DHTPIN` di `D6`.",
+          "consequence": "Memberikan pemisahan okupansi analog bersih dengan margin debounce di Rev B dan peringatan suara lokal `D12`, sekaligus memisahkan `pinIRd` dari `D6`.",
+          "rationale": "Kalibrasi analog TCRT5000 (<= 850) menghindari drift komparator digital dan membebaskan D6 khusus untuk DHT22."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Pemisahan Slot IR TCRT5000 (Sim)",
-          "target": "Monte Carlo 10.000 Uji @ ADC 850",
-          "verified": "100,00% (Simulasi, FP=0, FN=0)",
+          "metric": "Kalibrasi Bangku 4 Sensor & Buzzer Alarm `D12`",
+          "target": "TCRT5000 / LDR / DHT22 / SW-420 + Buzzer `D12`",
+          "verified": "TCRT `1000/550`, LDR `418/863`, DHT `>= 32,0 °C`, SW-420 `0/1`",
+          "method": "Firmware Bangku (`smart-parking-arduino-uno.ino`)",
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "Pemisahan Slot IR TCRT5000 (Lab 09)",
+          "target": "Monte Carlo 10.000 Uji @ ADC `<= 850`",
+          "verified": "Pemisahan 100,00% (`FP = 0, FN = 0`, Simulasi)",
           "method": "Simulasi Monte Carlo Lab 09",
-          "tier": "Simulasi"
+          "tier": "Simulasi",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "Waktu Kirim 4 Kanal UART",
-          "target": "9.600 bps 8N1 (240 bit)",
-          "verified": "25,0 ms deterministik",
+          "metric": "Latensi Burst 4 Kanal UART",
+          "target": "9.600 bps 8N1 (`4 ch x 6 B x 10-bit = 240 bit`)",
+          "verified": "`240 / 9600 = 25,0 ms` burst deterministik",
           "method": "Analisis Framing Lab 09",
-          "tier": "Uji Bangku"
+          "tier": "Uji Bangku",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Audit Tabrakan Batas Kode",
-          "target": "Nol Tumpang Tindih Kanal V0/V1",
-          "verified": "24 kode batas terdeteksi; batas <= 999",
-          "method": "Audit Batas Lab 09",
-          "tier": "Uji Bangku"
+          "metric": "Audit Tabrakan Offset 4 Kanal (`V0..V3`)",
+          "target": "Nol tumpang tindih pada pita `V0/V1/V2/V3`",
+          "verified": "24 batas `V0/V1` + batas `V2/V3` terdeteksi; clamp penuh terverifikasi",
+          "method": "Audit Batas Lab 09 & Pytest CI",
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "Pemicu Termal & Lampu Otomatis",
-          "target": "DHT22 & LDR Lampu Otomatis",
-          "verified": "Peringatan >= 32,0 °C · LDR >= 600 (14 jam sim)",
-          "method": "Firmware Bangku + Lab 09",
-          "tier": "Simulasi"
+          "metric": "CI Kompilasi Firmware Dual-MCU",
+          "target": "Build bersih Arduino Uno + ESP8266",
+          "verified": "CI `arduino-cli` Uno + ESP8266 lulus; alias `D6` terdokumentasi",
+          "method": "GitHub Actions (`iot-smart-parking-safety-telemetry`)",
+          "tier": "Uji CI",
+          "badge_code": "CI-TEST"
         }
       ],
-      "what_broke": "Audit pengodean offset 10-bit di Lab 09 menemukan nilai LDR mentah di atas 999 (1000-1023) yang ditambah offset +1000 menghasilkan kode 2000-2023 sehingga bertabrakan dengan kanal V1 TCRT5000 (+2000). Membatasi V0 <= 999 atau menggeser V1 ke +3000 menyelesaikan tabrakan secara tuntas.",
+      "what_broke": "Audit pengodean offset 10-bit di Lab 09 menemukan nilai LDR mentah di atas 999 (1000-1023) yang ditambah offset +1000 menghasilkan kode 2000-2023 sehingga bertabrakan dengan kanal V1 TCRT5000 (+2000), sementara audit `smart-parking-arduino-uno.ino` juga mencatat `DHTPIN` dan `pinIRd` sama-sama menunjuk pin D6. Membatasi V0 <= 999, memindahkan `pinIRd` dari D6, serta memasang pembagi tegangan 1 kOhm / 2 kOhm pada TX Uno -> RX ESP8266 menyelesaikan ketiganya pada Rev B.",
       "outcomes": [
         "Membangun monitor parkir dual-MCU Arduino Uno + ESP8266 teruji bangku untuk sensor TCRT5000, LDR, SW-420, dan DHT22.",
         "Mendokumentasikan simulasi Monte Carlo Lab 09 (pemisahan slot simulasi 100,00% pada ADC 850) dan perbaikan batas framing UART.",
         "Menetapkan pembagi tegangan resistif 5 V ke 3,3 V pada jembatan serial TX Arduino -> RX ESP8266."
-      ]
+      ],
+      "svg_tab_label": "Pinout & Pengkabelan SVG",
+      "photo_tab_label": "Poster Statis / Skematik",
+      "static_btn_label": "Poster Statis / Skematik",
+      "static_evidence_badge": "RENDER 3D ILUSTRATIF",
+      "static_schematic_badge": "SKEMATIK TEKNIS",
+      "sec2_3d_sub": "Rekonstruksi 3D ilustratif node Parkir Cerdas Dual-MCU (akuisisi 5 V Arduino Uno + LED D8-D11 + Buzzer Alarm D12 terjembatani UART 9.600 bps ke Wi-Fi ESP8266; tanpa foto statis). Geser untuk memutar, aktifkan X-Ray Housing, atau periksa Pinout SVG dan poster Cycles.",
+      "fmea_title": "Matriks FMEA Perangkat Dual-MCU & Framing UART",
+      "fmea_rows": [
+        {
+          "mode": "TX 5 V Uno (`D2`) Masuk ke RX 3,3 V ESP8266 (`GPIO 14`)",
+          "impact": "Stres tegangan lebih pada pin UART RX ESP8266 selama burst 9.600 bps kontinu.",
+          "mitigation": "Rev B memasang pembagi resistif `1 kOhm / 2 kOhm` (`V_rx = 3,33 V`) pada TX Uno -> RX ESP8266.",
+          "status": "Diungkap + Rev B"
+        },
+        {
+          "mode": "Tabrakan Domain Offset 4 Kanal UART (`V0..V3`)",
+          "impact": "`V0_LDR` (`1000..1023` + `1000`) terbaca sebagai `V1_TCRT` (`+2000`), atau `V2_DHT >= 100` terbaca sebagai `V3_SW420` (`+300`).",
+          "mitigation": "Terapkan batas domain ketat (`V0: 0..999`, `V1: 0..1023`, `V2: 0..99`, `V3: 0..1`) di firmware Rev B; peningkatan jangka panjang ke protokol ber-CRC-8.",
+          "status": "Audit Lab 09 + Rev B"
+        },
+        {
+          "mode": "Alias Pin `D6` (`DHTPIN` & `pinIRd` Sama-Sama `6`)",
+          "impact": "Pembacaan `pinIRd` mengganggu timing 1-Wire DHT22 pada pin digital `D6`.",
+          "mitigation": "Firmware bertumpu pada kanal analog `A1` (`TCRT5000`) untuk deteksi utama; Rev B menghapus/memindahkan `pinIRd` ke `D5` agar `D6` murni untuk DHT22.",
+          "status": "Diungkap + Rev B"
+        },
+        {
+          "mode": "Putus Koneksi Wi-Fi / Cloud Blynk",
+          "impact": "Dasbor ponsel berhenti menyegar saat jaringan Wi-Fi garasi padam.",
+          "mitigation": "Arsitektur Dual-MCU menjaga loop sensor Uno, LED slot `D8-D11`, serta `Buzzer Alarm D12` (`>= 32,0 °C` / benturan SW-420) tetap beroperasi otonom luring.",
+          "status": "Terverifikasi As-Built"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "Rig Bangku As-Built (Rev A · Uno + ESP8266 UART)",
+        "rev_a": "Arduino Uno (`A0` LDR, `A1` TCRT5000, `D6` DHT22, `D7` SW-420, `D8-D11` LED, `D12` Buzzer Alarm, `D2/D3` UART 9.600 bps) -> ESP8266 (`GPIO 14/12`) -> Blynk `V0..V3`; jalur TX 5 V langsung dan alias `pinIRd = 6` masih tercatat.",
+        "rev_b_label": "Target Hardened (Rev B · Framing Aman & Level Shift)",
+        "rev_b": "Pasang pembagi UART TX `1 kOhm / 2 kOhm` (`3,33 V`), batasi seluruh 4 domain kanal (`V0: 0..999`, `V1: 0..1023`, `V2: 0..99`, `V3: 0..1`) atau migrasikan ke paket CRC-8, hapus `pinIRd` dari `D6`, serta tambah debounce multi-sampel cahaya sekitar TCRT5000."
+      }
     }
-  }
+  },
+  "star_stories_id": [
+    {
+      "tag": "STAR 01 · PUBLIKASI ENERGI PENGABDIAN",
+      "title": "Kajian Penerangan LED Tenaga Surya di RTH Cingkrang, Gunung Kidul",
+      "body": "Situasi: Zona malam publik (panggung, taman, dan parkir) di RTH Cingkrang, Gunung Kidul belum memiliki penerangan memadai dan tidak memiliki anggaran operasional desa untuk langganan jaringan atau IoT. Aksi: Memasang enam titik lampu LED surya mandiri dengan kontrol gelap-terang selama KKN UII Angkatan 70 serta melaporkan observasi lapangan secara konservatif tanpa mengulang kontradiksi spesifikasi makalah. Hasil: Tercatat durasi nyala sekitar 11 sampai 12 jam/malam selama uji ~1 pekan (lebih singkat saat mendung) dan terbit sebagai rekan penulis di JUPAMU Vol. 1 No. 3 (DOI 10.66031/jupamu.v1i3.297)."
+    },
+    {
+      "tag": "STAR 02 · DISIPLIN HSE/K3 UTILITAS",
+      "title": "Siaga Utilitas 20 kV PEPARNAS XVII Tanpa Insiden",
+      "body": "Situasi: Penyulang tegangan menengah 20 kV harus tetap beroperasi tanpa padam selama siaga nasional PEPARNAS XVII dan pemeliharaan PDKB, sementara log CSV bulanan memiliki baseline Februari yang kosong. Aksi: Mendukung inspeksi switchgear 20 kV (PMT, LBS, DS, relai proteksi) di bawah pengawasan HSE/K3 serta menyeragamkan evaluasi IEEE 1366 pada Jendela A (Jan + Mar-Jun) sambil menahan total kWh yang belum terekonsiliasi. Hasil: Nol insiden HSE/K3 dan nol pemadaman tak terencana selama siaga, dengan penurunan teraudit Jendela A -53,4% SAIDI (53,45%) dan -68,4% SAIFI (68,39%)."
+    },
+    {
+      "tag": "STAR 03 · TRANSLASI OT-IT",
+      "title": "Panel Kontaktor Lantai Pabrik hingga API Enterprise Teraudit",
+      "body": "Situasi: Proteksi motor kompresor 15 kW dan estimasi biaya manufaktur multi-divisi berjalan di tim terpisah tanpa garis dasar verifikasi deterministik dan jejak audit anti-manipulasi yang terpadu. Aksi: Merancang proteksi ESP32 FreeRTOS dual-core (Core 1 Modbus RTU / Core 0 Web HMI) sekaligus arsitektur tata kelola biaya Laravel 11 SoD RBAC memakai parameter sampel anonim patuh NDA. Hasil: Polling OT Core 1 500 ms terisolasi dari tick Web HMI Core 0 10 ms serta 394 tes PHPUnit (> 6.255 asersi) lulus 100% dengan penghematan payload HTTP 304 ETag sebesar 85%."
+    }
+  ]
 }

@@ -14,7 +14,7 @@
     {
       "label": "Automated Verification",
       "value": "394 Tests",
-      "unit": "6,255 Assertions"
+      "unit": "> 6,255 Assertions"
     },
     {
       "label": "Concurrency Guard",

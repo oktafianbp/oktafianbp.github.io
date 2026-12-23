@@ -1,56 +1,221 @@
 {
-  "version": "19.0.0",
-  "generator": "blender-cad-precision",
-  "total_kb": 515.4,
+  "version": "21.2.0",
+  "generator": "blender-4.2-lts-cad-precision",
+  "scale_policy": "Normalized Studio Diorama Scale",
+  "budget_total_kb": 1200.0,
+  "total_kb": 669.6,
   "models": {
     "pbr-motor-inka": {
       "file": "assets/models/motor-15kw-scada.glb",
-      "size_kb": 145.5,
-      "budget_kb": 150,
+      "poster": "assets/models/posters/motor-15kw-scada.webp",
+      "size_kb": 133.0,
+      "budget_kb": 210.0,
       "codec": "meshopt",
-      "optional": true
+      "tris": 14240,
+      "verts": 16752,
+      "primitives": 14,
+      "draw_calls": 14,
+      "bbox_size": [
+        4.98,
+        1.503,
+        2.26
+      ],
+      "has_xray": true,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 23.2
     },
     "pbr-pln-pdkb": {
       "file": "assets/models/pln-20kv-pdkb.glb",
-      "size_kb": 78.0,
-      "budget_kb": 140,
+      "poster": "assets/models/posters/pln-20kv-pdkb.webp",
+      "size_kb": 81.6,
+      "budget_kb": 165.0,
       "codec": "meshopt",
-      "optional": true
+      "tris": 8136,
+      "verts": 9112,
+      "primitives": 13,
+      "draw_calls": 13,
+      "bbox_size": [
+        4.8,
+        2.74,
+        3.509
+      ],
+      "has_xray": true,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 22.2
     },
     "pbr-kkn-cingkrang": {
       "file": "assets/models/kkn-rth-cingkrang.glb",
-      "size_kb": 75.1,
-      "budget_kb": 120,
+      "poster": "assets/models/posters/kkn-rth-cingkrang.webp",
+      "size_kb": 69.6,
+      "budget_kb": 105.0,
       "codec": "meshopt",
-      "optional": true
+      "tris": 5916,
+      "verts": 7328,
+      "primitives": 13,
+      "draw_calls": 13,
+      "bbox_size": [
+        5.372,
+        2.401,
+        5.708
+      ],
+      "has_xray": false,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 20.6
     },
     "pbr-plc-s71200": {
       "file": "assets/models/plc-s71200-line.glb",
-      "size_kb": 59.8,
-      "budget_kb": 130,
+      "poster": "assets/models/posters/plc-s71200-line.webp",
+      "size_kb": 63.0,
+      "budget_kb": 150.0,
       "codec": "meshopt",
-      "optional": true
+      "tris": 6416,
+      "verts": 7248,
+      "primitives": 10,
+      "draw_calls": 14,
+      "bbox_size": [
+        4.68,
+        1.93,
+        2.295
+      ],
+      "has_xray": true,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 21.6
     },
     "pbr-enterprise-sha256": {
       "file": "assets/models/cost-governance-vault.glb",
-      "size_kb": 39.9,
-      "budget_kb": 100,
+      "poster": "assets/models/posters/cost-governance-vault.webp",
+      "size_kb": 41.5,
+      "budget_kb": 65.0,
       "codec": "meshopt",
-      "optional": true
+      "tris": 5648,
+      "verts": 8016,
+      "primitives": 7,
+      "draw_calls": 17,
+      "bbox_size": [
+        4.462,
+        1.985,
+        4.462
+      ],
+      "has_xray": true,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 21.8
     },
     "pbr-thesis-paddy": {
       "file": "assets/models/skripsi-sawah-4g.glb",
-      "size_kb": 96.0,
-      "budget_kb": 120,
+      "poster": "assets/models/posters/skripsi-sawah-4g.webp",
+      "size_kb": 86.1,
+      "budget_kb": 130.0,
       "codec": "meshopt",
-      "optional": true
+      "tris": 8448,
+      "verts": 9602,
+      "primitives": 14,
+      "draw_calls": 14,
+      "bbox_size": [
+        4.3,
+        2.755,
+        3.1
+      ],
+      "has_xray": true,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 16.6
     },
     "pbr-java-career-map": {
       "file": "assets/models/peta-jawa-3d.glb",
-      "size_kb": 21.1,
-      "budget_kb": 100,
+      "poster": "assets/models/posters/peta-jawa-3d.webp",
+      "size_kb": 22.7,
+      "budget_kb": 40.0,
       "codec": "meshopt",
-      "optional": true
+      "tris": 2900,
+      "verts": 3119,
+      "primitives": 8,
+      "draw_calls": 10,
+      "bbox_size": [
+        4.76,
+        1.205,
+        2.38
+      ],
+      "has_xray": false,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 21.3
+    },
+    "pbr-fire-ews": {
+      "file": "assets/models/forest-fire-ews.glb",
+      "poster": "assets/models/posters/forest-fire-ews.webp",
+      "size_kb": 67.8,
+      "budget_kb": 100.0,
+      "codec": "meshopt",
+      "tris": 6356,
+      "verts": 7688,
+      "primitives": 13,
+      "draw_calls": 13,
+      "bbox_size": [
+        3.6,
+        1.376,
+        2.4
+      ],
+      "has_xray": true,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 17.9
+    },
+    "pbr-hydroponic": {
+      "file": "assets/models/hydroponic-telemetry.glb",
+      "poster": "assets/models/posters/hydroponic-telemetry.webp",
+      "size_kb": 54.9,
+      "budget_kb": 95.0,
+      "codec": "meshopt",
+      "tris": 4588,
+      "verts": 5552,
+      "primitives": 12,
+      "draw_calls": 12,
+      "bbox_size": [
+        3.64,
+        1.96,
+        1.88
+      ],
+      "has_xray": true,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 18.3
+    },
+    "pbr-smart-parking": {
+      "file": "assets/models/smart-parking-dual-mcu.glb",
+      "poster": "assets/models/posters/smart-parking-dual-mcu.webp",
+      "size_kb": 49.4,
+      "budget_kb": 90.0,
+      "codec": "meshopt",
+      "tris": 4284,
+      "verts": 4904,
+      "primitives": 12,
+      "draw_calls": 12,
+      "bbox_size": [
+        4.16,
+        2.005,
+        2.52
+      ],
+      "has_xray": true,
+      "scale_policy": "Normalized Studio Diorama Scale",
+      "pipeline": "glTF 2.0 + EXT_meshopt (Blender 4.2.23 LTS, gltf-transform 4.5.1)",
+      "optional": true,
+      "poster_kb": 20.6
     }
-  }
+  },
+  "posters_total_kb": 204.1,
+  "posters_budget_kb": 250.0
 }

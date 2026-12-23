@@ -9,20 +9,20 @@ const CORS_HEADERS = {
 const PROTOCOL_VERSION = "2025-03-26";
 const SERVER_INFO = {
   name: "oktafianbp-dossier",
-  version: "21.0.0",
+  version: "21.1.0",
 };
 
 const TOOLS = [
   {
     name: "get_candidate_dossier",
-    description: "Retrieve Oktafian Bayu Prakosa's verified machine-readable CV / engineering dossier tailored to a role track (master, power, or systems), including interactive engineering app routes and third-party anchors.",
+    description: "Retrieve Oktafian Bayu Prakosa's unified Master CV & engineering dossier (covering all PT INKA, PT PLN, PLC/SCADA, IIoT, and Enterprise Software evidence), including interactive app routes and 9 dedicated case study URLs.",
     inputSchema: {
       type: "object",
       properties: {
         track: {
           type: "string",
           enum: ["master", "power", "systems"],
-          description: "Target resume track: power (Electrical/PLC/SCADA), systems (IIoT/Fullstack), or master (Electrical, Power & Automation Hybrid).",
+          description: "Optional focus lens (all values return the unified Master CV to prevent split-CV omissions).",
         },
       },
       additionalProperties: false,
@@ -93,6 +93,12 @@ const RESOURCES = [
     name: "MADR v4 Architecture Decision Records",
     mimeType: "application/json",
     description: "Verified architecture trade-offs across Power, PLC/SCADA, IIoT, and Enterprise Backend systems.",
+  },
+  {
+    uri: "dossier://claims/ssot",
+    name: "Evidence-First Claims Ledger (claims.json SSOT)",
+    mimeType: "application/json",
+    description: "Primary-source claims ledger with recomputation formulas, evidence tiers, and NDA boundaries.",
   },
   {
     uri: "dossier://labs/index",
@@ -266,6 +272,7 @@ export async function onRequestPost(context) {
     let data = null;
     if (uri === "dossier://resume/master") data = await fetchJsonAsset(context, url.origin, "/resume.json");
     else if (uri === "dossier://adrs/all") data = await fetchJsonAsset(context, url.origin, "/data/adrs.json");
+    else if (uri === "dossier://claims/ssot") data = await fetchJsonAsset(context, url.origin, "/data/claims.json");
     else if (uri === "dossier://labs/index") data = await fetchJsonAsset(context, url.origin, "/data/ssot_manifest.json");
     else return rpcErr(id, -32602, `Unknown resource URI: ${uri}`);
     return rpcOk(id, {
@@ -279,11 +286,16 @@ export async function onRequestPost(context) {
 
     if (name === "get_candidate_dossier") {
       const tr = ["power", "systems"].includes(args.track) ? args.track : "master";
-      const fileMap = { master: "/resume.json", power: "/resume-power.json", systems: "/resume-systems.json" };
-      const resume = await fetchJsonAsset(context, url.origin, fileMap[tr]);
+      const resume = await fetchJsonAsset(context, url.origin, "/resume.json");
       outObj = {
-        track: tr,
+        policy: "unified_master_cv",
+        focus_lens: tr,
         resume,
+        direct_pdfs: {
+          master_cv_en: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf",
+          master_cv_id: "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf",
+          technical_monograph_8p: "https://oktafianbp.github.io/assets/docs/Monograph_Oktafian_Bayu_Prakosa_8p.pdf",
+        },
         engineering_apps: {
           scada: "https://oktafianbp.github.io/scada/",
           plc_studio: "https://oktafianbp.github.io/plc-studio/",

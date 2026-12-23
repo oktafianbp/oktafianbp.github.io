@@ -1,6 +1,7 @@
 """Headless Playwright v9.0 break-ui, responsive, zoom, kinetic, WCAG 2.2, and axe-core suite (28 gates, zero screenshots)."""
 import functools
 import http.server
+import json
 import pathlib
 import socketserver
 import sys
@@ -557,13 +558,13 @@ def main() -> int:
             if page.evaluate("() => getComputedStyle(document.getElementById('industrial-os-apps')).display === 'none'"):
                 failures.append("Clicking #hero-mode-full did not expand #industrial-os-apps.")
 
-            # 8. v9.0 Hero Live OT-IT Sequence Bus (FAULT, E-STOP, Pause)
+            # 8. v9.0 Hero Live OT-IT Sequence Bus (FAULT, SIM TRIP, Pause)
             page.click("[data-bus-mode='fault']")
             if "FAULT" not in (page.text_content("#hero-bus-state") or ""):
                 failures.append("Hero bus FAULT mode failed.")
-            page.click("[data-bus-mode='estop']")
-            if "E-STOP" not in (page.text_content("#hero-bus-state") or ""):
-                failures.append("Hero bus E-STOP mode failed.")
+            page.click("[data-bus-mode='simtrip']")
+            if "SIM TRIP" not in (page.text_content("#hero-bus-state") or ""):
+                failures.append("Hero bus SIM TRIP mode failed.")
             page.click("[data-bus-mode='auto']")
             page.click("#hero-bus-pause")
             if page.get_attribute("#hero-bus-pause", "aria-pressed") != "true":
@@ -668,9 +669,11 @@ def main() -> int:
             _switch_lang_and_wait(page, True)
             if page.evaluate("() => document.documentElement.lang") != "id":
                 failures.append("EN/ID language switch failed.")
+            mm_total = json.loads((ROOT / "data" / "models_manifest.json").read_text(encoding="utf-8")).get("total_kb", 669.6)
+            expected_kb_id = f"{mm_total:.1f}".replace(".", ",") + " KB"
             studio_sub_id = page.text_content("[data-i18n='studio.sub']") or ""
-            if "{kb}" in studio_sub_id or "515,4 KB" not in studio_sub_id:
-                failures.append(f"ID studio.sub missing dynamic 515,4 KB or leaked {{kb}}: {studio_sub_id[:120]!r}")
+            if "{kb}" in studio_sub_id or "{models_total_kb}" in studio_sub_id or expected_kb_id not in studio_sub_id:
+                failures.append(f"ID studio.sub missing dynamic {expected_kb_id} or leaked placeholder: {studio_sub_id[:120]!r}")
             if "Checklist Rekruter" not in (page.text_content("#scorecard-open-btn") or ""):
                 failures.append(f"ID top.scorecard expected Checklist Rekruter, got: {page.text_content('#scorecard-open-btn')!r}")
             if "29,14 A" not in (page.text_content("#iec-inom") or ""):
@@ -1293,6 +1296,188 @@ def main() -> int:
             _gate_panel_dissection_and_3d_caption(browser, base_url, failures)
             _gate_spes_wrapping_and_fold(browser, base_url, failures)
 
+            # 29. Fase 4 Gate: Tri-Modal ?view=pinout|photo Deep-Links, A4 @media print, & 9-Card 3D Showcase
+            ctx_f4 = browser.new_context(viewport={"width": 1280, "height": 800})
+            p_f4 = ctx_f4.new_page()
+            try:
+                p_f4.goto(f"{base_url}/projects/forest-fire-ews/index.html?view=pinout", wait_until="networkidle")
+                p_f4.wait_for_timeout(160)
+                f4_pin = p_f4.evaluate("""() => {
+                    const p3d = document.getElementById('panel-view-3d');
+                    const ppin = document.getElementById('panel-view-pinout');
+                    const img = ppin ? ppin.querySelector('img') : null;
+                    return {
+                        p3dHidden: Boolean(p3d && p3d.hidden),
+                        pinVisible: Boolean(ppin && !ppin.hidden),
+                        pinLoaded: Boolean(img && img.complete && img.naturalWidth > 0),
+                        pinSrc: img ? img.getAttribute('src') : ''
+                    };
+                }""")
+                if not (f4_pin["p3dHidden"] and f4_pin["pinVisible"] and f4_pin["pinLoaded"]):
+                    failures.append(f"Fase 4 ?view=pinout deep-link failed: {f4_pin}")
+
+                p_f4.goto(f"{base_url}/projects/solar-paddy-telemetry/index.html?view=photo", wait_until="networkidle")
+                p_f4.wait_for_timeout(160)
+                f4_ph = p_f4.evaluate("""() => {
+                    const pph = document.getElementById('panel-view-photo');
+                    const img = pph ? pph.querySelector('img') : null;
+                    return {
+                        photoVisible: Boolean(pph && !pph.hidden),
+                        photoLoaded: Boolean(img && img.complete && img.naturalWidth > 0)
+                    };
+                }""")
+                if not (f4_ph["photoVisible"] and f4_ph["photoLoaded"]):
+                    failures.append(f"Fase 4 ?view=photo deep-link failed: {f4_ph}")
+
+                p_f4.emulate_media(media="print")
+                p_f4.wait_for_timeout(80)
+                f4_prt = p_f4.evaluate("""() => {
+                    const p3d = document.getElementById('panel-view-3d');
+                    const ppin = document.getElementById('panel-view-pinout');
+                    const cvs = document.getElementById('project-pbr-canvas');
+                    return {
+                        p3dDisplay: p3d ? getComputedStyle(p3d).display : '',
+                        cvsDisplay: cvs ? getComputedStyle(cvs).display : '',
+                        pinDisplay: ppin ? getComputedStyle(ppin).display : ''
+                    };
+                }""")
+                if not (f4_prt["p3dDisplay"] == "none" and f4_prt["cvsDisplay"] == "none" and f4_prt["pinDisplay"] == "block"):
+                    failures.append(f"Fase 4 @media print A4 rule failed: {f4_prt}")
+                p_f4.emulate_media(media="screen")
+
+                p_f4.goto(f"{base_url}/3d-showcase/index.html", wait_until="networkidle")
+                p_f4.wait_for_timeout(160)
+                showcase_cnt = p_f4.evaluate("() => document.querySelectorAll('#studio-3d-gallery-panel .studio-3d-card').length")
+                if showcase_cnt != 9:
+                    failures.append(f"Fase 4 /3d-showcase/ expected 9 illustrative 3D project cards, got {showcase_cnt}")
+
+                # 30. Fase 4B Gate: 10/10 GLB Decode, Explode 0->100->0%, Wireframe+X-Ray+Reset, Trace Targets & Mobile 320/375px
+                contract_models = json.loads((ROOT / "data" / "node_contract.json").read_text(encoding="utf-8")).get("models", {})
+                sc_ids = [
+                    ("showcase-3d-motor", "pbr-motor-inka", True),
+                    ("showcase-3d-pln", "pbr-pln-pdkb", True),
+                    ("showcase-3d-kkn", "pbr-kkn-cingkrang", False),
+                    ("showcase-3d-enterprise", "pbr-enterprise-sha256", True),
+                    ("showcase-3d-plc", "pbr-plc-s71200", True),
+                    ("showcase-3d-thesis", "pbr-thesis-paddy", True),
+                    ("showcase-3d-fire", "pbr-fire-ews", True),
+                    ("showcase-3d-hydroponic", "pbr-hydroponic", True),
+                    ("showcase-3d-parking", "pbr-smart-parking", True),
+                ]
+                p_f4.evaluate("""(ids) => {
+                    ids.forEach(id => window.OBP3D_PBR && window.OBP3D_PBR.loadSlotById(id));
+                }""", [x[0] for x in sc_ids])
+                p_f4.wait_for_function(
+                    """(ids) => ids.every(id => document.getElementById(id)?.getAttribute('data-model-loaded') === 'true')""",
+                    arg=[x[0] for x in sc_ids],
+                    timeout=40000,
+                )
+                for cid, skey, expect_xray in sc_ids:
+                    chk = p_f4.evaluate("""([cid, traceNodes]) => {
+                        const el = document.getElementById(cid);
+                        const tris = Number(el?.getAttribute('data-tris') || 0);
+                        const dc = Number(el?.getAttribute('data-draw-calls') || 0);
+                        const exp = window.OBP3D_PBR.auditExplodeCycle(cid);
+                        const combo = window.OBP3D_PBR.auditViewCombo(cid);
+                        const names = new Set(window.OBP3D_PBR.getNodeNames(cid));
+                        const missTrace = traceNodes.filter(tn => !names.has(tn));
+                        const xrayBtn = document.querySelector('[data-pbr-xray=\"' + cid + '\"]');
+                        const xrayVisible = Boolean(xrayBtn && !xrayBtn.hidden);
+                        return { tris, dc, exp, combo, missTrace, xrayVisible };
+                    }""", [cid, contract_models.get(skey, {}).get("trace_nodes", [])])
+                    if chk["tris"] <= 0 or chk["dc"] <= 0:
+                        failures.append(f"Fase 4B {cid} missing data-tris/data-draw-calls: {chk}")
+                    if not chk["exp"].get("ok"):
+                        failures.append(f"Fase 4B {cid} Explode 0->100->0% failed: {chk['exp']}")
+                    if not chk["combo"].get("ok"):
+                        failures.append(f"Fase 4B {cid} Wireframe+X-Ray+Reset combo failed: {chk['combo']}")
+                    if chk["missTrace"]:
+                        failures.append(f"Fase 4B {cid} missing Trace targets: {chk['missTrace']}")
+                    if chk["xrayVisible"] != expect_xray:
+                        failures.append(f"Fase 4B {cid} X-Ray button visibility mismatch: got {chk['xrayVisible']} expected {expect_xray}")
+
+                # Verify 10th GLB (peta-jawa-3d.glb) on /index.html?mode=full + [data-sc-photo] fix on project page
+                p_f4.goto(f"{base_url}/index.html?mode=full", wait_until="domcontentloaded")
+                p_f4.wait_for_function("() => Boolean(window.OBP3D_PBR && window.OBP3D_PBR.loadSlotById)", timeout=15000)
+                p_f4.evaluate("() => window.OBP3D_PBR.loadSlotById('java-career-3d-canvas')")
+                p_f4.wait_for_function("() => document.getElementById('java-career-3d-canvas')?.getAttribute('data-model-loaded') === 'true'", timeout=35000)
+                j_chk = p_f4.evaluate("""(traceNodes) => {
+                    const el = document.getElementById('java-career-3d-canvas');
+                    const names = new Set(window.OBP3D_PBR.getNodeNames('java-career-3d-canvas'));
+                    const combo = window.OBP3D_PBR.auditViewCombo('java-career-3d-canvas');
+                    return {
+                        tris: Number(el?.getAttribute('data-tris') || 0),
+                        dc: Number(el?.getAttribute('data-draw-calls') || 0),
+                        missTrace: traceNodes.filter(tn => !names.has(tn)),
+                        comboOk: Boolean(combo && combo.ok && !combo.hasHousing)
+                    };
+                }""", contract_models.get("pbr-java-career-map", {}).get("trace_nodes", []))
+                if j_chk["tris"] <= 0 or j_chk["dc"] <= 0 or j_chk["missTrace"] or not j_chk["comboOk"]:
+                    failures.append(f"Fase 4B 10th GLB (java-career-3d-canvas) failed: {j_chk}")
+
+                # Verify [data-sc-photo] bug fix on project.html.j2 (.webgl-stage-shell)
+                p_f4.goto(f"{base_url}/projects/motor-scada/index.html", wait_until="networkidle")
+                p_f4.click("#project-3d-shell [data-sc-photo]")
+                p_f4.wait_for_timeout(60)
+                ph_ok = p_f4.evaluate("() => document.querySelector('#project-3d-shell .studio-3d-media')?.classList.contains('is-photo-mode') === true")
+                if not ph_ok:
+                    failures.append("Fase 4B [data-sc-photo] toggle inside project.html.j2 .webgl-stage-shell failed.")
+
+                # Verify Mobile 320px & 375px zero horizontal overflow + >=44px tap targets on EN & ID /3d-showcase/
+                for mob_route, must_id in (("/3d-showcase/index.html", False), ("/id/3d-showcase/index.html", True)):
+                    for mob_w in (320, 375):
+                        p_f4.set_viewport_size({"width": mob_w, "height": 740})
+                        p_f4.goto(f"{base_url}{mob_route}", wait_until="networkidle")
+                        p_f4.wait_for_timeout(120)
+                        mob_chk = p_f4.evaluate("""(mustId) => {
+                            const ov = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+                            const btns = Array.from(document.querySelectorAll('.pbr-view-btn')).filter(b => !b.hidden && b.offsetParent !== null);
+                            const smallBtns = btns.filter(b => b.getBoundingClientRect().height < 43.5).length;
+                            const bodyTxt = document.body.innerText || '';
+                            const idOk = !mustId || (bodyTxt.includes('Rangka Kawat') && bodyTxt.includes('X-Ray Casing') && bodyTxt.includes('Reset Tampilan'));
+                            return { ov, btnCount: btns.length, smallBtns, idOk };
+                        }""", must_id)
+                        if mob_chk["ov"] > 1 or mob_chk["smallBtns"] > 0 or not mob_chk["idOk"]:
+                            failures.append(f"Fase 4B mobile {mob_w}px gate failed on {mob_route}: {mob_chk}")
+
+                # 31. Fase 4C Lock Gate: Sec 01/03 overhaul, h1==1 across pages, HR Scan Table, 0 false skill claims, 0 Hero E-STOP, 5 standalone projects visible
+                p_f4.set_viewport_size({"width": 1440, "height": 900})
+                for h1_route in ("/index.html", "/id/index.html", "/3d-showcase/index.html", "/id/3d-showcase/index.html", "/scada/index.html", "/plc-studio/index.html", "/twin/index.html", "/labs/index.html"):
+                    p_f4.goto(f"{base_url}{h1_route}", wait_until="domcontentloaded")
+                    hc = p_f4.locator("h1").count()
+                    if hc != 1:
+                        failures.append(f"Fase 4C {h1_route} expected h1.count() == 1, got {hc}")
+
+                p_f4.goto(f"{base_url}/index.html", wait_until="networkidle")
+                p_f4.wait_for_timeout(180)
+                f4c_home = p_f4.evaluate("""() => {
+                    const heroBusBtns = Array.from(document.querySelectorAll('.hero-bus-controls button')).map(b => (b.textContent || '').trim());
+                    const noHeroEstop = !heroBusBtns.some(t => t.toUpperCase().includes('E-STOP'));
+                    const allProjCards = Array.from(document.querySelectorAll('#all-projects .all-proj-card')).filter(el => el.getBoundingClientRect().height > 40).length;
+                    const bodyTxt = document.body.innerText || '';
+                    const noPlcsim = !bodyTxt.includes('S7-PLCSIM Validation');
+                    const noPid = !bodyTxt.includes('PID Thermal');
+                    const noDuplicateJd = document.querySelectorAll('#jd-custom-details').length === 0 && Boolean(document.getElementById('jd-open-custom-btn'));
+                    const purdueStripNodes = document.querySelectorAll('#purdue-signal-strip [data-purdue-strip]').length;
+                    const noOrbCanvas = !document.getElementById('skills-3d-canvas');
+                    return { noHeroEstop, allProjCards, noPlcsim, noPid, noDuplicateJd, purdueStripNodes, noOrbCanvas };
+                }""")
+                if not (f4c_home["noHeroEstop"] and f4c_home["allProjCards"] == 5 and f4c_home["noPlcsim"] and f4c_home["noPid"] and f4c_home["noDuplicateJd"] and f4c_home["purdueStripNodes"] >= 6 and f4c_home["noOrbCanvas"]):
+                    failures.append(f"Fase 4C homepage lock gate failed: {f4c_home}")
+
+                p_f4.click("#skill-tab-table")
+                p_f4.wait_for_timeout(80)
+                hr_tbl_ok = p_f4.evaluate("""() => {
+                    const pnl = document.getElementById('skill-hr-panel');
+                    const rows = pnl ? pnl.querySelectorAll('table tbody tr').length : 0;
+                    return Boolean(pnl && !pnl.hidden && rows >= 8 && pnl.getBoundingClientRect().height > 100);
+                }""")
+                if not hr_tbl_ok:
+                    failures.append("Fase 4C [HR Scan Table] click did not render visible top-level <table>.")
+                p_f4.click("#skill-tab-layers")
+            finally:
+                ctx_f4.close()
+
             # 28. Zero runtime console/page/request errors
             if console_errors or page_errors or failed_requests:
                 failures.append(f"Runtime errors console={console_errors} page={page_errors} req={failed_requests}")
@@ -1307,10 +1492,12 @@ def main() -> int:
             print("  -", f)
         return 1
     print(
-        "PLAYWRIGHT_BREAK_UI_V9_0: 28/28 GATES 100% PASS "
+        "PLAYWRIGHT_BREAK_UI_V21_2: 31/31 GATES 100% PASS "
         "(11 viewports x 2 themes 0px overflow, 1366x768 ATF, >=44px mobile drawer, "
-        "Hero OT-IT bus, Drawflow Purdue, All-Skills matrix, Contact/.ics modal, G/S keys, "
-        "Lab 02 sweep + Labs 08/09, Fuse.js, uPlot/Panzoom, axe-core 0 critical/serious, 0 runtime errors)"
+        "Hero OT-IT bus SIM TRIP, Drawflow Purdue, All-Skills HR Scan Table + Purdue L0-L4 Strip, "
+        "Contact/.ics modal, G/S keys, Lab 02 sweep + Labs 08/09, Fuse.js, uPlot/Panzoom, axe-core 0 critical/serious, "
+        "Tri-Modal ?view=pinout|photo + A4 @media print + 10/10 GLB Decode/Explode/Wireframe/X-Ray/Reset/Trace + "
+        "Mobile 320/375px + Fase 4C Lock Gate (h1==1, 5 standalone visible, 0 false skill claims), 0 runtime errors)"
     )
     return 0
 

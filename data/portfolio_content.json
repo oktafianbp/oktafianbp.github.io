@@ -30,7 +30,7 @@
       },
       "monograph": {
         "label": "8-Page Technical Engineering Monograph (PDF)",
-        "desc": "Extended technical dossier with motor sizing calculations, Retrospective ADRs, field photography, and primary-source verification notes.",
+        "desc": "Extended technical dossier with motor sizing calculations, architecture decision records (ADRs), field photography, and primary-source verification notes.",
         "url": "https://oktafianbp.github.io/assets/docs/Monograph_Oktafian_Bayu_Prakosa_8p.pdf",
         "drive_mirror": "https://drive.google.com/file/d/1Y8KhFYXJBIVNLm4Q72Ua7aIL4zOjgyq0/view?usp=sharing",
         "local_pdf": "assets/docs/Monograph_Oktafian_Bayu_Prakosa_8p.pdf"
@@ -46,7 +46,7 @@
         "url": "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing"
       }
     },
-    "version": "21.0.0",
+    "version": "21.3.0",
     "resume_json_url": "resume.json",
     "llms_full_url": "llms-full.txt"
   },
@@ -62,7 +62,7 @@
       "label": "Explore All 9 Case Studies",
       "href": "#work"
     },
-    "proof_strip": "15 kW Motor SCADA (PT INKA) · 20 kV PDKB Reliability (PT PLN, Window A) · IABEE Washington Accord · ETS TOEFL ITP 590 (Listening C1)"
+    "proof_strip": "9 Commissioned & Bench Projects · 9 Colab Pro Labs (+2 Python WASM) · 10/10 Public CI Green · 10 Blender 3D GLBs"
   },
   "kpi_strip": [
     {
@@ -105,7 +105,7 @@
       "key": "l2",
       "code": "L2 · SCADA",
       "title": "HMI & Cellular Telemetry",
-      "desc": "Core 0 WebSocket HMI (10 ms loop tick), ISA-101/18.2 alarm tiers, Sparkplug B quality tags, SIM7000E 4G LTE.",
+      "desc": "Core 0 WebSocket HMI (10 ms loop tick), ISA-101/18.2 alarm tiers, MQTT ThingsBoard telemetry, SIM7000E 4G LTE.",
       "jump": "#simulators"
     },
     {
@@ -133,7 +133,7 @@
       "badge": "INDUSTRIAL AUTOMATION & EMBEDDED",
       "title": "15 kW 3-Phase Motor Protection & Dual-Core SCADA",
       "org": "PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present",
-      "summary": "Designed and bench-validated a dual-core ESP32 protection and Web SCADA controller for a 15 kW 3-phase compressor panel. Deterministic 500 ms Schneider PM2230 RS-485 polling (9600 8N1 default + auto-probe 8E1), custom 7.0 s DOL inrush debounce (bench/simulation verified), and NVS fault latching run on Core 1 while Core 0 serves a 10 ms WebSocket HMI through 5 kV EL817 opto-isolation.",
+      "summary": "Designed and bench-validated a dual-core ESP32 protection and Web SCADA controller for a 15 kW 3-phase compressor panel (Schneider PM2230 RS-485, 300/5 A CTs, 3-wire PT100 + MAX31865, Fuji SC-N2 40 A AC-3, LCD 16x2 I2C, 5 V Active Buzzer, and Green NO / Red NC 220 V pilot lamps). Deterministic 500 ms Modbus polling, custom 7.0 s continuous fault debounce, and NVS fault latching run on Core 1 while Core 0 serves a 10 ms Web HMI through 5 kV EL817 opto-isolation.",
       "metrics": [
         "10 ms HMI / 500 ms OT",
         "7.0 s Custom Debounce (Sim)",
@@ -160,26 +160,48 @@
       },
       "lab_slug": "02-iec60947-motor-inrush-ct",
       "sim_id": "sim-motor-scada",
+      "pbr_scene": "pbr-motor-inka",
+      "pbr_default_mode": "normal",
+      "pinout": {
+        "src": "assets/diagrams/pinout_01_motor_scada.svg",
+        "w": 960,
+        "h": 560,
+        "status_en": "STATUS: AS-BUILT + PROPOSED REV B",
+        "status_id": "STATUS: AS-BUILT + USULAN REV B",
+        "caption": "ESP32 Dual-Core, MAX485 RS-485, MAX31865 PT100 & EL817 5 kV Opto Pinout (Rev B: 5 V -> 3.3 V Shifter on GPIO 16)",
+        "caption_id": "Skema Pinout ESP32 Dual-Core, MAX485 RS-485, PT100 MAX31865 & Opto EL817 5 kV (Rev B: Level Shifter 5 V -> 3,3 V GPIO 16)",
+        "alt": "Pinout and wiring schematic for 15 kW 3-phase motor protection panel with ESP32, MAX485, MAX31865, EL817, and Fuji SC-N2",
+        "alt_id": "Skema pinout dan pengkabelan panel proteksi motor 3 fasa 15 kW dengan ESP32, MAX485, MAX31865, EL817, dan Fuji SC-N2"
+      },
       "repo_url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada",
-      "context": "Industrial 15 kW air compressors draw elevated Direct-On-Line (DOL) startup currents (modeled at 6x-7x nominal, ~180 A peak). The as-built firmware prototype parameterized nominal current at 25.64 A (15,000 W / (sqrt(3) * 380 V * 0.889), effectively assuming eta = 1.00) with a 29.49 A overcurrent threshold and 16.50 kW P_total limit. Against a realistic IE3 15 kW 380 V nameplate (PF = 0.85, eta = 0.92), nominal electrical input power is already 16.30 kW and full-load current is 29.14 A. As-built constants are documented transparently here, while Rev B tunes margins against the physical nameplate.",
+      "context": "Industrial 15 kW 380 VAC air compressors draw elevated Direct-On-Line (DOL) startup currents (modeled at 6x-7x nominal, ~180 A peak). The as-built firmware prototype (`sistemproteksimotor_pm2230.ino`) parameterized nominal current at 25.64 A (15,000 W / (sqrt(3) * 380 V * 0.889), effectively assuming eta = 1.00) with a 29.49 A overcurrent trip ceiling, 342-399 V L-L voltage window, 16.50 kW P_total limit, and 100.0 °C PT100 ceiling. Against a realistic IE3 15 kW 380 V nameplate (PF = 0.85, eta = 0.92), nominal electrical input power is already 16.30 kW and full-load current is 29.14 A. As-built panel BOM includes ESP32, Schneider PM2230, 3x 300/5 A CTs, MAX31865 PT100, Fuji SC-N2 40 A AC-3, EL817 opto-isolated relays, LCD 16x2 I2C (GPIO 21/22), 5 V Active Buzzer (GPIO 27), and Green NO / Red NC 220 V pilot lamps via SPDT relay (GPIO 32), with explicitly zero E-Stop mushroom switch, zero 24 VDC DIN PSU, and zero copper busbar in the as-built prototype.",
       "constraints": [
-        "Hold deterministic 500 ms current, voltage, and PT100 fault scanning on Core 1 while Core 0 serves 10 ms WebSocket HMI loops without Wi-Fi blocking.",
-        "Accommodate bench/simulated 180 A DOL inrush via a custom 7.0 s fixed-time debounce (explicitly distinguished from IEC 60947-4-1 inverse thermal trip curves).",
-        "Maintain 5 kV galvanic isolation (EL817) between 220 VAC contactor coils (Fuji SC-N2 40 A AC-3, Ith 60 A) and low-voltage telemetry rails; Rev B adds a 5 V to 3.3 V divider on MAX485 RX (GPIO 16)."
+        "Hold deterministic 500 ms Modbus RTU (9600 8N1 default + auto-probe 8E1) and PT100 fault scanning on FreeRTOS Core 1 while Core 0 serves 10 ms WebSocket HMI loops and ThingsBoard MQTT telemetry without TCP stalls.",
+        "Tolerate bench/simulated 180 A DOL startup inrush through a continuous 7.0 s fixed-time fault validation window (`FAULT_VALIDATION_MS = 7000UL`, explicitly distinguished from IEC 60947-4-1 inverse thermal curves) plus immediate `SENSOR_ERROR` latch on RS-485 or PT100 stale faults (`2500 ms`).",
+        "Maintain 5 kV galvanic isolation (EL817) between the 220 VAC Fuji SC-N2 contactor coil (`Pin::MOTOR_RELAY = 26`, `ACTIVE_LOW = false`) / SPDT pilot-lamp relay (`Pin::LAMP_RELAY = 32`) and ESP32 logic rails; Rev B adds a 5 V to 3.3 V resistive divider on MAX485 RO -> GPIO 16."
       ],
-      "decision": "Retrospective ADR: Pinned Schneider PM2230 RS-485 polling (9600 8N1 default with auto-probe 8E1, Float32 ABCD/CDAB decode), MAX31865 PT100 filtering, custom 7.0 s fixed-time debounce, and NVS persistent fault latching strictly to FreeRTOS Core 1, passing frames via mutex-guarded buffers to Core 0 WebSocket HMI tasks.",
+      "decision": "Architecture Decision: Pinned Schneider PM2230 RS-485 polling (Float32 ABCD/CDAB auto-decode), MAX31865 PT100 diagnostics, 5-parameter continuous 7.0 s fault validation (`evaluateParameterFault()` + `updateProtection()`), and persistent NVS flash fault latching strictly to FreeRTOS Core 1, passing snapshots via mutex-guarded shared structures to Core 0 WebSocket HMI and LCD 16x2 I2C display tasks.",
       "tradeoffs": [
         {
-          "choice": "300/5 A Class 0.5 CT (METSECT5MA030) with Documented Low-End Accuracy Caveat",
-          "rationale": "Avoids core saturation during modeled 180 A DOL startup peaks, but steady-state operation at ~25-29 A uses only ~8.5%-10% of the 300 A primary rating (a documented metering accuracy limitation vs a dedicated protection-class CT)."
+          "choice": "ADR-01: 300/5 A Class 0.5 CT (METSECT5MA030) with Transparent Low-Load Accuracy Caveat",
+          "decision": "Selected 300/5 A CTs for the Schneider PM2230 current inputs to preserve measurement headroom across modeled 180 A DOL startup peaks.",
+          "rejected": "50/5 A metering CT (saturates rapidly above 2x-3x primary current during modeled 180 A DOL startup, distorting inrush waveform capture).",
+          "consequence": "Prevents core saturation during 180 A startup peaks, but steady-state operation at 25.64-29.14 A utilizes only 8.5%-9.7% of the 300 A primary rating (below the IEC 61869-2 10% nominal accuracy knee), documented transparently for Rev B dual-CT separation.",
+          "rationale": "Avoids core saturation during modeled 180 A DOL startup peaks, while openly documenting the 8.5%-9.7% low-end metering accuracy trade-off vs a dedicated protection-class CT."
         },
         {
-          "choice": "Dual-Core ESP32 FreeRTOS Pinning over Single-Loop Polling",
+          "choice": "ADR-02: Dual-Core ESP32 FreeRTOS Core Pinning (Core 1 OT / Core 0 HMI)",
+          "decision": "Pinned `SENSOR_POLL_MS = 500UL`, `updateProtection()`, and physical relay actuation to Core 1 while isolating Wi-Fi, `WEB_HANDLER_MS = 10UL` WebSocket HMI, and MQTT reconnects to Core 0.",
+          "rejected": "Single-core Arduino `loop()` interleaving blocking Modbus RTU reads with TCP/WebSocket retries.",
+          "consequence": "Eliminates 200-800 ms Wi-Fi reconnect jitter from delaying Core 1 fault detection, at the cost of strict mutex discipline and a 10 s hardware Task Watchdog (`WATCHDOG_SEC = 10UL`).",
           "rationale": "Isolates deterministic 500 ms protection on Core 1 from 200-800 ms Wi-Fi/TCP reconnect stalls on Core 0."
         },
         {
-          "choice": "Fuji SC-N2 40 A AC-3 (Ith 60 A) + 5 kV EL817 Optocouplers & Rev B Level Shifting",
-          "rationale": "Delivers +35% AC-3 breaking margin above 15 kW at 380-440 VAC while blocking inductive coil spikes; Rev B adds a 5 V to 3.3 V resistive divider on MAX485 RX (GPIO 16) and recalibrates trip ceilings to realistic IE3 P_in (16.30 kW) / I_nom (29.14 A)."
+          "choice": "ADR-03: Fuji SC-N2 40 A AC-3 (+37.3% IE3 / +56.0% As-Built Margin), EL817 5 kV & Rev B Level Shifter",
+          "decision": "Specified Fuji SC-N2 40 A AC-3 (Ith 60 A) switched via 5 kV EL817 optocoupler relays, paired with local LCD 16x2 I2C, 5 V Active Buzzer, and Green NO / Red NC 220 V pilot lamps.",
+          "rejected": "32 A AC-3 contactor with tight thermal margin (~9.8% above IE3 29.14 A) and direct non-isolated relay drivers.",
+          "consequence": "Delivers +37.3% AC-3 breaking margin over IE3 29.14 A (+56.0% over 25.64 A as-built) while blocking inductive coil kickback; Rev B adds a 5 V -> 3.3 V voltage divider on MAX485 RO (GPIO 16) and retunes setpoints against IE3 16.30 kW / 29.14 A.",
+          "rationale": "Delivers +37.3% AC-3 margin vs IE3 29.14 A (+56.0% vs 25.64 A as-built) while isolating 220 VAC coil transients; Rev B adds MAX485 5 V -> 3.3 V RX division and IE3 setpoint recalibration."
         }
       ],
       "verification_rows": [
@@ -187,43 +209,49 @@
           "metric": "As-Built Firmware Baseline vs IE3 Ref",
           "target": "Realistic IE3: PF 0.85, eta 0.92 @ 380 V",
           "verified": "As-built: 25.64 A | IE3 Ref: 29.14 A / 16.30 kW",
-          "method": "Firmware Inspection + Lab 02 Sizing",
-          "tier": "Bench"
+          "method": "Firmware Audit + Lab 02 Sizing",
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Custom Fixed-Time Overcurrent Trip",
-          "target": "Non-IEC custom 7.0 s debounce",
-          "verified": ">= 29.49 A / >= 16.50 kW P_total (NVS latched)",
-          "method": "Core 1 Bench Injection (Rev B retunes margin)",
-          "tier": "Bench"
+          "metric": "5-Parameter Continuous 7.0 s Debounce & Comm Fault",
+          "target": "Sustained 7.0 s fault + 2.5 s stale guard",
+          "verified": ">= 29.49 A / >= 16.50 kW / 342-399 V / >= 100.0 °C (NVS latched)",
+          "method": "`updateProtection()` Core 1 Bench Injection",
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "DOL Startup Inrush (Bench / Simulation)",
-          "target": "6x-7x modeled inrush ride-through",
-          "verified": "180 A peak tolerated < 7.0 s (Bench / Sim)",
-          "method": "Lab 02 Simulation + Bench Injection",
-          "tier": "Simulation"
+          "metric": "DOL Startup Inrush Ride-Through",
+          "target": "6x-7x modeled inrush < 7.0 s",
+          "verified": "180 A peak tolerated without nuisance trip",
+          "method": "Lab 02 Simulation + Pytest Protection Suite",
+          "tier": "Simulation",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "Main Switching Contactor",
-          "target": "+35% AC-3 margin @ 380-440 VAC",
-          "verified": "Fuji SC-N2 40 A AC-3 (Ith 60 A)",
-          "method": "Hardware BOM & Datasheet Check",
-          "tier": "Bench"
+          "metric": "Main Contactor AC-3 Margin & Local HMI",
+          "target": "Fuji SC-N2 40 A AC-3 + EL817 5 kV",
+          "verified": "+37.3% vs IE3 29.14 A (+56.0% vs 25.64 A) + LCD/Buzzer/Lamps",
+          "method": "Hardware BOM & Datasheet Verification",
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
           "metric": "Core 0 HMI vs Core 1 OT Loop Split",
-          "target": "Separate HMI tick & OT poll cycle",
-          "verified": "10 ms Core 0 Web tick / 500 ms Core 1 poll",
-          "method": "FreeRTOS Source (WEB_HANDLER_MS / SENSOR_POLL_MS)",
-          "tier": "Bench"
+          "target": "Zero TCP stall on Core 1 OT scan",
+          "verified": "10 ms Core 0 Web HMI / 500 ms Core 1 Modbus RTU",
+          "method": "FreeRTOS Source (`WEB_HANDLER_MS` / `SENSOR_POLL_MS`)",
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Thermal & Voltage Envelope",
-          "target": "PT100 & -10% / +5% V_LL",
-          "verified": ">= 100.0 °C / 342-399 VAC",
-          "method": "MAX31865 + PM2230 Bench",
-          "tier": "Bench"
+          "metric": "Automated Firmware & Protection Logic CI",
+          "target": "Zero compile/logic regressions",
+          "verified": "Pytest protection state-machine & CI green",
+          "method": "GitHub Actions (`Protection & Modbus CI`)",
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
         }
       ],
       "what_broke": "Early single-core prototypes suffered 200-800 ms TCP blocking stalls during concurrent WebSocket refreshes, and auditing the initial 25.64 A / 16.50 kW prototype constants against IE3 motor physics revealed the implied eta = 1.00 assumption leaves minimal margin above 16.30 kW real input power. Isolating Core 0/1 fixed polling jitter, while Rev B addresses IE3 setpoint margins and 5 V to 3.3 V MAX485 RX level shifting.",
@@ -232,9 +260,9 @@
         "Documented 5-parameter as-built auto-trip envelope (current >= 29.49 A, voltage < 342 V or > 399 V, P_total >= 16.50 kW, PT100 >= 100.0 °C) with custom 7.0 s debounce and NVS flash latch.",
         "Recorded Rev B engineering upgrades: IE3 nameplate recalibration (29.14 A / 16.30 kW), CT low-end accuracy note, and MAX485 5 V to 3.3 V RX protection."
       ],
-      "equation": "IE3 Ref: I_nom = 15,000 / (sqrt(3) * 380 * 0.85 * 0.92) = 29.14 A (P_in = 16.30 kW) | As-Built Firmware: 25.64 A / Trip >= 29.49 A (7.0 s custom)",
-      "code_lang": "C++ (FreeRTOS Dual-Core Task Pinning)",
-      "code_snippet": "void core1_protection_task(void *pv) {\n  const TickType_t period = pdMS_TO_TICKS(500); // SENSOR_POLL_MS = 500UL\n  TickType_t last_wake = xTaskGetTickCount();\n  for (;;) {\n    pm2230_frame_t frame = read_rs485_modbus(SLAVE_ID, REG_V_RS, WORD_ABCD);\n    bool inrush_window = (ms_since_start() < 7000UL); // FAULT_VALIDATION_MS = 7000UL\n    bool overcurrent = (frame.i_avg >= 29.49f) && !inrush_window;\n    if (overcurrent || frame.v_ll < 342.0f || frame.temp_c >= 100.0f) {\n      latch_nvs_fault(frame);\n      digitalWrite(PIN_OPTO_CONTACTOR, LOW); // Open Fuji SC-N2 coil safely\n    }\n    xQueueOverwrite(telemetry_q, &frame);\n    vTaskDelayUntil(&last_wake, period);\n  }\n}",
+      "equation": "IE3 Ref: I_nom = 15,000 / (sqrt(3) * 380 * 0.85 * 0.92) = 29.14 A (P_in = 16.30 kW) | As-Built: 25.64 A / Trip >= 29.49 A, V_LL 342-399 V, P >= 16.50 kW (7.0 s continuous debounce)",
+      "code_lang": "C++ (Verbatim Excerpt · sistemproteksimotor_pm2230.ino)",
+      "code_snippet": "static void updateProtection() {\n  const bool meterHealthy = (!UserConfig::ENABLE_METER_SENSOR || (g_health.meter == Health::OK && meterDataFresh()));\n  const bool pt100Healthy = (!UserConfig::ENABLE_PT100_SENSOR || (g_health.pt100 == Health::OK && rtdDataFresh()));\n  if (UserConfig::ENABLE_METER_SENSOR && g_health.meter == Health::FAULT) {\n    latchSensorError(\"PM2230/RS485 ERROR\", FaultType::METER_SENSOR_ERROR, \"METER_PM2230_ERROR\");\n    return;\n  }\n  if (UserConfig::ENABLE_PT100_SENSOR && g_health.pt100 == Health::FAULT) {\n    latchSensorError(\"PT100/MAX31865 ERROR\", FaultType::PT100_SENSOR_ERROR, \"PT100_SENSOR_ERROR\");\n    return;\n  }\n  // Evaluates OC >= 29.49 A, PT100 >= 100.0 C, P >= 16.50 kW, UV < 342 V, OV > 399 V\n  char reason[96] = \"\", identity[40] = \"\"; FaultType type = FaultType::NONE;\n  if (!evaluateParameterFault(reason, sizeof(reason), type, identity, sizeof(identity))) {\n    g_state = SystemState::NORMAL; g_faultCandidateSince = 0; return;\n  }\n  if (strcmp(g_faultIdentity, identity) != 0) {\n    copyText(g_faultIdentity, sizeof(g_faultIdentity), identity);\n    g_faultCandidateSince = millis(); // Continuous fault timer starts on new identity\n  }\n  if (millis() - g_faultCandidateSince >= TimeCfg::FAULT_VALIDATION_MS) { // 7000UL\n    tripParameterFault(type, reason, identity); // NVS latch + Pin::MOTOR_RELAY (GPIO 26, ACTIVE_LOW=false) OFF\n  } else {\n    g_state = SystemState::WARNING;\n  }\n}",
       "gallery": [
         {
           "src": "assets/media/motor_rs485.webp",
@@ -287,7 +315,47 @@
           "alt_id": "Grafik simulasi Colab membandingkan kurva saturasi CT 300/5 A dan 50/5 A"
         }
       ],
-      "next_slug": "pln-20kv-pdkb"
+      "next_slug": "pln-20kv-pdkb",
+      "svg_tab_label": "Pinout & Wiring SVG",
+      "photo_tab_label": "Field Photos",
+      "static_btn_label": "Photo / Static View",
+      "has_physical_photos": true,
+      "static_evidence_badge": "COMMISSIONED BENCH PHOTO",
+      "static_schematic_badge": "TECHNICAL SCHEMATIC",
+      "sec2_3d_sub": "Illustrative exploded 3D reconstruction of the 15 kW control panel (no E-Stop, 24 V PSU, or busbar in as-built hardware). Drag to orbit, toggle X-Ray Housing, or inspect the firmware-synced Pinout SVG and bench photos.",
+      "fmea_title": "Failure Mode, Risk & Fail-Safe Matrix (15 kW Panel)",
+      "fmea_rows": [
+        {
+          "mode": "PT100 Open / Short Wire or MAX31865 SPI Fault",
+          "impact": "Stale or NaN winding temperature hides motor insulation overheating (> 100.0 °C).",
+          "mitigation": "Health monitor checks `rtdDataFresh()` (`RTD_STALE_MS = 2500UL`) and MAX31865 fault flags -> immediate `latchSensorError()` opens Fuji SC-N2 and triggers 5 V buzzer + Red NC lamp.",
+          "status": "As-Built Verified"
+        },
+        {
+          "mode": "RS-485 Bus Disconnect / Modbus CRC Timeout",
+          "impact": "Loss of live 3-phase current, voltage, and P_total visibility during compressor load.",
+          "mitigation": "`meterDataFresh()` (`METER_STALE_MS = 2500UL`) detects stale frames -> `Health::FAULT` invokes `latchSensorError()`, de-energizing `Pin::MOTOR_RELAY` (GPIO 26).",
+          "status": "As-Built Verified"
+        },
+        {
+          "mode": "Contactor Coil EMI Kickback / Contact Weld",
+          "impact": "MCU brownout/reset during inductive switching or inability to interrupt 15 kW load.",
+          "mitigation": "EL817 5 kV opto-isolation separates 220 VAC coil spikes from ESP32; Fuji SC-N2 40 A AC-3 provides +37.3% IE3 (+56.0% as-built) breaking margin; Rev B adds upstream MCCB + auxiliary contact weld feedback.",
+          "status": "As-Built + Rev B"
+        },
+        {
+          "mode": "Mains Power Cycle After Overcurrent / Overheat Trip",
+          "impact": "Unintended automatic motor restart before operator inspects root fault.",
+          "mitigation": "`persistLatch(true)` commits trip state and fault identity to ESP32 NVS flash; reboot restores `TRIPPED` lockout with motor forced off until manual `requestReset()` when `measurementsSafe() == true`.",
+          "status": "As-Built Verified"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built (Rev A · Commissioned Bench Panel)",
+        "rev_a": "Firmware constants parameterized at 25.64 A nominal / 29.49 A overcurrent / 16.50 kW P_total (implied eta = 1.00); MAX485 RO wired directly to ESP32 GPIO 16; single 300/5 A CT shared for metering and protection; local LCD 16x2 I2C, 5 V buzzer, Green NO / Red NC 220 V pilot lamps; no E-Stop mushroom switch, 24 VDC DIN PSU, or copper busbar.",
+        "rev_b_label": "Hardened Target (Rev B · Production Upgrade Spec)",
+        "rev_b": "Recalibrate protection ceilings against physical IE3 15 kW nameplate (29.14 A nominal / 16.30 kW P_in, raising P_total trip above 18.7 kW); add 5 V -> 3.3 V resistive level shifter on MAX485 RO (GPIO 16); pair dedicated metering CT with protection-class CT; add hardwired NC E-Stop safety relay and contactor auxiliary-contact weld supervision."
+      }
     },
     {
       "id": "pln-20kv-pdkb",
@@ -298,7 +366,7 @@
       "badge": "20 kV UTILITY DISTRIBUTION · IEEE 1366",
       "title": "20 kV Distribution Operations & PDKB Live-Line Reliability",
       "org": "PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024",
-      "summary": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, DS, and protection relays) during PEPARNAS XVII with zero unplanned outages and zero HSE/K3 incidents. Evaluated 2024 regional PDKB live-line reliability data using one standardized Window A (Jan + Mar-Jun, 5 complete baseline months), showing -53.4% aggregate SAIDI and -68.4% aggregate SAIFI reductions.",
+      "summary": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, Air-Break DS, hot-stick live-line bypass, and protection relays) during PEPARNAS XVII with zero unplanned outages and zero HSE/K3 incidents. Evaluated 2024 regional PDKB live-line reliability data using one standardized Window A (Jan + Mar-Jun, 5 complete baseline months), showing -53.45% (rounded -53.4%) aggregate SAIDI and -68.39% (rounded -68.4%) aggregate SAIFI reductions.",
       "metrics": [
         "-53.4% SAIDI (Window A)",
         "-68.4% SAIFI (Window A)",
@@ -326,61 +394,99 @@
       },
       "lab_slug": "01-pln-20kv-pdkb-solar-lcoe",
       "sim_id": "sim-power-pdkb",
-      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
+      "pbr_scene": "pbr-pln-pdkb",
+      "pbr_default_mode": "pdkb",
+      "pinout": {
+        "src": "assets/diagrams/pinout_02_pln_20kv_pdkb.svg",
+        "w": 960,
+        "h": 560,
+        "status_en": "STATUS: AS-BUILT (ANONYMIZED FIELD TOPOLOGY)",
+        "status_id": "STATUS: AS-BUILT (TOPOLOGI LAPANGAN ANONIM)",
+        "caption": "20 kV 3-Phase Distribution Feeder SLD & PDKB Live-Line Bypass Jumper Topology (Window A: -53.4% SAIDI)",
+        "caption_id": "Diagram Satu Garis Penyulang 20 kV & Topologi Bypass Bertegangan PDKB (Jendela A: SAIDI -53,4%)",
+        "alt": "Single-line diagram of 20 kV distribution feeder with PMT, LBS, DS, and PDKB live-line bypass jumper",
+        "alt_id": "Diagram satu garis penyulang distribusi 20 kV dengan PMT, LBS, DS, dan jumper bypass bertegangan PDKB"
+      },
+      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/ieee1366_pdkb_analyzer.py",
       "context": "Medium-voltage 20 kV feeder maintenance normally forces planned customer blackouts unless performed via Live-Line Maintenance (PDKB). During my Kerja Praktik at PT PLN (Persero) utility distribution operations (Oct - Nov 2024), I supported field distribution inspections and evaluated anonymized academic internship summaries of 2024 PDKB reliability indices (anonymized for NDA compliance, without naming feeders, substations, or sensitive customer records).",
       "constraints": [
-        "Strict HSE/K3 electrical safety compliance around energized 20 kV transformers, PMT circuit breakers, LBS, DS, and protection relays during PEPARNAS XVII national event standby.",
-        "Use ONE uniform monthly window (Window A: Jan + Mar-Jun, 5 months with complete SAIDI and SAIFI baselines) rather than mixing inconsistent windows; February lacks a saidi_without baseline and is excluded from both aggregate indices.",
-        "Downgrade unverified cumulative kWh totals and operation counts to qualitative statements in public outputs until reconciled against the signed physical internship ledger (90.000 kWh raw CSV discrepancy recorded transparently in claims.json)."
+        "Strict HSE/K3 electrical safety compliance around energized 20 kV transformers, PMT circuit breakers, LBS, Air-Break DS, hot-stick bypass jumpers, and protection relays during PEPARNAS XVII national event standby.",
+        "Use ONE uniform monthly window (Window A: Jan + Mar-Jun, 5 months with complete SAIDI and SAIFI baselines) rather than mixing inconsistent denominators; February lacks a `saidi_without` baseline and is excluded from both aggregate indices.",
+        "Downgrade unverified cumulative kWh totals and operation counts to qualitative statements in public outputs until reconciled against the signed physical internship ledger (90.0 kWh raw CSV discrepancy recorded transparently in `claims.json`)."
       ],
-      "decision": "Retrospective ADR: Applied Window A (Jan + Mar-Jun, 5 complete baseline months) uniformly across both IEEE 1366 indices: aggregate SAIDI dropped from 98.75 to 45.97 min/customer (-53.4%) and aggregate SAIFI dropped from 7.15 to 2.26 (-68.4%). Removed the mismatched feeder-current energy formula and modeled voltage profiles in pandapower (simulation).",
+      "decision": "Architecture Decision: Standardized IEEE 1366 reporting strictly on Window A (Jan + Mar-Jun, 5 complete baseline months): aggregate SAIDI fell from 98.75 to 45.97 min/customer (-53.45%, rounded -53.4%) and aggregate SAIFI fell from 7.15 to 2.26 (-68.39%, rounded -68.4%). Quarantined unverified cumulative kWh and operation counts while modeling 20 kV radial voltage profiles in pandapower (simulation).",
       "tradeoffs": [
         {
-          "choice": "Energized PDKB Live-Line Execution over Scheduled Feeder Shutdown",
-          "rationale": "Keeps downstream 20 kV distribution transformers energized during insulator/jumper maintenance, cutting aggregate Window A SAIDI by 53.4% and SAIFI by 68.4%."
+          "choice": "ADR-01: Energized PDKB Live-Line Maintenance over Scheduled Feeder Outage",
+          "decision": "Maintained energized 20 kV distribution trunks via insulated hot-stick and live bypass jumper workflows during insulator and hardware maintenance.",
+          "rejected": "De-energizing the upstream 20 kV PMT feeder breaker for routine maintenance, interrupting all downstream distribution transformers.",
+          "consequence": "Cut Window A SAIDI by 53.45% (-53.4%) and SAIFI by 68.39% (-68.4%), while imposing strict PDKB HSE/K3 clearance, PPE testing, and auto-recloser blocking protocols.",
+          "rationale": "Keeps downstream 20 kV distribution transformers energized during insulator/jumper maintenance, cutting aggregate Window A SAIDI by 53.45% (-53.4%) and SAIFI by 68.39% (-68.4%)."
         },
         {
-          "choice": "Uniform Window A (5 Complete Months) over Mixed Monthly Windows",
-          "rationale": "Excludes February (missing saidi_without baseline) from both SAIDI and SAIFI aggregates so both KPIs share an identical, auditable denominator; January recorded 0 kWh in the raw CSV."
+          "choice": "ADR-02: Uniform Window A (5 Complete Months) over Mixed Monthly Denominators",
+          "decision": "Excluded February (missing `saidi_without` baseline) identically from both SAIDI and SAIFI sums so both IEEE 1366 KPIs share one auditable 5-month denominator.",
+          "rejected": "Computing SAIFI over 6 months while computing SAIDI over 5 months, which biases reliability ratios across unmatched customer-month exposure.",
+          "consequence": "Produces mathematically reproducible KPIs verified automatically in CI (`ieee1366_pdkb_analyzer.py`), while transparently noting January recorded 0.0 kWh in the raw CSV.",
+          "rationale": "Excludes February (missing saidi_without baseline) from both SAIDI and SAIFI aggregates so both KPIs share an identical, auditable denominator."
+        },
+        {
+          "choice": "ADR-03: Quarantine Unverified Cumulative kWh & Operation Counts vs Publishing Headline Totals",
+          "decision": "Withheld legacy cumulative kWh and operation-count numbers from public headline claims after detecting a 90.0 kWh summation discrepancy in raw CSV rows (and unverified per-operation definitions).",
+          "rejected": "Publishing legacy cumulative kWh totals and an inconsistent 20 kV current-power formula before reconciling against the signed physical internship ledger.",
+          "consequence": "Preserves 100% audit defensibility under utility peer review and NDA compliance, keeping public claims anchored exclusively to verified Window A indices and 0 HSE/K3 records.",
+          "rationale": "Withholding unverified cumulative kWh totals (90.0 kWh raw CSV delta) and operation counts preserves technical integrity until signed physical ledger reconciliation."
         }
       ],
       "verification_rows": [
         {
           "metric": "Window A Aggregate SAIDI Cut",
           "target": "Jan + Mar-Jun (5 complete months)",
-          "verified": "98.75 -> 45.97 min (-53.45% / -53.4%)",
-          "method": "Raw CSV Recomputation (ci_gate.py)",
-          "tier": "Automated CI"
+          "verified": "98.75 -> 45.97 min (-53.45%, rounded -53.4%)",
+          "method": "Raw CSV Recomputation (`ieee1366_pdkb_analyzer.py`)",
+          "tier": "Field",
+          "badge_code": "FIELD"
         },
         {
           "metric": "Window A Aggregate SAIFI Cut",
-          "target": "Jan + Mar-Jun (uniform window)",
-          "verified": "7.15 -> 2.26 (-68.39% / -68.4%)",
-          "method": "Raw CSV Recomputation (ci_gate.py)",
-          "tier": "Automated CI"
+          "target": "Jan + Mar-Jun (uniform denominator)",
+          "verified": "7.15 -> 2.26 (-68.39%, rounded -68.4%)",
+          "method": "Raw CSV Recomputation (`ieee1366_pdkb_analyzer.py`)",
+          "tier": "Field",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "PEPARNAS XVII Standby Safety",
-          "target": "Zero Outages & Zero HSE/K3",
-          "verified": "0 outages · 0 HSE/K3 incidents",
-          "method": "Field Inspection Attendance",
-          "tier": "Automated CI"
+          "metric": "PEPARNAS XVII Standby Continuity & HSE/K3",
+          "target": "Zero Outages & Zero K3 Incidents",
+          "verified": "0 unplanned outages · 0 HSE/K3 incidents",
+          "method": "Field Standby Attendance (PT PLN UP3 Surakarta)",
+          "tier": "Field",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Cumulative kWh & Op Count",
-          "target": "Primary Physical Ledger Match",
-          "verified": "Qualitative only (pending physical ledger audit)",
-          "method": "claims.json BELUM_TERBUKTI Policy",
-          "tier": "Bench"
+          "metric": "February Exclusion & Window A Parity Gate",
+          "target": "Block mixed-window distortion in CI",
+          "verified": "Automated assertion passes (`5/5` months matched)",
+          "method": "GitHub Actions (`ci_gate.py` & pytest)",
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
+        },
+        {
+          "metric": "Cumulative kWh & Op-Count Quarantine Audit",
+          "target": "Primary Signed Ledger Reconciliation",
+          "verified": "Qualitative only (90.0 kWh raw CSV delta flagged)",
+          "method": "`claims.json` BELUM_TERBUKTI Audit",
+          "tier": "Bench",
+          "badge_code": "BENCH"
         }
       ],
-      "what_broke": "Auditing the monthly CSV rows revealed February lacked a saidi_without baseline and monthly kWh rows differed by 90.000 kWh from an older summary total, while a generic 20 kV feeder formula conflicted in scale with per-operation averages. Establishing Window A uniformly and withholding unverified cumulative totals ensured 100% mathematical integrity.",
+      "what_broke": "Auditing the monthly CSV rows revealed February lacked a `saidi_without` baseline and monthly kWh rows differed by 90.0 kWh from an older summary total, while a generic 20 kV feeder current formula conflicted in scale with per-operation averages. Establishing uniform Window A (53.45% / 53.4% SAIDI and 68.39% / 68.4% SAIFI) and quarantining unverified cumulative totals ensured 100% mathematical integrity.",
       "outcomes": [
-        "Verified -53.4% aggregate SAIDI reduction (98.75 to 45.97 min/customer) and -68.4% aggregate SAIFI reduction (7.15 to 2.26) across Window A (Jan + Mar-Jun, 5 complete months).",
-        "Supported continuous 20 kV energy delivery during live-line maintenance periods with zero HSE/K3 safety incidents and zero unscheduled outages during PEPARNAS XVII standby.",
-        "Published reproducible Python IEEE 1366 Window A verification scripts and pandapower radial-feeder voltage-drop simulations."
+        "Verified -53.45% (rounded -53.4%) aggregate SAIDI reduction (98.75 to 45.97 min/customer) and -68.39% (rounded -68.4%) aggregate SAIFI reduction (7.15 to 2.26) across uniform Window A (Jan + Mar-Jun, 5 complete months).",
+        "Supported continuous 20 kV energy delivery during PEPARNAS XVII standby across PMT, LBS, Air-Break DS, and protection relays with zero HSE/K3 incidents and zero unplanned outages.",
+        "Published reproducible Python IEEE 1366 Window A verification scripts (`ieee1366_pdkb_analyzer.py`) and pandapower radial-feeder voltage-drop simulations."
       ],
-      "equation": "Window A SAIDI Cut = (98.75 - 45.97) / 98.75 = 53.45% | Window A SAIFI Cut = (7.15 - 2.26) / 7.15 = 68.39% (Jan + Mar-Jun)",
+      "equation": "Window A SAIDI Cut = (98.75 - 45.97) / 98.75 = 53.45% (-53.4%) | Window A SAIFI Cut = (7.15 - 2.26) / 7.15 = 68.39% (-68.4%) [Jan + Mar-Jun]",
       "code_lang": "Python (IEEE 1366 Window A Aggregate Analyzer)",
       "code_snippet": "def summarize_window_a(rows: list[dict]) -> dict:\n    # Include only months with complete SAIDI & SAIFI baselines (excludes Feb)\n    win = [r for r in rows if r['saidi_without_pdkb_min'].strip()]\n    saidi_wo = sum(float(r['saidi_without_pdkb_min']) for r in win)\n    saidi_w  = sum(float(r['saidi_with_pdkb_min']) for r in win)\n    saifi_wo = sum(float(r['saifi_without_pdkb_count']) for r in win)\n    saifi_w  = sum(float(r['saifi_with_pdkb_count']) for r in win)\n    return {\n        'saidi_cut_pct': round((saidi_wo - saidi_w) / saidi_wo * 100.0, 2),\n        'saifi_cut_pct': round((saifi_wo - saifi_w) / saifi_wo * 100.0, 2),\n    }\n# Window A (Jan + Mar-Jun): SAIDI -53.45% (-53.4%) | SAIFI -68.39% (-68.4%)",
       "gallery": [],
@@ -397,12 +503,52 @@
           "src": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
           "w": 800,
           "h": 302,
-          "caption": "Colab Verification: Window A SAIDI Audit & Illustrative Off-Grid Solar Simulation",
-          "alt": "Colab simulation plot of IEEE 1366 Window A reliability analysis",
-          "alt_id": "Grafik simulasi Colab analisis keandalan IEEE 1366 Jendela A"
+          "caption": "Colab Verification: Window A 20 kV SAIDI/SAIFI Audit (Paired Lab 01 Notebook)",
+          "alt": "Colab verification plot of IEEE 1366 Window A 20 kV reliability analysis",
+          "alt_id": "Grafik verifikasi Colab analisis keandalan 20 kV IEEE 1366 Jendela A"
         }
       ],
-      "next_slug": "kkn-rth-cingkrang-solar"
+      "next_slug": "kkn-rth-cingkrang-solar",
+      "svg_tab_label": "Single-Line Diagram (SLD)",
+      "photo_tab_label": "Static Poster / Schematic",
+      "static_btn_label": "Static Poster / Schematic",
+      "has_physical_photos": false,
+      "static_evidence_badge": "ILLUSTRATIVE 3D RENDER",
+      "static_schematic_badge": "TECHNICAL SCHEMATIC",
+      "sec2_3d_sub": "Illustrative 3D reconstruction of the anonymized 20 kV PDKB switchgear bay (PMT, LBS, Air-Break DS, and live-line bypass). Drag to orbit, toggle X-Ray Housing, or inspect the Single-Line Diagram (SLD) and static Cycles poster.",
+      "fmea_title": "20 kV PDKB Safety Clearance & Failure Mitigation Matrix (HSE/K3)",
+      "fmea_rows": [
+        {
+          "mode": "Approach Distance Violation / 20 kV Arc Flash Hazard",
+          "impact": "Severe electrocution or thermal arc-flash injury near energized 20 kV bare conductors.",
+          "mitigation": "Enforce PUIL 2020 / PLN PDKB minimum approach clearances, dielectric-tested hot-sticks, insulating blankets, and supervised pre-job K3 safety briefing.",
+          "status": "Field SOP Applied"
+        },
+        {
+          "mode": "Unintended Auto-Reclose During Live-Line Work",
+          "impact": "Transient fault on live feeder triggers automatic reclose into working crew zone.",
+          "mitigation": "Mandatory dispatcher coordination to block upstream PMT auto-recloser (`79` block) and log permit-to-work LOTO tags prior to line contact.",
+          "status": "Field SOP Applied"
+        },
+        {
+          "mode": "Downstream Backfeed / Tie-Feeder Energization",
+          "impact": "Unexpected voltage on isolated bay section from interconnected 20 kV ring or customer genset.",
+          "mitigation": "Verify visible air-break gap on DS (Disconnecting Switch), confirm LBS state, and test zero/live voltage with 20 kV rated voltage detector before touch.",
+          "status": "Field SOP Applied"
+        },
+        {
+          "mode": "Incomplete Monthly Baseline Corrupting Reliability KPIs",
+          "impact": "Distorted SAIDI/SAIFI percentages when months missing `saidi_without` (February) are averaged.",
+          "mitigation": "Automated Python CI gate (`ieee1366_pdkb_analyzer.py`) enforces uniform Window A filtering and fails CI if legacy quarantined totals reappear.",
+          "status": "CI Gate Enforced"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "Field Internship Record (Rev A · Oct - Nov 2024)",
+        "rev_a": "HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, Air-Break DS, protection relays) during PEPARNAS XVII (0 outages, 0 HSE/K3 incidents) and manual review of anonymized 2024 monthly PDKB spreadsheets.",
+        "rev_b_label": "Audited Analytics Pipeline (Rev B · Reproducible CI)",
+        "rev_b": "Deterministic Python IEEE 1366 Window A analyzer (`ieee1366_pdkb_analyzer.py`) + pandapower radial feeder voltage-drop simulation + `claims.json` automated quarantine blocking unverified cumulative kWh/operation counts until physical ledger sign-off."
+      }
     },
     {
       "id": "kkn-rth-cingkrang-solar",
@@ -440,52 +586,90 @@
       },
       "lab_slug": "01-pln-20kv-pdkb-solar-lcoe",
       "sim_id": "sim-power-pdkb",
-      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
+      "pbr_scene": "pbr-kkn-cingkrang",
+      "pbr_default_mode": "night",
+      "pinout": {
+        "src": "assets/diagrams/pinout_03_kkn_rth_cingkrang.svg",
+        "w": 960,
+        "h": 560,
+        "status_en": "STATUS: AS-BUILT (CONCEPTUAL SITE TOPOLOGY)",
+        "status_id": "STATUS: AS-BUILT (TOPOLOGI KONSEPTUAL LOKASI)",
+        "caption": "RTH Cingkrang 6-Point Solar LED Lighting Topology Across Stage, Garden & Parking Zones (JUPAMU 1(3))",
+        "caption_id": "Topologi 6 Titik Penerangan LED Surya RTH Cingkrang pada Zona Panggung, Taman & Parkir (JUPAMU 1(3))",
+        "alt": "Conceptual topology of 6 standalone solar LED lighting points at RTH Cingkrang",
+        "alt_id": "Topologi konseptual 6 titik penerangan LED tenaga surya mandiri di RTH Cingkrang"
+      },
+      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/offgrid_pv_sizer.py",
       "context": "Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul during KKN UII Angkatan 70 (Jan - Feb 2025). The deployment addressed dark evening zones across the stage, garden, and parking areas of RTH Cingkrang using standalone solar LED units. Published in JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297 (first author: Hasbi Nur Prasetyo Wisudawan; co-author: Oktafian Bayu Prakosa).",
       "constraints": [
-        "Map and illuminate three public community zones (stage, garden, and parking) at RTH Cingkrang across six standalone lighting points.",
-        "Verify dusk-to-dawn nightly runtime over roughly one week of field observation, documenting reduced lighting duration on overcast days.",
-        "Apply strict source-integrity discipline: omit unverified unit wattage/battery ratings, comparative cost percentages, and IoT claims (the published paper lists IoT strictly as future development and contains internal specification contradictions)."
+        "Map and illuminate three public community zones (stage, garden, and parking) at RTH Cingkrang across six standalone solar LED lighting points, strictly separated from PT PLN utility distribution infrastructure.",
+        "Verify dusk-to-dawn nightly runtime honestly over roughly one week of field observation (~11 to 12 h/night, explicitly noting shorter duration on overcast days).",
+        "Apply strict primary-source discipline: omit unverified panel wattage, battery ratings, comparative cost percentages, and IoT installation claims (the JUPAMU paper lists IoT strictly as future development and contains internal spec inconsistencies)."
       ],
-      "decision": "Retrospective ADR: Deployed six standalone solar-powered LED lighting fixtures with dusk-to-dawn photo-control across RTH Cingkrang and reported field observations strictly within what the ~1-week test directly observed (roughly 11 to 12 h per night, shorter on overcast days).",
+      "decision": "Architecture Decision: Deployed six standalone solar-powered LED fixtures with analog dusk-to-dawn LDR photo-control (zero Wi-Fi/GSM subscription overhead) across RTH Cingkrang, strictly independent of PLN cabling, and reported field results strictly within the ~1-week test observation (~11 to 12 h/night, shorter when overcast).",
       "tradeoffs": [
         {
-          "choice": "Standalone Solar LED Units over Complex Custom Wired Systems",
-          "rationale": "Simplified field mounting across three scattered public zones during the short KKN deployment window while requiring minimal village maintenance."
+          "choice": "ADR-01: Standalone Solar LED Units per Pole over Trenched Multi-Pole Cabling",
+          "decision": "Installed six self-contained solar LED luminaires across the stage, garden, and parking zones with individual pole mounting.",
+          "rejected": "Centralized battery cabinet with underground AC/DC trenching across scattered public pathways during the short KKN deployment window.",
+          "consequence": "Eliminated trenching civil risk, single-point cable faults, and PLN grid tie-in permitting, while accepting individual pole battery aging over multi-year operation.",
+          "rationale": "Simplified field mounting across three scattered public zones during the short KKN window while eliminating single-point distribution cabling faults."
         },
         {
-          "choice": "Conservative Claim Reporting Following Source Paper Audit",
-          "rationale": "Withholding contradictory panel/battery specifications and cost percentages from public claims preserves technical credibility until primary procurement invoices and formal errata are reconciled."
+          "choice": "ADR-02: Analog Dusk-to-Dawn LDR Photo-Control over Cellular / Wi-Fi IoT Nodes",
+          "decision": "Retained passive analog LDR dusk-to-dawn switching with zero recurring cellular data SIM, cloud subscription, or firmware maintenance burden on village caretakers.",
+          "rejected": "Adding ESP32/GSM IoT telemetry modules to rural community street lights without dedicated village IT funding.",
+          "consequence": "Maximizes post-handover operational simplicity and zero monthly OPEX for RTH Cingkrang; remote diagnostics remain explicitly documented as optional future work only.",
+          "rationale": "Zero recurring SIM/cloud OPEX ensures village caretakers can operate the six points reliably after KKN handover; IoT remains future work only."
+        },
+        {
+          "choice": "ADR-03: Conservative Primary-Source Disclosure vs Propagating Paper Spec Contradictions",
+          "decision": "Published only directly verified field observations (6 points, 3 zones, ~1-week test, ~11 to 12 h/night, shorter when overcast) and proper co-author attribution.",
+          "rejected": "Repeating contradictory unit wattage/battery ratings, manual-kit cost ratios, or implied PLN cabling savings from secondary summaries.",
+          "consequence": "Maintains 100% academic and engineering credibility under technical due diligence while honoring JUPAMU Vol. 1 No. 3 (DOI 10.66031/jupamu.v1i3.297).",
+          "rationale": "Withholding contradictory specifications and cost ratios preserves technical integrity until primary invoices and errata are reconciled."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Deployed Lighting Points",
+          "metric": "Deployed Lighting Points & Coverage",
           "target": "Stage, Garden & Parking Zones",
-          "verified": "6 solar-powered LED points",
-          "method": "Field Deployment & Site Map",
-          "tier": "Field"
+          "verified": "6 standalone solar LED points mapped",
+          "method": "Field Installation & Geospatial Site Map",
+          "tier": "Field",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Observed Nightly Runtime",
-          "target": "Dusk-to-Dawn Operation (~1 week)",
+          "metric": "Observed Nightly Operating Window",
+          "target": "Dusk-to-Dawn (~1 week test)",
           "verified": "Roughly 11 to 12 h/night (shorter when overcast)",
           "method": "Field Observation (JUPAMU 1(3))",
-          "tier": "Field"
+          "tier": "Field",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Peer-Reviewed Record",
-          "target": "Published Community-Service Article",
-          "verified": "JUPAMU Vol. 1 No. 3 (Co-Author)",
-          "method": "DOI 10.66031/jupamu.v1i3.297",
-          "tier": "Field"
+          "metric": "Peer-Reviewed Publication Anchor",
+          "target": "Published Community-Service Record",
+          "verified": "JUPAMU Vol. 1 No. 3 (Co-Author, DOI 10.66031)",
+          "method": "Publisher DOI 10.66031/jupamu.v1i3.297",
+          "tier": "Field",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "IoT Telemetry Scope",
-          "target": "Honest Scope Boundary",
-          "verified": "Proposed future work only (not installed)",
-          "method": "Primary Paper Verification",
-          "tier": "Bench"
+          "metric": "PLN Separation & Claim C1.1 Integrity",
+          "target": "Zero PLN grid / unverified wattage claims",
+          "verified": "100% isolated from PLN; IoT marked future work only",
+          "method": "Primary Paper Audit & `claims.json` C1.1",
+          "tier": "Bench",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "Nighttime Autonomy Sensitivity Model",
+          "target": "18:00-05:00 WIB overcast derating",
+          "verified": "Parameterized DoD & overcast reserve curves (Sim)",
+          "method": "Python `offgrid_pv_sizer.py` & Lab 01",
+          "tier": "Simulation",
+          "badge_code": "SIMULATION"
         }
       ],
       "what_broke": "Source-integrity auditing of the published JUPAMU article uncovered internal specification inconsistencies (panel dimension vs stated wattage and battery capacity discrepancies) and confirmed the cost comparison benchmarked a manual solar kit rather than utility distribution cabling. All inflated derivative claims were downgraded to the verified ~1-week field observation.",
@@ -494,9 +678,9 @@
         "Observed roughly 11 to 12 h per night of operation during approximately one week of field testing, with shorter runtime on overcast days.",
         "Published in JUPAMU Vol. 1 No. 3 (DOI: 10.66031/jupamu.v1i3.297) with transparent citation of the first author and honest technical boundaries."
       ],
-      "equation": "Exploratory Night Demand (Simulation) = P_LED (W) * t_night (h) / eta_sys | Field Observation: 11 to 12 h/night (~1 week test)",
-      "code_lang": "Python (Exploratory Off-Grid Solar LED Energy Estimator)",
-      "code_snippet": "def estimate_night_energy_wh(led_power_w: float, nightly_h: float, sys_eff: float = 0.85) -> float:\n    \"\"\"Exploratory simulation of nightly battery demand for dusk-to-dawn LED lighting.\"\"\"\n    return round((led_power_w * nightly_h) / sys_eff, 2)\n\n# RTH Cingkrang, Gunung Kidul (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297):\n# 6 solar-powered LED points | ~1 week field test | roughly 11-12 h/night (shorter when overcast)",
+      "equation": "Exploratory Autonomy (Simulation): E_batt_req (Wh) = (P_LED * t_night * D_autonomy) / (eta_sys * DoD * k_overcast) | Field Test: 11-12 h/night (~1 week)",
+      "code_lang": "Python (Exploratory Simulation · offgrid_pv_sizer.py Model)",
+      "code_snippet": "def simulate_night_autonomy_wh(\n    led_power_w: float,\n    nightly_h: float = 11.5,\n    autonomy_days: float = 2.0,\n    overcast_derating: float = 0.70,\n    dod_limit: float = 0.80,\n    sys_eff: float = 0.85,\n) -> dict[str, float]:\n    \"\"\"Exploratory simulation only (not KKN procurement spec or cost).\"\"\"\n    nightly_wh = (led_power_w * nightly_h) / sys_eff\n    batt_nominal_wh = (nightly_wh * autonomy_days) / dod_limit\n    overcast_runtime_h = round(nightly_h * overcast_derating, 2)\n    return {\n        \"nightly_demand_wh\": round(nightly_wh, 2),\n        \"nominal_battery_wh\": round(batt_nominal_wh, 2),\n        \"overcast_est_h\": overcast_runtime_h,\n    }\n# Field record (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297): 6 LED points, ~1 week test, ~11-12 h/night",
       "gallery": [
         {
           "src": "assets/media/solar_pole.webp",
@@ -520,12 +704,52 @@
           "src": "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
           "w": 800,
           "h": 302,
-          "caption": "Colab Simulation: Illustrative Nighttime Off-Grid Solar Dispatch & LCOE Model",
-          "alt": "Colab simulation plot of illustrative off-grid solar PV dispatch",
-          "alt_id": "Grafik simulasi Colab model ilustratif daya surya off-grid"
+          "caption": "Colab Simulation: Illustrative Nighttime Dispatch Model (Sensitivity Only, Not KKN Procurement Cost)",
+          "alt": "Colab simulation plot of illustrative nighttime off-grid solar LED sensitivity",
+          "alt_id": "Grafik simulasi Colab model sensitivitas dispatch surya malam (ilustratif, bukan biaya pengadaan KKN)"
         }
       ],
-      "next_slug": "enterprise-cost-governance"
+      "next_slug": "enterprise-cost-governance",
+      "svg_tab_label": "Site Wiring & Layout SVG",
+      "photo_tab_label": "Field Photos",
+      "static_btn_label": "Photo / Static View",
+      "has_physical_photos": true,
+      "static_evidence_badge": "FIELD DEPLOYMENT PHOTO",
+      "static_schematic_badge": "TECHNICAL SCHEMATIC",
+      "sec2_3d_sub": "Illustrative 3D reconstruction of one standalone solar LED pole at RTH Cingkrang (strictly independent from PT PLN utility grid). Drag to orbit, toggle lighting presets, or inspect the Site Wiring & Layout SVG and field installation photos.",
+      "fmea_title": "Field Reliability, Safety & Governance Matrix (RTH Cingkrang)",
+      "fmea_rows": [
+        {
+          "mode": "Multi-Day Overcast Irradiance Drop",
+          "impact": "Incomplete daytime battery recharge shortens nighttime LED lighting duration below 11 h.",
+          "mitigation": "Low-voltage battery cutoff preserves cell health; reduced runtime on overcast days is documented honestly in JUPAMU 1(3) and modeled via sensitivity derating.",
+          "status": "Field Observed"
+        },
+        {
+          "mode": "Tropical Rain Ingress & Pole Wind Load",
+          "impact": "Moisture corrosion inside luminaire housing or pole lean in open garden/parking soil.",
+          "mitigation": "Sealed outdoor luminaire enclosures mounted on anchored poles distributed across three mapped zones (stage, garden, parking).",
+          "status": "Field Deployed"
+        },
+        {
+          "mode": "Post-Handover Maintenance Abandonment",
+          "impact": "Community installations fail quickly if cloud subscriptions, passwords, or complex controllers expire.",
+          "mitigation": "Autonomous analog LDR dusk-to-dawn control requires zero subscriptions, zero user credentials, and simple physical cleaning.",
+          "status": "Design Control"
+        },
+        {
+          "mode": "Spec / Utility Misattribution (PLN vs KKN)",
+          "impact": "Conflating community KKN solar lights with PT PLN 20 kV utility work or unverified wattage specs.",
+          "mitigation": "Strict repo/portfolio separation from PT PLN, transparent co-author citation, and `claims.json` C1.1 automated CI blocklist.",
+          "status": "CI Gate Enforced"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "Field Deployment (Rev A · KKN UII Jan - Feb 2025)",
+        "rev_a": "Six standalone analog-LDR solar LED lighting points installed across stage, garden, and parking zones at RTH Cingkrang, Gunung Kidul; ~1-week field observation (~11 to 12 h/night, shorter when overcast); strictly independent of PT PLN grid.",
+        "rev_b_label": "Recommended Measurement Upgrade (Rev B · Engineering Proposal)",
+        "rev_b": "Perform calibrated DC clamp-meter irradiance/current logging over a full 30-day wet/dry cycle to establish verified Wh capacity and DoD margins before evaluating any optional low-power LoRa/NB-IoT health beacon."
+      }
     },
     {
       "id": "enterprise-cost-governance",
@@ -563,8 +787,21 @@
       },
       "lab_slug": "04-cost-governance-var-sha256",
       "sim_id": "sim-cost-governance",
+      "pbr_scene": "pbr-enterprise-sha256",
+      "pbr_default_mode": "approve",
+      "pinout": {
+        "src": "assets/diagrams/pinout_04_enterprise_cost_governance.svg",
+        "w": 960,
+        "h": 560,
+        "status_en": "STATUS: AS-BUILT + PROPOSED REV B",
+        "status_id": "STATUS: AS-BUILT + USULAN REV B",
+        "caption": "Multi-Division RBAC Governance, HTTP 409/422 Locks & Append-Only SHA-256 Chain (Rev B: KMS HMAC/WORM)",
+        "caption_id": "Tata Kelola RBAC Multi-Divisi, Kunci HTTP 409/422 & Rantai SHA-256 Append-Only (Rev B: KMS HMAC/WORM)",
+        "alt": "Architecture and data-flow schematic for multi-division cost governance and SHA-256 audit chain",
+        "alt_id": "Skema arsitektur dan aliran data tata kelola biaya multi-divisi dan rantai audit SHA-256"
+      },
       "repo_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
-      "context": "Multi-division manufacturing cost estimation at PT INKA (Persero) relies on sequential sign-offs across Engineering, Marketing, Logistics, Human Capital, Finance, and Executive committees. Shared spreadsheets introduced floating-point rounding drift, concurrent overwrites, and weak post-approval audit trails.",
+      "context": "Multi-division manufacturing cost estimation at PT INKA (Persero) relies on sequential sign-offs across six departments (Engineering, Marketing, Logistics, Human Capital, Finance, and Executive committees) spanning BOM rollups, Incoterms 2020 (EXW to DDP) escalations, and multi-currency FX sensitivity. Legacy shared spreadsheets introduced IEEE-754 floating-point rounding drift, silent concurrent overwrites across divisions, and weak post-approval audit trails. This Laravel 11 / PHP 8.3 / MySQL 8.0 reference platform replaces ad-hoc files with fixed-precision integer minor-units, Segregation-of-Duties (SoD) RBAC state locks (`DRAFT -> UNDER_REVIEW -> APPROVED`), strong SHA-256 HTTP 304 ETag caching, and an append-only SHA-256 audit chain (all public artifacts use anonymized sample parameters for strict NDA compliance).",
       "constraints": [
         "Strictly zero proprietary company pricing, internal production code, credentials, or internal schemas exposed in public portfolio artifacts (anonymized sample parameters for NDA compliance).",
         "Prevent race conditions when multiple divisions revise the same BOM quotation simultaneously.",
@@ -573,57 +810,78 @@
       "decision": "Retrospective ADR: Implemented integer minor-unit arithmetic to eliminate rounding drift, InnoDB row locking (lockForUpdate()) returning HTTP 409/422 on concurrent or frozen states, multi-tier Role-Based Access Control (RBAC) enforcing Segregation of Duties, and an append-only SHA-256 audit hash chain (with Rev B roadmap for HMAC/WORM/external anchoring).",
       "tradeoffs": [
         {
-          "choice": "Integer Minor-Unit Arithmetic over IEEE-754 Floating Point",
+          "choice": "ADR-01: Fixed-Precision Integer Minor-Units over IEEE-754 Floating Point",
+          "decision": "Stored and summed all currency BOM lines and Incoterms 2020 (EXW -> DDP) escalations as integer minor-units inside MySQL 8.0 and PHP 8.3.",
+          "rejected": "Binary floating-point (`DOUBLE` / PHP `float`) arithmetic inherited from shared spreadsheets.",
+          "consequence": "Eliminates binary rounding drift across multi-currency rollups and deterministic SHA-256 canonicalization, requiring explicit scale-factor conversion at UI/CSV boundaries.",
           "rationale": "Eliminates cumulative rounding drift across multi-currency EXW-to-DDP Incoterms 2020 escalations and large multi-unit BOM rollups."
         },
         {
-          "choice": "Append-Only SHA-256 Hash Chain + Honest Threat Model Disclosure",
-          "rationale": "Flags accidental or partial row tampering in O(1) verification memory; however, because an unkeyed SHA-256 chain can theoretically be recomputed by a privileged DB admin with full write access, Rev B documents HMAC key separation, WORM storage, or external hash anchoring."
+          "choice": "ADR-02: Append-Only SHA-256 Chain + Honest Privileged-DBA Threat Boundary",
+          "decision": "Chained every state transition using `lockForUpdate()` on the ledger tail, canonical sorted JSON payload, actor role, and UTC ISO-8601 timestamp (`O(1)` verification memory).",
+          "rejected": "Mutable `updated_at` timestamps without cryptographic linking, or claiming unkeyed SHA-256 is immune to a root DBA.",
+          "consequence": "Flags any single-byte application/partial row mutation immediately; because a privileged DBA with full table write access could theoretically recompute an unkeyed chain, Rev B specifies external KMS HMAC-SHA256 or WORM anchoring.",
+          "rationale": "Flags partial or application-level tampering in O(1) memory while honestly disclosing the privileged-DBA boundary and Rev B HMAC/WORM roadmap."
         },
         {
-          "choice": "Strong SHA-256 HTTP 304 ETag Caching over Full JSON Serialization",
-          "rationale": "Cuts read-heavy dashboard API bandwidth by 85% without sacrificing real-time quotation state consistency."
+          "choice": "ADR-03: Strong SHA-256 HTTP 304 ETag (`If-None-Match`) + HTTP 409/422 Concurrency Locks",
+          "decision": "Computed deterministic strong ETags for read dashboards (-85% payload) and enforced InnoDB row locking + optimistic/pessimistic write guards (`409 Conflict`, `422 Unprocessable Entity` on frozen states).",
+          "rejected": "Full uncached JSON polling and last-write-wins overwrites across six concurrent divisions.",
+          "consequence": "Prevents silent cross-division overwrites and post-approval mutations while cutting read bandwidth by 85%, requiring clients to honor `If-None-Match` and retry gracefully on HTTP 409.",
+          "rationale": "Cuts read-heavy dashboard API bandwidth by 85% while enforcing deterministic concurrency (409) and executive approval freeze (422)."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Automated Test Suite",
-          "target": "End-to-End & Security Gate",
+          "metric": "Automated PHPUnit Test Suite",
+          "target": "End-to-End, SoD RBAC & AppSec Gate",
           "verified": "394 tests (> 6,255 assertions, 100% pass)",
           "method": "PHPUnit CI Pipeline",
-          "tier": "Automated CI"
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "API Payload Reduction",
-          "target": "Conditional Read Caching",
+          "metric": "Conditional Read API Payload Cut",
+          "target": "Strong SHA-256 `If-None-Match`",
           "verified": "-85% payload via HTTP 304 ETag",
           "method": "HTTP ETag Benchmark",
-          "tier": "Bench"
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Concurrency & Freeze Lock",
+          "metric": "Concurrency & Executive Freeze Lock",
           "target": "64 Concurrent Writers (Simulation)",
-          "verified": "1 HTTP 200 / 63 HTTP 409 + HTTP 422 lock",
-          "method": "InnoDB lockForUpdate() + Lab 04",
-          "tier": "Simulation"
+          "verified": "1 HTTP 200 / 63 HTTP 409 + HTTP 422 freeze",
+          "method": "InnoDB `lockForUpdate()` + Lab 04",
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "Audit Trail Integrity",
-          "target": "O(1) Tamper Detection + Rev B Scope",
+          "metric": "SHA-256 Audit Chain Tamper Detection",
+          "target": "O(1) Memory + Honest DBA Caveat",
           "verified": "100% 1-byte tamper flagged (unkeyed; HMAC/WORM Rev B)",
           "method": "SHA-256 Chain + Web Crypto Lab 04",
-          "tier": "Bench"
+          "tier": "Bench",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "FX Risk VaR Sensitivity Model (Anonymized)",
+          "target": "100,000-Trial Monte Carlo FX Shock",
+          "verified": "95% / 99% VaR Incoterms waterfall verified (Sim)",
+          "method": "Lab 04 SciPy Monte Carlo (Sample Params)",
+          "tier": "Simulation",
+          "badge_code": "SIMULATION"
         }
       ],
-      "what_broke": "Early prototypes permitted approvers within one division to bypass sequential review states during concurrent clicks. Enforcing explicit state-machine transition guards plus HTTP 422 freeze enforcement on UNDER_REVIEW and APPROVED records eliminated every tested conflict vector.",
+      "what_broke": "Early prototypes exposed two subtle concurrency defects: (1) approvers within one division could click in parallel and bypass sequential review guards, and (2) querying `AuditLedger::latest('seq')` without `lockForUpdate()` risked a forked SHA-256 hash chain under concurrent quote approvals. Adding explicit InnoDB pessimistic locks on both the target `CostEstimate` row and the tail `AuditLedger` row, paired with HTTP 409/422 state freeze guards and canonical sorted JSON + UTC ISO-8601 hashing, eliminated every tested concurrency and integrity defect across 394 PHPUnit tests.",
       "outcomes": [
         "Verified 394 passing PHPUnit E2E tests and > 6,255 assertions in automated CI pipelines.",
         "Achieved 85% response payload reduction on read-heavy dashboards via HTTP 304 ETag negotiation.",
         "Append-only SHA-256 hash chain flags single-byte tampering immediately across downstream events, with explicit threat-model documentation for Rev B HMAC/WORM hardening."
       ],
       "equation": "H_n = SHA-256( H_{n-1} || canonical_json(BOM_minor_units) || actor_role || utc_iso8601 )",
-      "code_lang": "PHP 8.3 / Laravel (Pessimistic Lock & SHA-256 Seal)",
-      "code_snippet": "DB::transaction(function () use ($quoteId, $actor) {\n    $quote = CostEstimate::whereKey($quoteId)->lockForUpdate()->firstOrFail();\n    abort_if($quote->status === 'APPROVED', 422, 'Immutable approved record.');\n    abort_if($actor->division !== $quote->active_division, 409, 'Division lock active.');\n    $prevHash = AuditLedger::latest('seq')->value('record_hash') ?? str_repeat('0', 64);\n    $seal = hash('sha256', $prevHash . '|' . $quote->total_minor_units . '|' . $actor->role);\n    AuditLedger::create(['quote_id' => $quote->id, 'prev_hash' => $prevHash, 'record_hash' => $seal]);\n});",
+      "code_lang": "PHP 8.3 / Laravel (Tail-Locked Canonical SHA-256 Seal)",
+      "code_snippet": "DB::transaction(function () use ($quoteId, $actor) {\n    $quote = CostEstimate::whereKey($quoteId)->lockForUpdate()->firstOrFail();\n    abort_if($quote->status === 'APPROVED', 422, 'Immutable approved record.');\n    abort_if($actor->division !== $quote->active_division, 409, 'Division lock active.');\n    // Pessimistic tail lock prevents forked SHA-256 chain under parallel approvals\n    $tail = AuditLedger::orderByDesc('seq')->lockForUpdate()->first();\n    $prevHash = $tail?->record_hash ?? str_repeat('0', 64);\n    $utcIso = now('UTC')->toIso8601String();\n    $payload = ['bom_minor_units' => (int) $quote->total_minor_units, 'quote_id' => $quote->id];\n    ksort($payload);\n    $canonical = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);\n    $seal = hash('sha256', $prevHash . '|' . $canonical . '|' . $actor->role . '|' . $utcIso);\n    AuditLedger::create([\n        'quote_id' => $quote->id, 'prev_hash' => $prevHash,\n        'recorded_at_utc' => $utcIso, 'record_hash' => $seal,\n    ]);\n});",
       "gallery": [
         {
           "src": "assets/media/p2_portal_concept.webp",
@@ -660,7 +918,47 @@
           "alt_id": "Grafik simulasi Colab Monte Carlo FX VaR 100 ribu uji dan tangga Incoterms"
         }
       ],
-      "next_slug": "s7-1200-plc-suite"
+      "next_slug": "s7-1200-plc-suite",
+      "svg_tab_label": "System Architecture SVG",
+      "photo_tab_label": "Reference UI",
+      "static_btn_label": "Reference UI View",
+      "has_physical_photos": false,
+      "static_evidence_badge": "ANONYMIZED REFERENCE UI",
+      "static_schematic_badge": "TECHNICAL SCHEMATIC",
+      "sec2_3d_sub": "Illustrative 3D pipeline model of the multi-division RBAC approval and SHA-256 ledger architecture (100% anonymized sample parameters for NDA compliance). Drag to orbit, toggle X-Ray Housing, or inspect the System Architecture SVG and Reference UI.",
+      "fmea_title": "Threat Model & Concurrency Governance Matrix (OWASP / SoD)",
+      "fmea_rows": [
+        {
+          "mode": "Parallel Multi-Division Quote Overwrite / Ledger Fork",
+          "impact": "Silent lost update or branched SHA-256 sequence when two approvals execute simultaneously.",
+          "mitigation": "InnoDB `lockForUpdate()` on both target `CostEstimate` and tail `AuditLedger` row + `If-None-Match` / HTTP 409 Conflict rejection (64-writer sim: 1x 200, 63x 409).",
+          "status": "As-Built Verified"
+        },
+        {
+          "mode": "Post-Approval Silent Mutation by Authorized Role",
+          "impact": "BOM prices altered after executive sign-off without leaving an audit event.",
+          "mitigation": "State-machine guard returns HTTP 422 freeze on `UNDER_REVIEW`/`APPROVED` records + SHA-256 hash chain detects 1-byte mutation in O(1) memory.",
+          "status": "As-Built Verified"
+        },
+        {
+          "mode": "Privileged DBA Full-Table History Rewrite",
+          "impact": "Root database operator rewrites past rows and recomputes unkeyed SHA-256 hashes end-to-end.",
+          "mitigation": "Explicitly documented unkeyed-SHA-256 trust boundary; Rev B upgrades to external KMS-keyed HMAC-SHA256, WORM remote log sink, or periodic external hash anchoring.",
+          "status": "Disclosed + Rev B"
+        },
+        {
+          "mode": "NDA / Proprietary Pricing Schema Leakage",
+          "impact": "Exposure of confidential company tariffs, internal schemas, or real tender margins in public repos.",
+          "mitigation": "100% anonymized sample parameters and reference architecture in public artifacts + Gitleaks & CI NDA gate verification.",
+          "status": "CI Gate Enforced"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built (Rev A · 394-Test Verified Architecture)",
+        "rev_a": "Laravel 11 / PHP 8.3 / MySQL 8.0 InnoDB row locking, integer minor-unit arithmetic, SoD RBAC across 6 divisions, HTTP 409/422 state guards, HTTP 304 ETag (-85% payload), unkeyed append-only SHA-256 chain (O(1) verification), and 394 PHPUnit tests (> 6,255 assertions).",
+        "rev_b_label": "Hardened Target (Rev B · External Trust Anchor)",
+        "rev_b": "Upgrade ledger seal to KMS-managed HMAC-SHA256 (key outside DB admin access), stream sealed digests to an append-only WORM bucket or external timestamping authority, and enforce automated nightly chain-audit alerts."
+      }
     },
     {
       "id": "s7-1200-plc-suite",
@@ -671,7 +969,7 @@
       "badge": "INDUSTRIAL PLC AUTOMATION · IEC 61131-3",
       "title": "Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite",
       "org": "Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025",
-      "summary": "Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214 DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion, < 63 °C heater hysteresis, < 50 L refill alarm, and a 10,000-scan Python invariant fuzzer (simulation, not PLCSIM).",
+      "summary": "Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion (%Q0.0 / %Q0.1), < 63.0 °C heater (%Q0.4), < 50.0 L refill valve (%Q0.6) & alarm (%Q0.5), and a 10,000-scan Python invariant fuzzer (Simulation, Not PLCSIM).",
       "metrics": [
         "10 IEC 61131-3 Modules",
         "0 Overlaps (10k Python Sim)",
@@ -699,52 +997,90 @@
       },
       "lab_slug": "06-plc-s7-1200-scan-interlock",
       "sim_id": "sim-plc-s7",
+      "pbr_scene": "pbr-plc-s71200",
+      "pbr_default_mode": "run",
+      "pinout": {
+        "src": "assets/diagrams/pinout_05_s7_1200_plc.svg",
+        "w": 960,
+        "h": 560,
+        "status_en": "STATUS: DERIVED FROM FIRMWARE",
+        "status_id": "STATUS: DITURUNKAN DARI FIRMWARE",
+        "caption": "Siemens S7-1200 CPU 1214C DC/DC/DC Wiring & I/O Interlock Pinout (FB_MilkFillingLine.scl)",
+        "caption_id": "Skema Pengkabelan & Pinout I/O Siemens S7-1200 CPU 1214C DC/DC/DC (FB_MilkFillingLine.scl)",
+        "alt": "Siemens S7-1200 CPU 1214C digital and analog I/O wiring schematic for milk filling line",
+        "alt_id": "Skema pengkabelan I/O digital dan analog Siemens S7-1200 CPU 1214C untuk lini pengisian susu"
+      },
       "repo_url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite",
       "context": "Automated bottling lines require strict conveyor-vs-valve mutual exclusion gated by hardwired Normally Closed (NC) Emergency Stops so a snapped control wire or overlapping timer can never energize the conveyor belt (%Q0.0) while the filling solenoid (%Q0.1) is dispensing. This project is separated cleanly from embedded IIoT builds to focus purely on deterministic IEC 61131-3 PLC control.",
       "constraints": [
-        "Guarantee conveyor %Q0.0 and filling solenoid %Q0.1 never energize simultaneously, with hardwired NC E-Stop %I0.1 dropping all outputs on Rung 0.",
-        "Maintain pasteurization tank temperature (>= 63.0 °C via heater %Q0.4) and minimum tank volume (>= 50 L via refill pump %Q0.6 and alarm %Q0.5).",
-        "Declare verification boundaries honestly: TIA Portal S7-PLCSIM validated visual ladder runs (recorded on YouTube), while the 10,000-scan invariant fuzzer runs as a Python state-machine simulation (Siemens SCL cannot be compiled headless in GitHub Actions without TIA Portal)."
+        "Guarantee conveyor `%Q0.0` and filling solenoid `%Q0.1` never energize simultaneously, with hardwired NC E-Stop `%I0.1` dropping all actuator outputs on Rung 0 in a single scan cycle.",
+        "Maintain pasteurization tank temperature (`>= 63.0 °C` via `%Q0.4 Tank_Heater`, scaled from `%IW64` `0-27648`) and minimum tank volume (`>= 50.0 L` via `%Q0.6 Refill_Valve` and `%Q0.5 Alarm_Beacon`, scaled from `%IW66`).",
+        "Declare verification boundaries explicitly: TIA Portal LAD/FBD/SCL offline validation verified visual execution (recorded on YouTube), while the 10,000-scan invariant fuzzer is a Python state-machine simulation (Not PLCSIM; Siemens SCL cannot be compiled headless in GitHub Actions without TIA Portal)."
       ],
-      "decision": "Retrospective ADR: Implemented a latched `Filling_Active` state bit triggered by bottle photoelectric detection (%I0.2) to stop conveyor %Q0.0 cleanly before energizing %Q0.1 and starting the 5 s TON timer, preventing the classic cyclic deadlock caused by gating the timer directly on `NOT Q0.0`.",
+      "decision": "Architecture Decision: Implemented a rising-edge latched `#statDwellActive` state bit triggered by photoelectric bottle sensor `%I0.2` to halt conveyor `%Q0.0` cleanly before energizing `%Q0.1` and starting `tonFillDwell` (`PT := T#5S`), eliminating scan-cycle deadlock while pairing verbatim `FB_MilkFillingLine.scl` with a 10,000-scan Python invariant fuzzer (Simulation, Not PLCSIM).",
       "tradeoffs": [
         {
-          "choice": "Hardwired Normally Closed (%I0.1 NC) E-Stop over Normally Open Contact",
-          "rationale": "Any broken conductor or loose terminal immediately drops Rung 0 and halts %Q0.0 conveyor, %Q0.1 valve, %Q0.4 heater, and %Q0.6 refill pump fail-safe."
+          "choice": "ADR-01: Hardwired Normally Closed (`%I0.1 NC`) E-Stop over Normally Open Contact",
+          "decision": "Wired the emergency stop input as Normally Closed (`TRUE` when healthy) evaluated first with an immediate `RETURN` guard on Rung 0.",
+          "rejected": "Normally Open E-Stop contact where a cut wire, loose screw terminal, or lost 24 VDC field supply silently disables emergency stopping.",
+          "consequence": "Any wire break or terminal fault drops `%I0.1` to `FALSE` and halts `%Q0.0`, `%Q0.1`, `%Q0.4`, and `%Q0.6 Refill_Valve` within 1 scan cycle while latching `%Q0.5` alarm.",
+          "rationale": "Any broken conductor or loose terminal immediately drops Rung 0 and halts %Q0.0 conveyor, %Q0.1 valve, %Q0.4 heater, and %Q0.6 Refill_Valve fail-safe."
         },
         {
-          "choice": "Latched Filling_Active Bit over Direct `NOT Q0.0` Timer Gating",
+          "choice": "ADR-02: Rising-Edge Latched `#statDwellActive` over Direct `NOT %Q0.0` Timer Gating",
+          "decision": "Captured rising edge of `%I0.2` (`#iBottleSensor AND NOT #statPrevBottle`) into `#statDwellActive`, then drove `#qConveyor := #statRunLatch AND NOT #statDwellActive` and `#qFillValve := #statRunLatch AND #statDwellActive AND NOT #qConveyor`.",
+          "rejected": "Gating the 5 s fill timer directly on `#iBottleSensor AND NOT #qConveyor`, which deadlocks while the conveyor is actively indexing.",
+          "consequence": "Guarantees deterministic 5 s dwell transitions and zero simultaneous `%Q0.0`/`%Q0.1` energization across 10,000 randomized fuzzer scans, while requiring explicit bottle re-triggering for the next fill.",
           "rationale": "Eliminates scan-cycle deadlock where a running conveyor prevented the fill timer from starting, ensuring deterministic 5 s dwell transitions."
+        },
+        {
+          "choice": "ADR-03: Deterministic Scan-Cycle Budget & Python 10k-Scan Invariant Fuzzer (CI-Runnable)",
+          "decision": "Built a zero-dependency Python state-machine fuzzer (`Lab 06` + Pyodide WASM) mirroring `FB_MilkFillingLine.scl` scan semantics to run 10,000 randomized fault/input injections on every GitHub Actions commit.",
+          "rejected": "Relying solely on manual desktop TIA Portal visual checks with zero automated CI regression coverage.",
+          "consequence": "Delivers fast, repeatable invariant verification in CI (0 overlaps across 10,000 scans) while clearly labeling it as a Python Simulation (Not PLCSIM) rather than headless Siemens SCL compilation.",
+          "rationale": "Provides deterministic CI invariant testing across 10,000 scans without proprietary Windows TIA Portal runners, explicitly labeled Simulation (Not PLCSIM)."
         }
       ],
       "verification_rows": [
         {
-          "metric": "PLC Safety Fuzzer (Simulation)",
-          "target": "0 Conveyor/Valve Overlaps",
-          "verified": "10,000 scans · 0 violations (Python Sim)",
-          "method": "Lab 06 Python WASM Fuzzer (Not PLCSIM)",
-          "tier": "Simulation"
+          "metric": "10,000-Scan Safety Invariant Fuzzer",
+          "target": "0 Conveyor/Valve Overlaps (`%Q0.0` & `%Q0.1`)",
+          "verified": "10,000 scans · 0 violations (Python Sim, Not PLCSIM)",
+          "method": "Lab 06 Python Fuzzer + Pyodide WASM",
+          "tier": "Simulation",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "PLC Control Scope",
-          "target": "LAD / FBD / SCL + TwinCAT 3",
-          "verified": "10 modules + TIA demo video",
-          "method": "TIA Portal S7-PLCSIM + YouTube",
-          "tier": "Simulation"
+          "metric": "IEC 61131-3 Multi-Language Control Suite",
+          "target": "10 Modules (LAD / FBD / SCL + TwinCAT 3)",
+          "verified": "10 modules (`FB_MilkFillingLine.scl` + `FC_AnalogScaling.scl`) + TIA video",
+          "method": "TIA Portal Offline Validation + YouTube Demo",
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "E-Stop Fail-Safe Priority",
-          "target": "Rung-0 NC Drop on Wire Break",
-          "verified": "%I0.1 NC drops all %Q outputs in 1 scan",
-          "method": "FB_MilkFillingLine.scl + Lab 06",
-          "tier": "Bench"
+          "metric": "Hardwired NC E-Stop Priority (`%I0.1`)",
+          "target": "Drop all `%Q` outputs within 1 scan on wire break",
+          "verified": "`IF NOT #iStopNC` clears `%Q0.0/%Q0.1/%Q0.4/%Q0.6` & latches `%Q0.5`",
+          "method": "Verbatim `FB_MilkFillingLine.scl` + `/plc-studio/`",
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Thermal & Tank Level Interlocks",
-          "target": "< 63.0 °C Heater / < 50 L Refill",
-          "verified": "%Q0.4 Heater + %Q0.5/%Q0.6 Refill Verified",
-          "method": "SCL & Interactive /plc-studio/",
-          "tier": "Bench"
+          "metric": "Thermal & Tank Level Interlocks (`%IW64`/`%IW66`)",
+          "target": "Heater `< 63.0 °C` (`%Q0.4`) / Refill `< 50.0 L` (`%Q0.6`)",
+          "verified": "`%Q0.4 Tank_Heater`, `%Q0.6 Refill_Valve`, `%Q0.5 Alarm` verified",
+          "method": "SCL Logic & Interactive `/plc-studio/`",
+          "tier": "Bench",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "Automated Python CI & WASM Parity Suite",
+          "target": "Zero regression on scan invariants & CRC-16",
+          "verified": "Pytest fuzzer + browser WASM parity 100% pass",
+          "method": "GitHub Actions (`siemens-s7-1200-plc-automation-suite`)",
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
         }
       ],
       "what_broke": "An earlier naive interlock draft gated filling solely on `#iBottleSensor AND NOT #qConveyor`, creating a cyclic deadlock while the conveyor ran. Auditing against the repository `plc_scl/FB_MilkFillingLine.scl` confirms latching `#statDwellActive` on the rising edge of `#iBottleSensor` and enforcing `#qConveyor := #statRunLatch AND NOT #statDwellActive` with `#qFillValve := #statRunLatch AND #statDwellActive AND NOT #qConveyor` resolves the transition cleanly.",
@@ -775,7 +1111,47 @@
           "alt_id": "Grafik jejak simulasi siklus scan PLC dan verifikasi interlock Colab"
         }
       ],
-      "next_slug": "solar-paddy-telemetry"
+      "next_slug": "solar-paddy-telemetry",
+      "svg_tab_label": "Pinout & Wiring SVG",
+      "photo_tab_label": "Static Poster / Schematic",
+      "static_btn_label": "Static Poster / Schematic",
+      "has_physical_photos": false,
+      "static_evidence_badge": "ILLUSTRATIVE 3D RENDER",
+      "static_schematic_badge": "TECHNICAL SCHEMATIC",
+      "sec2_3d_sub": "Illustrative 3D reconstruction of the Siemens S7-1200 CPU 1214C DC/DC/DC milk-filling line (no physical panel photos; verified via TIA Portal LAD/FBD/SCL offline demo video and Python 10k-scan invariant fuzzer). Drag to orbit, toggle X-Ray Housing, or inspect the Pinout SVG.",
+      "fmea_title": "PLC Safety & Interlock FMEA Matrix (S7-1200 CPU 1214C)",
+      "fmea_rows": [
+        {
+          "mode": "E-Stop Wire Break / Loose 24 VDC Terminal (`%I0.1`)",
+          "impact": "Operator unable to halt moving conveyor or dispensing valve during mechanical jam.",
+          "mitigation": "Hardwired NC logic drops `%I0.1` to `FALSE` -> Rung 0 forces `%Q0.0`, `%Q0.1`, `%Q0.4`, `%Q0.6` FALSE, sets `%Q0.5` Alarm TRUE, and returns immediately.",
+          "status": "Verified in SCL + Sim"
+        },
+        {
+          "mode": "Conveyor & Fill Solenoid Overlap (`%Q0.0` AND `%Q0.1`)",
+          "impact": "Product spillage, bottle collision, and hygienic contamination on filling station.",
+          "mitigation": "Latched `#statDwellActive` + explicit `NOT #qConveyor` interlock verified with 0 overlaps across 10,000 randomized fuzzer scans.",
+          "status": "10k-Scan Fuzzer Pass"
+        },
+        {
+          "mode": "Pasteurization Tank Dry-Run / Under-Level (`< 50.0 L`)",
+          "impact": "Heater burnout or partial-volume bottle fills from empty supply tank.",
+          "mitigation": "Analog input `%IW66` (`0-27648` clamped) triggers `%Q0.6 Refill_Valve` and `%Q0.5 Alarm_Beacon` whenever scaled volume falls below `50.0 L`.",
+          "status": "Verified in SCL"
+        },
+        {
+          "mode": "Thermal / Level Chattering Near Setpoint (`63.0 °C` / `50.0 L`)",
+          "impact": "Frequent contactor/solenoid cycling near threshold shortens actuator mechanical life.",
+          "mitigation": "As-built uses crisp thresholds (`< 63.0 °C`, `< 50.0 L`); Rev B specifies hysteresis deadbands (`63.0/65.0 °C`, `50/55 L`) plus external PLd/SIL2 safety relay.",
+          "status": "As-Built + Rev B"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built (Rev A · 10 IEC 61131-3 Modules + Python Fuzzer)",
+        "rev_a": "10 Siemens TIA Portal (S7-1200 CPU 1214C LAD/FBD/SCL) & Beckhoff TwinCAT 3 ST modules (`FB_MilkFillingLine.scl`, `FC_AnalogScaling.scl`), `%I0.0..%I0.2`, `%IW64/%IW66`, `%Q0.0..%Q0.6 Refill_Valve`, TIA offline demo video, and Python 10k-scan invariant fuzzer (Simulation, Not PLCSIM).",
+        "rev_b_label": "Hardened Target (Rev B · Plant Floor Production Spec)",
+        "rev_b": "Add thermal (`63.0 / 65.0 °C`) and level (`50.0 / 55.0 L`) hysteresis deadbands to curb valve/heater chattering, pair software E-Stop monitoring with an external ISO 13849-1 Category 3 / PLd hardwired safety relay, and add 4-20 mA broken-wire diagnostics (`< 3.6 mA`)."
+      }
     },
     {
       "id": "solar-paddy-telemetry",
@@ -786,7 +1162,7 @@
       "badge": "OFF-GRID SOLAR IIOT · UII DSPACE THESIS",
       "title": "Off-Grid Solar 4G LTE Paddy Field Telemetry & Soil Sensing (UII Thesis)",
       "org": "Universitas Islam Indonesia · 2-Person B.Eng. Final Thesis · 2024 - 2025",
-      "summary": "Co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with Muhammad Nur Salam (archived in UII DSpace 123456789/58423). Powered by a solar panel (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop under load), PWM solar charge controller, 12 V 7 Ah SLA battery, and XL4015 buck converter, running Arduino UNO + SIM7000E 4G LTE/NB-IoT, TCS3200 RGB soil color classification, and FC-28 moisture sensing (93.34% moisture accuracy, n = 50, mean error 6.66%, Thesis Table 5.1 pp. 75-77).",
+      "summary": "Co-built and field-deployed a 2.2 m off-grid solar paddy field telemetry pole with Muhammad Nur Salam (UII DSpace 123456789/58423). Powered by a solar panel (17.36-21.41 V open-loop, 11.56-12.60 V closed-loop under load), PWM solar charge controller, 12 V 7 Ah SLA battery, and XL4015 buck converter, running Arduino UNO, SIM7000E 4G LTE/NB-IoT, MicroSD Card SPI Data Logger (D10-D13), TCS3200 optical soil color sensing, and FC-28 soil moisture sensing (93.34% accuracy, n = 50, mean error 6.66%, Thesis Table 5.1 pp. 75-77).",
       "metrics": [
         "93.34% FC-28 Acc (n = 50)",
         "12 V 7 Ah SLA + PWM + XL4015",
@@ -813,52 +1189,98 @@
       },
       "lab_slug": "03-edge-tinyml-emlearn-quantization",
       "sim_id": "sim-naive-bayes",
+      "pbr_scene": "pbr-thesis-paddy",
+      "pbr_default_mode": "uplink",
+      "pinout": {
+        "src": "assets/diagrams/pinout_06_solar_paddy_telemetry.svg",
+        "w": 960,
+        "h": 560,
+        "status_en": "STATUS: DERIVED FROM FIRMWARE (POST-PIVOT AS-BUILT)",
+        "status_id": "STATUS: DITURUNKAN DARI FIRMWARE (AS-BUILT PASCA-PIVOT)",
+        "caption": "Post-Pivot Arduino UNO + SIM7000E + MicroSD SPI (D10-D13) + FC-28 + TCS3200 + 12 V 7 Ah SLA + XL4015 Pinout",
+        "caption_id": "Skema Pinout Pasca-Pivot Arduino UNO + SIM7000E + MicroSD SPI (D10-D13) + FC-28 + TCS3200 + SLA 12 V 7 Ah + XL4015",
+        "alt": "Firmware-synced post-pivot Arduino UNO, MicroSD SPI, and off-grid solar SLA power rail pinout for paddy field telemetry",
+        "alt_id": "Skema pinout Arduino UNO pasca-pivot, MicroSD SPI, dan jalur daya surya SLA off-grid untuk telemetri sawah"
+      },
       "repo_url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry",
-      "context": "Remote agricultural fields lack grid power and Wi-Fi coverage. Together with thesis partner Muhammad Nur Salam, I engineered, fabricated, and field-tested a standalone 2.2 m off-grid solar telemetry station transmitting soil moisture (FC-28), optical soil color fertility categories (TCS3200), water level, and ambient telemetry over SIM7000E 4G LTE/NB-IoT to Android (Blynk) and SMS alerts.",
+      "context": "Remote agricultural fields lack grid power and Wi-Fi coverage. Together with thesis partner Muhammad Nur Salam, I engineered, fabricated, and field-tested a standalone 2.2 m off-grid solar telemetry station measuring soil moisture (FC-28), optical soil color fertility categories (TCS3200), and local MicroSD Card SPI data logging (D10-D13), transmitting packets over SIM7000E 4G LTE/NB-IoT to Android (Blynk) and SMS alerts.",
       "constraints": [
-        "Maintain stable 5 V / 12 V DC rails from an off-grid solar panel (measured 17.36-21.41 V open-loop, Table 5.3 p. 79; 11.56-12.60 V closed-loop under load, Table 5.4 p. 80) using a PWM SCC, 12 V 7 Ah SLA battery, and XL4015 buck converter (Table 5.8 p. 84).",
-        "Validate FC-28 soil moisture accuracy against a calibrated reference across n = 50 field samples (mean error 6.66%, accuracy 93.34%, Table 5.1 pp. 75-77) and classify 6 soil color samples via TCS3200 (Table 5.2 p. 78).",
+        "Maintain stable 5 V / 12 V DC rails from an off-grid solar panel (measured 17.36-21.41 V open-loop, Table 5.3 p. 79; 11.56-12.60 V closed-loop under load, Table 5.4 p. 80) using a PWM SCC, 12 V 7 Ah SLA battery (84 Wh nominal), and XL4015 buck converter (Table 5.8 p. 84).",
+        "Validate FC-28 soil moisture accuracy against a calibrated soil meter across n = 50 field samples (mean error 6.66%, accuracy 93.34%, Table 5.1 pp. 75-77), classify 6 soil color samples via TCS3200 (Table 5.2 p. 78), and persist records locally on MicroSD SPI (`D10-D13`).",
         "Report team attribution and BOM audit honestly: 2-person thesis team (Muhammad Nur Salam & Oktafian Bayu Prakosa); legacy exact-budget wording removed after primary audit revealed a Rp 45,900 summation gap between Table 5.8 and Table 3.8."
       ],
-      "decision": "Retrospective ADR: Executed three documented hardware pivots during field integration (Table 5.5 pp. 80-81): replaced NodeMCU ESP32 with Arduino UNO for stable 5 V sensor interfacing, upgraded LM2596 to XL4015 for higher buck current margin under SIM7000E bursts, and reduced mast height from 3.0 m to 2.2 m for wind stability.",
+      "decision": "Architecture Decision: Executed three documented hardware pivots during field integration (Table 5.5 pp. 80-81): migrated from NodeMCU ESP32 to Arduino UNO for native 5 V sensor interfacing, upgraded LM2596 to XL4015 for high-current SIM7000E 4G TX burst stability from the 12 V 7 Ah SLA + PWM SCC rail, added local MicroSD SPI logging (`D10-D13`), and shortened the mast from 3.0 m to 2.2 m for soft-soil wind stability.",
       "tradeoffs": [
         {
-          "choice": "Arduino UNO + XL4015 Buck over Initial NodeMCU ESP32 + LM2596",
-          "rationale": "Documented in Thesis Table 5.5 (pp. 80-81): resolved 5 V sensor voltage-level compatibility and cellular TX current-drop brownouts during SIM7000E registration bursts."
+          "choice": "ADR-01: Post-Pivot Arduino UNO + XL4015 Buck over NodeMCU ESP32 + LM2596",
+          "decision": "Migrated controller to Arduino UNO (native 5 V logic) and buck stage to XL4015 (5 A rated) feeding SIM7000E and sensor rails (Thesis Table 5.5 pp. 80-81).",
+          "rejected": "Initial NodeMCU ESP32 + LM2596 design that required multi-channel 5 V -> 3.3 V level translation and suffered brownout resets during SIM7000E cellular registration bursts.",
+          "consequence": "Stabilized loaded bus voltage at 11.56-12.60 V (Table 5.4) and simplified 5 V FC-28/TCS3200/MicroSD wiring, while constraining firmware to ATmega328P's 2 KB SRAM.",
+          "rationale": "Resolved 5 V sensor voltage-level compatibility and SIM7000E cellular TX current-drop brownouts documented in Thesis Table 5.5."
         },
         {
-          "choice": "12 V 7 Ah SLA + PWM SCC (As-Built, Corrected from Earlier Mislabeling)",
-          "rationale": "Primary thesis Table 5.8 (p. 84) and Appendix (p. 91) verify a 12 V 7 Ah SLA battery with PWM solar charge controller; earlier portfolio copy erroneously listed an alternate lithium/MPPT configuration and has been corrected everywhere."
+          "choice": "ADR-02: 12 V 7 Ah Sealed Lead-Acid (SLA) + PWM SCC over Lithium / MPPT Stack",
+          "decision": "Selected a locally serviceable 12 V 7 Ah SLA battery (84 Wh nominal, ~42 Wh usable at 50% DoD) paired with a standard PWM solar charge controller (Table 5.8 p. 84 & Appendix p. 91).",
+          "rejected": "Higher-CAPEX lithium battery packs with dedicated BMS and MPPT charge controllers requiring specialized replacement parts in rural agricultural districts.",
+          "consequence": "Kept rural procurement and replacement practical with verified 17.36-21.41 V open-loop and 11.56-12.60 V loaded regulation, accepting heavier enclosure mass and PWM conversion loss vs MPPT.",
+          "rationale": "Locally serviceable 12 V 7 Ah SLA + PWM SCC balances rural spare-parts availability and daily energy margin across verified field voltage ranges."
+        },
+        {
+          "choice": "ADR-03: Local MicroSD SPI Buffering (`D10-D13`) + Cellular Retry vs Cloud-Only Uplink",
+          "decision": "Integrated a MicroSD Card SPI Data Logger (`D10` CS, `D11` MOSI, `D12` MISO, `D13` SCK) alongside SIM7000E Blynk/SMS transmission and compact static buffers (`TINY_GSM_RX_BUFFER 256`).",
+          "rejected": "Direct cloud-only telemetry without local non-volatile storage, which drops field readings permanently during rural 4G/NB-IoT dead-zones.",
+          "consequence": "Preserves continuous time-series field records through cellular fades and daily power budget cycles, at the cost of SPI pin budget and strict static-memory hygiene on 2 KB SRAM.",
+          "rationale": "Prevents permanent telemetry loss during rural cellular fades while keeping ATmega328P SRAM deterministic."
         }
       ],
       "verification_rows": [
         {
-          "metric": "FC-28 Soil Moisture Accuracy",
-          "target": "Calibrated Field Comparison (n = 50)",
-          "verified": "93.34% (mean error 6.66%)",
+          "metric": "FC-28 Soil Moisture Accuracy (Single Definition)",
+          "target": "Calibrated Field Comparison (`n = 50`)",
+          "verified": "93.34% accuracy (mean error 6.66%)",
           "method": "UII Thesis Table 5.1 (pp. 75-77)",
-          "tier": "Field"
+          "tier": "Field",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "TCS3200 Soil Color Classification",
+          "metric": "TCS3200 Optical Soil Color Classification",
           "target": "Fertile / Less Fertile / Infertile",
-          "verified": "6 field samples validated on Blynk",
+          "verified": "6 field soil samples validated on Blynk",
           "method": "UII Thesis Table 5.2 (p. 78)",
-          "tier": "Field"
+          "tier": "Field",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "Solar Voltage Open / Closed Loop",
-          "target": "Off-Grid Charging & Load Regulation",
-          "verified": "17.36-21.41 V open / 11.56-12.60 V load",
-          "method": "UII Thesis Tables 5.3-5.4 (pp. 79-80)",
-          "tier": "Bench"
+          "metric": "Solar PV Open-Loop Voltage",
+          "target": "Daytime Panel Generation Headroom",
+          "verified": "17.36-21.41 V open-loop",
+          "method": "UII Thesis Table 5.3 (p. 79)",
+          "tier": "Field",
+          "badge_code": "FIELD"
         },
         {
-          "metric": "As-Built Power & MCU Architecture",
-          "target": "Post-Pivot Field Hardware",
-          "verified": "Arduino UNO + SIM7000E + 12 V 7 Ah SLA + XL4015",
-          "method": "UII Thesis Tables 5.5 & 5.8 (pp. 80-84)",
-          "tier": "Simulation"
+          "metric": "Closed-Loop Loaded Battery Bus",
+          "target": "Stable 12 V 7 Ah SLA Under SIM7000E Load",
+          "verified": "11.56-12.60 V closed-loop under load",
+          "method": "UII Thesis Table 5.4 (p. 80)",
+          "tier": "Field",
+          "badge_code": "FIELD"
+        },
+        {
+          "metric": "Post-Pivot Hardware & MicroSD SPI Integration",
+          "target": "Arduino UNO + XL4015 + SLA + MicroSD (D10-D13)",
+          "verified": "2.2 m pole commissioned & archived at DSpace 58423",
+          "method": "UII Thesis Tables 5.5 & 5.8 (pp. 80-84, 91)",
+          "tier": "Field",
+          "badge_code": "FIELD"
+        },
+        {
+          "metric": "Companion TinyML SRAM Footprint Benchmark",
+          "target": "ATmega328P 2 KB SRAM Feasibility",
+          "verified": "56 B Gaussian NB vs 4.8 KB emlearn RF (Simulation)",
+          "method": "Lab 03 Quantization Benchmark",
+          "tier": "Simulation",
+          "badge_code": "SIMULATION"
         }
       ],
       "what_broke": "Initial bench integration with NodeMCU ESP32 and an LM2596 buck regulator experienced instability during SIM7000E cellular transmit spikes, and a 3.0 m pole proved mechanically unwieldy in paddy soil. Pivoting to Arduino UNO, XL4015, and a 2.2 m mast (Table 5.5) stabilized field operation cleanly.",
@@ -868,8 +1290,8 @@
         "Documented companion TinyML quantization comparison (56 B Gaussian NB vs 4.8 KB emlearn RF, simulation) in Lab 03."
       ],
       "equation": "FC-28 Accuracy = 100% - (332.76 / 50)% = 100% - 6.66% = 93.34% (n = 50, UII Thesis Table 5.1)",
-      "code_lang": "C++ (Gaussian Naive Bayes Inference / Companion Lab 03)",
-      "code_snippet": "int predict_soil_class(float r, float g, float b) {\n  // Companion Lab 03 zero-malloc 56 B Gaussian Naive Bayes classifier\n  float lp_subur = NB_LOG_PRIOR[0] + gauss_log(r, 230.02f, 2.61f)\n                 + gauss_log(g, 288.70f, 3.11f) + gauss_log(b, 257.12f, 5.10f);\n  float lp_kurang = NB_LOG_PRIOR[1] + gauss_log(r, 156.28f, 4.94f)\n                  + gauss_log(g, 183.36f, 5.66f) + gauss_log(b, 162.68f, 4.94f);\n  return (lp_subur > lp_kurang) ? CLASS_SUBUR : CLASS_KURANG;\n}",
+      "code_lang": "C++ (Companion Lab 03 TinyML Benchmark · Simulation)",
+      "code_snippet": "int predict_soil_class(float r_us, float g_us, float b_us) {\n  // Companion Lab 03 zero-malloc 56 B Gaussian NB benchmark (Simulation, naive_bayes_weights.h)\n  // Means (230.02, 288.70, 257.12) are TCS3200 raw pulse periods (us) / frequency counts, NOT 0-255 RGB!\n  float lp_subur = NB_LOG_PRIOR[0] + gauss_log(r_us, 230.02f, 2.61f)\n                 + gauss_log(g_us, 288.70f, 3.11f) + gauss_log(b_us, 257.12f, 5.10f);\n  float lp_kurang = NB_LOG_PRIOR[1] + gauss_log(r_us, 156.28f, 4.94f)\n                  + gauss_log(g_us, 183.36f, 5.66f) + gauss_log(b_us, 162.68f, 4.94f);\n  return (lp_subur > lp_kurang) ? CLASS_SUBUR : CLASS_KURANG;\n}",
       "gallery": [
         {
           "src": "assets/media/paddy_field.webp",
@@ -906,7 +1328,47 @@
           "alt_id": "Grafik simulasi Colab perbandingan Gaussian NB 56 B dan emlearn TinyML"
         }
       ],
-      "next_slug": "forest-fire-ews"
+      "next_slug": "forest-fire-ews",
+      "svg_tab_label": "Pinout & Wiring SVG",
+      "photo_tab_label": "Field Photos",
+      "static_btn_label": "Photo / Static View",
+      "has_physical_photos": true,
+      "static_evidence_badge": "FIELD DEPLOYMENT PHOTO",
+      "static_schematic_badge": "TECHNICAL SCHEMATIC",
+      "sec2_3d_sub": "Illustrative 3D reconstruction of the post-pivot 2.2 m solar paddy telemetry pole (Arduino UNO, SIM7000E, PWM SCC, 12 V 7 Ah SLA, XL4015, MicroSD SPI D10-D13, FC-28, TCS3200). Drag to orbit, toggle X-Ray Housing, or inspect the firmware-synced Pinout SVG and field photos.",
+      "fmea_title": "Off-Grid Agricultural Field FMEA Matrix (2.2 m Solar Pole)",
+      "fmea_rows": [
+        {
+          "mode": "SIM7000E 4G LTE TX Burst Voltage Sag",
+          "impact": "MCU brownout/reboot during cellular registration or SMS transmit current spikes (~2 A peak).",
+          "mitigation": "Upgraded LM2596 to XL4015 high-current buck powered by 12 V 7 Ah SLA (verified 11.56-12.60 V closed-loop under load, Table 5.4).",
+          "status": "Field Verified"
+        },
+        {
+          "mode": "Rural Cellular Dead-Zone / APN Session Drop",
+          "impact": "Loss of agricultural soil moisture and fertility samples if cloud uplink fails.",
+          "mitigation": "Local MicroSD Card SPI Data Logger (`D10-D13`) persists telemetry rows on-pole independent of Blynk/SMS network availability.",
+          "status": "As-Built Hardware"
+        },
+        {
+          "mode": "FC-28 Resistive Probe Electrolysis / Oxidation",
+          "impact": "Gradual drift in soil moisture accuracy over wet-season field immersion.",
+          "mitigation": "Calibrated against reference Soil Meter (`n = 50`, mean error `6.66%`, accuracy `93.34%`, Table 5.1); Rev B migrates to corrosion-resistant capacitive soil probes.",
+          "status": "Calibrated + Rev B"
+        },
+        {
+          "mode": "ATmega328P 2 KB SRAM Exhaustion / Heap Fragmentation",
+          "impact": "Silent firmware hang when TinyGSM, SD fatfs, and Blynk buffers allocate dynamically.",
+          "mitigation": "Bounded `TINY_GSM_RX_BUFFER = 256`, zero dynamic `String` growth in loops, and companion Lab 03 zero-malloc 56 B Gaussian Naive Bayes benchmark.",
+          "status": "Firmware + Lab 03"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built Field Station (Rev A · Post-Pivot Thesis Hardware)",
+        "rev_a": "2.2 m mast (pivoted from 3.0 m), Arduino UNO (pivoted from ESP32), XL4015 buck (pivoted from LM2596), 12 V 7 Ah SLA + PWM SCC, SIM7000E 4G LTE/NB-IoT, MicroSD Card SPI Data Logger (`D10-D13`), FC-28 moisture probe (`93.34%`, `n = 50`), and TCS3200 optical soil color sensor (6 field samples).",
+        "rev_b_label": "Hardened Target (Rev B · Multi-Season Field Upgrade)",
+        "rev_b": "Replace resistive FC-28 probe with waterproof capacitive probe to eliminate electrolysis drift, add load-switched MOSFET power gating + deep-sleep scheduling to extend cloudy-day battery autonomy, and evaluate 32-bit MCU with proper 3.3 V level conditioning."
+      }
     },
     {
       "id": "forest-fire-ews",
@@ -917,7 +1379,7 @@
       "badge": "EMBEDDED SAFETY HARDWARE · ESP32",
       "title": "Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node",
       "org": "Universitas Islam Indonesia · 2-Person Team Project · Dec 2024",
-      "summary": "Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into a 3-stage LED/buzzer escalation state machine with SSD1306 OLED live readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.",
+      "summary": "Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into Stage 0 Safe plus 3-stage escalation (`Stage 1 Advisory -> Stage 2 Danger -> Stage 3 Confirmed Siren`) with SSD1306 OLED readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.",
       "metrics": [
         "Multi-Sensor Fusion Hardware",
         "97.8% TPR / -89% FP (Simulation)",
@@ -944,52 +1406,90 @@
       },
       "lab_slug": "05-fire-multisensor-roc-calibration",
       "sim_id": "sim-naive-bayes",
+      "pbr_scene": "pbr-fire-ews",
+      "pbr_default_mode": "stage2",
+      "pinout": {
+        "src": "assets/diagrams/pinout_07_forest_fire_ews.svg",
+        "w": 960,
+        "h": 560,
+        "status_en": "STATUS: DERIVED FROM FIRMWARE + PROPOSED REV B",
+        "status_id": "STATUS: DITURUNKAN DARI FIRMWARE + USULAN REV B",
+        "caption": "ESP32 Fire EWS Pinout: IR Flame, DHT11, SSD1306 OLED & MQ-135 (Rev B: 10 kOhm / 18 kOhm ADC Divider)",
+        "caption_id": "Skema Pinout ESP32 EWS Kebakaran: Api IR, DHT11, OLED SSD1306 & MQ-135 (Rev B: Pembagi ADC 10 kOhm / 18 kOhm)",
+        "alt": "Firmware-synced ESP32 pinout schematic for forest fire early warning node with Rev B MQ-135 ADC divider",
+        "alt_id": "Skema pinout ESP32 sinkron firmware untuk node peringatan dini kebakaran hutan dengan pembagi ADC MQ-135 Rev B"
+      },
       "repo_url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning",
       "context": "Single-sensor fire detectors (e.g. standalone MQ-135 gas or IR flame modules) trigger frequent outdoor false alarms from sunlight glare, humidity drift, or cooking smoke. Together with teammate Muhammad Daffa Aqil, I soldered and programmed a standalone ESP32 early-warning unit combining optical IR flame, ambient heat (DHT11), and gas (MQ-135) voting with local OLED status and staged alerts.",
       "constraints": [
-        "Combine three orthogonal physical modalities (IR flame ADC < 2000, DHT11 >= 30.0 °C, MQ-135 ADC > 1800) into a deterministic 3-stage Safe / Advisory / Evacuation state machine.",
-        "Label all synthetic ROC performance figures (97.8% sensitivity, -89% false positives across 50,000 synthetic frames) explicitly as Simulation rather than field burn-test results.",
-        "Document 5 V to 3.3 V ADC input protection honestly: MQ-135 analog output can exceed 3.3 V under high gas concentration when powered from 5 V; Rev B mandates a resistive voltage divider before the ESP32 ADC pin."
+        "Fuse three orthogonal physical modalities (IR flame `GPIO 34 < 2000`, DHT11 `GPIO 13 >= 30.0 °C`, MQ-135 `GPIO 32 > 1800`) into `Stage 0 Safe` + 3-stage escalation (`Stage 1 Advisory -> Stage 2 Danger -> Stage 3 Confirmed Siren`).",
+        "Label all synthetic ROC performance figures (97.8% sensitivity, -89% false positives across 50,000 synthetic frames in Lab 05) explicitly as Simulation rather than outdoor wildfire field burn tests.",
+        "Protect the 3.3 V ESP32 ADC pin (`GPIO 32`) against 5 V MQ-135 analog surges: Rev B mandates a `10 kOhm / 18 kOhm` resistive divider (`V_adc = 5.0 V * 18/(10+18) = 3.21 V <= 3.3 V`) plus a 3.3 V Schottky clamp."
       ],
-      "decision": "Retrospective ADR: Implemented a 2-of-3 / 3-of-3 multi-sensor escalation ladder on ESP32 with local SSD1306 OLED telemetry and staged LED/buzzer outputs, paired with a reproducible SciPy Monte Carlo ROC simulation (Lab 05) to evaluate threshold margins.",
+      "decision": "Architecture Decision: Implemented autonomous local multi-sensor voting (`abnormalCount = tempHigh + gasHigh + fireDetected`, `Stage 0 Safe` through `Stage 3 Confirmed Siren`) on ESP32 with SSD1306 OLED readout and staged LED/buzzer alerts, independent of forest Wi-Fi coverage, paired with a Rev B `10 kOhm / 18 kOhm` MQ-135 ADC divider and SciPy ROC simulation (Lab 05).",
       "tradeoffs": [
         {
-          "choice": "3-Stage Multi-Sensor Voting over Single Gas Threshold",
+          "choice": "ADR-01: Stage 0 Safe + 3-Stage Multi-Sensor Escalation over Single MQ-135 Threshold",
+          "decision": "Counted active faults across IR flame, DHT11 heat, and MQ-135 gas (`abnormalCount = 0..3`) to separate advisory warnings (`Stage 1`) from danger (`Stage 2`) and confirmed full siren (`Stage 3`).",
+          "rejected": "Triggering an immediate evacuation siren from a single MQ-135 gas spike caused by humidity drift, dust, or distant cooking smoke.",
+          "consequence": "Modeled across 50,000 synthetic frames (Lab 05 Simulation) to cut false alarms by 89% at 97.8% sensitivity, while trading slightly higher hardware pin count and calibration effort.",
           "rationale": "Modeled in 50,000-frame Monte Carlo simulation (Lab 05) to cut single-sensor false alarms by 89% while maintaining 97.8% simulated true positive rate."
         },
         {
-          "choice": "Honest Rev B ADC Level-Protection Disclosure on MQ-135",
-          "rationale": "The 5 V-heated MQ-135 sensor analog output can approach 5 V under heavy smoke, risking ESP32 3.3 V GPIO stress; Rev B explicitly adds a 10 kOhm / 18 kOhm voltage divider and Schottky clamp."
+          "choice": "ADR-02: Rev B `10 kOhm / 18 kOhm` Divider (`3.21 V`) + 3.3 V Schottky Clamp on MQ-135",
+          "decision": "Specified a `10 kOhm` series / `18 kOhm` shunt resistive divider (`5.0 V * 18/28 = 3.21 V <= 3.3 V`) and 3.3 V Schottky clamp diode ahead of ESP32 `GPIO 32`.",
+          "rejected": "Keeping the as-built direct connection from the 5 V-heated MQ-135 analog output into the 3.3 V-max ESP32 ADC input.",
+          "consequence": "Eliminates GPIO ESD/overvoltage stress under dense smoke saturation while preserving 97% of the ESP32 ADC dynamic range (`0-3.21 V`).",
+          "rationale": "Caps 5 V MQ-135 analog output at 3.21 V <= 3.3 V on ESP32 GPIO 32 while preserving full ADC dynamic range."
+        },
+        {
+          "choice": "ADR-03: Autonomous Local OLED + LED + Siren Alerting over Cloud-Only Warning",
+          "decision": "Kept real-time sensing, SSD1306 OLED diagnostics, three status LEDs (`GPIO 2/4/15`), and buzzer escalation (`GPIO 23`) 100% autonomous on-node without blocking on Wi-Fi.",
+          "rejected": "Cloud-dependent alerting where lost rural forest Wi-Fi silences local visual and audible alarms.",
+          "consequence": "Ensures zero-latency local warning at remote forestry outposts even with zero internet connectivity; LoRa/Blynk telemetry remains an optional non-blocking Rev B uplink.",
+          "rationale": "Guarantees local alarm operation when remote forest Wi-Fi connectivity is absent."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Hardware Prototype Build",
-          "target": "Standalone Perfboard + OLED + Siren",
-          "verified": "Bench-tested 3-stage alert hardware",
+          "metric": "Soldered Perfboard Hardware Build",
+          "target": "Autonomous ESP32 + Multi-Sensor + OLED + Siren",
+          "verified": "Bench-tested perfboard prototype (2-person team)",
           "method": "Hardware Bench + Photo Evidence",
-          "tier": "Bench"
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "ROC Fusion Sensitivity (Simulation)",
+          "metric": "Stage 0 Safe + 3-Stage Escalation Logic",
+          "target": "Deterministic `abnormalCount` 0..3 mapping",
+          "verified": "Stage 0 Safe / Stage 1 Advisory / Stage 2 Danger / Stage 3 Siren",
+          "method": "Firmware Bench (`EWS_Kebakaran_Hutan.ino`)",
+          "tier": "Bench",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "ROC Fusion Sensitivity (Lab 05)",
           "target": "50,000 Synthetic Drift/Noise Frames",
-          "verified": "97.8% TPR (Simulation)",
+          "verified": "97.8% TPR (Simulation, Not Field Burn Test)",
           "method": "Lab 05 SciPy Monte Carlo",
-          "tier": "Simulation"
+          "tier": "Simulation",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "False-Alarm Reduction (Simulation)",
+          "metric": "False-Alarm Reduction (Lab 05)",
           "target": "2-of-3 Voting vs Single MQ-135",
-          "verified": "-89% false alarms (Simulation)",
+          "verified": "-89% false positives (Simulation)",
           "method": "Lab 05 SciPy Monte Carlo",
-          "tier": "Simulation"
+          "tier": "Simulation",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "ESP32 3.3 V ADC Pin Protection",
-          "target": "5 V MQ-135 Interface Safety",
-          "verified": "Rev B resistive divider required",
-          "method": "Hardware FMEA Audit",
-          "tier": "Bench"
+          "metric": "ESP32 Firmware Compile & Rev B ADC Math",
+          "target": "`V_adc <= 3.3 V` + zero build errors",
+          "verified": "`arduino-cli` ESP32 CI pass; `3.21 V <= 3.3 V` divider verified",
+          "method": "GitHub Actions CI + Rev B FMEA Audit",
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
         }
       ],
       "what_broke": "Early prototype diagrams still displayed an Arduino Uno block from initial breadboarding before migrating to ESP32, and the as-built MQ-135 connection lacked a documented 5 V to 3.3 V ADC divider. Both discrepancies are documented transparently with Rev B corrective schematics.",
@@ -998,9 +1498,9 @@
         "Published a 50,000-frame synthetic ROC calibration notebook (Lab 05, explicitly labeled Simulation) verifying 97.8% sensitivity and -89% false alarm rate.",
         "Documented Rev B 5 V to 3.3 V voltage-divider protection for the MQ-135 ADC interface."
       ],
-      "equation": "Stage = sum([IR_raw < 2000, Temp_C >= 30.0, MQ135_raw > 1800]) | Stage 2 Alert >= 2 votes, Stage 3 Siren = 3 votes",
-      "code_lang": "C++ (ESP32 Multi-Sensor Escalation Logic)",
-      "code_snippet": "int votes = 0;\nif (ir_flame_adc < 2000) votes++;      // Active-low optical flame trigger\nif (dht11_temp_c >= 30.0f) votes++;    // Ambient heat rise threshold\nif (mq135_gas_adc > 1800) votes++;     // Smoke / VOC concentration trigger\n// Stage 0: Safe | Stage 1: Advisory LED | Stage 2: Alert | Stage 3: Full Siren\nupdate_oled_and_outputs(votes, ir_flame_adc, dht11_temp_c, mq135_gas_adc);",
+      "equation": "abnormalCount = (IR < 2000) + (Temp >= 30.0 C) + (MQ135 > 1800) [0=Safe, 1..3=Escalation] | Rev B: V_adc = 5.0 V * (18 / (10 + 18)) = 3.21 V <= 3.3 V",
+      "code_lang": "C++ (ESP32 Firmware Excerpt · EWS_Kebakaran_Hutan.ino)",
+      "code_snippet": "float temperature = dht.readTemperature();\nfloat humidity    = dht.readHumidity();\nif (isnan(temperature) || isnan(humidity)) return; // Guard corrupted DHT11 read\nbool fireDetected = analogRead(FIRE_SENSOR_PIN) < FIRE_THRESHOLD;       // < 2000 (GPIO 34)\nbool gasHigh      = analogRead(GAS_SENSOR_ANALOG_PIN) > GAS_THRESHOLD;  // > 1800 (GPIO 32, Rev B 10k/18k -> 3.21 V)\nbool tempHigh     = temperature >= TEMP_THRESHOLD;                      // >= 30.0 C (GPIO 13)\nif (!tempHigh && !gasHigh && !fireDetected) { /* Stage 0: Safe (LED1 HIGH) */ }\nelse {\n  int abnormalCount = tempHigh + gasHigh + fireDetected;\n  if (abnormalCount == 1)      { /* Stage 1: Advisory (LED2 + 200 ms tone) */ }\n  else if (abnormalCount == 2) { /* Stage 2: Danger   (LED3 + 500 ms tone) */ }\n  else                         { /* Stage 3: Confirmed Fire (All LEDs + 5x siren) */ }\n}",
       "gallery": [
         {
           "src": "assets/media/fire_hardware.webp",
@@ -1037,7 +1537,47 @@
           "alt_id": "Kurva ROC simulasi Colab 50.000 frame untuk fusi 3 sensor kebakaran"
         }
       ],
-      "next_slug": "hydroponic-telemetry"
+      "next_slug": "hydroponic-telemetry",
+      "svg_tab_label": "Pinout & Wiring SVG",
+      "photo_tab_label": "Field Photos",
+      "static_btn_label": "Photo / Static View",
+      "has_physical_photos": true,
+      "static_evidence_badge": "BENCH HARDWARE PHOTO",
+      "static_schematic_badge": "TECHNICAL SCHEMATIC",
+      "sec2_3d_sub": "Illustrative 3D reconstruction of the soldered ESP32 multi-sensor forest fire early warning node (IR Flame, DHT11, MQ-135, SSD1306 OLED, 3 LEDs, Buzzer). Drag to orbit, toggle X-Ray Housing, or inspect the Pinout SVG (with Rev B 10 kOhm / 18 kOhm ADC divider) and bench photos.",
+      "fmea_title": "Sensor & Electrical Safety FMEA Matrix (ESP32 Fire EWS)",
+      "fmea_rows": [
+        {
+          "mode": "MQ-135 5 V Analog Surge Into ESP32 `GPIO 32`",
+          "impact": "Overvoltage > 3.6 V stresses ESP32 ADC clamp diodes during dense smoke.",
+          "mitigation": "Rev B adds `10 kOhm / 18 kOhm` divider (`V_adc = 3.21 V <= 3.3 V`) + 3.3 V Schottky clamp to 3V3 rail.",
+          "status": "Disclosed + Rev B"
+        },
+        {
+          "mode": "Single-Sensor Nuisance Trigger (Sunlight IR / Dust)",
+          "impact": "False evacuation sirens erode operator trust in remote fire monitoring.",
+          "mitigation": "2-of-3 danger voting (`Stage 2`) and 3-of-3 confirmed siren (`Stage 3`) reduce synthetic false alarms by -89% in Lab 05 Simulation.",
+          "status": "Firmware + Lab 05 Sim"
+        },
+        {
+          "mode": "DHT11 Single-Wire Read `NaN` Glitch",
+          "impact": "Corrupted `NaN` comparison causes erratic OLED output or skipped thermal detection.",
+          "mitigation": "Explicit firmware guard `if (isnan(temperature) || isnan(humidity)) return;` skips corrupted sample cleanly and retries next loop.",
+          "status": "As-Built Firmware"
+        },
+        {
+          "mode": "Blocking `delay(200)` Loop During Stage 3 Siren",
+          "impact": "2.0 s blocking loop pauses sensor refresh while siren toggles 5 cycles.",
+          "mitigation": "Documented honestly in Rev A; Rev B refactors Stage 3 pulsing to non-blocking `millis()` timer so OLED/sensors remain continuously responsive.",
+          "status": "As-Built + Rev B"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built Bench Prototype (Rev A · Soldered Perfboard)",
+        "rev_a": "ESP32 + IR Flame (`GPIO 34 < 2000`) + DHT11 (`GPIO 13 >= 30.0 °C`) + MQ-135 (`GPIO 32 > 1800`, direct 5 V AO) + SSD1306 OLED (`GPIO 21/22`) + 3 LEDs (`GPIO 2/4/15`) + Buzzer (`GPIO 23`); Stage 0 Safe + Stage 1/2/3 escalation (`EWS_Kebakaran_Hutan.ino`).",
+        "rev_b_label": "Hardened Field Node (Rev B · Electrical & Firmware Spec)",
+        "rev_b": "Add `10 kOhm / 18 kOhm` resistive divider (`3.21 V <= 3.3 V`) + 3.3 V Schottky clamp on MQ-135 `GPIO 32`, replace Stage 3 `delay(200)` with non-blocking `millis()` state timer, upgrade DHT11 to IP-shielded SHT31/DHT22, and add optional LoRaWAN telemetry."
+      }
     },
     {
       "id": "hydroponic-telemetry",
@@ -1048,7 +1588,7 @@
       "badge": "IIOT TELEMETRY + HARDENED PHP/MYSQL",
       "title": "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
       "org": "Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025",
-      "summary": "Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir level interlock (>= 20.0 cm low-water alert) streaming into an authenticated, prepared-statement (SQLi-safe) PHP/MySQL web dashboard with live demo videos.",
+      "summary": "Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir low-water threshold (`>= 20.0 cm` `'KURANG'` / `< 20.0 cm` `'CUKUP'`) streaming into a prepared-statement (SQLi-safe) PHP/MySQL ingest endpoint (`post_data.php`, `docs/schema.sql`) and session-authenticated web dashboard (`view_data.php` via `login.php`), backed by 2 live hardware demo videos.",
       "metrics": [
         "HC-SR04 >= 20.0 cm Interlock",
         "Prepared-SQL PHP/MySQL AppSec",
@@ -1076,63 +1616,101 @@
       },
       "lab_slug": "08-hydroponic-reservoir-telemetry",
       "sim_id": "sim-cost-governance",
+      "pbr_scene": "pbr-hydroponic",
+      "pbr_default_mode": "ok",
+      "pinout": {
+        "src": "assets/diagrams/pinout_08_hydroponic_telemetry.svg",
+        "w": 960,
+        "h": 560,
+        "status_en": "STATUS: DERIVED FROM FIRMWARE + PROPOSED REV B",
+        "status_id": "STATUS: DITURUNKAN DARI FIRMWARE + USULAN REV B",
+        "caption": "ESP32 Hydroponic Pinout: DHT22, HC-SR04 Ultrasonic (Rev B: 1 kOhm / 2 kOhm ECHO Divider) & Prepared-SQL Backend",
+        "caption_id": "Skema Pinout Hidroponik ESP32: DHT22, Ultrasonik HC-SR04 (Rev B: Pembagi ECHO 1 kOhm / 2 kOhm) & Backend Prepared-SQL",
+        "alt": "Firmware-synced ESP32 pinout schematic for hydroponic telemetry with Rev B HC-SR04 5 V to 3.3 V divider",
+        "alt_id": "Skema pinout ESP32 sinkron firmware untuk telemetri hidroponik dengan pembagi tegangan ECHO 5 V ke 3,3 V Rev B"
+      },
       "repo_url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry",
-      "context": "Hydroponic circulation pumps burn out if nutrient reservoir levels drop below intake depth, while student IoT web portals commonly suffer from raw SQL string concatenation (SQL injection) and unauthenticated write endpoints.",
+      "context": "Nutrient Film Technique (NFT) hydroponic circulation pumps face dry-run overheating if reservoir ullage drops below intake depth, while lightweight academic IoT dashboards frequently expose raw SQL string concatenation vulnerabilities and unprotected 5 V ultrasonic signals directly into 3.3 V microcontrollers. This system pairs an ESP32 telemetry node (DHT22 ambient climate on `GPIO 15` + HC-SR04 ultrasonic ullage on `TRIG GPIO 23` / `ECHO GPIO 22` + status LEDs `GPIO 12/14`) with a normalized MySQL table (`docs/schema.sql`: `sensor_data.data`), parameterized PHP/MySQLi ingestion (`post_data.php`), and a session-authenticated monitoring portal (`view_data.php` protected by `login.php`). Physical bench operation is evidenced via two recorded YouTube hardware demos, while Rev B cleanly separates as-built single-point threshold and unauthenticated ingest from hardened deadband hysteresis, median filtering, bearer/HMAC ingest tokens, and `1 kOhm / 2 kOhm` ECHO level shifting.",
       "constraints": [
-        "Trigger a low-reservoir safety interlock when HC-SR04 ultrasonic distance reaches >= 20.0 cm alongside continuous DHT22 ambient temperature/humidity logging.",
-        "Harden the PHP/MySQL ingestion API using parameterized prepared statements (`mysqli_prepare`), strict numeric range checks, and server-side token validation.",
-        "Protect the 3.3 V ESP32 GPIO receiving the 5 V HC-SR04 ECHO pulse using a 1 kOhm / 2 kOhm resistive voltage divider (documented in Rev B schematic)."
+        "Evaluate reservoir ullage every 2.0 s via HC-SR04 (`Distance_cm = t_echo_us * 0.034 / 2`) alongside DHT22 temperature/humidity, triggering the as-built single-point low-water alert at `>= 20.0 cm` (`led2_status = 1`, `status_air = 'KURANG'`).",
+        "Eliminate SQL injection and malformed float writes in `post_data.php` using `FILTER_VALIDATE_FLOAT` and parameterized `mysqli_prepare` against `docs/schema.sql` (`sensor_data.data`), while transparently documenting that as-built `post_data.php` is unauthenticated (whereas `view_data.php` is session-authenticated via `login.php`) and Rev B adds bearer/HMAC ingest tokens plus `password_hash()`.",
+        "Protect the 3.3 V ESP32 `GPIO 22` input from the 5 V HC-SR04 `ECHO` pulse via a Rev B `1 kOhm / 2 kOhm` resistive voltage divider (`V_echo = 5.0 V * 2/(1+2) = 3.33 V`), while mitigating water-surface ripple chatter through Rev B 5-sample median filtering and `>= 20.0 cm / <= 18.0 cm` deadband hysteresis."
       ],
-      "decision": "Retrospective ADR: Paired ESP32 HTTP telemetry ingestion with parameterized PHP/MySQL prepared statements, deterministic reservoir distance hysteresis (>= 20.0 cm alert), and automated Lab 08 ultrasonic noise/interlock verification.",
+      "decision": "Architecture Decision: Built a lightweight LAMP/MySQLi telemetry stack with `FILTER_VALIDATE_FLOAT` + parameterized `mysqli_prepare` (`docs/schema.sql`) and session-authenticated `view_data.php`, documented as-built Rev A single-point `>= 20.0 cm` threshold honestly, and specified Rev B deadband hysteresis (`>= 20.0 / <= 18.0 cm`), 5-sample median filtering, `1 kOhm / 2 kOhm` ECHO protection, and token-authenticated ingest.",
       "tradeoffs": [
         {
-          "choice": "Prepared-Statement PHP/MySQL Endpoint over Raw Query Concatenation",
-          "rationale": "Eliminates SQL injection vectors on telemetry ingestion routes while keeping deployment lightweight on standard LAMP/XAMPP stacks."
+          "choice": "ADR-01: Prepared-Statement PHP/MySQLi (`docs/schema.sql`) over Raw SQL Concatenation",
+          "decision": "Used `FILTER_VALIDATE_FLOAT` validation and parameterized `mysqli_prepare` / `bind_param('dddiis', ...)` in `post_data.php` writing to `sensor_data.data`, paired with `htmlspecialchars()` escaping in session-authenticated `view_data.php`.",
+          "rejected": "Interpolating `$_POST` strings directly into `mysqli_query()` statements (vulnerable to trivial SQL injection and XSS).",
+          "consequence": "Blocks 100% of SQL injection and malformed numeric payloads in CI tests while keeping deployment simple on standard LAMP stacks; Rev B adds bearer/HMAC authentication on `post_data.php` and upgrades `login.php` from SHA-256 to `password_hash()` (Argon2id/bcrypt).",
+          "rationale": "Eliminates SQL injection vectors on telemetry ingestion routes while documenting Rev B API token auth and Argon2id password hardening."
         },
         {
-          "choice": "Resistive Voltage Divider on 5 V HC-SR04 ECHO -> 3.3 V ESP32 GPIO",
-          "rationale": "Prevents 5 V logic overdrive on ESP32 input pins while preserving clean microsecond pulse edges for ultrasonic time-of-flight measurement."
+          "choice": "ADR-02: Rev B `1 kOhm / 2 kOhm` ECHO Voltage Divider (`3.33 V`) over Direct 5 V HC-SR04 Wiring",
+          "decision": "Specified a `1 kOhm` series / `2 kOhm` shunt resistive divider (`5.0 V * 2/3 = 3.33 V`) between HC-SR04 `ECHO` and ESP32 `GPIO 22` (or drop-in 3.3 V `HC-SR04P` / waterproof `JSN-SR04T`).",
+          "rejected": "Driving ESP32 `GPIO 22` directly with raw 5 V TTL ultrasonic return pulses over long-term continuous hydroponic operation.",
+          "consequence": "Prevents 5 V logic overdrive on ESP32 ESD diodes while preserving crisp microsecond pulse edges (RC time constant < 50 ns on short harness) for accurate time-of-flight ranging.",
+          "rationale": "Prevents 5 V logic overdrive on ESP32 GPIO 22 while preserving microsecond pulse edges for ultrasonic ranging."
+        },
+        {
+          "choice": "ADR-03: Hysteresis Deadband (`>= 20.0 / <= 18.0 cm`, Rev B) over Full PID Loop for NFT Pumps",
+          "decision": "Used an explicit `>= 20.0 cm` single-point warning in Rev A and specified a `2.0 cm` deadband hysteresis (`LOW >= 20.0 cm`, `CLEAR <= 18.0 cm`) plus 5-sample median filtering for Rev B automated pump/refill actuation.",
+          "rejected": "Implementing a continuous PID controller with PWM proportional flow valve on a small on/off NFT submersible reservoir pump.",
+          "consequence": "Submersible AC/DC NFT circulation pumps are binary actuators that fail prematurely under rapid short-cycling; a `2.0 cm` hysteresis band prevents relay chatter across surface ripples without unnecessary proportional-valve gain tuning or hardware cost.",
+          "rationale": "Binary NFT circulation pumps require hysteresis deadband rather than continuous valve throttling to prevent relay short-cycling across surface ripples."
         }
       ],
       "verification_rows": [
         {
-          "metric": "Reservoir Level Interlock",
-          "target": "HC-SR04 Low-Water Cutoff",
-          "verified": ">= 20.0 cm alert threshold",
-          "method": "Hardware Bench + Lab 08",
-          "tier": "Bench"
+          "metric": "HC-SR04 Reservoir Low-Water Interlock",
+          "target": "Single-point Rev A cutoff at `20.0 cm`",
+          "verified": "`< 20.0 cm` `'CUKUP'` / `>= 20.0 cm` `'KURANG'` (`led1`/`led2`)",
+          "method": "Hardware Bench + `post_data.php` Inspection",
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Backend AppSec Hygiene",
-          "target": "Zero Raw SQL Concatenation",
-          "verified": "100% prepared statements + PHP syntax CI",
-          "method": "Code Audit + GitHub Actions",
-          "tier": "Automated CI"
+          "metric": "PHP/MySQLi AppSec & Schema Hygiene",
+          "target": "Zero raw SQL concat + strict float filter",
+          "verified": "`php -l` pass + `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` (`docs/schema.sql`)",
+          "method": "GitHub Actions (`Hydroponic PHP Security CI`)",
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "5 V to 3.3 V Logic Safety",
-          "target": "HC-SR04 ECHO Voltage Clamp",
-          "verified": "1 kOhm / 2 kOhm divider specified",
-          "method": "Pinout & Rev B Schematic",
-          "tier": "Automated CI"
+          "metric": "ESP32 Firmware Compile & Rev B `3.33 V` Math",
+          "target": "Zero compile errors + safe ECHO clamp",
+          "verified": "`arduino-cli` ESP32 pass; `1 kOhm / 2 kOhm` (`3.33 V`) verified",
+          "method": "GitHub Actions CI + Rev B Pinout Audit",
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "Hardware Demo Verification",
-          "target": "End-to-End Live Telemetry",
-          "verified": "2 recorded YouTube hardware demos",
-          "method": "Live Dashboard Capture",
-          "tier": "Bench"
+          "metric": "Live Hardware End-to-End Evidence",
+          "target": "Working ESP32 -> PHP/MySQL Dashboard Demo",
+          "verified": "2 live YouTube hardware demo videos (linked in Section 2)",
+          "method": "Recorded Hardware Bench Demonstrations",
+          "tier": "Bench",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "24 h Evaporation & Acoustic Thermal Drift",
+          "target": "Quantify DHT22 speed-of-sound error & margin",
+          "verified": "Trigger `>= 20.0 cm`; `0.475 cm` max thermal drift (Sim)",
+          "method": "Lab 08 SciPy Simulation (seed=42)",
+          "tier": "Simulation",
+          "badge_code": "SIMULATION"
         }
       ],
-      "what_broke": "Early ultrasonic readings showed occasional transient spikes from surface ripples inside the reservoir. Applying median filtering across consecutive HC-SR04 echo samples stabilized distance measurements and eliminated false low-water alerts.",
+      "what_broke": "Auditing `post_data.php` and bench telemetry behavior exposed two distinct reliability gaps: (1) a single-point `>= 20.0 cm` comparator without deadband or median filtering can chatter if surface ripples hover right on `20.0 cm`, and (2) while `post_data.php` prevents SQL injection via `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` and `view_data.php` requires login sessions, as-built `post_data.php` lacked an API bearer/HMAC token and HC-SR04 `ECHO` lacked a `1 kOhm / 2 kOhm` divider. All four items are now cleanly partitioned between As-Built (Rev A) and Hardened (Rev B).",
       "outcomes": [
-        "Delivered an end-to-end ESP32 + DHT22 + HC-SR04 hydroponic monitoring rig with >= 20.0 cm reservoir low-water alert.",
-        "Hardened the PHP/MySQL telemetry portal with parameterized prepared statements and published 2 live hardware demo videos.",
-        "Documented Lab 08 ultrasonic interlock verification and 5 V to 3.3 V ECHO pin protection."
+        "Delivered an ESP32 + DHT22 + HC-SR04 hydroponic telemetry node (`>= 20.0 cm` `'KURANG'` alert) backed by 2 recorded YouTube hardware demo videos.",
+        "Secured the LAMP ingestion layer (`post_data.php`, `docs/schema.sql`) with `FILTER_VALIDATE_FLOAT` and parameterized `mysqli_prepare` plus session-authenticated `view_data.php`, passing automated PHP/firmware CI.",
+        "Documented Rev B engineering upgrades: `>= 20.0 / <= 18.0 cm` deadband hysteresis (over PID), 5-sample median filtering, `1 kOhm / 2 kOhm` ECHO divider (`3.33 V`), bearer/HMAC ingest tokens, and `password_hash()`."
       ],
-      "equation": "Distance_cm = (t_echo_us * 0.0343) / 2 | Low-Water Alert := (Distance_cm >= 20.0 cm)",
-      "code_lang": "PHP 8 (Prepared-Statement SQLi-Safe Telemetry Ingest)",
-      "code_snippet": "$stmt = $conn->prepare(\n    'INSERT INTO hydroponic_logs (temp_c, humidity_pct, distance_cm, alert_flag) VALUES (?, ?, ?, ?)'\n);\n$alertFlag = ($distanceCm >= 20.0) ? 1 : 0;\n$stmt->bind_param('dddi', $tempC, $humidityPct, $distanceCm, $alertFlag);\n$stmt->execute();",
+      "equation": "Distance_cm = (t_echo_us * 0.034) / 2 | Rev A: >= 20.0 cm ('KURANG') | Rev B: Hysteresis >= 20.0 / <= 18.0 cm & V_echo = 5.0 * (2/3) = 3.33 V",
+      "code_lang": "PHP 8 (Verbatim As-Built post_data.php · Rev B Adds HMAC Token & Hysteresis)",
+      "code_snippet": "// As-Built Rev A (post_data.php): FILTER_VALIDATE_FLOAT + parameterized mysqli_prepare (docs/schema.sql)\n$temperature = filter_input(INPUT_POST, 'temperature', FILTER_VALIDATE_FLOAT);\n$humidity    = filter_input(INPUT_POST, 'humidity', FILTER_VALIDATE_FLOAT);\n$distance    = filter_input(INPUT_POST, 'distance', FILTER_VALIDATE_FLOAT);\nif ($temperature === false || $humidity === false || $distance === false) { http_response_code(400); exit; }\n$led1_status = ($distance < 20.0) ? 1 : 0;\n$led2_status = ($distance >= 20.0) ? 1 : 0; // Rev B: deadband >= 20.0 / <= 18.0 cm + API token\n$status_air  = ($distance < 20.0) ? 'CUKUP' : 'KURANG';\n$stmt = $conn->prepare(\n    'INSERT INTO data (temperature, humidity, distance, led1_status, led2_status, status_air) VALUES (?, ?, ?, ?, ?, ?)'\n);\n$stmt->bind_param('dddiis', $temperature, $humidity, $distance, $led1_status, $led2_status, $status_air);\n$stmt->execute();",
       "gallery": [],
       "diagrams": [
         {
@@ -1152,7 +1730,57 @@
           "alt_id": "Grafik simulasi Colab interlock ultrasonik HC-SR04 tangki hidroponik"
         }
       ],
-      "next_slug": "smart-parking-telemetry"
+      "next_slug": "smart-parking-telemetry",
+      "svg_tab_label": "Pinout & Wiring SVG",
+      "photo_tab_label": "Static Poster / Schematic",
+      "static_btn_label": "Static Poster / Schematic",
+      "has_physical_photos": false,
+      "static_evidence_badge": "ILLUSTRATIVE 3D RENDER",
+      "static_schematic_badge": "TECHNICAL SCHEMATIC",
+      "sec2_3d_sub": "Illustrative 3D reconstruction of the ESP32 hydroponic climate and ultrasonic reservoir monitor (no still bench photos; verified via 2 live hardware demo videos on YouTube, PHP/MySQLi CI, and Lab 08 simulation). Drag to orbit, toggle X-Ray Housing, or inspect the Pinout SVG and Cycles poster.",
+      "demo_videos": [
+        {
+          "label": "Demo Video 1 (YouTube)",
+          "url": "https://youtu.be/wnlTxblHokY"
+        },
+        {
+          "label": "Demo Video 2 (YouTube)",
+          "url": "https://youtu.be/6qaqLRQbFCo"
+        }
+      ],
+      "fmea_title": "Reservoir Hardware & AppSec FMEA Matrix (Hydroponic Telemetry)",
+      "fmea_rows": [
+        {
+          "mode": "HC-SR04 5 V `ECHO` Overdrives 3.3 V ESP32 `GPIO 22`",
+          "impact": "Long-term clamp-diode stress or damaged ESP32 GPIO input pin.",
+          "mitigation": "Rev B installs `1 kOhm / 2 kOhm` resistive divider (`3.33 V`) or 3.3 V-native `HC-SR04P` / waterproof `JSN-SR04T` ultrasonic module.",
+          "status": "Disclosed + Rev B"
+        },
+        {
+          "mode": "Surface Ripple / Acoustic Echo Spike Near `20.0 cm`",
+          "impact": "Transient false `'KURANG'` alerts or relay short-cycling under single-point Rev A threshold.",
+          "mitigation": "Lab 08 quantifies DHT22 speed-of-sound drift (`0.475 cm` max); Rev B adds 5-sample median filter + `>= 20.0 / <= 18.0 cm` deadband hysteresis.",
+          "status": "Sim + Rev B Spec"
+        },
+        {
+          "mode": "SQL Injection / Malformed Telemetry Payload on `post_data.php`",
+          "impact": "Database corruption, auth bypass, or stored XSS inside operator dashboard.",
+          "mitigation": "`FILTER_VALIDATE_FLOAT`, `mysqli_prepare` parameterized SQL (`docs/schema.sql`), and `htmlspecialchars()` escaping verified 100% in PHP CI.",
+          "status": "As-Built CI Verified"
+        },
+        {
+          "mode": "Unauthenticated `post_data.php` Write & SHA-256 `login.php`",
+          "impact": "LAN client could spoof sensor rows or offline-crack legacy SHA-256 password hashes.",
+          "mitigation": "As-built isolates dashboard reads via `login.php` session; Rev B enforces HMAC/bearer API token on `post_data.php`, HTTPS/TLS, and `password_hash()` (Argon2id/bcrypt).",
+          "status": "Disclosed + Rev B"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built (Rev A · Bench Node + Prepared-SQL Portal)",
+        "rev_a": "Single-point threshold (`< 20.0 cm` `'CUKUP'` vs `>= 20.0 cm` `'KURANG'`), `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` in `post_data.php` (as-built unauthenticated write endpoint), session-authenticated `view_data.php` via `login.php`, normalized `docs/schema.sql` (`sensor_data.data`), and 2 live YouTube hardware demos.",
+        "rev_b_label": "Hardened Target (Rev B · Production Telemetry & Pump Control)",
+        "rev_b": "Add `>= 20.0 cm / <= 18.0 cm` deadband hysteresis + 5-sample median filter to prevent NFT pump short-cycling, install `1 kOhm / 2 kOhm` ECHO divider (`3.33 V`) or waterproof `JSN-SR04T`, require bearer/HMAC API token + TLS on `post_data.php`, and migrate `login.php` to `password_hash()`."
+      }
     },
     {
       "id": "smart-parking-telemetry",
@@ -1163,7 +1791,7 @@
       "badge": "DUAL-MCU EMBEDDED HARDWARE",
       "title": "Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor",
       "org": "Universitas Islam Indonesia · Embedded Systems · 2024 - 2025",
-      "summary": "Bench-tested an Arduino Uno + ESP8266 9,600 bps UART bridge multiplexing 4 sensor channels (TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration, and DHT22 thermal alert >= 32.0 °C) to Blynk mobile telemetry. Companion 10,000-trial Monte Carlo simulation (Lab 09) verifies 100.00% simulated IR bay separation and audits UART offset boundary collisions.",
+      "summary": "Bench-tested an Arduino Uno + ESP8266 9,600 bps UART bridge multiplexing 4 sensor channels (TCRT5000 IR bay occupancy, LDR dark-zone lighting, SW-420 vibration, and DHT22 thermal alert >= 32.0 °C) with local LEDs (`D8-D11`) and `D12 Alarm Buzzer` fault alerting to Blynk telemetry. Companion 10,000-trial Monte Carlo simulation (Lab 09) verifies 100.00% simulated IR bay separation and audits all 4 UART offset domains.",
       "metrics": [
         "9,600 bps Dual-MCU UART",
         "100.00% IR Sep (Simulation)",
@@ -1191,63 +1819,101 @@
       },
       "lab_slug": "09-smart-parking-safety-telemetry",
       "sim_id": "sim-naive-bayes",
+      "pbr_scene": "pbr-smart-parking",
+      "pbr_default_mode": "occupied",
+      "pinout": {
+        "src": "assets/diagrams/pinout_09_smart_parking.svg",
+        "w": 960,
+        "h": 560,
+        "status_en": "STATUS: DERIVED FROM FIRMWARE + PROPOSED REV B",
+        "status_id": "STATUS: DITURUNKAN DARI FIRMWARE + USULAN REV B",
+        "caption": "Dual-MCU Smart Parking Pinout: Arduino Uno + ESP8266 9,600 bps UART (Rev B: 5 V -> 3.3 V Divider & D6 Decoupling)",
+        "caption_id": "Skema Pinout Parkir Cerdas Dual-MCU: Arduino Uno + ESP8266 UART 9.600 bps (Rev B: Pembagi 5 V -> 3,3 V & Pemisahan D6)",
+        "alt": "Firmware-synced dual-MCU Arduino Uno and ESP8266 UART pinout schematic with Rev B level shifting",
+        "alt_id": "Skema pinout dual-MCU Arduino Uno dan ESP8266 UART sinkron firmware dengan pembagi tegangan Rev B"
+      },
       "repo_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry",
       "context": "Standard ESP8266 NodeMCU boards expose only a single analog ADC pin, which is insufficient for simultaneous analog TCRT5000 reflective IR occupancy sensing and LDR ambient light detection alongside digital DHT22 and SW-420 safety sensors.",
       "constraints": [
-        "Offload multi-channel analog/digital sensing to an Arduino Uno (6x 10-bit ADC) and stream offset-encoded frames over a 9,600 bps 8N1 UART link to an ESP8266 Wi-Fi gateway.",
-        "Label the 10,000-trial 100.00% TCRT5000 bay separation metric explicitly as Simulation (Lab 09 Monte Carlo threshold audit).",
-        "Step down the 5 V Arduino Uno TX line to 3.3 V before ESP8266 RX using a resistive voltage divider and clamp LDR ADC values <= 999 to prevent +1000/+2000 UART channel-code overlap."
+        "Offload multi-channel analog/digital sensing (`A0` LDR, `A1` TCRT5000, `D6` DHT22, `D7` SW-420) and local deterministic alerting (`D8-D11` status LEDs + `D12 Alarm Buzzer`) to Arduino Uno, streaming 4-channel offset frames over 9,600 bps 8N1 UART (`240 bits = 4 ch x 6 B x 10-bit = 25.0 ms`) to ESP8266.",
+        "Label the 10,000-trial 100.00% TCRT5000 bay separation metric (`<= 850` ADC) explicitly as Simulation (Lab 09 Monte Carlo threshold audit).",
+        "Protect ESP8266 3.3 V RX (`GPIO 14`) from 5 V Uno TX (`D2`) via a Rev B `1 kOhm / 2 kOhm` divider, resolve the as-built `D6` pin alias (`DHTPIN` vs `pinIRd`), and clamp ALL 4 UART domains (`V0_LDR: 0..999`, `V1_TCRT: 0..1023`, `V2_DHT: 0..99`, `V3_SW420: 0..1`) to prevent offset collisions."
       ],
-      "decision": "Retrospective ADR: Partitioned sensor acquisition (Arduino Uno) from Wi-Fi/Blynk networking (ESP8266) across a 9,600 bps UART link (25.0 ms 4-channel burst time) and added a formal boundary audit in Lab 09 catching the 24-code overlap when raw LDR ADC exceeds 999.",
+      "decision": "Architecture Decision: Partitioned deterministic 5 V sensor sampling plus local `D8-D11` LED / `D12 Alarm Buzzer` actuation (Arduino Uno) from blocking Wi-Fi/Blynk networking (ESP8266) across a 9,600 bps 8N1 UART bridge (`25.0 ms` burst for `240 bits`), while auditing and clamping all four offset-encoded channel domains in Lab 09.",
       "tradeoffs": [
         {
-          "choice": "Dual-MCU Arduino Uno + ESP8266 UART Split over Analog Multiplexer",
-          "rationale": "Uses off-the-shelf lab hardware to isolate real-time ADC sampling and relay actuation from Wi-Fi reconnect delays."
+          "choice": "ADR-01: Split Dual-MCU (Uno Real-Time Sensors + `D12` Buzzer vs Blocking Wi-Fi ESP8266)",
+          "decision": "Dedicated Arduino Uno (6x 10-bit ADC, 5 V native) to continuous sensor polling and local `D8-D11` LED + `D12 Alarm Buzzer` alerting while offloading Wi-Fi/Blynk reconnects to ESP8266 over SoftwareSerial UART.",
+          "rejected": "Single ESP8266 NodeMCU with external analog multiplexer, where blocking Blynk/Wi-Fi retries stall local sensor and buzzer alerting.",
+          "consequence": "Keeps local bay LEDs and `D12` fire/vibration buzzer operational even when Wi-Fi drops, at the cost of a 9,600 bps serial bridge requiring a Rev B `1 kOhm / 2 kOhm` 5 V -> 3.3 V divider.",
+          "rationale": "Isolates real-time 5 V ADC sampling and local LED / D12 alarm buzzer actuation from blocking ESP8266 Wi-Fi reconnect delays."
         },
         {
-          "choice": "Clamped Offset Framing (<= 999) + 5 V to 3.3 V UART Divider",
-          "rationale": "Resolves the Lab 09 boundary audit finding where raw 10-bit ADC values 1000-1023 on V0 (+1000) collided with V1 (+2000), while protecting ESP8266 3.3 V UART RX."
+          "choice": "ADR-02: Full 4-Channel UART Domain Clamping (`V0..V3`) + Rev B `1 kOhm / 2 kOhm` Divider",
+          "decision": "Audited every offset channel band (`V0_LDR +1000` clamped `0..999`, `V1_TCRT +2000` `0..1023`, `V2_DHT +200` clamped `0..99` so it never collides with `V3_SW420 +300` `0..1`) and specified a `1 kOhm / 2 kOhm` UART divider.",
+          "rejected": "Unclamped integer offset framing where `LDR 1000..1023` collides with `V1 +2000` and `DHT >= 100` collides with `V3 +300`, plus direct 5 V TX -> 3.3 V RX wiring.",
+          "consequence": "Eliminates all 24 `V0/V1` overlap codes and protects ESP8266 `GPIO 14` (`3.33 V`); Rev B migrates from offset integers to an explicit CRC-8 framed binary/CSV packet.",
+          "rationale": "Closes all 4-channel offset collision boundaries (V0..V3) while clamping 5 V Uno TX to 3.33 V at ESP8266 RX."
+        },
+        {
+          "choice": "ADR-03: TCRT5000 Ambient-Light Threshold Calibration (`<= 850`) & `D12` Buzzer Fault Logic",
+          "decision": "Calibrated TCRT5000 reflective IR occupancy against bench baselines (`1000` vacant vs `550` occupied, threshold `<= 850`, verified `100.00%` in Lab 09 Monte Carlo) and tied `D12 Alarm Buzzer` to DHT22 `>= 32.0 °C` and SW-420 impact triggers.",
+          "rejected": "Using uncalibrated digital comparator output (`pinIRd`) alone, which proved sensitive to ambient daylight drift and collided with `DHTPIN` on `D6`.",
+          "consequence": "Delivers clean analog occupancy separation with debounce margin in Rev B and deterministic local audible alerting via `D12`, while decoupling `pinIRd` off `D6`.",
+          "rationale": "Analog TCRT5000 calibration (<= 850) avoids digital-comparator drift and frees D6 exclusively for DHT22 while D12 buzzer handles local safety faults."
         }
       ],
       "verification_rows": [
         {
-          "metric": "TCRT5000 IR Bay Separation (Sim)",
-          "target": "10,000-Trial Monte Carlo @ ADC 850",
-          "verified": "100.00% (Simulation, FP=0, FN=0)",
+          "metric": "4-Sensor Bench Calibration & `D12` Alarm Buzzer",
+          "target": "TCRT5000 / LDR / DHT22 / SW-420 + `D12` Buzzer",
+          "verified": "TCRT `1000/550`, LDR `418/863`, DHT `>= 32.0 °C`, SW-420 `0/1`",
+          "method": "Hardware Bench Firmware (`smart-parking-arduino-uno.ino`)",
+          "tier": "Bench",
+          "badge_code": "BENCH"
+        },
+        {
+          "metric": "TCRT5000 IR Bay Separation (Lab 09)",
+          "target": "10,000-Trial Monte Carlo @ ADC `<= 850`",
+          "verified": "100.00% separation (`FP = 0, FN = 0`, Simulation)",
           "method": "Lab 09 Monte Carlo Simulation",
-          "tier": "Simulation"
+          "tier": "Simulation",
+          "badge_code": "SIMULATION"
         },
         {
-          "metric": "UART 4-Channel Burst Time",
-          "target": "9,600 bps 8N1 (240 bits)",
-          "verified": "25.0 ms deterministic burst",
+          "metric": "UART 4-Channel Burst Latency",
+          "target": "9,600 bps 8N1 (`4 ch x 6 B x 10-bit = 240 bits`)",
+          "verified": "`240 / 9600 = 25.0 ms` deterministic burst",
           "method": "Lab 09 Framing Analysis",
-          "tier": "Bench"
+          "tier": "Bench",
+          "badge_code": "BENCH"
         },
         {
-          "metric": "Boundary Collision Audit",
-          "target": "Zero V0/V1 Channel Overlap",
-          "verified": "Caught 24-code edge case; clamp <= 999",
-          "method": "Lab 09 Boundary Audit",
-          "tier": "Bench"
+          "metric": "4-Channel Offset Collision Audit (`V0..V3`)",
+          "target": "Zero overlap across `V0/V1/V2/V3` bands",
+          "verified": "Caught 24 `V0/V1` + `V2/V3` edge bounds; full clamp verified",
+          "method": "Lab 09 Boundary Audit & Pytest CI",
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
         },
         {
-          "metric": "Thermal & Lighting Triggers",
-          "target": "DHT22 & LDR Auto-Light",
-          "verified": ">= 32.0 °C alert · LDR >= 600 (14 h duty sim)",
-          "method": "Bench Firmware + Lab 09",
-          "tier": "Simulation"
+          "metric": "Dual-MCU Firmware Compilation CI",
+          "target": "Arduino Uno + ESP8266 clean build",
+          "verified": "`arduino-cli` Uno + ESP8266 CI pass; `D6` alias documented",
+          "method": "GitHub Actions (`iot-smart-parking-safety-telemetry`)",
+          "tier": "CI-Test",
+          "badge_code": "CI-TEST"
         }
       ],
-      "what_broke": "Auditing the 10-bit offset encoding in Lab 09 revealed that raw LDR readings above 999 (1000-1023) added to the +1000 channel offset produced codes 2000-2023, overlapping the V1 TCRT5000 band (+2000). Clamping V0 to <= 999 or shifting V1 to +3000 eliminates the collision completely.",
+      "what_broke": "Auditing the 10-bit offset encoding in Lab 09 revealed that raw LDR readings above 999 (1000-1023) added to the +1000 channel offset produced codes 2000-2023, overlapping the V1 TCRT5000 band (+2000), while inspecting `smart-parking-arduino-uno.ino` also flagged that `DHTPIN` and `pinIRd` both referenced digital pin 6. Clamping V0 <= 999, reassigning `pinIRd` off D6, and adding a 1 kOhm / 2 kOhm divider on Uno TX -> ESP8266 RX resolve all three issues in Rev B.",
       "outcomes": [
         "Built a bench-tested Arduino Uno + ESP8266 dual-MCU parking monitor uniting TCRT5000, LDR, SW-420, and DHT22 sensors.",
         "Documented Lab 09 Monte Carlo simulation (100.00% simulated bay separation at ADC 850) and UART framing boundary fix.",
         "Specified 5 V to 3.3 V resistive divider protection on the Arduino TX -> ESP8266 RX serial bridge."
       ],
-      "equation": "UART_code(ch, adc) = Offset(ch) + min(adc, 999) | Burst_ms = (240 bits / 9600 bps) * 1000 = 25.0 ms",
-      "code_lang": "Python (Dual-MCU UART Offset Framing Boundary Check)",
-      "code_snippet": "def encode_uart_channel(channel: str, raw_val: int) -> int:\n    offsets = {'V0_LDR': 1000, 'V1_TCRT': 2000, 'V2_DHT': 200, 'V3_SW420': 300}\n    clamped = min(max(raw_val, 0), 999) if channel == 'V0_LDR' else raw_val\n    return offsets[channel] + clamped\n# Clamping V0_LDR <= 999 prevents 24 overlapping codes against V1_TCRT (+2000)",
+      "equation": "Burst_ms = (4 ch * 6 B * 10-bit 8N1) / 9600 bps = 240 / 9.6 = 25.0 ms | Domains: V0[0..999]+1000, V1[0..1023]+2000, V2[0..99]+200, V3[0..1]+300",
+      "code_lang": "Python (Dual-MCU 4-Channel UART Domain Clamp & Framing Audit)",
+      "code_snippet": "CHANNEL_SPECS = {\n    'V0_LDR':   (1000, 0, 999),   # Clamped <= 999 so max 1999 never hits V1 (+2000)\n    'V1_TCRT':  (2000, 0, 1023),  # 10-bit ADC range 2000..3023 (threshold <= 850)\n    'V2_DHT':   (200,  0, 99),    # Clamped <= 99  so max 299  never hits V3 (+300)\n    'V3_SW420': (300,  0, 1),     # Binary impact flag 300..301 (triggers D12 Buzzer)\n}\ndef encode_uart_channel(channel: str, raw_val: int) -> int:\n    offset, lo, hi = CHANNEL_SPECS[channel]\n    return offset + min(max(int(raw_val), lo), hi)\n# 4 channels x 6 ASCII bytes x 10-bit 8N1 (1 start + 8 data + 1 stop) = 240 bits -> 25.0 ms @ 9,600 bps",
       "gallery": [],
       "diagrams": [
         {
@@ -1267,7 +1933,47 @@
           "alt_id": "Grafik simulasi Colab ambang batas ADC parkir cerdas dan audit framing UART"
         }
       ],
-      "next_slug": "motor-scada"
+      "next_slug": "motor-scada",
+      "svg_tab_label": "Pinout & Wiring SVG",
+      "photo_tab_label": "Static Poster / Schematic",
+      "static_btn_label": "Static Poster / Schematic",
+      "has_physical_photos": false,
+      "static_evidence_badge": "ILLUSTRATIVE 3D RENDER",
+      "static_schematic_badge": "TECHNICAL SCHEMATIC",
+      "sec2_3d_sub": "Illustrative 3D reconstruction of the Dual-MCU Smart Parking node (Arduino Uno 5 V acquisition + D8-D11 LEDs + D12 Alarm Buzzer bridged via 9,600 bps UART to ESP8266 Wi-Fi; no still bench photos). Drag to orbit, toggle X-Ray Housing, or inspect the Pinout SVG and Cycles poster.",
+      "fmea_title": "Dual-MCU Hardware & UART Framing FMEA Matrix",
+      "fmea_rows": [
+        {
+          "mode": "5 V Uno TX (`D2`) Into 3.3 V ESP8266 RX (`GPIO 14`)",
+          "impact": "Overvoltage stress on ESP8266 UART RX pin during continuous 9,600 bps bursts.",
+          "mitigation": "Rev B inserts `1 kOhm / 2 kOhm` resistive divider (`V_rx = 3.33 V`) on Uno TX -> ESP8266 RX.",
+          "status": "Disclosed + Rev B"
+        },
+        {
+          "mode": "4-Channel UART Offset Domain Collision (`V0..V3`)",
+          "impact": "`V0_LDR` (`1000..1023` + `1000`) misparsed as `V1_TCRT` (`+2000`), or `V2_DHT >= 100` misparsed as `V3_SW420` (`+300`).",
+          "mitigation": "Enforce strict domain clamps (`V0: 0..999`, `V1: 0..1023`, `V2: 0..99`, `V3: 0..1`) in Rev B firmware; long-term upgrade to CRC-8 framed protocol.",
+          "status": "Lab 09 Audit + Rev B"
+        },
+        {
+          "mode": "Pin `D6` Alias (`DHTPIN` & `pinIRd` Both Assigned `6`)",
+          "impact": "Reading `pinIRd` contends with DHT22 1-Wire timing on digital pin `D6`.",
+          "mitigation": "Firmware relies on analog `A1` (`TCRT5000`) for primary detection; Rev B removes/reassigns `pinIRd` to `D5` so `D6` is dedicated solely to DHT22.",
+          "status": "Disclosed + Rev B"
+        },
+        {
+          "mode": "Wi-Fi / Blynk Cloud Disconnect",
+          "impact": "Mobile dashboard stalls during garage Wi-Fi outage.",
+          "mitigation": "Split Dual-MCU architecture keeps Uno sensor loop, `D8-D11` bay LEDs, and `D12 Alarm Buzzer` (`>= 32.0 °C` / SW-420 impact) running autonomously offline.",
+          "status": "As-Built Verified"
+        }
+      ],
+      "rev_delta": {
+        "rev_a_label": "As-Built Bench Rig (Rev A · Uno + ESP8266 UART)",
+        "rev_a": "Arduino Uno (`A0` LDR, `A1` TCRT5000, `D6` DHT22, `D7` SW-420, `D8-D11` LEDs, `D12` Alarm Buzzer, `D2/D3` UART 9,600 bps) -> ESP8266 (`GPIO 14/12`) -> Blynk `V0..V3`; direct 5 V TX wiring and unused `pinIRd = 6` alias present.",
+        "rev_b_label": "Hardened Target (Rev B · Safe Framing & Level Shift)",
+        "rev_b": "Insert `1 kOhm / 2 kOhm` UART TX divider (`3.33 V`), clamp all 4 channel domains (`V0: 0..999`, `V1: 0..1023`, `V2: 0..99`, `V3: 0..1`) or migrate to CRC-8 packets, remove `pinIRd` from `D6`, and add multi-sample debounce on TCRT5000 ambient light."
+      }
     }
   ],
   "all_projects": [
@@ -1311,7 +2017,7 @@
       "primary_label": "Case Study",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "lab_label": "Grid Lab 01",
-      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
+      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/ieee1366_pdkb_analyzer.py"
     },
     {
       "num": "03",
@@ -1332,7 +2038,7 @@
       "primary_label": "Case Study",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "lab_label": "Solar Lab 01",
-      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
+      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/offgrid_pv_sizer.py"
     },
     {
       "num": "04",
@@ -1429,7 +2135,7 @@
       "badge": "IIOT + HARDENED PHP/MYSQL",
       "title": "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
       "org": "UII Electronic Systems Design · 2024 - 2025",
-      "summary": "Real-time hydroponic telemetry rig combining DHT22 climate sensing and HC-SR04 ultrasonic depth interlock (>= 20.0 cm alert) streaming into an authenticated, prepared-statement (SQLi-safe) PHP/MySQL web dashboard.",
+      "summary": "Real-time hydroponic telemetry rig combining DHT22 climate sensing and HC-SR04 ultrasonic depth threshold (>= 20.0 cm alert) streaming into a prepared-statement (SQLi-safe) PHP/MySQL ingest API and session-authenticated dashboard.",
       "metrics": "HC-SR04 >= 20.0 cm safety interlock · Prepared SQL AppSec · 2 demo videos",
       "stack": [
         "ESP32",
@@ -1493,7 +2199,7 @@
       "proof": "Window A (5 complete months): -53.4% SAIDI / -68.4% SAIFI · 0 HSE/K3 incidents",
       "case_url": "projects/pln-20kv-pdkb/",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
-      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
+      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/ieee1366_pdkb_analyzer.py"
     },
     {
       "year": "2025 - 2026",
@@ -1502,7 +2208,7 @@
       "proof": "6 solar LED points · ~11-12 h/night (~1 week test) · DOI 10.66031/jupamu.v1i3.297",
       "case_url": "projects/kkn-rth-cingkrang-solar/",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
-      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
+      "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/offgrid_pv_sizer.py"
     },
     {
       "year": "2025",
@@ -1564,11 +2270,11 @@
     {
       "domain": "Industrial Automation",
       "standards": "IEC 61131-3 (LAD/FBD/SCL), ANSI/ISA-101 / IEC 63303 & ISA-18.2",
-      "stack": "Siemens S7-1200 + TIA Portal S7-PLCSIM, Beckhoff TwinCAT 3, AutoCAD Electrical"
+      "stack": "Siemens S7-1200 (TIA Portal LAD/FBD/SCL), Beckhoff TwinCAT 3, AutoCAD Electrical (Exposure)"
     },
     {
       "domain": "IIoT & Edge ML",
-      "standards": "FreeRTOS deterministic tasks, Sparkplug B quality tags",
+      "standards": "FreeRTOS deterministic tasks, MQTT ThingsBoard telemetry",
       "stack": "ESP32, Arduino UNO, MAX485 RS-485 Modbus RTU, SIM7000E 4G LTE, emlearn C99"
     },
     {
@@ -1595,7 +2301,7 @@
       },
       {
         "period": "Oct - Nov 2024",
-        "org": "PT PLN (Persero) · Utility Distribution Operations",
+        "org": "PT PLN (Persero) UP3 Surakarta (Sukoharjo)",
         "role": "20 kV Electrical Distribution Intern · Sukoharjo",
         "bullets": [
           "Executed HSE/K3-supervised inspections across energized 20 kV switchgear, transformers, PMT circuit breakers, LBS/DS, and protection relays during PEPARNAS XVII standby (0 incidents, 0 unplanned outages).",
@@ -1632,17 +2338,17 @@
       {
         "tag": "STAR 01 · COMMUNITY ENERGY PUBLICATION",
         "title": "Community-Service Solar LED Lighting Study (RTH Cingkrang, Gunung Kidul)",
-        "body": "Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran roughly 11 to 12 hours per night, and less on overcast days (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297)."
+        "body": "Situation: Public evening zones (stage, garden, and parking) at RTH Cingkrang, Gunung Kidul lacked lighting without village maintenance budget for recurring grid bills or IoT subscriptions. Action: Co-deployed six standalone dusk-to-dawn solar LED lighting points during KKN UII Angkatan 70 and audited primary field observations conservatively against internal paper contradictions. Result: Observed roughly 11 to 12 h/night over ~1 week of testing (shorter on overcast days) and published as co-author in JUPAMU Vol. 1 No. 3 (DOI 10.66031/jupamu.v1i3.297)."
       },
       {
         "tag": "STAR 02 · UTILITY HSE/K3 DISCIPLINE",
         "title": "Zero-Incident 20 kV PEPARNAS XVII Utility Standby",
-        "body": "Executed live 20 kV switchgear diagnostics alongside PDKB crews across regional distribution feeders during PEPARNAS XVII standby with zero HSE/K3 safety incidents, zero unplanned outages, and verified Window A reliability gains (-53.4% SAIDI, -68.4% SAIFI)."
+        "body": "Situation: Energized 20 kV medium-voltage feeders required continuous power continuity during PEPARNAS XVII national standby and regional PDKB maintenance, while monthly reliability CSV logs had an incomplete February baseline. Action: Supported HSE/K3-supervised inspections across PMT, LBS, DS, and protection relays, then standardized IEEE 1366 evaluation on uniform Window A (Jan + Mar-Jun) while quarantining unverified cumulative kWh totals. Result: Zero HSE/K3 incidents and zero unplanned outages during standby, with auditable Window A reductions of -53.4% SAIDI (53.45%) and -68.4% SAIFI (68.39%)."
       },
       {
         "tag": "STAR 03 · OT-IT TRANSLATION",
         "title": "Shop-Floor Contactor Panels to Audited Enterprise APIs",
-        "body": "Problem: 15 kW motor protection hardware and multi-division cost estimation ran in separate teams without a shared verification baseline. Action: aligned electromechanical protection specs and audited Laravel API boundaries under NDA compliance. Result: deterministic FreeRTOS firmware (10 ms Core 0 HMI / 500 ms Core 1 OT) alongside 394 PHPUnit tests passing 100%."
+        "body": "Situation: 15 kW motor protection hardware and multi-division manufacturing cost estimation operated across separate engineering teams without shared deterministic testing or tamper-evident records. Action: Engineered dual-core ESP32 FreeRTOS protection (Core 1 Modbus RTU / Core 0 Web HMI) alongside a Laravel 11 SoD RBAC cost-governance architecture using anonymized NDA-safe sample parameters. Result: Verified 500 ms Core 1 OT polling isolated from 10 ms Core 0 Web HMI and 394 PHPUnit tests (> 6,255 assertions) passing 100% with -85% HTTP 304 ETag payload."
       }
     ]
   },
@@ -1769,28 +2475,28 @@
           "name": "PWM SCC & XL4015 Buck DC-DC",
           "count": 2,
           "href": "projects/solar-paddy-telemetry/"
-        },
-        {
-          "name": "AutoCAD Electrical",
-          "count": 2,
-          "href": "projects/motor-scada/"
         }
       ],
       "exposure": [
         {
-          "name": "ETAP Load-Flow / Protection",
+          "name": "ETAP Load-Flow (Exposure / Coursework)",
           "count": 1,
-          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
+          "href": "#about"
         },
         {
-          "name": "LTspice & Proteus",
+          "name": "LTspice & Proteus (Exposure / Coursework)",
           "count": 1,
-          "href": "projects/s7-1200-plc-suite/"
+          "href": "#about"
         },
         {
-          "name": "Blender 3D IP Enclosures",
+          "name": "AutoCAD Electrical (Exposure)",
           "count": 1,
-          "href": "projects/solar-paddy-telemetry/"
+          "href": "projects/motor-scada/"
+        },
+        {
+          "name": "Blender 4.2 CAD-as-Code",
+          "count": 10,
+          "href": "3d-showcase/"
         }
       ]
     },
@@ -1832,9 +2538,9 @@
           "href": "projects/s7-1200-plc-suite/"
         },
         {
-          "name": "S7-PLCSIM Validation",
+          "name": "Python 10k-Scan PLC Fuzzer (Sim)",
           "count": 1,
-          "href": "projects/s7-1200-plc-suite/"
+          "href": "labs/06-plc-s7-1200-scan-interlock/"
         },
         {
           "name": "NVS Flash Fault Latching",
@@ -1854,7 +2560,7 @@
       ],
       "exposure": [
         {
-          "name": "TwinSAFE & Scope View",
+          "name": "TwinCAT 3 Scope / Simulation (Exposure)",
           "count": 1,
           "href": "projects/s7-1200-plc-suite/"
         },
@@ -1864,9 +2570,9 @@
           "href": "projects/smart-parking-telemetry/"
         },
         {
-          "name": "PID Thermal & Level Loops",
+          "name": "Hysteresis & Threshold Control Loops",
           "count": 2,
-          "href": "projects/hydroponic-telemetry/"
+          "href": "projects/s7-1200-plc-suite/"
         }
       ]
     },
@@ -1903,9 +2609,9 @@
       ],
       "applied": [
         {
-          "name": "MQTT & Sparkplug B Tags",
+          "name": "MQTT Telemetry (ThingsBoard)",
           "count": 2,
-          "href": "scada/"
+          "href": "projects/motor-scada/"
         },
         {
           "name": "MikroTik VLAN / Routing (UKK)",
@@ -1930,17 +2636,17 @@
       ],
       "exposure": [
         {
-          "name": "IEC 62443-3-2 Segmentation",
+          "name": "IEC 62443-3-2 Segmentation (Exposure)",
           "count": 1,
           "href": "#purdue-section"
         },
         {
-          "name": "NIST SP 800-82 Rev. 3",
+          "name": "NIST SP 800-82 Rev. 3 (Exposure)",
           "count": 1,
           "href": "#purdue-section"
         },
         {
-          "name": "OPC UA Concepts",
+          "name": "OPC UA Concepts (Exposure)",
           "count": 1,
           "href": "#standards"
         }
@@ -1994,7 +2700,7 @@
           "href": "projects/enterprise-cost-governance/"
         },
         {
-          "name": "ETag Caching & SSE",
+          "name": "HTTP 304 ETag Caching",
           "count": 1,
           "href": "projects/enterprise-cost-governance/"
         },
@@ -2005,11 +2711,6 @@
         }
       ],
       "exposure": [
-        {
-          "name": "RBAC Governance Controls",
-          "count": 1,
-          "href": "projects/enterprise-cost-governance/"
-        },
         {
           "name": "RFC 9457 Problem JSON",
           "count": 1,
@@ -2039,7 +2740,7 @@
         },
         {
           "name": "GitLab CI/CD & Dual-Forge",
-          "count": 8,
+          "count": 9,
           "href": "#telemetry"
         },
         {
@@ -2092,9 +2793,9 @@
       ],
       "exposure": [
         {
-          "name": "MATLAB / Simulink",
+          "name": "MATLAB / Simulink (Exposure / Coursework)",
           "count": 1,
-          "href": "#standards"
+          "href": "#about"
         },
         {
           "name": "CycloneDX 1.6 SBOM & Gitleaks",
@@ -2102,7 +2803,7 @@
           "href": "#telemetry"
         },
         {
-          "name": "Docs-as-Code (Jinja2 / PDF/A)",
+          "name": "Docs-as-Code (Jinja2 / WeasyPrint PDF)",
           "count": 2,
           "href": "#dossier"
         }
@@ -2121,8 +2822,8 @@
     },
     {
       "id": "solo",
-      "label": "Surakarta, ID",
-      "role": "PT PLN (Persero) · 20 kV PDKB Reliability (Window A)",
+      "label": "Surakarta / Sukoharjo, ID",
+      "role": "PT PLN (Persero) UP3 Surakarta (Sukoharjo) · 20 kV PDKB Reliability (Window A)",
       "lat": -7.5755,
       "lng": 110.8243,
       "kind": "field",

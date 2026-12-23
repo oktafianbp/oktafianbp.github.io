@@ -17,11 +17,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/source-serif-4-600.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  
-  <link rel="stylesheet" href="../../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="Enforcing Role-Based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks | Engineering Field Note">
   <meta property="og:description" content="Architectural patterns from a multi-division manufacturing cost estimation and pricing automation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.">
@@ -36,15 +31,26 @@
   <meta name="twitter:description" content="Architectural patterns from a multi-division manufacturing cost estimation and pricing automation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../../scripts/theme-boot.js?v=21.0.0"></script>
-  <link rel="stylesheet" href="../../styles/tokens.css?v=21.0.0">
+  <script src="../../scripts/theme-boot.js?v=21.3.1"></script>
+  <link rel="stylesheet" href="../../styles/core.min.css?v=21.3.1">
   
-  <link rel="stylesheet" href="../../styles/monograph.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v9_atelier.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.0.0">
+  <link rel="stylesheet" href="../../styles/deferred.min.css?v=21.3.1">
+  
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Enforcing Role-Based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks", "description": "Architectural patterns from a multi-division manufacturing cost estimation and pricing automation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.", "url": "https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/", "datePublished": "2026-12-01", "dateModified": "2026-12-22T08:30:00+07:00", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}}</script>
+  
+  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1" media="print" data-defer-css>
+  
+  <noscript>
+    
+    
+    <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1">
+    
+  </noscript>
+  
+  
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Enforcing Role-Based Segregation of Duties (RBAC) with SHA-256 Hash Chains and HTTP 409 Locks", "description": "Architectural patterns from a multi-division manufacturing cost estimation and pricing automation platform: role-based access control (RBAC), optimistic concurrency guards, 85% ETag payload reduction, and 394 automated PHPUnit tests.", "url": "https://oktafianbp.github.io/notes/iso37001-sha256-ledger-laravel/", "datePublished": "2026-12-01", "dateModified": "2026-12-23T08:30:00+07:00", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}}</script>
 
 </head>
 <body data-root="../../">
@@ -202,7 +208,7 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (10 GLBs)</a></li>
             <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
@@ -267,7 +273,7 @@
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 09)</h2>
       <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
@@ -475,11 +481,11 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../../scripts/main.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v9_kinetic.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v11_flagship.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v12_copilot.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v13_os.js?v=21.0.0" defer></script>
+  <script src="../../scripts/main.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v9_kinetic.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v11_flagship.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v12_copilot.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v13_os.js?v=21.3.1" defer></script>
   
   
   

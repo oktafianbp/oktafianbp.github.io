@@ -17,6 +17,8 @@
   var sharedRenderer = null;
   var sharedEnvMap = null;
   var sharedShadowTex = null;
+  var sharedWireframeMat = null;
+  var sharedEdgeMat = null;
   var rafId = null;
   var lastIdleDrawMs = 0;
   var lastInteractMs = 0;
@@ -33,6 +35,9 @@
     "pbr-plc-s71200": "assets/models/plc-s71200-line.glb",
     "pbr-enterprise-sha256": "assets/models/cost-governance-vault.glb",
     "pbr-thesis-paddy": "assets/models/skripsi-sawah-4g.glb",
+    "pbr-fire-ews": "assets/models/forest-fire-ews.glb",
+    "pbr-hydroponic": "assets/models/hydroponic-telemetry.glb",
+    "pbr-smart-parking": "assets/models/smart-parking-dual-mcu.glb",
     "pbr-java-career-map": "assets/models/peta-jawa-3d.glb",
   };
 
@@ -44,6 +49,9 @@
     "pbr-plc-s71200": { yaw: -0.42, pitch: 0.38, dist: 6.45, tx: -0.22, ty: 0.06, tz: 0.0 },
     "pbr-enterprise-sha256": { yaw: -0.44, pitch: 0.44, dist: 5.7, tx: 0, ty: 0.05, tz: 0 },
     "pbr-thesis-paddy": { yaw: -0.44, pitch: 0.32, dist: 6.15, tx: 0.06, ty: 0.34, tz: 0.0 },
+    "pbr-fire-ews": { yaw: -0.42, pitch: 0.38, dist: 5.2, tx: 0.0, ty: 0.05, tz: 0.0 },
+    "pbr-hydroponic": { yaw: -0.46, pitch: 0.34, dist: 5.8, tx: 0.05, ty: 0.15, tz: 0.0 },
+    "pbr-smart-parking": { yaw: -0.48, pitch: 0.42, dist: 6.0, tx: 0.0, ty: 0.05, tz: 0.0 },
     "pbr-java-career-map": { yaw: -0.18, pitch: 0.56, dist: 5.7, tx: 0.1, ty: 0.05, tz: 0 },
     "pbr-app-preview": { yaw: -0.42, pitch: 0.34, dist: 3.1, tx: 0, ty: 0, tz: 0 },
   };
@@ -86,9 +94,24 @@
       { mode: "etag", exp: 0, en: "Step 3/3: HTTP 304 ETag Cache (-85% Payload)", id: "Tahap 3/3: Cache HTTP 304 ETag (-85% Payload)" },
     ],
     "pbr-thesis-paddy": [
-      { mode: "scan", exp: 0.42, en: "Step 1/3: FC-28 (93.34%) & TCS3200 Soil Read", id: "Tahap 1/3: Baca Sensor FC-28 (93,34%) & TCS3200" },
-      { mode: "scan", exp: 0.2, en: "Step 2/3: On-Device Naive Bayes Inference (56 B)", id: "Tahap 2/3: Inferensi Naive Bayes On-Device (56 B)" },
+      { mode: "scan", exp: 0.42, en: "Step 1/3: FC-28 (93.34%, n=50) & TCS3200 Soil Read", id: "Tahap 1/3: Baca Sensor FC-28 (93,34%, n=50) & TCS3200" },
+      { mode: "scan", exp: 0.2, en: "Step 2/3: TCS3200 Soil Color Classification (6 Samples)", id: "Tahap 2/3: Klasifikasi Warna Tanah TCS3200 (6 Sampel)" },
       { mode: "uplink", exp: 0, en: "Step 3/3: SIM7000E 4G LTE / NB-IoT Uplink Burst", id: "Tahap 3/3: Pulsa Uplink SIM7000E 4G LTE / NB-IoT" },
+    ],
+    "pbr-fire-ews": [
+      { mode: "safe", exp: 0, en: "Step 1/3: Stage 0 Safe (Green LED, OLED Fire: NO)", id: "Tahap 1/3: Tahap 0 Aman (LED Hijau, OLED Fire: NO)" },
+      { mode: "stage2", exp: 0.35, en: "Step 2/3: Stage 2 Alert (2-of-3 Sensor Votes, Sim ROC)", id: "Tahap 2/3: Tahap 2 Waspada (Voting 2-dari-3 Sensor, Sim ROC)" },
+      { mode: "siren", exp: 0.55, en: "Step 3/3: Stage 3 Siren (Flame + Heat + MQ-135 Active)", id: "Tahap 3/3: Tahap 3 Sirine (Api + Suhu + MQ-135 Aktif)" },
+    ],
+    "pbr-hydroponic": [
+      { mode: "ok", exp: 0, en: "Step 1/3: Tank Normal (< 20.0 cm, LED1 CUKUP)", id: "Tahap 1/3: Tandon Normal (< 20,0 cm, LED1 CUKUP)" },
+      { mode: "low", exp: 0.32, en: "Step 2/3: Low Water (>= 20.0 cm, HC-SR04 Interlock)", id: "Tahap 2/3: Air Rendah (>= 20,0 cm, Interlock HC-SR04)" },
+      { mode: "ok", exp: 0, en: "Step 3/3: Prepared-SQL POST -> MySQL sensor_data.data", id: "Tahap 3/3: Prepared-SQL POST -> MySQL sensor_data.data" },
+    ],
+    "pbr-smart-parking": [
+      { mode: "free", exp: 0, en: "Step 1/3: Bay Clear (TCRT5000 ADC < 850, Sim 100.00%)", id: "Tahap 1/3: Slot Kosong (TCRT5000 ADC < 850, Sim 100,00%)" },
+      { mode: "occupied", exp: 0.35, en: "Step 2/3: Bay Occupied + 9,600 bps Uno->ESP8266 UART", id: "Tahap 2/3: Slot Terisi + UART Uno->ESP8266 9.600 bps" },
+      { mode: "thermal", exp: 0.5, en: "Step 3/3: Thermal Alert (>= 32.0 \u00b0C) + Night LDR Lamp", id: "Tahap 3/3: Peringatan Termal (>= 32,0 \u00b0C) + Lampu LDR" },
     ],
     "pbr-java-career-map": [
       { pin: "inka", en: "1/4: PT INKA (Persero) Madiun (Aug 2026 - Present)", id: "1/4: PT INKA (Persero) Madiun (Agu 2026 - Kini)" },
@@ -157,22 +180,26 @@
     return threeLoading;
   }
 
+  var PBR_ASSET_VER = "21.3.1";
+
   function fetchGlbBuffer(url) {
-    if (!glbBufferCache[url]) {
-      glbBufferCache[url] = fetch(url).then(function (r) {
+    var sep = url.indexOf("?") === -1 ? "?" : "&";
+    var vUrl = url + sep + "v=" + PBR_ASSET_VER;
+    if (!glbBufferCache[vUrl]) {
+      glbBufferCache[vUrl] = fetch(vUrl).then(function (r) {
         if (!r.ok) throw new Error("GLB HTTP " + r.status);
         return r.arrayBuffer();
       }).catch(function (err) {
-        delete glbBufferCache[url];
+        delete glbBufferCache[vUrl];
         throw err;
       });
     }
-    return glbBufferCache[url];
+    return glbBufferCache[vUrl];
   }
 
   function loadManifest() {
     if (!manifestPromise) {
-      manifestPromise = fetch(getRootPrefix() + "data/models_manifest.json")
+      manifestPromise = fetch(getRootPrefix() + "data/models_manifest.json?v=" + PBR_ASSET_VER)
         .then(function (r) { return r.ok ? r.json() : null; })
         .catch(function () { return null; });
     }
@@ -211,6 +238,24 @@
     return sharedShadowTex;
   }
 
+  function getThemeBgHex(kind) {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (kind === "pbr-java-career-map") return isDark ? 0x090f17 : 0x0c141f;
+    return isDark ? 0x0b1017 : 0x0f1722;
+  }
+
+  function syncThemeLighting() {
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (sharedRenderer) {
+      sharedRenderer.toneMappingExposure = isDark ? 1.18 : 1.12;
+    }
+    slots.forEach(function (s) {
+      if (s.loaded && s.base && s.base.scene && s.kind !== "pbr-kkn-cingkrang") {
+        s.base.scene.background.setHex(getThemeBgHex(s.kind));
+      }
+    });
+  }
+
   function initSharedRenderer() {
     if (sharedRenderer) return true;
     if (!window.OBP_THREE || !window.OBP_THREE.THREE) return false;
@@ -224,13 +269,29 @@
         preserveDrawingBuffer: true,
       });
       sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      sharedRenderer.toneMappingExposure = 1.15;
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      sharedRenderer.toneMappingExposure = isDark ? 1.18 : 1.12;
       sharedRenderer.outputColorSpace = THREE.SRGBColorSpace;
       sharedRenderer.setPixelRatio(1);
 
+      sharedWireframeMat = new THREE.MeshBasicMaterial({
+        color: 0x5eead4,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.78,
+      });
+      sharedEdgeMat = new THREE.LineBasicMaterial({
+        color: 0x94a3b8,
+        transparent: true,
+        opacity: 0.21,
+        depthWrite: false,
+      });
+
       if (RoomEnvironment) {
         var pmrem = new THREE.PMREMGenerator(sharedRenderer);
-        sharedEnvMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        var envScene = new RoomEnvironment();
+        sharedEnvMap = pmrem.fromScene(envScene, 0.04).texture;
+        if (typeof envScene.dispose === "function") envScene.dispose();
         pmrem.dispose();
       }
       return true;
@@ -301,7 +362,7 @@
     // Group edges per top-level Explode node so edges move 100% locked with Explode CAD
     // while keeping total WebGL draw calls strictly <= 20 per scene.
     gltfScene.updateMatrixWorld(true);
-    var edgeMat = new THREE.LineBasicMaterial({
+    var edgeMat = sharedEdgeMat || new THREE.LineBasicMaterial({
       color: 0x94a3b8,
       transparent: true,
       opacity: 0.21,
@@ -426,8 +487,13 @@
     return { base: base, root: g, nodes: {}, isMini: true };
   }
 
-  function indexGlbNodes(gltfScene) {
+  function indexGlbNodes(gltfScene, slot) {
     var nodes = {};
+    var origMaterials = new Map();
+    var housingNodes = [];
+    var housingMeshes = new Set();
+    var clonedLedMats = [];
+
     gltfScene.traverse(function (o) {
       if (o.name) nodes[o.name] = o;
       // Preserve gltf-transform quantize baseScale so runtime scale animations never blow up meshes
@@ -435,18 +501,213 @@
       if (o.userData && Array.isArray(o.userData.explodeVec)) {
         o.userData.basePos = o.position.clone();
       }
+      if (o.userData && o.userData.housing === true) {
+        housingNodes.push(o);
+      }
       if (o.isMesh && o.material) {
         if (/^(led_|fx_|inst_ct_)/.test(o.name)) {
-          o.material = Array.isArray(o.material) ? o.material.map(function (mm) { return mm.clone(); }) : o.material.clone();
+          var cloned = Array.isArray(o.material)
+            ? o.material.map(function (mm) { return mm.clone(); })
+            : o.material.clone();
+          o.material = cloned;
+          (Array.isArray(cloned) ? cloned : [cloned]).forEach(function (cm) { clonedLedMats.push(cm); });
         }
         var mats = Array.isArray(o.material) ? o.material : [o.material];
         mats.forEach(function (mat) {
           if ("envMapIntensity" in mat) mat.envMapIntensity = 1.35;
           if (mat.transparent && "transmission" in mat) mat.transmission = 0;
         });
+        origMaterials.set(o, o.material);
       }
     });
+
+    // Traverse children of every housing node (never assume node itself is a Mesh)
+    housingNodes.forEach(function (hn) {
+      hn.traverse(function (ch) {
+        if (ch.isMesh && origMaterials.has(ch)) {
+          housingMeshes.add(ch);
+        }
+      });
+    });
+
+    if (slot) {
+      slot.origMaterials = origMaterials;
+      slot.housingNodes = housingNodes;
+      slot.housingMeshes = housingMeshes;
+      slot.clonedLedMats = clonedLedMats;
+      slot.xrayClones = new Map();
+      // Auto-hide X-Ray Housing button on models with zero housing enclosure nodes (03, 07)
+      document.querySelectorAll('[data-pbr-xray="' + slot.id + '"]').forEach(function (xb) {
+        if (housingMeshes.size === 0) {
+          xb.hidden = true;
+          xb.setAttribute("aria-hidden", "true");
+        } else {
+          xb.hidden = false;
+          xb.removeAttribute("aria-hidden");
+        }
+      });
+    }
     return nodes;
+  }
+
+  function disposeXrayClones(slot) {
+    if (!slot || !slot.xrayClones || slot.xrayClones.size === 0) return;
+    slot.xrayClones.forEach(function (matOrArr) {
+      var list = Array.isArray(matOrArr) ? matOrArr : [matOrArr];
+      list.forEach(function (m) {
+        if (m && typeof m.dispose === "function") m.dispose();
+      });
+    });
+    slot.xrayClones.clear();
+  }
+
+  /* Single source of truth for Wireframe & X-Ray Housing material state (safe with gltf-transform dedup) */
+  function applyViewState(slot) {
+    if (!slot || !slot.loaded || !slot.origMaterials) return;
+    var THREE = window.OBP_THREE && window.OBP_THREE.THREE;
+    if (!THREE) return;
+    var wfOn = Boolean(slot.wireframe);
+    var xrayOn = Boolean(slot.xray) && slot.housingMeshes && slot.housingMeshes.size > 0;
+
+    // Dispose temporary X-Ray clones whenever X-Ray is inactive or overridden by Wireframe
+    if (!xrayOn || wfOn) {
+      disposeXrayClones(slot);
+    }
+
+    slot.origMaterials.forEach(function (origMat, mesh) {
+      if (wfOn) {
+        mesh.material = sharedWireframeMat;
+        mesh.renderOrder = 0;
+      } else if (xrayOn && slot.housingMeshes.has(mesh)) {
+        var xMat = slot.xrayClones.get(mesh);
+        if (!xMat) {
+          var makeXray = function (src) {
+            var c = src.clone();
+            c.transparent = true;
+            c.opacity = 0.24;
+            c.depthWrite = false;
+            c.side = THREE.DoubleSide;
+            c.needsUpdate = true;
+            return c;
+          };
+          xMat = Array.isArray(origMat) ? origMat.map(makeXray) : makeXray(origMat);
+          slot.xrayClones.set(mesh, xMat);
+        }
+        mesh.material = xMat;
+        // Housing renders after solid internal parts (renderOrder=0) to avoid alpha-sorting artifacts
+        mesh.renderOrder = 2;
+      } else {
+        mesh.material = origMat;
+        mesh.renderOrder = 0;
+      }
+    });
+
+    if (slot.modelRoot) {
+      slot.modelRoot.traverse(function (o) {
+        if (o.isLineSegments && o.name && o.name.indexOf("cad_edges_") === 0) {
+          o.visible = !wfOn;
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-pbr-wireframe="' + slot.id + '"]').forEach(function (wb) {
+      wb.setAttribute("aria-pressed", wfOn ? "true" : "false");
+      wb.classList.toggle("is-active", wfOn);
+    });
+    document.querySelectorAll('[data-pbr-xray="' + slot.id + '"]').forEach(function (xb) {
+      xb.setAttribute("aria-pressed", xrayOn ? "true" : "false");
+      xb.classList.toggle("is-active", xrayOn);
+    });
+    if (slot.canvas) {
+      slot.canvas.setAttribute("data-wireframe", wfOn ? "true" : "false");
+      slot.canvas.setAttribute("data-xray", xrayOn ? "true" : "false");
+    }
+  }
+
+  function resetSlotView(slot) {
+    if (!slot) return;
+    if (slot.demoPlaying) stopSlotDemo(slot, false);
+    var dc = DEFAULT_CAMS[slot.kind] || DEFAULT_CAMS["pbr-motor-inka"];
+    slot.cam = { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz };
+    slot.targetCam = { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz };
+    slot.explode = 0;
+    slot.targetExplode = 0;
+    slot.scrollYawOffset = 0;
+    slot.topViewActive = false;
+    slot.userOverride = false;
+    slot.wireframe = false;
+    slot.xray = false;
+    var er = document.getElementById(slot.id + "-exp");
+    var ev = document.getElementById(slot.id + "-exp-val");
+    if (er) er.value = "0";
+    if (ev) ev.textContent = "0%";
+    if (slot.loaded) {
+      applyExplode(slot.modelRoot, 0);
+      applyViewState(slot);
+      markInteraction();
+      renderSlot(slot, performance.now() / 1000);
+    }
+    var badge = document.getElementById(slot.id + "-demo-badge");
+    if (badge) {
+      badge.textContent = lang() === "id" ? "Tampilan direset (0%)" : "View reset (0%)";
+    }
+  }
+
+  function disposeSlot(slot) {
+    if (!slot) return;
+    if (slot.demoTimer) {
+      window.clearInterval(slot.demoTimer);
+      slot.demoTimer = null;
+    }
+    disposeXrayClones(slot);
+    if (slot.clonedLedMats) {
+      slot.clonedLedMats.forEach(function (m) {
+        if (m && typeof m.dispose === "function") m.dispose();
+      });
+      slot.clonedLedMats = [];
+    }
+    if (slot.base && slot.base.scene) {
+      slot.base.scene.traverse(function (o) {
+        if (o.isLineSegments && o.geometry) o.geometry.dispose();
+        if (o.isMesh && o.geometry) o.geometry.dispose();
+      });
+    }
+    if (slot.origMaterials) slot.origMaterials.clear();
+  }
+
+  function showSlotFallbackError(slot) {
+    if (slot.canvas) slot.canvas.setAttribute("data-model-loaded", "error");
+    var media = slot.canvas && slot.canvas.closest(".studio-3d-media");
+    if (media) media.classList.add("is-photo-mode");
+    var heroWrap = slot.canvas && slot.canvas.closest(".hero-3d-wrap");
+    if (heroWrap) {
+      heroWrap.classList.remove("is-3d-live");
+      heroWrap.classList.add("is-2d-fallback");
+    }
+    var badge = document.getElementById(slot.id + "-demo-badge");
+    if (badge) {
+      badge.textContent = lang() === "id"
+        ? "WebGL tidak tersedia - menampilkan fallback Poster Studio / Pinout SVG"
+        : "WebGL unavailable - showing Studio Poster / Pinout SVG fallback";
+    }
+  }
+
+  function syncTechPanelFromManifest(slot, meta) {
+    if (!slot || !meta) return;
+    var panel = document.querySelector('[data-pbr-tech-panel="' + slot.id + '"]');
+    if (!panel) return;
+    var isId = lang() === "id";
+    var fmtNum = function (n) {
+      return Number(n || 0).toLocaleString(isId ? "id-ID" : "en-US");
+    };
+    var kbFixed = Number(meta.size_kb || 0).toFixed(1);
+    var kbStr = isId ? kbFixed.replace(".", ",") : kbFixed;
+    var tEl = panel.querySelector("[data-tech-tris]");
+    var dEl = panel.querySelector("[data-tech-dc]");
+    var kEl = panel.querySelector("[data-tech-kb]");
+    if (tEl && meta.tris) tEl.textContent = fmtNum(meta.tris) + " tris";
+    if (dEl && meta.primitives) dEl.textContent = meta.primitives + (isId ? " primitif" : " prims");
+    if (kEl && meta.size_kb) kEl.textContent = kbStr + " KB";
   }
 
   function applyExplode(root, amount) {
@@ -490,7 +751,7 @@
 
     if (kind === "pbr-motor-inka" || kind === "pbr-hero-motor") {
       var mode = st.mode || "normal";
-      var isTrip = mode === "trip" || mode === "estop";
+      var isTrip = mode === "trip" || mode === "simtrip" || mode === "estop";
       var isInrush = mode === "inrush" || mode === "fault";
       var sp = isTrip ? 0 : (isInrush ? 2.6 : 1.0);
       if (n.grp_rotor_shaft) n.grp_rotor_shaft.rotation.x = isTrip ? 0 : tSec * 4.5 * sp;
@@ -559,6 +820,44 @@
         n.fx_rf_ring.scale.copy(n.fx_rf_ring.userData.baseScale).multiplyScalar(0.55 + u * 1.15);
       }
       setMatTint(n.led_soil_scan, sc ? 0xfde68a : 0x5eead4, sc ? 0xd97706 : 0x14b8a6, 1.5);
+    } else if (kind === "pbr-fire-ews") {
+      var fm = st.mode || "stage2";
+      var isSiren = fm === "siren";
+      var isStage2 = fm === "stage2";
+      var isSafe = fm === "safe";
+      setMatTint(n.led_stage1_green, isSafe ? 0x5eead4 : 0x334155, isSafe ? 0x14b8a6 : 0x000000, isSafe ? 1.5 : 0.1);
+      setMatTint(n.led_stage2_yellow, (isStage2 || isSiren) ? 0xfde68a : 0x334155, (isStage2 || isSiren) ? 0xd97706 : 0x000000, (isStage2 || isSiren) ? 1.5 : 0.1);
+      setMatTint(n.led_stage3_red, isSiren ? 0xfda4af : 0x334155, isSiren ? 0xe11d48 : 0x000000, isSiren ? 1.65 : 0.1);
+      if (n.fx_buzzer_ring && n.fx_buzzer_ring.userData.baseScale) {
+        n.fx_buzzer_ring.visible = isSiren || isStage2;
+        var bp = isSiren ? (0.75 + ((tSec * 2.2) % 1) * 0.95) : (0.75 + Math.sin(tSec * 2.0) * 0.2);
+        n.fx_buzzer_ring.scale.copy(n.fx_buzzer_ring.userData.baseScale).multiplyScalar(bp);
+      }
+    } else if (kind === "pbr-hydroponic") {
+      var lowW = st.mode === "low";
+      if (n.fx_water_level && n.fx_water_level.userData.baseScale) {
+        var targetFill = lowW ? 0.34 : 0.88;
+        n.fx_water_level.scale.y = n.fx_water_level.userData.baseScale.y * (targetFill + Math.sin(tSec * 1.4) * 0.03);
+      }
+      if (n.fx_sonar_cone && n.fx_sonar_cone.userData.baseScale) {
+        var spWave = 0.85 + ((tSec * 1.1) % 1) * 0.3;
+        n.fx_sonar_cone.scale.y = n.fx_sonar_cone.userData.baseScale.y * spWave;
+      }
+      setMatTint(n.led_water_ok, !lowW ? 0x5eead4 : 0x334155, !lowW ? 0x14b8a6 : 0x000000, !lowW ? 1.5 : 0.1);
+      setMatTint(n.led_water_low, lowW ? 0xfda4af : 0x334155, lowW ? 0xe11d48 : 0x000000, lowW ? 1.6 : 0.1);
+    } else if (kind === "pbr-smart-parking") {
+      var pm = st.mode || "occupied";
+      var isOcc = pm === "occupied" || pm === "thermal";
+      var isTherm = pm === "thermal";
+      if (n.grp_car_bay1) n.grp_car_bay1.visible = isOcc;
+      setMatTint(n.led_bay_occupied, isOcc ? 0xfda4af : 0x334155, isOcc ? 0xe11d48 : 0x000000, isOcc ? 1.5 : 0.1);
+      setMatTint(n.led_bay_free, !isOcc ? 0x5eead4 : 0x334155, !isOcc ? 0x14b8a6 : 0x000000, !isOcc ? 1.5 : 0.1);
+      setMatTint(n.led_thermal_warn, isTherm ? 0xfde68a : 0x334155, isTherm ? 0xd97706 : 0x000000, isTherm ? 1.55 : 0.1);
+      setMatTint(n.led_park_lamp, isTherm ? 0xfef08a : 0xfde68a, isTherm ? 0xf59e0b : 0xd97706, isTherm ? 1.65 : 1.0);
+      if (n.fx_uart_bus) {
+        var pulseOn = Math.sin(tSec * 8.0) > 0;
+        setMatTint(n.fx_uart_bus, pulseOn ? 0x60a5fa : 0x3b82f6, pulseOn ? 0x2563eb : 0x1d4ed8, pulseOn ? 1.6 : 0.55);
+      }
     } else if (kind === "pbr-java-career-map") {
       var focus = st.activePin || "inka";
       Object.keys(JAVA_PINS).forEach(function (k) {
@@ -624,8 +923,29 @@
     if (k === "pbr-thesis-paddy") {
       var sc = st.mode === "scan";
       return [
-        { pos: [-0.28, 2.30 + exp * 0.52, -0.15], text: "SIM7000E 4G LTE / NB-IoT · 12V 7Ah", col: "#93C5FD" },
-        { pos: [1.26, -0.54 + exp * 0.12, 0.72], text: sc ? (isId ? "NAIVE BAYES: SUBUR (93,34%)" : "NAIVE BAYES: FERTILE (93.34%)") : "FC-28 (93.34%, n=50) · TCS3200", col: "#FDE68A" },
+        { pos: [-0.28, 2.30 + exp * 0.52, -0.15], text: "SIM7000E 4G LTE / NB-IoT · 12V 7Ah SLA", col: "#93C5FD" },
+        { pos: [1.26, -0.54 + exp * 0.12, 0.72], text: sc ? (isId ? "WARNA TCS3200: SUBUR (6 SAMPEL)" : "TCS3200 COLOR: FERTILE (6 SAMPLES)") : "FC-28 (93.34%, n=50) · TCS3200", col: "#FDE68A" },
+      ];
+    }
+    if (k === "pbr-fire-ews") {
+      var fm0 = st.mode || "stage2";
+      return [
+        { pos: [0.0, 0.92 + exp * 0.45, 0.0], text: fm0 === "siren" ? (isId ? "TAHAP 3: SIRINE AKTIF (3/3)" : "STAGE 3: SIREN ACTIVE (3/3)") : (fm0 === "safe" ? (isId ? "TAHAP 0: AMAN (OLED FIRE: NO)" : "STAGE 0: SAFE (OLED FIRE: NO)") : "ESP32 3-STAGE FUSION · ROC 97.8% (SIM)"), col: fm0 === "siren" ? "#FDA4AF" : (fm0 === "safe" ? "#5EEAD4" : "#FDE68A") },
+        { pos: [0.95 + exp * 0.35, 0.32, 0.25], text: "IR + DHT11 + MQ-135 (REV B DIVIDER)", col: "#93C5FD" },
+      ];
+    }
+    if (k === "pbr-hydroponic") {
+      var lw0 = st.mode === "low";
+      return [
+        { pos: [0.0, 1.25 + exp * 0.55, 0.0], text: lw0 ? (isId ? "HC-SR04 >= 20,0 cm: AIR RENDAH" : "HC-SR04 >= 20.0 cm: LOW WATER") : "HC-SR04 < 20.0 cm · LED1 CUKUP", col: lw0 ? "#FDA4AF" : "#5EEAD4" },
+        { pos: [1.05 + exp * 0.55, 0.38, 0.15], text: "ESP32 -> PREPARED SQL (REV B 1k/2k)", col: "#93C5FD" },
+      ];
+    }
+    if (k === "pbr-smart-parking") {
+      var pm0 = st.mode || "occupied";
+      return [
+        { pos: [-0.45, 0.95 + exp * 0.45, 0.0], text: pm0 === "free" ? (isId ? "SLOT KOSONG (TCRT5000 SIM 100%)" : "BAY CLEAR (TCRT5000 SIM 100%)") : (pm0 === "thermal" ? (isId ? "PERINGATAN TERMAL >= 32,0 \u00b0C" : "THERMAL ALERT >= 32.0 \u00b0C") : "BAY OCCUPIED · TCRT5000 + LDR"), col: pm0 === "free" ? "#5EEAD4" : (pm0 === "thermal" ? "#FDE68A" : "#FDA4AF") },
+        { pos: [1.02 + exp * 0.45, 0.42, -0.2], text: "UNO <-> ESP8266 9,600 BPS UART", col: "#93C5FD" },
       ];
     }
     if (k === "pbr-java-career-map") {
@@ -724,13 +1044,14 @@
     ctx.restore();
   }
 
-  function loadSlotModel(slot) {
+  function loadSlotModel(slot, forceOptIn) {
     if (slot.loading || slot.loaded || isEco()) return;
-    if (isHrFastMode() && slot.kind !== "pbr-hero-motor") return;
+    if (!forceOptIn && isHrFastMode() && slot.kind !== "pbr-hero-motor") return;
     slot.loading = true;
     ensureThreeLoaded().then(function (ok) {
       if (!ok || !initSharedRenderer()) {
         slot.loading = false;
+        showSlotFallbackError(slot);
         return;
       }
       var THREE = window.OBP_THREE.THREE;
@@ -754,9 +1075,12 @@
       Promise.all([loadManifest(), decoderReady]).then(function (res) {
         var mf = res[0];
         var lookupKey = slot.kind === "pbr-hero-motor" ? "pbr-motor-inka" : slot.kind;
-        var rel = (mf && mf.models && mf.models[lookupKey] && mf.models[lookupKey].file) || MODEL_FILES[slot.kind];
+        var meta = (mf && mf.models && mf.models[lookupKey]) || null;
+        slot.manifestMeta = meta;
+        var rel = (meta && meta.file) || MODEL_FILES[slot.kind];
         if (!rel) {
           slot.loading = false;
+          showSlotFallbackError(slot);
           return;
         }
         var loader = new window.OBP_THREE.GLTFLoader();
@@ -764,30 +1088,40 @@
           loader.setMeshoptDecoder(MeshoptDecoder);
         }
         var onParsed = function (gltf) {
-          slot.base = createBaseScene(slot.kind === "pbr-java-career-map" ? 0x090f17 : 0x0b1017, true);
+          slot.base = createBaseScene(getThemeBgHex(slot.kind), true);
           slot.modelRoot = gltf.scene;
-          slot.nodes = indexGlbNodes(gltf.scene);
+          slot.nodes = indexGlbNodes(gltf.scene, slot);
           addMergedCadEdges(gltf.scene);
           slot.base.scene.add(slot.modelRoot);
           attachContactShadow(slot.base, slot.modelRoot);
           slot.loaded = true;
           slot.loading = false;
+          applyViewState(slot);
+          syncTechPanelFromManifest(slot, meta);
+          if (slot.canvas) {
+            slot.canvas.setAttribute("data-model-loaded", "true");
+            if (meta && meta.tris) slot.canvas.setAttribute("data-tris", String(meta.tris));
+            if (meta && meta.draw_calls) slot.canvas.setAttribute("data-draw-calls", String(meta.draw_calls));
+            if (meta && meta.primitives) slot.canvas.setAttribute("data-primitives", String(meta.primitives));
+            if (meta && meta.size_kb) slot.canvas.setAttribute("data-size-kb", String(meta.size_kb));
+            slot.canvas.setAttribute("data-has-xray", slot.housingMeshes && slot.housingMeshes.size > 0 ? "true" : "false");
+          }
           bindScrollParallaxForSlot(slot);
           kickLoop();
         };
         var onErr = function () {
           slot.loading = false;
-          var media = slot.canvas.closest(".studio-3d-media");
-          if (media) media.classList.add("is-photo-mode");
-          var heroWrap = slot.canvas.closest(".hero-3d-wrap");
-          if (heroWrap) {
-            heroWrap.classList.remove("is-3d-live");
-            heroWrap.classList.add("is-2d-fallback");
-          }
+          glErrorCount += 1;
+          showSlotFallbackError(slot);
         };
         var fullUrl = getRootPrefix() + rel;
         fetchGlbBuffer(fullUrl).then(function (buf) {
-          loader.parse(buf.slice(0), "", onParsed, onErr);
+          // Stagger shader/edge compilation across gallery cards to keep main-thread TBT low
+          var slotIdx = Math.max(0, slots.indexOf(slot));
+          var delayMs = slotIdx === 0 ? 16 : (slotIdx % 5) * 85;
+          window.setTimeout(function () {
+            loader.parse(buf.slice(0), "", onParsed, onErr);
+          }, delayMs);
         }).catch(onErr);
       });
     });
@@ -842,6 +1176,14 @@
     sharedRenderer.render(slot.base.scene, slot.camera);
     slot.lastDrawCalls = sharedRenderer.info.render.calls;
     slot.lastTriangles = sharedRenderer.info.render.triangles;
+    if (slot.canvas && !slot.isMini) {
+      if (!slot.canvas.getAttribute("data-tris")) {
+        slot.canvas.setAttribute("data-tris", String(slot.lastTriangles));
+      }
+      if (!slot.canvas.getAttribute("data-draw-calls")) {
+        slot.canvas.setAttribute("data-draw-calls", String(slot.lastDrawCalls));
+      }
+    }
 
     slot.ctx2d.clearRect(0, 0, tw, th);
     slot.ctx2d.drawImage(sharedRenderer.domElement, 0, 0, tw, th);
@@ -1007,7 +1349,7 @@
       btn.classList.add("is-active");
       btn.textContent = lang() === "id" ? "Jeda Demo" : "Pause Demo";
     }
-    loadSlotModel(slot);
+    loadSlotModel(slot, true);
     applyDemoStep(slot, seq[0]);
     slot.demoTimer = window.setInterval(function () {
       if (!slot.demoPlaying || document.hidden || isEco()) return;
@@ -1038,6 +1380,14 @@
         state: { mode: canvas.getAttribute("data-pbr-mode") || "normal", activePin: "inka" },
         explode: 0,
         targetExplode: 0,
+        wireframe: false,
+        xray: false,
+        origMaterials: null,
+        housingNodes: [],
+        housingMeshes: new Set(),
+        xrayClones: new Map(),
+        clonedLedMats: [],
+        manifestMeta: null,
         scrollYawOffset: 0,
         topViewActive: false,
         scanUntilMs: 0,
@@ -1089,11 +1439,11 @@
               kickLoop();
             }
           });
-        }, { rootMargin: kind === "pbr-hero-motor" ? "40px 0px" : "240px 0px" });
+        }, { rootMargin: "40px 0px" });
         io.observe(canvas);
       } else {
         slot.visible = true;
-        loadSlotModel(slot);
+        loadSlotModel(slot, true);
       }
       slots.push(slot);
     });
@@ -1218,16 +1568,90 @@
       });
     });
 
+    document.querySelectorAll("[data-pbr-wireframe]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-pbr-wireframe");
+        slots.forEach(function (s) {
+          if (s.id === tid) {
+            s.userOverride = true;
+            s.wireframe = !s.wireframe;
+            var card = s.canvas.closest(".studio-3d-card, .webgl-stage-shell");
+            if (card) {
+              var media = card.querySelector(".studio-3d-media");
+              if (media) media.classList.remove("is-photo-mode");
+            }
+            if (!s.loaded && !s.loading) loadSlotModel(s);
+            else {
+              applyViewState(s);
+              markInteraction();
+              renderSlot(s, performance.now() / 1000);
+            }
+          }
+        });
+        kickLoop();
+      });
+    });
+
+    document.querySelectorAll("[data-pbr-xray]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-pbr-xray");
+        slots.forEach(function (s) {
+          if (s.id === tid) {
+            s.userOverride = true;
+            s.xray = !s.xray;
+            var card = s.canvas.closest(".studio-3d-card, .webgl-stage-shell");
+            if (card) {
+              var media = card.querySelector(".studio-3d-media");
+              if (media) media.classList.remove("is-photo-mode");
+            }
+            if (!s.loaded && !s.loading) loadSlotModel(s);
+            else {
+              applyViewState(s);
+              markInteraction();
+              renderSlot(s, performance.now() / 1000);
+            }
+          }
+        });
+        kickLoop();
+      });
+    });
+
+    document.querySelectorAll("[data-pbr-reset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-pbr-reset");
+        slots.forEach(function (s) {
+          if (s.id === tid) resetSlotView(s);
+        });
+      });
+    });
+
     document.querySelectorAll("[data-sc-photo]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var card = btn.closest(".studio-3d-card");
+        var card = btn.closest(".studio-3d-card, .webgl-stage-shell");
         if (!card) return;
         var media = card.querySelector(".studio-3d-media");
         if (!media) return;
         var showPhoto = !media.classList.contains("is-photo-mode");
         media.classList.toggle("is-photo-mode", showPhoto);
         btn.classList.toggle("is-active", showPhoto);
+        btn.setAttribute("aria-pressed", showPhoto ? "true" : "false");
       });
+    });
+
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(function () {
+        syncThemeLighting();
+        slots.forEach(function (s) {
+          if (s.visible && s.loaded) renderSlot(s, performance.now() / 1000);
+        });
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+    window.addEventListener("pagehide", function () {
+      slots.forEach(disposeSlot);
+      if (sharedRenderer) {
+        sharedRenderer.dispose();
+        sharedRenderer = null;
+      }
     });
 
     var kknHr = document.getElementById("kkn-solar-hour-range");
@@ -1259,6 +1683,7 @@
             if (s.demoPlaying) stopSlotDemo(s, false);
             s.state.activePin = key;
             s.targetCam = { yaw: p.cam.yaw, pitch: p.cam.pitch, dist: p.cam.dist, tx: p.cam.tx, ty: p.cam.ty, tz: p.cam.tz };
+            if (!s.loaded && !s.loading) loadSlotModel(s, true);
             markInteraction();
             renderSlot(s, performance.now() / 1000);
           }
@@ -1273,7 +1698,7 @@
           var isId = lang() === "id";
           var desc = {
             uii: isId ? "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (IABEE Washington Accord), Skripsi 4G LTE/NB-IoT 93,34%, Lab PLC S7-1200, TOEFL ITP 590." : "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (IABEE Washington Accord), 4G LTE/NB-IoT Thesis 93.34%, S7-1200 Lab, TOEFL ITP 590.",
-            pln: isId ? "Operasi Distribusi PT PLN (Kerja Praktik, Okt - Nov 2024): PDKB 20 kV (Jendela A: SAIDI -53,4%, SAIFI -68,4%), 0 insiden HSE/K3." : "Utility Distribution Placement at PT PLN (Oct - Nov 2024): 20 kV PDKB (Window A: SAIDI -53.4%, SAIFI -68.4%), 0 HSE/K3 incidents.",
+            pln: isId ? "PT PLN (Persero) UP3 Surakarta (Sukoharjo) (Kerja Praktik, Okt - Nov 2024): PDKB 20 kV (Jendela A: SAIDI -53,4%, SAIFI -68,4%), 0 insiden HSE/K3." : "PT PLN (Persero) UP3 Surakarta (Sukoharjo) (Oct - Nov 2024): 20 kV PDKB (Window A: SAIDI -53.4%, SAIFI -68.4%), 0 HSE/K3 incidents.",
             kkn: isId ? "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Rekan penulis kajian 6 titik PJU LED surya (~11-12 jam/malam, uji ~1 pekan), JUPAMU DOI 10.66031." : "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Co-authored 6-point solar LED lighting study (~11-12 h/night, ~1-week test), JUPAMU DOI 10.66031.",
             inka: isId ? "Pengembangan Rekayasa PT INKA (Magang, Agu 2026 - Kini): Proteksi Motor 3 fasa 15 kW Web SCADA Dual-Core + Platform Estimasi Biaya Multi-Divisi (394 tes)." : "Industrial Engineering Placement at PT INKA (Aug 2026 - Present): 15 kW 3-Phase Motor Protection Web SCADA + Multi-Division Cost Platform (394 tests).",
           };
@@ -1293,6 +1718,7 @@
     }, { passive: true });
     window.addEventListener("obp:langchange", function () {
       slots.forEach(function (s) {
+        if (s.manifestMeta) syncTechPanelFromManifest(s, s.manifestMeta);
         if (s.loaded) renderSlot(s, performance.now() / 1000);
         if (!s.demoPlaying) stopSlotDemo(s, true);
       });
@@ -1368,20 +1794,45 @@
 
   function initLazyOrBoot() {
     window.addEventListener("obp:viewmode-full", wakeFullSlots);
+    // Zero cold-load TBT: Studio Cycles posters render sharply at FCP/LCP while Three.js + PMREM
+    // boot strictly on first human interaction (pointerdown/keydown/touchstart/wheel/scroll) or loadSlotById().
     if (!isHrFastMode()) {
-      bootOnce();
+      var onFirstInteract = function () {
+        window.removeEventListener("pointerdown", onFirstInteract, true);
+        window.removeEventListener("keydown", onFirstInteract, true);
+        window.removeEventListener("touchstart", onFirstInteract, true);
+        window.removeEventListener("wheel", onFirstInteract, true);
+        window.removeEventListener("scroll", onFirstScroll, true);
+        bootOnce();
+      };
+      var onFirstScroll = function () {
+        if ((window.scrollY || 0) > 60) onFirstInteract();
+      };
+      window.addEventListener("pointerdown", onFirstInteract, { capture: true, passive: true });
+      window.addEventListener("keydown", onFirstInteract, { capture: true, passive: true });
+      window.addEventListener("touchstart", onFirstInteract, { capture: true, passive: true });
+      window.addEventListener("wheel", onFirstInteract, { capture: true, passive: true });
+      window.addEventListener("scroll", onFirstScroll, { capture: true, passive: true });
       return;
     }
-    // Opsi A: Desktop (>= 1024 px) auto-loads ONLY the single lightweight Hero 3D model after instant 2D SVG render;
-    // the 6 heavy gallery GLBs stay strictly deferred until Full Technical View, and Mobile stays 0-.glb until clicked.
-    if ((window.innerWidth || 1280) >= 1024 && !isReduced() && !isEco()) {
-      bootOnce();
-      return;
-    }
-    ["hero-mode-full", "hr-exit-btn", "hero-3d-toggle", "hero-3d-scan", "hero-3d-top", "engine3d-mode-btn"].forEach(function (btnId) {
-      var el = document.getElementById(btnId);
-      if (el) el.addEventListener("click", wakeFullSlots, { once: true });
+    // Home Executive Summary: defer Three.js strictly until user clicks a 3D control or switches to Full Technical View.
+    ["hero-3d-wrap", "hero-3d-toggle", "hero-3d-scan", "hero-3d-top", "hero-mode-full", "hr-exit-btn", "engine3d-mode-btn"].forEach(function (elId) {
+      var el = document.getElementById(elId);
+      if (el) {
+        el.addEventListener("pointerdown", bootOnce, { capture: true, once: true });
+        el.addEventListener("click", wakeFullSlots, { once: true });
+      }
     });
+    var onHomeScrollAbout = function () {
+      var jc = document.getElementById("java-career-3d-canvas");
+      if (!jc) return;
+      var r = jc.getBoundingClientRect();
+      if (r.top < (window.innerHeight || 900) + 260) {
+        window.removeEventListener("scroll", onHomeScrollAbout);
+        bootOnce();
+      }
+    };
+    window.addEventListener("scroll", onHomeScrollAbout, { passive: true });
   }
 
   if (document.readyState === "loading") {
@@ -1405,6 +1856,8 @@
     auditExplodeCycle: function (id) {
       var s = slots.find(function (x) { return x.id === id; });
       if (!s || !s.loaded || !s.modelRoot) return { ok: false, reason: "not_loaded" };
+      var prevVis = s.visible;
+      s.visible = true;
       var snap = function () {
         var out = {};
         s.modelRoot.traverse(function (o) {
@@ -1428,6 +1881,7 @@
       var s100 = snap();
       s.explode = 0; s.targetExplode = 0; renderSlot(s, tFixed);
       var sBack = snap();
+      s.visible = prevVis;
       var maxPosDrift = 0;
       var maxScaleDrift = 0;
       var movedAt50 = 0;
@@ -1454,10 +1908,82 @@
         maxScaleDrift: maxScaleDrift,
       };
     },
+    loadSlotById: function (id) {
+      bootOnce();
+      var s = slots.find(function (x) { return x.id === id; });
+      if (!s) return false;
+      s.visible = true;
+      if (!s.loaded && !s.loading) loadSlotModel(s);
+      return true;
+    },
+    getNodeNames: function (id) {
+      var s = slots.find(function (x) { return x.id === id; });
+      if (!s || !s.loaded || !s.nodes) return [];
+      return Object.keys(s.nodes);
+    },
+    auditViewCombo: function (id) {
+      var s = slots.find(function (x) { return x.id === id; });
+      if (!s || !s.loaded || !s.origMaterials) return { ok: false, reason: "not_loaded" };
+      var tFixed = 1.0;
+      var hasHousing = s.housingMeshes && s.housingMeshes.size > 0;
+
+      // 1) Wireframe ON
+      s.wireframe = true; applyViewState(s); renderSlot(s, tFixed);
+      var wfAllSet = true;
+      s.origMaterials.forEach(function (_orig, mesh) {
+        if (mesh.material !== sharedWireframeMat) wfAllSet = false;
+      });
+
+      // 2) X-Ray ON while Wireframe ON (order invariance test)
+      s.xray = true; applyViewState(s); renderSlot(s, tFixed);
+      var wfStillWins = true;
+      s.origMaterials.forEach(function (_orig, mesh) {
+        if (mesh.material !== sharedWireframeMat) wfStillWins = false;
+      });
+
+      // 3) Wireframe OFF while X-Ray stays ON + Explode 50%
+      s.wireframe = false; s.explode = 0.5; s.targetExplode = 0.5;
+      applyViewState(s); renderSlot(s, tFixed);
+      var xrayHousingOk = true;
+      var xraySolidOk = true;
+      s.origMaterials.forEach(function (orig, mesh) {
+        if (hasHousing && s.housingMeshes.has(mesh)) {
+          if (mesh.material === orig || mesh.renderOrder !== 2) xrayHousingOk = false;
+        } else {
+          if (mesh.material !== orig || mesh.renderOrder !== 0) xraySolidOk = false;
+        }
+      });
+
+      // 4) Reset View restores 100% original material references, 0 clones, 0% explode
+      resetSlotView(s);
+      var allRestored = true;
+      s.origMaterials.forEach(function (orig, mesh) {
+        if (mesh.material !== orig || mesh.renderOrder !== 0) allRestored = false;
+      });
+      var clonesZero = !s.xrayClones || s.xrayClones.size === 0;
+      return {
+        ok: wfAllSet && wfStillWins && xrayHousingOk && xraySolidOk && allRestored && clonesZero && s.explode === 0,
+        hasHousing: hasHousing,
+        housingMeshCount: s.housingMeshes ? s.housingMeshes.size : 0,
+        wfAllSet: wfAllSet,
+        wfStillWins: wfStillWins,
+        xrayHousingOk: xrayHousingOk,
+        xraySolidOk: xraySolidOk,
+        allRestored: allRestored,
+        clonesZero: clonesZero,
+      };
+    },
     getStats: function () {
       var perSlot = {};
       slots.forEach(function (s) {
-        perSlot[s.id] = { loaded: s.loaded, drawCalls: s.lastDrawCalls, triangles: s.lastTriangles };
+        perSlot[s.id] = {
+          loaded: s.loaded,
+          drawCalls: s.lastDrawCalls,
+          triangles: s.lastTriangles,
+          wireframe: Boolean(s.wireframe),
+          xray: Boolean(s.xray),
+          hasHousing: Boolean(s.housingMeshes && s.housingMeshes.size > 0),
+        };
       });
       return {
         threeLoaded: Boolean(window.OBP_THREE && window.OBP_THREE.THREE),

@@ -30,8 +30,8 @@
       ],
       "q_en": "Why use 300/5 A CTs instead of 50/5 A on a 15 kW motor?",
       "q_id": "Mengapa memakai CT 300/5 A bukan 50/5 A pada motor 15 kW?",
-      "a_en": "A 15 kW (380 VAC) compressor draws I_nom = 25.64 A steady state, but Direct-On-Line (DOL) startup pulls 6x-7x inrush (~180 A). A 50/5 A CT saturates magnetically during startup, distorting RMS sensing. Using 300/5 A Class 0.5 CTs (METSECT5MA030) keeps flux linear through startup while maintaining accurate metering, paired with a 7.0 s startup debounce before sustained trip at >= 29.49 A (115% I_nom).",
-      "a_id": "Kompresor 15 kW (380 VAC) berarus nominal I_nom = 25,64 A, namun saat start DOL menarik inrush 6x-7x (~180 A). CT 50/5 A mengalami saturasi magnetik sehingga pembacaan rusak. CT 300/5 A Class 0.5 (METSECT5MA030) menjaga fluks tetap linear saat start tanpa mengorbankan akurasi steady-state, dipadukan dengan jendela debounce 7,0 detik sebelum trip >= 29,49 A (115% I_nom).",
+      "a_en": "In the as-built prototype firmware, nominal current was hardcoded at 25.64 A (realistic IE3 15 kW 380 V reference at PF 0.85, eta 0.92 is I_nom = 29.14 A, P_in = 16.30 kW), while Direct-On-Line (DOL) startup pulls 6x-7x inrush (~180 A, Simulation). A 50/5 A CT risks burden-dependent core saturation during startup (Simulation). Using 300/5 A Class 0.5 CTs (METSECT5MA030) preserves startup headroom paired with a custom fixed-time 7.0 s debounce before latching at >= 29.49 A (Rev B updates margins to match physical motor nameplate and notes the ~10% In low-end CT accuracy caveat).",
+      "a_id": "Pada firmware prototipe as-built, arus nominal ditulis 25,64 A (acuan realistis IE3 15 kW 380 V pada PF 0,85, eta 0,92 adalah I_nom = 29,14 A, P_in = 16,30 kW), sedangkan start Direct-On-Line (DOL) menarik inrush 6x-7x (~180 A, Simulasi). CT 50/5 A berisiko saturasi bergantung burden/ALF saat start (Simulasi). CT 300/5 A Class 0.5 (METSECT5MA030) menjaga headroom start bersama debounce waktu tetap 7,0 detik sebelum trip >= 29,49 A (Rev B memperbarui margin sesuai nameplate motor aktual dan mencatat keterbatasan akurasi CT pada ~10% In).",
       "citations": [
         {
           "label": "Motor SCADA Case Study",
@@ -79,8 +79,8 @@
       ],
       "q_en": "How was Web SCADA latency kept < 10 ms without blocking protection?",
       "q_id": "Bagaimana menjaga Web SCADA < 10 ms tanpa mengganggu proteksi?",
-      "a_en": "Single-loop Wi-Fi/HTTP stalls delayed Modbus polling by 200-800 ms. Oktafian pinned deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU (9,600 bps 8E1) + SPI MAX31865 PT100 protection and NVS flash fault latching strictly to ESP32 Core 1, isolating < 10 ms WebSocket HMI and ThingsBoard MQTT to Core 0, plus left/right 220 VAC vs 3.3 V/5 V duct separation and 5 kV EL817 optocouplers driving a 40 A AC-3 (Ith 60 A) Fuji SC-N2 contactor (+35% AC-3 margin).",
-      "a_id": "Loop tunggal Wi-Fi/HTTP sempat menunda polling Modbus 200-800 ms. Oktafian mengunci loop proteksi deterministik 500 ms Modbus RTU RS-485 (Schneider PM2230) + SPI PT100 dan NVS latch ke Core 1 ESP32, memisahkan WebSocket HMI < 10 ms + MQTT ke Core 0, serta memisahkan jalur kabel 220 VAC kiri vs 3,3 V/5 V kanan memakai optocoupler EL817 5 kV dan kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A).",
+      "a_en": "Single-loop Wi-Fi/HTTP stalls delayed Modbus polling by 200-800 ms. Oktafian pinned deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU (9,600 bps 8N1 default + auto-probe 8E1) + SPI MAX31865 PT100 protection and NVS flash fault latching strictly to ESP32 Core 1, isolating 10 ms Core 0 WebSocket HMI and ThingsBoard MQTT to Core 0, plus left/right 220 VAC vs 3.3 V/5 V duct separation and 5 kV EL817 optocouplers driving a 40 A AC-3 (Ith 60 A) Fuji SC-N2 contactor (+37.3% vs IE3 29.14 A / +56.0% vs 25.64 A as-built).",
+      "a_id": "Loop tunggal Wi-Fi/HTTP sempat menunda polling Modbus 200-800 ms. Oktafian mengunci loop proteksi deterministik 500 ms Modbus RTU RS-485 (Schneider PM2230) + SPI PT100 dan NVS latch ke Core 1 ESP32, memisahkan tick HMI Web Core 0 10 ms + MQTT ke Core 0, serta memisahkan jalur kabel 220 VAC kiri vs 3,3 V/5 V kanan memakai optocoupler EL817 5 kV dan kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, +37,3% vs IE3 29,14 A / +56,0% vs 25,64 A as-built).",
       "citations": [
         {
           "label": "Motor SCADA Case Study",
@@ -771,8 +771,8 @@
         "jupamu",
         "solar"
       ],
-      "q_en": "Retrospective ADR-0004: Why lock Window A (Jan + Mar-Jun) for PDKB metrics and downgrade inconsistent solar paper claims?",
-      "q_id": "ADR Retrospektif-0004: Mengapa mengunci Jendela A (Jan + Mar-Jun) untuk PDKB dan menurunkan klaim surya yang tidak konsisten?",
+      "q_en": "ADR-0002: Why lock Window A (Jan + Mar-Jun) for PDKB metrics and downgrade inconsistent solar paper claims?",
+      "q_id": "ADR-0002: Mengapa mengunci Jendela A (Jan + Mar-Jun) untuk PDKB dan menurunkan klaim surya yang tidak konsisten?",
       "a_en": "In the PT PLN internship CSV, February lacks a no-PDKB SAIDI baseline while cumulative kWh shows a 90 kWh discrepancy against the sum of monthly rows. Locking uniform Window A (5 complete months: -53.4% SAIDI, -68.4% SAIFI) and holding unverified cumulative totals qualitative prevents over-reporting. Similarly, auditing the JUPAMU 1(3) paper exposed internal panel/battery specification contradictions and showed the cited baseline was a manual solar system rather than a utility line extension, so all unsupported cost/capacity claims were retired.",
       "a_id": "Pada CSV magang PT PLN, Februari tidak memiliki baseline SAIDI tanpa PDKB sedangkan total kWh kumulatif berselisih 90 kWh terhadap penjumlahan bulanan. Mengunci Jendela A seragam (5 bulan lengkap: SAIDI -53,4%, SAIFI -68,4%) serta menahan angka kumulatif yang belum terverifikasi fisik mencegah klaim berlebih. Begitu pula audit primer makalah JUPAMU 1(3) mengungkap kontradiksi spesifikasi panel/baterai dan bahwa angka pembanding adalah sistem surya manual, bukan tarikan jaringan utilitas, sehingga seluruh klaim biaya/kapasitas yang tidak didukung diturunkan.",
       "citations": [
@@ -786,7 +786,7 @@
         },
         {
           "label": "Lab 01 Verification",
-          "href": "labs/01-pln-20kv-pdkb-lcoe/"
+          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
         }
       ],
       "followups": [
@@ -1035,10 +1035,10 @@
         "derating",
         "35%"
       ],
-      "q_en": "Why select a Fuji SC-N2 40 A AC-3 (Ith 60 A) contactor for a 25.64 A steady-state load?",
-      "q_id": "Mengapa memilih kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) untuk beban nominal 25,64 A?",
-      "a_en": "Compressor duty under IEC 60947-4-1 AC-3 breaks inductive locked-rotor/running current repeatedly under warm enclosure ambient temperatures. Selecting a Fuji SC-N2 40 A AC-3 (Ith 60 A) contactor instead of a borderline 25-32 A unit gives +35% AC-3 margin on a 15 kW 380 VAC motor, driven safely from 3.3 V GPIO through EL817 5 kV optocouplers.",
-      "a_id": "Kompresor beban induktif kategori AC-3 IEC 60947-4-1 sering memutus arus tinggi di dalam panel bersuhu hangat. Pemakaian kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) ketimbang ukuran pas-pasan 25-32 A memberi margin +35% AC-3 pada motor 15 kW 380 VAC, dikemudikan dari GPIO 3,3 V lewat optocoupler EL817 5 kV.",
+      "q_en": "Why select a Fuji SC-N2 40 A AC-3 (Ith 60 A) contactor for a 15 kW 380 VAC motor load?",
+      "q_id": "Mengapa memilih kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) untuk beban motor 15 kW 380 VAC?",
+      "a_en": "Compressor duty under IEC 60947-4-1 AC-3 breaks inductive locked-rotor/running current repeatedly under warm enclosure ambient temperatures. Selecting a Fuji SC-N2 40 A AC-3 (Ith 60 A) contactor instead of a borderline 25-32 A unit gives +37.3% AC-3 breaking margin vs realistic IE3 29.14 A (+56.0% vs 25.64 A as-built) on a 15 kW 380 VAC motor, driven safely from 3.3 V GPIO through EL817 5 kV optocouplers.",
+      "a_id": "Kompresor beban induktif kategori AC-3 IEC 60947-4-1 sering memutus arus tinggi di dalam panel bersuhu hangat. Pemakaian kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A) ketimbang ukuran pas-pasan 25-32 A memberi margin pemutusan AC-3 +37,3% terhadap acuan IE3 29,14 A (+56,0% terhadap 25,64 A as-built) pada motor 15 kW 380 VAC, dikemudikan dari GPIO 3,3 V lewat optocoupler EL817 5 kV.",
       "citations": [
         {
           "label": "Motor SCADA Case Study",
@@ -1127,7 +1127,7 @@
       ],
       "q_en": "Why implement MQTT Sparkplug B NDEATH / DBIRTH data-quality signaling?",
       "q_id": "Mengapa menerapkan status kualitas MQTT Sparkplug B NDEATH / DBIRTH?",
-      "a_en": "If an edge RTU loses power or RS-485 cabling breaks, displaying the last cached '25.64 A' or zero as live telemetry misleads operators. Sparkplug B NDEATH + Modbus heartbeat watchdogs immediately mark readings BAD_COMM_FAILURE with a hatched Stale/Offline overlay in /scada/ so stale data never masquerades as healthy.",
+      "a_en": "If an edge RTU loses power or RS-485 cabling breaks, displaying the last cached current reading or zero as live telemetry misleads operators. Sparkplug B NDEATH + Modbus heartbeat watchdogs immediately mark readings BAD_COMM_FAILURE with a hatched Stale/Offline overlay in /scada/ so stale data never masquerades as healthy.",
       "a_id": "Jika koneksi RTU putus, menampilkan angka beku terakhir seolah kondisi nyata sangat berbahaya bagi operator. Melalui siklus DBIRTH/NDEATH Sparkplug B dan watchdog heartbeat di /scada/, nilai langsung ditandai BAD_COMM_FAILURE dengan arsir Stale/Offline agar operator tidak tertipu data basi.",
       "citations": [
         {

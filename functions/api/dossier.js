@@ -5,7 +5,7 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "21.0.0",
+    version: "21.1.0",
     architecture: {
       mpa_pages: 48,
       static_bilingual_routes: "EN root + build-time static /id/",
@@ -13,7 +13,9 @@ export async function onRequestGet(context) {
       public_repos: 10,
       interactive_apps: 5,
       edge_apis: 13,
-      blender_cad_glbs: 7,
+      blender_cad_glbs: 10,
+      studio_posters_webp: 10,
+      pinout_schematics: 9,
       colab_labs: 9,
       pyodide_wasm_labs: 2,
     },
@@ -27,12 +29,25 @@ export async function onRequestGet(context) {
     },
     canonical_urls: {
       portfolio_primary: "https://oktafianbp.github.io/",
+      portfolio_id_static: "https://oktafianbp.github.io/id/",
       portfolio_edge: "https://oktafianbp-portfolio.pages.dev/",
+      claims_ssot: "https://oktafianbp.github.io/data/claims.json",
       json_resume: "https://oktafianbp.github.io/resume.json",
       llms_txt: "https://oktafianbp.github.io/llms.txt",
-      notion_public: "https://oktafianbp.github.io/",
       github: "https://github.com/oktafianbp",
+      gitlab: "https://gitlab.com/oktafianbp",
       linkedin: "https://www.linkedin.com/in/oktafianbp/",
+    },
+    case_studies: {
+      "01_motor_scada": "https://oktafianbp.github.io/projects/motor-scada/",
+      "02_pln_20kv_pdkb": "https://oktafianbp.github.io/projects/pln-20kv-pdkb/",
+      "03_kkn_rth_cingkrang_solar": "https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/",
+      "04_enterprise_cost_governance": "https://oktafianbp.github.io/projects/enterprise-cost-governance/",
+      "05_s7_1200_plc_suite": "https://oktafianbp.github.io/projects/s7-1200-plc-suite/",
+      "06_solar_paddy_telemetry": "https://oktafianbp.github.io/projects/solar-paddy-telemetry/",
+      "07_forest_fire_ews": "https://oktafianbp.github.io/projects/forest-fire-ews/",
+      "08_hydroponic_telemetry": "https://oktafianbp.github.io/projects/hydroponic-telemetry/",
+      "09_smart_parking_telemetry": "https://oktafianbp.github.io/projects/smart-parking-telemetry/",
     },
     engineering_apps: {
       scada_control_room: "https://oktafianbp.github.io/scada/",

@@ -17,11 +17,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-600.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  
-  <link rel="stylesheet" href="../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="Engineering Field Notes | Oktafian Bayu Prakosa, S.T.">
   <meta property="og:description" content="First-principles field notes covering motor CT sizing, Dual-Core ESP32 EMC isolation, 20 kV PDKB Window A reliability, and RBAC SHA-256 audit ledgers.">
@@ -36,15 +31,26 @@
   <meta name="twitter:description" content="First-principles field notes covering motor CT sizing, Dual-Core ESP32 EMC isolation, 20 kV PDKB Window A reliability, and RBAC SHA-256 audit ledgers.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../scripts/theme-boot.js?v=21.0.0"></script>
-  <link rel="stylesheet" href="../styles/tokens.css?v=21.0.0">
+  <script src="../scripts/theme-boot.js?v=21.3.1"></script>
+  <link rel="stylesheet" href="../styles/core.min.css?v=21.3.1">
   
-  <link rel="stylesheet" href="../styles/monograph.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v9_atelier.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.0.0">
+  <link rel="stylesheet" href="../styles/deferred.min.css?v=21.3.1">
+  
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Engineering Field Notes & Architecture Decisions", "url": "https://oktafianbp.github.io/notes/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T."}, "dateModified": "2026-12-22T08:30:00+07:00"}</script>
+  
+  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.3.1" media="print" data-defer-css>
+  
+  <noscript>
+    
+    
+    <link rel="stylesheet" href="../styles/v13_apps.css?v=21.3.1">
+    
+  </noscript>
+  
+  
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Engineering Field Notes & Architecture Decisions", "url": "https://oktafianbp.github.io/notes/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T."}, "dateModified": "2026-12-23T08:30:00+07:00"}</script>
 
 </head>
 <body data-root="../">
@@ -155,7 +161,7 @@
       <span class="item-kicker">NOTE 01 · IEC 60947-4-1 · MOTOR PROTECTION · 4 MIN READ</span>
       <h2><a href="ct-300-5-inrush-iec60947/">Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce</a></h2>
       <p class="item-org mono">Published 2026-11-18</p>
-      <p class="item-summary">Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.</p>
+      <p class="item-summary">Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: comparing as-built prototype constants (25.64 A / 29.49 A) against realistic IE3 nameplate sizing (29.14 A / 16.30 kW), 300/5 A CT accuracy boundaries, and custom 7.0 s DOL debounce.</p>
       <div class="item-stack"><span>IEC 60947-4-1</span><span>300/5 A CT</span><span>DOL Inrush</span><span>Schneider PM2230</span><span>Fuji SC-N2</span></div>
       <div class="item-actions" style="margin-top:10px;">
         <a class="btn btn-primary btn-sm" href="ct-300-5-inrush-iec60947/">Read Field Note -&gt;</a>
@@ -230,7 +236,7 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (10 GLBs)</a></li>
             <li><a href="../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
@@ -295,7 +301,7 @@
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 09)</h2>
       <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
@@ -503,11 +509,11 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=21.0.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=21.0.0" defer></script>
-  <script src="../scripts/v11_flagship.js?v=21.0.0" defer></script>
-  <script src="../scripts/v12_copilot.js?v=21.0.0" defer></script>
-  <script src="../scripts/v13_os.js?v=21.0.0" defer></script>
+  <script src="../scripts/main.js?v=21.3.1" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=21.3.1" defer></script>
+  <script src="../scripts/v11_flagship.js?v=21.3.1" defer></script>
+  <script src="../scripts/v12_copilot.js?v=21.3.1" defer></script>
+  <script src="../scripts/v13_os.js?v=21.3.1" defer></script>
   
   
   

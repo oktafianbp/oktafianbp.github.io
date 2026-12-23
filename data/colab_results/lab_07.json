@@ -8,8 +8,8 @@
   "kpis": [
     {
       "label": "DTCG Contrast Audit",
-      "value": "11/12 PASS",
-      "unit": "WCAG 2.2 + APCA"
+      "value": "12/12 PASS",
+      "unit": "WCAG 2.2 + APCA >= 60.8"
     },
     {
       "label": "Light / Dark Mode",
@@ -80,7 +80,7 @@
     ]
   },
   "raw_metrics": {
-    "pairs_passed": 11,
+    "pairs_passed": 12,
     "total_pairs": 12,
     "lockout_blocked_requests": 20,
     "pairs": [
@@ -149,12 +149,12 @@
         "PASS": true
       },
       {
-        "Pair": "Dark Muted Ink on Slate",
-        "FG": "#A6B1BC",
+        "Pair": "Dark Muted Ink on Slate (v20.1+ Upgraded)",
+        "FG": "#AEB9C4",
         "BG": "#161B20",
-        "WCAG": 7.95,
-        "Abs_APCA_Lc": 57.9,
-        "PASS": false
+        "WCAG": 8.7,
+        "Abs_APCA_Lc": 62.4,
+        "PASS": true
       },
       {
         "Pair": "Dark Emerald on Slate",
@@ -165,12 +165,12 @@
         "PASS": true
       },
       {
-        "Pair": "Dark Cobalt on Slate",
-        "FG": "#60A5FA",
+        "Pair": "Dark Cobalt on Slate (v20.1+ Upgraded)",
+        "FG": "#7EB8FF",
         "BG": "#161B20",
-        "WCAG": 6.82,
-        "Abs_APCA_Lc": 51.0,
-        "PASS": false
+        "WCAG": 8.41,
+        "Abs_APCA_Lc": 60.8,
+        "PASS": true
       },
       {
         "Pair": "Tektronix Scope Trace",

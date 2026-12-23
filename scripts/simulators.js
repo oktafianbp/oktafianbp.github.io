@@ -22,6 +22,35 @@
     return (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
   }
 
+  // Defer off-screen hidden workbench initial renders on default HR mode to avoid mobile TBT blocking
+  var deferredSimInits = [];
+  var deferredSimFlushed = false;
+  function flushDeferredSims() {
+    if (deferredSimFlushed) return;
+    deferredSimFlushed = true;
+    while (deferredSimInits.length) {
+      var fn = deferredSimInits.shift();
+      try { fn(); } catch (_e) {}
+    }
+  }
+  function scheduleInitialSim(fn) {
+    var simSec = byId("simulators");
+    var isHiddenHr = Boolean(simSec && document.documentElement.getAttribute("data-visitor-mode") === "hr");
+    if (!isHiddenHr) {
+      fn();
+      return;
+    }
+    deferredSimInits.push(fn);
+    if (deferredSimInits.length === 1) {
+      window.addEventListener("obp:viewmode-full", flushDeferredSims, { once: true });
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(flushDeferredSims, { timeout: 2500 });
+      } else {
+        window.setTimeout(flushDeferredSims, 1500);
+      }
+    }
+  }
+
   function fmtNum(val, decimals) {
     var s = Number(val).toFixed(decimals);
     return isIdLang() ? s.replace(".", ",") : s;
@@ -510,7 +539,7 @@
         }, 6800));
       });
     }
-    renderMotorState();
+    scheduleInitialSim(renderMotorState);
   }
 
   // Lab 02: Part A: PT PLN (Persero) 20 kV PDKB (Window A: Jan + Mar-Jun) | Part B: Exploratory Night LED Energy Sizer.
@@ -575,7 +604,7 @@
     [pdkbSel, byId("solar-poles"), byId("solar-lamp-w"), byId("solar-night-h")].forEach(function (el) {
       if (el) el.addEventListener("input", updatePowerLab);
     });
-    updatePowerLab();
+    scheduleInitialSim(updatePowerLab);
   }
 
   // Lab 03: Siemens S7-1200 Interlock Mimic & Automated Bottling Cycle.
@@ -696,7 +725,7 @@
       traceLog("PLC_ESTOP", "%I0.1 NC dropped -> all outputs de-energized");
       renderPlc();
     });
-    renderPlc();
+    scheduleInitialSim(renderPlc);
   }
 
   // Lab 04: Multi-Division RBAC & Live SHA-256 Chain (Anonymized Sample Parameters).
@@ -786,7 +815,7 @@
         }, 4200));
       });
     }
-    updateCostLab();
+    scheduleInitialSim(updateCostLab);
   }
 
   // Lab 05: Gaussian Naive Bayes Soil Fertility Classifier.
@@ -830,7 +859,7 @@
     [nbR, nbG, nbB].forEach(function (el) { el.addEventListener("input", updateNbLab); });
     byId("nb-preset-subur").addEventListener("click", function () { nbR.value = "224.1"; nbG.value = "234.6"; nbB.value = "240.0"; updateNbLab(); });
     byId("nb-preset-kurang").addEventListener("click", function () { nbR.value = "28.3"; nbG.value = "42.1"; nbB.value = "41.1"; updateNbLab(); });
-    updateNbLab();
+    scheduleInitialSim(updateNbLab);
   }
 
   // Copy Full Shareable Scenario Link, Auto-Restore from URL Params, & Export All-5-Labs Telemetry JSON.
@@ -972,7 +1001,7 @@
         "- **Candidate / Engineer:** Oktafian Bayu Prakosa, S.T.",
         "- **Standards Applied:** IEC 60947-4-1, ISA-18.2 / IEC 62682, Modbus RTU RS-485",
         "- **Timestamp (UTC):** " + ts,
-        "- **CT Sizing & Contactor:** METSECT5MA030 (300/5 A Class 0.5) + Fuji SC-N2 40 A AC-3 (Ith 60 A, +35% margin)",
+        "- **CT Sizing & Contactor:** METSECT5MA030 (300/5 A Class 0.5) + Fuji SC-N2 40 A AC-3 (Ith 60 A, +37.3% vs IE3 29.14 A / +56.0% vs 25.64 A as-built)",
         "- **Measured Line Voltage (Reg 3020):** " + mv + " VAC",
         "- **Phase Current (Reg 3000):** " + mi + " A (Overcurrent trip threshold >= 29.49 A after 7.0 s debounce)",
         "- **Active Power (Reg 3060):** " + mp + " kW",

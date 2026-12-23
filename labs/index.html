@@ -17,11 +17,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-600.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  
-  <link rel="stylesheet" href="../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="Verified Colab Pro Simulation Reports (9 Labs) | Oktafian Bayu Prakosa, S.T.">
   <meta property="og:description" content="9 static zero-login interactive engineering reports (+ 2 live Pyodide WASM notebooks) verified across IEEE 1366, motor CT coordination, edge TinyML, Monte Carlo VaR, ROC simulation, HC-SR04/UART, and APCA contrast.">
@@ -36,17 +31,30 @@
   <meta name="twitter:description" content="9 static zero-login interactive engineering reports (+ 2 live Pyodide WASM notebooks) verified across IEEE 1366, motor CT coordination, edge TinyML, Monte Carlo VaR, ROC simulation, HC-SR04/UART, and APCA contrast.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../scripts/theme-boot.js?v=21.0.0"></script>
-  <link rel="stylesheet" href="../styles/tokens.css?v=21.0.0">
+  <script src="../scripts/theme-boot.js?v=21.3.1"></script>
+  <link rel="stylesheet" href="../styles/core.min.css?v=21.3.1">
   
-  <link rel="stylesheet" href="../styles/monograph.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v9_atelier.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=21.0.0">
+  <link rel="stylesheet" href="../styles/deferred.min.css?v=21.3.1">
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Verified Engineering Simulation Reports (9 Public Labs + 2 WASM)", "url": "https://oktafianbp.github.io/labs/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T."}, "dateModified": "2026-12-22T08:30:00+07:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}]}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  
+  
+  
+  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=21.3.1" media="print" data-defer-css>
+  <noscript>
+    
+    
+    <link rel="stylesheet" href="../styles/v13_apps.css?v=21.3.1">
+    <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=21.3.1">
+    <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=21.3.1">
+    <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=21.3.1">
+  </noscript>
+  
+  
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Verified Engineering Simulation Reports (9 Public Labs + 2 WASM)", "url": "https://oktafianbp.github.io/labs/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T."}, "dateModified": "2026-12-23T08:30:00+07:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}]}]}</script>
 
 </head>
 <body data-root="../">
@@ -151,34 +159,38 @@
     <p class="hero-lead" data-i18n="labs.lead">Every engineering repository now pairs with a deterministically executed Python notebook (pandapower, pvlib, emlearn, SciPy, Monte Carlo VaR, HC-SR04 / UART verification, APCA Contrast) published with Tier-1 instant parameter sweep sliders, provenance SHA-256 stamps, zero login wall, plus 2 opt-in live browser Pyodide WASM notebooks (Labs 02 &amp; 06).</p>
   </header>
 
-  <div class="webgl-stage-shell" role="region" aria-label="Interactive 3D Lab Suite Constellation">
-    <div class="webgl-stage-head">
-      <div class="webgl-stage-title-group">
-        <span class="webgl-pill">3D SIMULATION SUITE · 9 COLAB PRO LABS + 2 PYODIDE WASM</span>
-        <p class="webgl-stage-sub" data-i18n="labs.3d_sub">OT Power &amp; PLC nodes (Amber) and Embedded IIoT &amp; AppSec nodes (Cobalt) orbiting the verification hub.</p>
+  <div id="labs-pipeline-strip" class="purdue-signal-strip labs-pipeline-strip" role="region" aria-label="Interactive 9-Lab and 2-WASM Verification Pipeline Strip">
+    <div class="purdue-strip-head">
+      <div>
+        <span class="item-kicker" data-i18n="labs.pipe_kicker">DETERMINISTIC VERIFICATION PIPELINE · 9 COLAB LABS + 2 PYODIDE WASM</span>
+        <p class="purdue-strip-sub" data-i18n="labs.pipe_sub">Click any pipeline stage below to filter the 9 engineering simulation reports (semantic SVG/HTML, 0 KB WebGL bloat).</p>
       </div>
-      <div class="webgl-stage-actions">
-        <button type="button" class="webgl-ctrl-btn" data-3d-scan="labs-hub-3d-canvas" data-i18n="app.scan_pulse">Trace Signal</button>
-        <button type="button" class="webgl-ctrl-btn" data-3d-reset="labs-hub-3d-canvas" data-i18n="app.reset_3d">Reset 3D</button>
-      </div>
+      <span class="mono matcher-count" data-i18n="labs.pipe_badge">SHA-256 Seeded · Zero Login Wall</span>
     </div>
-    <div class="webgl-stage-viewport is-compact" style="position:relative;">
-      <svg class="labs-constellation-fallback" viewBox="0 0 920 220" role="img" aria-label="9 Verified Engineering Labs Constellation (OT Power and PLC, Embedded IIoT and AppSec)" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.42;">
-        <defs><radialGradient id="labHubGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.32"/><stop offset="100%" stop-color="#0B1017" stop-opacity="0"/></radialGradient></defs>
-        <rect width="920" height="220" fill="#0B1017"/>
-        <circle cx="460" cy="110" r="105" fill="url(#labHubGlow)"/>
-        <g stroke="#334155" stroke-width="1.2" fill="none">
-          <ellipse cx="460" cy="110" rx="330" ry="74"/>
-          <ellipse cx="460" cy="110" rx="200" ry="46"/>
-          <line x1="160" y1="62" x2="460" y2="110"/><line x1="250" y1="165" x2="460" y2="110"/><line x1="340" y1="45" x2="460" y2="110"/><line x1="310" y1="120" x2="460" y2="110"/>
-          <line x1="600" y1="48" x2="460" y2="110"/><line x1="670" y1="162" x2="460" y2="110"/><line x1="760" y1="74" x2="460" y2="110"/><line x1="720" y1="138" x2="460" y2="110"/><line x1="560" y1="156" x2="460" y2="110"/>
-        </g>
-        <circle cx="460" cy="110" r="16" fill="#0F172A" stroke="#5EEAD4" stroke-width="2"/>
-        <text x="460" y="114" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="9" font-weight="700">9 LABS</text>
-        <g fill="#FBBF24"><circle cx="160" cy="62" r="5"/><circle cx="250" cy="165" r="5"/><circle cx="340" cy="45" r="5"/><circle cx="310" cy="120" r="5"/></g>
-        <g fill="#60A5FA"><circle cx="600" cy="48" r="5"/><circle cx="670" cy="162" r="5"/><circle cx="760" cy="74" r="5"/><circle cx="720" cy="138" r="5"/><circle cx="560" cy="156" r="5"/></g>
-      </svg>
-      <canvas id="labs-hub-3d-canvas" class="webgl-3d-canvas" data-3d-scene="labs-hub-3d" style="position:relative;z-index:1;" aria-hidden="true"></canvas>
+    <div class="purdue-flow-rail" role="group" aria-label="Filter simulation reports by verification stage">
+      <button type="button" class="purdue-flow-node is-active" data-labs-pipe-filter="all" aria-pressed="true">
+        <span class="purdue-node-code mono">01 · INPUT</span>
+        <strong>9 Source Repos</strong>
+        <span>Fixed Seed + Raw Datasets</span>
+      </button>
+      <svg class="purdue-flow-arrow" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><path d="M2 8h17M14 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button type="button" class="purdue-flow-node" data-labs-pipe-filter="track-a" aria-pressed="false">
+        <span class="purdue-node-code mono">02 · OT LABS</span>
+        <strong>Power &amp; PLC (3)</strong>
+        <span>pandapower · IEC 60947 · S7-1200</span>
+      </button>
+      <svg class="purdue-flow-arrow" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><path d="M2 8h17M14 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button type="button" class="purdue-flow-node" data-labs-pipe-filter="track-b" aria-pressed="false">
+        <span class="purdue-node-code mono">03 · IIOT &amp; IT</span>
+        <strong>Edge &amp; AppSec (6)</strong>
+        <span>TinyML · VaR · ROC · APCA · UART</span>
+      </button>
+      <svg class="purdue-flow-arrow" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><path d="M2 8h17M14 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <button type="button" class="purdue-flow-node" data-labs-pipe-filter="wasm" aria-pressed="false">
+        <span class="purdue-node-code mono">04 · WASM</span>
+        <strong>Live Pyodide (2)</strong>
+        <span>Labs 02 &amp; 06 In-Browser Python</span>
+      </button>
     </div>
   </div>
 
@@ -297,7 +309,7 @@
           
           <span><strong>100,000</strong> <span class="lab-kpi-lbl">Monte Carlo Trials</span> <span class="lab-kpi-unit">(CIF / FOB FX)</span></span>
           
-          <span><strong>394 Tests</strong> <span class="lab-kpi-lbl">Automated Verification</span> <span class="lab-kpi-unit">(6,255 Assertions)</span></span>
+          <span><strong>394 Tests</strong> <span class="lab-kpi-lbl">Automated Verification</span> <span class="lab-kpi-unit">(&gt; 6,255 Assertions)</span></span>
           
           <span><strong>HTTP 409 (63/64)</strong> <span class="lab-kpi-lbl">Concurrency Guard</span> <span class="lab-kpi-unit">(lockForUpdate())</span></span>
           
@@ -388,7 +400,7 @@
         <p class="lab-takeaway">Audits W3C DTCG 2025.10 OKLCH light/dark palettes for WCAG 2.2 AA and perceptual APCA |Lc| contrast alongside brute-force HTTP 429 lockout enforcement.</p>
         <div class="lab-kpi-line">
           
-          <span><strong>11/12 PASS</strong> <span class="lab-kpi-lbl">DTCG Contrast Audit</span> <span class="lab-kpi-unit">(WCAG 2.2 + APCA)</span></span>
+          <span><strong>12/12 PASS</strong> <span class="lab-kpi-lbl">DTCG Contrast Audit</span> <span class="lab-kpi-unit">(WCAG 2.2 + APCA &gt;= 60.8)</span></span>
           
           <span><strong>17.35:1</strong> <span class="lab-kpi-lbl">Light / Dark Mode</span> <span class="lab-kpi-unit">(Primary Ink)</span></span>
           
@@ -500,7 +512,7 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (10 GLBs)</a></li>
             <li><a href="../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
@@ -565,7 +577,7 @@
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 09)</h2>
       <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
@@ -773,17 +785,17 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=21.0.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=21.0.0" defer></script>
-  <script src="../scripts/v11_flagship.js?v=21.0.0" defer></script>
-  <script src="../scripts/v12_copilot.js?v=21.0.0" defer></script>
-  <script src="../scripts/v13_os.js?v=21.0.0" defer></script>
+  <script src="../scripts/main.js?v=21.3.1" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=21.3.1" defer></script>
+  <script src="../scripts/v11_flagship.js?v=21.3.1" defer></script>
+  <script src="../scripts/v12_copilot.js?v=21.3.1" defer></script>
+  <script src="../scripts/v13_os.js?v=21.3.1" defer></script>
   
-  <script src="../scripts/v14_3d_studio.js?v=21.0.0" defer></script>
-  <script src="../scripts/v15_webgl_core.js?v=21.0.0" defer></script>
-  <script src="../scripts/v15_scenes.js?v=21.0.0" defer></script>
-  <script src="../scripts/v17_three_pbr_core.js?v=21.0.0" defer></script>
-  <script src="../scripts/v16_3d_experience.js?v=21.0.0" defer></script>
+  <script src="../scripts/v14_3d_studio.js?v=21.3.1" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=21.3.1" defer></script>
+  <script src="../scripts/v15_scenes.js?v=21.3.1" defer></script>
+  <script src="../scripts/v17_three_pbr_core.js?v=21.3.1" defer></script>
+  <script src="../scripts/v16_3d_experience.js?v=21.3.1" defer></script>
   
   
   

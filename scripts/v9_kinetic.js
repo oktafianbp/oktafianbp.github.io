@@ -264,9 +264,13 @@
       en: "31.5 A fault simulation: 7.0 s Core 1 DOL debounce runs before Fuji SC-N2 trips and latches to NVS.",
       id: "Simulasi gangguan 31,5 A: debounce DOL 7,0 detik Core 1 aktif sebelum kontaktor Fuji SC-N2 trip dan terkunci di NVS."
     },
+    simtrip: {
+      en: "Simulated trip latch: Core 1 opens Fuji SC-N2 coil via 5 kV EL817 optocoupler and commits NVS lockout.",
+      id: "Simulasi trip latch: Core 1 memutus koil Fuji SC-N2 via optocoupler EL817 5 kV dan menyimpan kunci NVS."
+    },
     estop: {
-      en: "NC E-Stop simulation: drops all output coils fail-safe.",
-      id: "Simulasi E-Stop NC: memutus seluruh koil keluaran secara fail-safe."
+      en: "Simulated trip latch: Core 1 opens Fuji SC-N2 coil via 5 kV EL817 optocoupler and commits NVS lockout.",
+      id: "Simulasi trip latch: Core 1 memutus koil Fuji SC-N2 via optocoupler EL817 5 kV dan menyimpan kunci NVS."
     },
     pause: {
       en: "Signal animation paused for manual inspection.",
@@ -325,10 +329,10 @@
     if (!busStateEl) return;
     var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
     var base = busMode === "auto"
-      ? (isId ? "AUTO · KONTAKTOR K1: ON · 25,64 A · < 10 ms" : "AUTO RUN · K1=CLOSED · 25.64 A · < 10 ms")
+      ? (isId ? "AUTO · KONTAKTOR K1: ON · 25,64 A · 10 ms HMI" : "AUTO RUN · K1=CLOSED · 25.64 A · 10 ms HMI")
       : (busMode === "fault"
-        ? (isId ? "FAULT 31,5 A · PENGUNCI TRIP · K1 TERBUKA" : "FAULT 31.5 A · TRIP LATCH · K1 OPEN")
-        : (isId ? "E-STOP NC · SEMUA KOIL MATI AMAN" : "E-STOP NC · ALL COILS DROPPED"));
+        ? (isId ? "FAULT 31,5 A · DEBOUNCE 7,0 dtk (SIM) · K1 TERBUKA" : "FAULT 31.5 A · 7.0 s DEBOUNCE (SIM) · K1 OPEN")
+        : (isId ? "SIM TRIP · PENGUNCI NVS 29,49 A · K1 TERBUKA" : "SIM TRIP · 29.49 A NVS LATCH · K1 OPEN"));
     busStateEl.textContent = busPaused ? base + (isId ? " · JEDA" : " · PAUSED") : base;
   }
   window.addEventListener("obp:langchange", function () {
@@ -346,7 +350,7 @@
     updateHeroStageCaption(mode);
     animePulses.forEach(function (inst) {
       if (!inst) return;
-      if (mode === "estop" || busPaused) { if (typeof inst.pause === "function") inst.pause(); }
+      if (mode === "simtrip" || mode === "estop" || busPaused) { if (typeof inst.pause === "function") inst.pause(); }
       else { if (typeof inst.play === "function") inst.play(); }
     });
     logTrace("HERO_BUS", "state=" + mode.toUpperCase());
@@ -368,7 +372,7 @@
       updateHeroStageCaption(busPaused ? "pause" : busMode);
       animePulses.forEach(function (inst) {
         if (!inst) return;
-        if (busPaused || busMode === "estop") { if (typeof inst.pause === "function") inst.pause(); }
+        if (busPaused || busMode === "simtrip" || busMode === "estop") { if (typeof inst.pause === "function") inst.pause(); }
         else { if (typeof inst.play === "function") inst.play(); }
       });
       logTrace("HERO_BUS", busPaused ? "PAUSED" : "RESUMED");
@@ -398,7 +402,7 @@
             loop: true,
             ease: "inOutQuad",
           });
-          if (busPaused || busMode === "estop") a.pause();
+          if (busPaused || busMode === "simtrip" || busMode === "estop") a.pause();
           animePulses.push(a);
         });
       }).catch(function () {});
@@ -549,19 +553,30 @@
     });
   }
 
-  // 2-Tier All-Skills & Specialization Matrix (Table | Purdue + Filter + Search).
+  // 2-Tier All-Skills & Specialization Matrix (HR Scan Table | Purdue L0-L4 + Strip Filter + Search).
   var skillViewBtns = Array.prototype.slice.call(document.querySelectorAll("[data-skill-view]"));
+  var skillHrPanel = byId("skill-hr-panel");
+  var skillPurduePanel = byId("skill-purdue-panel");
   var skillTableWrap = byId("skill-view-table");
   var skillLayerWrap = byId("skill-view-layers");
   var skillCatBtns = Array.prototype.slice.call(document.querySelectorAll("[data-skill-cat]"));
+  var purdueStripBtns = Array.prototype.slice.call(document.querySelectorAll("[data-purdue-strip]"));
+  var specPillarCards = Array.prototype.slice.call(document.querySelectorAll("[data-spec-slot]"));
   var skillSearch = byId("skill-search-input");
   var skillCountEl = byId("skill-match-count");
   var activeSkillCat = "all";
+  var activeSkillLayer = "ALL";
 
   skillViewBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       var v = b.getAttribute("data-skill-view");
-      skillViewBtns.forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      skillViewBtns.forEach(function (x) {
+        var on = x === b;
+        x.setAttribute("aria-selected", on ? "true" : "false");
+        x.classList.toggle("is-active", on);
+      });
+      if (skillHrPanel) skillHrPanel.hidden = (v !== "table");
+      if (skillPurduePanel) skillPurduePanel.hidden = (v === "table");
       if (skillTableWrap) skillTableWrap.hidden = (v !== "table");
       if (skillLayerWrap) skillLayerWrap.hidden = (v !== "layers");
       logTrace("SKILL_VIEW", v);
@@ -574,25 +589,77 @@
     var chipMatches = 0;
     rows.forEach(function (row) {
       var rCat = row.getAttribute("data-skill-domain-cat") || "";
+      var rLayer = (row.getAttribute("data-skill-layer") || "").toUpperCase();
       var catOk = activeSkillCat === "all" || rCat === activeSkillCat;
+      var layerOk = activeSkillLayer === "ALL" || rLayer === activeSkillLayer;
+      var rowOk = catOk && layerOk;
       var chips = Array.prototype.slice.call(row.querySelectorAll(".skill-chip"));
       var anyChip = false;
       chips.forEach(function (ch) {
         var txt = (ch.textContent || "").toLowerCase();
-        var hit = catOk && (!q || txt.indexOf(q) !== -1);
+        var hit = rowOk && (!q || txt.indexOf(q) !== -1);
         ch.classList.toggle("skill-chip-dim", !hit && q.length > 0);
         if (hit) { anyChip = true; chipMatches += 1; }
       });
-      row.hidden = !catOk || (q.length > 0 && !anyChip);
+      row.hidden = !rowOk || (q.length > 0 && !anyChip);
     });
     if (skillCountEl) {
-      skillCountEl.textContent = (q || activeSkillCat !== "all")
-        ? Math.ceil(chipMatches / 2) + " verified skills matched"
-        : "100% verified skills · linked to shipped project & lab evidence";
+      var isId = document.documentElement.lang === "id";
+      if (q || activeSkillCat !== "all" || activeSkillLayer !== "ALL") {
+        var shownCount = skillTableWrap ? Math.ceil(chipMatches / 2) : chipMatches;
+        skillCountEl.textContent = shownCount + (isId ? " keahlian terverifikasi cocok" : " verified skills matched") + (activeSkillLayer !== "ALL" ? " (" + activeSkillLayer + ")" : "");
+      } else {
+        skillCountEl.textContent = isId
+          ? "100% keahlian terverifikasi · tertaut ke bukti proyek & lab"
+          : "100% verified skills · linked to shipped project & lab evidence";
+      }
     }
   }
+
+  function applyPurdueStripLayer(layerKey) {
+    var next = String(layerKey || "ALL").toUpperCase();
+    activeSkillLayer = (next === activeSkillLayer && next !== "ALL") ? "ALL" : next;
+    activeSkillCat = "all";
+    skillCatBtns.forEach(function (x) {
+      x.setAttribute("aria-pressed", (x.getAttribute("data-skill-cat") || "") === "all" ? "true" : "false");
+    });
+    var activePillars = [];
+    purdueStripBtns.forEach(function (btn) {
+      var k = (btn.getAttribute("data-purdue-strip") || "ALL").toUpperCase();
+      var isOn = k === activeSkillLayer;
+      btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+      btn.classList.toggle("is-active", isOn);
+      if (isOn && btn.getAttribute("data-strip-pillars")) {
+        activePillars = btn.getAttribute("data-strip-pillars").split(",");
+      }
+    });
+    specPillarCards.forEach(function (card) {
+      var slotNum = card.getAttribute("data-spec-slot") || "";
+      card.classList.toggle("is-purdue-hl", activePillars.indexOf(slotNum) !== -1);
+    });
+    if (activeSkillLayer !== "ALL") {
+      var fold = document.querySelector(".skill-details-fold");
+      if (fold) fold.open = true;
+    }
+    filterSkills();
+    logTrace("PURDUE_STRIP", activeSkillLayer);
+  }
+
+  purdueStripBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyPurdueStripLayer(btn.getAttribute("data-purdue-strip") || "ALL");
+    });
+  });
+
   skillCatBtns.forEach(function (b) {
     b.addEventListener("click", function () {
+      activeSkillLayer = "ALL";
+      purdueStripBtns.forEach(function (p) {
+        var isAll = (p.getAttribute("data-purdue-strip") || "").toUpperCase() === "ALL";
+        p.setAttribute("aria-pressed", isAll ? "true" : "false");
+        p.classList.toggle("is-active", isAll);
+      });
+      specPillarCards.forEach(function (c) { c.classList.remove("is-purdue-hl"); });
       activeSkillCat = b.getAttribute("data-skill-cat") || "all";
       skillCatBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       filterSkills();
@@ -601,6 +668,7 @@
   Array.prototype.slice.call(document.querySelectorAll("[data-spec-filter]")).forEach(function (btn) {
     btn.addEventListener("click", function () {
       var cat = btn.getAttribute("data-spec-filter") || "all";
+      activeSkillLayer = "ALL";
       activeSkillCat = cat;
       skillCatBtns.forEach(function (x) {
         x.setAttribute("aria-pressed", (x.getAttribute("data-skill-cat") || "") === cat ? "true" : "false");
@@ -614,6 +682,23 @@
     });
   });
   if (skillSearch) skillSearch.addEventListener("input", filterSkills);
+
+  // Interactive 9-Lab + 2-WASM Verification Pipeline Strip on /labs/
+  var labsPipeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-labs-pipe-filter]"));
+  if (labsPipeBtns.length) {
+    labsPipeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = btn.getAttribute("data-labs-pipe-filter") || "all";
+        labsPipeBtns.forEach(function (x) {
+          var on = x === btn;
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+          x.classList.toggle("is-active", on);
+        });
+        var targetPill = document.querySelector('[data-lab-filter="' + f + '"]');
+        if (targetPill) targetPill.click();
+      });
+    });
+  }
 
   // Monochrome WebGL Dot-Globe (cobe 5 KB, lazy-loaded via IntersectionObserver).
   var globeCanvas = byId("relocation-globe-canvas");
@@ -685,7 +770,7 @@
     }
     var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
     btn.hidden = false;
-    btn.textContent = isId ? "Muat Visual 3D" : "Load 3D Visual";
+    btn.textContent = isId ? "Muat Globe Interaktif" : "Load Interactive Globe";
   }
   window.addEventListener("obp:langchange", ensureGlobeOptInBtn);
 
@@ -762,7 +847,7 @@
         globeInView = entry.isIntersecting;
         if (entry.isIntersecting) mountCobeGlobe(false);
       });
-    }, { rootMargin: "160px" });
+    }, { rootMargin: "0px" });
     gIo.observe(globeCanvas);
     window.addEventListener("obp:langchange", ensureGlobeOptInBtn);
   }
@@ -1006,7 +1091,7 @@
       headline: "Field-tested on live 20 kV utility feeders at PT PLN and 15 kW motor protection panels at PT INKA (Persero).",
       bullets: [
         { lead: "PT PLN (Persero):", body: "Zero-incident 20 kV switchgear inspections (PMT/LBS/DS/relays) during PEPARNAS XVII standby; Window A (Jan + Mar-Jun) aggregate SAIDI fell 53.4% and SAIFI fell 68.4%." },
-        { lead: "PT INKA (Persero):", body: "Wired & bench-tested 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CTs, custom 7.0 s DOL debounce, Fuji SC-N2 40 A AC-3 / Ith 60 A)." },
+        { lead: "PT INKA (Persero):", body: "Wired & bench-tested 15 kW 380 VAC compressor protection panel (Schneider PM2230 RS-485 500 ms Core 1, 10 ms Core 0 Web HMI tick, 300/5 A Class 0.5 CTs, 7.0 s DOL debounce (Sim), Fuji SC-N2 40 A AC-3 / Ith 60 A)." },
         { lead: "Community-Service Solar Study (JUPAMU):", body: "Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul (~11-12 h/night over ~1-week test, JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297)." }
       ]
     },
@@ -1014,7 +1099,7 @@
       headline: "Hands-on IEC 61131-3 PLC interlocks, Modbus RTU RS-485 fieldbus, and deterministic < 10 ms Web SCADA engineering.",
       bullets: [
         { lead: "Siemens S7-1200 & TwinCAT 3:", body: "Programmed an automated milk-bottling line (hardwired NC Emergency Stop, photoelectric bottle sensor, 5 s fill valve, conveyor mutual-exclusion interlock with 0 overlap states, tank heater < 63 \u00b0C & refill < 50 L) plus 10 TIA Portal modules." },
-        { lead: "Dual-Core FreeRTOS SCADA:", body: "Pinned 500 ms Modbus RTU RS-485 + SPI PT100 protection & NVS fault latch to ESP32 Core 1 while serving sub-10 ms Web SCADA HMI on Core 0 across 5 kV EL817 optocouplers." },
+        { lead: "Dual-Core FreeRTOS SCADA:", body: "Pinned 500 ms Modbus RTU RS-485 + SPI PT100 protection & NVS fault latch to ESP32 Core 1 while serving a 10 ms Core 0 Web HMI tick across 5 kV EL817 optocouplers." },
         { lead: "Physical EMC & ISA-101 Discipline:", body: "Split 220 VAC left vs 3.3 V/5 V right panel ducts to eliminate contactor EMI garbling, plus ISA-18.2 alarm acknowledge & Select-Before-Operate (SBO) fault resets." }
       ]
     },
@@ -1050,7 +1135,7 @@
       headline: "Teruji di penyulang 20 kV PT PLN dan panel proteksi motor 15 kW di PT INKA (Persero).",
       bullets: [
         { lead: "PT PLN (Persero):", body: "Mendampingi inspeksi switchgear 20 kV (PMT/LBS/DS/relai) selama siaga nasional PEPARNAS XVII tanpa insiden HSE/K3; analisis Jendela A (Jan + Mar-Jun) menunjukkan SAIDI agregat turun 53,4% & SAIFI turun 68,4%." },
-        { lead: "PT INKA (Persero):", body: "Merakit dan menguji bangku panel proteksi kompresor 15 kW 380 VAC (Schneider PM2230 RS-485, CT 300/5 A Kelas 0,5, tunda DOL 7,0 dtk, kontaktor Fuji SC-N2 40 A AC-3 / Ith 60 A)." },
+        { lead: "PT INKA (Persero):", body: "Merakit dan menguji bangku panel proteksi kompresor 15 kW 380 VAC (Schneider PM2230 RS-485 500 ms Core 1, tick Web HMI Core 0 10 ms, CT 300/5 A Kelas 0,5, debounce DOL 7,0 dtk (Sim), kontaktor Fuji SC-N2 40 A AC-3 / Ith 60 A)." },
         { lead: "Rekan Penulis Kajian PJU Surya (JUPAMU):", body: "Rekan penulis kajian pengabdian masyarakat tentang enam titik penerangan LED tenaga surya di RTH Cingkrang, Gunung Kidul (~11-12 jam/malam selama uji ~1 pekan, JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297)." }
       ]
     },
@@ -1113,16 +1198,16 @@
     automation: "Industrial Automation & PLC/SCADA Engineer - Siemens S7-1200 TIA Portal (LAD FBD SCL), Beckhoff TwinCAT 3, Modbus RTU RS-485, ANSI/ISA-101 HMI, IEC 61131-3 interlocks, E-Stop NC safety.",
     datacenter: "Data Center Critical Infrastructure & Controls Engineer - 20 kV/400V electrical distribution, BMS/SCADA Modbus RS485, PT100 thermal telemetry, 300/5 A CT coordination, shift-ready, C1 English listening.",
     software: "Industrial IoT & Full-Stack Systems Engineer - ESP32 Dual-Core FreeRTOS, MQTT Sparkplug B, Laravel 11 PHP 8.3, MySQL 8.0, Python SciPy, Docker, GitLab CI/CD, OWASP Top 10:2025, Cloudflare Edge.",
-    risk: "Technology Risk & OT Security Consulting (Big 4) - Purdue ISA-95 segmentation, SHA-256 tamper-evident audit trails, role-based Segregation of Duties (RBAC), OWASP Top 10:2025, CycloneDX SBOM, IEEE 1366 ESG.",
+    risk: "OT Governance & Technology Risk Consulting - Purdue ISA-95 segmentation, SHA-256 tamper-evident audit trails, role-based Segregation of Duties (RBAC), OWASP Top 10:2025, CycloneDX SBOM, IEEE 1366 utility reliability.",
   };
 
   var JD_RULES = [
     { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "jaringan", "gardu"], tag: "20 kV Distribution & PDKB Live-Line", track: "power", proofId: "pln" },
-    { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability (SAIDI/SAIFI) & ESG", track: "power", proofId: "pln" },
-    { kw: ["solar", "pv", "plts", "renewable", "lcoe", "pvlib", "bess", "energy"], tag: "Off-Grid Solar LED & PV Telemetry Studies", track: "power", proofId: "pln" },
+    { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage"], tag: "IEEE 1366 Utility Reliability (SAIDI/SAIFI)", track: "power", proofId: "pln" },
+    { kw: ["solar", "pv", "plts", "renewable", "lcoe", "pvlib", "bess", "energy", "kkn", "cingkrang", "jupamu"], tag: "Off-Grid Solar LED & PV Telemetry Studies", track: "power", proofId: "kkn" },
     { kw: ["motor", "iec 60947", "inrush", "contactor", "ct ", "300/5", "pt100", "protection", "proteksi", "pm2230", "ac-3", "thermal"], tag: "15 kW IEC 60947 Motor Protection & CT Sizing", track: "power", proofId: "motor" },
     { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "automation", "otomasi"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC", track: "power", proofId: "plc" },
-    { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & < 10 ms Web SCADA / HMI", track: "power", proofId: "motor" },
+    { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "iec 63303", "isa-18.2", "bms", "controls", "data center", "telemetry"], tag: "Modbus RS-485 & 10 ms Core 0 Web HMI", track: "power", proofId: "motor" },
     { kw: ["purdue", "isa-95", "iec 62443", "nist", "ot security", "ot-it", "segmentation", "industrial security"], tag: "Purdue ISA-95 & IEC 62443 OT Segmentation", track: "risk", proofId: "motor" },
     { kw: ["segregation", "rbac", "governance", "compliance", "big 4", "technology risk", "tech risk", "advisory", "risk"], tag: "Role-Based Segregation of Duties (RBAC)", track: "risk", proofId: "cost" },
     { kw: ["sha-256", "sha256", "tamper", "audit", "immutable", "hash chain", "ledger"], tag: "SHA-256 Tamper-Evident Audit Chain", track: "risk", proofId: "cost" },
@@ -1130,7 +1215,7 @@
     { kw: ["sbom", "cyclonedx", "ci/cd", "devsecops", "github actions", "gitlab", "docker", "osv", "gitleaks"], tag: "CycloneDX 1.6 SBOM & DevSecOps CI/CD", track: "systems", proofId: "labs" },
     { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Automated Tests)", track: "systems", proofId: "cost" },
     { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "emc", "opto", "mqtt", "sparkplug", "4g", "lte"], tag: "ESP32 Dual-Core FreeRTOS & 5 kV Isolation", track: "systems", proofId: "iiot" },
-    { kw: ["tinyml", "naive bayes", "emlearn", "machine learning", "sensor fusion", "roc", "sensor"], tag: "Edge TinyML & Sensor Fusion (93.34% NB)", track: "systems", proofId: "iiot" },
+    { kw: ["tinyml", "naive bayes", "emlearn", "machine learning", "sensor fusion", "roc", "sensor"], tag: "Edge TinyML & Sensor Fusion (93.34% FC-28)", track: "systems", proofId: "iiot" },
     { kw: ["python", "scipy", "pandapower", "wasm", "colab", "simulation", "cloudflare"], tag: "Python SciPy / Colab (9 Labs) & Cloudflare Edge", track: "systems", proofId: "labs" },
     { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord & TOEFL 590 (Listening C1)", track: "hybrid", proofId: "pln" },
   ];
@@ -1138,7 +1223,7 @@
   var JD_PROOFS = {
     motor: {
       title: "15 kW 3-Phase Motor Protection & Dual-Core FreeRTOS Web SCADA",
-      meta: "PT INKA (Persero) · Schneider PM2230 RS-485 · 300/5 A CT · < 10 ms HMI · 7.0 s DOL debounce",
+      meta: "PT INKA (Persero) · Schneider PM2230 RS-485 · 300/5 A CT · 10 ms Core 0 Web HMI tick · 7.0 s DOL debounce (Sim)",
       links: [
         { text: "Case Study", href: "projects/motor-scada/" },
         { text: "Run Python WASM", href: "labs/02-iec60947-motor-inrush-ct/wasm/" },
@@ -1146,13 +1231,20 @@
       ],
     },
     pln: {
-      title: "PT PLN 20 kV Live-Line (PDKB) IEEE 1366 Study & RTH Cingkrang Solar LED Study",
-      meta: "Window A (Jan + Mar-Jun): -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 · Co-author JUPAMU 1(3) DOI",
+      title: "PT PLN (Persero) 20 kV Live-Line (PDKB) Reliability Study",
+      meta: "Kerja Praktik PT PLN · Window A (Jan + Mar-Jun): -53.4% SAIDI, -68.4% SAIFI · 0 HSE/K3 (PEPARNAS XVII)",
       links: [
         { text: "PLN 20 kV Study", href: "projects/pln-20kv-pdkb/" },
-        { text: "KKN RTH Cingkrang", href: "projects/kkn-rth-cingkrang-solar/" },
         { text: "Lab 01 Sweep", href: "labs/01-pln-20kv-pdkb-solar-lcoe/" },
         { text: "Open Colab NB #01", href: "https://colab.research.google.com/github/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/notebooks/01_ieee1366_pdkb_and_pvlib_solar_lcoe.ipynb", ext: true },
+      ],
+    },
+    kkn: {
+      title: "KKN UII RTH Cingkrang Solar LED Community Study (JUPAMU)",
+      meta: "Separate community-service study · 6 solar LED points · ~11-12 h/night (~1-week test) · JUPAMU 1(3) DOI",
+      links: [
+        { text: "KKN RTH Cingkrang", href: "projects/kkn-rth-cingkrang-solar/" },
+        { text: "Verify JUPAMU DOI", href: "https://doi.org/10.66031/jupamu.v1i3.297", ext: true },
       ],
     },
     plc: {
@@ -1482,7 +1574,7 @@
     var isId = document.documentElement.lang === "id";
     var low = (" " + (rawText || "").toLowerCase() + " ");
     var matchedTags = [];
-    var proofScores = { motor: 0, pln: 0, plc: 0, cost: 0, iiot: 0, labs: 0 };
+    var proofScores = { motor: 0, pln: 0, kkn: 0, plc: 0, cost: 0, iiot: 0, labs: 0 };
     var trackScores = { power: 0, systems: 0, risk: 0 };
 
     JD_RULES.forEach(function (rule) {
@@ -1527,13 +1619,13 @@
     if (jdVerdictEl) {
       var realHits = (rawText || "").trim() ? cappedTags.length : 0;
       if (isId) {
-        jdVerdictEl.textContent = realHits >= 4
-          ? "SANGAT COCOK · " + realHits + " BUKTI TERVERIFIKASI"
-          : (realHits >= 1 ? "COCOK LANGSUNG · " + realHits + " BUKTI TERVERIFIKASI" : "RINGKASAN DASAR · 4 BUKTI INTI");
+        jdVerdictEl.textContent = realHits >= 1
+          ? "COCOK TERVERIFIKASI · " + realHits + " KOMPETENSI"
+          : "RINGKASAN DASAR · 4 KOMPETENSI INTI";
       } else {
-        jdVerdictEl.textContent = realHits >= 4
-          ? "STRONG FIT · " + realHits + " VERIFIED MATCHES"
-          : (realHits >= 1 ? "DIRECT FIT · " + realHits + " VERIFIED MATCHES" : "BASELINE OVERVIEW · 4 CORE PROOFS");
+        jdVerdictEl.textContent = realHits >= 1
+          ? "VERIFIED ROLE FIT · " + realHits + " COMPETENCIES"
+          : "BASELINE OVERVIEW · 4 CORE COMPETENCIES";
       }
     }
     if (jdCvLink) {
@@ -1550,6 +1642,7 @@
     cappedTags.forEach(function (tag) {
       var sp = document.createElement("span");
       sp.className = "matcher-hit-chip";
+      sp.setAttribute("role", "listitem");
       sp.textContent = tag;
       jdChipsEl.appendChild(sp);
     });
@@ -1592,12 +1685,17 @@
   });
 
   var jdOpenCustomBtn = byId("jd-open-custom-btn");
-  var jdCustomDetails = byId("jd-custom-details");
-  if (jdOpenCustomBtn && jdCustomDetails) {
+  var jdCustomPanel = byId("jd-custom-panel");
+  if (jdOpenCustomBtn && jdCustomPanel) {
     jdOpenCustomBtn.addEventListener("click", function () {
-      jdCustomDetails.open = true;
-      jdCustomDetails.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "nearest" });
-      if (jdInput) jdInput.focus();
+      var willOpen = jdCustomPanel.hidden;
+      jdCustomPanel.hidden = !willOpen;
+      jdOpenCustomBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      jdOpenCustomBtn.classList.toggle("is-active", willOpen);
+      if (willOpen) {
+        jdCustomPanel.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "nearest" });
+        if (jdInput) jdInput.focus();
+      }
     });
   }
 

@@ -17,11 +17,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/source-serif-4-600.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  
-  <link rel="stylesheet" href="../../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="Lab 01: PT PLN 20 kV PDKB Reliability (Window A) &amp; Solar LED Dispatch Simulation | Engineering Report">
   <meta property="og:description" content="Zero-login interactive simulation report for Lab 01: PT PLN 20 kV PDKB Reliability (Window A) &amp; Solar LED Dispatch Simulation.">
@@ -36,15 +31,28 @@
   <meta name="twitter:description" content="Zero-login interactive simulation report for Lab 01: PT PLN 20 kV PDKB Reliability (Window A) &amp; Solar LED Dispatch Simulation.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../../scripts/theme-boot.js?v=21.0.0"></script>
-  <link rel="stylesheet" href="../../styles/tokens.css?v=21.0.0">
-  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE">
-  <link rel="stylesheet" href="../../styles/monograph.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v9_atelier.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.0.0">
-  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.0.0">
+  <script src="../../scripts/theme-boot.js?v=21.3.1"></script>
+  <link rel="stylesheet" href="../../styles/core.min.css?v=21.3.1">
+  
+  <link rel="stylesheet" href="../../styles/deferred.min.css?v=21.3.1">
+  
+  <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  
+  
+  <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css" integrity="sha384-IfV0B7MIOYuO95kO9G5ySKPz/85zqFNOAs8iy4tkK5zd9izhJAB8b7lHrwYqqmYE" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.3.1" media="print" data-defer-css>
+  <noscript>
+    
+    <link rel="stylesheet" href="../../scripts/vendor/uPlot.min.css">
+    <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1">
+    <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.3.1">
+    <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.3.1">
+    <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.3.1">
+  </noscript>
+  
   
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Lab 01: PT PLN 20 kV PDKB Reliability (Window A) & Solar LED Dispatch Simulation", "description": "Lab 01: PT PLN 20 kV PDKB Reliability (Window A) & Solar LED Dispatch Simulation", "url": "https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-22"}, {"@type": "Dataset", "name": "Lab 01: PT PLN 20 kV PDKB Reliability (Window A) & Solar LED Dispatch Simulation - Verification JSON", "description": "Deterministic exported results for Lab 01: PT PLN 20 kV PDKB Reliability (Window A) & Solar LED Dispatch Simulation.", "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oktafianbp.github.io/data/colab_results/lab_01.json"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Labs", "item": "https://oktafianbp.github.io/labs/"}, {"@type": "ListItem", "position": 3, "name": "Lab 01: PT PLN 20 kV PDKB Reliability (Window A) & Solar LED Dispatch Simulation", "item": "https://oktafianbp.github.io/labs/01-pln-20kv-pdkb-solar-lcoe/"}]}]}</script>
 
@@ -495,7 +503,7 @@ NB01_WINDOW_A_VERIFIED</code></pre>
     &#34;window_a_saifi_without_sum&#34;: 7.15,
     &#34;window_a_saifi_with_sum&#34;: 2.26,
     &#34;window_a_saifi_reduction_pct&#34;: 68.39,
-    &#34;cumulative_kwh_status&#34;: &#34;BELUM_TERBUKTI (90.000 kWh discrepancy pending physical signed ledger audit)&#34;,
+    &#34;cumulative_kwh_status&#34;: &#34;BELUM_TERBUKTI (90.0 kWh discrepancy pending physical signed ledger audit)&#34;,
     &#34;solar_field_study_doi&#34;: &#34;10.66031/jupamu.v1i3.297&#34;,
     &#34;solar_dispatch_evidence_level&#34;: &#34;simulation (illustrative dusk-to-dawn LDR curve; 0 W daytime load 06:00-17:00 WIB)&#34;,
     &#34;monthly_ledger&#34;: [
@@ -636,7 +644,7 @@ NB01_WINDOW_A_VERIFIED</code></pre>
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (10 GLBs)</a></li>
             <li><a href="../../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
@@ -701,7 +709,7 @@ NB01_WINDOW_A_VERIFIED</code></pre>
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 09)</h2>
       <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
@@ -909,23 +917,23 @@ NB01_WINDOW_A_VERIFIED</code></pre>
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../../scripts/main.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v9_kinetic.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v11_flagship.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v12_copilot.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v13_os.js?v=21.0.0" defer></script>
+  <script src="../../scripts/main.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v9_kinetic.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v11_flagship.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v12_copilot.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v13_os.js?v=21.3.1" defer></script>
   
-  <script src="../../scripts/v14_3d_studio.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v15_webgl_core.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v15_scenes.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v17_three_pbr_core.js?v=21.0.0" defer></script>
-  <script src="../../scripts/v16_3d_experience.js?v=21.0.0" defer></script>
+  <script src="../../scripts/v14_3d_studio.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v15_webgl_core.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v15_scenes.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v17_three_pbr_core.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v16_3d_experience.js?v=21.3.1" defer></script>
   
   
 <script src="../../scripts/vendor/uPlot.iife.min.js" integrity="sha384-Gx3t0zdBAuQOuvvmaLZj7HKEiSgWTAs+VdtNY7wt19QDPTDQjFIwAuXDj0zeN00c" defer></script>
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
-<script src="../../scripts/simulators.js?v=21.0.0" defer></script>
-<script src="../../scripts/lab_workbench.js?v=21.0.0" defer></script>
+<script src="../../scripts/simulators.js?v=21.3.1" defer></script>
+<script src="../../scripts/lab_workbench.js?v=21.3.1" defer></script>
 
   
 </body>

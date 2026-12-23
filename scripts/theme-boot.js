@@ -7,6 +7,32 @@
     root.dataset.theme = "light";
   }
 
+  // CSP-safe non-blocking stylesheet promoter (zero inline onload handlers).
+  function enableDeferredCss() {
+    var links = document.querySelectorAll("link[data-defer-css]");
+    for (var j = 0; j < links.length; j += 1) {
+      if (links[j].media !== "all") links[j].media = "all";
+    }
+    if (window.location.hash && window.location.hash.length > 1) {
+      var hashId = window.location.hash.slice(1);
+      window.requestAnimationFrame(function () {
+        var el = document.getElementById(hashId);
+        if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(enableDeferredCss);
+      } else {
+        enableDeferredCss();
+      }
+    }, { once: true });
+  } else {
+    enableDeferredCss();
+  }
+
   // Pure build-time static /id/ pages need zero runtime JS text hydration.
   if (root.getAttribute("data-static-lang") === "id") {
     root.lang = "id";
@@ -70,13 +96,13 @@
     "hero.lens_label": "Lensa Peran:",
     "hero.mode_hr": "Ringkasan Eksekutif",
     "hero.mode_full": "Mode Teknis Lengkap",
-    "hero.proof_strip": "SCADA Motor 15 kW (PT INKA) · Keandalan PDKB 20 kV (PT PLN, Jendela A) · IABEE Washington Accord · ETS TOEFL ITP 590 (Listening C1)",
+    "hero.proof_strip": "9 Proyek Terpasang & Bangku Uji · 9 Lab Colab Pro (+2 Python WASM) · 10/10 CI Publik Hijau · 10 Model 3D Blender GLB",
     "hero.plate_kicker": "TAMPILAN SISTEM 3D INTERAKTIF",
     "hero.btn_load_3d": "Muat Visual 3D",
     "hero.btn_scan": "Uji Alur Sinyal",
     "hero.btn_top": "Sudut Atas",
     "top.engine3d": "Mode 3D: Penuh",
-    "hero.stage_caption_default": "Aktif: Skematik EMC Dual-Core 15 kW & bus sinyal OT-IT (as-built 25,64 A, HMI Core 0 10 ms / OT Core 1 500 ms). Klik tombol untuk melihat simulasinya.",
+    "hero.stage_caption_default": "Aktif: Pratinjau 3D motor 15 kW & bus sinyal OT-IT (as-built 25,64 A, 10 ms Web HMI Core 0 / 500 ms OT Core 1). Klik Muat Visual 3D atau Alur Sistem.",
     "matcher.kicker": "01 / NILAI HARI-1 KANDIDAT · RENCANA 30-60-90 HARI · PENCOCOK PERAN",
     "matcher.heading": "Nilai Kerja & Pengalaman Nyata Oktafian Sejak Hari Pertama"
   };

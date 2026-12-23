@@ -17,11 +17,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/source-serif-4-600.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ibm-plex-mono-400.woff2" crossorigin>
-  
-  <link rel="stylesheet" href="../styles/fonts.css?v=21.0.0">
 
   <meta property="og:title" content="Siemens S7-1200 Ladder + SCL &amp; RS-485 Studio | Oktafian Bayu Prakosa, S.T.">
   <meta property="og:description" content="Live IEC 61131-3 scan-cycle stepper, Modbus RTU CRC-16 ABCD/CDAB decoder, RS-485 bus timing, and 10 commissioning missions.">
@@ -36,17 +31,22 @@
   <meta name="twitter:description" content="Live IEC 61131-3 scan-cycle stepper, Modbus RTU CRC-16 ABCD/CDAB decoder, RS-485 bus timing, and 10 commissioning missions.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../scripts/theme-boot.js?v=21.0.0"></script>
-  <link rel="stylesheet" href="../styles/tokens.css?v=21.0.0">
+  <script src="../scripts/theme-boot.js?v=21.3.1"></script>
+  <link rel="stylesheet" href="../styles/core.min.css?v=21.3.1">
   
-  <link rel="stylesheet" href="../styles/monograph.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v9_atelier.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=21.0.0">
-  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=21.0.0">
+  <link rel="stylesheet" href="../styles/deferred.min.css?v=21.3.1">
   
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Siemens S7-1200 Ladder + SCL & RS-485 Studio | Oktafian Bayu Prakosa, S.T.", "description": "Live IEC 61131-3 scan-cycle stepper, Modbus RTU CRC-16 ABCD/CDAB decoder, RS-485 bus timing, and 10 commissioning missions.", "url": "https://oktafianbp.github.io/plc-studio/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-22T08:30:00+07:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Siemens S7-1200 Ladder + SCL & RS-485 Studio", "item": "https://oktafianbp.github.io/plc-studio/"}]}]}</script>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
+  
+  
+  
+  <link rel="stylesheet" href="../styles/v13_apps.css?v=21.3.1">
+  <link rel="stylesheet" href="../styles/v14_3d_studio.css?v=21.3.1">
+  <link rel="stylesheet" href="../styles/v15_webgl_3d.css?v=21.3.1">
+  <link rel="stylesheet" href="../styles/v16_3d_experience.css?v=21.3.1">
+  
+  
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Siemens S7-1200 Ladder + SCL & RS-485 Studio | Oktafian Bayu Prakosa, S.T.", "description": "Live IEC 61131-3 scan-cycle stepper, Modbus RTU CRC-16 ABCD/CDAB decoder, RS-485 bus timing, and 10 commissioning missions.", "url": "https://oktafianbp.github.io/plc-studio/", "applicationCategory": "EngineeringApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "Oktafian Bayu Prakosa, S.T.", "url": "https://oktafianbp.github.io/"}, "dateModified": "2026-12-23T08:30:00+07:00"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://oktafianbp.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Siemens S7-1200 Ladder + SCL & RS-485 Studio", "item": "https://oktafianbp.github.io/plc-studio/"}]}]}</script>
 
 </head>
 <body data-root="../">
@@ -155,6 +155,7 @@
     </div>
     <div class="app-hero-tools">
       <span class="app-tag-sim">[SIMULATED / REFERENCE PLC]</span>
+      <a class="app-btn-dark" href="../projects/s7-1200-plc-suite/" data-i18n="plc.case_link">Case Study 05 -&gt;</a>
       <button type="button" class="app-btn-dark is-active" id="plc-mode-run" data-i18n="plc.btn_run">RUN (100 ms)</button>
       <button type="button" class="app-btn-dark" id="plc-mode-pause" data-i18n="plc.btn_pause">PAUSE</button>
       <button type="button" class="app-btn-dark" id="plc-step-btn" data-i18n="plc.btn_step">STEP 1 SCAN</button>
@@ -187,39 +188,45 @@
 
     <div class="plc-split">
       <div class="plc-pane">
-        <div class="kv-key" style="margin-bottom:6px;">Energized Vector Ladder Diagram (TIA Portal / CPU 1214C)</div>
-        <svg id="plc-ladder-svg" viewBox="0 0 420 215" role="img" aria-label="Live IEC 61131-3 Ladder Logic Rungs 1 to 4">
-          <rect width="420" height="215" fill="#090D11" rx="6"/>
-          <line x1="18" y1="15" x2="18" y2="205" stroke="#34D399" stroke-width="3"/>
-          <line x1="398" y1="15" x2="398" y2="205" stroke="#64748B" stroke-width="2"/>
-          <!-- Rung 1: E-Stop & Safety Enable -->
+        <div class="kv-key" style="margin-bottom:6px;">Energized Vector Ladder Diagram (TIA Portal / CPU 1214C · R03-R04: Reference Combined Exercise)</div>
+        <svg id="plc-ladder-svg" viewBox="0 0 420 228" role="img" aria-label="Live IEC 61131-3 Ladder Logic Rungs 1 to 4">
+          <rect width="420" height="228" fill="#090D11" rx="6"/>
+          <line x1="18" y1="15" x2="18" y2="216" stroke="#34D399" stroke-width="3"/>
+          <line x1="398" y1="15" x2="398" y2="216" stroke="#64748B" stroke-width="2"/>
+          <!-- Rung 1: #SafeEnable (%I0.1 & %I0.4) & (%I0.0 OR %Q0.0) & NOT %Q0.1 -> %Q0.0 Conveyor (matches SCL L1 & L5) -->
           <path id="rung-1-wire" d="M18 42h380" stroke="#34D399" stroke-width="2"/>
-          <text x="26" y="29" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5" data-i18n="plc.r1">R01 // %I0.1 NC E-Stop -&gt; %Q0.0 Conveyor</text>
-          <rect x="65" y="32" width="44" height="20" fill="#18212A" stroke="#34D399"/>
-          <text x="87" y="45" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="10.5">%I0.1</text>
-          <rect x="145" y="32" width="52" height="20" fill="#18212A" stroke="#34D399"/>
-          <text x="171" y="45" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="10.5">NOT %Q0.1</text>
+          <text x="26" y="27" fill="#AEB9C4" font-family="ui-monospace,monospace" font-size="9.6" data-i18n="plc.r1">R01 // #SafeEnable (%I0.1&amp;%I0.4) &amp; (%I0.0|%Q0.0) &amp; NOT %Q0.1 -&gt; %Q0.0</text>
+          <rect x="34" y="32" width="76" height="20" fill="#18212A" stroke="#34D399"/>
+          <text x="72" y="45" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="9.2">#SafeEnable</text>
+          <rect x="122" y="32" width="76" height="20" fill="#18212A" stroke="#7EB8FF"/>
+          <text x="160" y="45" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="9.2">%I0.0|%Q0.0</text>
+          <rect x="210" y="32" width="62" height="20" fill="#18212A" stroke="#34D399"/>
+          <text x="241" y="45" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="9.5">NOT %Q0.1</text>
           <circle id="coil-q00" cx="355" cy="42" r="11" fill="#14332D" stroke="#34D399" stroke-width="2"/>
           <text x="355" y="46" text-anchor="middle" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="9.5">%Q0.0</text>
-          <!-- Rung 2: Bottle Fill Valve Mutual Exclusion -->
+          <!-- Rung 2: Bottle Fill Valve Mutual Exclusion (matches SCL line 4: %Q0.1 := #SafeEnable AND %I0.2; locks out %Q0.0) -->
           <path id="rung-2-wire" d="M18 96h380" stroke="#64748B" stroke-width="2"/>
-          <text x="26" y="82" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5" data-i18n="plc.r2">R02 // %I0.2 Bottle &amp; NOT %Q0.0 -&gt; %Q0.1 Valve</text>
-          <rect x="65" y="86" width="44" height="20" fill="#18212A" stroke="#60A5FA"/>
-          <text x="87" y="99" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="10.5">%I0.2</text>
+          <text x="26" y="82" fill="#AEB9C4" font-family="ui-monospace,monospace" font-size="10.2" data-i18n="plc.r2">R02 // #SafeEnable &amp; %I0.2 Bottle -&gt; %Q0.1 Valve (locks %Q0.0)</text>
+          <rect x="52" y="86" width="76" height="20" fill="#18212A" stroke="#34D399"/>
+          <text x="90" y="99" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="9.5">#SafeEnable</text>
+          <rect x="150" y="86" width="46" height="20" fill="#18212A" stroke="#7EB8FF"/>
+          <text x="173" y="99" text-anchor="middle" fill="#F3F5F7" font-family="ui-monospace,monospace" font-size="10.5">%I0.2</text>
           <circle id="coil-q01" cx="355" cy="96" r="11" fill="#18212A" stroke="#64748B" stroke-width="2"/>
-          <text x="355" y="100" text-anchor="middle" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="9.5">%Q0.1</text>
+          <text x="355" y="100" text-anchor="middle" fill="#AEB9C4" font-family="ui-monospace,monospace" font-size="9.5">%Q0.1</text>
+          <!-- Reference Combined Exercise Divider -->
+          <text x="26" y="124" fill="#FBBF24" font-family="ui-monospace,monospace" font-size="9.2" data-i18n="plc.ref_note">Reference Combined Exercise (Milk Line Interlock + Motor OC Timer):</text>
           <!-- Rung 3: TON 7.0s Overcurrent Debounce -->
-          <path id="rung-3-wire" d="M18 150h380" stroke="#64748B" stroke-width="2"/>
-          <text x="26" y="136" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5" data-i18n="plc.r3">R03 // I_rms &gt;= 29.49 A -&gt; TON 7.0 s -&gt; %M0.1 Latch</text>
-          <rect x="145" y="138" width="90" height="24" fill="#16243E" stroke="#60A5FA"/>
-          <text id="plc-ton-box" x="190" y="153" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="10.5">TON ET: 0.0 s</text>
-          <circle id="coil-m01" cx="355" cy="150" r="11" fill="#18212A" stroke="#64748B" stroke-width="2"/>
-          <text x="355" y="154" text-anchor="middle" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="9.5">%M0.1</text>
-          <!-- Rung 4: Fault Trip Output -->
-          <path id="rung-4-wire" d="M18 194h380" stroke="#64748B" stroke-width="2"/>
-          <text x="26" y="182" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="10.5" data-i18n="plc.r4">R04 // %M0.1 Fault Latch -&gt; %Q0.5 Trip Lamp</text>
-          <circle id="coil-q05" cx="355" cy="194" r="11" fill="#18212A" stroke="#64748B" stroke-width="2"/>
-          <text x="355" y="198" text-anchor="middle" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="9.5">%Q0.5</text>
+          <path id="rung-3-wire" d="M18 156h380" stroke="#64748B" stroke-width="2"/>
+          <text x="26" y="142" fill="#AEB9C4" font-family="ui-monospace,monospace" font-size="10.2" data-i18n="plc.r3">R03 // I_rms &gt;= 29.49 A -&gt; TON 7.0 s -&gt; %M0.1 Latch</text>
+          <rect x="145" y="144" width="90" height="24" fill="#16243E" stroke="#7EB8FF"/>
+          <text id="plc-ton-box" x="190" y="159" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace,monospace" font-size="10.5">TON ET: 0.0 s</text>
+          <circle id="coil-m01" cx="355" cy="156" r="11" fill="#18212A" stroke="#64748B" stroke-width="2"/>
+          <text x="355" y="160" text-anchor="middle" fill="#AEB9C4" font-family="ui-monospace,monospace" font-size="9.5">%M0.1</text>
+          <!-- Rung 4: Fault Trip Output (Combined Exercise Trip Lamp; distinct from FB_MilkFillingLine %Q0.5 Low-Level Alarm) -->
+          <path id="rung-4-wire" d="M18 202h380" stroke="#64748B" stroke-width="2"/>
+          <text x="26" y="189" fill="#AEB9C4" font-family="ui-monospace,monospace" font-size="10" data-i18n="plc.r4">R04 // %M0.1 Fault Latch -&gt; %Q0.5 Trip Lamp (Combined Ex.)</text>
+          <circle id="coil-q05" cx="355" cy="202" r="11" fill="#18212A" stroke="#64748B" stroke-width="2"/>
+          <text x="355" y="206" text-anchor="middle" fill="#AEB9C4" font-family="ui-monospace,monospace" font-size="9.5">%Q0.5</text>
         </svg>
       </div>
 
@@ -284,7 +291,7 @@
         <path d="M110 54h35v-14h170v14h395" fill="none" stroke="#93C5FD" stroke-width="2"/>
         <text x="12" y="80" fill="#A6B1BC" font-family="ui-monospace,monospace" font-size="11">RX (PM2230)</text>
         <path d="M110 82h250v-14h210v14h140" fill="none" stroke="#FDE68A" stroke-width="2"/>
-        <text x="318" y="103" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="10.5">t3.5 silent gap (&gt;= 4.01 ms @ 9,600 bps 8N1 default / auto-probe 8E1) &lt;- CRC verified</text>
+        <text x="210" y="103" fill="#5EEAD4" font-family="ui-monospace,monospace" font-size="10">t3.5 &gt;= 4.01 ms (11-bit 8E1 worst-case bound; 3.65 ms for 10-bit 8N1) @ 9,600 bps &lt;- CRC ok</text>
       </svg>
     </div>
   </section>
@@ -322,7 +329,7 @@
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_specs">Proofs &amp; Documents</p>
           <ul class="footer-col-list">
-            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (7 GLBs)</a></li>
+            <li><a href="../3d-showcase/" data-i18n="proj.hub_footer_3d">3D CAD Gallery (10 GLBs)</a></li>
             <li><a href="../projects/" data-i18n="proj.hub_footer_all">All 9 Projects Archive</a></li>
             <li><a href="../notes/" data-i18n="notes.nav">Engineering Field Notes (4)</a></li>
             <li><a href="../labs/" data-i18n="footer.labs">Colab &amp; WASM Labs (9)</a></li>
@@ -387,7 +394,7 @@
 
   <dialog id="adr-dialog" class="modal-dialog adr-dialog" aria-labelledby="adr-heading">
     <div class="modal-bar">
-      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 06)</h2>
+      <h2 id="adr-heading" data-i18n="adr.heading">MADR v4 Architecture Decision Records (01 - 09)</h2>
       <button type="button" class="hdr-btn" id="adr-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div id="adr-list" class="adr-list">Loading MADR Architecture Decision Records...</div>
@@ -595,20 +602,20 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../scripts/main.js?v=21.0.0" defer></script>
-  <script src="../scripts/v9_kinetic.js?v=21.0.0" defer></script>
-  <script src="../scripts/v11_flagship.js?v=21.0.0" defer></script>
-  <script src="../scripts/v12_copilot.js?v=21.0.0" defer></script>
-  <script src="../scripts/v13_os.js?v=21.0.0" defer></script>
+  <script src="../scripts/main.js?v=21.3.1" defer></script>
+  <script src="../scripts/v9_kinetic.js?v=21.3.1" defer></script>
+  <script src="../scripts/v11_flagship.js?v=21.3.1" defer></script>
+  <script src="../scripts/v12_copilot.js?v=21.3.1" defer></script>
+  <script src="../scripts/v13_os.js?v=21.3.1" defer></script>
   
-  <script src="../scripts/v14_3d_studio.js?v=21.0.0" defer></script>
-  <script src="../scripts/v15_webgl_core.js?v=21.0.0" defer></script>
-  <script src="../scripts/v15_scenes.js?v=21.0.0" defer></script>
-  <script src="../scripts/v17_three_pbr_core.js?v=21.0.0" defer></script>
-  <script src="../scripts/v16_3d_experience.js?v=21.0.0" defer></script>
+  <script src="../scripts/v14_3d_studio.js?v=21.3.1" defer></script>
+  <script src="../scripts/v15_webgl_core.js?v=21.3.1" defer></script>
+  <script src="../scripts/v15_scenes.js?v=21.3.1" defer></script>
+  <script src="../scripts/v17_three_pbr_core.js?v=21.3.1" defer></script>
+  <script src="../scripts/v16_3d_experience.js?v=21.3.1" defer></script>
   
   
-<script src="../scripts/app_plc_studio.js?v=21.0.0" defer></script>
+<script src="../scripts/app_plc_studio.js?v=21.3.1" defer></script>
 
   
 </body>

@@ -6,7 +6,7 @@
     "read_min": 4,
     "domain": "IEC 60947-4-1 · MOTOR PROTECTION",
     "title": "Why a 15 kW 380 VAC Motor Needs a 300/5 A Class 0.5 CT and 7.0 s DOL Debounce",
-    "summary": "Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: preventing core saturation during 7x Direct-On-Line inrush while preserving 29.49 A (115% FLA) thermal overload accuracy.",
+    "summary": "Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: comparing as-built prototype constants (25.64 A / 29.49 A) against realistic IE3 nameplate sizing (29.14 A / 16.30 kW), 300/5 A CT accuracy boundaries, and custom 7.0 s DOL debounce.",
     "related_project": "projects/motor-scada/",
     "related_lab": "labs/02-iec60947-motor-inrush-ct/",
     "tags": ["IEC 60947-4-1", "300/5 A CT", "DOL Inrush", "Schneider PM2230", "Fuji SC-N2"],
@@ -17,7 +17,7 @@
       },
       {
         "heading": "2. Sizing the 300/5 A Class 0.5 CT and 40 A AC-3 Contactor Margin",
-        "body": "Using a 300/5 A Class 0.5 current transformer (METSECT5MA030) provides linear headroom above simulated 6x-7x DOL inrush (~180 A), though operating at ~25-29 A places steady-state current around 8.5%-10% of CT primary rating (a documented metering accuracy trade-off). On the switching path, the Fuji Electric SC-N2 40 A AC-3 contactor (Ith 60 A) at 380-440 VAC satisfies IEC 60947-4-1 AC-3 breaking duty (+35% margin above 15 kW). Discrete command lines cross 5 kV EL817 optocouplers; Rev B adds a 5 V to 3.3 V level shifter on MAX485 RX (GPIO 16)."
+        "body": "Using a 300/5 A Class 0.5 current transformer (METSECT5MA030) provides linear headroom above simulated 6x-7x DOL inrush (~180 A), though operating at ~25-29 A places steady-state current around 8.5%-10% of CT primary rating (a documented metering accuracy trade-off). On the switching path, the Fuji Electric SC-N2 40 A AC-3 contactor (Ith 60 A) at 380-440 VAC satisfies IEC 60947-4-1 AC-3 breaking duty (+37.3% vs IE3 29.14 A / +56.0% vs 25.64 A as-built). Discrete command lines cross 5 kV EL817 optocouplers; Rev B adds a 5 V to 3.3 V level shifter on MAX485 RX (GPIO 16)."
       },
       {
         "heading": "3. Custom 7.0 s Fixed-Time Debounce (Distinguished from IEC Inverse Curves)",
