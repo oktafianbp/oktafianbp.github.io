@@ -1,5 +1,5 @@
 {
-  "$schema_note": "Single Source of Truth (SSOT) Claims Ledger v1.0.0 - Frozen in Fase 1",
+  "$schema_note": "Single Source of Truth (SSOT) Claims Ledger v1.0.0",
   "version": "1.0.0",
   "policy": {
     "belum_terbukti_public_rule": "FORBIDDEN_AS_FIXED_PUBLIC_NUMBER",

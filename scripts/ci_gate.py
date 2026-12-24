@@ -41,6 +41,7 @@ FORBIDDEN_UNVERIFIED_PATTERNS = [
     ("D7 BIPM SI non-standard hr/hrs unit", r"\b\d+(?:\.\d+)?\s*hrs?\b"),
     ("D7 forbidden Unicode em/en dash", r"[\u2014\u2013]"),
     ("Fase 3 consolidated CV policy (no Track A/B or Master Hybrid)", r"\b(?:Track\s+[AB]|Jalur\s+[AB]|Master\s+Hybrid)\b"),
+    ("Anti-Vibe-Code: banned dead-code or AI-meta leaks", r"GRILL_BANK|Atelier\s+Automaton|hallucination_risk|zeroHallucinationGuardrail"),
 ]
 BANNED_REGEXES = [
     r"\b\d{16}\b",

@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v13.0 - /scada/ ISA-101 L1-L4 Control Room & ISA-18.2 7-State Annunciator */
+/* ISA-101 control room, SBO faceplates, and ISA-18.2 alarm matrix controller. */
 (function () {
   "use strict";
 

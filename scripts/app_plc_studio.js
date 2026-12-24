@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v13.0 - /plc-studio/ Synchronized Ladder+SCL, RS-485 Decoder & 10 Missions */
+/* Siemens S7-1200 Ladder/SCL simulator and Modbus RTU frame decoder. */
 (function () {
   "use strict";
 

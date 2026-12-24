@@ -1,7 +1,7 @@
 /**
  * GET /api/jd-match?preset=power|automation|datacenter|software|risk
  * POST /api/jd-match { "jd": "..." }
- * Serverless deterministic Recruiter JD-to-Evidence API (<2 ms CPU, $0 cost, zero hallucination).
+ * Serverless rule-based Recruiter JD-to-Evidence API (<2 ms CPU, grounded in verified portfolio records).
  * Synchronized 1:1 with oktafianbp.github.io #role-matcher and automation/career_os_cli.py.
  */
 const PRESETS = {
@@ -144,7 +144,7 @@ function evaluate(rawText, origin) {
 
   const meta = TRACKS[win];
   return {
-    version: "21.4.0",
+    version: "21.4.1",
     candidate: "Oktafian Bayu Prakosa, S.T.",
     deterministic: true,
     fit_verdict: matched.length >= 4 ? "STRONG_FIT" : (matched.length >= 1 ? "DIRECT_FIT" : "BASELINE"),
@@ -155,7 +155,7 @@ function evaluate(rawText, origin) {
     top_3_proofs: topProofs,
     cv_pdf_url: meta.cv_pdf,
     portfolio_url: meta.portfolio,
-    interview_ics_url: `${origin}/api/interview-ics?track=${win}`,
+    interview_ics_url: `${origin}/api/interview-ics`,
     available_presets: Object.keys(PRESETS),
   };
 }

@@ -268,7 +268,7 @@
     },
     {
       "name": "Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite",
-      "description": "Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion (%Q0.0 / %Q0.1), < 63.0 °C heater (%Q0.4), < 50.0 L refill valve (%Q0.6) & alarm (%Q0.5), and a 10,000-scan Python invariant fuzzer (Simulation, Not PLCSIM).",
+      "description": "Programmed 10 IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion (%Q0.0 / %Q0.1), < 63.0 °C heater (%Q0.4), < 50.0 L refill valve (%Q0.6) & alarm (%Q0.5), and a 10,000-scan Python invariant fuzzer (Simulation, Not PLCSIM).",
       "highlights": [
         "10 IEC 61131-3 Modules",
         "0 Overlaps (10k Python Sim)",
@@ -368,11 +368,11 @@
     }
   ],
   "meta": {
-    "version": "21.4.0",
+    "version": "21.4.1",
     "track": "master",
     "cvPolicy": "Consolidated Master CV Utama Utuh (EN & ID) + 8-Page Technical Monograph",
-    "lastModified": "2026-12-23T00:00:00Z",
-    "manifestDigest": "cf058d829e9c",
+    "lastModified": "2026-12-24T00:00:00Z",
+    "manifestDigest": "d58fb36ed8e8",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "engineeringApps": 5,

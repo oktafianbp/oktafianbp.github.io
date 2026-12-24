@@ -1,6 +1,6 @@
 /**
  * GET /api/openapi.json
- * Live OpenAPI 3.1.0 specification covering all 13 Cloudflare Edge API endpoints (21.4.0).
+ * Live OpenAPI 3.1.0 specification covering all 13 Cloudflare Edge API endpoints (21.4.1).
  */
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -13,7 +13,7 @@ const SPEC = {
   openapi: "3.1.0",
   info: {
     title: "Oktafian Bayu Prakosa, S.T. - Engineering Portfolio & Verification API",
-    version: "21.4.0",
+    version: "21.4.1",
     summary: "Zero-login Cloudflare Pages Functions API featuring a Remote MCP JSON-RPC 2.0 server, IEC 60947-4-1 motor solver, grounded portfolio Q&A, JD matcher, vCard/ICS exports, SVG cards, and spam-protected contact intake.",
     contact: {
       name: "Oktafian Bayu Prakosa, S.T.",
@@ -26,7 +26,7 @@ const SPEC = {
     { url: "https://oktafianbp-portfolio.pages.dev", description: "Cloudflare Pages Global Edge" },
   ],
   paths: {
-    "/api/health": { get: { summary: "Edge runtime health & 13-endpoint inventory", responses: { "200": { description: "Healthy 21.4.0 manifest" } } } },
+    "/api/health": { get: { summary: "Edge runtime health & 13-endpoint inventory", responses: { "200": { description: "Healthy 21.4.1 manifest" } } } },
     "/api/edge-telemetry": { get: { summary: "Cloudflare PoP, TLS, HTTP protocol, geo-framing & repo CI telemetry", responses: { "200": { description: "Live Cloudflare request metadata" } } } },
     "/api/mcp": {
       get: { summary: "Remote MCP server metadata & client config snippet", responses: { "200": { description: "MCP 2025-03-26 discovery JSON" } } },
@@ -34,12 +34,12 @@ const SPEC = {
     },
     "/api/calc-motor": {
       get: {
-        summary: "Deterministic IEC 60947-4-1 3-phase motor nominal current, 1.15x trip & CT sizing calculator",
+        summary: "IEC 60947-4-1 3-phase motor nominal current, 1.15x trip & CT sizing calculator (IE3 defaults)",
         parameters: [
-          { name: "kw", in: "query", schema: { type: "number", default: 15 } },
-          { name: "v", in: "query", schema: { type: "number", default: 380 } },
-          { name: "pf", in: "query", schema: { type: "number", default: 0.889 } },
-          { name: "eff", in: "query", schema: { type: "number", default: 1.0 } },
+          { name: "kw", in: "query", schema: { type: "number", default: 15, minimum: 0.37, maximum: 500 } },
+          { name: "v", in: "query", schema: { type: "number", default: 380, minimum: 110, maximum: 20000 } },
+          { name: "pf", in: "query", schema: { type: "number", default: 0.85, minimum: 0.5, maximum: 1.0 } },
+          { name: "eff", in: "query", schema: { type: "number", default: 0.92, minimum: 0.5, exclusiveMaximum: 1.0 } },
         ],
         responses: { "200": { description: "Protection sizing JSON" }, "400": { description: "RFC 9457 validation problem" } },
       },

@@ -9,7 +9,7 @@ const CORS_HEADERS = {
 const PROTOCOL_VERSION = "2025-03-26";
 const SERVER_INFO = {
   name: "oktafianbp-dossier",
-  version: "21.1.0",
+  version: "21.4.1",
 };
 
 const TOOLS = [
@@ -346,7 +346,7 @@ export async function onRequestPost(context) {
       if (!ranked.length) {
         outObj = {
           grounded: true,
-          hallucination_risk: "0%",
+          source_verified: true,
           matched_intent: null,
           answer: lang === "id"
             ? "Topik berada di luar arsip terverifikasi Oktafian (CV, PLN 20 kV PDKB, Motor SCADA 15 kW, PLC S7-1200, Laravel 394 tes, Skripsi UII, DOI JUPAMU)."
@@ -358,7 +358,7 @@ export async function onRequestPost(context) {
         const second = ranked[1] && ranked[1].score >= ranked[0].score * 0.65 && ranked[1].score >= 6 ? ranked[1].it : null;
         outObj = {
           grounded: true,
-          hallucination_risk: "0%",
+          source_verified: true,
           matched_intent: top.id,
           match_score: ranked[0].score,
           question: lang === "id" ? top.q_id : top.q_en,

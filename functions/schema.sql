@@ -1,4 +1,4 @@
--- Cloudflare D1 Schema for POST /api/contact (REV 19.1)
+-- Cloudflare D1 Schema for POST /api/contact
 -- Stores only hashed IP (SHA-256 non-PII) for stateless sliding-window rate limiting.
 
 CREATE TABLE IF NOT EXISTS inquiries (

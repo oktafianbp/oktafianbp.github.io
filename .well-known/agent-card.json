@@ -2,7 +2,7 @@
   "schema_version": "a2a/1.0",
   "name": "Oktafian Bayu Prakosa Verified Engineering Portfolio Agent",
   "version": "21.0.0",
-  "description": "Deterministic OT-IT & Power Engineering portfolio with 46 canonical MPA pages across EN & /id/ (+2 Pyodide WASM labs), 9 verified engineering projects, 7 Blender CAD GLBs (6 Systems + Java Map), a Remote MCP Server (5 tools), 13 Cloudflare Edge APIs, 5 interactive engineering workspaces, bilingual EN/ID Q&A, JD matcher, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS anchors.",
+  "description": "Bilingual OT-IT & Electrical Engineering portfolio with 48 canonical MPA pages across EN & /id/ (+2 Pyodide WASM labs), 9 verified engineering projects, 10 Blender CAD GLBs (9 Systems + Java Map), a Remote MCP Server (5 tools), 13 Cloudflare Edge APIs, 5 interactive engineering workspaces, bilingual EN/ID Q&A, JD matcher, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS anchors.",
   "provider": {
     "organization": "Oktafian Bayu Prakosa, S.T.",
     "url": "https://github.com/oktafianbp",
@@ -21,7 +21,7 @@
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
-    "zeroHallucinationGuardrail": true,
+    "sourceGroundedVerification": true,
     "remoteMcp": true,
     "bilingual": [
       "en",
@@ -53,7 +53,7 @@
     },
     {
       "id": "jd-role-matcher",
-      "name": "Deterministic Job Description Matcher",
+      "name": "Rule-Based Job Description Matcher",
       "description": "Scores any English or Indonesian job description against verified competencies, returning recommended CV track, proof links, and portfolio lens.",
       "endpoint": "https://oktafianbp-portfolio.pages.dev/api/jd-match"
     },

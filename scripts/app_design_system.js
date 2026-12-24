@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v13.0 - /design-system/ W3C DTCG Explorer, APCA Lc, IEC Foundry & SBOM */
+/* W3C DTCG design token, APCA contrast, and CycloneDX SBOM inspector. */
 (function () {
   "use strict";
 

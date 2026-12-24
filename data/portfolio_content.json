@@ -46,13 +46,13 @@
         "url": "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing"
       }
     },
-    "version": "21.3.0",
+    "version": "21.4.1",
     "resume_json_url": "resume.json",
     "llms_full_url": "llms-full.txt"
   },
   "hero": {
     "kicker": "ELECTRICAL, AUTOMATION & INDUSTRIAL SOFTWARE (OT-IT) · INDONESIA / GLOBAL",
-    "h1": "Electrical, Automation & Industrial Software Engineer: 20 kV Power, Motor Protection, PLC/SCADA & Audited APIs.",
+    "h1": "Electrical, Automation & Industrial Software Engineer for 20 kV Power, Motor Protection, PLC/SCADA & Audited APIs.",
     "lead": "Oktafian Bayu Prakosa, S.T. (B.Eng. UII, IABEE Washington Accord, ETS TOEFL ITP 590) designs and validates 15 kW 3-phase motor protection panels, Siemens S7-1200 PLC interlocks, 20 kV distribution reliability studies (-53.4% Window A SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents), and Laravel 11 enterprise cost governance software backed by 394 automated tests.",
     "cta_primary": {
       "label": "Download Master CV (PDF)",
@@ -97,7 +97,7 @@
     {
       "key": "l1",
       "code": "L1 · CONTROL",
-      "title": "Deterministic Protection & PLC",
+      "title": "Protection & PLC Control",
       "desc": "ESP32 Core 1 (500 ms Modbus, 7.0 s custom debounce, NVS latch), Siemens S7-1200 LAD/FBD/SCL, EL817 5 kV opto.",
       "jump": "projects/motor-scada/"
     },
@@ -206,7 +206,7 @@
           "decision": "Pinned `SENSOR_POLL_MS = 500UL`, `updateProtection()`, and physical relay actuation to Core 1 while isolating Wi-Fi, `WEB_HANDLER_MS = 10UL` WebSocket HMI, and MQTT reconnects to Core 0.",
           "rejected": "Single-loop Arduino scheduler where blocking Wi-Fi/TCP reconnects can stall RS-485 Modbus polling and delay overcurrent evaluation.",
           "consequence": "Isolates Core 1 protection timing from Core 0 network stalls at the cost of strict mutex discipline and a 10 s Task Watchdog (`WATCHDOG_SEC = 10UL`).",
-          "rationale": "Isolates deterministic 500 ms protection on Core 1 from blocking Wi-Fi/TCP reconnect stalls on Core 0."
+          "rationale": "Isolates 500 ms protection polling on Core 1 from blocking Wi-Fi/TCP reconnect stalls on Core 0."
         },
         {
           "choice": "Fuji SC-N2 40 A AC-3 (+37.3% IE3 / +56.0% As-Built Margin), EL817 5 kV & Rev B Level Shifter",
@@ -681,7 +681,7 @@
           },
           {
             "lead": "Analytics Pipeline",
-            "detail": "Python 3 (`src/ieee1366_pdkb_analyzer.py`), deterministic CSV audit & `pytest` parity checks"
+            "detail": "Python 3 (`src/ieee1366_pdkb_analyzer.py`), reproducible CSV audit & `pytest` parity checks"
           },
           {
             "lead": "Load-Flow Model",
@@ -1104,7 +1104,7 @@
           "choice": "Fixed-Precision Integer Minor-Units over IEEE-754 Floating Point",
           "decision": "Stored and summed all currency BOM lines and Incoterms 2020 (EXW -> DDP) escalations as integer minor-units inside MySQL 8.0 and PHP 8.3.",
           "rejected": "Binary floating-point (`DOUBLE` / PHP `float`) arithmetic inherited from shared spreadsheets.",
-          "consequence": "Eliminates binary rounding drift across multi-currency rollups and deterministic SHA-256 canonicalization, requiring explicit scale-factor conversion at UI/CSV boundaries.",
+          "consequence": "Eliminates binary rounding drift across multi-currency rollups and canonical SHA-256 hashing, requiring explicit scale-factor conversion at UI/CSV boundaries.",
           "rationale": "Eliminates cumulative rounding drift across multi-currency EXW-to-DDP Incoterms 2020 escalations and large multi-unit BOM rollups."
         },
         {
@@ -1116,10 +1116,10 @@
         },
         {
           "choice": "Strong SHA-256 HTTP 304 ETag (`If-None-Match`) + HTTP 409/422 Concurrency Locks",
-          "decision": "Computed deterministic strong ETags for read dashboards (-85% payload) and enforced InnoDB row locking + optimistic/pessimistic write guards (`409 Conflict`, `422 Unprocessable Entity` on frozen states).",
+          "decision": "Computed strong ETags for read dashboards (-85% payload) and enforced InnoDB row locking + optimistic/pessimistic write guards (`409 Conflict`, `422 Unprocessable Entity` on frozen states).",
           "rejected": "Full uncached JSON polling and last-write-wins overwrites across six concurrent divisions.",
           "consequence": "Prevents silent cross-division overwrites and post-approval mutations while cutting read bandwidth by 85%, requiring clients to honor `If-None-Match` and retry gracefully on HTTP 409.",
-          "rationale": "Cuts read-heavy dashboard API bandwidth by 85% while enforcing deterministic concurrency (409) and executive approval freeze (422)."
+          "rationale": "Cuts read-heavy dashboard API bandwidth by 85% while enforcing concurrency locks (409) and executive approval freeze (422)."
         }
       ],
       "verification_rows": [
@@ -1342,7 +1342,7 @@
       "badge": "INDUSTRIAL PLC AUTOMATION · IEC 61131-3",
       "title": "Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite",
       "org": "Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025",
-      "summary": "Programmed 10 deterministic IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion (%Q0.0 / %Q0.1), < 63.0 °C heater (%Q0.4), < 50.0 L refill valve (%Q0.6) & alarm (%Q0.5), and a 10,000-scan Python invariant fuzzer (Simulation, Not PLCSIM).",
+      "summary": "Programmed 10 IEC 61131-3 PLC modules in Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) and Beckhoff TwinCAT 3 Structured Text. Features an automated milk-filling line enforcing hardwired NC E-Stop (%I0.1), 5 s filling dwell, conveyor-vs-valve mutual exclusion (%Q0.0 / %Q0.1), < 63.0 °C heater (%Q0.4), < 50.0 L refill valve (%Q0.6) & alarm (%Q0.5), and a 10,000-scan Python invariant fuzzer (Simulation, Not PLCSIM).",
       "metrics": [
         "10 IEC 61131-3 Modules",
         "0 Overlaps (10k Python Sim)",
@@ -1415,15 +1415,15 @@
           "choice": "Rising-Edge Latched `#statDwellActive` over Direct `NOT %Q0.0` Timer Gating",
           "decision": "Captured rising edge of `%I0.2` (`#iBottleSensor AND NOT #statPrevBottle`) into `#statDwellActive`, then drove `#qConveyor := #statRunLatch AND NOT #statDwellActive` and `#qFillValve := #statRunLatch AND #statDwellActive AND NOT #qConveyor`.",
           "rejected": "Gating the 5 s fill timer directly on `#iBottleSensor AND NOT #qConveyor`, which deadlocks while the conveyor is actively indexing.",
-          "consequence": "Guarantees deterministic 5 s dwell transitions and zero simultaneous `%Q0.0`/`%Q0.1` energization across 10,000 randomized fuzzer scans, while requiring explicit bottle re-triggering for the next fill.",
-          "rationale": "Eliminates scan-cycle deadlock where a running conveyor prevented the fill timer from starting, ensuring deterministic 5 s dwell transitions."
+          "consequence": "Ensures clean 5 s dwell transitions and zero simultaneous `%Q0.0`/`%Q0.1` energization across 10,000 randomized fuzzer scans, while requiring explicit bottle re-triggering for the next fill.",
+          "rationale": "Eliminates scan-cycle deadlock where a running conveyor prevented the fill timer from starting, keeping 5 s dwell transitions reliable."
         },
         {
           "choice": "Deterministic Scan-Cycle Budget & Python 10k-Scan Invariant Fuzzer (CI-Runnable)",
           "decision": "Built a zero-dependency Python state-machine fuzzer (`Lab 06` + Pyodide WASM) mirroring `FB_MilkFillingLine.scl` scan semantics to run 10,000 randomized fault/input injections on every GitHub Actions commit.",
           "rejected": "Relying solely on manual desktop TIA Portal visual checks with zero automated CI regression coverage.",
           "consequence": "Delivers fast, repeatable invariant verification in CI (0 overlaps across 10,000 scans) while clearly labeling it as a Python Simulation (Not PLCSIM) rather than headless Siemens SCL compilation.",
-          "rationale": "Provides deterministic CI invariant testing across 10,000 scans without proprietary Windows TIA Portal runners, explicitly labeled Simulation (Not PLCSIM)."
+          "rationale": "Provides reproducible CI invariant testing across 10,000 scans without proprietary Windows TIA Portal runners, explicitly labeled Simulation (Not PLCSIM)."
         }
       ],
       "verification_rows": [
@@ -1539,7 +1539,7 @@
       },
       "card_summary": "Automated bottling lines risk spills and mechanical hazards when conveyors and fill valves energize together. I programmed ten Siemens S7-1200 IEC 61131-3 modules featuring hardwired NC emergency stops and zero overlaps across 10,000 simulated scans.",
       "ownership": "Individual engineering build: 10 Siemens TIA Portal (LAD/FBD/SCL) & Beckhoff TwinCAT 3 modules, offline demo video & 10,000-scan Python fuzzer",
-      "hero_summary": "Automated bottling lines risk liquid spills and mechanical hazards whenever conveyors and filling valves energize simultaneously or broken stop wires go undetected. I individually programmed ten deterministic IEC 61131-3 PLC modules across Siemens S7-1200 TIA Portal and Beckhoff TwinCAT 3. The milk-filling line enforces hardwired NC emergency stops, 5 s timed dispensing, and zero interlock overlaps across 10,000 simulated Python scans.",
+      "hero_summary": "Automated bottling lines risk liquid spills and mechanical hazards whenever conveyors and filling valves energize simultaneously or broken stop wires go undetected. I individually programmed ten IEC 61131-3 PLC modules across Siemens S7-1200 TIA Portal and Beckhoff TwinCAT 3. The milk-filling line enforces hardwired NC emergency stops, 5 s timed dispensing, and zero interlock overlaps across 10,000 simulated Python scans.",
       "context_paragraphs": [
         "Industrial bottling machinery requires fail-safe mutual exclusion so a conveyor belt never moves while a solenoid valve dispenses liquid. Using normally open emergency-stop wiring is equally dangerous because a snapped control cable leaves the controller blind to operator stop commands.",
         "I developed ten modular [[IEC 61131-3|International Standard for Programmable Logic Controller Languages]] programs targeting a Siemens S7-1200 CPU 1214C and Beckhoff TwinCAT 3 [[ST|Structured Text]]. To keep verification transparent, offline TIA Portal execution is documented on video while a companion Python state-machine fuzzer stresses 10,000 random scans."
@@ -1712,7 +1712,7 @@
           "decision": "Integrated a MicroSD Card SPI Data Logger (`D10` CS, `D11` MOSI, `D12` MISO, `D13` SCK) alongside SIM7000E Blynk/SMS transmission and compact static buffers (`TINY_GSM_RX_BUFFER 256`).",
           "rejected": "Direct cloud-only telemetry without local non-volatile storage, which drops field readings permanently during rural 4G/NB-IoT dead-zones.",
           "consequence": "Preserves continuous time-series field records through cellular fades and daily power budget cycles, at the cost of SPI pin budget and strict static-memory hygiene on 2 KB SRAM.",
-          "rationale": "Prevents permanent telemetry loss during rural cellular fades while keeping ATmega328P SRAM deterministic."
+          "rationale": "Prevents permanent telemetry loss during rural cellular fades while keeping ATmega328P SRAM bounded."
         }
       ],
       "verification_rows": [
@@ -1994,7 +1994,7 @@
         {
           "title": "Three-Modality Voting Escalation",
           "target": "Stage 0 Safe -> Stage 3 Siren",
-          "detail": "Fuse IR flame (`< 2000`), DHT11 heat (`>= 30.0 °C`), and MQ-135 gas (`> 1800`) into four deterministic local alert stages without cloud reliance."
+          "detail": "Fuse IR flame (`< 2000`), DHT11 heat (`>= 30.0 °C`), and MQ-135 gas (`> 1800`) into four repeatable local alert stages without cloud reliance."
         },
         {
           "title": "3.3 V ESP32 ADC Pin Protection",
@@ -2615,7 +2615,7 @@
           "detail": "Clamp 5 V Uno `D2` TX into ESP8266 `GPIO 14` RX via a Rev B `1 kOhm / 2 kOhm` divider and remove unused `pinIRd = 6`."
         }
       ],
-      "decision": "Partitioned deterministic 5 V sensor sampling plus local `D8-D11` LED / `D12 Alarm Buzzer` actuation (Arduino Uno) from blocking Wi-Fi/Blynk networking (ESP8266) across a 9,600 bps 8N1 UART bridge (`25.0 ms` burst for `240 bits`), while auditing and clamping all four offset-encoded channel domains in Lab 09.",
+      "decision": "Partitioned 5 V sensor sampling plus local `D8-D11` LED / `D12 Alarm Buzzer` actuation (Arduino Uno) from blocking Wi-Fi/Blynk networking (ESP8266) across a 9,600 bps 8N1 UART bridge (`25.0 ms` burst for `240 bits`), while auditing and clamping all four offset-encoded channel domains in Lab 09.",
       "tradeoffs": [
         {
           "choice": "Split Dual-MCU (Uno Real-Time Sensors + `D12` Buzzer vs Blocking Wi-Fi ESP8266)",
@@ -2635,7 +2635,7 @@
           "choice": "TCRT5000 Ambient-Light Threshold Calibration (`<= 850`) & `D12` Buzzer Fault Logic",
           "decision": "Calibrated TCRT5000 reflective IR occupancy against bench baselines (`1000` vacant vs `550` occupied, threshold `<= 850`, verified `100.00%` in Lab 09 Monte Carlo) and tied `D12 Alarm Buzzer` to DHT22 `>= 32.0 °C` and SW-420 impact triggers.",
           "rejected": "Using uncalibrated digital comparator output (`pinIRd`) alone, which proved sensitive to ambient daylight drift and collided with `DHTPIN` on `D6`.",
-          "consequence": "Delivers clean analog occupancy separation with debounce margin in Rev B and deterministic local audible alerting via `D12`, while decoupling `pinIRd` off `D6`.",
+          "consequence": "Delivers clean analog occupancy separation with debounce margin in Rev B and responsive local audible alerting via `D12`, while decoupling `pinIRd` off `D6`.",
           "rationale": "Analog TCRT5000 calibration (<= 850) avoids digital-comparator drift and frees D6 exclusively for DHT22 while D12 buzzer handles local safety faults."
         }
       ],
@@ -2659,7 +2659,7 @@
         {
           "metric": "UART 4-Channel Burst Latency",
           "target": "9,600 bps 8N1 (`4 ch x 6 B x 10-bit = 240 bits`)",
-          "verified": "`240 / 9,600 = 25.0 ms` deterministic burst",
+          "verified": "`240 / 9,600 = 25.0 ms` burst framing",
           "method": "Lab 09 Framing Analysis",
           "tier": "Bench",
           "badge_code": "ANALYSIS / SIMULATION"
@@ -2750,7 +2750,7 @@
         "rev_b_label": "Hardened Target (Rev B · Safe Framing & Level Shift)",
         "rev_b": "Insert `1 kOhm / 2 kOhm` UART TX divider (`3.33 V`), clamp all 4 channel domains (`V0: 0..999`, `V1: 0..1023`, `V2: 0..99`, `V3: 0..1`) or migrate to CRC-8 packets, remove `pinIRd` from `D6`, and add multi-sample debounce on TCRT5000 ambient light."
       },
-      "card_summary": "Running multi-sensor parking safety checks and blocking Wi-Fi uploads on one microcontroller delays local alarms. I split deterministic sensing and buzzer alerts onto an Arduino Uno bridged over 9,600 bps UART to an ESP8266 gateway.",
+      "card_summary": "Running multi-sensor parking safety checks and blocking Wi-Fi uploads on one microcontroller delays local alarms. I split real-time sensing and buzzer alerts onto an Arduino Uno bridged over 9,600 bps UART to an ESP8266 gateway.",
       "ownership": "Embedded Systems bench build (UII): Arduino Uno + ESP8266 dual-MCU UART firmware, 4-sensor rig & Lab 09 Monte Carlo UART framing audit",
       "hero_summary": "Standard ESP8266 boards expose only one analog input pin and suffer Wi-Fi upload delays that slow local parking alarms. I bench-tested a dual-controller Arduino Uno and ESP8266 bridge communicating over 9,600 bps UART to monitor occupancy, lighting, vibration, and heat. Arduino drives deterministic local LEDs and a D12 alarm buzzer, while Lab 09 verifies 25.0 ms burst framing and 100.00% simulated IR bay separation.",
       "context_paragraphs": [
@@ -3019,7 +3019,7 @@
       "badge": "DUAL-MCU EMBEDDED HARDWARE",
       "title": "Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor",
       "org": "Universitas Islam Indonesia · Embedded Systems · 2024 - 2025",
-      "summary": "Running multi-sensor parking safety checks and blocking Wi-Fi uploads on one microcontroller delays local alarms. I split deterministic sensing and buzzer alerts onto an Arduino Uno bridged over 9,600 bps UART to an ESP8266 gateway.",
+      "summary": "Running multi-sensor parking safety checks and blocking Wi-Fi uploads on one microcontroller delays local alarms. I split real-time sensing and buzzer alerts onto an Arduino Uno bridged over 9,600 bps UART to an ESP8266 gateway.",
       "metrics": "9,600 bps Dual-MCU UART · 100.00% IR Sep (Simulation) · 4 Sensor Modalities + Blynk",
       "stack": [
         "Arduino Uno",
@@ -3135,7 +3135,7 @@
     },
     {
       "domain": "IIoT & Edge ML",
-      "standards": "FreeRTOS deterministic tasks, MQTT ThingsBoard telemetry",
+      "standards": "FreeRTOS fixed-interval tasks, MQTT ThingsBoard telemetry",
       "stack": "ESP32, Arduino UNO, MAX485 RS-485 Modbus RTU, SIM7000E 4G LTE, emlearn C99"
     },
     {
@@ -3209,7 +3209,7 @@
       {
         "tag": "STAR 03 · OT-IT TRANSLATION",
         "title": "Shop-Floor Contactor Panels to Audited Enterprise APIs",
-        "body": "Situation: Shop-floor 15 kW motor protection hardware and multi-division manufacturing cost estimation at PT INKA needed deterministic timing, concurrency locks, and tamper-evident verification. Action: Individually built and bench-tested the dual-core ESP32 FreeRTOS protection panel (7.0 s bench debounce, NVS power-cycle latch) and collaborated with the team on the Laravel 11 / PHP 8.3 SoD RBAC cost-governance platform. Result: Verified Core 1 500 ms OT / Core 0 10 ms Web HMI separation alongside 394 private PHPUnit tests (> 6,255 assertions) passing 100% with -85% HTTP 304 ETag payload."
+        "body": "Situation: Shop-floor 15 kW motor protection hardware and multi-division manufacturing cost estimation at PT INKA needed strict timing, concurrency locks, and verifiable audit trails. Action: Individually built and bench-tested the dual-core ESP32 FreeRTOS protection panel (7.0 s bench debounce, NVS power-cycle latch) and collaborated with the team on the Laravel 11 / PHP 8.3 SoD RBAC cost-governance platform. Result: Verified Core 1 500 ms OT / Core 0 10 ms Web HMI separation alongside 394 private PHPUnit tests (> 6,255 assertions) passing 100% with -85% HTTP 304 ETag payload."
       }
     ]
   },

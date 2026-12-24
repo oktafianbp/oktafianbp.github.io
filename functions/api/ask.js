@@ -48,11 +48,14 @@ async function optionalGeminiSynthesis(apiKey, query, topChunks) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 5000);
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
       {
         method: "POST",
         signal: ctrl.signal,
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         body: JSON.stringify({
           contents: [{
             role: "user",
@@ -106,9 +109,9 @@ async function handleQuery(rawQuery, mode, context) {
 
   if (!q) {
     return new Response(JSON.stringify({
-      version: "21.4.0",
+      version: "21.4.1",
       grounded: true,
-      hallucination_risk: "0%",
+      source_verified: true,
       candidate: "Oktafian Bayu Prakosa, S.T.",
       total_verified_intents: intents.length,
       suggested_questions: intents.slice(0, 8).map((x) => ({ id: x.id, q_en: x.q_en, q_id: x.q_id })),
@@ -121,9 +124,9 @@ async function handleQuery(rawQuery, mode, context) {
   const bestRow = ranked[0];
   if (!bestRow || bestRow.score < 3) {
     return new Response(JSON.stringify({
-      version: "21.4.0",
+      version: "21.4.1",
       grounded: true,
-      hallucination_risk: "0%",
+      source_verified: true,
       matched_intent: null,
       answer_en: "That topic is outside Oktafian's verified CV, PT PLN, PT INKA (Persero), UII Thesis, MADR ADRs, and JUPAMU DOI records. To avoid guessing, please contact ooktafian77@gmail.com directly or ask about 20 kV PDKB, 15 kW Motor SCADA, Siemens S7-1200, Laravel 11 / SHA-256, UII Thesis, Remote MCP, TOEFL 590, or availability.",
       answer_id: "Topik tersebut berada di luar data terverifikasi (CV, PT PLN, PT INKA (Persero), Skripsi UII, ADR, dan DOI JUPAMU). Agar tidak mengarang fakta, silakan hubungi ooktafian77@gmail.com langsung atau tanyakan soal PDKB 20 kV, Motor SCADA 15 kW, PLC S7-1200, Laravel SHA-256, Remote MCP, TOEFL 590, atau kesiapan relokasi.",
@@ -172,9 +175,8 @@ async function handleQuery(rawQuery, mode, context) {
     .map((it) => ({ id: it.id, q_en: it.q_en, q_id: it.q_id }));
 
   return new Response(JSON.stringify({
-    version: "21.4.0",
+    version: "21.4.1",
     grounded: true,
-    hallucination_risk: "0%",
     synthesis_mode: synthesisMode,
     total_kb_chunks: intents.length,
     match_score: bestRow.score,

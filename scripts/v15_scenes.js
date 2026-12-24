@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v15.0 - 11 Procedural WebGL 3D Industrial, SCADA, PLC & Fullstack DevOps Scenes */
+/* Procedural 3D industrial CAD scene geometry definitions. */
 (function () {
   "use strict";
 
@@ -127,7 +127,7 @@
       metal: 0.35,
     });
 
-    // v16.0 Copper Stator Helical Coil + PM2230 Orbital Telemetry Halo
+    //  Copper Stator Helical Coil + PM2230 Orbital Telemetry Halo
     h.addMesh(M.helixCopper, {
       pos: [-1.55, 0.42, 0.48],
       rot: [Math.PI * 0.5, spin * 0.35, 0],
@@ -146,7 +146,7 @@
       metal: 0.75,
     });
 
-    // v16.0 Precision Cursor-Tracking 3D Optical Scanner Turret
+    //  Precision Cursor-Tracking 3D Optical Scanner Turret
     var px = ctx.stage ? (ctx.stage.pointerX || 0) : 0;
     var py = ctx.stage ? (ctx.stage.pointerY || 0) : 0;
     var turretYaw = px * 1.15;

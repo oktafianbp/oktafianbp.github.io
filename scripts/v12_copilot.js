@@ -441,9 +441,9 @@
     "/api/ask?q=motor",
     "/api/dossier",
     "/api/openapi.json",
-    "/api/card.svg?track=master",
+    "/api/card.svg",
     "/api/vcard",
-    "/api/interview-ics?track=power",
+    "/api/interview-ics",
     "/api/badge.svg?metric=edge"
   ];
 

@@ -728,14 +728,14 @@
     { label: "Open Recruiter Evaluation Checklist (5-Line Brief)", meta: "HR", keys: "checklist recruiter hr evaluation summary brief copy", run: function () { var b = document.querySelector("[data-open-scorecard]"); if (b) b.click(); } },
     { label: "Verify 5 Core External Proofs (DOI, DSpace, ETS, PLN/INKA)", meta: "Verify", keys: "verify ledger proof doi dspace toefl sbom authenticity", run: function () { var b = byId("verify-open-btn") || document.querySelector("[data-open-verify]"); if (b) b.click(); } },
     { label: "Start 30-Second Fundamentals Check (#fundamentals)", meta: "Check", keys: "troubleshoot drill quiz physics iec ct emc e-stop", run: function () { navTo("#troubleshoot-drill"); } },
-    { label: "Run Live Edge Self-Test (13 Cloudflare Edge APIs)", meta: "Edge", keys: "cloudflare edge self-test openapi card health latency 13", run: function () { var b = byId("btn-edge-selftest"); if (b) { b.scrollIntoView({ behavior: "smooth" }); b.click(); } } },
+    { label: "Run Live Edge Self-Test & 13 APIs (/api-docs/)", meta: "Edge", keys: "cloudflare edge self-test openapi card health latency 13", run: function () { navTo("api-docs/"); } },
     { label: "Download Contact vCard (.vcf)", meta: "Export", keys: "vcard vcf contact outlook save", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/vcard", "_blank", "noopener,noreferrer"); } },
     { label: "Open First-Principles Engineering ROI Estimator", meta: "Bench", keys: "roi calculator estimator kwh capex etag", run: function () { var t = byId("tab-roi"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); } },
     { label: "Unified Day-1 Overview & Proof Index", meta: "Overview", keys: "overview summary value track proof cv", run: function () { navTo("#role-matcher"); } },
     { label: "Fundamentals-First Troubleshooting Log (4 Field Cases)", meta: "Proof", keys: "fundamentals troubleshooting debug emc rtos plc", run: function () { navTo("#fundamentals"); } },
     { label: "Run Motor SCADA 5-Stage Auto-FAT Commissioning", meta: "Auto", keys: "motor scada auto fat sequence commissioning iec60947", run: function () { var t = document.querySelector("[data-sim-tab='sim-motor-scada']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("motor-btn-auto-fat"); if (b) b.click(); } },
     { label: "Start Siemens S7-1200 PLC Auto-Cycle Bottling Loop", meta: "Auto", keys: "plc s7-1200 auto cycle conveyor valve interlock", run: function () { var t = document.querySelector("[data-sim-tab='sim-plc-s7']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("plc-btn-autocycle"); if (b) b.click(); } },
-    { label: "Probe All 13 Live Cloudflare Edge APIs (ms latency)", meta: "Edge", keys: "cloudflare edge api probe health jd-match dossier ics 13", run: function () { var p = byId("edge-automation-panel"); if (p) p.scrollIntoView({ behavior: "smooth" }); var b = byId("edge-probe-all-btn"); if (b) b.click(); } },
+    { label: "Inspect Live Cloudflare Edge APIs & OpenAPI 3.1 (/api-docs/)", meta: "Edge", keys: "cloudflare edge api probe health jd-match dossier ics 13", run: function () { navTo("api-docs/"); } },
     { label: "Flagship Works Overview", meta: "Home", keys: "top work portfolio", run: function () { navTo("#work"); } },
     { label: "Case Study 01: 15 kW Motor SCADA", meta: "Project", keys: "motor scada pm2230 modbus", run: function () { navTo("projects/motor-scada/"); } },
     { label: "Case Study 02: 20 kV Distribution & PDKB Reliability (Intern)", meta: "Project", keys: "pln pdkb saidi saifi 20kv distribution", run: function () { navTo("projects/pln-20kv-pdkb/"); } },
@@ -1115,7 +1115,7 @@
       hrExitBtn.addEventListener("click", function () { setReadingMode("full"); });
     }
     var fullOnlyHashes = {
-      "#industrial-os-apps": 1,
+      "#workspaces": 1,
       "#studio-3d-showcase": 1,
       "#purdue-section": 1,
       "#fundamentals": 1,
@@ -1338,7 +1338,13 @@
           t.setAttribute("tabindex", on ? "0" : "-1");
         });
         panels.forEach(function (p) {
-          p.hidden = p.getAttribute("data-trimodal-panel") !== target;
+          var isTarget = p.getAttribute("data-trimodal-panel") === target;
+          p.hidden = !isTarget;
+          if (isTarget) {
+            Array.prototype.slice.call(p.querySelectorAll("img[loading='lazy']")).forEach(function (img) {
+              img.loading = "eager";
+            });
+          }
         });
         if (syncUrl && window.history && typeof window.history.replaceState === "function") {
           try {
@@ -1400,12 +1406,98 @@
     });
   })();
 
+  // On-demand 3D script loader for homepage (defers ~213 KB of 3D JS until click, scroll, or ?mode=full).
+  (function () {
+    if (!document.body || document.body.getAttribute("data-defer-3d") !== "1") return;
+    var bundlePromise = null;
+    var queuedSlots = [];
+    var files = [
+      "scripts/v14_3d_studio.js?v=21.4.1",
+      "scripts/v15_webgl_core.js?v=21.4.1",
+      "scripts/v15_scenes.js?v=21.4.1",
+      "scripts/v17_three_pbr_core.js?v=21.4.1",
+    ];
+    function loadSeq(idx) {
+      if (idx >= files.length) return Promise.resolve();
+      return new Promise(function (resolve) {
+        var s = document.createElement("script");
+        s.src = ROOT + files[idx];
+        s.async = false;
+        s.onload = function () { resolve(loadSeq(idx + 1)); };
+        s.onerror = function () { resolve(loadSeq(idx + 1)); };
+        document.head.appendChild(s);
+      });
+    }
+    function ensure3dLoaded() {
+      if (bundlePromise) return bundlePromise;
+      bundlePromise = loadSeq(0).then(function () {
+        if (window.OBP3D_PBR && typeof window.OBP3D_PBR.loadSlotById === "function") {
+          queuedSlots.splice(0).forEach(function (id) { window.OBP3D_PBR.loadSlotById(id); });
+        }
+      });
+      return bundlePromise;
+    }
+    if (!window.OBP3D_PBR) {
+      window.OBP3D_PBR = {
+        loadSlotById: function (id) { queuedSlots.push(id); return ensure3dLoaded(); },
+        getNodeNames: function () { return []; },
+        auditViewCombo: function () { return null; },
+      };
+    }
+    var mode3dBtn = byId("engine3d-mode-btn");
+    if (mode3dBtn) {
+      var syncPreloadMode = function (nextMode) {
+        var m = nextMode === "eco" ? "eco" : "full";
+        document.documentElement.setAttribute("data-3d-mode", m);
+        try { localStorage.setItem("obp-3d-mode", m); } catch (_e) {}
+        var isId = (document.documentElement.getAttribute("lang") || "en").toLowerCase().indexOf("id") === 0;
+        var lbl = m === "full" ? (isId ? "3D: Penuh" : "3D: Full") : (isId ? "3D: Hemat" : "3D: Eco");
+        mode3dBtn.setAttribute("aria-pressed", m === "full" ? "true" : "false");
+        mode3dBtn.classList.toggle("is-active", m === "full");
+        mode3dBtn.textContent = lbl;
+        mode3dBtn.setAttribute("aria-label", lbl + " - " + (isId ? "Ubah detail grafis 3D (Penuh / Hemat)" : "Switch 3D graphics detail (Full / Eco)"));
+        try { window.dispatchEvent(new CustomEvent("obp:3dmode", { detail: { mode: m } })); } catch (_e2) {}
+      };
+      var initMode = "full";
+      try {
+        var saved3d = localStorage.getItem("obp-3d-mode");
+        if (saved3d === "eco" || saved3d === "full") initMode = saved3d;
+      } catch (_e3) {}
+      syncPreloadMode(initMode);
+      mode3dBtn.addEventListener("click", function () {
+        if (mode3dBtn.dataset.bound === "1") return;
+        var cur = document.documentElement.getAttribute("data-3d-mode") === "eco" ? "eco" : "full";
+        syncPreloadMode(cur === "full" ? "eco" : "full");
+      });
+    }
+    try {
+      if (new URLSearchParams(window.location.search || "").get("mode") === "full") ensure3dLoaded();
+    } catch (_e) {}
+    document.addEventListener("pointerdown", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest("#hero-3d-wrap, [data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode]")) {
+        if (ev.target.closest("#engine3d-mode-btn")) return;
+        ensure3dLoaded();
+      }
+    }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      var io3d = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { ensure3dLoaded(); io3d.disconnect(); }
+        });
+      }, { rootMargin: "240px" });
+      ["studio-3d-showcase", "about"].forEach(function (id) {
+        var el = byId(id);
+        if (el) io3d.observe(el);
+      });
+    }
+  })();
+
   // Strictly lazy-load private presenter module ONLY when ?admin=1 is explicitly active.
   try {
     var spAdmin = new URLSearchParams(window.location.search || "");
     if (spAdmin.get("admin") === "1") {
       var admScript = document.createElement("script");
-      admScript.src = ROOT + "scripts/admin_presenter.js?v=21.1.0";
+      admScript.src = ROOT + "scripts/admin_presenter.js?v=21.4.1";
       admScript.defer = true;
       document.head.appendChild(admScript);
     }

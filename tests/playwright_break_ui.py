@@ -441,7 +441,7 @@ def main() -> int:
                 failures.append(f"Hero 3D/2D box rendered blank (black box): {hero_state}")
             if hero_state["roughCount"] > 0:
                 failures.append(f"Floating rough-notation SVG detected ({hero_state['roughCount']}); pure CSS underline required.")
-            if page.evaluate("() => getComputedStyle(document.getElementById('studio-3d-showcase')).display === 'none' || getComputedStyle(document.getElementById('industrial-os-apps')).display === 'none'"):
+            if page.evaluate("() => getComputedStyle(document.getElementById('studio-3d-showcase')).display === 'none' || getComputedStyle(document.getElementById('workspaces')).display === 'none'"):
                 failures.append("Single-Path violation: workbench or 3D showcase sections are hidden.")
             if page.evaluate("() => getComputedStyle(document.getElementById('about')).display === 'none'"):
                 failures.append("Single-Path violation: #about section is hidden.")
@@ -573,8 +573,8 @@ def main() -> int:
 
             if page.evaluate("() => Boolean(document.getElementById('hero-mode-full'))"):
                 failures.append("Single-Path violation: legacy #hero-mode-full still present in DOM.")
-            if page.evaluate("() => getComputedStyle(document.getElementById('industrial-os-apps')).display === 'none'"):
-                failures.append("Single-Path violation: #industrial-os-apps should be directly visible without mode toggle.")
+            if page.evaluate("() => getComputedStyle(document.getElementById('workspaces')).display === 'none'"):
+                failures.append("Single-Path violation: #workspaces should be directly visible without mode toggle.")
 
             # 8. v9.0 Hero Live OT-IT Sequence Bus (FAULT, SIM TRIP, Pause)
             page.click("[data-bus-mode='fault']")
@@ -781,14 +781,11 @@ def main() -> int:
             if "NONE" in tel_txt or "cover-letter-studio" in tel_txt:
                 failures.append(f"06.1 CI Table leaked NONE or cover-letter-studio: {tel_txt[:160]!r}")
 
-            # 06.1 Edge API 10-card grid + #edge-aux-details + collapsed AI readiness details
-            edge_cards = page.locator("#edge-automation-panel .edge-api-grid:not(.edge-aux-grid) .edge-api-card").count()
-            if edge_cards != 10:
-                failures.append(f"06.1 expected 10 main edge cards, found {edge_cards}.")
-            if page.locator("#edge-aux-details").count() != 1 or page.locator("#edge-aux-details .edge-api-card").count() != 3:
-                failures.append("06.1 #edge-aux-details must contain 3 additional endpoints.")
-            if page.evaluate("() => document.getElementById('ai-readiness-details')?.open === true"):
-                failures.append("06.1 #ai-readiness-details must be collapsed by default.")
+            # 06.1 Restrained Edge API Summary Strip (13 live testers moved cleanly to /api-docs/)
+            if page.locator("#edge-automation-panel").count() != 0:
+                failures.append("06.1 #edge-automation-panel should be off index.html (moved to /api-docs/).")
+            if page.locator("#edge-api-summary a[href*='api-docs/']").count() < 1:
+                failures.append("06.1 #edge-api-summary missing link to /api-docs/.")
 
             # 05.1 Realistic IE3 Nameplate Sizing Calculator (default 15 kW, 380 V, PF 0.85, eta 0.92 -> 29.14 A, 300/5 A CT)
             page.wait_for_timeout(80)
@@ -1081,7 +1078,7 @@ def main() -> int:
                 const s002 = (document.getElementById('studio-3d-showcase')?.innerText || '');
                 const s002H1 = document.querySelectorAll('#studio-3d-showcase h1').length;
                 const verifyTxt = document.getElementById('verify-dialog')?.textContent || '';
-                const aiTxt = document.getElementById('ai-readiness-details')?.textContent || '';
+                const edgeTxt = document.getElementById('edge-api-summary')?.textContent || '';
                 const aboutTxt = document.getElementById('about')?.innerText || '';
                 const dossierTxt = document.getElementById('dossier')?.innerText || '';
                 const labsTxt = (document.getElementById('labs')?.innerText || bodyTxt);
@@ -1098,8 +1095,7 @@ def main() -> int:
                     hasTripId: uLegend.includes('Trip 29,49 A'),
                     hasLab03Id: labsTxt.includes('56 B / 4,8 KB'),
                     hasLab07Id: labsTxt.includes('Audit Desain Aksesibel'),
-                    noAiEn: !aiTxt.includes('Hiring teams using ATS'),
-                    has5Bukti: aiTxt.includes('5 Bukti Utama'),
+                    hasEdgeId: edgeTxt.includes('API Verifikasi') && !edgeTxt.includes('For Lead Engineers'),
                     noVerifyEn: !verifyTxt.includes('Inspect APIs') && !verifyTxt.includes('live technical endpoints'),
                     hasDatesId: aboutTxt.includes('Agu 2026 - Kini') && aboutTxt.includes('Okt - Nov 2024') && aboutTxt.includes('Sep 2021 - Okt 2025'),
                     hasEmailIcs: dossierTxt.includes('Email / Undangan .ics') && !dossierTxt.includes('Gmail / Undangan .ics'),
@@ -1309,7 +1305,11 @@ def main() -> int:
             p_f4 = ctx_f4.new_page()
             try:
                 p_f4.goto(f"{base_url}/projects/forest-fire-ews/index.html?view=pinout", wait_until="networkidle")
-                p_f4.wait_for_timeout(160)
+                p_f4.locator("#panel-view-pinout").scroll_into_view_if_needed()
+                try:
+                    p_f4.wait_for_function("() => { const img = document.querySelector('#panel-view-pinout img'); return Boolean(img && img.complete && img.naturalWidth > 0); }", timeout=5000)
+                except Exception:
+                    pass
                 f4_pin = p_f4.evaluate("""() => {
                     const p3d = document.getElementById('panel-view-3d');
                     const ppin = document.getElementById('panel-view-pinout');
@@ -1325,7 +1325,11 @@ def main() -> int:
                     failures.append(f"Fase 4 ?view=pinout deep-link failed: {f4_pin}")
 
                 p_f4.goto(f"{base_url}/projects/solar-paddy-telemetry/index.html?view=photo", wait_until="networkidle")
-                p_f4.wait_for_timeout(160)
+                p_f4.locator("#panel-view-photo").scroll_into_view_if_needed()
+                try:
+                    p_f4.wait_for_function("() => { const img = document.querySelector('#panel-view-photo img'); return Boolean(img && img.complete && img.naturalWidth > 0); }", timeout=5000)
+                except Exception:
+                    pass
                 f4_ph = p_f4.evaluate("""() => {
                     const pph = document.getElementById('panel-view-photo');
                     const img = pph ? pph.querySelector('img') : null;

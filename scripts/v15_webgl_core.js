@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v15.0 - Self-Hosted Procedural WebGL + GLSL Engine with Context Pool & Canvas2D Fallback */
+/* Procedural WebGL + GLSL Engine with Context Pool & Canvas2D Fallback */
 (function () {
   "use strict";
 

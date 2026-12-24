@@ -5,7 +5,7 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "21.1.0",
+    version: "21.4.1",
     architecture: {
       mpa_pages: 48,
       static_bilingual_routes: "EN root + build-time static /id/",
@@ -83,9 +83,9 @@ export async function onRequestGet(context) {
       jd_match: `${url.origin}/api/jd-match?preset=automation`,
       ask_agent: `${url.origin}/api/ask?q=motor`,
       vcard: `${url.origin}/api/vcard`,
-      interview_ics: `${url.origin}/api/interview-ics?track=power`,
+      interview_ics: `${url.origin}/api/interview-ics`,
       badge_svg: `${url.origin}/api/badge.svg?metric=ci`,
-      proof_card_svg: `${url.origin}/api/card.svg?track=master`,
+      proof_card_svg: `${url.origin}/api/card.svg`,
       openapi_spec: `${url.origin}/api/openapi.json`,
       a2a_agent_card: "https://oktafianbp.github.io/.well-known/agent-card.json",
       contact: `${url.origin}/api/contact`,

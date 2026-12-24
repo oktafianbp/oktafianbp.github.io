@@ -1,10 +1,4 @@
-/* Oktafian Bayu Prakosa v20.0 - Precision Industrial CAD Three.js PBR Engine:
- * - Lazy-loaded Three.js + CSP-safe MeshoptDecoder + native passive scroll parallax (0 GSAP)
- * - ACESFilmicToneMapping (1.15), RoomEnvironment IBL (envMapIntensity 1.35), 3-point lighting, FOV 36 deg
- * - Soft radial contact-shadow/AO disc + merged CAD EdgesGeometry (35 deg, opacity 0.21) per Explode group (<=20 draw calls)
- * - Adaptive FPS (60fps active/demo, ~26fps idle, 0fps offscreen/hidden), DPR cap (1.75 desktop / 1.25 mobile)
- * - Powers Hero GBR. 00 + 6 Showcase CAD GLBs + Java 3D Career Map + 5 Mini App Previews
- */
+/* Industrial CAD Three.js PBR engine: lazy-loaded Three.js + CSP-safe MeshoptDecoder + adaptive FPS. */
 (function () {
   "use strict";
 

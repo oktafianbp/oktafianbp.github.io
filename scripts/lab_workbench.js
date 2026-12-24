@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v13.0 - Lab Citation Bar & 4 Interactive Browser Computation Workbenches */
+/* Interactive Colab lab parameter sweep and chart renderer. */
 (function () {
   "use strict";
 

@@ -1,6 +1,6 @@
 {
   "version": "21.0.0",
-  "policy": "Zero hallucination, zero private PII, zero per-course letter grades. Every fact traces verbatim to CV, LinkedIn, PT INKA (Persero), PT PLN (Persero), UII Thesis, MADR ADRs, and JUPAMU DOI.",
+  "policy": "Source-grounded verification, zero private PII, zero per-course letter grades. Every fact traces verbatim to CV, LinkedIn, PT INKA (Persero), PT PLN (Persero), UII Thesis, ADRs, and JUPAMU DOI.",
   "intents": [
     {
       "id": "ct_300_5a_inrush",
@@ -905,8 +905,8 @@
       ],
       "q_en": "Why architect this portfolio as a multi-app zero-build MPA + Edge Functions instead of a heavy SPA?",
       "q_id": "Mengapa situs portofolio ini dibangun sebagai MPA multi-app tanpa bloat SPA?",
-      "a_en": "Heavy client-side SPA frameworks ship large JS hydration bundles that hurt mobile First Paint and fail without hydration. Using deterministic Jinja2 static compilation across 20 focused routes (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/, /labs/) backed by Cloudflare Pages Functions delivers instant HTML paint, clean schema.org JSON-LD per URL, SW offline caching, and Lighthouse >= 98 accessibility.",
-      "a_id": "Framework SPA berat memaksa browser mengunduh bundel hidrasi besar yang memperlambat LCP. Kompilasi statik deterministik menjadi 20 rute fokus (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/, /labs/) yang dipadukan Cloudflare Edge Functions menghasilkan render instan, JSON-LD per halaman, cache PWA offline, dan skor aksesibilitas tinggi.",
+      "a_en": "Static Jinja2 compilation across 48 bilingual MPA routes (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/, /labs/, /projects/) paired with Cloudflare Pages Functions delivers fast HTML first paint without client-side framework hydration, clean schema.org JSON-LD per URL, Service Worker offline support, and Lighthouse >= 98 accessibility.",
+      "a_id": "Kompilasi statik Jinja2 menjadi 48 rute MPA dwibahasa (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/, /labs/, /projects/) yang dipadukan Cloudflare Pages Functions menghasilkan render HTML cepat tanpa hidrasi framework SPA, JSON-LD per halaman, dukungan offline Service Worker, dan skor aksesibilitas tinggi.",
       "citations": [
         {
           "label": "Design System & Tokens",

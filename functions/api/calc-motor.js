@@ -70,7 +70,7 @@ export async function onRequestGet(context) {
   const contactorA = stdContactors.find((c) => c >= iNom * 1.35) || Math.ceil(iNom * 1.35);
 
   const payload = {
-    version: "21.4.0",
+    version: "21.4.1",
     mode: "realistic_ie3_nameplate_sizing",
     standard: "IEC 60947-4-1 AC-3 Sizing Reference (custom fixed-time debounce is non-IEC inverse curve)",
     inputs: {

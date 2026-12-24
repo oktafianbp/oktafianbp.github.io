@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v8.1 - Deterministic Digital Twins, uPlot 60fps Waveforms & Panzoom */
+/* Interactive SCADA, PLC, and IEEE 1366 engineering simulators. */
 (function () {
   "use strict";
 
@@ -932,7 +932,7 @@
   if (exportBtn) {
     exportBtn.addEventListener("click", function () {
       var data = {
-        schema: "oktafianbp-workbench-telemetry-v10.1",
+        schema: "oktafianbp-workbench-telemetry-",
         exported_at: new Date().toISOString(),
         active_lab: activeSimId,
         motor_scada: motorV ? {
