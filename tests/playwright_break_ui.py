@@ -389,16 +389,27 @@ def main() -> int:
             page.on("pageerror", _on_page_err)
             page.on("request", lambda r: (active_reqs.add(r) if "127.0.0.1" in r.url else None, default_glb_reqs.append(r.url) if r.url.lower().endswith(".glb") else None))
             page.on("requestfinished", lambda r: active_reqs.discard(r))
+            def _on_resp(resp):
+                if "127.0.0.1" in resp.url and resp.status >= 400:
+                    failed_requests.append(f"{resp.url} (HTTP {resp.status})")
+
+            page.on("response", _on_resp)
+
             def _on_req_failed(r):
                 active_reqs.discard(r)
                 if "127.0.0.1" not in r.url:
                     return
                 err_txt = str(r.failure or "")
-                if (
-                    r.url.lower().endswith(".glb")
-                    or "models_manifest.json" in r.url.lower()
-                    or "three-pbr-bundle.min.js" in r.url.lower()
-                ) and "ERR_ABORTED" in err_txt:
+                u_low = r.url.lower()
+                is_lazy_asset = (
+                    u_low.endswith(".glb")
+                    or "models_manifest.json" in u_low
+                    or "three-pbr-bundle.min.js" in u_low
+                    or "/assets/media/" in u_low
+                    or "/assets/diagrams/" in u_low
+                    or "/assets/models/" in u_low
+                )
+                if is_lazy_asset and "ERR_ABORTED" in err_txt:
                     return
                 failed_requests.append(f"{r.url} ({err_txt})")
 
@@ -877,6 +888,7 @@ def main() -> int:
             _run_axe(page, "project-motor-scada", failures)
 
             # 25. Lab 02 + Tier-1 Parameter Sweep + Provenance + WASM link + axe
+            _settle_network(page, active_reqs, min_wait_ms=200)
             page.goto(base_url + "/labs/02-iec60947-motor-inrush-ct/index.html", wait_until="networkidle")
             if page.locator("#lab-uplot-chart canvas").count() < 1:
                 failures.append("uPlot missing on lab-02.")
