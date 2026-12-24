@@ -79,8 +79,8 @@
       ],
       "q_en": "How was Web SCADA latency kept < 10 ms without blocking protection?",
       "q_id": "Bagaimana menjaga Web SCADA < 10 ms tanpa mengganggu proteksi?",
-      "a_en": "Single-loop Wi-Fi/HTTP stalls delayed Modbus polling by 200-800 ms. Oktafian pinned deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU (9,600 bps 8N1 default + auto-probe 8E1) + SPI MAX31865 PT100 protection and NVS flash fault latching strictly to ESP32 Core 1, isolating 10 ms Core 0 WebSocket HMI and ThingsBoard MQTT to Core 0, plus left/right 220 VAC vs 3.3 V/5 V duct separation and 5 kV EL817 optocouplers driving a 40 A AC-3 (Ith 60 A) Fuji SC-N2 contactor (+37.3% vs IE3 29.14 A / +56.0% vs 25.64 A as-built).",
-      "a_id": "Loop tunggal Wi-Fi/HTTP sempat menunda polling Modbus 200-800 ms. Oktafian mengunci loop proteksi deterministik 500 ms Modbus RTU RS-485 (Schneider PM2230) + SPI PT100 dan NVS latch ke Core 1 ESP32, memisahkan tick HMI Web Core 0 10 ms + MQTT ke Core 0, serta memisahkan jalur kabel 220 VAC kiri vs 3,3 V/5 V kanan memakai optocoupler EL817 5 kV dan kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, +37,3% vs IE3 29,14 A / +56,0% vs 25,64 A as-built).",
+      "a_en": "Blocking Wi-Fi/HTTP reconnects in a single-loop scheduler can stall RS-485 Modbus polling. Oktafian individually engineered a Dual-Core ESP32 architecture pinning deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU (9,600 bps 8N1 runtime default + manual Serial SCAN probe), SPI MAX31865 PT100 protection, bench-verified 7.0 s continuous debounce, and NVS flash power-cycle latching strictly to Core 1, isolating the 10 ms Core 0 WebSocket HMI and ThingsBoard MQTT to Core 0, plus left/right 220 VAC vs 3.3 V/5 V duct separation and 5 kV EL817 optocouplers driving a 40 A AC-3 (Ith 60 A) Fuji SC-N2 contactor (+37.3% vs IE3 29.14 A / +56.0% vs 25.64 A as-built).",
+      "a_id": "Rekoneksi Wi-Fi/HTTP yang memblokir pada loop tunggal dapat menghambat polling Modbus RS-485. Oktafian secara mandiri merancang arsitektur Dual-Core ESP32 yang mengunci loop proteksi deterministik 500 ms Modbus RTU RS-485 (Schneider PM2230, bawaan 9.600 bps 8N1 + probe diagnostik Serial SCAN manual), SPI PT100, debounce berkelanjutan 7,0 dtk teruji bangku, dan latch NVS ke Core 1, memisahkan tick HMI Web Core 0 10 ms + MQTT ke Core 0, serta memisahkan jalur kabel 220 VAC kiri vs 3,3 V/5 V kanan memakai optocoupler EL817 5 kV dan kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, +37,3% vs IE3 29,14 A / +56,0% vs 25,64 A as-built).",
       "citations": [
         {
           "label": "Motor SCADA Case Study",
@@ -114,8 +114,8 @@
       ],
       "q_en": "What were the verified PT PLN 20 kV PDKB & PEPARNAS XVII results?",
       "q_id": "Apa hasil terukur magang PT PLN 20 kV PDKB dan siaga PEPARNAS XVII?",
-      "a_en": "At PT PLN (Persero) (Oct-Nov 2024), Oktafian assisted HSE/K3-supervised inspections of energized 20 kV transformers, cables, PMT breakers, LBS/DS switches, and protection relays with zero safety incidents and zero outages during PEPARNAS XVII standby. Using uniform Window A (Jan + Mar-Jun, excluding February where the no-PDKB SAIDI baseline is absent), aggregate SAIDI fell 53.4% and SAIFI fell 68.4%. Cumulative kWh and unit count remain qualitative pending physical signed-report reconciliation.",
-      "a_id": "Di PT PLN (Persero) (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan (trafo, kabel MV, PMT, LBS/DS, relai proteksi) dengan 0 insiden HSE/K3 dan 0 pemadaman saat siaga PEPARNAS XVII. Dengan metode Jendela A seragam (Jan + Mar-Jun, mengecualikan Februari yang tidak memiliki baseline SAIDI tanpa PDKB), SAIDI agregat turun 53,4% dan SAIFI turun 68,4%. Total kWh kumulatif dan jumlah pekerjaan ditahan sebagai deskripsi kualitatif hingga rekonsiliasi laporan fisik selesai.",
+      "a_en": "At PT PLN UP3 Surakarta (Oct-Nov 2024), Oktafian supported HSE/K3-supervised 20 kV switchgear inspections alongside ULTG, UP3, and vendor teams during PEPARNAS XVII standby with zero safety incidents and zero outages. Independently analyzing 2024 PDKB data in Python under uniform Window A (Jan + Mar-Jun, excluding February where the no-PDKB SAIDI baseline is absent), aggregate SAIDI fell 53.4% and SAIFI fell 68.4%. Cumulative kWh and unit count remain qualitative pending physical signed-report reconciliation.",
+      "a_id": "Di PT PLN UP3 Surakarta (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan bersama tim ULTG, UP3, dan vendor selama siaga PEPARNAS XVII dengan 0 insiden HSE/K3 dan 0 pemadaman. Secara mandiri mengolah data PDKB 2024 memakai Python dengan metode Jendela A seragam (Jan + Mar-Jun, mengecualikan Februari yang tidak memiliki baseline SAIDI tanpa PDKB), SAIDI agregat turun 53,4% dan SAIFI turun 68,4%. Total kWh kumulatif dan jumlah pekerjaan ditahan sebagai deskripsi kualitatif hingga rekonsiliasi laporan fisik selesai.",
       "citations": [
         {
           "label": "20 kV PDKB Case Study",
@@ -127,7 +127,7 @@
         },
         {
           "label": "Grid Lab 01",
-          "href": "labs/01-pln-20kv-pdkb-lcoe/"
+          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
         }
       ],
       "followups": [
@@ -675,8 +675,8 @@
       ],
       "q_en": "ADR-0001: Why isolate protection on ESP32 Core 1 instead of a single loop?",
       "q_id": "ADR-0001: Mengapa memisahkan proteksi ke Core 1 ESP32 daripada memakai satu loop?",
-      "a_en": "Per MADR ADR-0001, synchronous Wi-Fi TCP reconnects or HTTP client reads can stall a single-core Arduino loop for 200-800 ms, delaying overcurrent evaluation or corrupting RS-485 timing. Pinning Modbus RTU (500 ms) + MAX31865 PT100 + NVS latching to Core 1 guarantees deterministic scan deadlines at a small +16 KB task stack cost inside 520 KB SRAM, passing shared snapshots to Core 0 WebSocket HMI via mutex-guarded buffers.",
-      "a_id": "Sesuai ADR-0001, rekoneksi Wi-Fi/TCP di satu loop dapat memblokir proses 200-800 ms sehingga mengganggu pembacaan RS-485 atau menunda proteksi. Mengunci polling Modbus (500 ms) + PT100 + NVS latch di Core 1 menjamin ketepatan waktu deterministik, sementara Core 0 melayani WebSocket HMI (< 10 ms) melalui buffer bermutex.",
+      "a_en": "Per MADR ADR-0001, blocking Wi-Fi TCP reconnects or HTTP client reads can stall a single-core Arduino loop, delaying overcurrent evaluation or disrupting RS-485 timing. Pinning Modbus RTU (500 ms) + MAX31865 PT100 + bench-verified 7.0 s debounce + NVS latching to Core 1 isolates protection scan deadlines from Core 0 WebSocket HMI (< 10 ms tick), passing shared snapshots via mutex-guarded buffers.",
+      "a_id": "Sesuai ADR-0001, rekoneksi Wi-Fi/TCP yang memblokir di satu loop dapat menghambat pembacaan RS-485 atau menunda evaluasi arus lebih. Mengunci polling Modbus (500 ms) + PT100 + debounce 7,0 dtk teruji bangku + latch NVS di Core 1 memisahkan tenggat proteksi dari WebSocket HMI Core 0 (tick 10 ms) melalui buffer bermutex.",
       "citations": [
         {
           "label": "Motor SCADA Case Study",
@@ -1187,8 +1187,8 @@
       ],
       "q_en": "STAR Story: Fixing Nuisance Startup Trips & WebSocket Stalls on 15 kW Motor SCADA",
       "q_id": "Cerita STAR: Mengatasi False Trip Start Motor 15 kW & Lag Web SCADA di PT INKA (Persero)",
-      "a_en": "Situation: Prototyping a 15 kW compressor SCADA bench exposed false overcurrent trips during DOL inrush plus 200-800 ms UI freezes when Wi-Fi polled alongside Modbus. Task: Guarantee safe protection without nuisance shutdowns and deliver smooth HMI telemetry. Action: Replaced 50/5 A CTs with 300/5 A Class 0.5, calibrated a 7.0 s DOL debounce before 29.49 A trip, split Core 1 protection from Core 0 HMI, and added 5 kV EL817 isolation. Result: Deterministic 500 ms protection + < 10 ms WebSocket HMI.",
-      "a_id": "Situasi: Purwarupa SCADA kompresor 15 kW sempat mengalami false trip saat inrush DOL serta jeda Modbus 200-800 ms akibat Wi-Fi. Tugas: Menjamin proteksi aman sekaligus HMI responsif. Aksi: Mengganti CT ke 300/5 A Class 0.5, menyetel debounce 7,0 detik sebelum trip 29,49 A, memisahkan FreeRTOS Core 1 vs Core 0, dan memasang optocoupler 5 kV. Hasil: Siklus proteksi deterministik 500 ms dan HMI < 10 ms.",
+      "a_en": "Situation: Single-core polling on a 15 kW compressor SCADA bench risked blocking RS-485 protection during concurrent Wi-Fi traffic, while 50/5 A CTs risked magnetic saturation during modeled 180 A DOL inrush. Task: Guarantee safe protection without nuisance shutdowns and deliver responsive HMI telemetry. Action: Sized 300/5 A Class 0.5 CTs (1.67x over 180 A / 1.47x over 204 A IE3), calibrated a 7.0 s continuous debounce before 29.49 A trip, split Core 1 protection (500 ms) from Core 0 HMI (10 ms), and added 5 kV EL817 isolation. Result: Bench-verified 5-parameter auto-trip, NVS power-cycle latching, and dual-core WebSocket SCADA.",
+      "a_id": "Situasi: Polling satu inti pada SCADA kompresor 15 kW berisiko menghambat proteksi RS-485 saat trafik Wi-Fi berjalan bersamaan, sementara CT 50/5 A berisiko jenuh pada arus start DOL terkomputasi 180 A. Tugas: Menjamin proteksi aman tanpa nuisance trip sekaligus HMI responsif. Aksi: Memilih CT 300/5 A Kelas 0,5 (headroom 1,67x terhadap 180 A / 1,47x terhadap 204 A IE3), menyetel debounce kontinu 7,0 detik sebelum trip 29,49 A, memisahkan proteksi Core 1 (500 ms) dari HMI Core 0 (10 ms), serta memasang opto-isolasi EL817 5 kV. Hasil: Auto-trip 5 parameter, penguncian NVS lintas siklus daya, dan SCADA WebSocket dual-core terverifikasi uji bangku.",
       "citations": [
         {
           "label": "Motor SCADA Case Study",

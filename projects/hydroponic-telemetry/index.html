@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://oktafianbp-portfolio.pages.dev https://api.minutes.my.id https://challenges.cloudflare.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="theme-color" content="#F7F7F4">
   <title>ESP32 Hydroponic Climate &amp; Ultrasonic Reservoir Telemetry | Oktafian Bayu Prakosa, S.T.</title>
-  <meta name="description" content="Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir low-water threshold (`&gt;= 20.0 cm` `&#39;KURANG&#39;` / `&lt; 20.0 cm` `&#39;CUKUP&#39;`) streaming into a prepared-statement (SQLi-safe) PHP/MySQL ingest endpoint (`post_data.php`, `docs/schema.sql`) and session-authenticated web dashboard (`view_data.php` via `login.php`), backed by 2 live hardware demo videos.">
+  <meta name="description" content="Hydroponic circulation pumps suffer dry-run overheating when nutrient tanks drop unnoticed, while basic PHP telemetry scripts often allow SQL injection. I engineered an ESP32 ultrasonic reservoir and DHT22 climate monitor paired with a parameterized PHP and MySQLi telemetry portal. Two live YouTube hardware demos verify the 20.0 cm low-water alert end to end, backed by PHP Security CI and Lab 08 thermal-drift modeling.">
   <link rel="canonical" href="https://oktafianbp.github.io/projects/hydroponic-telemetry/">
   <link rel="alternate" hreflang="en" href="https://oktafianbp.github.io/projects/hydroponic-telemetry/">
   <link rel="alternate" hreflang="id" href="https://oktafianbp.github.io/id/projects/hydroponic-telemetry/">
@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 
   <meta property="og:title" content="ESP32 Hydroponic Climate &amp; Ultrasonic Reservoir Telemetry | Oktafian Bayu Prakosa, S.T.">
-  <meta property="og:description" content="Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir low-water threshold (`&gt;= 20.0 cm` `&#39;KURANG&#39;` / `&lt; 20.0 cm` `&#39;CUKUP&#39;`) streaming into a prepared-statement (SQLi-safe) PHP/MySQL ingest endpoint (`post_data.php`, `docs/schema.sql`) and session-authenticated web dashboard (`view_data.php` via `login.php`), backed by 2 live hardware demo videos.">
+  <meta property="og:description" content="Hydroponic circulation pumps suffer dry-run overheating when nutrient tanks drop unnoticed, while basic PHP telemetry scripts often allow SQL injection. I engineered an ESP32 ultrasonic reservoir and DHT22 climate monitor paired with a parameterized PHP and MySQLi telemetry portal. Two live YouTube hardware demos verify the 20.0 cm low-water alert end to end, backed by PHP Security CI and Lab 08 thermal-drift modeling.">
   <meta property="og:image" content="https://oktafianbp.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,29 +30,29 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ESP32 Hydroponic Climate &amp; Ultrasonic Reservoir Telemetry | Oktafian Bayu Prakosa, S.T.">
-  <meta name="twitter:description" content="Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir low-water threshold (`&gt;= 20.0 cm` `&#39;KURANG&#39;` / `&lt; 20.0 cm` `&#39;CUKUP&#39;`) streaming into a prepared-statement (SQLi-safe) PHP/MySQL ingest endpoint (`post_data.php`, `docs/schema.sql`) and session-authenticated web dashboard (`view_data.php` via `login.php`), backed by 2 live hardware demo videos.">
+  <meta name="twitter:description" content="Hydroponic circulation pumps suffer dry-run overheating when nutrient tanks drop unnoticed, while basic PHP telemetry scripts often allow SQL injection. I engineered an ESP32 ultrasonic reservoir and DHT22 climate monitor paired with a parameterized PHP and MySQLi telemetry portal. Two live YouTube hardware demos verify the 20.0 cm low-water alert end to end, backed by PHP Security CI and Lab 08 thermal-drift modeling.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../../scripts/theme-boot.js?v=21.3.1"></script>
-  <link rel="stylesheet" href="../../styles/core.min.css?v=21.3.1">
+  <script src="../../scripts/theme-boot.js?v=21.4.0"></script>
+  <link rel="stylesheet" href="../../styles/core.min.css?v=21.4.0">
   
-  <link rel="stylesheet" href="../../styles/deferred.min.css?v=21.3.1">
+  <link rel="stylesheet" href="../../styles/deferred.min.css?v=21.4.0">
   
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   
   
   
-  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1" media="print" data-defer-css>
-  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.3.1" media="print" data-defer-css>
-  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.3.1" media="print" data-defer-css>
-  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.4.0" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.4.0" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.4.0" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.4.0" media="print" data-defer-css>
   <noscript>
     
     
-    <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1">
-    <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.3.1">
-    <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.3.1">
-    <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.3.1">
+    <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.4.0">
+    <link rel="stylesheet" href="../../styles/v14_3d_studio.css?v=21.4.0">
+    <link rel="stylesheet" href="../../styles/v15_webgl_3d.css?v=21.4.0">
+    <link rel="stylesheet" href="../../styles/v16_3d_experience.css?v=21.4.0">
   </noscript>
   
   
@@ -62,9 +62,9 @@
 </head>
 <body data-root="../../">
   <svg hidden aria-hidden="true">
-    <symbol id="ico-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.58 9.58 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
-    <symbol id="ico-gitlab" viewBox="0 0 24 24"><path fill="currentColor" d="m22.65 14.39-1.41-4.34-2.8-8.6a.64.64 0 0 0-1.22 0L14.42 10H9.58L6.78 1.45a.64.64 0 0 0-1.22 0l-2.8 8.6-1.41 4.34a1.28 1.28 0 0 0 .46 1.43L12 23.22l10.19-7.4a1.28 1.28 0 0 0 .46-1.43Z"/></symbol>
-    <symbol id="ico-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></symbol>
+    <symbol id="ico-github" viewbox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.58 9.58 0 0 1 12 6.84c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></symbol>
+    <symbol id="ico-gitlab" viewbox="0 0 24 24"><path fill="currentColor" d="m22.65 14.39-1.41-4.34-2.8-8.6a.64.64 0 0 0-1.22 0L14.42 10H9.58L6.78 1.45a.64.64 0 0 0-1.22 0l-2.8 8.6-1.41 4.34a1.28 1.28 0 0 0 .46 1.43L12 23.22l10.19-7.4a1.28 1.28 0 0 0 .46-1.43Z"></path></symbol>
+    <symbol id="ico-linkedin" viewbox="0 0 24 24"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path></symbol>
   </svg>
   <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -92,7 +92,7 @@
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="../../index.html#industrial-os-apps" class="nav-link" data-i18n="nav.apps">Apps</a>
-        <a href="../../index.html#role-matcher" class="nav-link" data-i18n="nav.matcher">Role Fit</a>
+        <a href="../../index.html#role-matcher" class="nav-link" data-i18n="nav.matcher">Overview</a>
         <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
         <a href="../../index.html#skills-matrix" class="nav-link" data-i18n="nav.skills">Skills</a>
         <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs (9)</a>
@@ -116,7 +116,7 @@
         </button>
         <button type="button" class="btn btn-primary btn-sm hdr-desktop-only" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog" data-i18n="nav.contact">Hire / Contact</button>
         <button type="button" class="mobile-menu-btn" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg viewbox="0 0 24 24" width="18" height="18" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
           <span id="mobile-nav-label" data-i18n="nav.menu">Menu</span>
         </button>
       </div>
@@ -128,7 +128,7 @@
       <a href="../../scada/" class="mobile-nav-link" data-close-drawer>ISA-101 SCADA Control Room (/scada/)</a>
       <a href="../../plc-studio/" class="mobile-nav-link" data-close-drawer>IEC 61131-3 PLC Studio (/plc-studio/)</a>
       <a href="../../twin/" class="mobile-nav-link" data-close-drawer>2.5D Digital Twins (/twin/)</a>
-      <a href="../../index.html#role-matcher" class="mobile-nav-link" data-close-drawer data-i18n="drawer.role_fit">Role Fit &amp; Day-1 Value</a>
+      <a href="../../index.html#role-matcher" class="mobile-nav-link" data-close-drawer data-i18n="drawer.role_fit">Overview &amp; Day-1 Value</a>
       <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer data-i18n="drawer.projects">Verified Engineering Projects (9)</a>
       <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
       <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Master CV (EN/ID PDF)</a>
@@ -158,11 +158,11 @@
     <span>ESP32 Hydroponic Climate &amp; Ultrasonic Reservoir Telemetry</span>
   </nav>
 
-  <!-- 1. 10-Second Executive Summary + Verified Evidence Trail Bar -->
+  <!-- 1. Layer 1: 10-Second Scan (Hero 00 + Role & Ownership + Verified Evidence Trail) -->
   <header id="case-summary" class="case-hero">
     <p class="eyebrow">08 · IIOT TELEMETRY + HARDENED PHP/MYSQL</p>
     <h1>ESP32 Hydroponic Climate &amp; Ultrasonic Reservoir Telemetry</h1>
-    <p class="hero-lead case-hero-lead">Engineered a real-time ESP32 hydroponic telemetry node combining DHT22 climate sensing and an HC-SR04 ultrasonic reservoir low-water threshold (`&gt;= 20.0 cm` `&#39;KURANG&#39;` / `&lt; 20.0 cm` `&#39;CUKUP&#39;`) streaming into a prepared-statement (SQLi-safe) PHP/MySQL ingest endpoint (`post_data.php`, `docs/schema.sql`) and session-authenticated web dashboard (`view_data.php` via `login.php`), backed by 2 live hardware demo videos.</p>
+    <p class="hero-lead case-hero-lead">Hydroponic circulation pumps suffer dry-run overheating when nutrient tanks drop unnoticed, while basic PHP telemetry scripts often allow SQL injection. I engineered an ESP32 ultrasonic reservoir and DHT22 climate monitor paired with a parameterized PHP and MySQLi telemetry portal. Two live YouTube hardware demos verify the 20.0 cm low-water alert end to end, backed by PHP Security CI and Lab 08 thermal-drift modeling.</p>
 
     <div class="case-kpi-strip" aria-label="Key verified metrics">
       
@@ -183,11 +183,17 @@
       
     </div>
 
-    <div class="case-spec-bar">
+    <div class="case-spec-bar has-ownership">
       <div class="case-spec-item">
         <span class="meta-label" data-i18n="proj.lbl_org">Organization &amp; Role</span>
         <strong class="case-spec-text">Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025</strong>
       </div>
+      
+      <div class="case-spec-item">
+        <span class="meta-label" data-i18n="proj.lbl_ownership">Role &amp; Ownership</span>
+        <strong class="case-spec-text">Electronic Systems Design build (UII): ESP32 DHT22/HC-SR04 telemetry node, SQLi-safe PHP/MySQLi ingest endpoint &amp; session-authenticated web dashboard</strong>
+      </div>
+      
       <div class="case-spec-item">
         <span class="meta-label" data-i18n="proj.lbl_stack">Core Standards &amp; Stack</span>
         <div class="item-stack case-spec-stack">
@@ -196,11 +202,15 @@
       </div>
     </div>
 
+    
+    
+    
     <div class="evidence-trail-bar" role="region" aria-label="Verified evidence trail">
       <span class="mono evidence-trail-label" data-i18n="proj.trail_label">VERIFIED EVIDENCE TRAIL</span>
       <div class="case-cta-bar">
-        <a class="btn btn-primary btn-sm" href="../../labs/08-hydroponic-reservoir-telemetry/" data-i18n="proj.cta_lab">Inspect Colab Report</a>
-        <a class="btn btn-outline btn-sm" href="../../labs/08-hydroponic-reservoir-telemetry/" data-i18n="proj.cta_app_lab08">Inspect Lab 08 Interlock</a>
+        
+        <a class="btn btn-primary btn-sm" href="../../labs/08-hydroponic-reservoir-telemetry/" data-i18n="proj.cta_app_hydro">Inspect Lab 08 Interlock</a>
+        
         
         <a class="btn btn-outline btn-sm" href="../../assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf" target="_blank" rel="noopener noreferrer">Master CV (EN, Direct PDF)</a>
         
@@ -229,26 +239,169 @@
     <a href="#case-outcomes" data-toc-link="case-outcomes" data-i18n="proj.toc_6">06 Lessons &amp; Outcomes</a>
   </nav>
 
-  <!-- 3. Problem Context & Real Constraints -->
+  <!-- 3. Layer 2: Operational Challenge, System Flow, Cross-Check Spec Sheet & Hard Constraints -->
   <section id="case-context" class="case-section">
-    <h2 data-i18n="proj.sec1_h2">1. Problem Context &amp; Engineering Constraints</h2>
-    <div class="case-context-split">
-      <div class="case-context-prose">
-        <p>Nutrient Film Technique (NFT) hydroponic circulation pumps face dry-run overheating if reservoir ullage drops below intake depth, while lightweight academic IoT dashboards frequently expose raw SQL string concatenation vulnerabilities and unprotected 5 V ultrasonic signals directly into 3.3 V microcontrollers. This system pairs an ESP32 telemetry node (DHT22 ambient climate on `GPIO 15` + HC-SR04 ultrasonic ullage on `TRIG GPIO 23` / `ECHO GPIO 22` + status LEDs `GPIO 12/14`) with a normalized MySQL table (`docs/schema.sql`: `sensor_data.data`), parameterized PHP/MySQLi ingestion (`post_data.php`), and a session-authenticated monitoring portal (`view_data.php` protected by `login.php`). Physical bench operation is evidenced via two recorded YouTube hardware demos, while Rev B cleanly separates as-built single-point threshold and unauthenticated ingest from hardened deadband hysteresis, median filtering, bearer/HMAC ingest tokens, and `1 kOhm / 2 kOhm` ECHO level shifting.</p>
-      </div>
-      <div class="case-constraints-plate">
-        <span class="item-kicker" data-i18n="proj.constraints_kicker">HARD DESIGN CONSTRAINTS</span>
-        <ol class="case-constraints-list">
-          
-          <li><span class="case-c-tag mono">C1</span><span>Evaluate reservoir ullage every 2.0 s via HC-SR04 (`Distance_cm = t_echo_us * 0.034 / 2`) alongside DHT22 temperature/humidity, triggering the as-built single-point low-water alert at `&gt;= 20.0 cm` (`led2_status = 1`, `status_air = &#39;KURANG&#39;`).</span></li>
-          
-          <li><span class="case-c-tag mono">C2</span><span>Eliminate SQL injection and malformed float writes in `post_data.php` using `FILTER_VALIDATE_FLOAT` and parameterized `mysqli_prepare` against `docs/schema.sql` (`sensor_data.data`), while transparently documenting that as-built `post_data.php` is unauthenticated (whereas `view_data.php` is session-authenticated via `login.php`) and Rev B adds bearer/HMAC ingest tokens plus `password_hash()`.</span></li>
-          
-          <li><span class="case-c-tag mono">C3</span><span>Protect the 3.3 V ESP32 `GPIO 22` input from the 5 V HC-SR04 `ECHO` pulse via a Rev B `1 kOhm / 2 kOhm` resistive voltage divider (`V_echo = 5.0 V * 2/(1+2) = 3.33 V`), while mitigating water-surface ripple chatter through Rev B 5-sample median filtering and `&gt;= 20.0 cm / &lt;= 18.0 cm` deadband hysteresis.</span></li>
-          
-        </ol>
+    <h2 data-i18n="proj.sec1_h2">1. Problem Context, System Flow &amp; Engineering Constraints</h2>
+
+    
+    <div class="case-context-prose case-challenge-block">
+      
+      
+      <p>In <abbr title="Nutrient Film Technique">NFT</abbr> hydroponic systems, circulation pumps overheat rapidly if reservoir water drops below the intake line. At the same time, lightweight IoT web dashboards frequently concatenate raw strings into SQL queries and wire 5 V ultrasonic echo pins directly into 3.3 V microcontrollers.</p>
+      
+      <p>I paired an ESP32 node (DHT22 climate and HC-SR04 ultrasonic ullage) with a normalized MySQL schema (<code class="ic">docs/schema.sql</code>), strictly validated PHP/MySQLi ingestion (<code class="ic">post_data.php</code>), and a session-authenticated portal (<code class="ic">view_data.php</code>). The design cleanly separates as-built single-point <code class="ic">&#39;KURANG&#39; (low)</code> / <code class="ic">&#39;CUKUP&#39; (normal)</code> thresholds from Rev B hysteresis, bearer tokens, and <code class="ic">3.33 V</code> level shifting.</p>
+      
+      
+    </div>
+
+    
+    <div class="system-flow-block" role="region" aria-label="Step-by-step system workflow">
+      <span class="item-kicker mono" data-i18n="proj.flow_kicker">HOW THE SYSTEM WORKS · STEP-BY-STEP FLOW</span>
+      <ol class="system-flow-strip">
+        
+        <li class="system-flow-step">
+          <div class="system-flow-head">
+            <span class="system-flow-num mono">01</span>
+            <strong>Measure</strong>
+          </div>
+          <p>Every 2.0 s, ESP32 computes ultrasonic reservoir distance (<code class="ic">Distance_cm = t_echo_us * 0.034 / 2</code>) alongside DHT22 ambient temperature and humidity.</p>
+        </li>
+        
+        <li class="system-flow-step">
+          <div class="system-flow-head">
+            <span class="system-flow-num mono">02</span>
+            <strong>Alert</strong>
+          </div>
+          <p>When ullage reaches <code class="ic">&gt;= 20.0 cm</code>, the node switches status from <code class="ic">&#39;CUKUP&#39; (normal)</code> to <code class="ic">&#39;KURANG&#39; (low)</code> and energizes local alert LEDs (<code class="ic">GPIO 12/14</code>).</p>
+        </li>
+        
+        <li class="system-flow-step">
+          <div class="system-flow-head">
+            <span class="system-flow-num mono">03</span>
+            <strong>Validate</strong>
+          </div>
+          <p><code class="ic">post_data.php</code> rejects malformed floats with <code class="ic">FILTER_VALIDATE_FLOAT</code> (HTTP 422) and writes safely via parameterized <code class="ic">mysqli_prepare</code>.</p>
+        </li>
+        
+        <li class="system-flow-step">
+          <div class="system-flow-head">
+            <span class="system-flow-num mono">04</span>
+            <strong>Monitor</strong>
+          </div>
+          <p>Operators sign in through <code class="ic">login.php</code> to inspect live water-level status and climate trends on the session-authenticated <code class="ic">view_data.php</code> dashboard.</p>
+        </li>
+        
+      </ol>
+    </div>
+    
+
+    
+    <div class="spec-snapshot-block" role="region" aria-label="Quick cross-check specification sheet">
+      <span class="item-kicker mono" data-i18n="proj.spec_kicker">QUICK CROSS-CHECK SPEC SHEET</span>
+      <div class="spec-snapshot-grid">
+        <div class="spec-snapshot-card">
+          <h3 data-i18n="proj.spec_col1">Hardware / Core Stack &amp; Pin Map</h3>
+          <ul class="spec-bullet-list">
+            
+            <li><strong>Edge Node &amp; Pins:</strong> ESP32 + DHT22 (<code class="ic">GPIO 15</code>), HC-SR04 (<code class="ic">TRIG GPIO 23</code> / <code class="ic">ECHO GPIO 22</code>), status LEDs (<code class="ic">GPIO 12/14</code>)</li>
+            
+            <li><strong>Backend Ingestion:</strong> PHP <code class="ic">post_data.php</code> (<code class="ic">FILTER_VALIDATE_FLOAT</code> + <code class="ic">mysqli_prepare</code>) writing to <code class="ic">sensor_data.data</code></li>
+            
+            <li><strong>Web Dashboard:</strong> Session-authenticated <code class="ic">view_data.php</code> guarded by <code class="ic">login.php</code> + normalized <code class="ic">docs/schema.sql</code></li>
+            
+            <li><strong>Verification Evidence:</strong> 2 live YouTube hardware demos (linked in Evidence Trail), PHP Security CI &amp; Lab 08 SciPy model</li>
+            
+          </ul>
+        </div>
+        <div class="spec-snapshot-card">
+          <h3 data-i18n="proj.spec_col2">Key Setpoints &amp; Verified Baselines</h3>
+          <dl class="spec-kv-list">
+            
+            <div class="spec-kv-row">
+              <dt>Sampling Interval</dt>
+              <dd class="mono">2.0 s ultrasonic + DHT22 poll cycle</dd>
+            </div>
+            
+            <div class="spec-kv-row">
+              <dt>Rev A Water Threshold</dt>
+              <dd class="mono">&lt; 20.0 cm &#39;CUKUP&#39; / &gt;= 20.0 cm &#39;KURANG&#39;</dd>
+            </div>
+            
+            <div class="spec-kv-row">
+              <dt>Acoustic Thermal Drift</dt>
+              <dd class="mono">0.475 cm max drift over 24 h (Lab 08 Sim)</dd>
+            </div>
+            
+            <div class="spec-kv-row">
+              <dt>Ingest Input Validation</dt>
+              <dd class="mono">HTTP 422 on invalid float; 0 raw SQL concat</dd>
+            </div>
+            
+            <div class="spec-kv-row">
+              <dt>Rev B ECHO Level Shift</dt>
+              <dd class="mono">1 kOhm / 2 kOhm divider -&gt; 3.33 V safe input</dd>
+            </div>
+            
+          </dl>
+        </div>
+        <div class="spec-snapshot-card">
+          <h3 data-i18n="proj.spec_col3">Role, Verification Method &amp; Scope Boundaries</h3>
+          <ul class="spec-bullet-list">
+            
+            <li><strong>Ownership:</strong> Built for UII Electronic Systems Design covering ESP32 firmware, PHP/MySQLi AppSec backend &amp; web portal</li>
+            
+            <li><strong>Bench vs Simulation:</strong> End-to-end ESP32 -&gt; PHP/MySQLi flow verified via 2 YouTube hardware demos = Bench; 24 h evaporation &amp; 0.475 cm drift = Simulation (Lab 08)</li>
+            
+            <li><strong>Auth &amp; Rev B Delta:</strong> As-built <code class="ic">post_data.php</code> is unauthenticated (<code class="ic">view_data.php</code> uses <code class="ic">login.php</code> session); Rev B adds HMAC/bearer ingest tokens, <code class="ic">password_hash()</code>, <code class="ic">20.0/18.0 cm</code> deadband &amp; 5-sample median</li>
+            
+            <li><strong>Source Anchor:</strong> <code class="ic">web/post_data.php</code>, <code class="ic">docs/schema.sql</code> &amp; <code class="ic">firmware/esp32_hydroponic.ino</code> (<code class="ic">esp32-hydroponic-reservoir-telemetry</code>)</li>
+            
+          </ul>
+        </div>
       </div>
     </div>
+    
+
+    <div class="constraints-block">
+      <span class="item-kicker mono" data-i18n="proj.constraints_kicker">HARD DESIGN CONSTRAINTS</span>
+      <ol class="constraints-grid-3">
+        
+        
+        <li class="constraint-card">
+          <div class="constraint-card-head">
+            <span class="case-c-tag mono">C1</span>
+            <span class="constraint-target mono">2.0 s Poll / &gt;= 20.0 cm</span>
+          </div>
+          <h3>Ultrasonic Dry-Run Threshold</h3>
+          <p>Evaluate HC-SR04 ullage every 2.0 s and trigger the local LED and <code class="ic">&#39;KURANG&#39; (low)</code> alert immediately once water drops to <code class="ic">&gt;= 20.0 cm</code>.</p>
+        </li>
+        
+        
+        
+        <li class="constraint-card">
+          <div class="constraint-card-head">
+            <span class="case-c-tag mono">C2</span>
+            <span class="constraint-target mono">mysqli_prepare + HTTP 422</span>
+          </div>
+          <h3>SQLi-Safe Parameterized Ingestion</h3>
+          <p>Validate every telemetry field with <code class="ic">FILTER_VALIDATE_FLOAT</code> and insert via <code class="ic">mysqli_prepare</code> so malformed payloads never execute raw SQL.</p>
+        </li>
+        
+        
+        
+        <li class="constraint-card">
+          <div class="constraint-card-head">
+            <span class="case-c-tag mono">C3</span>
+            <span class="constraint-target mono">Rev B 3.33 V &amp; 20/18 cm</span>
+          </div>
+          <h3>3.3 V ECHO Protection &amp; Hysteresis</h3>
+          <p>Clamp ESP32 <code class="ic">GPIO 22</code> with a Rev B <code class="ic">1 kOhm / 2 kOhm</code> divider (<code class="ic">3.33 V</code>) and suppress ripple chatter using 5-sample median and <code class="ic">20.0/18.0 cm</code> hysteresis.</p>
+        </li>
+        
+        
+      </ol>
+    </div>
+    
   </section>
 
   <!-- 4. Architecture, Component Specs & Interactive 3D / Diagrams / Photos -->
@@ -256,6 +409,7 @@
     
     <h2 data-i18n="proj.sec2_h2_3d">2. Interactive 3D System View, Technical Schematic &amp; Operational Scope</h2>
     
+    <p class="case-sub-kicker mono" data-i18n="proj.sec2_primary_lbl">PRIMARY INTERACTIVE EVIDENCE · 3D, SCHEMATIC &amp; FIELD PHOTOS</p>
 
     
     
@@ -340,7 +494,7 @@
               <button type="button" class="hdr-btn" data-panzoom-in="pz-pinout">Zoom +</button>
               <button type="button" class="hdr-btn" data-panzoom-out="pz-pinout">Zoom -</button>
               <button type="button" class="hdr-btn" data-panzoom-reset="pz-pinout">Reset</button>
-              <a class="hdr-btn" href="../../assets/diagrams/pinout_08_hydroponic_telemetry.svg" target="_blank" rel="noopener noreferrer">Open SVG</a>
+              <a class="hdr-btn" href="../../assets/diagrams/pinout_08_hydroponic_telemetry.svg" target="_blank" rel="noopener noreferrer" data-i18n="proj.open_svg">Open SVG</a>
             </div>
           </div>
           <div class="panzoom-viewport">
@@ -395,6 +549,10 @@
     </div>
 
     
+    <p class="case-sub-kicker case-sub-kicker-support mono" data-i18n="proj.sec2_support_lbl">SUPPORTING ANALYSIS &amp; DEEP INSPECTION</p>
+    
+
+    
 
     <div class="diagrams-stack" style="margin-top:16px;">
       
@@ -439,35 +597,35 @@
     <h2 data-i18n="proj.sec_tradeoffs_h2">3. Engineering Decisions, Trade-Offs &amp; Failure-Mode Analysis</h2>
     <div class="adr-card-editorial adr-card-decision" style="margin-bottom:14px;">
       <span class="item-kicker" data-i18n="proj.adr_kicker">ARCHITECTURE DECISION (ADR)</span>
-      <p>Architecture Decision: Built a lightweight LAMP/MySQLi telemetry stack with `FILTER_VALIDATE_FLOAT` + parameterized `mysqli_prepare` (`docs/schema.sql`) and session-authenticated `view_data.php`, documented as-built Rev A single-point `&gt;= 20.0 cm` threshold honestly, and specified Rev B deadband hysteresis (`&gt;= 20.0 / &lt;= 18.0 cm`), 5-sample median filtering, `1 kOhm / 2 kOhm` ECHO protection, and token-authenticated ingest.</p>
+      <p>Built a lightweight LAMP/MySQLi telemetry stack with <code class="ic">FILTER_VALIDATE_FLOAT</code> + parameterized <code class="ic">mysqli_prepare</code> (<code class="ic">docs/schema.sql</code>) and session-authenticated <code class="ic">view_data.php</code>, documented as-built Rev A single-point <code class="ic">&gt;= 20.0 cm</code> threshold honestly, and specified Rev B deadband hysteresis (<code class="ic">&gt;= 20.0 / &lt;= 18.0 cm</code>), 5-sample median filtering, <code class="ic">1 kOhm / 2 kOhm</code> ECHO protection, and token-authenticated ingest.</p>
     </div>
     
     <div class="tradeoffs-grid">
       
       <article class="tradeoff-card">
         <span class="item-kicker mono">ADR-01</span>
-        <h3>ADR-01: Prepared-Statement PHP/MySQLi (`docs/schema.sql`) over Raw SQL Concatenation</h3>
+        <h3>Prepared-Statement PHP/MySQLi (<code class="ic">docs/schema.sql</code>) over Raw SQL Concatenation</h3>
         
         <dl class="adr-structured-dl">
           <dt data-i18n="proj.adr_dec_lbl">Decision</dt>
-          <dd>Used `FILTER_VALIDATE_FLOAT` validation and parameterized `mysqli_prepare` / `bind_param(&#39;dddiis&#39;, ...)` in `post_data.php` writing to `sensor_data.data`, paired with `htmlspecialchars()` escaping in session-authenticated `view_data.php`.</dd>
+          <dd>Used <code class="ic">FILTER_VALIDATE_FLOAT</code> validation and parameterized <code class="ic">mysqli_prepare</code> / <code class="ic">bind_param(&#39;dddiis&#39;, ...)</code> in <code class="ic">post_data.php</code> writing to <code class="ic">sensor_data.data</code>, paired with <code class="ic">htmlspecialchars()</code> escaping in session-authenticated <code class="ic">view_data.php</code>.</dd>
           <dt data-i18n="proj.adr_rej_lbl">Rejected Alternative</dt>
-          <dd>Interpolating `$_POST` strings directly into `mysqli_query()` statements (vulnerable to trivial SQL injection and XSS).</dd>
+          <dd>Interpolating <code class="ic">$_POST</code> strings directly into <code class="ic">mysqli_query()</code> statements (vulnerable to trivial SQL injection and XSS).</dd>
           <dt data-i18n="proj.adr_con_lbl">Engineering Consequence</dt>
-          <dd>Blocks 100% of SQL injection and malformed numeric payloads in CI tests while keeping deployment simple on standard LAMP stacks; Rev B adds bearer/HMAC authentication on `post_data.php` and upgrades `login.php` from SHA-256 to `password_hash()` (Argon2id/bcrypt).</dd>
+          <dd>Blocks 100% of SQL injection and malformed numeric payloads in CI tests while keeping deployment simple on standard LAMP stacks; Rev B adds bearer/HMAC authentication on <code class="ic">post_data.php</code> and upgrades <code class="ic">login.php</code> from SHA-256 to <code class="ic">password_hash()</code> (Argon2id/bcrypt).</dd>
         </dl>
         
       </article>
       
       <article class="tradeoff-card">
         <span class="item-kicker mono">ADR-02</span>
-        <h3>ADR-02: Rev B `1 kOhm / 2 kOhm` ECHO Voltage Divider (`3.33 V`) over Direct 5 V HC-SR04 Wiring</h3>
+        <h3>Rev B <code class="ic">1 kOhm / 2 kOhm</code> ECHO Voltage Divider (<code class="ic">3.33 V</code>) over Direct 5 V HC-SR04 Wiring</h3>
         
         <dl class="adr-structured-dl">
           <dt data-i18n="proj.adr_dec_lbl">Decision</dt>
-          <dd>Specified a `1 kOhm` series / `2 kOhm` shunt resistive divider (`5.0 V * 2/3 = 3.33 V`) between HC-SR04 `ECHO` and ESP32 `GPIO 22` (or drop-in 3.3 V `HC-SR04P` / waterproof `JSN-SR04T`).</dd>
+          <dd>Specified a <code class="ic">1 kOhm</code> series / <code class="ic">2 kOhm</code> shunt resistive divider (<code class="ic">5.0 V * 2/3 = 3.33 V</code>) between HC-SR04 <code class="ic">ECHO</code> and ESP32 <code class="ic">GPIO 22</code> (or drop-in 3.3 V <code class="ic">HC-SR04P</code> / waterproof <code class="ic">JSN-SR04T</code>).</dd>
           <dt data-i18n="proj.adr_rej_lbl">Rejected Alternative</dt>
-          <dd>Driving ESP32 `GPIO 22` directly with raw 5 V TTL ultrasonic return pulses over long-term continuous hydroponic operation.</dd>
+          <dd>Driving ESP32 <code class="ic">GPIO 22</code> directly with raw 5 V TTL ultrasonic return pulses over long-term continuous hydroponic operation.</dd>
           <dt data-i18n="proj.adr_con_lbl">Engineering Consequence</dt>
           <dd>Prevents 5 V logic overdrive on ESP32 ESD diodes while preserving crisp microsecond pulse edges (RC time constant &lt; 50 ns on short harness) for accurate time-of-flight ranging.</dd>
         </dl>
@@ -476,15 +634,15 @@
       
       <article class="tradeoff-card">
         <span class="item-kicker mono">ADR-03</span>
-        <h3>ADR-03: Hysteresis Deadband (`&gt;= 20.0 / &lt;= 18.0 cm`, Rev B) over Full PID Loop for NFT Pumps</h3>
+        <h3>Hysteresis Deadband (<code class="ic">&gt;= 20.0 / &lt;= 18.0 cm</code>, Rev B) over Full PID Loop for NFT Pumps</h3>
         
         <dl class="adr-structured-dl">
           <dt data-i18n="proj.adr_dec_lbl">Decision</dt>
-          <dd>Used an explicit `&gt;= 20.0 cm` single-point warning in Rev A and specified a `2.0 cm` deadband hysteresis (`LOW &gt;= 20.0 cm`, `CLEAR &lt;= 18.0 cm`) plus 5-sample median filtering for Rev B automated pump/refill actuation.</dd>
+          <dd>Used an explicit <code class="ic">&gt;= 20.0 cm</code> single-point warning in Rev A and specified a <code class="ic">2.0 cm</code> deadband hysteresis (<code class="ic">LOW &gt;= 20.0 cm</code>, <code class="ic">CLEAR &lt;= 18.0 cm</code>) plus 5-sample median filtering for Rev B automated pump/refill actuation.</dd>
           <dt data-i18n="proj.adr_rej_lbl">Rejected Alternative</dt>
           <dd>Implementing a continuous PID controller with PWM proportional flow valve on a small on/off NFT submersible reservoir pump.</dd>
           <dt data-i18n="proj.adr_con_lbl">Engineering Consequence</dt>
-          <dd>Submersible AC/DC NFT circulation pumps are binary actuators that fail prematurely under rapid short-cycling; a `2.0 cm` hysteresis band prevents relay chatter across surface ripples without unnecessary proportional-valve gain tuning or hardware cost.</dd>
+          <dd>Submersible AC/DC NFT circulation pumps are binary actuators that fail prematurely under rapid short-cycling; a <code class="ic">2.0 cm</code> hysteresis band prevents relay chatter across surface ripples without unnecessary proportional-valve gain tuning or hardware cost.</dd>
         </dl>
         
       </article>
@@ -508,30 +666,30 @@
           <tbody>
             
             <tr>
-              <td><strong>HC-SR04 5 V `ECHO` Overdrives 3.3 V ESP32 `GPIO 22`</strong></td>
+              <td><strong>HC-SR04 5 V <code class="ic">ECHO</code> Overdrives 3.3 V ESP32 <code class="ic">GPIO 22</code></strong></td>
               <td>Long-term clamp-diode stress or damaged ESP32 GPIO input pin.</td>
-              <td>Rev B installs `1 kOhm / 2 kOhm` resistive divider (`3.33 V`) or 3.3 V-native `HC-SR04P` / waterproof `JSN-SR04T` ultrasonic module.</td>
+              <td>Rev B installs <code class="ic">1 kOhm / 2 kOhm</code> resistive divider (<code class="ic">3.33 V</code>) or 3.3 V-native <code class="ic">HC-SR04P</code> / waterproof <code class="ic">JSN-SR04T</code> ultrasonic module.</td>
               <td><span class="fmea-status-pill mono">Disclosed + Rev B</span></td>
             </tr>
             
             <tr>
-              <td><strong>Surface Ripple / Acoustic Echo Spike Near `20.0 cm`</strong></td>
-              <td>Transient false `&#39;KURANG&#39;` alerts or relay short-cycling under single-point Rev A threshold.</td>
-              <td>Lab 08 quantifies DHT22 speed-of-sound drift (`0.475 cm` max); Rev B adds 5-sample median filter + `&gt;= 20.0 / &lt;= 18.0 cm` deadband hysteresis.</td>
+              <td><strong>Surface Ripple / Acoustic Echo Spike Near <code class="ic">20.0 cm</code></strong></td>
+              <td>Transient false <code class="ic">&#39;KURANG&#39;</code> alerts or relay short-cycling under single-point Rev A threshold.</td>
+              <td>Lab 08 quantifies DHT22 speed-of-sound drift (<code class="ic">0.475 cm</code> max); Rev B adds 5-sample median filter + <code class="ic">&gt;= 20.0 / &lt;= 18.0 cm</code> deadband hysteresis.</td>
               <td><span class="fmea-status-pill mono">Sim + Rev B Spec</span></td>
             </tr>
             
             <tr>
-              <td><strong>SQL Injection / Malformed Telemetry Payload on `post_data.php`</strong></td>
+              <td><strong>SQL Injection / Malformed Telemetry Payload on <code class="ic">post_data.php</code></strong></td>
               <td>Database corruption, auth bypass, or stored XSS inside operator dashboard.</td>
-              <td>`FILTER_VALIDATE_FLOAT`, `mysqli_prepare` parameterized SQL (`docs/schema.sql`), and `htmlspecialchars()` escaping verified 100% in PHP CI.</td>
+              <td><code class="ic">FILTER_VALIDATE_FLOAT</code>, <code class="ic">mysqli_prepare</code> parameterized SQL (<code class="ic">docs/schema.sql</code>), and <code class="ic">htmlspecialchars()</code> escaping verified 100% in PHP CI.</td>
               <td><span class="fmea-status-pill mono">As-Built CI Verified</span></td>
             </tr>
             
             <tr>
-              <td><strong>Unauthenticated `post_data.php` Write &amp; SHA-256 `login.php`</strong></td>
+              <td><strong>Unauthenticated <code class="ic">post_data.php</code> Write &amp; SHA-256 <code class="ic">login.php</code></strong></td>
               <td>LAN client could spoof sensor rows or offline-crack legacy SHA-256 password hashes.</td>
-              <td>As-built isolates dashboard reads via `login.php` session; Rev B enforces HMAC/bearer API token on `post_data.php`, HTTPS/TLS, and `password_hash()` (Argon2id/bcrypt).</td>
+              <td>As-built isolates dashboard reads via <code class="ic">login.php</code> session; Rev B enforces HMAC/bearer API token on <code class="ic">post_data.php</code>, HTTPS/TLS, and <code class="ic">password_hash()</code> (Argon2id/bcrypt).</td>
               <td><span class="fmea-status-pill mono">Disclosed + Rev B</span></td>
             </tr>
             
@@ -547,11 +705,11 @@
       <div class="rev-delta-grid">
         <div class="rev-delta-col rev-delta-a">
           <strong class="rev-delta-title mono">As-Built (Rev A · Bench Node + Prepared-SQL Portal)</strong>
-          <p>Single-point threshold (`&lt; 20.0 cm` `&#39;CUKUP&#39;` vs `&gt;= 20.0 cm` `&#39;KURANG&#39;`), `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` in `post_data.php` (as-built unauthenticated write endpoint), session-authenticated `view_data.php` via `login.php`, normalized `docs/schema.sql` (`sensor_data.data`), and 2 live YouTube hardware demos.</p>
+          <p>Single-point threshold (<code class="ic">&lt; 20.0 cm</code> <code class="ic">&#39;CUKUP&#39;</code> vs <code class="ic">&gt;= 20.0 cm</code> <code class="ic">&#39;KURANG&#39;</code>), <code class="ic">FILTER_VALIDATE_FLOAT</code> + <code class="ic">mysqli_prepare</code> in <code class="ic">post_data.php</code> (as-built unauthenticated write endpoint), session-authenticated <code class="ic">view_data.php</code> via <code class="ic">login.php</code>, normalized <code class="ic">docs/schema.sql</code> (<code class="ic">sensor_data.data</code>), and 2 live YouTube hardware demos.</p>
         </div>
         <div class="rev-delta-col rev-delta-b">
           <strong class="rev-delta-title mono">Hardened Target (Rev B · Production Telemetry &amp; Pump Control)</strong>
-          <p>Add `&gt;= 20.0 cm / &lt;= 18.0 cm` deadband hysteresis + 5-sample median filter to prevent NFT pump short-cycling, install `1 kOhm / 2 kOhm` ECHO divider (`3.33 V`) or waterproof `JSN-SR04T`, require bearer/HMAC API token + TLS on `post_data.php`, and migrate `login.php` to `password_hash()`.</p>
+          <p>Add <code class="ic">&gt;= 20.0 cm / &lt;= 18.0 cm</code> deadband hysteresis + 5-sample median filter to prevent NFT pump short-cycling, install <code class="ic">1 kOhm / 2 kOhm</code> ECHO divider (<code class="ic">3.33 V</code>) or waterproof <code class="ic">JSN-SR04T</code>, require bearer/HMAC API token + TLS on <code class="ic">post_data.php</code>, and migrate <code class="ic">login.php</code> to <code class="ic">password_hash()</code>.</p>
         </div>
       </div>
     </div>
@@ -581,9 +739,9 @@
           
           <tr>
             <td><strong>HC-SR04 Reservoir Low-Water Interlock</strong></td>
-            <td>Single-point Rev A cutoff at `20.0 cm`</td>
-            <td class="mono"><strong>`&lt; 20.0 cm` `&#39;CUKUP&#39;` / `&gt;= 20.0 cm` `&#39;KURANG&#39;` (`led1`/`led2`)</strong></td>
-            <td>Hardware Bench + `post_data.php` Inspection</td>
+            <td>Single-point Rev A cutoff at <code class="ic">20.0 cm</code></td>
+            <td class="mono"><strong><code class="ic">&lt; 20.0 cm</code> <code class="ic">&#39;CUKUP&#39;</code> (normal) / <code class="ic">&gt;= 20.0 cm</code> <code class="ic">&#39;KURANG&#39;</code> (low) (<code class="ic">led1</code>/<code class="ic">led2</code>)</strong></td>
+            <td>Hardware Bench + <code class="ic">post_data.php</code> Inspection</td>
             <td><span class="evidence-tier-badge tier-bench mono" data-badge-code="BENCH">BENCH</span></td>
           </tr>
           
@@ -595,8 +753,8 @@
           <tr>
             <td><strong>PHP/MySQLi AppSec &amp; Schema Hygiene</strong></td>
             <td>Zero raw SQL concat + strict float filter</td>
-            <td class="mono"><strong>`php -l` pass + `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` (`docs/schema.sql`)</strong></td>
-            <td>GitHub Actions (`Hydroponic PHP Security CI`)</td>
+            <td class="mono"><strong><code class="ic">php -l</code> pass + <code class="ic">FILTER_VALIDATE_FLOAT</code> + <code class="ic">mysqli_prepare</code> (<code class="ic">docs/schema.sql</code>)</strong></td>
+            <td>GitHub Actions (<code class="ic">Hydroponic PHP Security CI</code>)</td>
             <td><span class="evidence-tier-badge tier-ci mono" data-badge-code="CI-TEST">CI-TEST</span></td>
           </tr>
           
@@ -606,9 +764,9 @@
           
           
           <tr>
-            <td><strong>ESP32 Firmware Compile &amp; Rev B `3.33 V` Math</strong></td>
+            <td><strong>ESP32 Firmware Compile &amp; Rev B <code class="ic">3.33 V</code> Math</strong></td>
             <td>Zero compile errors + safe ECHO clamp</td>
-            <td class="mono"><strong>`arduino-cli` ESP32 pass; `1 kOhm / 2 kOhm` (`3.33 V`) verified</strong></td>
+            <td class="mono"><strong><code class="ic">arduino-cli</code> ESP32 pass; <code class="ic">1 kOhm / 2 kOhm</code> (<code class="ic">3.33 V</code>) verified</strong></td>
             <td>GitHub Actions CI + Rev B Pinout Audit</td>
             <td><span class="evidence-tier-badge tier-ci mono" data-badge-code="CI-TEST">CI-TEST</span></td>
           </tr>
@@ -621,7 +779,7 @@
           <tr>
             <td><strong>Live Hardware End-to-End Evidence</strong></td>
             <td>Working ESP32 -&gt; PHP/MySQL Dashboard Demo</td>
-            <td class="mono"><strong>2 live YouTube hardware demo videos (linked in Section 2)</strong></td>
+            <td class="mono"><strong>2 live YouTube hardware demo videos (linked in Evidence Trail above)</strong></td>
             <td>Recorded Hardware Bench Demonstrations</td>
             <td><span class="evidence-tier-badge tier-bench mono" data-badge-code="BENCH">BENCH</span></td>
           </tr>
@@ -634,7 +792,7 @@
           <tr>
             <td><strong>24 h Evaporation &amp; Acoustic Thermal Drift</strong></td>
             <td>Quantify DHT22 speed-of-sound error &amp; margin</td>
-            <td class="mono"><strong>Trigger `&gt;= 20.0 cm`; `0.475 cm` max thermal drift (Sim)</strong></td>
+            <td class="mono"><strong>Trigger <code class="ic">&gt;= 20.0 cm</code>; <code class="ic">0.475 cm</code> max thermal drift (Sim)</strong></td>
             <td>Lab 08 SciPy Simulation (seed=42)</td>
             <td><span class="evidence-tier-badge tier-sim mono" data-badge-code="SIMULATION">SIMULATION</span></td>
           </tr>
@@ -649,31 +807,39 @@
     <h2 data-i18n="proj.sec_code_h2">5. Core Engineering Equation &amp; Repository Code Excerpt</h2>
     <div class="equation-bar">
       <span class="item-kicker" data-i18n="proj.eq_kicker">CORE ENGINEERING RELATIONSHIP</span>
-      <code class="equation-code">Distance_cm = (t_echo_us * 0.034) / 2 | Rev A: &gt;= 20.0 cm (&#39;KURANG&#39;) | Rev B: Hysteresis &gt;= 20.0 / &lt;= 18.0 cm &amp; V_echo = 5.0 * (2/3) = 3.33 V</code>
+      <code class="equation-code">Distance_cm = (t_echo_us * 0.034) / 2 | Rev A: &gt;= 20.0 cm (&#39;KURANG&#39; / low) | Rev B: Hysteresis &gt;= 20.0 / &lt;= 18.0 cm &amp; V_echo = 5.0 * (2/3) = 3.33 V</code>
     </div>
 
     <div class="code-panel">
       <div class="code-panel-head">
-        <span>PHP 8 (Verbatim As-Built post_data.php · Rev B Adds HMAC Token &amp; Hysteresis)</span>
+        <span>PHP 8 (Verbatim Excerpt · post_data.php · Rev B Adds HMAC Token &amp; Hysteresis)</span>
         <div class="code-panel-actions">
+          
           <span data-i18n="proj.code_badge">Verified excerpt from repository</span>
+          
           <button type="button" class="hdr-btn code-copy-btn" data-copy-code-target="case-code-block" data-i18n="proj.copy_code">Copy Code</button>
           <span class="sr-only" id="case-code-copy-status" role="status" aria-live="polite"></span>
         </div>
       </div>
-      <pre class="code-pre"><code id="case-code-block"><span class="tok-cmt">// As-Built Rev A (post_data.php): FILTER_VALIDATE_FLOAT + parameterized mysqli_prepare (docs/schema.sql)</span>
-$temperature = filter_input(INPUT_POST, 'temperature', FILTER_VALIDATE_FLOAT);
-$humidity    = filter_input(INPUT_POST, 'humidity', FILTER_VALIDATE_FLOAT);
-$distance    = filter_input(INPUT_POST, 'distance', FILTER_VALIDATE_FLOAT);
-<span class="tok-kw">if</span> ($temperature === <span class="tok-kw">false</span> || $humidity === <span class="tok-kw">false</span> || $distance === <span class="tok-kw">false</span>) { http_response_code(<span class="tok-num">400</span>); exit; }
+      <pre class="code-pre"><code id="case-code-block">$temperature = filter_input(INPUT_POST, 'temperature', FILTER_VALIDATE_FLOAT);
+$humidity = filter_input(INPUT_POST, 'humidity', FILTER_VALIDATE_FLOAT);
+$distance = filter_input(INPUT_POST, 'distance', FILTER_VALIDATE_FLOAT);
+
+<span class="tok-kw">if</span> ($temperature === <span class="tok-kw">false</span> || $humidity === <span class="tok-kw">false</span> || $distance === <span class="tok-kw">false</span> || $temperature === null || $humidity === null || $distance === null) {
+    http_response_code(<span class="tok-num">422</span>);
+    $conn-&gt;close();
+    die("Invalid sensor payload.");
+}
+
+<span class="tok-cmt">// Low-water reservoir threshold: ultrasonic distance &gt;= 20 cm marks tank low</span>
 $led1_status = ($distance &lt; <span class="tok-num">20.0</span>) ? <span class="tok-num">1</span> : <span class="tok-num">0</span>;
-$led2_status = ($distance &gt;= <span class="tok-num">20.0</span>) ? <span class="tok-num">1</span> : <span class="tok-num">0</span>; <span class="tok-cmt">// Rev B: deadband &gt;= 20.0 / &lt;= 18.0 cm + API token</span>
-$status_air  = ($distance &lt; <span class="tok-num">20.0</span>) ? 'CUKUP' : 'KURANG';
+$led2_status = ($distance &gt;= <span class="tok-num">20.0</span>) ? <span class="tok-num">1</span> : <span class="tok-num">0</span>;
+$status_air = ($distance &lt; <span class="tok-num">20.0</span>) ? 'CUKUP' : 'KURANG';
+
 $stmt = $conn-&gt;prepare(
-    'INSERT INTO data (temperature, humidity, distance, led1_status, led2_status, status_air) VALUES (?, ?, ?, ?, ?, ?)'
+    "INSERT INTO data (temperature, humidity, distance, led1_status, led2_status, status_air) VALUES (?, ?, ?, ?, ?, ?)"
 );
-$stmt-&gt;bind_param('dddiis', $temperature, $humidity, $distance, $led1_status, $led2_status, $status_air);
-$stmt-&gt;execute();</code></pre>
+$stmt-&gt;bind_param("dddiis", $temperature, $humidity, $distance, $led1_status, $led2_status, $status_air);</code></pre>
     </div>
   </section>
 
@@ -682,23 +848,23 @@ $stmt-&gt;execute();</code></pre>
     <h2 data-i18n="proj.sec_lessons_h2">6. Technical Lessons, Risk Mitigation &amp; Verified Outcomes</h2>
     <div class="adr-card-editorial adr-card-lesson" style="margin-bottom:14px;">
       <span class="item-kicker case-lesson-kicker" data-i18n="proj.broke_kicker">ENGINEERING LESSONS · WHAT BROKE &amp; FIX</span>
-      <p>Auditing `post_data.php` and bench telemetry behavior exposed two distinct reliability gaps: (1) a single-point `&gt;= 20.0 cm` comparator without deadband or median filtering can chatter if surface ripples hover right on `20.0 cm`, and (2) while `post_data.php` prevents SQL injection via `FILTER_VALIDATE_FLOAT` + `mysqli_prepare` and `view_data.php` requires login sessions, as-built `post_data.php` lacked an API bearer/HMAC token and HC-SR04 `ECHO` lacked a `1 kOhm / 2 kOhm` divider. All four items are now cleanly partitioned between As-Built (Rev A) and Hardened (Rev B).</p>
+      <p>Auditing <code class="ic">post_data.php</code> and bench telemetry behavior exposed two distinct reliability gaps: (1) a single-point <code class="ic">&gt;= 20.0 cm</code> comparator without deadband or median filtering can chatter if surface ripples hover right on <code class="ic">20.0 cm</code>, and (2) while <code class="ic">post_data.php</code> prevents SQL injection via <code class="ic">FILTER_VALIDATE_FLOAT</code> + <code class="ic">mysqli_prepare</code> and <code class="ic">view_data.php</code> requires login sessions, as-built <code class="ic">post_data.php</code> lacked an API bearer/HMAC token and HC-SR04 <code class="ic">ECHO</code> lacked a <code class="ic">1 kOhm / 2 kOhm</code> divider. All four items are now cleanly partitioned between As-Built (Rev A) and Hardened (Rev B).</p>
     </div>
     <ol class="case-outcomes-grid">
       
       <li class="case-outcome-card">
         <span class="case-outcome-badge mono">01</span>
-        <p>Delivered an ESP32 + DHT22 + HC-SR04 hydroponic telemetry node (`&gt;= 20.0 cm` `&#39;KURANG&#39;` alert) backed by 2 recorded YouTube hardware demo videos.</p>
+        <p>Delivered an ESP32 + DHT22 + HC-SR04 hydroponic telemetry node (<code class="ic">&gt;= 20.0 cm</code> <code class="ic">&#39;KURANG&#39;</code> alert) backed by 2 recorded YouTube hardware demo videos.</p>
       </li>
       
       <li class="case-outcome-card">
         <span class="case-outcome-badge mono">02</span>
-        <p>Secured the LAMP ingestion layer (`post_data.php`, `docs/schema.sql`) with `FILTER_VALIDATE_FLOAT` and parameterized `mysqli_prepare` plus session-authenticated `view_data.php`, passing automated PHP/firmware CI.</p>
+        <p>Secured the LAMP ingestion layer (<code class="ic">post_data.php</code>, <code class="ic">docs/schema.sql</code>) with <code class="ic">FILTER_VALIDATE_FLOAT</code> and parameterized <code class="ic">mysqli_prepare</code> plus session-authenticated <code class="ic">view_data.php</code>, passing automated PHP/firmware CI.</p>
       </li>
       
       <li class="case-outcome-card">
         <span class="case-outcome-badge mono">03</span>
-        <p>Documented Rev B engineering upgrades: `&gt;= 20.0 / &lt;= 18.0 cm` deadband hysteresis (over PID), 5-sample median filtering, `1 kOhm / 2 kOhm` ECHO divider (`3.33 V`), bearer/HMAC ingest tokens, and `password_hash()`.</p>
+        <p>Documented Rev B engineering upgrades: <code class="ic">&gt;= 20.0 / &lt;= 18.0 cm</code> deadband hysteresis (over PID), 5-sample median filtering, <code class="ic">1 kOhm / 2 kOhm</code> ECHO divider (<code class="ic">3.33 V</code>), bearer/HMAC ingest tokens, and <code class="ic">password_hash()</code>.</p>
       </li>
       
     </ol>
@@ -753,9 +919,9 @@ $stmt-&gt;execute();</code></pre>
         <div class="footer-col">
           <p class="footer-col-title" data-i18n="footer.col_profiles">Profiles &amp; Dossier</p>
           <ul class="footer-col-list">
-            <li><a class="footer-social-link" href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-github"/></svg><span>GitHub</span></a></li>
-            <li><a class="footer-social-link" href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-gitlab"/></svg><span>GitLab</span></a></li>
-            <li><a class="footer-social-link" href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-linkedin"/></svg><span>LinkedIn</span></a></li>
+            <li><a class="footer-social-link" href="https://github.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-github"></use></svg><span>GitHub</span></a></li>
+            <li><a class="footer-social-link" href="https://gitlab.com/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-gitlab"></use></svg><span>GitLab</span></a></li>
+            <li><a class="footer-social-link" href="https://www.linkedin.com/in/oktafianbp" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" aria-hidden="true"><use href="#ico-linkedin"></use></svg><span>LinkedIn</span></a></li>
           </ul>
         </div>
       </div>
@@ -768,23 +934,23 @@ $stmt-&gt;execute();</code></pre>
 
   <nav class="mobile-bottom-dock" aria-label="Quick mobile navigation">
     <a class="dock-item" href="../../index.html#role-matcher">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>
+      <svg viewbox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"></path></svg>
       <span data-i18n="dock.summary">Summary</span>
     </a>
     <a class="dock-item" href="../../index.html#work">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><rect x="3" y="4" width="8" height="7"/><rect x="13" y="4" width="8" height="11"/><rect x="3" y="13" width="8" height="7"/><rect x="13" y="17" width="8" height="3"/></svg>
+      <svg viewbox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><rect x="3" y="4" width="8" height="7"></rect><rect x="13" y="4" width="8" height="11"></rect><rect x="3" y="13" width="8" height="7"></rect><rect x="13" y="17" width="8" height="3"></rect></svg>
       <span>Work</span>
     </a>
     <a class="dock-item" href="../../labs/">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"/></svg>
+      <svg viewbox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6A2 2 0 0 0 19 18l-5-9V3"></path></svg>
       <span>Labs 9</span>
     </a>
     <a class="dock-item" href="../../index.html#dossier">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h4"/></svg>
+      <svg viewbox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M6 3h9l4 4v14H6z"></path><path d="M15 3v4h4M9 12h6M9 16h4"></path></svg>
       <span>CV PDF</span>
     </a>
     <button type="button" class="dock-item dock-item-cta" data-open-contact="hybrid" aria-haspopup="dialog" aria-controls="contact-dialog">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>
+      <svg viewbox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><rect x="3" y="5" width="18" height="14"></rect><path d="M3 7l9 6 9-6"></path></svg>
       <span>Hire</span>
     </button>
   </nav>
@@ -818,16 +984,12 @@ $stmt-&gt;execute();</code></pre>
       <button type="button" class="hdr-btn" id="contact-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div class="modal-scroll-body">
-      <p class="item-org" data-i18n="contact.sub">Zero-friction outreach keeping a permanent copy in your Sent folder. Choose a role track to prefill Gmail, LinkedIn InMail, a calendar invite (.ics), and the matching 2-page ATS PDF.</p>
+      <p class="item-org" data-i18n="contact.sub">Single-path outreach keeping a permanent copy in your Sent folder. Prefills Gmail, LinkedIn InMail, a calendar invite (.ics), and the unified 2-page Master ATS CV.</p>
       <div class="contact-form-grid">
         <div class="contact-field">
-          <label for="contact-track">Target Role Track</label>
-          <select id="contact-track">
-            <option value="hybrid">Electrical, Automation &amp; Industrial Software (OT-IT)</option>
-            <option value="power">Power Distribution, Protection &amp; PLC/SCADA Focus</option>
-            <option value="systems">IIoT, Embedded Firmware &amp; Enterprise Software Focus</option>
-            <option value="risk">Advisory: Technology Risk, OT Governance &amp; Audit</option>
-          </select>
+          <span class="meta-label">Unified Engineering Profile</span>
+          <div class="contact-unified-pill mono">Electrical, Automation &amp; Industrial Software (OT-IT) · 1 Master CV</div>
+          <input id="contact-track" type="hidden" value="hybrid">
         </div>
         <div class="contact-field">
           <label for="contact-company">Company / Organization (optional)</label>
@@ -919,7 +1081,7 @@ $stmt-&gt;execute();</code></pre>
           <a class="btn btn-outline btn-sm" href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer" data-i18n="verify.r1_cta">Verify DOI -&gt;</a>
         </div>
         <div class="verify-row">
-          <div><strong data-i18n="verify.r2_t">02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span data-i18n="verify.r2_d">Solar 4G LTE paddy telemetry (93.34% FC-28 moisture accuracy, n=50, Table 5.1; 12 V 7 Ah SLA + PWM SCC + XL4015) · Handle: 123456789/58423</span></div>
+          <div><strong data-i18n="verify.r2_t">02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span data-i18n="verify.r2_d">Solar 4G LTE paddy telemetry (93.34% FC-28 moisture accuracy, n = 50, Table 5.1; 12 V 7 Ah SLA + PWM SCC + XL4015) · Handle: 123456789/58423</span></div>
           <a class="btn btn-outline btn-sm" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer" data-i18n="verify.r2_cta">Verify DSpace -&gt;</a>
         </div>
         <div class="verify-row">
@@ -931,7 +1093,7 @@ $stmt-&gt;execute();</code></pre>
           <a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/1CcKF1Rx9FG0MWGyoltRwYh8qVrMhT_oG/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="verify.r4_cta">Verify Cert -&gt;</a>
         </div>
         <div class="verify-row">
-          <div><strong data-i18n="verify.r5_t">05 · PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span data-i18n="verify.r5_d">PLN 20 kV PDKB Window A (-53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3) + INKA 15 kW Motor SCADA &amp; 394-test Cost Platform</span></div>
+          <div><strong data-i18n="verify.r5_t">05 · PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span data-i18n="verify.r5_d">PLN UP3 Surakarta 20 kV PDKB Window A (-53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 with ULTG/UP3/vendor) + INKA 15 kW SCADA (individual build, 7.0 s bench debounce) &amp; 394-test team Cost Platform</span></div>
           <a class="btn btn-outline btn-sm" href="../../projects/motor-scada/" data-i18n="verify.r5_cta">Case Studies -&gt;</a>
         </div>
       </div>
@@ -991,8 +1153,8 @@ $stmt-&gt;execute();</code></pre>
       </div>
       <div id="scorecard-list" class="scorecard-list">
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="deg" value="B.Eng. Electrical Engineering (IABEE Washington Accord, GPA 3.20/4.00)"><span><strong data-i18n="sc.deg_t">B.Eng. Electrical Engineering (IABEE):</strong> <span data-i18n="sc.deg_d">BAN-PT Unggul &amp; IABEE Washington Accord, GPA 3.20/4.00 (<a href="../../index.html#about">Academic Record</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="power" value="20 kV Power Distribution &amp; PDKB Field Safety (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents)"><span><strong data-i18n="sc.power_t">20 kV Power &amp; Distribution Reliability:</strong> <span data-i18n="sc.power_d">Utility distribution placement, Window A -53.4% SAIDI &amp; -68.4% SAIFI, 0 HSE/K3 incidents (<a href="../../projects/pln-20kv-pdkb/">20 kV Study</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="plc" value="PLC / SCADA &amp; 15 kW Motor Protection (IEC 60947 AC-3, Siemens S7-1200, Modbus RS-485)"><span><strong data-i18n="sc.plc_t">PLC / SCADA &amp; Motor Protection:</strong> <span data-i18n="sc.plc_d">15 kW 300/5 A CT + Dual-Core FreeRTOS (10 ms Core 0 HMI / 500 ms Core 1) + Siemens S7-1200 (<a href="../../projects/motor-scada/">Motor SCADA</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="power" value="20 kV Power Distribution &amp; PDKB Field Safety (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 with ULTG/UP3/vendor)"><span><strong data-i18n="sc.power_t">20 kV Power &amp; Distribution Reliability:</strong> <span data-i18n="sc.power_d">PT PLN UP3 Surakarta Window A (-53.4% SAIDI, -68.4% SAIFI) + 0 HSE/K3 standby with ULTG/UP3/vendor (<a href="../../projects/pln-20kv-pdkb/">20 kV Study</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="plc" value="PLC / SCADA &amp; 15 kW Motor Protection (Individual build, 7.0 s bench debounce, Siemens S7-1200, Modbus RS-485)"><span><strong data-i18n="sc.plc_t">PLC / SCADA &amp; Motor Protection:</strong> <span data-i18n="sc.plc_d">15 kW individual build (300/5 A CT, 7.0 s bench debounce, Core 1 500 ms / Core 0 10 ms) + Siemens S7-1200 (<a href="../../projects/motor-scada/">Motor SCADA</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="systems" data-key="sw" value="Embedded IIoT &amp; Audited Enterprise Software (Laravel 11 / PHP 8.3, 394 tests, tamper-evident audit)"><span><strong data-i18n="sc.sw_t">Embedded IIoT &amp; Tested Fullstack:</strong> <span data-i18n="sc.sw_d">394 automated tests, RBAC separation, cryptographic audit logs, 0 CVEs (<a href="../../projects/enterprise-cost-governance/">Cost Governance</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="toefl" value="English Proficiency TOEFL ITP >= 550 (Verified Score 590 Silver, Listening 63/68 C1)"><span><strong data-i18n="sc.toefl_t">English Proficiency (TOEFL &gt;= 550):</strong> <span data-i18n="sc.toefl_d">ETS TOEFL ITP 590 Silver, Listening 63/68 C1 (<a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">TOEFL PDF</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="reloc" value="Immediate Start, Shift Work &amp; Relocation Ready (Indonesia / Global)"><span><strong data-i18n="sc.reloc_t">Immediate Start, Shift &amp; Relocation:</strong> <span data-i18n="sc.reloc_d">Available immediately for site shift work, nationwide Indonesia, or global relocation (<a href="../../index.html#dossier">Contact</a>)</span></span></label>
@@ -1014,21 +1176,21 @@ $stmt-&gt;execute();</code></pre>
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../../scripts/main.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v9_kinetic.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v11_flagship.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v12_copilot.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v13_os.js?v=21.3.1" defer></script>
+  <script src="../../scripts/main.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v9_kinetic.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v11_flagship.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v12_copilot.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v13_os.js?v=21.4.0" defer></script>
   
-  <script src="../../scripts/v14_3d_studio.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v15_webgl_core.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v15_scenes.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v17_three_pbr_core.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v16_3d_experience.js?v=21.3.1" defer></script>
+  <script src="../../scripts/v14_3d_studio.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v15_webgl_core.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v15_scenes.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v17_three_pbr_core.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v16_3d_experience.js?v=21.4.0" defer></script>
   
   
 <script src="../../scripts/vendor/panzoom.min.js" integrity="sha384-p/V9q47QHNmBI0EG7lJPLVHC5WN1mgpLtNpFykf0IX8iJ4xDCYPWEXcigFOvYW52" defer></script>
-<script src="../../scripts/simulators.js?v=21.3.1" defer></script>
+<script src="../../scripts/simulators.js?v=21.4.0" defer></script>
 
   
 </body>

@@ -1,5 +1,5 @@
 /* Service worker: network-first HTML/CSS/JS with MIME validation and lean core-shell precache. */
-const CACHE_NAME = "obp-workspace-v21-3-1";
+const CACHE_NAME = "obp-workspace-v21-4-0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,10 +7,10 @@ const CORE_ASSETS = [
   "./id/index.html",
   "./manifest.webmanifest",
   "./resume.json",
-  "./styles/core.min.css?v=21.3.1",
-  "./styles/deferred.min.css?v=21.3.1",
-  "./scripts/theme-boot.js?v=21.3.1",
-  "./scripts/main.js?v=21.3.1",
+  "./styles/core.min.css?v=21.4.0",
+  "./styles/deferred.min.css?v=21.4.0",
+  "./scripts/theme-boot.js?v=21.4.0",
+  "./scripts/main.js?v=21.4.0",
   "./data/i18n_id.json",
   "./data/i18n_phrases_id.json",
   "./data/repos_snapshot.json"

@@ -34,10 +34,10 @@
       "name": "PT Industri Kereta Api (Persero)",
       "position": "Engineering Intern",
       "startDate": "2026-08",
-      "summary": "Wired and bench-tested a 15 kW 3-phase motor protection and Dual-Core ESP32 Web SCADA panel and co-architected a multi-division manufacturing cost-governance web platform.",
+      "summary": "Individually engineered and bench-tested a 15 kW 3-phase motor protection and Dual-Core ESP32 Web SCADA panel, and collaborated with the team on a multi-division Laravel 11 / PHP 8.3 manufacturing cost-governance platform.",
       "highlights": [
-        "15 kW 380 VAC motor protection controller: Schneider PM2230 RS-485 (500 ms Core 1 polling, 9600 8N1 default + auto-probe 8E1), 300/5 A CT, PT100, 10 ms Core 0 Web HMI, custom 7.0 s debounce, NVS latch.",
-        "Multi-division Laravel 11 / PHP 8.3 manufacturing cost platform: 394 automated tests (> 6,255 assertions, 100% pass), 85% HTTP 304 ETag payload cut, SoD RBAC, and SHA-256 audit chains."
+        "15 kW 380 VAC motor protection controller: Schneider PM2230 RS-485 (500 ms Core 1 polling, 9,600 bps 8N1 runtime default + manual Serial SCAN probe), 300/5 A CT, PT100, 10 ms Core 0 Web HMI, bench-verified 7.0 s debounce, and NVS power-cycle latch.",
+        "Multi-division Laravel 11 / PHP 8.3 manufacturing cost platform (team build): 394 automated tests (> 6,255 assertions, 100% pass), 85% HTTP 304 ETag payload cut, SoD RBAC, and SHA-256 audit chains."
       ]
     },
     {
@@ -45,10 +45,10 @@
       "position": "Electrical Distribution Engineer Intern",
       "startDate": "2024-10",
       "endDate": "2024-11",
-      "summary": "Assisted live 20 kV medium-voltage utility switchgear inspections and conducted an IEEE 1366 PDKB live-line reliability study using uniform Window A (Jan + Mar-Jun).",
+      "summary": "Assisted live 20 kV medium-voltage utility switchgear inspections alongside ULTG, UP3, and vendor teams during PEPARNAS XVII standby, and individually built Python IEEE 1366 & pandapower PDKB reliability scripts under uniform Window A (Jan + Mar-Jun).",
       "highlights": [
         "Window A (5 complete months: Jan + Mar-Jun) aggregate SAIDI decreased 53.4% and SAIFI decreased 68.4% (excluding February where no-PDKB SAIDI baseline is absent).",
-        "Zero HSE/K3 safety incidents and zero outages during PEPARNAS XVII national standby."
+        "Zero HSE/K3 safety incidents and zero outages during PEPARNAS XVII national standby alongside ULTG, UP3, and vendor teams."
       ]
     }
   ],
@@ -191,7 +191,7 @@
       "description": "Designed and bench-validated a dual-core ESP32 protection and Web SCADA controller for a 15 kW 3-phase compressor panel (Schneider PM2230 RS-485, 300/5 A CTs, 3-wire PT100 + MAX31865, Fuji SC-N2 40 A AC-3, LCD 16x2 I2C, 5 V Active Buzzer, and Green NO / Red NC 220 V pilot lamps). Deterministic 500 ms Modbus polling, custom 7.0 s continuous fault debounce, and NVS fault latching run on Core 1 while Core 0 serves a 10 ms Web HMI through 5 kV EL817 opto-isolation.",
       "highlights": [
         "10 ms HMI / 500 ms OT",
-        "7.0 s Custom Debounce (Sim)",
+        "7.0 s Debounce (Bench)",
         "300/5 A CT + NVS Latch"
       ],
       "keywords": [
@@ -204,11 +204,11 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present"
+      "entity": "PT Industri Kereta Api (Persero) · Engineering Intern (Individual Build) · Aug 2026 - Present"
     },
     {
       "name": "20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "description": "Supported HSE/K3-supervised live 20 kV switchgear standby (PMT, LBS, Air-Break DS, hot-stick live-line bypass, and protection relays) during PEPARNAS XVII with zero unplanned outages and zero HSE/K3 incidents. Evaluated 2024 regional PDKB live-line reliability data using one standardized Window A (Jan + Mar-Jun, 5 complete baseline months), showing -53.45% (rounded -53.4%) aggregate SAIDI and -68.39% (rounded -68.4%) aggregate SAIFI reductions.",
+      "description": "Supported HSE/K3-governed 20 kV switchgear standby alongside ULTG, UP3, and vendor teams during PEPARNAS XVII (zero unplanned outages, zero HSE/K3 incidents), and individually built Python IEEE 1366 and pandapower scripts auditing 2024 PDKB reliability under Window A (Jan + Mar-Jun): -53.4% aggregate SAIDI and -68.4% aggregate SAIFI.",
       "highlights": [
         "-53.4% SAIDI (Window A)",
         "-68.4% SAIFI (Window A)",
@@ -224,11 +224,11 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024"
+      "entity": "PT PLN UP3 Surakarta · Engineering Internship (Kerja Praktik) · Oct - Nov 2024"
     },
     {
       "name": "Community-Service Solar LED Lighting Study (RTH Cingkrang)",
-      "description": "Co-authored a community-service study on six solar-powered LED lighting points at RTH Cingkrang, Gunung Kidul. Over about one week of testing, the lamps ran roughly 11 to 12 hours per night, and less on overcast days (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).",
+      "description": "Led five Electrical Engineering peers in proposing, designing, installing, and testing six standalone solar-powered LED lighting points at Community Park (RTH Cingkrang), Gunung Kidul (coordinating poles and foundations with Civil & Architecture KKN peers; ~11 to 12 h/night over ~1 week). Published as co-author in JUPAMU Vol. 1 No. 3 (first author Hasbi Nur Prasetyo Wisudawan, DOI 10.66031/jupamu.v1i3.297).",
       "highlights": [
         "6 Solar LED Points",
         "11 to 12 h/night (~1 Week)",
@@ -244,7 +244,7 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "KKN UII Angkatan 70 (Co-Author, Community-Service Team) · Gunung Kidul · Jan - Feb 2025"
+      "entity": "KKN UII Angkatan 70 · Field Technical Team Leader (5 EE Peers) & JUPAMU Co-Author · Jan - Feb 2025"
     },
     {
       "name": "Enterprise Cost Governance & Pricing Automation Platform",
@@ -264,7 +264,7 @@
       "roles": [
         "Author / Engineer"
       ],
-      "entity": "PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present"
+      "entity": "PT Industri Kereta Api (Persero) · Engineering Intern (Team Build) · Aug 2026 - Present"
     },
     {
       "name": "Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite",
@@ -368,11 +368,11 @@
     }
   ],
   "meta": {
-    "version": "21.3.1",
+    "version": "21.4.0",
     "track": "systems",
     "cvPolicy": "Consolidated Master CV Utama Utuh (EN & ID) + 8-Page Technical Monograph",
     "lastModified": "2026-12-23T00:00:00Z",
-    "manifestDigest": "3b8435dbc5fb",
+    "manifestDigest": "28e26fd905a7",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "engineeringApps": 5,

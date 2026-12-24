@@ -6,38 +6,92 @@
   width: 100%;
   border-radius: 8px;
   overflow: hidden;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .hero-3d-wrap {
   background: #0B0F14;
-  border: 1px solid #24303D;
+  border-color: #24303D;
 }
 
 .hero-3d-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
   padding: 6px 8px;
-  background: #0E151D;
-  border-bottom: 1px solid #24303D;
+  background: var(--bg-surface-alt);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .hero-3d-toolbar {
+  background: #11161C;
+  border-bottom-color: #24303D;
 }
 
 .hero-3d-secondary-group {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+}
+
+.hero-3d-toolbar .webgl-ctrl-btn {
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.hero-3d-toolbar .webgl-ctrl-btn:hover,
+.hero-3d-toolbar .webgl-ctrl-btn:focus-visible {
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald-dark);
+}
+
+[data-theme="dark"] .hero-3d-toolbar .webgl-ctrl-btn {
+  background: #1C232B;
+  color: #F3F5F7;
+  border-color: #3B4958;
+}
+
+[data-theme="dark"] .hero-3d-toolbar .webgl-ctrl-btn:hover,
+[data-theme="dark"] .hero-3d-toolbar .webgl-ctrl-btn:focus-visible {
+  border-color: #5EEAD4;
+  color: #6EE7B7;
 }
 
 .hero-3d-toolbar .webgl-ctrl-btn.is-primary-3d {
   background: #0B5D4E;
-  border-color: #34D399;
+  border-color: #08473B;
   color: #FFFFFF;
   font-weight: 700;
 }
 
 .hero-3d-toolbar .webgl-ctrl-btn.is-primary-3d:hover {
-  background: #064E3B;
-  border-color: #5EEAD4;
+  background: #08473B;
+  border-color: #34D399;
+  color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+  .hero-3d-toolbar .webgl-ctrl-btn {
+    min-height: 44px;
+    padding: 8px 11px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-3d-toolbar,
+  .hero-3d-secondary-group {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 }
 
 .hero-3d-stage {

@@ -31,21 +31,21 @@
   <meta name="twitter:description" content="Field sizing tradeoffs from the PT INKA (Persero) 15 kW induction motor protection bench: comparing as-built prototype constants (25.64 A / 29.49 A) against realistic IE3 nameplate sizing (29.14 A / 16.30 kW), 300/5 A CT accuracy boundaries, and custom 7.0 s DOL debounce.">
   <meta name="twitter:image" content="https://oktafianbp.github.io/assets/og-card.png">
 
-  <script src="../../scripts/theme-boot.js?v=21.3.1"></script>
-  <link rel="stylesheet" href="../../styles/core.min.css?v=21.3.1">
+  <script src="../../scripts/theme-boot.js?v=21.4.0"></script>
+  <link rel="stylesheet" href="../../styles/core.min.css?v=21.4.0">
   
-  <link rel="stylesheet" href="../../styles/deferred.min.css?v=21.3.1">
+  <link rel="stylesheet" href="../../styles/deferred.min.css?v=21.4.0">
   
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/plus-jakarta-sans-var.woff2" crossorigin>
   
   
   
-  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1" media="print" data-defer-css>
+  <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.4.0" media="print" data-defer-css>
   
   <noscript>
     
     
-    <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.3.1">
+    <link rel="stylesheet" href="../../styles/v13_apps.css?v=21.4.0">
     
   </noscript>
   
@@ -85,7 +85,7 @@
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="../../index.html#industrial-os-apps" class="nav-link" data-i18n="nav.apps">Apps</a>
-        <a href="../../index.html#role-matcher" class="nav-link" data-i18n="nav.matcher">Role Fit</a>
+        <a href="../../index.html#role-matcher" class="nav-link" data-i18n="nav.matcher">Overview</a>
         <a href="../../index.html#work" class="nav-link" data-i18n="nav.work">Work</a>
         <a href="../../index.html#skills-matrix" class="nav-link" data-i18n="nav.skills">Skills</a>
         <a href="../../labs/" class="nav-link" data-i18n="nav.labs">Labs (9)</a>
@@ -121,7 +121,7 @@
       <a href="../../scada/" class="mobile-nav-link" data-close-drawer>ISA-101 SCADA Control Room (/scada/)</a>
       <a href="../../plc-studio/" class="mobile-nav-link" data-close-drawer>IEC 61131-3 PLC Studio (/plc-studio/)</a>
       <a href="../../twin/" class="mobile-nav-link" data-close-drawer>2.5D Digital Twins (/twin/)</a>
-      <a href="../../index.html#role-matcher" class="mobile-nav-link" data-close-drawer data-i18n="drawer.role_fit">Role Fit &amp; Day-1 Value</a>
+      <a href="../../index.html#role-matcher" class="mobile-nav-link" data-close-drawer data-i18n="drawer.role_fit">Overview &amp; Day-1 Value</a>
       <a href="../../index.html#work" class="mobile-nav-link" data-close-drawer data-i18n="drawer.projects">Verified Engineering Projects (9)</a>
       <a href="../../labs/" class="mobile-nav-link" data-close-drawer>Colab Pro Reports (9 + 2 WASM)</a>
       <a href="../../index.html#dossier" class="mobile-nav-link mobile-nav-cta" data-close-drawer>Master CV (EN/ID PDF)</a>
@@ -285,16 +285,12 @@
       <button type="button" class="hdr-btn" id="contact-close" data-i18n="ask.close">Close (Esc)</button>
     </div>
     <div class="modal-scroll-body">
-      <p class="item-org" data-i18n="contact.sub">Zero-friction outreach keeping a permanent copy in your Sent folder. Choose a role track to prefill Gmail, LinkedIn InMail, a calendar invite (.ics), and the matching 2-page ATS PDF.</p>
+      <p class="item-org" data-i18n="contact.sub">Single-path outreach keeping a permanent copy in your Sent folder. Prefills Gmail, LinkedIn InMail, a calendar invite (.ics), and the unified 2-page Master ATS CV.</p>
       <div class="contact-form-grid">
         <div class="contact-field">
-          <label for="contact-track">Target Role Track</label>
-          <select id="contact-track">
-            <option value="hybrid">Electrical, Automation &amp; Industrial Software (OT-IT)</option>
-            <option value="power">Power Distribution, Protection &amp; PLC/SCADA Focus</option>
-            <option value="systems">IIoT, Embedded Firmware &amp; Enterprise Software Focus</option>
-            <option value="risk">Advisory: Technology Risk, OT Governance &amp; Audit</option>
-          </select>
+          <span class="meta-label">Unified Engineering Profile</span>
+          <div class="contact-unified-pill mono">Electrical, Automation &amp; Industrial Software (OT-IT) · 1 Master CV</div>
+          <input id="contact-track" type="hidden" value="hybrid">
         </div>
         <div class="contact-field">
           <label for="contact-company">Company / Organization (optional)</label>
@@ -386,7 +382,7 @@
           <a class="btn btn-outline btn-sm" href="https://doi.org/10.66031/jupamu.v1i3.297" target="_blank" rel="noopener noreferrer" data-i18n="verify.r1_cta">Verify DOI -&gt;</a>
         </div>
         <div class="verify-row">
-          <div><strong data-i18n="verify.r2_t">02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span data-i18n="verify.r2_d">Solar 4G LTE paddy telemetry (93.34% FC-28 moisture accuracy, n=50, Table 5.1; 12 V 7 Ah SLA + PWM SCC + XL4015) · Handle: 123456789/58423</span></div>
+          <div><strong data-i18n="verify.r2_t">02 · Defended B.Eng. Thesis Archive (UII DSpace)</strong><span data-i18n="verify.r2_d">Solar 4G LTE paddy telemetry (93.34% FC-28 moisture accuracy, n = 50, Table 5.1; 12 V 7 Ah SLA + PWM SCC + XL4015) · Handle: 123456789/58423</span></div>
           <a class="btn btn-outline btn-sm" href="https://dspace.uii.ac.id/handle/123456789/58423" target="_blank" rel="noopener noreferrer" data-i18n="verify.r2_cta">Verify DSpace -&gt;</a>
         </div>
         <div class="verify-row">
@@ -398,7 +394,7 @@
           <a class="btn btn-outline btn-sm" href="https://drive.google.com/file/d/1CcKF1Rx9FG0MWGyoltRwYh8qVrMhT_oG/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="verify.r4_cta">Verify Cert -&gt;</a>
         </div>
         <div class="verify-row">
-          <div><strong data-i18n="verify.r5_t">05 · PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span data-i18n="verify.r5_d">PLN 20 kV PDKB Window A (-53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3) + INKA 15 kW Motor SCADA &amp; 394-test Cost Platform</span></div>
+          <div><strong data-i18n="verify.r5_t">05 · PT PLN &amp; PT INKA Industrial Proof Portfolios</strong><span data-i18n="verify.r5_d">PLN UP3 Surakarta 20 kV PDKB Window A (-53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 with ULTG/UP3/vendor) + INKA 15 kW SCADA (individual build, 7.0 s bench debounce) &amp; 394-test team Cost Platform</span></div>
           <a class="btn btn-outline btn-sm" href="../../projects/motor-scada/" data-i18n="verify.r5_cta">Case Studies -&gt;</a>
         </div>
       </div>
@@ -458,8 +454,8 @@
       </div>
       <div id="scorecard-list" class="scorecard-list">
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="deg" value="B.Eng. Electrical Engineering (IABEE Washington Accord, GPA 3.20/4.00)"><span><strong data-i18n="sc.deg_t">B.Eng. Electrical Engineering (IABEE):</strong> <span data-i18n="sc.deg_d">BAN-PT Unggul &amp; IABEE Washington Accord, GPA 3.20/4.00 (<a href="../../index.html#about">Academic Record</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="power" value="20 kV Power Distribution &amp; PDKB Field Safety (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents)"><span><strong data-i18n="sc.power_t">20 kV Power &amp; Distribution Reliability:</strong> <span data-i18n="sc.power_d">Utility distribution placement, Window A -53.4% SAIDI &amp; -68.4% SAIFI, 0 HSE/K3 incidents (<a href="../../projects/pln-20kv-pdkb/">20 kV Study</a>)</span></span></label>
-        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="plc" value="PLC / SCADA &amp; 15 kW Motor Protection (IEC 60947 AC-3, Siemens S7-1200, Modbus RS-485)"><span><strong data-i18n="sc.plc_t">PLC / SCADA &amp; Motor Protection:</strong> <span data-i18n="sc.plc_d">15 kW 300/5 A CT + Dual-Core FreeRTOS (10 ms Core 0 HMI / 500 ms Core 1) + Siemens S7-1200 (<a href="../../projects/motor-scada/">Motor SCADA</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="power" value="20 kV Power Distribution &amp; PDKB Field Safety (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 with ULTG/UP3/vendor)"><span><strong data-i18n="sc.power_t">20 kV Power &amp; Distribution Reliability:</strong> <span data-i18n="sc.power_d">PT PLN UP3 Surakarta Window A (-53.4% SAIDI, -68.4% SAIFI) + 0 HSE/K3 standby with ULTG/UP3/vendor (<a href="../../projects/pln-20kv-pdkb/">20 kV Study</a>)</span></span></label>
+        <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="power" data-key="plc" value="PLC / SCADA &amp; 15 kW Motor Protection (Individual build, 7.0 s bench debounce, Siemens S7-1200, Modbus RS-485)"><span><strong data-i18n="sc.plc_t">PLC / SCADA &amp; Motor Protection:</strong> <span data-i18n="sc.plc_d">15 kW individual build (300/5 A CT, 7.0 s bench debounce, Core 1 500 ms / Core 0 10 ms) + Siemens S7-1200 (<a href="../../projects/motor-scada/">Motor SCADA</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="systems" data-key="sw" value="Embedded IIoT &amp; Audited Enterprise Software (Laravel 11 / PHP 8.3, 394 tests, tamper-evident audit)"><span><strong data-i18n="sc.sw_t">Embedded IIoT &amp; Tested Fullstack:</strong> <span data-i18n="sc.sw_d">394 automated tests, RBAC separation, cryptographic audit logs, 0 CVEs (<a href="../../projects/enterprise-cost-governance/">Cost Governance</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="toefl" value="English Proficiency TOEFL ITP >= 550 (Verified Score 590 Silver, Listening 63/68 C1)"><span><strong data-i18n="sc.toefl_t">English Proficiency (TOEFL &gt;= 550):</strong> <span data-i18n="sc.toefl_d">ETS TOEFL ITP 590 Silver, Listening 63/68 C1 (<a href="../../assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf" target="_blank" rel="noopener noreferrer">TOEFL PDF</a>)</span></span></label>
         <label class="scorecard-item"><input type="checkbox" class="sc-check" data-track="hybrid" data-key="reloc" value="Immediate Start, Shift Work &amp; Relocation Ready (Indonesia / Global)"><span><strong data-i18n="sc.reloc_t">Immediate Start, Shift &amp; Relocation:</strong> <span data-i18n="sc.reloc_d">Available immediately for site shift work, nationwide Indonesia, or global relocation (<a href="../../index.html#dossier">Contact</a>)</span></span></label>
@@ -481,11 +477,11 @@
   <div id="toast-announcer" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="../../scripts/vendor/fuse.basic.min.js" integrity="sha384-jW+hAkzhRRnc5jsAFxsLkIxjcDi21dLsLrfJOwxbINN+4X6AwpIalvHkzDpniL28" defer></script>
-  <script src="../../scripts/main.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v9_kinetic.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v11_flagship.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v12_copilot.js?v=21.3.1" defer></script>
-  <script src="../../scripts/v13_os.js?v=21.3.1" defer></script>
+  <script src="../../scripts/main.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v9_kinetic.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v11_flagship.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v12_copilot.js?v=21.4.0" defer></script>
+  <script src="../../scripts/v13_os.js?v=21.4.0" defer></script>
   
   
   

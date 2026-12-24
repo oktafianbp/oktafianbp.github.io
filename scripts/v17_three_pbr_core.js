@@ -180,7 +180,7 @@
     return threeLoading;
   }
 
-  var PBR_ASSET_VER = "21.3.1";
+  var PBR_ASSET_VER = "21.4.0";
 
   function fetchGlbBuffer(url) {
     var sep = url.indexOf("?") === -1 ? "?" : "&";

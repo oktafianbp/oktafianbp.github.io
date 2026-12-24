@@ -8,8 +8,8 @@
       "status": "Accepted",
       "date": "2026-09-10",
       "context": "Simulated 180 A DOL startup peaks and sporadic Wi-Fi/HTTP client requests share one ESP32 SoC controlling a 15 kW compressor contactor (Fuji SC-N2 40 A AC-3, Ith 60 A) via EL817 5 kV opto-isolation.",
-      "decision": "Pin deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU polling (9,600 bps 8N1 default + auto-probe 8E1), MAX31865 PT100 reads, 7.0 s custom continuous debounce, and NVS fault latching strictly to Core 1, while isolating WebSocket/HTTP HMI telemetry (10 ms Core 0 loop tick) via mutex-guarded buffers.",
-      "alternatives_rejected": "Single-loop Arduino scheduler (vulnerable to 200-800 ms Wi-Fi TCP stalls delaying polling) and 50/5 A CT sizing (high saturation risk at 180 A DOL inrush).",
+      "decision": "Pin deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU polling (9,600 bps 8N1 runtime default + manual Serial SCAN probe), MAX31865 PT100 reads, 7.0 s bench-verified continuous debounce, and NVS fault latching strictly to Core 1, while isolating WebSocket/HTTP HMI telemetry (10 ms Core 0 loop tick) via mutex-guarded buffers.",
+      "alternatives_rejected": "Single-loop Arduino scheduler (vulnerable to blocking Wi-Fi/TCP reconnect stalls delaying protection polling) and 50/5 A CT sizing (high saturation risk at simulated 180 A DOL inrush).",
       "consequences": "Protection scan deterministically meets 500 ms deadline even during concurrent WebSocket refreshes; Fuji SC-N2 provides +37.3% AC-3 margin vs IE3 29.14 A (+56.0% vs 25.64 A as-built). Rev B adds a 5 V to 3.3 V divider on MAX485 RX (GPIO 16) and tunes setpoints for realistic IE3 input power (16.30 kW / 29.14 A)."
     },
     {

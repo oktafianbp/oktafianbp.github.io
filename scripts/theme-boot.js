@@ -45,7 +45,13 @@
     var sp = new URLSearchParams(window.location.search);
     var qLang = sp.get("lang");
     var rawPath = window.location.pathname || "/";
-    var normPath = rawPath.replace(/\/index\.html$/i, "/");
+    var cleanPath = rawPath.replace(/\/{2,}/g, "/");
+    if (window.location.protocol !== "file:" && rawPath !== cleanPath && typeof history !== "undefined" && typeof history.replaceState === "function") {
+      try {
+        history.replaceState(null, "", cleanPath + (window.location.search || "") + (window.location.hash || ""));
+      } catch (_rp) {}
+    }
+    var normPath = cleanPath.replace(/\/index\.html$/i, "/");
     var legacySlugMap = {
       "/projects/pln-20kv-pdkb-solar/": "/projects/pln-20kv-pdkb/",
       "/projects/pln-20kv-pdkb-solar": "/projects/pln-20kv-pdkb/",
@@ -68,7 +74,8 @@
       }
     }
     var hasStaticIdSibling = (normPath === "/" || /^\/(?:projects(?:\/[^\/]+)?\/?|3d-showcase\/?)$/.test(normPath));
-    isId = qLang === "id" || (!qLang && !hasStaticIdSibling && localStorage.getItem("obp-lang") === "id");
+    // Never inject partial Indonesian navbar strings onto static English pages that have a full /id/ counterpart.
+    isId = (!hasStaticIdSibling) && (qLang === "id" || (!qLang && localStorage.getItem("obp-lang") === "id"));
   } catch (_e2) {}
   if (!isId) return;
 
@@ -78,7 +85,7 @@
     "top.proofs": "5 Bukti Terverifikasi",
     "top.scorecard": "Checklist Rekruter",
     "nav.apps": "Aplikasi",
-    "nav.matcher": "Kesesuaian",
+    "nav.matcher": "Ringkasan",
     "nav.work": "Karya",
     "nav.skills": "Keahlian",
     "nav.labs": "Lab (9)",
@@ -93,17 +100,14 @@
     "hero.cta_primary": "Unduh Master CV (PDF)",
     "hero.cta_secondary": "Telusuri 9 Studi Kasus",
     "hero.cta_gmail": "Hubungi / Jadwal",
-    "hero.lens_label": "Lensa Peran:",
-    "hero.mode_hr": "Ringkasan Eksekutif",
-    "hero.mode_full": "Mode Teknis Lengkap",
     "hero.proof_strip": "9 Proyek Terpasang & Bangku Uji · 9 Lab Colab Pro (+2 Python WASM) · 10/10 CI Publik Hijau · 10 Model 3D Blender GLB",
     "hero.plate_kicker": "TAMPILAN SISTEM 3D INTERAKTIF",
     "hero.btn_load_3d": "Muat Visual 3D",
     "hero.btn_scan": "Uji Alur Sinyal",
     "hero.btn_top": "Sudut Atas",
-    "top.engine3d": "Mode 3D: Penuh",
+    "top.engine3d": "3D: Penuh",
     "hero.stage_caption_default": "Aktif: Pratinjau 3D motor 15 kW & bus sinyal OT-IT (as-built 25,64 A, 10 ms Web HMI Core 0 / 500 ms OT Core 1). Klik Muat Visual 3D atau Alur Sistem.",
-    "matcher.kicker": "01 / NILAI HARI-1 KANDIDAT · RENCANA 30-60-90 HARI · PENCOCOK PERAN",
+    "matcher.kicker": "01 / PROFIL NILAI HARI-1 TERPADU · BUKTI LAPANGAN & INDUSTRI",
     "matcher.heading": "Nilai Kerja & Pengalaman Nyata Oktafian Sejak Hari Pertama"
   };
 

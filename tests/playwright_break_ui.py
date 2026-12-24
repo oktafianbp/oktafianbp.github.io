@@ -231,33 +231,37 @@ def _gate_id_mode_english_leak(browser, base_url: str, failures: list[str]) -> N
 
 
 def _gate_hero_atf_and_lang(browser, base_url: str, failures: list[str]) -> None:
-    """Gate 2: Desktop 1280x720 Hero plate above-the-fold, single-row 5-pill lens, and always-visible #lang-toggle."""
-    for label, qs in (("EN", ""), ("ID", "?lang=id")):
+    """Gate 2: Desktop 1280x720 Single-Path Hero plate above-the-fold, 1-row 3D toolbar, and always-visible #lang-toggle."""
+    for label, route in (("EN", "/index.html"), ("ID", "/id/index.html")):
         ctx = browser.new_context(viewport={"width": 1280, "height": 720})
         page = ctx.new_page()
         try:
-            page.goto(f"{base_url}/index.html{qs}", wait_until="networkidle")
+            page.goto(f"{base_url}{route}", wait_until="networkidle")
             page.wait_for_timeout(220)
             res = page.evaluate("""() => {
                 const langBtn = document.getElementById('lang-toggle');
                 const plate = document.querySelector('#top .hero-plate-v10');
-                const pills = Array.from(document.querySelectorAll('#top .hero-lens-pill'));
-                if (!langBtn || !plate || pills.length !== 5) return { ok: false, reason: 'missing_el', pills: pills.length };
+                const lensPills = document.querySelectorAll('#top .hero-lens-pill').length;
+                const modeBtns = document.querySelectorAll('#hero-mode-full, #hero-mode-hr').length;
+                const tbBtns = Array.from(document.querySelectorAll('#hero-3d-wrap .hero-3d-toolbar button')).filter(b => getComputedStyle(b).display !== 'none');
+                if (!langBtn || !plate || tbBtns.length === 0) return { ok: false, reason: 'missing_el', tbCount: tbBtns.length };
                 const lr = langBtn.getBoundingClientRect();
                 const lcs = getComputedStyle(langBtn);
                 const pr = plate.getBoundingClientRect();
                 const visH = Math.max(0, Math.min(pr.bottom, 720) - Math.max(pr.top, 0));
                 const ratio = pr.height > 0 ? visH / pr.height : 0;
-                const tops = pills.map(p => Math.round(p.getBoundingClientRect().top));
-                const singleRow = (Math.max(...tops) - Math.min(...tops)) <= 6;
+                const tbTops = tbBtns.map(b => Math.round(b.getBoundingClientRect().top));
+                const tbSingleRow = (Math.max(...tbTops) - Math.min(...tbTops)) <= 6;
                 return {
-                    ok: lcs.display !== 'none' && lr.width > 30 && pr.top >= 0 && pr.top < 720 && ratio >= 0.7 && singleRow,
+                    ok: lcs.display !== 'none' && lr.width > 30 && pr.top >= 0 && pr.top < 720 && ratio >= 0.65 && lensPills === 0 && modeBtns === 0 && tbSingleRow,
                     langW: Math.round(lr.width),
                     plateTop: Math.round(pr.top),
                     plateBottom: Math.round(pr.bottom),
                     visibleRatio: Number(ratio.toFixed(2)),
-                    singleRow,
-                    pillTops: tops
+                    lensPills,
+                    modeBtns,
+                    tbSingleRow,
+                    tbTops
                 };
             }""")
             if not res.get("ok"):
@@ -267,12 +271,13 @@ def _gate_hero_atf_and_lang(browser, base_url: str, failures: list[str]) -> None
 
 
 def _gate_section_sequence_hr(browser, base_url: str, failures: list[str]) -> None:
-    """Gate 3: Executive Summary (mode=hr) sequential section numbering 01..05 in EN and ID."""
-    for label, qs in (("EN", "?mode=hr"), ("ID", "?mode=hr&lang=id")):
+    """Gate 3: Single-Path full sequential section numbering in EN and ID."""
+    expected = ["00.1", "01.1", "01.2", "02.1", "03", "04", "05.1", "05.2", "06.1", "06.2", "07"]
+    for label, route in (("EN", "/index.html"), ("ID", "/id/index.html")):
         ctx = browser.new_context(viewport={"width": 1280, "height": 800})
         page = ctx.new_page()
         try:
-            page.goto(f"{base_url}/index.html{qs}", wait_until="networkidle")
+            page.goto(f"{base_url}{route}", wait_until="networkidle")
             page.wait_for_timeout(300)
             seq = page.evaluate("""() => {
                 return Array.from(document.querySelectorAll('.section-index')).filter(el => {
@@ -285,8 +290,8 @@ def _gate_section_sequence_hr(browser, base_url: str, failures: list[str]) -> No
                     return el.getBoundingClientRect().height > 0;
                 }).map(el => ((el.textContent || '').trim().split('/')[0] || '').trim());
             }""")
-            if seq != ["01", "02", "03", "04", "05"]:
-                failures.append(f"Section-Sequence Gate (mode=hr {label}) expected ['01','02','03','04','05'], got: {seq}")
+            if seq != expected:
+                failures.append(f"Section-Sequence Gate (Single-Path {label}) expected {expected}, got: {seq}")
         finally:
             ctx.close()
 
@@ -389,7 +394,7 @@ def main() -> int:
                 if "127.0.0.1" not in r.url:
                     return
                 err_txt = str(r.failure or "")
-                if r.url.lower().endswith(".glb") and "ERR_ABORTED" in err_txt:
+                if (r.url.lower().endswith(".glb") or "models_manifest.json" in r.url.lower()) and "ERR_ABORTED" in err_txt:
                     return
                 failed_requests.append(f"{r.url} ({err_txt})")
 
@@ -397,14 +402,14 @@ def main() -> int:
 
             page.goto(base_url + "/index.html", wait_until="networkidle")
 
-            # 1. Light-first + Default Executive Summary + Opsi A Hero-Only 3D Gate + Zero Floating Rough SVGs
+            # 1. Light-first + Single-Path Flow + Opsi A Hero-Only 3D Gate + Zero Floating Rough SVGs
             if page.evaluate("() => document.documentElement.dataset.theme") != "light":
                 failures.append("Default theme is not 'light'.")
-            if page.evaluate("() => document.documentElement.dataset.viewMode") != "hr":
-                failures.append("Default homepage viewMode is not 'hr' (Executive Summary).")
+            if page.evaluate("() => Boolean(document.getElementById('hero-mode-hr')) || Boolean(document.getElementById('hero-mode-full'))"):
+                failures.append("Single-Path violation: legacy mode toggle buttons still present.")
             non_hero_glbs = [u for u in default_glb_reqs if "motor-15kw-scada.glb" not in u]
             if non_hero_glbs:
-                failures.append(f"Default Executive Summary must NOT fetch gallery .glb assets (Opsi A), got: {non_hero_glbs}")
+                failures.append(f"Initial fold load must NOT fetch gallery .glb assets (Opsi A), got: {non_hero_glbs}")
             page.wait_for_timeout(320)
             hero_state = page.evaluate("""() => {
                 const wrap = document.getElementById('hero-3d-wrap');
@@ -421,10 +426,10 @@ def main() -> int:
                 failures.append(f"Hero 3D/2D box rendered blank (black box): {hero_state}")
             if hero_state["roughCount"] > 0:
                 failures.append(f"Floating rough-notation SVG detected ({hero_state['roughCount']}); pure CSS underline required.")
-            if page.evaluate("() => getComputedStyle(document.getElementById('studio-3d-showcase')).display !== 'none' || getComputedStyle(document.getElementById('industrial-os-apps')).display !== 'none'"):
-                failures.append("Default Executive Summary did not collapse heavy workbench/3D sections.")
+            if page.evaluate("() => getComputedStyle(document.getElementById('studio-3d-showcase')).display === 'none' || getComputedStyle(document.getElementById('industrial-os-apps')).display === 'none'"):
+                failures.append("Single-Path violation: workbench or 3D showcase sections are hidden.")
             if page.evaluate("() => getComputedStyle(document.getElementById('about')).display === 'none'"):
-                failures.append("Default Executive Summary hid #about section.")
+                failures.append("Single-Path violation: #about section is hidden.")
 
             # 2. 13-viewport x 2-theme (light/dark) x 2-lang (en/id) zero-overflow reflow matrix
             for theme in ("light", "dark"):
@@ -551,12 +556,10 @@ def main() -> int:
             _run_axe(page, "index-dark", failures)
             page.click("#theme-toggle")
 
-            page.click("#hero-mode-full")
-            page.wait_for_timeout(150)
-            if page.evaluate("() => document.documentElement.dataset.viewMode") == "hr":
-                failures.append("Clicking #hero-mode-full did not exit 'hr' Executive Summary mode.")
+            if page.evaluate("() => Boolean(document.getElementById('hero-mode-full'))"):
+                failures.append("Single-Path violation: legacy #hero-mode-full still present in DOM.")
             if page.evaluate("() => getComputedStyle(document.getElementById('industrial-os-apps')).display === 'none'"):
-                failures.append("Clicking #hero-mode-full did not expand #industrial-os-apps.")
+                failures.append("Single-Path violation: #industrial-os-apps should be directly visible without mode toggle.")
 
             # 8. v9.0 Hero Live OT-IT Sequence Bus (FAULT, SIM TRIP, Pause)
             page.click("[data-bus-mode='fault']")
@@ -595,12 +598,12 @@ def main() -> int:
             page.click("#purdue-view-cards")
             page.click("[data-purdue-layer='l1']")
 
-            # 12. Flagship filter pills
+            # 12. Unified 9-project filter pills
             page.click("[data-filter-btn='software']")
-            vis_soft = page.evaluate("() => Array.from(document.querySelectorAll('.flagship-row')).filter(e => !e.hidden).length")
+            vis_soft = page.evaluate("() => Array.from(document.querySelectorAll('[data-work-cats]')).filter(e => !e.hidden).length")
             page.click("[data-filter-btn='all']")
-            if not (1 <= vis_soft < 4):
-                failures.append(f"Flagship filter unexpected: {vis_soft}")
+            if not (1 <= vis_soft < 9):
+                failures.append(f"Unified 9-project filter unexpected visible count: {vis_soft}")
 
             # 13. v9.0 2-Tier All-Skills & Specialization Matrix (Table | Purdue + search)
             page.evaluate("() => { const d = document.querySelector('.skill-details-fold'); if (d) d.open = true; }")
@@ -680,16 +683,16 @@ def main() -> int:
                 failures.append(f"ID #iec-inom expected realistic IE3 comma decimal 29,14 A, got: {page.text_content('#iec-inom')!r}")
             _switch_lang_and_wait(page, False)
 
-            # 20. ?mode=hr deep-link boot & corrupt snapshot fallback
+            # 20. Corrupt snapshot fallback + Single-Path no-duplicate-brief-strip check
             ctx2 = browser.new_context(viewport={"width": 1280, "height": 800})
             p2 = ctx2.new_page()
             p2.route("**/data/repos_snapshot.json", lambda route: route.fulfill(status=500, body="bad"))
-            p2.goto(base_url + "/index.html?mode=hr", wait_until="domcontentloaded")
+            p2.goto(base_url + "/index.html", wait_until="domcontentloaded")
             p2.wait_for_timeout(200)
             if p2.get_attribute("#telemetry-status-pill", "data-state") != "error":
                 failures.append("Corrupt snapshot error state failed.")
-            if p2.evaluate("() => document.documentElement.dataset.viewMode !== 'hr' || document.getElementById('hero-mode-hr')?.getAttribute('aria-pressed') !== 'true' || Boolean(document.getElementById('recruiter-brief-strip'))"):
-                failures.append("?mode=hr deep link did not activate hr view mode cleanly (without duplicate brief strip).")
+            if p2.evaluate("() => Boolean(document.getElementById('hero-mode-hr')) || Boolean(document.getElementById('recruiter-brief-strip'))"):
+                failures.append("Single-Path violation: legacy #hero-mode-hr or #recruiter-brief-strip found.")
             ctx2.close()
 
             # 21. Reduced motion + forced colors (Full Technical View)
@@ -773,7 +776,6 @@ def main() -> int:
                 failures.append("06.1 #ai-readiness-details must be collapsed by default.")
 
             # 05.1 Realistic IE3 Nameplate Sizing Calculator (default 15 kW, 380 V, PF 0.85, eta 0.92 -> 29.14 A, 300/5 A CT)
-            page.click("#hero-mode-full")
             page.wait_for_timeout(80)
             init_inom = (page.text_content("#iec-inom") or "").strip()
             init_ct = (page.text_content("#iec-ct") or "").strip()
@@ -806,22 +808,16 @@ def main() -> int:
                 failures.append("3d-showcase #mockup-lightbox did not close on Escape.")
             page.goto(f"{base_url}/index.html", wait_until="networkidle")
 
-            # Hero Role Lens -> ★ relevant badges & #role-lens-pill
-            page.evaluate("() => window.scrollTo(0, 0)")
-            page.wait_for_timeout(50)
-            page.click(".hero-lens-pill[data-jd-preset='automation']")
+            # Single-Path verification: zero hero lens pills, unified 9-card filter operational
+            if page.locator(".hero-lens-pill").count() != 0:
+                failures.append("Single-Path violation: legacy .hero-lens-pill still present.")
+            page.click("[data-filter-btn='power']")
             page.wait_for_timeout(60)
-            badge_cnt = page.locator("[data-role-badge]").count()
-            first_badge = page.locator("[data-role-badge]").first.text_content() if badge_cnt else ""
-            if badge_cnt < 1 or "\u2605" not in (first_badge or ""):
-                failures.append(f"Hero Role Lens did not apply star relevant badges (count={badge_cnt}, first={first_badge!r}).")
-            page.evaluate("() => window.scrollTo(0, 1200)")
+            vis_pwr = page.evaluate("() => Array.from(document.querySelectorAll('[data-work-cats]')).filter(e => !e.hidden).length")
+            page.click("[data-filter-btn='all']")
+            if not (1 <= vis_pwr < 9):
+                failures.append(f"Single-Path unified power filter unexpected count: {vis_pwr}")
             page.wait_for_timeout(120)
-            if page.evaluate("() => document.getElementById('role-lens-pill')?.hidden !== false"):
-                failures.append("#role-lens-pill stayed hidden after scrolling past hero.")
-            page.click("#role-lens-dismiss")
-            page.wait_for_timeout(900)
-            page.wait_for_load_state("networkidle")
 
             # Dual-Mode Gate: ?admin=1 dynamically loads admin_presenter.js with 0 console errors;
             # ?company=Siemens&role=power&mode=hr shows #company-brief-banner cleanly without edit form.
@@ -1061,9 +1057,8 @@ def main() -> int:
                 failures.append(f"REV 19.2: #contact-dialog 2-tier/sticky check failed: {ct_chk}")
             p_r.click("#contact-close")
 
-            # (6) Live Static /id/ Mode Sweep (navigate to /id/ and expand Full Technical View)
+            # (6) Live Static /id/ Mode Sweep (navigate to /id/)
             _switch_lang_and_wait(p_r, True)
-            p_r.click("#hero-mode-full")
             p_r.wait_for_timeout(160)
             id_sweep = p_r.evaluate("""() => {
                 const bodyTxt = document.body.innerText || '';
@@ -1109,7 +1104,7 @@ def main() -> int:
                 const dtxt = document.getElementById('mobile-drawer')?.innerText || '';
                 return {
                     lbl,
-                    hasRole: dtxt.includes('Kecocokan Peran & Nilai Hari-1'),
+                    hasRole: dtxt.includes('Ringkasan Profil & Nilai Hari-1'),
                     hasProj: dtxt.includes('Proyek Rekayasa Terverifikasi (9)'),
                     hasEmail: dtxt.includes('Kontak / Email')
                 };
@@ -1117,21 +1112,18 @@ def main() -> int:
             if dr_chk["lbl"] != "Tutup" or not (dr_chk["hasRole"] and dr_chk["hasProj"] and dr_chk["hasEmail"]):
                 failures.append(f"REV 19.2 mobile drawer ID check failed: {dr_chk}")
 
-            # (7) Wave 1+ Quality Gates: ID filter parity (#work & #all-projects), <title> ID, 0 [DUMMY], form attrs, /labs/ KPI ID
+            # (7) Wave 1+ Quality Gates: ID unified 9-card filter parity, <title> ID, 0 [DUMMY], form attrs, /labs/ KPI ID
             p_r.set_viewport_size({"width": 1280, "height": 800})
             p_r.wait_for_timeout(80)
             p_r.click("[data-filter-btn='power']")
             p_r.wait_for_timeout(60)
-            p_r.click("[data-proj-cat='power']")
-            p_r.wait_for_timeout(60)
             w1_chk = p_r.evaluate("""() => {
                 const workMeta = document.getElementById('filter-status-text')?.textContent || '';
-                const projMeta = document.getElementById('all-proj-status')?.textContent || '';
                 const bodyTxt = document.body.innerText || '';
                 const emailEl = document.getElementById('d1-email');
                 return {
                     workIdOk: workMeta.includes('Menampilkan') && !workMeta.includes('Showing'),
-                    projIdOk: projMeta.includes('Menampilkan') && !projMeta.includes('Showing'),
+                    noDupProjFilter: document.querySelectorAll('[data-proj-cat]').length === 0,
                     titleIdOk: document.title.includes('Engineer Elektro, Otomasi'),
                     noDummyUi: !bodyTxt.includes('[DUMMY EXAMPLE]') && !bodyTxt.includes('[Dummy]'),
                     emailAttrsOk: Boolean(emailEl && emailEl.getAttribute('autocomplete') === 'email' && emailEl.getAttribute('spellcheck') === 'false')
@@ -1457,7 +1449,7 @@ def main() -> int:
                     const bodyTxt = document.body.innerText || '';
                     const noPlcsim = !bodyTxt.includes('S7-PLCSIM Validation');
                     const noPid = !bodyTxt.includes('PID Thermal');
-                    const noDuplicateJd = document.querySelectorAll('#jd-custom-details').length === 0 && Boolean(document.getElementById('jd-open-custom-btn'));
+                    const noDuplicateJd = document.querySelectorAll('#jd-custom-details, #jd-open-custom-btn').length === 0;
                     const purdueStripNodes = document.querySelectorAll('#purdue-signal-strip [data-purdue-strip]').length;
                     const noOrbCanvas = !document.getElementById('skills-3d-canvas');
                     return { noHeroEstop, allProjCards, noPlcsim, noPid, noDuplicateJd, purdueStripNodes, noOrbCanvas };

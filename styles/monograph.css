@@ -2399,8 +2399,8 @@ html[data-theme="dark"] .projects-hub-metrics li {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
-  gap: 6px;
-  padding: 8px 10px;
+  gap: 5px;
+  padding: 6px 8px;
   margin: 14px 0 22px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
@@ -2411,10 +2411,10 @@ html[data-theme="dark"] .projects-hub-metrics li {
 .case-toc-bar.is-sticky-toc a {
   white-space: nowrap;
   flex: 0 0 auto;
-  padding: 6px 10px;
+  padding: 5px 8px;
   border-radius: 6px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.73rem;
   text-decoration: none;
   color: var(--ink-primary);
   border: 1px solid transparent;
@@ -3359,16 +3359,7 @@ html[data-theme="dark"] .case-toc-bar.is-sticky-toc a:hover {
   color: #ffffff;
 }
 
-/* Executive Summary reading mode trims heavy interactive 3D/lab/simulator bands cleanly while keeping #all-projects (01..09), #about & #skills-matrix */
-[data-view-mode="hr"] #simulators,
-[data-view-mode="hr"] #fundamentals,
-[data-view-mode="hr"] #purdue-section,
-[data-view-mode="hr"] #labs-showcase,
-[data-view-mode="hr"] #telemetry,
-[data-view-mode="hr"] #industrial-os-apps,
-[data-view-mode="hr"] #studio-3d-showcase {
-  display: none !important;
-}
+/* Single-path architecture v21.4.0: all sections remain naturally readable without hidden mode switches */
 
 .studio-3d-preview-band {
   container-type: inline-size;
@@ -3574,6 +3565,288 @@ html[data-theme="dark"] .case-toc-bar.is-sticky-toc a:hover {
   display: none;
 }
 
+/* v21.4.0 3-Layer Reading Architecture, Inline Code, <abbr>, WCAG 1.4.8 Measure & 7 Evidence Tiers */
+code.ic {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.08em 0.36em;
+  border-radius: 4px;
+  background: var(--bg-surface-alt);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+
+abbr[title] {
+  text-decoration: underline dotted var(--border-strong);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.case-hero-lead,
+.case-context-prose p,
+.case-challenge-block p,
+.adr-card-editorial p {
+  max-width: 68ch;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.case-spec-bar.has-ownership {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.case-challenge-block {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.system-flow-block,
+.spec-snapshot-block,
+.constraints-block {
+  margin-top: 20px;
+}
+
+.system-flow-strip {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.system-flow-step {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-white);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.system-flow-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.system-flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #0B5D4E;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.system-flow-step strong {
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+}
+
+.system-flow-step p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.spec-snapshot-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.spec-snapshot-card {
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-white);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spec-snapshot-card h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.spec-bullet-list {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 7px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.spec-bullet-list strong {
+  color: var(--ink-primary);
+}
+
+.spec-kv-list {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.spec-kv-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.spec-kv-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.spec-kv-row dt {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.spec-kv-row dd {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.constraints-grid-3 {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.constraint-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-white);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.constraint-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.constraint-target {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--tint-emerald);
+  color: var(--accent-emerald-dark);
+}
+
+.constraint-card h3 {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-primary);
+}
+
+.constraint-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.case-sub-kicker {
+  margin: 4px 0 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.case-sub-kicker-support {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Additional Honest Evidence Tiers (APCA |Lc| >= 67 Light & Dark) */
+.evidence-tier-badge.tier-pub,
+.evidence-tier-badge.tier-studio {
+  background: var(--tint-blue);
+  color: var(--accent-cobalt-dark);
+  border-color: var(--accent-cobalt);
+}
+
+.evidence-tier-badge.tier-audit {
+  background: var(--tint-amber);
+  color: var(--accent-amber-dark);
+  border-color: var(--accent-amber);
+}
+
+@media (max-width: 960px) {
+  .system-flow-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .spec-snapshot-grid,
+  .constraints-grid-3,
+  .case-spec-bar.has-ownership {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .system-flow-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mobile Tap Target Guarantee >= 44 px (WCAG 2.5.5) */
+@media (max-width: 900px) {
+  .brand-mark,
+  .breadcrumb-nav a,
+  .case-cta-bar a,
+  .case-cta-bar button,
+  .trimodal-tab,
+  .code-copy-btn,
+  .plate-tab-btn,
+  .webgl-ctrl-btn,
+  .bus-btn,
+  .filter-pill,
+  .hdr-btn,
+  .btn-sm,
+  .case-toc-bar a,
+  .case-toc-bar.is-sticky-toc a {
+    min-block-size: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 @media print {
   @page {
     size: A4 portrait;
@@ -3647,9 +3920,32 @@ html[data-theme="dark"] .case-toc-bar.is-sticky-toc a:hover {
   .case-outcome-card,
   .fmea-block,
   .rev-delta-callout,
+  .system-flow-block,
+  .system-flow-step,
+  .spec-snapshot-block,
+  .spec-snapshot-card,
+  .constraints-block,
+  .constraint-card,
   .swiss-table tr {
     page-break-inside: avoid;
     break-inside: avoid;
+  }
+  .system-flow-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .spec-snapshot-grid,
+  .constraints-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .system-flow-step,
+  .spec-snapshot-card,
+  .constraint-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #cbd5e1 !important;
+    padding: 8px 10px !important;
   }
   .rev-delta-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;

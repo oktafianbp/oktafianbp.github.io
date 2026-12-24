@@ -400,14 +400,14 @@
       delta: "Core 1 Modbus 500 ms deterministic / Core 0 Web HMI 10 ms tick",
       before: {
         tag: "BEFORE · NAIVE SINGLE-LOOP + 50/5 A CT",
-        title: "Stalled Protection & CT Burden/ALF Saturation Risk at 180 A DOL (Sim)",
-        stats: ["200-800 ms Wi-Fi stall", "50/5 A CT burden/ALF saturation risk (Sim)", "220 VAC EMI garbles RS-485"],
+        title: "Blocking Network Stalls & CT Burden/ALF Saturation Risk at 180 A DOL (Sim)",
+        stats: ["Blocking Wi-Fi/TCP stalls on single loop", "50/5 A CT burden/ALF saturation risk (Sim)", "220 VAC EMI garbles RS-485"],
         svg: '<rect x="14" y="20" width="236" height="44" rx="6" fill="#450A0A" stroke="#F87171"/><text x="132" y="46" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="12">BLOCKING HTTP + MODBUS LOOP</text><polyline fill="none" stroke="#FCA5A5" stroke-width="2" points="16,96 72,96 86,74 102,112 120,76 142,108 184,96 246,96"/><text x="16" y="128" fill="#FECACA" font-family="monospace" font-size="11">180 A INRUSH -> SATURATION RISK (SIM)</text>'
       },
       after: {
         tag: "AFTER · DUAL-CORE ESP32 + 300/5 A CLASS 0.5 + 5 kV EL817",
         title: "Core 1 Modbus 500 ms Deterministic & Core 0 Web HMI 10 ms Tick",
-        stats: ["10 ms Core 0 Web HMI / 500 ms Core 1", "300/5 A (~10% In steady accuracy note)", "Custom 7.0 s Debounce + NVS Latch"],
+        stats: ["10 ms Core 0 Web HMI / 500 ms Core 1", "300/5 A (1.67x vs 180 A; < 10% In caveat)", "7.0 s Bench Debounce + NVS Latch"],
         svg: '<rect x="14" y="20" width="112" height="44" rx="6" fill="#064E3B" stroke="#34D399"/><text x="70" y="46" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="11">CORE 1: 500 ms</text><rect x="138" y="20" width="112" height="44" rx="6" fill="#0B5D4E" stroke="#5EEAD4"/><text x="194" y="46" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11">CORE 0: 10 ms</text><polyline fill="none" stroke="#34D399" stroke-width="2.2" points="16,104 54,104 68,78 96,94 148,96 246,96"/><text x="16" y="128" fill="#5EEAD4" font-family="monospace" font-size="11">AS-BUILT 25.64 A · TRIP @ 29.49 A</text>'
       }
     },
@@ -422,7 +422,7 @@
       after: {
         tag: "AFTER · 20 kV PDKB LIVE-LINE (WINDOW A · 0 HSE/K3 INCIDENTS)",
         title: "Energized Maintenance Preserving 20 kV Feeder Continuity",
-        stats: ["-53.4% SAIDI (Window A)", "-68.4% SAIFI (Window A)", "0 outages during PEPARNAS XVII"],
+        stats: ["-53.4% SAIDI (Window A)", "-68.4% SAIFI (Window A)", "0 outages (ULTG/UP3/vendor standby)"],
         svg: '<rect x="18" y="34" width="98" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="124" y="50" fill="#5EEAD4" font-family="monospace" font-size="11">PDKB: 45.97 min (-53.4%)</text><rect x="18" y="72" width="62" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="88" y="88" fill="#5EEAD4" font-family="monospace" font-size="11">SAIFI: 2.26 (-68.4%)</text><text x="18" y="124" fill="#5EEAD4" font-family="monospace" font-size="11">WINDOW A (5 MO) · 0 HSE/K3</text>'
       }
     },
@@ -448,14 +448,14 @@
       delta: "Modbus Core 1 deterministik 500 ms / Web HMI Core 0 tick 10 ms",
       before: {
         tag: "SEBELUM · LOOP TUNGGAL + CT 50/5 A",
-        title: "Proteksi Macet & Risiko Saturasi Burden/ALF CT pada Start DOL 180 A (Sim)",
-        stats: ["Hambatan Wi-Fi 200-800 ms", "Risiko saturasi burden/ALF CT 50/5 A (Sim)", "EMI 220 VAC mengganggu RS-485"],
+        title: "Hambatan Jaringan Memblokir & Risiko Saturasi Burden/ALF CT pada Start DOL 180 A (Sim)",
+        stats: ["Hambatan blokir Wi-Fi/TCP loop tunggal", "Risiko saturasi burden/ALF CT 50/5 A (Sim)", "EMI 220 VAC mengganggu RS-485"],
         svg: COMPARE_SCENARIOS.motor.before.svg
       },
       after: {
         tag: "SESUDAH · ESP32 DUAL-CORE + CT 300/5 A KELAS 0,5 + EL817 5 kV",
         title: "Modbus Core 1 Deterministik 500 ms & Web HMI Core 0 Tick 10 ms",
-        stats: ["HMI Web Core 0 10 ms / Core 1 500 ms", "CT 300/5 A (catatan akurasi ~10% In)", "Debounce Khusus 7,0 dtk + Latch NVS"],
+        stats: ["HMI Web Core 0 10 ms / Core 1 500 ms", "CT 300/5 A (1,67x vs 180 A; catatan < 10% In)", "Debounce Bangku 7,0 dtk + Latch NVS"],
         svg: COMPARE_SCENARIOS.motor.after.svg
       }
     },
@@ -470,7 +470,7 @@
       after: {
         tag: "SESUDAH · PDKB 20 kV BERTEGANGAN (JENDELA A · 0 INSIDEN HSE/K3)",
         title: "Pemeliharaan Bertegangan Menjaga Kontinuitas Penyulang 20 kV",
-        stats: ["-53,4% SAIDI (Jendela A)", "-68,4% SAIFI (Jendela A)", "0 padam selama PEPARNAS XVII"],
+        stats: ["-53,4% SAIDI (Jendela A)", "-68,4% SAIFI (Jendela A)", "0 padam (siaga ULTG/UP3/vendor)"],
         svg: COMPARE_SCENARIOS.pln.after.svg
       }
     },

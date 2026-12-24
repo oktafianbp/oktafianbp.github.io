@@ -11,7 +11,7 @@
 - [4 Engineering Field Notes](https://oktafianbp.github.io/notes/): First-principles monographs on CT sizing, dual-core EMC, IEEE 1366 Window A, and SHA-256 governance.
 - [Full Dossier Markdown](https://oktafianbp.github.io/llms-full.txt): Extended machine-readable dossier with all 9 case studies, 9 labs, and Purdue L0-L4 skills.
 - [JSON Resume v1.0.0](https://oktafianbp.github.io/resume.json): Standardized machine-readable resume aligned with claims.json.
-- [A2A Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json): Agent-to-Agent discovery descriptor (v21.3.1).
+- [A2A Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json): Agent-to-Agent discovery descriptor (v21.4.0).
 - [OpenAPI 3.1 Specification](https://oktafianbp-portfolio.pages.dev/api/openapi.json): Contract covering 13 Cloudflare Edge APIs.
 - [Remote MCP Server](https://oktafianbp-portfolio.pages.dev/api/mcp): Stateless JSON-RPC 2.0 MCP endpoint (5 tools).
 
@@ -23,10 +23,10 @@
 - [Edge API & MCP Playground](https://oktafianbp.github.io/api-docs/): Interactive Try-It console for all 13 Cloudflare Edge endpoints.
 
 ## Dedicated Engineering Case Studies (9 Systems)
-- [01 - 15 kW 3-Phase Motor Protection & Dual-Core SCADA](https://oktafianbp.github.io/projects/motor-scada/): PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present (10 ms HMI / 500 ms OT | 7.0 s Custom Debounce (Sim)).
-- [02 - 20 kV Distribution Operations & PDKB Live-Line Reliability](https://oktafianbp.github.io/projects/pln-20kv-pdkb/): PT PLN (Persero) (Electrical Distribution Intern) · Oct - Nov 2024 (-53.4% SAIDI (Window A) | -68.4% SAIFI (Window A)).
-- [03 - Community-Service Solar LED Lighting Study (RTH Cingkrang)](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/): KKN UII Angkatan 70 (Co-Author, Community-Service Team) · Gunung Kidul · Jan - Feb 2025 (6 Solar LED Points | 11 to 12 h/night (~1 Week)).
-- [04 - Enterprise Cost Governance & Pricing Automation Platform](https://oktafianbp.github.io/projects/enterprise-cost-governance/): PT Industri Kereta Api (Persero) (Engineering Intern) · Aug 2026 - Present (394 PHPUnit Tests | -85% ETag Payload).
+- [01 - 15 kW 3-Phase Motor Protection & Dual-Core SCADA](https://oktafianbp.github.io/projects/motor-scada/): PT Industri Kereta Api (Persero) · Engineering Intern (Individual Build) · Aug 2026 - Present (10 ms HMI / 500 ms OT | 7.0 s Debounce (Bench)).
+- [02 - 20 kV Distribution Operations & PDKB Live-Line Reliability](https://oktafianbp.github.io/projects/pln-20kv-pdkb/): PT PLN UP3 Surakarta · Engineering Internship (Kerja Praktik) · Oct - Nov 2024 (-53.4% SAIDI (Window A) | -68.4% SAIFI (Window A)).
+- [03 - Community-Service Solar LED Lighting Study (RTH Cingkrang)](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/): KKN UII Angkatan 70 · Field Technical Team Leader (5 EE Peers) & JUPAMU Co-Author · Jan - Feb 2025 (6 Solar LED Points | 11 to 12 h/night (~1 Week)).
+- [04 - Enterprise Cost Governance & Pricing Automation Platform](https://oktafianbp.github.io/projects/enterprise-cost-governance/): PT Industri Kereta Api (Persero) · Engineering Intern (Team Build) · Aug 2026 - Present (394 PHPUnit Tests | -85% ETag Payload).
 - [05 - Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite](https://oktafianbp.github.io/projects/s7-1200-plc-suite/): Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025 (10 IEC 61131-3 Modules | 0 Overlaps (10k Python Sim)).
 - [06 - Off-Grid Solar 4G LTE Paddy Field Telemetry & Soil Sensing (UII Thesis)](https://oktafianbp.github.io/projects/solar-paddy-telemetry/): Universitas Islam Indonesia · 2-Person B.Eng. Final Thesis · 2024 - 2025 (93.34% FC-28 Acc (n = 50) | 12 V 7 Ah SLA + PWM + XL4015).
 - [07 - Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node](https://oktafianbp.github.io/projects/forest-fire-ews/): Universitas Islam Indonesia · 2-Person Team Project · Dec 2024 (Multi-Sensor Fusion Hardware | 97.8% TPR / -89% FP (Simulation)).
@@ -44,4 +44,4 @@
 - [ETS TOEFL ITP 590 Certificate (PDF)](https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf): Silver Cert. No. 1507638 (07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
 - [GitHub](https://github.com/oktafianbp): Canonical repositories | [GitLab](https://gitlab.com/oktafianbp) | [LinkedIn](https://www.linkedin.com/in/oktafianbp) | Email: ooktafian77@gmail.com.
 
-Manifest Digest (SHA-256): 3b8435dbc5fb | Pages: 48 HTML (+2 WASM) | Version: 21.3.1
+Manifest Digest (SHA-256): 28e26fd905a7 | Pages: 48 HTML (+2 WASM) | Version: 21.4.0

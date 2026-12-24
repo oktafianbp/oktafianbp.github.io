@@ -185,18 +185,31 @@
   if (byId("mb-decode-btn")) byId("mb-decode-btn").addEventListener("click", decodeModbusFrame);
   decodeModbusFrame();
 
-  /* 10 Commissioning Missions */
-  var missions = [
-    { q: "01. 15 kW DOL pulls ~180 A on start vs 25.64 A (As-Built; IE3 ref 29.14 A). Best CT + guard?", opts: ["50/5 A Class 1", "300/5 A Class 0.5 + 7.0 s debounce", "100/5 A no debounce"], ans: 1, why: "50/5 A faces high burden/ALF saturation risk at simulated 180 A DOL startup; 300/5 A stays linear with custom 7.0 s debounce (noting ~10% In steady accuracy trade-off)." },
+  /* 10 Commissioning Missions (Native Bilingual EN / ID) */
+  var missionsEn = [
+    { q: "01. 15 kW DOL pulls ~180 A on start vs 25.64 A (As-Built; IE3 ref 29.14 A). Best CT + guard?", opts: ["50/5 A Class 1", "300/5 A Class 0.5 + 7.0 s debounce", "100/5 A no debounce"], ans: 1, why: "50/5 A faces high burden/ALF saturation risk at simulated 180 A DOL startup; 300/5 A gives 1.67x headroom vs 180 A (1.47x vs 204 A IE3) with bench-verified 7.0 s debounce (noting < 10% In steady accuracy caveat)." },
     { q: "02. Hardwired E-Stop contact wiring for IEC 60204 fail-safe wire break?", opts: ["Normally Open (NO)", "Normally Closed (NC) + Rung 0 gating", "Software UI stop only"], ans: 1, why: "NC de-energizes outputs automatically on snapped conductor." },
-    { q: "03. Prevent Wi-Fi/TCP reconnects from stalling Modbus protection?", opts: ["Single Arduino delay()", "Pin 500 ms protection on Core 1, HMI on Core 0", "Poll every 5 s"], ans: 1, why: "Dual-core FreeRTOS isolation guarantees Core 1 deterministic deadlines." },
+    { q: "03. Prevent Wi-Fi/TCP reconnects from stalling Modbus protection?", opts: ["Single Arduino delay()", "Pin 500 ms protection on Core 1, HMI on Core 0", "Poll every 5 s"], ans: 1, why: "Dual-core FreeRTOS isolation protects Core 1 deterministic 500 ms deadlines from blocking network stalls." },
     { q: "04. Milk-filling conveyor Q0.0 vs fill valve Q0.1 mutual exclusion?", opts: ["Lock Q0.0 whenever Q0.1 active", "Open-loop 2 s sleep", "Energize both simultaneously"], ans: 0, why: "NOT Q0.1 contact prevents bottle movement while solenoid pours." },
-    { q: "05. As-built firmware sustained trip threshold for 25.64 A prototype motor setpoint?", opts: ["20.00 A", "29.49 A (115% as-built)", "180.0 A"], ans: 1, why: "1.15 x 25.64 A = 29.49 A custom firmware trip ceiling after 7.0 s debounce (IE3 ref: 29.14 A)." },
-    { q: "06. Schneider PM2230 reads 0x41CD 0x1EB8. If word-swapped CDAB reads noise, fix?", opts: ["Invert RS-485 A/B", "Switch parser endianness to ABCD", "Multiply by 10"], ans: 1, why: "Big-endian Float32 ABCD reconstructs 25.640 A accurately." },
+    { q: "05. As-built firmware sustained trip threshold for 25.64 A prototype motor setpoint?", opts: ["20.00 A", "29.49 A (115% as-built)", "180.0 A"], ans: 1, why: "1.15 x 25.64 A = 29.49 A custom firmware trip ceiling after 7.0 s bench debounce (IE3 ref: 29.14 A)." },
+    { q: "06. Schneider PM2230 reads 0x41CD 0x1EB8. If word-swapped CDAB reads noise, fix?", opts: ["Invert RS-485 A/B", "Switch parser endianness to ABCD", "Multiply by 10"], ans: 1, why: "Big-endian Float32 ABCD reconstructs 25.640 A accurately (manual CDAB toggle supported via NVS/HTTP/Serial)." },
     { q: "07. Contactor coil driven from 3.3 V MCU GPIO near 380 VAC loads needs?", opts: ["Direct GPIO trace", "EL817 5 kV opto-isolation + Fuji SC-N2 40 A AC-3", "Unshielded breadboard"], ans: 1, why: "Galvanic 5 kV optocoupler + 40 A AC-3 (Ith 60 A, +37.3% vs IE3 29.14 A / +56.0% vs 25.64 A as-built) isolate noise & surges." },
     { q: "08. Corrupt CRC-16 trailer in RS-485 response must trigger?", opts: ["Silent zero overwrite", "Reject frame, increment CRC_ERR, keep quality check", "Reboot PLC"], ans: 1, why: "CRC validation prevents phantom current readings from poisoning protection." },
     { q: "09. NVS fault latch after trip should clear only when?", opts: ["Immediately after 100 ms", "On explicit operator HMI/software Reset with I_rms < 29.49 A", "On page refresh"], ans: 1, why: "Prevents hazardous automatic restart into an unresolved mechanical jam; requires explicit operator HMI/software Reset once I_rms drops below 29.49 A." },
-    { q: "10. Minimum RS-485 inter-frame silent gap at 9,600 bps (11-bit 8E1 worst-case vs 10-bit 8N1)?", opts: ["0.1 ms", "t3.5 (>= 4.01 ms for 8E1 / 3.65 ms for 8N1)", "500 ms"], ans: 1, why: "Modbus RTU mandates 3.5 character times: >= 4.01 ms (11-bit 8E1 worst-case bound) or 3.65 ms (10-bit 8N1) at 9,600 bps." },
+    { q: "10. Minimum RS-485 inter-frame silent gap at 9,600 bps (11-bit 8E1 worst-case vs 10-bit 8N1)?", opts: ["0.1 ms", "t3.5 (>= 4.01 ms for 8E1 / 3.65 ms for 8N1)", "500 ms"], ans: 1, why: "Modbus RTU mandates 3.5 character times: >= 4.01 ms (11-bit 8E1 worst-case bound) or 3.65 ms (10-bit 8N1 default) at 9,600 bps." }
+  ];
+
+  var missionsId = [
+    { q: "01. Start DOL 15 kW menarik ~180 A vs 25,64 A (As-Built; acuan IE3 29,14 A). CT + proteksi terbaik?", opts: ["CT 50/5 A Kelas 1", "CT 300/5 A Kelas 0,5 + debounce 7,0 dtk", "CT 100/5 A tanpa debounce"], ans: 1, why: "CT 50/5 A berisiko jenuh pada simulasi inrush DOL 180 A; CT 300/5 A memberi ruang 1,67x atas 180 A (1,47x atas 204 A IE3) bersama debounce 7,0 dtk teruji bangku (dengan catatan akurasi beban < 10% In)." },
+    { q: "02. Pengkabelan kontak E-Stop keras sesuai IEC 60204 agar fail-safe saat kabel putus?", opts: ["Normally Open (NO)", "Normally Closed (NC) + gerbang Rung 0", "Tombol stop perangkat lunak saja"], ans: 1, why: "Kontak NC otomatis memutus seluruh keluaran ketika konduktor putus." },
+    { q: "03. Cara mencegah rekoneksi Wi-Fi/TCP memblokir siklus proteksi Modbus?", opts: ["Satu loop delay() Arduino", "Kunci proteksi 500 ms di Core 1, HMI di Core 0", "Polling tiap 5 detik"], ans: 1, why: "Isolasi FreeRTOS Dual-Core menjaga tenggat deterministik 500 ms di Core 1 tetap bebas hambatan jaringan." },
+    { q: "04. Interlock saling kunci (mutual exclusion) konveyor Q0.0 vs katup isi Q0.1?", opts: ["Kunci Q0.0 selama Q0.1 aktif", "Jeda loop terbuka 2 dtk", "Aktifkan keduanya bersamaan"], ans: 0, why: "Kontak NOT Q0.1 mencegah botol bergerak selama katup solenoid menuang." },
+    { q: "05. Ambang trip arus lebih berkelanjutan firmware as-built untuk acuan prototipe 25,64 A?", opts: ["20,00 A", "29,49 A (115% as-built)", "180,0 A"], ans: 1, why: "1,15 x 25,64 A = 29,49 A batas trip firmware setelah debounce bangku 7,0 dtk (acuan IE3: 29,14 A)." },
+    { q: "06. Schneider PM2230 mengirim 0x41CD 0x1EB8. Jika mode CDAB menghasilkan angka acak, solusinya?", opts: ["Tukar kabel RS-485 A/B", "Atur urutan word parser ke ABCD", "Kalikan dengan 10"], ans: 1, why: "Float32 big-endian ABCD merekonstruksi 25,640 A dengan tepat (toggle manual CDAB tersedia lewat NVS/HTTP/Serial)." },
+    { q: "07. Koil kontaktor yang dikendalikan GPIO MCU 3,3 V di dekat beban 380 VAC memerlukan?", opts: ["Jalur GPIO langsung", "Opto-isolasi EL817 5 kV + kontaktor Fuji SC-N2 40 A AC-3", "Breadboard tanpa perisai"], ans: 1, why: "Optocoupler galvanik 5 kV + kontaktor 40 A AC-3 (Ith 60 A, +37,3% vs IE3 29,14 A / +56,0% vs 25,64 A as-built) mengisolasi noise dan lonjakan." },
+    { q: "08. Trailer CRC-16 rusak pada respons RS-485 harus memicu tindakan apa?", opts: ["Timpa diam-diam dengan nol", "Tolak frame, naikkan CRC_ERR, pertahankan cek kualitas", "Reboot PLC"], ans: 1, why: "Validasi CRC mencegah pembacaan arus palsu merusak keputusan proteksi." },
+    { q: "09. Pengunci gangguan (latch) NVS setelah trip hanya boleh dilepas saat?", opts: ["Otomatis setelah 100 ms", "Saat operator menekan Reset eksplisit di HMI/perangkat lunak dengan I_rms < 29,49 A", "Saat halaman dimuat ulang"], ans: 1, why: "Mencegah restart otomatis berbahaya pada gangguan mekanis yang belum selesai; memerlukan Reset eksplisit operator setelah I_rms turun di bawah 29,49 A." },
+    { q: "10. Jeda senyap minimum antar-frame RS-485 pada 9.600 bps (batas terburuk 11-bit 8E1 vs 10-bit 8N1)?", opts: ["0,1 ms", "t3,5 (>= 4,01 ms untuk 8E1 / 3,65 ms untuk 8N1)", "500 ms"], ans: 1, why: "Modbus RTU mensyaratkan 3,5 waktu karakter: >= 4,01 ms (batas terburuk 11-bit 8E1) atau 3,65 ms (bawaan 10-bit 8N1) pada 9.600 bps." }
   ];
 
   var solved = {};
@@ -205,6 +218,8 @@
   function renderMissions() {
     var grid = byId("plc-missions-grid");
     if (!grid) return;
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+    var missions = isId ? missionsId : missionsEn;
     grid.innerHTML = "";
     var rightCnt = 0;
     missions.forEach(function (m, idx) {
@@ -240,14 +255,19 @@
       if (picked !== undefined) {
         var vd = document.createElement("div");
         vd.className = "drill-verdict " + (picked === m.ans ? "is-pass" : "is-hint");
-        vd.textContent = (picked === m.ans ? "PASS: " : "REVIEW: ") + m.why;
+        var passLbl = isId ? "LULUS: " : "PASS: ";
+        var revLbl = isId ? "TINJAU: " : "REVIEW: ";
+        vd.textContent = (picked === m.ans ? passLbl : revLbl) + m.why;
         card.appendChild(vd);
       }
       grid.appendChild(card);
     });
-    if (byId("plc-mission-score")) byId("plc-mission-score").textContent = rightCnt + " / " + missions.length + " SOLVED";
+    if (byId("plc-mission-score")) {
+      byId("plc-mission-score").textContent = rightCnt + " / " + missions.length + (isId ? " SELESAI" : " SOLVED");
+    }
   }
 
+  window.addEventListener("obp:langchange", renderMissions);
   stepPlcScan();
   renderMissions();
 })();

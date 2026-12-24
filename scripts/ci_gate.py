@@ -259,6 +259,10 @@ def validate_claims_ssot(check_local_dossier: bool = True) -> list[str]:
     rt = data.get("recompute_targets", {})
     csv_rel = rt.get("pln_pdkb_csv", "../power-grid-pdkb-and-solar-pv-engineering/data/pln_20kv_pdkb_2024.csv")
     csv_path = (ROOT / csv_rel).resolve()
+    if not csv_path.is_file():
+        csv_alt = CV_WORKSPACE_ROOT / "github_repositories" / "power-grid-pdkb-and-solar-pv-engineering" / "data" / "pln_20kv_pdkb_2024.csv"
+        if csv_alt.is_file():
+            csv_path = csv_alt
     if csv_path.is_file():
         with open(csv_path, "r", encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))

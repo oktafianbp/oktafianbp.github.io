@@ -331,7 +331,7 @@
     var base = busMode === "auto"
       ? (isId ? "AUTO · KONTAKTOR K1: ON · 25,64 A · 10 ms HMI" : "AUTO RUN · K1=CLOSED · 25.64 A · 10 ms HMI")
       : (busMode === "fault"
-        ? (isId ? "FAULT 31,5 A · DEBOUNCE 7,0 dtk (SIM) · K1 TERBUKA" : "FAULT 31.5 A · 7.0 s DEBOUNCE (SIM) · K1 OPEN")
+        ? (isId ? "FAULT 31,5 A · DEBOUNCE 7,0 dtk (UJI BANGKU) · K1 TERBUKA" : "FAULT 31.5 A · 7.0 s DEBOUNCE (BENCH) · K1 OPEN")
         : (isId ? "SIM TRIP · PENGUNCI NVS 29,49 A · K1 TERBUKA" : "SIM TRIP · 29.49 A NVS LATCH · K1 OPEN"));
     busStateEl.textContent = busPaused ? base + (isId ? " · JEDA" : " · PAUSED") : base;
   }
@@ -380,7 +380,7 @@
   }
   updateHeroStageCaption(busPaused ? "pause" : busMode);
 
-  if (busSvg && !prefersReduced()) {
+  if (busSvg && busSvg.tagName && busSvg.tagName.toLowerCase() === "svg" && !prefersReduced()) {
     var bootHeroAnime = function () {
       loadScript("scripts/vendor/anime.iife.min.js").then(function () {
         var api = window.anime;
@@ -946,7 +946,8 @@
     if (track && contactTrack && TRACK_INFO[track]) contactTrack.value = track;
     syncContactLinks();
     if (typeof contactDialog.showModal === "function" && !contactDialog.open) contactDialog.showModal();
-    if (contactTrack) contactTrack.focus();
+    if (contactTrack && contactTrack.type !== "hidden") contactTrack.focus();
+    else if (contactCompany) contactCompany.focus();
     logTrace("CONTACT_OPEN", "track=" + ((contactTrack && contactTrack.value) || "hybrid"));
   }
 
@@ -1465,6 +1466,7 @@
   }
 
   function syncRoleLensPill() {
+    if (!jdPresetBtns.length) return;
     var pill = ensureRoleLensPill();
     var isId = document.documentElement.lang === "id";
     var roleMeta = ROLE_LENS_LABELS[lastExplicitRole] || ROLE_LENS_LABELS.power;
@@ -1680,8 +1682,10 @@
 
   window.addEventListener("obp:langchange", function () {
     renderDfInspect(activeDfId);
-    var activeSource = (jdInput && jdInput.value.trim()) ? jdInput.value : (JD_PRESETS[lastExplicitRole] || JD_PRESETS.power);
-    evaluateJdText(activeSource, lastExplicitRole);
+    if (jdChipsEl && jdProofsEl) {
+      var activeSource = (jdInput && jdInput.value.trim()) ? jdInput.value : (JD_PRESETS[lastExplicitRole] || JD_PRESETS.power);
+      evaluateJdText(activeSource, lastExplicitRole);
+    }
   });
 
   var jdOpenCustomBtn = byId("jd-open-custom-btn");

@@ -174,9 +174,9 @@
     if (workEmpty) workEmpty.hidden = shown > 0;
     if (filterMeta) {
       if (document.documentElement.lang === "id") {
-        filterMeta.textContent = "Menampilkan " + shown + " dari " + workRows.length + " studi kasus utama (plus 5 proyek mandiri di bawah; terhubung ke Galeri 3D CAD: 9 Sistem 3D + 1 Peta Jawa, 10 GLB). Klik judul mana pun untuk melihat batasan, ADR, dan bukti lapangan.";
+        filterMeta.textContent = "Menampilkan " + shown + " dari " + workRows.length + " proyek rekayasa terverifikasi (terhubung ke Galeri 3D CAD: 9 Sistem 3D + 1 Peta Jawa, 10 GLB). Klik judul mana pun untuk melihat konteks, arsitektur, dan bukti lapangan.";
       } else {
-        filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " primary case studies (plus 5 standalone projects below; linked to the 3D CAD Gallery: 9 Systems + 1 Java Map, 10 GLBs). Click any title for constraints, ADRs, and field evidence.";
+        filterMeta.textContent = "Showing " + shown + " of " + workRows.length + " verified engineering projects (linked to the 3D CAD Gallery: 9 Systems + 1 Java Map, 10 GLBs). Click any title for context, architecture, and field evidence.";
       }
     }
   }
@@ -727,7 +727,7 @@
     { label: "Run Live Edge Self-Test (13 Cloudflare Edge APIs)", meta: "Edge", keys: "cloudflare edge self-test openapi card health latency 13", run: function () { var b = byId("btn-edge-selftest"); if (b) { b.scrollIntoView({ behavior: "smooth" }); b.click(); } } },
     { label: "Download Contact vCard (.vcf)", meta: "Export", keys: "vcard vcf contact outlook save", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/vcard", "_blank", "noopener,noreferrer"); } },
     { label: "Open First-Principles Engineering ROI Estimator", meta: "Bench", keys: "roi calculator estimator kwh capex etag", run: function () { var t = byId("tab-roi"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); } },
-    { label: "Instant Role-Fit & Value Showcase (Day-1 + 30-60-90)", meta: "Auto", keys: "jd matcher recruiter fit track score cv", run: function () { navTo("index.html#role-matcher"); } },
+    { label: "Unified Day-1 Overview & Proof Index", meta: "Overview", keys: "overview summary value track proof cv", run: function () { navTo("index.html#role-matcher"); } },
     { label: "Fundamentals-First Troubleshooting Log (4 Field Cases)", meta: "Proof", keys: "fundamentals troubleshooting debug emc rtos plc", run: function () { navTo("index.html#fundamentals"); } },
     { label: "Run Motor SCADA 5-Stage Auto-FAT Commissioning", meta: "Auto", keys: "motor scada auto fat sequence commissioning iec60947", run: function () { var t = document.querySelector("[data-sim-tab='sim-motor-scada']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("motor-btn-auto-fat"); if (b) b.click(); } },
     { label: "Start Siemens S7-1200 PLC Auto-Cycle Bottling Loop", meta: "Auto", keys: "plc s7-1200 auto cycle conveyor valve interlock", run: function () { var t = document.querySelector("[data-sim-tab='sim-plc-s7']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("plc-btn-autocycle"); if (b) b.click(); } },
@@ -969,9 +969,9 @@
     briefEnBtn.addEventListener("click", function () {
       copyText(
         "Oktafian Bayu Prakosa, S.T. | Electrical, Automation & Industrial Software Engineer (IABEE Electrical Engineering, IEA Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) 20 kV Distribution & PDKB (PT PLN Intern): Window A (Jan + Mar-Jun) aggregate SAIDI -53.4%, SAIFI -68.4%, 0 HSE/K3 incidents, 0 outages during PEPARNAS XVII.\n" +
-        "2) 15 kW Motor Protection & Enterprise Software (PT INKA Intern): Dual-Core ESP32 SCADA (10 ms Core 0 HMI, 500 ms Core 1 guard, 7.0 s debounce) + Laravel 11 cost governance (394 tests, -85% ETag, SHA-256 chain).\n" +
-        "3) Co-authored JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297), UII Solar Paddy Thesis (FC-28 93.34%, 12 V 7 Ah SLA), Siemens S7-1200 PLC, & 9 zero-login Colab reports.\n" +
+        "1) 20 kV Distribution & PDKB (PT PLN UP3 Surakarta Intern): Window A (Jan + Mar-Jun) aggregate SAIDI -53.4%, SAIFI -68.4%, 0 HSE/K3 incidents & 0 outages during PEPARNAS XVII standby alongside ULTG, UP3, and vendor teams.\n" +
+        "2) 15 kW Motor Protection & Enterprise Software (PT INKA Intern): Individual Dual-Core ESP32 SCADA build (10 ms Core 0 HMI, 500 ms Core 1 guard, 7.0 s bench debounce, NVS power-cycle latch) + team Laravel 11 / PHP 8.3 cost governance (394 tests, -85% ETag, SHA-256 chain).\n" +
+        "3) Field Technical Team Leader & JUPAMU 1(3) co-author (DOI 10.66031/jupamu.v1i3.297), UII Solar Paddy Thesis (FC-28 93.34%, n = 50, 12 V 7 Ah SLA), Siemens S7-1200 PLC, & 9 zero-login Colab reports.\n" +
         "Portfolio & Master CV: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
         "Copied 10-second English hiring brief to clipboard."
       );
@@ -982,9 +982,9 @@
     briefIdBtn.addEventListener("click", function () {
       copyText(
         "Oktafian Bayu Prakosa, S.T. | Engineer Elektro, Otomasi & Perangkat Lunak Industri (S1 Teknik Elektro UII terakreditasi IABEE Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) Distribusi 20 kV & PDKB (Magang PT PLN): Jendela A (Jan + Mar-Jun) SAIDI turun 53,4%, SAIFI turun 68,4%, 0 insiden HSE/K3, 0 padam saat PEPARNAS XVII.\n" +
-        "2) PT INKA (Persero): Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (HMI Core 0 10 ms, Core 1 500 ms, tunda 7,0 dtk) + API tata kelola biaya Laravel 11 (394 tes, -85% ETag, rantai SHA-256).\n" +
-        "3) Rekan penulis JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297), Skripsi Sawah Surya UII (FC-28 93,34%, SLA 12 V 7 Ah), PLC S7-1200, & 9 laporan Colab.\n" +
+        "1) Distribusi 20 kV & PDKB (Magang PT PLN UP3 Surakarta): Jendela A (Jan + Mar-Jun) SAIDI turun 53,4%, SAIFI turun 68,4%, 0 insiden HSE/K3 & 0 padam saat siaga PEPARNAS XVII bersama tim ULTG, UP3, dan vendor.\n" +
+        "2) PT INKA (Persero): Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (karya mandiri: HMI Core 0 10 ms, Core 1 500 ms, tunda 7,0 dtk uji bangku, latch NVS) + platform tata kelola biaya Laravel 11 / PHP 8.3 (tim: 394 tes, -85% ETag, rantai SHA-256).\n" +
+        "3) Team Leader Teknis Lapangan & rekan penulis JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297), Skripsi Sawah Surya UII (FC-28 93,34%, n = 50, SLA 12 V 7 Ah), PLC S7-1200, & 9 laporan Colab.\n" +
         "Portofolio & Master CV: https://oktafianbp.github.io/id/ | Email: ooktafian77@gmail.com",
         "Ringkasan HRD Bahasa Indonesia berhasil disalin."
       );
