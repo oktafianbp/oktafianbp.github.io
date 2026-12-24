@@ -67,6 +67,7 @@ HYGIENE_PATTERNS = [
 def _find_node_contract() -> pathlib.Path:
     candidates = [
         TOOLS_DIR.parent / "data" / "node_contract.json",
+        TOOLS_DIR.parent / "website_portfolio" / "site" / "data" / "node_contract.json",
         TOOLS_DIR.parent / "github_repositories" / "oktafianbp.github.io" / "data" / "node_contract.json",
     ]
     for cand in candidates:
@@ -237,8 +238,8 @@ def build_notebook_dict() -> tuple[dict, str, list[str]]:
                 "assert actual_sha == EXPECTED_PAYLOAD_SHA256, f'Payload SHA-256 mismatch: {actual_sha}'",
                 "",
                 "CAD_DIR = pathlib.Path('/content/fase4b_work/repo/tools/blender-cad')",
-                "DATA_DIR = pathlib.Path('/content/fase4b_work/repo/github_repositories/oktafianbp.github.io/data')",
-                "MODELS_DIR = pathlib.Path('/content/fase4b_work/repo/github_repositories/oktafianbp.github.io/assets/models')",
+                "DATA_DIR = pathlib.Path('/content/fase4b_work/repo/website_portfolio/site/data')",
+                "MODELS_DIR = pathlib.Path('/content/fase4b_work/repo/website_portfolio/site/assets/models')",
                 "CAD_DIR.mkdir(parents=True, exist_ok=True)",
                 "DATA_DIR.mkdir(parents=True, exist_ok=True)",
                 "MODELS_DIR.mkdir(parents=True, exist_ok=True)",
@@ -270,7 +271,7 @@ def build_notebook_dict() -> tuple[dict, str, list[str]]:
                 "REPORT_PATH = pathlib.Path('/content/fase4b_work/colab_audit_report.json')",
                 "env = os.environ.copy()",
                 "env['BLENDER_BIN'] = '/content/fase4b_work/blender-4.2.23-linux-x64/blender'",
-                "env['CAD_WEB_ROOT'] = '/content/fase4b_work/repo/github_repositories/oktafianbp.github.io'",
+                "env['CAD_WEB_ROOT'] = '/content/fase4b_work/repo/website_portfolio/site'",
                 "res = subprocess.run(",
                 "    ['python3', str(CAD_DIR / 'build_all.py'), '--report', str(REPORT_PATH)],",
                 "    cwd=str(CAD_DIR),",
@@ -310,7 +311,7 @@ def build_notebook_dict() -> tuple[dict, str, list[str]]:
                 "# Cell 7: Verify regenerated Linux manifest + enforce hard 1,200.0 KB budget gate",
                 "import json, pathlib, shutil",
                 "",
-                "mf_src = pathlib.Path('/content/fase4b_work/repo/github_repositories/oktafianbp.github.io/data/models_manifest.json')",
+                "mf_src = pathlib.Path('/content/fase4b_work/repo/website_portfolio/site/data/models_manifest.json')",
                 "mf_dst = pathlib.Path('/content/fase4b_work/models_manifest_linux.json')",
                 "shutil.copy2(mf_src, mf_dst)",
                 "mf = json.loads(mf_dst.read_text(encoding='utf-8'))",
@@ -325,7 +326,7 @@ def build_notebook_dict() -> tuple[dict, str, list[str]]:
                 "# Cell 8: Package Linux reproducibility ZIP archive (COLAB_HEADLESS=1 safe)",
                 "import os, pathlib, zipfile",
                 "",
-                "MODELS_DIR = pathlib.Path('/content/fase4b_work/repo/github_repositories/oktafianbp.github.io/assets/models')",
+                "MODELS_DIR = pathlib.Path('/content/fase4b_work/repo/website_portfolio/site/assets/models')",
                 "ZIP_PATH = pathlib.Path('/content/fase4b_work/fase4b_glbs_linux_repro.zip')",
                 "with zipfile.ZipFile(ZIP_PATH, 'w', compression=zipfile.ZIP_DEFLATED) as zf:",
                 "    for glb in sorted(MODELS_DIR.glob('*.glb')):",

@@ -971,8 +971,8 @@
       ],
       "q_en": "How are Modbus RTU RS-485 frames, CRC-16, and Float32 word order (ABCD/CDAB) handled?",
       "q_id": "Bagaimana penanganan frame Modbus RTU RS-485, CRC-16, dan urutan kata Float32 (ABCD/CDAB)?",
-      "a_en": "Schneider PM2230 power meters expose 32-bit IEEE-754 floats across adjacent 16-bit registers over RS-485 (9,600 bps, 8E1) using FC 0x03/0x04 and polynomial CRC-16 (0xA001 little-endian trailer). Misconfigured word order swaps ABCD <-> CDAB and produces garbage currents; /plc-studio/ includes a live Modbus CRC-16 validator, Float32 ABCD/CDAB decoder, and RS-485 half-duplex t3.5 timing diagram.",
-      "a_id": "Meter Schneider PM2230 mengirim nilai Float32 IEEE-754 melalui dua register 16-bit di bus RS-485 (9,600 bps 8E1, FC 0x03/0x04) dengan CRC-16 (0xA001). Kesalahan urutan kata ABCD vs CDAB membuat nilai arus kacau; aplikasi /plc-studio/ menyediakan dekoder frame hex + validator CRC-16 + diagram timing RS-485 live.",
+      "a_en": "Schneider PM2230 power meters expose 32-bit IEEE-754 floats across adjacent 16-bit registers over RS-485 (9,600 bps 8N1 default with manual Serial SCAN and parity selection) using FC 0x03/0x04 and polynomial CRC-16 (0xA001 little-endian trailer). Misconfigured word order swaps ABCD <-> CDAB and produces garbage currents; /plc-studio/ includes a live Modbus CRC-16 validator, Float32 ABCD/CDAB decoder, and RS-485 half-duplex t3.5 timing diagram.",
+      "a_id": "Meter Schneider PM2230 mengirim nilai Float32 IEEE-754 melalui dua register 16-bit di bus RS-485 (bawaan 9.600 bps 8N1 dengan manual Serial SCAN dan opsi paritas, FC 0x03/0x04) serta CRC-16 (0xA001). Kesalahan urutan kata ABCD vs CDAB membuat nilai arus kacau; aplikasi /plc-studio/ menyediakan dekoder frame hex + validator CRC-16 + diagram timing RS-485 live.",
       "citations": [
         {
           "label": "Modbus & Timing Analyzer (/plc-studio/)",

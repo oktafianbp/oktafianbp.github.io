@@ -330,7 +330,7 @@ export async function onRequestPost(context) {
           "No third-party formal IEC 62443 / EN 50126 personal certification claimed; engineering deliverables are aligned with standards principles in verified benchmarks.",
           "PT INKA (Persero) cost governance public examples use anonymized sample parameters for NDA compliance.",
         ],
-        personalized_portal: `https://oktafianbp.github.io/?track=${track === "master" ? "all" : track}`,
+        personalized_portal: "https://oktafianbp.github.io/",
       };
     } else if (name === "query_verified_evidence") {
       const q = String(args.query || "").trim().slice(0, 400);

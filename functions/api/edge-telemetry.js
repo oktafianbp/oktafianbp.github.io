@@ -82,7 +82,7 @@ export async function onRequestGet(context) {
     return new Response(
       JSON.stringify({
         origin: "cloudflare-pages",
-        version: "21.0.0",
+        version: "21.4.0",
         colo: cf.colo || "EDGE",
         tls: cf.tlsVersion || "TLSv1.3",
         http: cf.httpProtocol || "HTTP/2",
@@ -100,7 +100,7 @@ export async function onRequestGet(context) {
 
   const body = {
     origin: "cloudflare-pages",
-    version: "21.0.0",
+    version: "21.4.0",
     colo: cf.colo || "EDGE",
     country: cf.country || "XX",
     tls: cf.tlsVersion || "TLSv1.3",

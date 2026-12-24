@@ -1,6 +1,6 @@
 /**
  * GET /api/openapi.json
- * Live OpenAPI 3.1.0 specification covering all 13 Cloudflare Edge API endpoints (21.0.0).
+ * Live OpenAPI 3.1.0 specification covering all 13 Cloudflare Edge API endpoints (21.4.0).
  */
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -13,7 +13,7 @@ const SPEC = {
   openapi: "3.1.0",
   info: {
     title: "Oktafian Bayu Prakosa, S.T. - Engineering Portfolio & Verification API",
-    version: "21.0.0",
+    version: "21.4.0",
     summary: "Zero-login Cloudflare Pages Functions API featuring a Remote MCP JSON-RPC 2.0 server, IEC 60947-4-1 motor solver, grounded portfolio Q&A, JD matcher, vCard/ICS exports, SVG cards, and spam-protected contact intake.",
     contact: {
       name: "Oktafian Bayu Prakosa, S.T.",
@@ -26,7 +26,7 @@ const SPEC = {
     { url: "https://oktafianbp-portfolio.pages.dev", description: "Cloudflare Pages Global Edge" },
   ],
   paths: {
-    "/api/health": { get: { summary: "Edge runtime health & 13-endpoint inventory", responses: { "200": { description: "Healthy 21.0.0 manifest" } } } },
+    "/api/health": { get: { summary: "Edge runtime health & 13-endpoint inventory", responses: { "200": { description: "Healthy 21.4.0 manifest" } } } },
     "/api/edge-telemetry": { get: { summary: "Cloudflare PoP, TLS, HTTP protocol, geo-framing & repo CI telemetry", responses: { "200": { description: "Live Cloudflare request metadata" } } } },
     "/api/mcp": {
       get: { summary: "Remote MCP server metadata & client config snippet", responses: { "200": { description: "MCP 2025-03-26 discovery JSON" } } },

@@ -44,9 +44,12 @@ def _default_web_root() -> pathlib.Path:
     if (cand_public / "data" / "models_manifest.json").exists() or (cand_public / "data" / "node_contract.json").exists():
         return cand_public
     # When running inside workspace root: <workspace>/tools/blender-cad
-    cand_ws = TOOLS_DIR.parent.parent / "github_repositories" / "oktafianbp.github.io"
-    if (cand_ws / "data" / "models_manifest.json").exists() or (cand_ws / "data" / "node_contract.json").exists():
-        return cand_ws
+    for cand_ws in (
+        TOOLS_DIR.parent.parent / "website_portfolio" / "site",
+        TOOLS_DIR.parent.parent / "github_repositories" / "oktafianbp.github.io",
+    ):
+        if (cand_ws / "data" / "models_manifest.json").exists() or (cand_ws / "data" / "node_contract.json").exists():
+            return cand_ws
     return TOOLS_DIR / "_out_web"
 
 
