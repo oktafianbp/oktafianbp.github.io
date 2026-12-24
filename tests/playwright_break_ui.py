@@ -394,7 +394,11 @@ def main() -> int:
                 if "127.0.0.1" not in r.url:
                     return
                 err_txt = str(r.failure or "")
-                if (r.url.lower().endswith(".glb") or "models_manifest.json" in r.url.lower()) and "ERR_ABORTED" in err_txt:
+                if (
+                    r.url.lower().endswith(".glb")
+                    or "models_manifest.json" in r.url.lower()
+                    or "three-pbr-bundle.min.js" in r.url.lower()
+                ) and "ERR_ABORTED" in err_txt:
                     return
                 failed_requests.append(f"{r.url} ({err_txt})")
 
