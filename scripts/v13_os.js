@@ -204,7 +204,7 @@
         q: "How can an MNC team be confident in Oktafian's engineering accreditation, English, and availability?",
         a: "B.Eng. Electrical Engineering from Universitas Islam Indonesia is BAN-PT Unggul & IABEE accredited (Full Signatory Washington Accord), backed by Official ETS TOEFL ITP 590 Silver (Cert. 1507638, Listening 63/68 C1), immediate full-time availability from Madiun, and proven zero-incident K3 shift standby.",
         trap: "Follow-up Check: Open 7 External Proof Anchors or Recruiter 10s Brief.",
-        href: "index.html#role-matcher",
+        href: "#role-matcher",
       },
     ],
   };

@@ -328,7 +328,7 @@
       "citations": [
         {
           "label": "All 11 Projects Catalog",
-          "href": "index.html#all-projects"
+          "href": "#all-projects"
         },
         {
           "label": "Interactive Labs Hub",
@@ -366,7 +366,7 @@
       "citations": [
         {
           "label": "Education & Timeline",
-          "href": "index.html#about"
+          "href": "#about"
         },
         {
           "label": "JSON Resume v1.0",
@@ -434,11 +434,11 @@
       "citations": [
         {
           "label": "Field Relocation Globe",
-          "href": "index.html#about"
+          "href": "#about"
         },
         {
           "label": "Contact & Schedule",
-          "href": "index.html#dossier"
+          "href": "#dossier"
         }
       ],
       "followups": [
@@ -467,7 +467,7 @@
       "citations": [
         {
           "label": "Fundamentals & Troubleshooting",
-          "href": "index.html#fundamentals"
+          "href": "#fundamentals"
         },
         {
           "label": "Design System & SBOM Foundry",
@@ -543,7 +543,7 @@
         },
         {
           "label": "Data Center Value Fit",
-          "href": "index.html#role-matcher"
+          "href": "#role-matcher"
         }
       ],
       "followups": [
@@ -577,7 +577,7 @@
       "citations": [
         {
           "label": "Download 2p ATS CVs",
-          "href": "index.html#dossier"
+          "href": "#dossier"
         },
         {
           "label": "Download vCard (.vcf)",
@@ -1355,7 +1355,7 @@
         },
         {
           "label": "CI Telemetry Section",
-          "href": "index.html#telemetry"
+          "href": "#telemetry"
         }
       ],
       "followups": [
@@ -1414,11 +1414,11 @@
       "citations": [
         {
           "label": "Education & Credentials",
-          "href": "index.html#about"
+          "href": "#about"
         },
         {
           "label": "Verify Anchor 04",
-          "href": "index.html#role-matcher"
+          "href": "#role-matcher"
         }
       ],
       "followups": [
@@ -1480,11 +1480,11 @@
       "citations": [
         {
           "label": "Verify 7 Proof Anchors",
-          "href": "index.html#role-matcher"
+          "href": "#role-matcher"
         },
         {
           "label": "Standards Alignment Matrix",
-          "href": "index.html#fundamentals"
+          "href": "#fundamentals"
         }
       ],
       "followups": [

@@ -507,6 +507,11 @@ def main() -> int:
                 if clean and not _resolve_local_target(page_path, clean):
                     errors.append(f"[{rel_page}] Missing local asset/route: {clean}")
 
+        if 'http-equiv="refresh"' not in html:
+            for bad_idx_href in re.findall(r'\bhref="([^"]*index\.html(?:[#?][^"]*)?)"', prose_only, re.I):
+                if not re.match(r"^https?://", bad_idx_href, re.I):
+                    errors.append(f"[{rel_page}] Raw index.html href must use clean directory URL: {bad_idx_href}")
+
         for tag in re.findall(r"<img\b[^>]*>", prose_only, re.I):
             if "width=" not in tag or "height=" not in tag:
                 errors.append(f"[{rel_page}] <img> missing width/height: {tag[:90]}")

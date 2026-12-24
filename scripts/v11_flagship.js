@@ -142,8 +142,8 @@
           "GROUNDED GUARDRAIL · OUT OF RECORD · " + ms + " ms",
           fallbackTxt,
           [
-            { label: "Download 2p ATS CVs", href: "index.html#dossier" },
-            { label: "Verify 7 Proof Anchors", href: "index.html#role-matcher" }
+            { label: "Download 2p ATS CVs", href: "#dossier" },
+            { label: "Verify 7 Proof Anchors", href: "#role-matcher" }
           ]
         );
         trace("ASK_GUARDRAIL", "no_match q=" + q.slice(0, 32));
@@ -184,7 +184,7 @@
         document.documentElement.lang === "id"
           ? "Ajukan pertanyaan (EN atau ID) mengenai proyek PT PLN 20 kV PDKB, SCADA Motor 15 kW PT INKA, PLC Siemens S7-1200, API Laravel 11 / SHA-256, Skripsi Solar 4G LTE UII, TOEFL 590, atau kesiapan penempatan."
           : "Ask any question in English or Bahasa Indonesia about Oktafian's PT PLN 20 kV PDKB work, PT INKA 15 kW Motor SCADA, Siemens S7-1200 PLC, Laravel 11 / SHA-256 governance, UII Solar 4G LTE thesis, TOEFL 590, or availability.",
-        [{ label: document.documentElement.lang === "id" ? "Lihat Semua 9 Proyek Terverifikasi" : "All 9 Verified Projects", href: "index.html#work" }]
+        [{ label: document.documentElement.lang === "id" ? "Lihat Semua 9 Proyek Terverifikasi" : "All 9 Verified Projects", href: "#work" }]
       );
     }
     if (typeof askDialog.showModal === "function" && !askDialog.open) askDialog.showModal();

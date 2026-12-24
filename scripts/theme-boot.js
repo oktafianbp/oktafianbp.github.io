@@ -33,6 +33,20 @@
     enableDeferredCss();
   }
 
+  // Canonicalize address bar on HTTP(S): collapse duplicate slashes and strip trailing /index.html.
+  var rawPath = window.location.pathname || "/";
+  var cleanPath = rawPath.replace(/\/{2,}/g, "/").replace(/\/index\.html$/i, "/");
+  if (
+    window.location.protocol !== "file:" &&
+    rawPath !== cleanPath &&
+    typeof history !== "undefined" &&
+    typeof history.replaceState === "function"
+  ) {
+    try {
+      history.replaceState(null, "", cleanPath + (window.location.search || "") + (window.location.hash || ""));
+    } catch (_rp) {}
+  }
+
   // Pure build-time static /id/ pages need zero runtime JS text hydration.
   if (root.getAttribute("data-static-lang") === "id") {
     root.lang = "id";
@@ -44,14 +58,7 @@
   try {
     var sp = new URLSearchParams(window.location.search);
     var qLang = sp.get("lang");
-    var rawPath = window.location.pathname || "/";
-    var cleanPath = rawPath.replace(/\/{2,}/g, "/");
-    if (window.location.protocol !== "file:" && rawPath !== cleanPath && typeof history !== "undefined" && typeof history.replaceState === "function") {
-      try {
-        history.replaceState(null, "", cleanPath + (window.location.search || "") + (window.location.hash || ""));
-      } catch (_rp) {}
-    }
-    var normPath = cleanPath.replace(/\/index\.html$/i, "/");
+    var normPath = cleanPath;
     var legacySlugMap = {
       "/projects/pln-20kv-pdkb-solar/": "/projects/pln-20kv-pdkb/",
       "/projects/pln-20kv-pdkb-solar": "/projects/pln-20kv-pdkb/",

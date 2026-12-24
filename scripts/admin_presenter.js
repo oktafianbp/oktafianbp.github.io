@@ -136,7 +136,7 @@
     '<div class="tel-row"><span>/api/health</span><code id="tel-health">Standby</code></div>' +
     '<div class="tel-row"><span>WebGL Slots</span><code id="tel-webgl">0/4</code></div>' +
     '<div class="tel-row"><span>3D Assets</span><code id="tel-glb">10 GLB · 669.6 KB</code></div>' +
-    '<div class="tel-row"><span>SW Cache</span><code id="tel-sw">obp-workspace-v21-2-0</code></div>' +
+    '<div class="tel-row"><span>SW Cache</span><code id="tel-sw">obp-workspace-v21-4-1</code></div>' +
     '</div>';
   document.body.appendChild(telDialog);
 

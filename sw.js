@@ -1,10 +1,8 @@
 /* Service worker: network-first HTML/CSS/JS with MIME validation and lean core-shell precache. */
-const CACHE_NAME = "obp-workspace-v21-4-0";
+const CACHE_NAME = "obp-workspace-v21-4-1";
 const CORE_ASSETS = [
   "./",
-  "./index.html",
   "./id/",
-  "./id/index.html",
   "./manifest.webmanifest",
   "./resume.json",
   "./styles/core.min.css?v=21.4.0",
@@ -84,7 +82,7 @@ self.addEventListener("fetch", (event) => {
             if (hit) return hit;
             if (req.mode === "navigate") {
               const isRoot = url.pathname === "/" || url.pathname === "/index.html";
-              return caches.match(isRoot ? "./index.html" : "./404.html");
+              return caches.match(isRoot ? "./" : "./404.html");
             }
             return undefined;
           })

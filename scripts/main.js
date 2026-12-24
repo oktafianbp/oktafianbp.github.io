@@ -711,6 +711,10 @@
   }
 
   function navTo(rel) {
+    if (rel && rel.charAt(0) === "#" && document.getElementById(rel.slice(1))) {
+      window.location.hash = rel;
+      return;
+    }
     window.location.href = ROOT + rel;
   }
 
@@ -723,16 +727,16 @@
     { label: "Ask Project Details & Availability [?] (EN / ID)", meta: "Q&A", keys: "ask q&a availability pln inka toefl iabee question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
     { label: "Open Recruiter Evaluation Checklist (5-Line Brief)", meta: "HR", keys: "checklist recruiter hr evaluation summary brief copy", run: function () { var b = document.querySelector("[data-open-scorecard]"); if (b) b.click(); } },
     { label: "Verify 5 Core External Proofs (DOI, DSpace, ETS, PLN/INKA)", meta: "Verify", keys: "verify ledger proof doi dspace toefl sbom authenticity", run: function () { var b = byId("verify-open-btn") || document.querySelector("[data-open-verify]"); if (b) b.click(); } },
-    { label: "Start 30-Second Fundamentals Check (#fundamentals)", meta: "Check", keys: "troubleshoot drill quiz physics iec ct emc e-stop", run: function () { navTo("index.html#troubleshoot-drill"); } },
+    { label: "Start 30-Second Fundamentals Check (#fundamentals)", meta: "Check", keys: "troubleshoot drill quiz physics iec ct emc e-stop", run: function () { navTo("#troubleshoot-drill"); } },
     { label: "Run Live Edge Self-Test (13 Cloudflare Edge APIs)", meta: "Edge", keys: "cloudflare edge self-test openapi card health latency 13", run: function () { var b = byId("btn-edge-selftest"); if (b) { b.scrollIntoView({ behavior: "smooth" }); b.click(); } } },
     { label: "Download Contact vCard (.vcf)", meta: "Export", keys: "vcard vcf contact outlook save", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/vcard", "_blank", "noopener,noreferrer"); } },
     { label: "Open First-Principles Engineering ROI Estimator", meta: "Bench", keys: "roi calculator estimator kwh capex etag", run: function () { var t = byId("tab-roi"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); } },
-    { label: "Unified Day-1 Overview & Proof Index", meta: "Overview", keys: "overview summary value track proof cv", run: function () { navTo("index.html#role-matcher"); } },
-    { label: "Fundamentals-First Troubleshooting Log (4 Field Cases)", meta: "Proof", keys: "fundamentals troubleshooting debug emc rtos plc", run: function () { navTo("index.html#fundamentals"); } },
+    { label: "Unified Day-1 Overview & Proof Index", meta: "Overview", keys: "overview summary value track proof cv", run: function () { navTo("#role-matcher"); } },
+    { label: "Fundamentals-First Troubleshooting Log (4 Field Cases)", meta: "Proof", keys: "fundamentals troubleshooting debug emc rtos plc", run: function () { navTo("#fundamentals"); } },
     { label: "Run Motor SCADA 5-Stage Auto-FAT Commissioning", meta: "Auto", keys: "motor scada auto fat sequence commissioning iec60947", run: function () { var t = document.querySelector("[data-sim-tab='sim-motor-scada']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("motor-btn-auto-fat"); if (b) b.click(); } },
     { label: "Start Siemens S7-1200 PLC Auto-Cycle Bottling Loop", meta: "Auto", keys: "plc s7-1200 auto cycle conveyor valve interlock", run: function () { var t = document.querySelector("[data-sim-tab='sim-plc-s7']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("plc-btn-autocycle"); if (b) b.click(); } },
     { label: "Probe All 13 Live Cloudflare Edge APIs (ms latency)", meta: "Edge", keys: "cloudflare edge api probe health jd-match dossier ics 13", run: function () { var p = byId("edge-automation-panel"); if (p) p.scrollIntoView({ behavior: "smooth" }); var b = byId("edge-probe-all-btn"); if (b) b.click(); } },
-    { label: "Flagship Works Overview", meta: "Home", keys: "top work portfolio", run: function () { navTo("index.html#work"); } },
+    { label: "Flagship Works Overview", meta: "Home", keys: "top work portfolio", run: function () { navTo("#work"); } },
     { label: "Case Study 01: 15 kW Motor SCADA", meta: "Project", keys: "motor scada pm2230 modbus", run: function () { navTo("projects/motor-scada/"); } },
     { label: "Case Study 02: 20 kV Distribution & PDKB Reliability (Intern)", meta: "Project", keys: "pln pdkb saidi saifi 20kv distribution", run: function () { navTo("projects/pln-20kv-pdkb/"); } },
     { label: "Case Study 03: Solar-Powered LED Street Lighting Study (RTH Cingkrang)", meta: "Project", keys: "kkn solar led jupamu cingkrang tepus", run: function () { navTo("projects/kkn-rth-cingkrang-solar/"); } },
@@ -742,17 +746,17 @@
     { label: "Case Study 07: ESP32 Multi-Sensor Forest Fire Early Warning", meta: "Project", keys: "fire ews esp32 mq135 dht11 ir flame", run: function () { navTo("projects/forest-fire-ews/"); } },
     { label: "Case Study 08: ESP32 Hydroponic Climate & Ultrasonic Telemetry", meta: "Project", keys: "hydroponic esp32 dht22 hcsr04 php mysql", run: function () { navTo("projects/hydroponic-telemetry/"); } },
     { label: "Case Study 09: Dual-Controller Smart Parking Safety Telemetry", meta: "Project", keys: "parking arduino esp8266 uart tcrt5000 ldr", run: function () { navTo("projects/smart-parking-telemetry/"); } },
-    { label: "All Verified Skills & Specializations (L0-L4)", meta: "Skills", keys: "skills matrix specialization plc scada laravel python puil", run: function () { navTo("index.html#skills-matrix"); } },
+    { label: "All Verified Skills & Specializations (L0-L4)", meta: "Skills", keys: "skills matrix specialization plc scada laravel python puil", run: function () { navTo("#skills-matrix"); } },
     { label: "All 9 Zero-Login Colab Engineering Reports (+2 WASM)", meta: "Labs", keys: "colab pandapower pvlib tinyml var roc hydroponic parking wasm marimo", run: function () { navTo("labs/"); } },
     { label: "Live Python WASM: Lab 02 Motor Inrush (marimo)", meta: "WASM", keys: "wasm pyodide marimo motor inrush ct", run: function () { navTo("labs/02-iec60947-motor-inrush-ct/wasm/"); } },
     { label: "Live Python WASM: Lab 06 S7-1200 PLC (marimo)", meta: "WASM", keys: "wasm pyodide marimo siemens plc s7-1200", run: function () { navTo("labs/06-plc-s7-1200-scan-interlock/wasm/"); } },
     { label: "Open Multi-Channel Contact & .ics Builder", meta: "Hire", keys: "gmail contact email hire interview ics linkedin", run: function () { var b = document.querySelector("[data-open-contact]"); if (b) b.click(); } },
     { label: "Download JSON Resume v1.0.0 (resume.json)", meta: "JSON", keys: "json resume schema api machine readable", run: function () { window.open(ROOT + "resume.json", "_blank", "noopener,noreferrer"); } },
     { label: "Inspect Live Edge API /api/dossier (JSON)", meta: "Edge", keys: "edge api dossier json cloudflare", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/dossier", "_blank", "noopener,noreferrer"); } },
-    { label: "Interactive SCADA Workbench", meta: "Bench", keys: "simulator twin waveform", run: function () { navTo("index.html#simulators"); } },
-    { label: "Experience, STAR Leadership & Coursework", meta: "About", keys: "timeline star pln inka iabee toefl", run: function () { navTo("index.html#about"); } },
+    { label: "Interactive SCADA Workbench", meta: "Bench", keys: "simulator twin waveform", run: function () { navTo("#simulators"); } },
+    { label: "Experience, STAR Leadership & Coursework", meta: "About", keys: "timeline star pln inka iabee toefl", run: function () { navTo("#about"); } },
     { label: "MADR v4 Architecture Decisions (6)", meta: "Modal", keys: "adr decisions trade-off", run: openAdrModal },
-    { label: "Download Unified Master CV (EN/ID) & 8-Page Monograph", meta: "CV", keys: "resume pdf master cv monograph dossier", run: function () { navTo("index.html#dossier"); } },
+    { label: "Download Unified Master CV (EN/ID) & 8-Page Monograph", meta: "CV", keys: "resume pdf master cv monograph dossier", run: function () { navTo("#dossier"); } },
     { label: "Toggle Light / Carbon Dark Theme", meta: "Action", keys: "theme mode color", run: function () { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true); } },
     { label: "Switch Language (EN / ID)", meta: "Action", keys: "language bahasa indonesia", run: toggleLang },
     { label: "Copy Email (ooktafian77@gmail.com)", meta: "Action", keys: "email contact copy", run: function () { copyText("ooktafian77@gmail.com", "Copied ooktafian77@gmail.com to clipboard."); } }
@@ -824,7 +828,7 @@
                 label: sk.name + " (" + row.layer + " " + tier + ")",
                 meta: "Skill",
                 keys: [sk.name, row.domain, row.layer, tier].join(" "),
-                run: function () { navTo(sk.href || "index.html#skills-matrix"); }
+                run: function () { navTo(sk.href || "#skills-matrix"); }
               });
             });
           });
@@ -835,7 +839,7 @@
             label: "Standard: " + st.domain + " - " + st.standards,
             meta: "Standard",
             keys: [st.domain, st.standards, st.stack].join(" "),
-            run: function () { navTo("index.html#standards"); }
+            run: function () { navTo("#standards"); }
           });
         });
 
