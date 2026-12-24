@@ -1836,6 +1836,7 @@
   }
 
   window.OBP3D_PBR = {
+    bootNow: bootOnce,
     refreshScrollTriggers: refreshScrollTriggersDebounced,
     setExplode: function (id, pct) {
       slots.forEach(function (s) {

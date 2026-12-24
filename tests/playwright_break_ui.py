@@ -1014,9 +1014,7 @@ def main() -> int:
             if p_r.evaluate("() => document.documentElement.getAttribute('data-3d-mode')") != "full":
                 failures.append("REV 19.2: #engine3d-mode-btn failed to switch back to full mode.")
 
-            # (3) 2D Schematic object-fit: contain & non-overlapping toolbar
-            p_r.click("#hero-3d-toggle")
-            p_r.wait_for_timeout(80)
+            # (3) 2D Schematic object-fit: contain & non-overlapping toolbar, then first click loads 3D live
             sch_chk = p_r.evaluate("""() => {
                 const img = document.querySelector('#hero-3d-wrap .hero-schematic-img');
                 const tb = document.querySelector('#hero-3d-wrap .hero-3d-toolbar');
@@ -1028,6 +1026,11 @@ def main() -> int:
             }""")
             if not sch_chk.get("ok"):
                 failures.append(f"REV 19.2: Hero 2D schematic contain/non-overlap failed: {sch_chk}")
+            p_r.click("#hero-3d-toggle")
+            try:
+                p_r.wait_for_function("() => document.getElementById('hero-3d-wrap')?.classList.contains('is-3d-live')", timeout=8000)
+            except Exception:
+                failures.append("REV 19.2: First click on #hero-3d-toggle failed to enter .is-3d-live mode.")
 
             # (4) Sticky Modal & 5+2 Proof Ledger (#verify-dialog)
             p_r.click("#verify-open-btn")

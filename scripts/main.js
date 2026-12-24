@@ -1411,6 +1411,7 @@
     if (!document.body || document.body.getAttribute("data-defer-3d") !== "1") return;
     var bundlePromise = null;
     var queuedSlots = [];
+    var pendingHeroReplay = false;
     var files = [
       "scripts/v14_3d_studio.js?v=21.4.1",
       "scripts/v15_webgl_core.js?v=21.4.1",
@@ -1428,18 +1429,28 @@
         document.head.appendChild(s);
       });
     }
-    function ensure3dLoaded() {
-      if (bundlePromise) return bundlePromise;
-      bundlePromise = loadSeq(0).then(function () {
-        if (window.OBP3D_PBR && typeof window.OBP3D_PBR.loadSlotById === "function") {
-          queuedSlots.splice(0).forEach(function (id) { window.OBP3D_PBR.loadSlotById(id); });
-        }
-      });
+    function ensure3dLoaded(bootImmediate) {
+      if (!bundlePromise) {
+        bundlePromise = loadSeq(0).then(function () {
+          if (bootImmediate && window.OBP3D_PBR && typeof window.OBP3D_PBR.bootNow === "function") {
+            window.OBP3D_PBR.bootNow();
+          }
+          if (window.OBP3D_PBR && typeof window.OBP3D_PBR.loadSlotById === "function") {
+            queuedSlots.splice(0).forEach(function (id) { window.OBP3D_PBR.loadSlotById(id); });
+          }
+        });
+      } else if (bootImmediate) {
+        bundlePromise = bundlePromise.then(function () {
+          if (window.OBP3D_PBR && typeof window.OBP3D_PBR.bootNow === "function") {
+            window.OBP3D_PBR.bootNow();
+          }
+        });
+      }
       return bundlePromise;
     }
     if (!window.OBP3D_PBR) {
       window.OBP3D_PBR = {
-        loadSlotById: function (id) { queuedSlots.push(id); return ensure3dLoaded(); },
+        loadSlotById: function (id) { queuedSlots.push(id); return ensure3dLoaded(true); },
         getNodeNames: function () { return []; },
         auditViewCombo: function () { return null; },
       };
@@ -1476,9 +1487,27 @@
     document.addEventListener("pointerdown", function (ev) {
       if (ev.target && ev.target.closest && ev.target.closest("#hero-3d-wrap, [data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode]")) {
         if (ev.target.closest("#engine3d-mode-btn")) return;
-        ensure3dLoaded();
+        ensure3dLoaded(false);
       }
     }, { passive: true });
+    document.addEventListener("click", function (ev) {
+      var heroBtn = ev.target && ev.target.closest ? ev.target.closest("#hero-3d-toggle") : null;
+      if (heroBtn) {
+        if (heroBtn.dataset.pbrHeroHandled === "1") return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (pendingHeroReplay) return;
+        pendingHeroReplay = true;
+        ensure3dLoaded(true).then(function () {
+          pendingHeroReplay = false;
+          if (heroBtn.dataset.pbrHeroHandled === "1") heroBtn.click();
+        });
+        return;
+      }
+      if (ev.target && ev.target.closest && ev.target.closest("[data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode]")) {
+        ensure3dLoaded(true);
+      }
+    }, true);
     if ("IntersectionObserver" in window) {
       var io3d = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -1514,6 +1543,16 @@
       }
     });
     window.addEventListener("load", function () {
+      if (typeof navigator.serviceWorker.getRegistrations === "function") {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+          regs.forEach(function (r) {
+            var sc = (r && r.scope) ? String(r.scope) : "";
+            if (sc.replace(/^https?:\/\//i, "").indexOf("//") !== -1) {
+              r.unregister().catch(function () {});
+            }
+          });
+        }).catch(function () {});
+      }
       navigator.serviceWorker.register(ROOT + "sw.js", { updateViaCache: "none" })
         .then(function (reg) { if (reg && typeof reg.update === "function") reg.update().catch(function () {}); })
         .catch(function () {});
