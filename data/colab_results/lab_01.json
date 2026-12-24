@@ -157,7 +157,7 @@
     "window_a_saifi_without_sum": 7.15,
     "window_a_saifi_with_sum": 2.26,
     "window_a_saifi_reduction_pct": 68.39,
-    "cumulative_kwh_status": "BELUM_TERBUKTI (90.0 kWh discrepancy pending physical signed ledger audit)",
+    "cumulative_kwh_status": "UNVERIFIED (90.0 kWh discrepancy pending physical signed ledger audit)",
     "solar_field_study_doi": "10.66031/jupamu.v1i3.297",
     "solar_dispatch_evidence_level": "simulation (illustrative dusk-to-dawn LDR curve; 0 W daytime load 06:00-17:00 WIB)",
     "monthly_ledger": [

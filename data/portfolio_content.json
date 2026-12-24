@@ -366,8 +366,8 @@
       "ownership": "Individual execution: schematic, panel wiring, FreeRTOS firmware & Web HMI (supervisor gave raw initial flow concept)",
       "hero_summary": "Industrial 15 kW air compressors draw high startup currents that cause nuisance trips, while Wi-Fi tasks stall single-core controllers. I individually designed, wired, and bench-tested a dual-core ESP32 protection and Web SCADA panel at PT INKA (Persero). Core 1 runs 500 ms Modbus/PT100 protection with bench-verified 7.0 s debounce and NVS latching across 5 kV optocouplers from the 10 ms Core 0 Web HMI.",
       "context_paragraphs": [
-        "Three-phase 15 kW industrial air compressors draw heavy Direct-On-Line (DOL) startup surges modeled at roughly 180 A. A single-loop microcontroller handling both protection and Wi-Fi telemetry risks missing overcurrent faults during network reconnects, while undersized 50/5 A current transformers saturate during startup.",
-        "In the as-built prototype (`sistemproteksimotor_pm2230.ino`), I set nominal current at 25.64 A and active-power trip at 16.50 kW. Against a realistic [[IE3|International Efficiency Class 3]] nameplate (16.30 kW electrical input, 29.14 A full-load), the 16.50 kW ceiling leaves only a 0.20 kW margin, so Rev B raises the power trip above 18.75 kW."
+        "Three-phase 15 kW industrial air compressors draw heavy Direct-On-Line (DOL) startup surges modeled at roughly 180 A. A single-loop microcontroller risks missing faults during Wi-Fi reconnects, while undersized 50/5 A current transformers saturate on startup.",
+        "In the as-built prototype (`sistemproteksimotor_pm2230.ino`), I set nominal current at 25.64 A and active-power trip at 16.50 kW. Against a realistic [[IE3|International Efficiency Class 3]] nameplate (16.30 kW input, 29.14 A full-load), margin drops to 0.20 kW. Rev B raises the power trip above 18.75 kW."
       ],
       "system_flow": [
         {
@@ -650,10 +650,10 @@
       },
       "card_summary": "Planned 20 kV feeder shutdowns interrupt downstream customers and inflate utility outage indices. During my PT PLN UP3 Surakarta internship, I built Python IEEE 1366 reliability scripts proving Window A SAIDI fell 53.4% and SAIFI fell 68.4%.",
       "ownership": "Individual Python IEEE 1366 & pandapower scripts (from provided Excel logs); PEPARNAS XVII 20 kV standby with ULTG, UP3 & vendor teams",
-      "hero_summary": "Scheduled 20 kV feeder shutdowns cut downstream power and raise utility outage indices, while mixed spreadsheets skew reliability audits. During my Engineering Internship (Kerja Praktik) at PT PLN UP3 Surakarta, I supported PEPARNAS XVII 20 kV standby with ULTG, UP3, and vendor teams and individually built Python IEEE 1366 and pandapower scripts verifying Window A SAIDI fell 53.4% and SAIFI fell 68.4%.",
+      "hero_summary": "Scheduled 20 kV feeder shutdowns cut downstream power and raise utility outage indices. During my Engineering Internship (Kerja Praktik) at PT PLN UP3 Surakarta, I supported PEPARNAS XVII 20 kV standby with ULTG, UP3, and vendor teams. I also individually built Python IEEE 1366 and pandapower scripts verifying Window A SAIDI fell 53.4% and SAIFI fell 68.4%.",
       "context_paragraphs": [
-        "Utility distribution crews face a constant tension between maintaining energized 20 kV feeders and preventing customer blackouts. During the national PEPARNAS XVII event at PT PLN UP3 Surakarta, live 20 kV switchgear required strict [[HSE|Health, Safety, and Environment]] standby alongside ULTG, UP3, and vendor teams so critical venues stayed continuously energized.",
-        "Using provided 2024 operational Excel logs, I independently wrote Python [[IEEE 1366|IEEE Guide for Electric Power Distribution Reliability Indices]] and `pandapower` scripts to quantify [[PDKB|Pekerjaan Dalam Keadaan Bertegangan (Live-Line Maintenance)]] performance honestly. Excluding February, which lacks a non-PDKB baseline, isolates one uniform five-month Window A dataset without mixing denominators."
+        "Utility distribution crews balance energized 20 kV maintenance against customer blackouts. During PEPARNAS XVII at PT PLN UP3 Surakarta, live 20 kV switchgear required strict [[HSE|Health, Safety, and Environment]] standby. ULTG, UP3, and vendor teams kept critical venues continuously energized.",
+        "Using provided 2024 operational Excel logs, I independently built Python [[IEEE 1366|IEEE Guide for Electric Power Distribution Reliability Indices]] and `pandapower` scripts to audit [[PDKB|Pekerjaan Dalam Keadaan Bertegangan (Live-Line Maintenance)]] performance. Excluding February (missing non-PDKB baseline) isolates one uniform five-month Window A dataset."
       ],
       "system_flow": [
         {
@@ -741,7 +741,7 @@
       "cats": "power",
       "is_primary": false,
       "badge": "COMMUNITY SOLAR LED STUDY · JUPAMU DOI",
-      "title": "Community-Service Solar LED Lighting Study (RTH Cingkrang)",
+      "title": "Community-Service Solar LED Lighting Study (Community Park / RTH Cingkrang)",
       "org": "KKN UII Angkatan 70 · Field Technical Team Leader (5 EE Peers) & JUPAMU Co-Author · Jan - Feb 2025",
       "summary": "Led five Electrical Engineering peers in proposing, designing, installing, and testing six standalone solar-powered LED lighting points at Community Park (RTH Cingkrang), Gunung Kidul (coordinating poles and foundations with Civil & Architecture KKN peers; ~11 to 12 h/night over ~1 week). Published as co-author in JUPAMU Vol. 1 No. 3 (first author Hasbi Nur Prasetyo Wisudawan, DOI 10.66031/jupamu.v1i3.297).",
       "metrics": [
@@ -946,10 +946,10 @@
       },
       "card_summary": "Rural public parks often lack evening lighting because grid trenching and monthly bills exceed village budgets. Leading five Electrical Engineering peers, I deployed six standalone solar LED poles running 11 to 12 hours per night.",
       "ownership": "Field Technical Team Leader (5 EE peers: idea, proposal, planning, lamp selection, siting, installation & runtime test) + Civil/Architecture KKN pole coordination; JUPAMU Co-Author",
-      "hero_summary": "Rural community parks often remain dark after dusk because grid trenching and recurring electricity bills exceed village budgets. As Technical Team Leader of five Electrical Engineering peers during KKN UII Angkatan 70, I led the proposal, siting, lamp selection, installation, and runtime testing of six standalone solar LED poles at Community Park (RTH Cingkrang), achieving 11 to 12 hours nightly and co-authoring JUPAMU Vol. 1 No. 3.",
+      "hero_summary": "Rural community parks often remain dark after dusk because grid trenching and power bills exceed village budgets. As Technical Team Leader of five Electrical Engineering peers during KKN UII Angkatan 70, I led the proposal, siting, lamp selection, installation, and runtime tests. Six standalone solar LED poles at Community Park (RTH Cingkrang) ran 11 to 12 hours nightly and were published in JUPAMU Vol. 1 No. 3.",
       "context_paragraphs": [
-        "Community Park (RTH Cingkrang) in Gunung Kidul lacked evening lighting across its stage, garden, and parking areas. Because utility trenching exceeded the village budget, our five-student Electrical Engineering team delivered six standalone solar [[LED|Light-Emitting Diode]] poles while coordinating pole structures and foundations with Civil and Architecture peers.",
-        "Roughly one week of field observation verified 11 to 12 hours of nightly lighting, with shorter runtime under overcast skies. Results were published in [[JUPAMU|Jurnal Pengabdian Masyarakat UII]] Vol. 1 No. 3 (May 2026, DOI `10.66031/jupamu.v1i3.297`), paired with an exploratory Python battery-reserve model."
+        "Community Park (RTH Cingkrang) in Gunung Kidul lacked evening lighting across its stage, garden, and parking areas. Utility trenching exceeded the village budget. Our five-student Electrical Engineering team delivered six standalone solar [[LED|Light-Emitting Diode]] poles and coordinated structures with Civil and Architecture peers.",
+        "One week of field observation verified 11 to 12 hours of nightly lighting, with shorter runtime under overcast skies. Results were published in [[JUPAMU|Jurnal Pengabdian Masyarakat UII]] Vol. 1 No. 3 (May 2026, DOI `10.66031/jupamu.v1i3.297`), paired with an exploratory Python battery-reserve model."
       ],
       "system_flow": [
         {
@@ -1857,8 +1857,8 @@
       "ownership": "2-person UII B.Eng. Final Thesis team (Oktafian Bayu Prakosa & Muhammad Nur Salam): solar mast build, field testing & Arduino UNO/SIM7000E firmware",
       "hero_summary": "Remote paddy fields lack mains electricity and Wi-Fi coverage needed for continuous soil monitoring. Together with thesis partner Muhammad Nur Salam at UII, I fabricated and field-deployed a 2.2 m off-grid solar 4G LTE telemetry pole archived in UII DSpace 58423. Field measurements verified 93.34% FC-28 moisture accuracy across 50 samples, 11.56 to 12.60 V loaded SLA stability, and local MicroSD SPI logging.",
       "context_paragraphs": [
-        "Remote paddy plots lack grid outlets and Wi-Fi coverage for continuous irrigation monitoring. Our two-person UII thesis team pivoted from an initial ESP32 and 3.0 m mast to a rugged 2.2 m solar pole powered by a 12 V 7 Ah [[SLA|Sealed Lead-Acid]] battery, [[PWM|Pulse-Width Modulation]] charge controller, and XL4015 buck converter.",
-        "An Arduino UNO reads FC-28 moisture and TCS3200 soil-color sensors, logs locally to MicroSD [[SPI|Serial Peripheral Interface]], and pushes SIM7000E 4G LTE alerts to Blynk and SMS. Lab 03 benchmarks 56-byte Gaussian Naive Bayes weights within the 2 KB SRAM limit."
+        "Remote paddy plots lack grid outlets and Wi-Fi coverage for continuous irrigation monitoring. Our two-person UII thesis team pivoted from an initial ESP32 and 3.0 m mast to a rugged 2.2 m solar pole. Power comes from a 12 V 7 Ah [[SLA|Sealed Lead-Acid]] battery, [[PWM|Pulse-Width Modulation]] charge controller, and XL4015 buck converter.",
+        "An Arduino UNO reads FC-28 moisture and TCS3200 soil-color sensors, logs locally to MicroSD [[SPI|Serial Peripheral Interface]], and sends SIM7000E 4G LTE alerts to Blynk and SMS. Lab 03 benchmarks 56-byte Gaussian Naive Bayes weights within 2 KB SRAM."
       ],
       "system_flow": [
         {
@@ -2164,8 +2164,8 @@
       "ownership": "2-person UII team project (Oktafian Bayu Prakosa & Muhammad Daffa Aqil): perfboard soldering, ESP32 voting firmware & companion Lab 05 ROC simulation",
       "hero_summary": "Single gas or flame detectors trigger frequent outdoor false alarms from sunlight glare, humidity drift, or cooking smoke. Together with teammate Muhammad Daffa Aqil at UII, I soldered and programmed an autonomous ESP32 three-sensor fire early-warning node. Bench hardware fuses IR flame, DHT11 heat, and MQ-135 gas into local OLED and siren escalation, while Lab 05 simulates 97.8% sensitivity and 89% fewer false alarms.",
       "context_paragraphs": [
-        "Outdoor wildfire monitoring fails when alarms depend on a single sensor threshold. Sunlight reflections can trigger standalone [[IR|Infrared]] flame receivers, while ambient humidity shifts or camp smoke saturate MQ-135 gas cells even when no combustion hazard exists.",
-        "Our two-person UII team soldered an autonomous ESP32 perfboard node fusing three orthogonal modalities into a local four-state machine (Stage 0 Safe through Stage 3 Confirmed Siren) with an SSD1306 [[OLED|Organic Light-Emitting Diode]] display. Because outdoor burn trials were unsafe on campus, companion 50,000-frame [[ROC|Receiver Operating Characteristic]] metrics in Lab 05 are strictly labeled Simulation."
+        "Outdoor wildfire monitoring fails when alarms depend on a single sensor threshold. Sunlight reflections can trigger standalone [[IR|Infrared]] flame receivers, while ambient humidity shifts or camp smoke saturate MQ-135 gas cells without real fire.",
+        "Our two-person UII team soldered an autonomous ESP32 perfboard node with an SSD1306 [[OLED|Organic Light-Emitting Diode]] display. It fuses three orthogonal sensors into a four-state machine (Stage 0 Safe through Stage 3 Confirmed Siren). Because campus burn trials were unsafe, Lab 05 50,000-frame [[ROC|Receiver Operating Characteristic]] metrics are strictly labeled Simulation."
       ],
       "system_flow": [
         {
