@@ -103,9 +103,12 @@ self.addEventListener("fetch", (event) => {
             if (hit) return hit;
             if (req.mode === "navigate") {
               const isRoot = url.pathname === "/" || url.pathname === "/index.html";
-              return caches.match(isRoot ? "./" : "./404.html");
+              return caches.match(isRoot ? "./" : "./404.html").then((fallback) => {
+                if (fallback) return fallback;
+                return caches.match("./").then((rootHit) => rootHit || Response.error());
+              });
             }
-            return undefined;
+            return Response.error();
           })
         )
     );
@@ -121,7 +124,7 @@ self.addEventListener("fetch", (event) => {
             if (isValidMimeForPath(url.pathname, res)) cache.put(req, res.clone());
             return res;
           })
-          .catch(() => cached);
+          .catch(() => cached || Response.error());
         return cached || networkFetch;
       })
     )

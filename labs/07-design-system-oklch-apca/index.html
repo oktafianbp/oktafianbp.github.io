@@ -325,36 +325,38 @@
       <summary data-i18n="lab.fold_code">Expand Executed Python Cell Excerpt</summary>
       <div class="code-panel">
         <div class="code-panel-head"><span>Python 3 (Executed in Notebook)</span><span>0 Errors</span></div>
-        <pre class="code-pre"><code><span class="tok-cmt">#@title 3. Export 300 DPI APCA Lc &amp; Bridge Security SVG</span>
+        <pre class="code-pre"><code><span class="tok-cmt">#@title 3. Export 300 DPI APCA Lc &amp; Edge Rate-Limit Security SVG</span>
 fig, (ax1, ax2) = plt.subplots(<span class="tok-num">1</span>, <span class="tok-num">2</span>, figsize=(<span class="tok-num">11.2</span>, <span class="tok-num">4.3</span>), dpi=<span class="tok-num">130</span>)
 fig.patch.set_facecolor('#FFFFFF')
 
 y_pos = np.arange(len(matrix_df))
 lcs = matrix_df['Abs_APCA_Lc'].tolist()
-bars = ax1.barh(y_pos, lcs, color='#0B5D4E', height=<span class="tok-num">0.62</span>)
+ax1.barh(y_pos, lcs, color='#0B5D4E', height=<span class="tok-num">0.62</span>)
 ax1.axvline(min_apca_lc_body, color='#A14B08', linestyle='--', linewidth=<span class="tok-num">1.4</span>, label=f'Body Floor Lc={min_apca_lc_body:.0f}')
 ax1.set_yticks(y_pos)
 ax1.set_yticklabels(matrix_df['Pair'].tolist(), fontsize=<span class="tok-num">7.5</span>)
 ax1.set_xlabel('|APCA Lc| Perceptual Contrast Score', fontsize=<span class="tok-num">9</span>)
 ax1.set_title('W3C DTCG Palette Perceptual Contrast Audit', fontsize=<span class="tok-num">10</span>, fontweight='bold', color='#<span class="tok-num">111315</span>')
-ax1.legend(frameon=False, fontsize=<span class="tok-num">8</span>, loc='lower right')
+ax1.set_xlim(<span class="tok-num">0</span>, <span class="tok-num">114</span>)
+ax1.legend(frameon=True, facecolor='#FFFFFF', edgecolor='#<span class="tok-num">767676</span>', framealpha=<span class="tok-num">1.0</span>, fontsize=<span class="tok-num">8</span>, loc='upper right')
 ax1.spines['top'].set_visible(False)
 ax1.spines['right'].set_visible(False)
 
-cats = ['Allowed Auth Checks\n(Before Lockout)', 'Blocked by CacheService\n(HTTP <span class="tok-num">429</span> Lockout)']
-counts = [passed_to_pin_check, blocked_at_429]
+cats = ['Allowed Requests\n(Before Lockout)', 'Blocked by Rate-Limiter\n(HTTP <span class="tok-num">429</span> Lockout)']
+counts = [passed_to_check, blocked_at_429]
 b2 = ax2.bar(cats, counts, color=['#A14B08', '#0B5D4E'], width=<span class="tok-num">0.45</span>)
 <span class="tok-kw">for</span> b, v in zip(b2, counts):
     ax2.text(b.get_x() + b.get_width()/<span class="tok-num">2</span>, v + <span class="tok-num">0.6</span>, <span class="tok-kw">str</span>(v), ha='center', fontsize=<span class="tok-num">9.5</span>, fontweight='bold', color='#<span class="tok-num">111315</span>')
 ax2.set_ylim(<span class="tok-num">0</span>, max(counts) + <span class="tok-num">5</span>)
 ax2.set_ylabel('Requests out of <span class="tok-num">25</span> Rapid Probes', fontsize=<span class="tok-num">9</span>)
-ax2.set_title(f'Apps Script Brute-Force Lockout ({lockout_max_attempts} Fails / {lockout_window_min}m)', fontsize=<span class="tok-num">10</span>, fontweight='bold', color='#<span class="tok-num">111315</span>')
+ax2.set_title(f'Edge Rate-Limit Lockout ({lockout_max_attempts} Fails / {lockout_window_min}m)', fontsize=<span class="tok-num">10</span>, fontweight='bold', color='#<span class="tok-num">111315</span>')
 ax2.grid(axis='y', linestyle='--', alpha=<span class="tok-num">0.35</span>, color='#DCDCD6')
 ax2.spines['top'].set_visible(False)
 ax2.spines['right'].set_visible(False)
 
 plt.tight_layout()
-fig.savefig(doc_dir / 'colab_07_oklch_apca_matrix.svg', format='svg', bbox_inches='tight')
+svg_dir = pathlib.Path('../assets/diagrams') <span class="tok-kw">if</span> pathlib.Path('../assets/diagrams').exists() <span class="tok-kw">else</span> pathlib.Path('.')
+fig.savefig(svg_dir / 'colab_07_oklch_apca_matrix.svg', format='svg', bbox_inches='tight')
 plt.show()
 print('NB07_EXPORT_OK')</code></pre>
       </div>
@@ -362,7 +364,7 @@ print('NB07_EXPORT_OK')</code></pre>
 
     <details class="code-fold">
       <summary data-i18n="lab.fold_console">Inspect Executed Notebook Console Output (0 Errors)</summary>
-      <pre class="code-pre"><code>Evaluating 12 DTCG pairs | Lockout=5/15m
+      <pre class="code-pre"><code>Evaluating 12 DTCG pairs (tokens.json) | Lockout=5/15m
 NB07_EXPORT_OK</code></pre>
     </details>
 
@@ -552,10 +554,10 @@ NB07_EXPORT_OK</code></pre>
       }
     ]
   },
-  &#34;code_excerpt&#34;: &#34;#@title 3. Export 300 DPI APCA Lc &amp; Bridge Security SVG\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)\nfig.patch.set_facecolor(&#39;#FFFFFF&#39;)\n\ny_pos = np.arange(len(matrix_df))\nlcs = matrix_df[&#39;Abs_APCA_Lc&#39;].tolist()\nbars = ax1.barh(y_pos, lcs, color=&#39;#0B5D4E&#39;, height=0.62)\nax1.axvline(min_apca_lc_body, color=&#39;#A14B08&#39;, linestyle=&#39;--&#39;, linewidth=1.4, label=f&#39;Body Floor Lc={min_apca_lc_body:.0f}&#39;)\nax1.set_yticks(y_pos)\nax1.set_yticklabels(matrix_df[&#39;Pair&#39;].tolist(), fontsize=7.5)\nax1.set_xlabel(&#39;|APCA Lc| Perceptual Contrast Score&#39;, fontsize=9)\nax1.set_title(&#39;W3C DTCG Palette Perceptual Contrast Audit&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax1.legend(frameon=False, fontsize=8, loc=&#39;lower right&#39;)\nax1.spines[&#39;top&#39;].set_visible(False)\nax1.spines[&#39;right&#39;].set_visible(False)\n\ncats = [&#39;Allowed Auth Checks\\n(Before Lockout)&#39;, &#39;Blocked by CacheService\\n(HTTP 429 Lockout)&#39;]\ncounts = [passed_to_pin_check, blocked_at_429]\nb2 = ax2.bar(cats, counts, color=[&#39;#A14B08&#39;, &#39;#0B5D4E&#39;], width=0.45)\nfor b, v in zip(b2, counts):\n    ax2.text(b.get_x() + b.get_width()/2, v + 0.6, str(v), ha=&#39;center&#39;, fontsize=9.5, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax2.set_ylim(0, max(counts) + 5)\nax2.set_ylabel(&#39;Requests out of 25 Rapid Probes&#39;, fontsize=9)\nax2.set_title(f&#39;Apps Script Brute-Force Lockout ({lockout_max_attempts} Fails / {lockout_window_min}m)&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax2.grid(axis=&#39;y&#39;, linestyle=&#39;--&#39;, alpha=0.35, color=&#39;#DCDCD6&#39;)\nax2.spines[&#39;top&#39;].set_visible(False)\nax2.spines[&#39;right&#39;].set_visible(False)\n\nplt.tight_layout()\nfig.savefig(doc_dir / &#39;colab_07_oklch_apca_matrix.svg&#39;, format=&#39;svg&#39;, bbox_inches=&#39;tight&#39;)\nplt.show()\nprint(&#39;NB07_EXPORT_OK&#39;)\n&#34;,
+  &#34;code_excerpt&#34;: &#34;#@title 3. Export 300 DPI APCA Lc &amp; Edge Rate-Limit Security SVG\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)\nfig.patch.set_facecolor(&#39;#FFFFFF&#39;)\n\ny_pos = np.arange(len(matrix_df))\nlcs = matrix_df[&#39;Abs_APCA_Lc&#39;].tolist()\nax1.barh(y_pos, lcs, color=&#39;#0B5D4E&#39;, height=0.62)\nax1.axvline(min_apca_lc_body, color=&#39;#A14B08&#39;, linestyle=&#39;--&#39;, linewidth=1.4, label=f&#39;Body Floor Lc={min_apca_lc_body:.0f}&#39;)\nax1.set_yticks(y_pos)\nax1.set_yticklabels(matrix_df[&#39;Pair&#39;].tolist(), fontsize=7.5)\nax1.set_xlabel(&#39;|APCA Lc| Perceptual Contrast Score&#39;, fontsize=9)\nax1.set_title(&#39;W3C DTCG Palette Perceptual Contrast Audit&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax1.set_xlim(0, 114)\nax1.legend(frameon=True, facecolor=&#39;#FFFFFF&#39;, edgecolor=&#39;#767676&#39;, framealpha=1.0, fontsize=8, loc=&#39;upper right&#39;)\nax1.spines[&#39;top&#39;].set_visible(False)\nax1.spines[&#39;right&#39;].set_visible(False)\n\ncats = [&#39;Allowed Requests\\n(Before Lockout)&#39;, &#39;Blocked by Rate-Limiter\\n(HTTP 429 Lockout)&#39;]\ncounts = [passed_to_check, blocked_at_429]\nb2 = ax2.bar(cats, counts, color=[&#39;#A14B08&#39;, &#39;#0B5D4E&#39;], width=0.45)\nfor b, v in zip(b2, counts):\n    ax2.text(b.get_x() + b.get_width()/2, v + 0.6, str(v), ha=&#39;center&#39;, fontsize=9.5, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax2.set_ylim(0, max(counts) + 5)\nax2.set_ylabel(&#39;Requests out of 25 Rapid Probes&#39;, fontsize=9)\nax2.set_title(f&#39;Edge Rate-Limit Lockout ({lockout_max_attempts} Fails / {lockout_window_min}m)&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax2.grid(axis=&#39;y&#39;, linestyle=&#39;--&#39;, alpha=0.35, color=&#39;#DCDCD6&#39;)\nax2.spines[&#39;top&#39;].set_visible(False)\nax2.spines[&#39;right&#39;].set_visible(False)\n\nplt.tight_layout()\nsvg_dir = pathlib.Path(&#39;../assets/diagrams&#39;) if pathlib.Path(&#39;../assets/diagrams&#39;).exists() else pathlib.Path(&#39;.&#39;)\nfig.savefig(svg_dir / &#39;colab_07_oklch_apca_matrix.svg&#39;, format=&#39;svg&#39;, bbox_inches=&#39;tight&#39;)\nplt.show()\nprint(&#39;NB07_EXPORT_OK&#39;)\n&#34;,
   &#34;palette_version&#34;: &#34;9.0.0&#34;,
-  &#34;svg_bytes&#34;: 25971,
-  &#34;verified_on&#34;: &#34;2026-12-06 (nbclient deterministic, 0 errors)&#34;,
+  &#34;svg_bytes&#34;: 21637,
+  &#34;verified_on&#34;: &#34;2026-12-25 (nbclient deterministic, 0 errors)&#34;,
   &#34;sweep&#34;: {
     &#34;param_label&#34;: &#34;Minimum Target APCA Contrast (Lc)&#34;,
     &#34;unit&#34;: &#34;Lc&#34;,

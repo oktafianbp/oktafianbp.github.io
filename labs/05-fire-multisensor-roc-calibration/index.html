@@ -340,11 +340,11 @@ ax1.bar(x + <span class="tok-num">0.18</span>, fprs, width=<span class="tok-num"
     ax1.text(xi + <span class="tok-num">0.18</span>, fp + <span class="tok-num">1.5</span>, f'{fp:.2f}%', ha='center', fontsize=<span class="tok-num">7.5</span>, fontweight='bold', color='#B91C1C')
 ax1.set_xticks(x)
 ax1.set_xticklabels(labels, fontsize=<span class="tok-num">8.5</span>)
-ax1.set_ylim(<span class="tok-num">0</span>, <span class="tok-num">114</span>)
+ax1.set_ylim(<span class="tok-num">0</span>, <span class="tok-num">128</span>)
 ax1.set_ylabel('Rate (%)', fontsize=<span class="tok-num">9</span>)
-ax1.set_title('<span class="tok-num">50</span>,<span class="tok-num">000</span>-Frame Single Sensor vs <span class="tok-num">3</span>-Stage Fusion', fontsize=<span class="tok-num">10</span>, fontweight='bold', color='#<span class="tok-num">111315</span>')
+ax1.set_title(f'{sim_frames:,}-Frame Single Sensor vs <span class="tok-num">3</span>-Stage Fusion', fontsize=<span class="tok-num">10</span>, fontweight='bold', color='#<span class="tok-num">111315</span>')
 ax1.grid(axis='y', linestyle='--', alpha=<span class="tok-num">0.35</span>, color='#DCDCD6')
-ax1.legend(frameon=False, fontsize=<span class="tok-num">8</span>, loc='upper right')
+ax1.legend(frameon=True, facecolor='#FFFFFF', edgecolor='#<span class="tok-num">767676</span>', framealpha=<span class="tok-num">1.0</span>, fontsize=<span class="tok-num">8</span>, loc='upper center', ncol=<span class="tok-num">2</span>)
 ax1.spines['top'].set_visible(False)
 ax1.spines['right'].set_visible(False)
 
@@ -360,13 +360,16 @@ ax2.plot(roc_fpr, roc_tpr, marker='o', markersize=<span class="tok-num">4</span>
 ax2.scatter([fprs[<span class="tok-num">3</span>]], [tprs[<span class="tok-num">3</span>]], color='#A14B08', s=<span class="tok-num">70</span>, zorder=<span class="tok-num">5</span>, label=f'Selected Gate (FPR={fprs[<span class="tok-num">3</span>]:.2f}%)')
 ax2.set_xlabel('False Alarm Rate (%)', fontsize=<span class="tok-num">9</span>)
 ax2.set_ylabel('Fire Detection Rate (%)', fontsize=<span class="tok-num">9</span>)
-ax2.set_title('False-Positive Suppression Operating Curve', fontsize=<span class="tok-num">10</span>, fontweight='bold', color='#<span class="tok-num">111315</span>')</code></pre>
+ax2.set_title('False-Positive Suppression Operating Curve', fontsize=<span class="tok-num">10</span>, fontweight='bold', color='#<span class="tok-num">111315</span>')
+ax2.grid(True, linestyle='--', alpha=<span class="tok-num">0.35</span>, color='#DCDCD6')
+ax2.margins(x=<span class="tok-num">0.06</span>, y=<span class="tok-num">0.14</span>)
+ax2.legend(frameon=True, facecolor='#FFFFFF', edgecolor='#<span class="tok-num">767676</span>', framealpha=<span class="tok-num">1.0</span>, fontsize=<span class="tok-num">8</span>, loc='lower right')</code></pre>
       </div>
     </details>
 
     <details class="code-fold">
       <summary data-i18n="lab.fold_console">Inspect Executed Notebook Console Output (0 Errors)</summary>
-      <pre class="code-pre"><code>Fusion: T&gt;=30.0 °C | MQ135&gt;1800 | IR&lt;2000 | frames=50,000
+      <pre class="code-pre"><code>Fusion: T &gt;= 30.0 °C | MQ135 &gt; 1800 | IR &lt; 2000 | frames=50,000
 NB05_EXPORT_OK</code></pre>
     </details>
 
@@ -448,10 +451,10 @@ NB05_EXPORT_OK</code></pre>
     &#34;ir_threshold_raw&#34;: 2000,
     &#34;fusion_tpr_pct&#34;: 97.8
   },
-  &#34;code_excerpt&#34;: &#34;#@title 3. Export 300 DPI Sensor Fusion TPR vs False-Positive Suppression SVG\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)\nfig.patch.set_facecolor(&#39;#FFFFFF&#39;)\n\nlabels = [&#39;DHT11 Only&#39;, &#39;MQ-135 Only&#39;, &#39;IR Flame Only&#39;, &#39;3-Stage Fusion&#39;]\nx = np.arange(len(labels))\ntprs = stats_df[&#39;Detection TPR (%)&#39;].tolist()\nfprs = stats_df[&#39;False Alarm FPR (%)&#39;].tolist()\nax1.bar(x - 0.18, tprs, width=0.35, color=&#39;#0B5D4E&#39;, label=&#39;True Detection Rate (%)&#39;)\nax1.bar(x + 0.18, fprs, width=0.35, color=&#39;#B91C1C&#39;, label=&#39;False Alarm Rate (%)&#39;)\nfor xi, (tp, fp) in enumerate(zip(tprs, fprs)):\n    ax1.text(xi - 0.18, tp + 1.5, f&#39;{tp:.1f}%&#39;, ha=&#39;center&#39;, fontsize=7.5, fontweight=&#39;bold&#39;, color=&#39;#0B5D4E&#39;)\n    ax1.text(xi + 0.18, fp + 1.5, f&#39;{fp:.2f}%&#39;, ha=&#39;center&#39;, fontsize=7.5, fontweight=&#39;bold&#39;, color=&#39;#B91C1C&#39;)\nax1.set_xticks(x)\nax1.set_xticklabels(labels, fontsize=8.5)\nax1.set_ylim(0, 114)\nax1.set_ylabel(&#39;Rate (%)&#39;, fontsize=9)\nax1.set_title(&#39;50,000-Frame Single Sensor vs 3-Stage Fusion&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax1.grid(axis=&#39;y&#39;, linestyle=&#39;--&#39;, alpha=0.35, color=&#39;#DCDCD6&#39;)\nax1.legend(frameon=False, fontsize=8, loc=&#39;upper right&#39;)\nax1.spines[&#39;top&#39;].set_visible(False)\nax1.spines[&#39;right&#39;].set_visible(False)\n\n# ROC sweep across MQ-135 thresholds with 2-of-3 fusion\nsweep_mq = np.linspace(1100, 2600, 25)\nroc_fpr, roc_tpr = [], []\nfor thr in sweep_mq:\n    votes = hit_temp.astype(int) + (MQ &gt; thr).astype(int) + hit_flame.astype(int)\n    tp_v, fp_v = tpr_fpr(votes &gt;= 2)\n    roc_fpr.append(fp_v)\n    roc_tpr.append(tp_v)\nax2.plot(roc_fpr, roc_tpr, marker=&#39;o&#39;, markersize=4, color=&#39;#1D4ED8&#39;, linewidth=2.0, label=&#39;Multi-Sensor ROC Envelope&#39;)\nax2.scatter([fprs[3]], [tprs[3]], color=&#39;#A14B08&#39;, s=70, zorder=5, label=f&#39;Selected Gate (FPR={fprs[3]:.2f}%)&#39;)\nax2.set_xlabel(&#39;False Alarm Rate (%)&#39;, fontsize=9)\nax2.set_ylabel(&#39;Fire Detection Rate (%)&#39;, fontsize=9)\nax2.set_title(&#39;False-Positive Suppression Operating Curve&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)&#34;,
+  &#34;code_excerpt&#34;: &#34;#@title 3. Export 300 DPI Sensor Fusion TPR vs False-Positive Suppression SVG\nfig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=130)\nfig.patch.set_facecolor(&#39;#FFFFFF&#39;)\n\nlabels = [&#39;DHT11 Only&#39;, &#39;MQ-135 Only&#39;, &#39;IR Flame Only&#39;, &#39;3-Stage Fusion&#39;]\nx = np.arange(len(labels))\ntprs = stats_df[&#39;Detection TPR (%)&#39;].tolist()\nfprs = stats_df[&#39;False Alarm FPR (%)&#39;].tolist()\nax1.bar(x - 0.18, tprs, width=0.35, color=&#39;#0B5D4E&#39;, label=&#39;True Detection Rate (%)&#39;)\nax1.bar(x + 0.18, fprs, width=0.35, color=&#39;#B91C1C&#39;, label=&#39;False Alarm Rate (%)&#39;)\nfor xi, (tp, fp) in enumerate(zip(tprs, fprs)):\n    ax1.text(xi - 0.18, tp + 1.5, f&#39;{tp:.1f}%&#39;, ha=&#39;center&#39;, fontsize=7.5, fontweight=&#39;bold&#39;, color=&#39;#0B5D4E&#39;)\n    ax1.text(xi + 0.18, fp + 1.5, f&#39;{fp:.2f}%&#39;, ha=&#39;center&#39;, fontsize=7.5, fontweight=&#39;bold&#39;, color=&#39;#B91C1C&#39;)\nax1.set_xticks(x)\nax1.set_xticklabels(labels, fontsize=8.5)\nax1.set_ylim(0, 128)\nax1.set_ylabel(&#39;Rate (%)&#39;, fontsize=9)\nax1.set_title(f&#39;{sim_frames:,}-Frame Single Sensor vs 3-Stage Fusion&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax1.grid(axis=&#39;y&#39;, linestyle=&#39;--&#39;, alpha=0.35, color=&#39;#DCDCD6&#39;)\nax1.legend(frameon=True, facecolor=&#39;#FFFFFF&#39;, edgecolor=&#39;#767676&#39;, framealpha=1.0, fontsize=8, loc=&#39;upper center&#39;, ncol=2)\nax1.spines[&#39;top&#39;].set_visible(False)\nax1.spines[&#39;right&#39;].set_visible(False)\n\n# ROC sweep across MQ-135 thresholds with 2-of-3 fusion\nsweep_mq = np.linspace(1100, 2600, 25)\nroc_fpr, roc_tpr = [], []\nfor thr in sweep_mq:\n    votes = hit_temp.astype(int) + (MQ &gt; thr).astype(int) + hit_flame.astype(int)\n    tp_v, fp_v = tpr_fpr(votes &gt;= 2)\n    roc_fpr.append(fp_v)\n    roc_tpr.append(tp_v)\nax2.plot(roc_fpr, roc_tpr, marker=&#39;o&#39;, markersize=4, color=&#39;#1D4ED8&#39;, linewidth=2.0, label=&#39;Multi-Sensor ROC Envelope&#39;)\nax2.scatter([fprs[3]], [tprs[3]], color=&#39;#A14B08&#39;, s=70, zorder=5, label=f&#39;Selected Gate (FPR={fprs[3]:.2f}%)&#39;)\nax2.set_xlabel(&#39;False Alarm Rate (%)&#39;, fontsize=9)\nax2.set_ylabel(&#39;Fire Detection Rate (%)&#39;, fontsize=9)\nax2.set_title(&#39;False-Positive Suppression Operating Curve&#39;, fontsize=10, fontweight=&#39;bold&#39;, color=&#39;#111315&#39;)\nax2.grid(True, linestyle=&#39;--&#39;, alpha=0.35, color=&#39;#DCDCD6&#39;)\nax2.margins(x=0.06, y=0.14)\nax2.legend(frameon=True, facecolor=&#39;#FFFFFF&#39;, edgecolor=&#39;#767676&#39;, framealpha=1.0, fontsize=8, loc=&#39;lower right&#39;)&#34;,
   &#34;palette_version&#34;: &#34;9.0.0&#34;,
-  &#34;svg_bytes&#34;: 36226,
-  &#34;verified_on&#34;: &#34;2026-12-06 (nbclient deterministic, 0 errors)&#34;,
+  &#34;svg_bytes&#34;: 30831,
+  &#34;verified_on&#34;: &#34;2026-12-25 (nbclient deterministic, 0 errors)&#34;,
   &#34;sweep&#34;: {
     &#34;param_label&#34;: &#34;Sensor-Fusion Votes Required (of 3)&#34;,
     &#34;unit&#34;: &#34;sensors&#34;,
