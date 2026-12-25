@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="02 PT PLN (Persero) 20 kV Distribution Feeder &amp; PDKB Live-Line Topology - STATUS: AS-BUILT (ANONYMIZED FIELD TOPOLOGY)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="svg-title-02 svg-desc-02">
+<title id="svg-title-02">02 PT PLN (Persero) 20 kV Distribution Feeder &amp; PDKB Live-Line Topology - STATUS: AS-BUILT (ANONYMIZED FIELD TOPOLOGY)</title>
+<desc id="svg-desc-02">Single-Line Diagram (SLD) Showing Zero-Outage Bypass Path &amp; IEEE 1366 Window A Impact. Source: PT PLN (Persero) 20 kV Distribution KP (Oct-Nov 2024), IEEE 1366 Window A | Units: BIPM SI (kV, V, %). Window A (Jan + Mar-Jun, 5 complete months): SAIDI -53.4% (98.75 -&gt; 45.97), SAIFI -68.4% (7.15 -&gt; 2.26), 0 HSE/K3 incidents</desc>
 <defs>
 <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECE8" stroke-width="0.65"/>
@@ -68,7 +70,7 @@
 <text x="38.0" y="178.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Step-Down Trafo</text>
 <text x="38.0" y="193.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">20 kV Outgoing</text>
 <text x="202.0" y="143.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">PMT 20 kV</text>
-<text x="202.0" y="168.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Circuit Breaker</text>
+<text x="202.0" y="168.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Vacuum Breaker</text>
 <text x="202.0" y="182.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">OCR / GFR Relay</text>
 <text x="202.0" y="197.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Feeder Trip</text>
 <text x="340.0" y="143.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">LBS</text>
@@ -82,13 +84,13 @@
 <text x="594.0" y="129.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">20 kV Concrete Pole</text>
 <text x="752.0" y="129.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">WORK ZONE</text>
 <text x="594.0" y="154.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Crossarm + Pin Insulators</text>
-<text x="594.0" y="168.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">R / S / T Bare Conductors</text>
-<text x="594.0" y="183.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Maintenance Work Zone</text>
-<text x="594.0" y="197.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">(Insulator / Hardware Swap)</text>
+<text x="594.0" y="168.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">LA + FCO (Std SUTM Prot.)</text>
+<text x="594.0" y="183.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">L1 / L2 / L3 Bare Conductors</text>
+<text x="594.0" y="197.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Live Maintenance Work Zone</text>
 <text x="804.0" y="139.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">Dist. Trafo</text>
 <text x="922.0" y="139.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">400 V</text>
 <text x="804.0" y="164.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">20 kV / 400 V</text>
-<text x="804.0" y="178.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">3-Phase Load</text>
+<text x="804.0" y="178.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Oil + Conservator</text>
 <text x="804.0" y="193.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Continuous Supply</text>
 <text x="508.0" y="273.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF">PDKB Live-Line Boom &amp; Bypass Jumper</text>
 <text x="836.0" y="273.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.5" font-weight="700" fill="#FFFFFF" opacity="0.92">0 OUTAGE</text>

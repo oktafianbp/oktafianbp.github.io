@@ -26,9 +26,9 @@ SPECS = [
     ("02", "02_pln_20kv_pdkb.py", "pln-20kv-pdkb.glb", 165.0, "pbr-pln-pdkb", True),
     ("03", "03_kkn_rth_cingkrang.py", "kkn-rth-cingkrang.glb", 105.0, "pbr-kkn-cingkrang", False),
     ("04", "04_plc_s71200_line.py", "plc-s71200-line.glb", 150.0, "pbr-plc-s71200", True),
-    ("05", "05_cost_governance_vault.py", "cost-governance-vault.glb", 65.0, "pbr-enterprise-sha256", True),
-    ("06", "06_skripsi_sawah_4g.py", "skripsi-sawah-4g.glb", 130.0, "pbr-thesis-paddy", True),
-    ("07", "07_peta_jawa_3d.py", "peta-jawa-3d.glb", 40.0, "pbr-java-career-map", False),
+    ("05", "05_cost_governance_vault.py", "cost-governance-vault.glb", 70.0, "pbr-enterprise-sha256", True),
+    ("06", "06_skripsi_sawah_4g.py", "skripsi-sawah-4g.glb", 135.0, "pbr-thesis-paddy", True),
+    ("07", "07_peta_jawa_3d.py", "peta-jawa-3d.glb", 55.0, "pbr-java-career-map", False),
     ("08", "08_forest_fire_ews.py", "forest-fire-ews.glb", 100.0, "pbr-fire-ews", True),
     ("09", "09_hydroponic_telemetry.py", "hydroponic-telemetry.glb", 95.0, "pbr-hydroponic", True),
     ("10", "10_smart_parking_dual_mcu.py", "smart-parking-dual-mcu.glb", 90.0, "pbr-smart-parking", True),
@@ -191,6 +191,7 @@ def inspect_glb(path: pathlib.Path) -> dict:
     seen = {}
     housing_nodes = []
     explode_nodes = []
+    part_info_nodes = []
     for n in nodes:
         nm = n.get("name", "")
         if not nm:
@@ -207,6 +208,8 @@ def inspect_glb(path: pathlib.Path) -> dict:
             housing_nodes.append(sn)
         if "explodeVec" in extras:
             explode_nodes.append(sn)
+        if "partInfo" in extras:
+            part_info_nodes.append(sn)
 
     unique_prims = sum(len(m.get("primitives", [])) for m in meshes)
     bbox_size = [round(bmax[i] - bmin[i], 3) for i in range(3)] if bmin[0] != float("inf") else [0.0, 0.0, 0.0]
@@ -228,6 +231,7 @@ def inspect_glb(path: pathlib.Path) -> dict:
         "sanitized_nodes": sanitized_nodes,
         "housing_nodes": sorted(housing_nodes),
         "explode_nodes": sorted(explode_nodes),
+        "part_info_nodes": sorted(part_info_nodes),
         "bbox_size": bbox_size,
     }
 
@@ -235,8 +239,10 @@ def inspect_glb(path: pathlib.Path) -> dict:
 def validate_raw_glb(gt_cmd: list[str], raw_glb: pathlib.Path) -> None:
     res = subprocess.run(gt_cmd + ["validate", str(raw_glb)], capture_output=True, text=True, check=False)
     combined = (res.stdout or "") + "\n" + (res.stderr or "")
-    if res.returncode != 0 or ("No errors found." not in combined and "ERROR" in combined):
-        raise RuntimeError(f"Khronos glTF-Validator failed on {raw_glb.name}:\n{combined[-1200:]}")
+    has_err = res.returncode != 0 or "No errors found." not in combined
+    has_warn = "No warnings found." not in combined
+    if has_err or has_warn:
+        raise RuntimeError(f"Khronos glTF-Validator (0 err/0 warn gate) failed on {raw_glb.name}:\n{combined[-1200:]}")
 
 
 def optimize_glb(gt_cmd: list[str], raw_glb: pathlib.Path, out_glb: pathlib.Path) -> str:
@@ -251,7 +257,23 @@ def optimize_glb(gt_cmd: list[str], raw_glb: pathlib.Path, out_glb: pathlib.Path
     subprocess.run(gt_cmd + ["dedup", str(raw_glb), str(t1)], check=True, capture_output=True, text=True)
     subprocess.run(gt_cmd + ["prune", str(t1), str(t2)], check=True, capture_output=True, text=True)
     subprocess.run(gt_cmd + ["weld", str(t2), str(t3)], check=True, capture_output=True, text=True)
-    subprocess.run(gt_cmd + ["quantize", str(t3), str(tq)], check=True, capture_output=True, text=True)
+    subprocess.run(
+        gt_cmd
+        + [
+            "quantize",
+            str(t3),
+            str(tq),
+            "--quantize-position",
+            "12",
+            "--quantize-normal",
+            "8",
+            "--quantize-color",
+            "8",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
     m_res = subprocess.run(
         gt_cmd + ["meshopt", str(tq), str(tm), "--level", "high"],
         check=False,
@@ -375,7 +397,7 @@ def main() -> int:
         assert fin_info["primitives"] <= MAX_PRIMITIVES, (
             f"{glb_name}: primitives={fin_info['primitives']} exceeded limit <= {MAX_PRIMITIVES}"
         )
-        max_dc = 18 if scene_key == "pbr-enterprise-sha256" else MAX_PRIMITIVES
+        max_dc = 18 if scene_key in ("pbr-enterprise-sha256", "pbr-plc-s71200") else MAX_PRIMITIVES
         assert fin_info["draw_calls"] <= max_dc, (
             f"{glb_name}: draw_calls={fin_info['draw_calls']} exceeded limit <= {max_dc}"
         )
@@ -408,12 +430,16 @@ def main() -> int:
             f"  [PASS {num}] {glb_name:28s} raw={raw_info['kb']:6.1f}KB -> fin={fin_info['kb']:5.1f}KB "
             f"(<= {budget_kb:5.1f}KB) | tris={fin_info['tris']:5d} verts={fin_info['verts']:5d} "
             f"prims={fin_info['primitives']:2d} dc={fin_info['draw_calls']:2d} COLOR_0={fin_info['color0_prims']:2d} "
+            f"parts={len(fin_info['part_info_nodes']):2d} explode={len(fin_info['explode_nodes']):2d} "
             f"housing={fin_info['housing_nodes']}"
         )
 
         staged_results[scene_key] = {
             "file": f"assets/models/{glb_name}",
             "poster": poster_rel,
+            "poster_avif": f"assets/models/posters/{glb_name.replace('.glb', '.avif')}",
+            "poster_600w": f"assets/models/posters/{glb_name.replace('.glb', '-600w.webp')}",
+            "poster_600w_avif": f"assets/models/posters/{glb_name.replace('.glb', '-600w.avif')}",
             "size_kb": fin_info["kb"],
             "budget_kb": budget_kb,
             "codec": codec,
@@ -421,6 +447,9 @@ def main() -> int:
             "verts": fin_info["verts"],
             "primitives": fin_info["primitives"],
             "draw_calls": fin_info["draw_calls"],
+            "part_info_count": len(fin_info["part_info_nodes"]),
+            "explode_count": len(fin_info["explode_nodes"]),
+            "clearcoat": "KHR_materials_clearcoat" in fin_info["extensions_used"],
             "bbox_size": fin_info["bbox_size"],
             "has_xray": has_xray,
             "scale_policy": "Normalized Studio Diorama Scale",
@@ -442,6 +471,8 @@ def main() -> int:
             "texcoord_prims": fin_info["texcoord_prims"],
             "images": fin_info["images"],
             "extensions_used": fin_info["extensions_used"],
+            "part_info_nodes": fin_info["part_info_nodes"],
+            "explode_nodes": fin_info["explode_nodes"],
             "bbox_size": fin_info["bbox_size"],
             "sanitized_nodes": fin_info["sanitized_nodes"],
             "housing_nodes": fin_info["housing_nodes"],
@@ -456,7 +487,7 @@ def main() -> int:
         for p in sorted(final_dir.glob("*.glb")):
             shutil.copy2(p, out_dir / p.name)
         manifest = {
-            "version": "21.2.0",
+            "version": "2.1.0",
             "generator": "blender-4.2-lts-cad-precision",
             "scale_policy": "Normalized Studio Diorama Scale",
             "budget_total_kb": TOTAL_BUDGET_KB,

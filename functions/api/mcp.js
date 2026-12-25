@@ -9,7 +9,7 @@ const CORS_HEADERS = {
 const PROTOCOL_VERSION = "2025-03-26";
 const SERVER_INFO = {
   name: "oktafianbp-dossier",
-  version: "21.4.1",
+  version: "2.1.0",
 };
 
 const TOOLS = [
@@ -58,7 +58,7 @@ const TOOLS = [
   },
   {
     name: "solve_iec60947_motor",
-    description: "Deterministic 3-phase induction motor realistic IE3 sizing and CT ratio calculator (default 15 kW @ 380 V, PF 0.85, eta 0.92 -> P_in 16.30 kW, I_nom 29.14 A). Rejects unphysical efficiency >= 1.0.",
+    description: "Deterministic 3-phase induction motor realistic IE3 sizing, CT ratio, IEC 60947-2 short-circuit Isc/Ip/Icu breaker coordination, and IEC 60947-4-1 trip class band solver (default 15 kW @ 380 V, PF 0.85, eta 0.92, 630 kVA / 4.5% Z). Rejects unphysical efficiency >= 1.0.",
     inputSchema: {
       type: "object",
       properties: {
@@ -66,13 +66,16 @@ const TOOLS = [
         voltage_v: { type: "number", description: "Line-to-line RMS voltage in VAC (100 to 35000, default 380)." },
         pf: { type: "number", description: "Power factor cos(phi) between 0.1 and 1.0 (default 0.85)." },
         efficiency: { type: "number", description: "Motor efficiency eta strictly between 0.1 and 1.0 (default 0.92; >= 1.0 rejected)." },
+        tx_kva: { type: "number", description: "Upstream transformer rating in kVA (10 to 20000, default 630)." },
+        tx_z: { type: "number", description: "Transformer impedance %Z (1.5 to 20.0, default 4.5)." },
+        trip_class: { type: "string", enum: ["10A", "10", "20", "30"], description: "IEC 60947-4-1 overload trip class (default 10A)." },
       },
       additionalProperties: false,
     },
   },
   {
     name: "get_repo_ci_and_sbom",
-    description: "Fetch verified status of all public repositories, SHA-pinned GitHub Actions CI workflows, live Colab/WASM labs, and CycloneDX 1.6 SBOM summary (32 components, 0 CVEs).",
+    description: "Fetch verified status of all public repositories, SHA-pinned GitHub Actions CI workflows, live Colab/WASM labs, and CycloneDX 1.6 SBOM summary (181 components, 0 CVEs).",
     inputSchema: {
       type: "object",
       properties: {},
@@ -95,10 +98,10 @@ const RESOURCES = [
     description: "Verified architecture trade-offs across Power, PLC/SCADA, IIoT, and Enterprise Backend systems.",
   },
   {
-    uri: "dossier://claims/ssot",
-    name: "Evidence-First Claims Ledger (claims.json SSOT)",
+    uri: "dossier://verification/ledger",
+    name: "Public Third-Party & Engineering Verification Ledger",
     mimeType: "application/json",
-    description: "Primary-source claims ledger with recomputation formulas, evidence tiers, and NDA boundaries.",
+    description: "Verified external credentials (IABEE, ETS TOEFL 590, JUPAMU DOI, UII DSpace, UKK) and industrial project records.",
   },
   {
     uri: "dossier://labs/index",
@@ -106,15 +109,22 @@ const RESOURCES = [
     mimeType: "application/json",
     description: "Direct routes to /scada/, /plc-studio/, /twin/, /design-system/, /api-docs/, and 9 Colab + 2 WASM labs.",
   },
+  {
+    uri: "dossier://3d/models-manifest",
+    name: "10 Blender CAD GLB Models Manifest",
+    mimeType: "application/json",
+    description: "Verified triangle counts, primitive counts, EXT_meshopt sizes, clearcoat flags, and partInfo metadata for all 10 Blender 4.2 LTS CAD models.",
+  },
 ];
 
 const JD_RULES = [
-  { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil"], tag: "20 kV Distribution & PDKB Live-Line Reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents)", track: "power" },
+  { kw: ["20 kv", "pdkb", "pln", "switchgear", "substation", "distribution", "grid", "etap", "puil", "sld", "single line", "iec 60617", "panel"], tag: "20 kV Distribution, SLD (IEC 60617) & PDKB Live-Line Reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3 incidents)", track: "power" },
   { kw: ["ieee 1366", "saidi", "saifi", "reliability", "outage", "esg"], tag: "IEEE 1366 Reliability Audit (Window A 5 complete months: -53.4% SAIDI, -68.4% SAIFI)", track: "power" },
-  { kw: ["solar", "pv", "plts", "renewable", "lcoe", "bess"], tag: "Community-Service Solar LED Lighting Study (6 points, 11-12 h/night, JUPAMU DOI 10.66031/jupamu.v1i3.297)", track: "power" },
-  { kw: ["motor", "iec 60947", "inrush", "contactor", "ct", "300/5", "pt100", "protection", "pm2230"], tag: "15 kW 3-Phase Motor Protection Bench (as-built 25.64 A / 29.49 A, 7.0 s custom debounce, Fuji SC-N2 40 A AC-3)", track: "power" },
-  { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC (0 overlap states in Python fuzzer simulation)", track: "power" },
+  { kw: ["solar", "pv", "plts", "renewable", "lcoe", "bess", "ev", "electric vehicle", "charging"], tag: "Community-Service Solar LED Lighting Study (6 points, 11-12 h/night, JUPAMU DOI 10.66031/jupamu.v1i3.297) & UII Energy/Control Track", track: "power" },
+  { kw: ["motor", "iec 60947", "inrush", "contactor", "ct", "300/5", "pt100", "protection", "pm2230", "instrumentation", "sensor", "calibration", "pid"], tag: "15 kW 3-Phase Motor Protection & Instrumentation Bench (as-built 25.64 A / 29.49 A, 7.0 s custom debounce, PT100 MAX31865, Fuji SC-N2 40 A AC-3)", track: "power" },
+  { kw: ["plc", "siemens", "s7-1200", "tia portal", "twincat", "beckhoff", "lad", "fbd", "scl", "iec 61131", "interlock", "e-stop", "control system"], tag: "Siemens S7-1200 & Beckhoff TwinCAT 3 PLC (0 overlap states in Python fuzzer simulation)", track: "power" },
   { kw: ["scada", "hmi", "modbus", "rs485", "rs-485", "isa-101", "isa-18.2", "bms", "controls", "telemetry"], tag: "Modbus RTU RS-485 (500 ms Core 1) & 10 ms Core 0 Web SCADA HMI", track: "power" },
+  { kw: ["tkj", "mikrotik", "cisco", "vlan", "routing", "network", "lan", "tcp/ip", "firewall", "ot network"], tag: "Enterprise Networking & OT-IT Segmentation (SMK Telkom Malang TKJ avg 89.94/100; UKK Network Technician Reg. SRK/479, PT BEON x MikroTik)", track: "systems" },
   { kw: ["purdue", "isa-95", "iec 62443", "iso 37001", "rbac", "sha-256", "sha256", "owasp", "audit", "governance", "risk"], tag: "OT-IT Governance, RBAC Segregation of Duties & Append-Only SHA-256 Chain", track: "systems" },
   { kw: ["laravel", "php", "mysql", "fullstack", "backend", "api", "rest", "etag", "software", "web", "mcp"], tag: "Laravel 11 / PHP 8.3 / MySQL 8.0 Enterprise Cost Governance (394 tests, -85% ETag)", track: "systems" },
   { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "mqtt", "sparkplug", "tinyml", "naive bayes"], tag: "ESP32 FreeRTOS & Solar Paddy Telemetry (93.34% FC-28 moisture accuracy, n=50, 12 V 7 Ah SLA)", track: "systems" },
@@ -123,13 +133,22 @@ const JD_RULES = [
 
 const STOP_RE = /^(?:what|when|where|which|who|why|how|does|have|has|had|with|from|this|that|about|into|more|oktafian|bayu|prakosa|apakah|bagaimana|mengapa|kenapa|berapa|kapan|dimana|bisa|dapat|untuk|dengan|yang|adalah|dari|pada|atau|tidak|dalam|tentang)$/i;
 
-function computeMotorProtection(powerKw, voltageV, pf, eff) {
+function computeMotorProtection(powerKw, voltageV, pf, eff, txKvaIn, txZIn, tripClassIn) {
   const kw = Number.isFinite(powerKw) ? powerKw : 15;
   const v = Number.isFinite(voltageV) ? voltageV : 380;
   const cosPhi = Number.isFinite(pf) ? pf : 0.85;
   const eta = Number.isFinite(eff) ? eff : 0.92;
-  if (kw <= 0 || kw > 1000 || v < 100 || v > 35000 || cosPhi <= 0.1 || cosPhi > 1 || eta <= 0.1 || eta >= 1) {
-    return { error: "Invalid electrical bounds: require 0 < power_kw <= 1000, 100 <= voltage_v <= 35000, 0.1 < pf <= 1, and 0.1 < efficiency < 1.0." };
+  const txKva = Number.isFinite(txKvaIn) ? txKvaIn : 630;
+  const txZ = Number.isFinite(txZIn) ? txZIn : 4.5;
+  const tripClass = ["10A", "10", "20", "30"].includes(String(tripClassIn || "")) ? String(tripClassIn) : "10A";
+  const tripBands = {
+    "10A": "2 s to 10 s at 7.2 x Ir",
+    "10": "4 s to 10 s at 7.2 x Ir",
+    "20": "6 s to 20 s at 7.2 x Ir",
+    "30": "9 s to 30 s at 7.2 x Ir",
+  };
+  if (kw <= 0 || kw > 1000 || v < 100 || v > 35000 || cosPhi <= 0.1 || cosPhi > 1 || eta <= 0.1 || eta >= 1 || txKva < 10 || txKva > 20000 || txZ < 1.5 || txZ > 20) {
+    return { error: "Invalid electrical bounds: require 0 < power_kw <= 1000, 100 <= voltage_v <= 35000, 0.1 < pf <= 1, 0.1 < efficiency < 1.0, 10 <= tx_kva <= 20000, and 1.5 <= tx_z <= 20." };
   }
   const pInputKw = Number((kw / eta).toFixed(2));
   const iNom = (kw * 1000) / (Math.sqrt(3) * v * cosPhi * eta);
@@ -141,9 +160,27 @@ function computeMotorProtection(powerKw, voltageV, pf, eff) {
   const recCt = stdCts.find((c) => c >= minCtPrimary) || Math.ceil(minCtPrimary / 100) * 100;
   const stdContactors = [12, 18, 25, 32, 40, 50, 65, 80, 95, 125, 150, 220, 300];
   const recContactor = stdContactors.find((c) => c >= iNom * 1.35) || Math.ceil(iNom * 1.35);
+
+  const iTxNom = (txKva * 1000) / (Math.sqrt(3) * v);
+  const iscKa = (iTxNom / (txZ / 100)) / 1000;
+  const kappa = 1.02 + 0.98 * Math.exp(-0.9);
+  const ipKa = iscKa * Math.SQRT2 * kappa;
+  const stdIcu = [6, 10, 15, 25, 36, 50, 70, 100, 150];
+  const icuKa = stdIcu.find((c) => c >= iscKa * 1.15) || Math.ceil((iscKa * 1.15) / 10) * 10;
+  const stdMccb = [16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 630, 800, 1000, 1250, 1600];
+  const mccbA = stdMccb.find((c) => c >= iNom * 1.25) || Math.ceil((iNom * 1.25) / 50) * 50;
+
   return {
-    standard: "Realistic IE3 Nameplate Sizing & IEC 60947-4-1 AC-3 Reference",
-    inputs: { shaft_power_kw: Number(kw.toFixed(3)), voltage_v: Number(v.toFixed(1)), pf: Number(cosPhi.toFixed(3)), efficiency: Number(eta.toFixed(3)) },
+    standard: "IEC 60947-4-1 AC-3 & IEC 60947-2 Short-Circuit Breaking Capacity Reference",
+    inputs: {
+      shaft_power_kw: Number(kw.toFixed(3)),
+      voltage_v: Number(v.toFixed(1)),
+      pf: Number(cosPhi.toFixed(3)),
+      efficiency: Number(eta.toFixed(3)),
+      transformer_kva: Number(txKva.toFixed(1)),
+      transformer_z_pct: Number(txZ.toFixed(2)),
+      iec_trip_class: tripClass,
+    },
     results: {
       p_input_kw: pInputKw,
       i_nominal_a: iNomRounded,
@@ -152,6 +189,14 @@ function computeMotorProtection(powerKw, voltageV, pf, eff) {
       i_dol_inrush_7x_a: Number(iInrush7x.toFixed(1)),
       recommended_ct_ratio: `${recCt}/5 A (note: 300/5 A runs at ~10% primary rating at ~29 A, reducing low-end metering accuracy)`,
       recommended_ac3_contactor_a: recContactor,
+      short_circuit_isc_ka: Number(iscKa.toFixed(2)),
+      peak_asymmetric_ip_ka: Number(ipKa.toFixed(2)),
+      recommended_breaker_icu_ka: icuKa,
+      recommended_mccb_a: mccbA,
+      iec_trip_class_band: tripBands[tripClass],
+      iec_overload_anchors: "1.05 x Ir no-trip (> 2 h cold), 1.20 x Ir must trip (< 2 h hot), aux 95-96 NC / 97-98 NO",
+      iec_coordination_guidance: "IEC 60947-4-1 Type 2 recommended for continuous industrial processes (starter remains suitable for further service after short-circuit clearance; Type 1 permits component replacement).",
+      sni_puil_2020_kha_min_a: Number((iNom * 1.25).toFixed(2)),
       custom_debounce_window_s: 7.0,
       as_built_prototype_note: "As-built firmware constants were 25.64 A nominal / 29.49 A overcurrent / 16.50 kW P_total with 7.0 s custom fixed-time debounce (non-IEC inverse curve); Rev B updates margins for realistic IE3 P_in ~ 16.30 kW / I_nom ~ 29.14 A.",
     },
@@ -236,15 +281,19 @@ export async function onRequestGet(context) {
 
 export async function onRequestPost(context) {
   const url = new URL(context.request.url);
+  const contentLen = Number(context.request.headers.get("Content-Length") || "0");
+  if (contentLen > 16384) {
+    return rpcErr(null, -32600, "Payload exceeds 16 KB limit. Trim the request body and retry.");
+  }
   const raw = await context.request.text();
   if (raw.length > 16384) {
-    return rpcErr(null, -32600, "Payload exceeds 16 KB limit.");
+    return rpcErr(null, -32600, "Payload exceeds 16 KB limit. Trim the request body and retry.");
   }
   let msg;
   try {
     msg = JSON.parse(raw || "{}");
   } catch (_e) {
-    return rpcErr(null, -32700, "Parse error: invalid JSON-RPC payload.");
+    return rpcErr(null, -32700, "Parse error: invalid JSON-RPC payload. Send valid JSON with jsonrpc: '2.0', id, and method.");
   }
 
   const { id, method, params } = msg || {};
@@ -272,8 +321,9 @@ export async function onRequestPost(context) {
     let data = null;
     if (uri === "dossier://resume/master") data = await fetchJsonAsset(context, url.origin, "/resume.json");
     else if (uri === "dossier://adrs/all") data = await fetchJsonAsset(context, url.origin, "/data/adrs.json");
-    else if (uri === "dossier://claims/ssot") data = await fetchJsonAsset(context, url.origin, "/data/claims.json");
+    else if (uri === "dossier://verification/ledger" || uri === "dossier://claims/ssot") data = await fetchJsonAsset(context, url.origin, "/data/verification_ledger.json");
     else if (uri === "dossier://labs/index") data = await fetchJsonAsset(context, url.origin, "/data/ssot_manifest.json");
+    else if (uri === "dossier://3d/models-manifest") data = await fetchJsonAsset(context, url.origin, "/data/models_manifest.json");
     else return rpcErr(id, -32602, `Unknown resource URI: ${uri}`);
     return rpcOk(id, {
       contents: [{ uri, mimeType: "application/json", text: JSON.stringify(data || {}, null, 2) }],
@@ -376,7 +426,10 @@ export async function onRequestPost(context) {
         kwArg !== undefined ? Number(kwArg) : 15,
         vArg !== undefined ? Number(vArg) : 380,
         args.pf !== undefined ? Number(args.pf) : 0.85,
-        effArg !== undefined ? Number(effArg) : 0.92
+        effArg !== undefined ? Number(effArg) : 0.92,
+        args.tx_kva !== undefined ? Number(args.tx_kva) : 630,
+        args.tx_z !== undefined ? Number(args.tx_z) : 4.5,
+        args.trip_class
       );
       if (res.error) return rpcErr(id, -32602, res.error);
       outObj = res;
@@ -385,7 +438,7 @@ export async function onRequestPost(context) {
       const sbom = await fetchJsonAsset(context, url.origin, "/data/sbom_summary.json");
       outObj = {
         snapshot: snap ? { generated_at: snap.generated_at, summary: snap.summary, repos_count: (snap.repos || []).length, repos: snap.repos } : null,
-        sbom_summary: sbom || { specVersion: "1.6", total_components: 32, vulnerabilities: 0, explore_ui: "https://oktafianbp.github.io/design-system/#sbom" },
+        sbom_summary: sbom || { specVersion: "1.6", total_components: 181, vulnerabilities: 0, explore_ui: "https://oktafianbp.github.io/design-system/" },
       };
     } else {
       return rpcErr(id, -32601, `Unknown tool: ${name}`);

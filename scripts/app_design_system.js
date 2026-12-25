@@ -14,7 +14,7 @@
   }
   function srgbToLin(c) {
     var v = c / 255;
-    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   }
   function wcagRatio(fg, bg) {
     var l1 = 0.2126 * srgbToLin(fg[0]) + 0.7152 * srgbToLin(fg[1]) + 0.0722 * srgbToLin(fg[2]);
@@ -23,18 +23,19 @@
   }
   function apcaLc(fg, bg) {
     var y = function (rgb) {
-      var lin = function (v) { return Math.pow(v / 255, 2.4); };
+      var lin = function (v) { return (v / 255) ** 2.4; };
       var lum = 0.2126729 * lin(rgb[0]) + 0.7151522 * lin(rgb[1]) + 0.0721750 * lin(rgb[2]);
-      return lum > 0.022 ? lum : lum + Math.pow(0.022 - lum, 1.414);
+      // biome-ignore lint/suspicious/noApproximativeNumericConstant: exact APCA W3 blkClmp exponent 1.414
+      return lum > 0.022 ? lum : lum + (0.022 - lum) ** 1.414;
     };
     var txtY = y(fg);
     var bgY = y(bg);
     if (Math.abs(bgY - txtY) < 0.0005) return 0;
     if (bgY > txtY) {
-      var sapc = (Math.pow(bgY, 0.56) - Math.pow(txtY, 0.57)) * 1.14;
+      var sapc = (bgY ** 0.56 - txtY ** 0.57) * 1.14;
       return sapc < 0.1 ? 0 : (sapc - 0.027) * 100;
     }
-    var sapcRev = (Math.pow(bgY, 0.65) - Math.pow(txtY, 0.62)) * 1.14;
+    var sapcRev = (bgY ** 0.65 - txtY ** 0.62) * 1.14;
     return sapcRev > -0.1 ? 0 : (sapcRev + 0.027) * 100;
   }
 
@@ -70,11 +71,13 @@
 
   /* Load W3C DTCG tokens.json */
   var tokenData = null;
+  var currentDsMode = "light";
   function renderTokens(mode) {
+    currentDsMode = mode || "light";
     var grid = byId("ds-swatch-grid");
-    if (!grid || !tokenData || !tokenData.color || !tokenData.color[mode]) return;
+    if (!grid || !tokenData || !tokenData.color || !tokenData.color[currentDsMode]) return;
     grid.innerHTML = "";
-    var entries = Object.entries(tokenData.color[mode]);
+    var entries = Object.entries(tokenData.color[currentDsMode]);
     entries.forEach(function (pair) {
       var name = pair[0];
       var obj = pair[1] && pair[1].$value ? pair[1].$value : {};
@@ -88,7 +91,7 @@
       var meta = document.createElement("div");
       meta.className = "ds-swatch-meta";
       var title = document.createElement("strong");
-      title.textContent = mode + "." + name;
+      title.textContent = currentDsMode + "." + name;
       var hexLine = document.createElement("span");
       hexLine.className = "mono";
       hexLine.textContent = hex + (comps ? " · oklch(" + comps + ")" : "");
@@ -96,6 +99,7 @@
       cpBtn.type = "button";
       cpBtn.className = "hdr-btn";
       cpBtn.textContent = "Copy HEX";
+      cpBtn.setAttribute("aria-label", "Copy HEX " + hex + " for " + currentDsMode + "." + name);
       cpBtn.addEventListener("click", function () {
         if (typeof window.OBPCopyText === "function") window.OBPCopyText(hex, "Copied " + name + ": " + hex);
       });
@@ -113,11 +117,27 @@
   }).catch(function () { /* noop */ });
   document.querySelectorAll("[data-ds-mode]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      document.querySelectorAll("[data-ds-mode]").forEach(function (b) { b.classList.remove("is-active"); });
-      btn.classList.add("is-active");
+      document.querySelectorAll("[data-ds-mode]").forEach(function (b) {
+        var act = b === btn;
+        b.classList.toggle("is-active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
       renderTokens(btn.getAttribute("data-ds-mode"));
     });
   });
+  if (byId("ds-copy-css")) {
+    byId("ds-copy-css").addEventListener("click", function () {
+      if (!tokenData || !tokenData.color || !tokenData.color[currentDsMode]) return;
+      var lines = [":root /* W3C DTCG " + currentDsMode + " */ {"];
+      Object.entries(tokenData.color[currentDsMode]).forEach(function (pair) {
+        var val = pair[1] && pair[1].$value ? pair[1].$value.hex : "";
+        if (val) lines.push("  --obp-" + pair[0].replace(/[^a-zA-Z0-9_-]/g, "-") + ": " + val + ";");
+      });
+      lines.push("}");
+      var cssOut = lines.join("\n");
+      if (typeof window.OBPCopyText === "function") window.OBPCopyText(cssOut, "Copied :root CSS (" + currentDsMode + ").");
+    });
+  }
 
   /* IEC 60617 & ISA-5.1 Vector Foundry */
   var SYMBOLS = [
@@ -135,7 +155,8 @@
     grid.innerHTML = "";
     var col = STATE_COLOR[st] || "#34D399";
     SYMBOLS.forEach(function (sym) {
-      var svgMarkup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="64" height="64">' + sym.inner.replace(/CURRENT/g, col) + "</svg>";
+      var safeName = sym.name.replace(/"/g, "&quot;");
+      var svgMarkup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="64" height="64" role="img" aria-label="' + safeName + ' (' + st + ')">' + sym.inner.replace(/CURRENT/g, col) + "</svg>";
       var box = document.createElement("div");
       box.className = "kv-box";
       box.style.display = "grid";
@@ -148,23 +169,44 @@
       lbl.style.fontSize = "0.78rem";
       lbl.style.textAlign = "center";
       lbl.textContent = sym.name;
+      var row = document.createElement("div");
+      row.style.display = "flex";
+      row.style.gap = "6px";
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "app-btn-dark";
       btn.textContent = "Copy SVG";
+      btn.setAttribute("aria-label", "Copy SVG for " + sym.name);
       btn.addEventListener("click", function () {
         if (typeof window.OBPCopyText === "function") window.OBPCopyText(svgMarkup, "Copied SVG: " + sym.name);
       });
+      var dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "app-btn-dark";
+      dlBtn.textContent = ".svg";
+      dlBtn.setAttribute("aria-label", "Download SVG file for " + sym.name);
+      dlBtn.addEventListener("click", function () {
+        var blob = new Blob([svgMarkup + "\n"], { type: "image/svg+xml;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = sym.name.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + st + ".svg";
+        a.click();
+      });
+      row.appendChild(btn);
+      row.appendChild(dlBtn);
       box.appendChild(holder);
       box.appendChild(lbl);
-      box.appendChild(btn);
+      box.appendChild(row);
       grid.appendChild(box);
     });
   }
   document.querySelectorAll("[data-sym-state]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      document.querySelectorAll("[data-sym-state]").forEach(function (b) { b.classList.remove("is-active"); });
-      btn.classList.add("is-active");
+      document.querySelectorAll("[data-sym-state]").forEach(function (b) {
+        var act = b === btn;
+        b.classList.toggle("is-active", act);
+        b.setAttribute("aria-pressed", act ? "true" : "false");
+      });
       renderSymbols(btn.getAttribute("data-sym-state"));
     });
   });
@@ -206,6 +248,20 @@
   });
   if (byId("sbom-search")) {
     byId("sbom-search").addEventListener("input", function () { renderSbom(this.value); });
+  }
+  if (byId("sbom-export-csv")) {
+    byId("sbom-export-csv").addEventListener("click", function () {
+      var rows = ["name,version,type,purl"].concat(sbomItems.map(function (c) {
+        return [c.name, c.version, c.type || "library", c.purl || ""].map(function (v) {
+          return '"' + String(v || "").replace(/"/g, '""') + '"';
+        }).join(",");
+      }));
+      var blob = new Blob([rows.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "oktafianbp_cyclonedx_1_6_sbom.csv";
+      a.click();
+    });
   }
   window.addEventListener("obp:langchange", function () {
     renderSbom(byId("sbom-search") ? byId("sbom-search").value : "");

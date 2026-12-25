@@ -1,5 +1,5 @@
 {
-  "version": "21.2.0",
+  "version": "2.1.0",
   "scale_policy": "Normalized Studio Diorama Scale",
   "sanitization_rule": "Three.js GLTFLoader PropertyBinding.sanitizeNodeName (spaces to _, strip . : / [ ])",
   "models": {
@@ -213,10 +213,12 @@
       "file": "assets/models/peta-jawa-3d.glb",
       "explode_nodes": [],
       "trace_nodes": [
+        "led_pin_malang",
         "led_pin_uii",
         "led_pin_pln",
         "led_pin_kkn",
         "led_pin_inka",
+        "fx_ring_malang",
         "fx_ring_uii",
         "fx_ring_pln",
         "fx_ring_kkn",
@@ -225,10 +227,12 @@
       "required_nodes": [
         "fx_ring_inka",
         "fx_ring_kkn",
+        "fx_ring_malang",
         "fx_ring_pln",
         "fx_ring_uii",
         "led_pin_inka",
         "led_pin_kkn",
+        "led_pin_malang",
         "led_pin_pln",
         "led_pin_uii"
       ],

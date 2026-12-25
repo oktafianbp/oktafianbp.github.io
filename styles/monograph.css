@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa v8.1 - Mobile-First Swiss-Industrial Monograph & Control Bench */
+/* Primary Editorial Layout, Typography & Engineering Workbench Stylesheet */
 /* Utopia fluid clamp() tokens comply with Maxwell Barvian's 2.5x WCAG 1.4.4 zoom rule. */
 
 @view-transition {
@@ -2457,7 +2457,7 @@ html[data-theme="dark"] .case-toc-bar.is-sticky-toc a:hover {
   color: var(--ink-muted);
 }
 
-/* Structured Principal ADR, FMEA Matrix, Rev A/B Delta & Provenance Badges (Fase 4D) */
+/* Architecture Decision Records, FMEA Matrix & Provenance Badges */
 .adr-structured-dl {
   margin: 8px 0 0;
   display: grid;
@@ -3323,7 +3323,7 @@ html[data-theme="dark"] .case-toc-bar.is-sticky-toc a:hover {
   font-variant-numeric: tabular-nums;
 }
 
-/* REV 20.0 Calm Craft: Executive 3D Preview Grid, Projects Hub, Hero 2-Mode Switch & @container */
+/* 3D Preview Grid, Projects Archive Hub & Container Reflow */
 .hero-mode-switch {
   display: inline-flex;
   flex-wrap: wrap;
@@ -3359,7 +3359,7 @@ html[data-theme="dark"] .case-toc-bar.is-sticky-toc a:hover {
   color: #ffffff;
 }
 
-/* Single-path architecture v21.4.0: all sections remain naturally readable without hidden mode switches */
+/* Unified single-path reading layout */
 
 .studio-3d-preview-band {
   container-type: inline-size;
@@ -3565,7 +3565,7 @@ html[data-theme="dark"] .case-toc-bar.is-sticky-toc a:hover {
   display: none;
 }
 
-/* v21.4.0 3-Layer Reading Architecture, Inline Code, <abbr>, WCAG 1.4.8 Measure & 7 Evidence Tiers */
+/* Reading Architecture, Inline Code, Abbreviations & Evidence Badges */
 code.ic {
   font-family: var(--font-mono);
   font-size: 0.85em;

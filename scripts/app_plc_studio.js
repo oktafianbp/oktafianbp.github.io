@@ -14,8 +14,8 @@
   var tonElapsed = 0.0;
 
   if (prefersReduced) {
-    if (byId("plc-mode-run")) byId("plc-mode-run").classList.remove("is-active");
-    if (byId("plc-mode-pause")) byId("plc-mode-pause").classList.add("is-active");
+    if (byId("plc-mode-run")) { byId("plc-mode-run").classList.remove("is-active"); byId("plc-mode-run").setAttribute("aria-pressed", "false"); }
+    if (byId("plc-mode-pause")) { byId("plc-mode-pause").classList.add("is-active"); byId("plc-mode-pause").setAttribute("aria-pressed", "true"); }
   }
 
   function stepPlcScan() {
@@ -25,8 +25,10 @@
     var iStop = Boolean(byId("plc-in-stop") && byId("plc-in-stop").checked);
     var iBottle = Boolean(byId("plc-in-bottle") && byId("plc-in-bottle").checked);
     var iReset = Boolean(byId("plc-in-reset") && byId("plc-in-reset").checked);
-    var iRms = Number((byId("plc-in-current") && byId("plc-in-current").value) || 25.64);
+    var curEl = byId("plc-in-current");
+    var iRms = Number((curEl && curEl.value) || 25.64);
     if (byId("plc-cur-readout")) byId("plc-cur-readout").textContent = iRms.toFixed(2);
+    if (curEl) curEl.setAttribute("aria-valuetext", iRms.toFixed(2) + " A");
 
     // IEC 61131-3 TON timer: increments +0.1 s per 100 ms scan while IN=TRUE; resets immediately to 0.0 s when IN=FALSE.
     if (iRms >= 29.49) {
@@ -79,6 +81,29 @@
     if (ib) {
       ib.textContent = (q00 && q01) ? "OVERLAP DETECTED" : "MUTUAL EXCLUSION: 0 OVERLAPS";
     }
+    var phases = [
+      "1. Read Process Image (%I0.0..%I0.4)",
+      "2. Execute OB1 LAD/SCL Logic & TON",
+      "3. Write Outputs (%Q0.0, %Q0.1, %Q0.5)",
+    ];
+    if (byId("plc-ob1-phase")) byId("plc-ob1-phase").textContent = phases[scanCount % 3];
+    if (byId("plc-ob1-watchdog")) {
+      var cycMs = (1.1 + ((scanCount * 7) % 6) * 0.1).toFixed(1);
+      byId("plc-ob1-watchdog").textContent = cycMs + " ms (< 150 ms WDT)";
+    }
+    if (byId("plc-io-force-row")) {
+      byId("plc-io-force-row").textContent =
+        "%I0.0=" + (iStart ? 1 : 0) + " %I0.1=" + (iEstop ? 1 : 0) + " %I0.2=" + (iBottle ? 1 : 0) +
+        " | %Q0.0=" + (q00 ? 1 : 0) + " %Q0.1=" + (q01 ? 1 : 0) + " %M0.1=" + (m01 ? 1 : 0);
+    }
+    if (byId("plc-io-ton-row")) {
+      byId("plc-io-ton-row").textContent = "ET " + tonElapsed.toFixed(1) + " s / 7.0 s PT (" + iRms.toFixed(2) + " A)";
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("obp:plc-state", {
+        detail: { q00: q00, q01: q01, m01: m01, estopOk: iEstop, tonElapsed: tonElapsed, scanCount: scanCount },
+      }));
+    } catch (_e) {}
   }
 
   window.setInterval(function () {
@@ -89,22 +114,66 @@
     byId("plc-mode-run").addEventListener("click", function () {
       running = true;
       this.classList.add("is-active");
-      if (byId("plc-mode-pause")) byId("plc-mode-pause").classList.remove("is-active");
+      this.setAttribute("aria-pressed", "true");
+      if (byId("plc-mode-pause")) { byId("plc-mode-pause").classList.remove("is-active"); byId("plc-mode-pause").setAttribute("aria-pressed", "false"); }
     });
   }
   if (byId("plc-mode-pause")) {
     byId("plc-mode-pause").addEventListener("click", function () {
       running = false;
       this.classList.add("is-active");
-      if (byId("plc-mode-run")) byId("plc-mode-run").classList.remove("is-active");
+      this.setAttribute("aria-pressed", "true");
+      if (byId("plc-mode-run")) { byId("plc-mode-run").classList.remove("is-active"); byId("plc-mode-run").setAttribute("aria-pressed", "false"); }
     });
   }
   if (byId("plc-step-btn")) {
     byId("plc-step-btn").addEventListener("click", function () {
       running = false;
-      if (byId("plc-mode-run")) byId("plc-mode-run").classList.remove("is-active");
-      if (byId("plc-mode-pause")) byId("plc-mode-pause").classList.add("is-active");
+      if (byId("plc-mode-run")) { byId("plc-mode-run").classList.remove("is-active"); byId("plc-mode-run").setAttribute("aria-pressed", "false"); }
+      if (byId("plc-mode-pause")) { byId("plc-mode-pause").classList.add("is-active"); byId("plc-mode-pause").setAttribute("aria-pressed", "true"); }
       stepPlcScan();
+    });
+  }
+  if (byId("plc-export-scl")) {
+    byId("plc-export-scl").addEventListener("click", function () {
+      var sclSrc = [
+        "(* IEC 61131-3 Structured Control Language (SCL) - Siemens S7-1200 CPU 1214C *)",
+        "(* Exported from oktafianbp.github.io/plc-studio/ *)",
+        "FUNCTION_BLOCK \"FB_MotorAndConveyorSafety\"",
+        "VAR_INPUT",
+        "  I_StartPB   : Bool; (* %I0.0 *)",
+        "  I_EStopNC   : Bool; (* %I0.1 Fail-Safe NC *)",
+        "  I_BottleSen : Bool; (* %I0.2 *)",
+        "  I_ResetBtn  : Bool; (* %I0.3 *)",
+        "  I_StopNC    : Bool; (* %I0.4 Fail-Safe NC *)",
+        "  I_RmsAmp    : Real; (* PM2230 Float32 ABCD *)",
+        "END_VAR",
+        "VAR_OUTPUT",
+        "  Q_Conveyor  : Bool; (* %Q0.0 *)",
+        "  Q_FillValve : Bool; (* %Q0.1 *)",
+        "  Q_TripLamp  : Bool; (* %Q0.5 *)",
+        "END_VAR",
+        "VAR",
+        "  M_FaultLatch : Bool;",
+        "  TonOvercurrent : TON_TIME;",
+        "  SafeEnable : Bool;",
+        "END_VAR",
+        "BEGIN",
+        "  #SafeEnable := #I_EStopNC AND #I_StopNC AND NOT #M_FaultLatch;",
+        "  #TonOvercurrent(IN := (#I_RmsAmp >= 29.49), PT := T#7s);",
+        "  IF #TonOvercurrent.Q THEN #M_FaultLatch := TRUE; END_IF;",
+        "  IF #I_ResetBtn AND (#I_RmsAmp < 29.49) THEN #M_FaultLatch := FALSE; END_IF;",
+        "  #Q_FillValve := #SafeEnable AND #I_BottleSen;",
+        "  #Q_Conveyor  := #SafeEnable AND (#I_StartPB OR #Q_Conveyor) AND NOT #Q_FillValve;",
+        "  #Q_TripLamp  := #M_FaultLatch;",
+        "END_FUNCTION_BLOCK",
+        ""
+      ].join("\n");
+      var blob = new Blob([sclSrc], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "FB_MotorAndConveyorSafety.scl";
+      a.click();
     });
   }
 
@@ -182,6 +251,26 @@
       decodeModbusFrame();
     });
   });
+  function encodeModbusFloatFrame() {
+    var slave = Math.max(1, Math.min(247, Math.round(Number((byId("mb-enc-slave") && byId("mb-enc-slave").value) || 1))));
+    var val = Number(String((byId("mb-enc-val") && byId("mb-enc-val").value) || "29.14").replace(",", "."));
+    if (!Number.isFinite(val)) val = 29.14;
+    var order = (byId("mb-enc-order") && byId("mb-enc-order").value) || "ABCD";
+    var buf = new ArrayBuffer(4);
+    var dv = new DataView(buf);
+    dv.setFloat32(0, val, false);
+    var b0 = dv.getUint8(0), b1 = dv.getUint8(1), b2 = dv.getUint8(2), b3 = dv.getUint8(3);
+    var payload = order === "CDAB"
+      ? [slave, 0x03, 0x04, b2, b3, b0, b1]
+      : [slave, 0x03, 0x04, b0, b1, b2, b3];
+    var crc = crc16Modbus(payload);
+    var full = payload.concat([crc & 0xFF, (crc >> 8) & 0xFF]);
+    var hex = full.map(function (b) { return ("00" + b.toString(16).toUpperCase()).slice(-2); }).join("");
+    if (byId("mb-hex-input")) byId("mb-hex-input").value = hex;
+    decodeModbusFrame();
+  }
+
+  if (byId("mb-encode-btn")) byId("mb-encode-btn").addEventListener("click", encodeModbusFloatFrame);
   if (byId("mb-decode-btn")) byId("mb-decode-btn").addEventListener("click", decodeModbusFrame);
   decodeModbusFrame();
 
@@ -200,11 +289,11 @@
   ];
 
   var missionsId = [
-    { q: "01. Start DOL 15 kW menarik ~180 A vs 25,64 A (As-Built; acuan IE3 29,14 A). CT + proteksi terbaik?", opts: ["CT 50/5 A Kelas 1", "CT 300/5 A Kelas 0,5 + debounce 7,0 dtk", "CT 100/5 A tanpa debounce"], ans: 1, why: "CT 50/5 A berisiko jenuh pada simulasi inrush DOL 180 A; CT 300/5 A memberi ruang 1,67x atas 180 A (1,47x atas 204 A IE3) bersama debounce 7,0 dtk teruji bangku (dengan catatan akurasi beban < 10% In)." },
+    { q: "01. Start DOL 15 kW menarik ~180 A vs 25,64 A (As-Built; acuan IE3 29,14 A). CT + proteksi terbaik?", opts: ["CT 50/5 A Kelas 1", "CT 300/5 A Kelas 0,5 + debounce 7,0 s", "CT 100/5 A tanpa debounce"], ans: 1, why: "CT 50/5 A berisiko jenuh pada simulasi inrush DOL 180 A; CT 300/5 A memberi ruang 1,67x atas 180 A (1,47x atas 204 A IE3) bersama debounce 7,0 s teruji bangku (dengan catatan akurasi beban < 10% In)." },
     { q: "02. Pengkabelan kontak E-Stop keras sesuai IEC 60204 agar fail-safe saat kabel putus?", opts: ["Normally Open (NO)", "Normally Closed (NC) + gerbang Rung 0", "Tombol stop perangkat lunak saja"], ans: 1, why: "Kontak NC otomatis memutus seluruh keluaran ketika konduktor putus." },
     { q: "03. Cara mencegah rekoneksi Wi-Fi/TCP memblokir siklus proteksi Modbus?", opts: ["Satu loop delay() Arduino", "Kunci proteksi 500 ms di Core 1, HMI di Core 0", "Polling tiap 5 detik"], ans: 1, why: "Isolasi FreeRTOS Dual-Core menjaga tenggat deterministik 500 ms di Core 1 tetap bebas hambatan jaringan." },
-    { q: "04. Interlock saling kunci (mutual exclusion) konveyor Q0.0 vs katup isi Q0.1?", opts: ["Kunci Q0.0 selama Q0.1 aktif", "Jeda loop terbuka 2 dtk", "Aktifkan keduanya bersamaan"], ans: 0, why: "Kontak NOT Q0.1 mencegah botol bergerak selama katup solenoid menuang." },
-    { q: "05. Ambang trip arus lebih berkelanjutan firmware as-built untuk acuan prototipe 25,64 A?", opts: ["20,00 A", "29,49 A (115% as-built)", "180,0 A"], ans: 1, why: "1,15 x 25,64 A = 29,49 A batas trip firmware setelah debounce bangku 7,0 dtk (acuan IE3: 29,14 A)." },
+    { q: "04. Interlock saling kunci (mutual exclusion) konveyor Q0.0 vs katup isi Q0.1?", opts: ["Kunci Q0.0 selama Q0.1 aktif", "Jeda loop terbuka 2 s", "Aktifkan keduanya bersamaan"], ans: 0, why: "Kontak NOT Q0.1 mencegah botol bergerak selama katup solenoid menuang." },
+    { q: "05. Ambang trip arus lebih berkelanjutan firmware as-built untuk acuan prototipe 25,64 A?", opts: ["20,00 A", "29,49 A (115% as-built)", "180,0 A"], ans: 1, why: "1,15 x 25,64 A = 29,49 A batas trip firmware setelah debounce bangku 7,0 s (acuan IE3: 29,14 A)." },
     { q: "06. Schneider PM2230 mengirim 0x41CD 0x1EB8. Jika mode CDAB menghasilkan angka acak, solusinya?", opts: ["Tukar kabel RS-485 A/B", "Atur urutan word parser ke ABCD", "Kalikan dengan 10"], ans: 1, why: "Float32 big-endian ABCD merekonstruksi 25,640 A dengan tepat (toggle manual CDAB tersedia lewat NVS/HTTP/Serial)." },
     { q: "07. Koil kontaktor yang dikendalikan GPIO MCU 3,3 V di dekat beban 380 VAC memerlukan?", opts: ["Jalur GPIO langsung", "Opto-isolasi EL817 5 kV + kontaktor Fuji SC-N2 40 A AC-3", "Breadboard tanpa perisai"], ans: 1, why: "Optocoupler galvanik 5 kV + kontaktor 40 A AC-3 (Ith 60 A, +37,3% vs IE3 29,14 A / +56,0% vs 25,64 A as-built) mengisolasi noise dan lonjakan." },
     { q: "08. Trailer CRC-16 rusak pada respons RS-485 harus memicu tindakan apa?", opts: ["Timpa diam-diam dengan nol", "Tolak frame, naikkan CRC_ERR, pertahankan cek kualitas", "Reboot PLC"], ans: 1, why: "Validasi CRC mencegah pembacaan arus palsu merusak keputusan proteksi." },
@@ -226,11 +315,14 @@
       var card = document.createElement("div");
       card.className = "drill-card";
       var h3 = document.createElement("h3");
+      h3.id = "plc-m-q-" + idx;
       h3.textContent = m.q;
       card.appendChild(h3);
 
       var optsWrap = document.createElement("div");
       optsWrap.className = "drill-options";
+      optsWrap.setAttribute("role", "group");
+      optsWrap.setAttribute("aria-labelledby", h3.id);
       var picked = solved[String(idx)];
       if (picked === m.ans) rightCnt += 1;
 
@@ -239,6 +331,7 @@
         b.type = "button";
         b.className = "drill-opt-btn";
         b.textContent = optTxt;
+        b.setAttribute("aria-pressed", picked === oi ? "true" : "false");
         if (picked !== undefined) {
           if (oi === m.ans) b.classList.add("is-correct");
           else if (oi === picked) b.classList.add("is-wrong");
@@ -265,6 +358,34 @@
     if (byId("plc-mission-score")) {
       byId("plc-mission-score").textContent = rightCnt + " / " + missions.length + (isId ? " SELESAI" : " SOLVED");
     }
+  }
+
+  if (byId("plc-missions-reset")) {
+    byId("plc-missions-reset").addEventListener("click", function () {
+      solved = {};
+      try { sessionStorage.removeItem("obp_plc_missions"); } catch (_e) { /* noop */ }
+      renderMissions();
+    });
+  }
+  if (byId("plc-missions-export")) {
+    byId("plc-missions-export").addEventListener("click", function () {
+      var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+      var missions = isId ? missionsId : missionsEn;
+      var lines = ["# PLC & Protection Commissioning Report", "Timestamp: " + new Date().toISOString(), ""];
+      var rightCnt = 0;
+      missions.forEach(function (m, idx) {
+        var picked = solved[String(idx)];
+        var ok = picked === m.ans;
+        if (ok) rightCnt += 1;
+        lines.push((idx + 1) + ". " + m.q + " -> " + (picked === undefined ? "UNANSWERED" : (ok ? "PASS" : "REVIEW")));
+      });
+      lines.splice(2, 0, "Score: " + rightCnt + " / " + missions.length);
+      var blob = new Blob([lines.join("\n") + "\n"], { type: "text/markdown;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "plc_commissioning_score.md";
+      a.click();
+    });
   }
 
   window.addEventListener("obp:langchange", renderMissions);

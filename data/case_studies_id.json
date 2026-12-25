@@ -37,7 +37,7 @@
       "key": "l1",
       "code": "L1 · KENDALI",
       "title": "Proteksi Deterministik & PLC",
-      "desc": "ESP32 Core 1 (Modbus 500 ms, debounce khusus 7,0 dtk, latch NVS), PLC Siemens S7-1200 LAD/FBD/SCL, opto EL817 5 kV.",
+      "desc": "ESP32 Core 1 (Modbus 500 ms, debounce khusus 7,0 s, latch NVS), PLC Siemens S7-1200 LAD/FBD/SCL, opto EL817 5 kV.",
       "jump": "projects/motor-scada/"
     },
     {
@@ -67,10 +67,10 @@
       "badge": "OTOMASI INDUSTRI & TERTANAM",
       "title": "Proteksi Motor 3 Fasa 15 kW & Web SCADA Dual-Core",
       "org": "PT Industri Kereta Api (Persero) · Magang Rekayasa (Karya Mandiri) · Agu 2026 - Sekarang",
-      "summary": "Merancang dan memvalidasi bangku uji pengendali proteksi dan Web SCADA ESP32 dual-core untuk panel kompresor 3 fasa 15 kW (Schneider PM2230 RS-485, CT 300/5 A, PT100 3-kawat + MAX31865, Fuji SC-N2 40 A AC-3, LCD 16x2 I2C, Buzzer Aktif 5 V, dan lampu pilot 220 V Hijau NO / Merah NC). Polling Modbus 500 ms, debounce gangguan kontinu 7,0 dtk, serta latch NVS berjalan di Core 1 sementara Core 0 melayani Web HMI 10 ms melalui isolasi optocoupler EL817 5 kV.",
+      "summary": "Merancang dan memvalidasi bangku uji pengendali proteksi dan Web SCADA ESP32 dual-core untuk panel kompresor 3 fasa 15 kW (Schneider PM2230 RS-485, CT 300/5 A, PT100 3-kawat + MAX31865, Fuji SC-N2 40 A AC-3, LCD 16x2 I2C, Buzzer Aktif 5 V, dan lampu pilot 220 V Hijau NO / Merah NC). Polling Modbus 500 ms, debounce gangguan kontinu 7,0 s, serta latch NVS berjalan di Core 1 sementara Core 0 melayani Web HMI 10 ms melalui isolasi optocoupler EL817 5 kV.",
       "metrics": [
         "HMI 10 ms / OT 500 ms",
-        "Debounce 7,0 dtk (Uji Bangku)",
+        "Debounce 7,0 s (Uji Bangku)",
         "CT 300/5 A + Latch NVS"
       ],
       "cover_caption": "Tahap antarmuka kontaktor terisolasi optocoupler EL817 5 kV untuk panel motor 380 VAC 15 kW",
@@ -89,7 +89,7 @@
         },
         {
           "title": "Toleransi Start & Kunci Sensor Basi",
-          "target": "7,0 dtk Bangku / 2,5-3,0 dtk Basi",
+          "target": "7,0 s Bangku / 2,5-3,0 s Basi",
           "detail": "Tahan lonjakan start DOL 180 A (Simulasi, Lab 02) melalui `FAULT_VALIDATION_MS = 7000UL` (berbeda dari kurva termal IEC 60947-4-1) dan kunci `SENSOR_ERROR` bila data sensor basi."
         },
         {
@@ -98,7 +98,7 @@
           "detail": "Pisahkan koil 220 VAC Fuji SC-N2 (`GPIO 26`) dan relai lampu pilot SPDT (`GPIO 32`) dari logika 3,3 V ESP32 melalui optocoupler EL817 dan kanal kabel kiri/kanan."
         }
       ],
-      "decision": "Mengunci polling RS-485 Schneider PM2230 500 ms (bawaan Float32 ABCD dengan toggle manual CDAB), diagnostik PT100 MAX31865, debounce gangguan 7,0 dtk teruji bangku, dan latch NVS pada Core 1 sementara Web HMI 10 ms berjalan terpisah di Core 0 melewati optocoupler EL817 5 kV.",
+      "decision": "Mengunci polling RS-485 Schneider PM2230 500 ms (bawaan Float32 ABCD dengan toggle manual CDAB), diagnostik PT100 MAX31865, debounce gangguan 7,0 s teruji bangku, dan latch NVS pada Core 1 sementara Web HMI 10 ms berjalan terpisah di Core 0 melewati optocoupler EL817 5 kV.",
       "tradeoffs": [
         {
           "choice": "CT 300/5 A Kelas 0,5 (METSECT5MA030) dengan Keterbukaan Akurasi Beban Rendah",
@@ -111,7 +111,7 @@
           "choice": "Pemisahan Core FreeRTOS Dual-Core (Core 1 OT / Core 0 HMI)",
           "decision": "Mengunci `SENSOR_POLL_MS = 500UL`, `updateProtection()`, dan aktuasi relai di Core 1, sambil mengisolasi Wi-Fi, `WEB_HANDLER_MS = 10UL` WebSocket HMI, dan koneksi ulang MQTT di Core 0.",
           "rejected": "Penjadwal loop tunggal Arduino di mana rekoneksi Wi-Fi/TCP yang memblokir dapat menghambat polling Modbus RS-485 dan evaluasi arus lebih.",
-          "consequence": "Mengisolasi ketepatan waktu proteksi Core 1 dari hambatan jaringan Core 0 dengan disiplin mutex ketat dan Task Watchdog 10 dtk (`WATCHDOG_SEC = 10UL`).",
+          "consequence": "Mengisolasi ketepatan waktu proteksi Core 1 dari hambatan jaringan Core 0 dengan disiplin mutex ketat dan Task Watchdog 10 s (`WATCHDOG_SEC = 10UL`).",
           "rationale": "Memisahkan proteksi 500 ms di Core 1 dari hambatan blokir rekoneksi Wi-Fi/TCP di Core 0."
         },
         {
@@ -131,8 +131,8 @@
           "badge_code": "AUDIT / DESIGN CHECK"
         },
         {
-          "metric": "Debounce 7,0 dtk 5 Parameter, Gangguan Kom & Latch NVS Mati-Daya",
-          "target": "Debounce 7,0 dtk berkelanjutan + deteksi basi + kunci tahan reboot",
+          "metric": "Debounce 7,0 s 5 Parameter, Gangguan Kom & Latch NVS Mati-Daya",
+          "target": "Debounce 7,0 s berkelanjutan + deteksi basi + kunci tahan reboot",
           "verified": ">= 29,49 A, >= 16,50 kW, < 342 V atau > 399 V, >= 100,0 °C (terkunci NVS pasca-reboot)",
           "method": "Uji Bangku Perangkat Keras Fisik + Web HMI Real-Time",
           "badge_code": "BENCH"
@@ -166,10 +166,10 @@
           "badge_code": "CI-TEST"
         }
       ],
-      "what_broke": "Prototipe loop satu inti berisiko mengalami hambatan blokir TCP/WebSocket saat trafik HMI berjalan bersamaan, dan audit konstanta firmware awal 25,64 A / 16,50 kW terhadap motor IE3 15 kW realistis (masukan 16,30 kW, arus 29,14 A) mengungkap margin daya yang terlalu sempit (0,20 kW). Pemindahan proteksi ke Core 1 dengan debounce bangku 7,0 dtk dan latch NVS tahan mati-daya menstabilkan alat, sementara Rev B menetapkan kenaikan `P_total` di atas 18,75 kW serta pembagi tegangan MAX485 RO 5 V -> 3,3 V.",
+      "what_broke": "Prototipe loop satu inti berisiko mengalami hambatan blokir TCP/WebSocket saat trafik HMI berjalan bersamaan, dan audit konstanta firmware awal 25,64 A / 16,50 kW terhadap motor IE3 15 kW realistis (masukan 16,30 kW, arus 29,14 A) mengungkap margin daya yang terlalu sempit (0,20 kW). Pemindahan proteksi ke Core 1 dengan debounce bangku 7,0 s dan latch NVS tahan mati-daya menstabilkan alat, sementara Rev B menetapkan kenaikan `P_total` di atas 18,75 kW serta pembagi tegangan MAX485 RO 5 V -> 3,3 V.",
       "outcomes": [
         "Memisahkan loop Web HMI Core 0 (10 ms) dari polling Modbus RTU Core 1 (500 ms, bawaan `9.600 bps 8N1` + probe diagnostik Serial `SCAN` manual) dan pemantauan SPI PT100.",
-        "Menguji fisik bangku secara penuh termasuk debounce gangguan 7,0 dtk, pemulihan kunci NVS pasca-cabut-daya, ruang CT 300/5 A (1,67x vs 180 A / 1,47x vs 204 A IE3), dan Web HMI real-time.",
+        "Menguji fisik bangku secara penuh termasuk debounce gangguan 7,0 s, pemulihan kunci NVS pasca-cabut-daya, ruang CT 300/5 A (1,67x vs 180 A / 1,47x vs 204 A IE3), dan Web HMI real-time.",
         "Mendokumentasikan selisih kalibrasi dan perangkat keras Rev A vs Rev B secara transparan (16,50 kW as-built vs > 18,75 kW target IE3 Rev B serta pembagi level MAX485 `GPIO 16`)."
       ],
       "svg_tab_label": "Pinout & Pengkabelan SVG",
@@ -213,7 +213,7 @@
       },
       "card_summary": "Kompresor industri rentan mengalami trip palsu saat start dan hambatan jaringan pada kontroler satu inti. Saya secara mandiri merancang dan menguji bangku panel proteksi ESP32 dual-core yang memisahkan proteksi Modbus 500 ms dari Web HMI 10 ms.",
       "ownership": "Eksekusi mandiri: skematik, pengkabelan panel, firmware FreeRTOS & Web HMI (pembimbing memberi konsep alur awal)",
-      "hero_summary": "Kompresor udara industri 15 kW menarik arus start tinggi yang memicu trip palsu, sedangkan Wi-Fi memblokir kontroler satu inti. Saya secara mandiri merancang, mengkabel, dan menguji bangku panel proteksi serta Web SCADA ESP32 dual-core di PT INKA (Persero). Core 1 menjalankan proteksi Modbus/PT100 500 ms dengan debounce 7,0 dtk dan pengunci NVS. Optocoupler 5 kV memisahkannya dari Web HMI Core 0 10 ms.",
+      "hero_summary": "Kompresor udara industri 15 kW menarik arus start tinggi yang memicu trip palsu, sedangkan Wi-Fi memblokir kontroler satu inti. Saya secara mandiri merancang, mengkabel, dan menguji bangku panel proteksi serta Web SCADA ESP32 dual-core di PT INKA (Persero). Core 1 menjalankan proteksi Modbus/PT100 500 ms dengan debounce 7,0 s dan pengunci NVS. Optocoupler 5 kV memisahkannya dari Web HMI Core 0 10 ms.",
       "context_paragraphs": [
         "Kompresor udara industri 3 fasa 15 kW menarik lonjakan arus start Direct-On-Line (DOL) sekitar 180 A. Mikrokontroler satu loop berisiko melewatkan gangguan saat rekoneksi Wi-Fi. Selain itu, trafo arus 50/5 A jenuh ketika lonjakan start terjadi.",
         "Pada prototipe as-built (`sistemproteksimotor_pm2230.ino`), saya menetapkan arus nominal 25,64 A dan batas trip daya aktif 16,50 kW. Terhadap papan nama [[IE3|International Efficiency Kelas 3]] realistis (16,30 kW, 29,14 A), margin tinggal 0,20 kW. Rev B menaikkan batas trip daya di atas 18,75 kW."
@@ -225,11 +225,11 @@
         },
         {
           "action": "Validasi",
-          "detail": "ESP32 Core 1 membaca data tiap 500 ms dan memeriksa kesegaran sensor sebelum mengaktifkan timer debounce gangguan 7,0 dtk teruji bangku."
+          "detail": "ESP32 Core 1 membaca data tiap 500 ms dan memeriksa kesegaran sensor sebelum mengaktifkan timer debounce gangguan 7,0 s teruji bangku."
         },
         {
           "action": "Proteksi",
-          "detail": "Jika gangguan bertahan 7,0 dtk, Core 1 memutus kontaktor Fuji SC-N2 lewat optocoupler EL817 5 kV dan menyimpan kunci trip ke flash NVS."
+          "detail": "Jika gangguan bertahan 7,0 s, Core 1 memutus kontaktor Fuji SC-N2 lewat optocoupler EL817 5 kV dan menyimpan kunci trip ke flash NVS."
         },
         {
           "action": "Pantau",
@@ -258,7 +258,7 @@
         "setpoints": [
           {
             "label": "Nominal As-Built / Trip Arus",
-            "value": "25,64 A / >= 29,49 A (Uji Bangku 7,0 dtk)"
+            "value": "25,64 A / >= 29,49 A (Uji Bangku 7,0 s)"
           },
           {
             "label": "Acuan Motor IE3 15 kW",
@@ -284,7 +284,7 @@
           },
           {
             "lead": "Uji Bangku vs Simulasi",
-            "detail": "Debounce 7,0 dtk, latch NVS mati-daya & Web HMI real-time = Uji Bangku; lonjakan DOL 180 A = Simulasi (Lab 02)"
+            "detail": "Debounce 7,0 s, latch NVS mati-daya & Web HMI real-time = Uji Bangku; lonjakan DOL 180 A = Simulasi (Lab 02)"
           },
           {
             "lead": "Eksklusi As-Built",
@@ -300,8 +300,8 @@
     "pln-20kv-pdkb": {
       "badge": "DISTRIBUSI UTILITAS 20 kV · IEEE 1366",
       "title": "Operasi Distribusi 20 kV & Keandalan PDKB Bertegangan",
-      "org": "PT PLN UP3 Surakarta · Kerja Praktik Distribusi 20 kV · Okt - Nov 2024",
-      "summary": "Mendampingi siaga switchgear 20 kV bersama tim ULTG, UP3, dan vendor selama PEPARNAS XVII (nol padam tak terencana, nol insiden HSE/K3), serta membangun skrip Python IEEE 1366 dan pandapower secara mandiri untuk mengaudit keandalan PDKB 2024 pada Jendela A (Jan + Mar-Jun): SAIDI agregat -53,4% dan SAIFI agregat -68,4%.",
+      "org": "PT PLN (Persero) · Kerja Praktik Distribusi 20 kV · Okt - Nov 2024",
+      "summary": "Mendampingi siaga switchgear 20 kV bersama tim distribusi utilitas dan vendor selama PEPARNAS XVII (nol padam tak terencana, nol insiden HSE/K3), serta membangun skrip Python IEEE 1366 dan pandapower secara mandiri untuk mengaudit keandalan PDKB 2024 pada Jendela A (Jan + Mar-Jun): SAIDI agregat -53,4% dan SAIFI agregat -68,4%.",
       "metrics": [
         "SAIDI -53,4% (Jendela A)",
         "SAIFI -68,4% (Jendela A)",
@@ -314,7 +314,7 @@
         "label": "Master CV Utuh (ID, PDF Langsung)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf"
       },
-      "context": "Operasi jaringan distribusi 20 kV selalu menghadapi tantangan menjaga kontinuitas pasokan pelanggan sembari merawat peralatan bertegangan. Selama perhelatan nasional PEPARNAS XVII di PT PLN UP3 Surakarta, siaga switchgear 20 kV dijalankan ketat di bawah standar [[HSE/K3|Health, Safety, and Environment / Keselamatan dan Kesehatan Kerja]] bersama tim ULTG, UP3, dan vendor agar pasokan lokasi acara tidak terputus. Berbekal log Excel operasional 2024 yang diberikan, saya menyusun skrip Python [[IEEE 1366|Standar Indeks Keandalan Distribusi Tenaga Listrik IEEE]] dan `pandapower` secara mandiri untuk mengaudit kinerja [[PDKB|Pekerjaan Dalam Keadaan Bertegangan]]. Pengecualian bulan Februari yang tidak memiliki baseline non-PDKB menghasilkan Jendela A lima bulan yang seragam tanpa mencampur penyebut.",
+      "context": "Operasi jaringan distribusi 20 kV selalu menghadapi tantangan menjaga kontinuitas pasokan pelanggan sembari merawat peralatan bertegangan. Selama perhelatan nasional PEPARNAS XVII di PT PLN (Persero), siaga switchgear 20 kV dijalankan ketat di bawah standar [[HSE/K3|Health, Safety, and Environment / Keselamatan dan Kesehatan Kerja]] bersama tim distribusi utilitas dan vendor agar pasokan lokasi acara tidak terputus. Berbekal log Excel operasional 2024 yang diberikan, saya menyusun skrip Python [[IEEE 1366|Standar Indeks Keandalan Distribusi Tenaga Listrik IEEE]] dan `pandapower` secara mandiri untuk mengaudit kinerja [[PDKB|Pekerjaan Dalam Keadaan Bertegangan]]. Pengecualian bulan Februari yang tidak memiliki baseline non-PDKB menghasilkan Jendela A lima bulan yang seragam tanpa mencampur penyebut.",
       "constraints": [
         {
           "title": "Keselamatan HSE/K3 20 kV",
@@ -375,9 +375,9 @@
         },
         {
           "metric": "Kesinambungan & Keselamatan Siaga PEPARNAS XVII",
-          "target": "Nol padam & nol insiden K3 bersama tim ULTG, UP3 & vendor",
+          "target": "Nol padam & nol insiden K3 bersama tim distribusi utilitas dan vendor",
           "verified": "0 padam tak terencana · 0 insiden HSE/K3",
-          "method": "Kehadiran Siaga Lapangan (PT PLN UP3 Surakarta)",
+          "method": "Kehadiran Siaga Lapangan (PT PLN (Persero))",
           "badge_code": "FIELD"
         },
         {
@@ -404,7 +404,7 @@
       ],
       "what_broke": "Audit baris CSV bulanan menemukan Februari tidak memiliki baseline `saidi_without`, penjumlahan kWh bulanan berselisih 90,0 kWh terhadap ringkasan lama, dan rumus arus penyulang 20 kV tidak cocok skala terhadap rata-rata per operasi. Penetapan Jendela A seragam (SAIDI -53,45% / -53,4% dan SAIFI -68,39% / -68,4%) serta karantina angka kumulatif yang belum terverifikasi menjaga 100% integritas matematis.",
       "outcomes": [
-        "Mendampingi kontinuitas suplai distribusi 20 kV selama siaga PEPARNAS XVII bersama tim ULTG, UP3, dan vendor dengan nol insiden HSE/K3 dan nol pemadaman tak terencana.",
+        "Mendampingi kontinuitas suplai distribusi 20 kV selama siaga PEPARNAS XVII bersama tim distribusi utilitas dan vendor dengan nol insiden HSE/K3 dan nol pemadaman tak terencana.",
         "Mendukung kontinuitas suplai distribusi 20 kV selama siaga PEPARNAS XVII pada PMT, LBS, DS pemisah udara, dan relai proteksi dengan nol insiden HSE/K3 dan nol pemadaman tak terencana.",
         "Memublikasikan skrip Python verifikasi IEEE 1366 Jendela A (`ieee1366_pdkb_analyzer.py`) serta simulasi profil tegangan penyulang radial pandapower."
       ],
@@ -447,11 +447,11 @@
         "rev_b_label": "Pipeline Analitik Teraudit (Rev B · CI Reproduksibel)",
         "rev_b": "Skrip analisis mandiri Python IEEE 1366 Jendela A (`src/ieee1366_pdkb_analyzer.py`) + simulasi profil tegangan penyulang radial 20 kV `pandapower` mandiri + karantina CI memblokir total kWh yang belum terekonsiliasi."
       },
-      "card_summary": "Pemadaman terencana penyulang 20 kV memutus pasokan pelanggan dan menaikkan indeks gangguan jaringan. Selama Kerja Praktik di PT PLN UP3 Surakarta, saya membangun skrip Python IEEE 1366 yang membuktikan SAIDI Jendela A turun 53,4% dan SAIFI turun 68,4%.",
-      "ownership": "Skrip Python IEEE 1366 & pandapower mandiri (dari log Excel); siaga 20 kV PEPARNAS XVII bersama tim ULTG, UP3 & vendor",
-      "hero_summary": "Pemadaman terencana penyulang 20 kV memutus listrik pelanggan dan menaikkan indeks gangguan, sementara spreadsheet tidak seragam membiaskan audit. Saat Kerja Praktik di PT PLN UP3 Surakarta, saya mendampingi siaga 20 kV PEPARNAS XVII bersama tim ULTG, UP3, dan vendor. Secara mandiri saya membangun skrip Python IEEE 1366 dan pandapower yang membuktikan SAIDI Jendela A turun 53,4% dan SAIFI turun 68,4%.",
+      "card_summary": "Pemadaman terencana penyulang 20 kV memutus pasokan pelanggan dan menaikkan indeks gangguan jaringan. Selama Kerja Praktik di PT PLN (Persero), saya membangun skrip Python IEEE 1366 yang membuktikan SAIDI Jendela A turun 53,4% dan SAIFI turun 68,4%.",
+      "ownership": "Skrip Python IEEE 1366 & pandapower mandiri (dari log Excel); siaga 20 kV PEPARNAS XVII bersama tim distribusi utilitas dan vendor",
+      "hero_summary": "Pemadaman terencana penyulang 20 kV memutus listrik pelanggan dan menaikkan indeks gangguan, sementara spreadsheet tidak seragam membiaskan audit. Saat Kerja Praktik di PT PLN (Persero), saya mendampingi siaga 20 kV PEPARNAS XVII bersama tim distribusi utilitas dan vendor. Secara mandiri saya membangun skrip Python IEEE 1366 dan pandapower yang membuktikan SAIDI Jendela A turun 53,4% dan SAIFI turun 68,4%.",
       "context_paragraphs": [
-        "Operasi jaringan distribusi 20 kV selalu menyeimbangkan perawatan peralatan bertegangan dengan kontinuitas pasokan pelanggan. Selama PEPARNAS XVII di PT PLN UP3 Surakarta, siaga switchgear 20 kV dijalankan ketat sesuai standar [[HSE/K3|Health, Safety, and Environment / Keselamatan dan Kesehatan Kerja]]. Tim ULTG, UP3, dan vendor menjaga pasokan lokasi acara tetap menyala.",
+        "Operasi jaringan distribusi 20 kV selalu menyeimbangkan perawatan peralatan bertegangan dengan kontinuitas pasokan pelanggan. Selama PEPARNAS XVII di PT PLN (Persero), siaga switchgear 20 kV dijalankan ketat sesuai standar [[HSE/K3|Health, Safety, and Environment / Keselamatan dan Kesehatan Kerja]]. Tim distribusi utilitas, distribusi utilitas, dan vendor menjaga pasokan lokasi acara tetap menyala.",
         "Berbekal log Excel operasional 2024 yang diberikan, saya menyusun skrip Python [[IEEE 1366|Standar Indeks Keandalan Distribusi Tenaga Listrik IEEE]] dan `pandapower` secara mandiri untuk mengaudit [[PDKB|Pekerjaan Dalam Keadaan Bertegangan]]. Pengecualian bulan Februari menghasilkan Jendela A lima bulan yang seragam tanpa mencampur penyebut."
       ],
       "system_flow": [
@@ -516,11 +516,11 @@
         "scope_items": [
           {
             "lead": "Kepemilikan",
-            "detail": "Skrip Python IEEE 1366 & `pandapower` dikerjakan individu; siaga PEPARNAS XVII bersama tim ULTG, UP3 & vendor"
+            "detail": "Skrip Python IEEE 1366 & `pandapower` dikerjakan individu; siaga PEPARNAS XVII bersama tim distribusi utilitas dan vendor"
           },
           {
             "lead": "Keterbukaan Publik",
-            "detail": "PT PLN UP3 Surakarta diizinkan tayang publik; ID penyulang, tag gardu & data pelanggan tetap dianonimkan"
+            "detail": "PT PLN (Persero) diizinkan tayang publik; ID penyulang, tag gardu & data pelanggan tetap dianonimkan"
           },
           {
             "lead": "Karantina Buku Besar",
@@ -997,13 +997,13 @@
       "badge": "OTOMASI PLC INDUSTRI · IEC 61131-3",
       "title": "Rangkaian PLC Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3",
       "org": "Universitas Islam Indonesia · Lab Otomasi Industri · Jan 2025",
-      "summary": "Memprogram 10 modul PLC IEC 61131-3 deterministik di Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) dan Structured Text Beckhoff TwinCAT 3. Mencakup lini pengisian susu otomatis dengan E-Stop NC perangkat keras (%I0.1), jeda isi 5 dtk, saling kunci konveyor vs katup (%Q0.0 / %Q0.1), pemanas < 63,0 °C (%Q0.4), katup isi ulang < 50,0 L (%Q0.6 Refill_Valve) & alarm (%Q0.5), serta fuzzer invarian Python 10.000 pindai (Simulasi, Bukan PLCSIM).",
+      "summary": "Memprogram 10 modul PLC IEC 61131-3 deterministik di Siemens TIA Portal (S7-1200 CPU 1214C DC/DC/DC, LAD/FBD/SCL) dan Structured Text Beckhoff TwinCAT 3. Mencakup lini pengisian susu otomatis dengan E-Stop NC perangkat keras (%I0.1), jeda isi 5 s, saling kunci konveyor vs katup (%Q0.0 / %Q0.1), pemanas < 63,0 °C (%Q0.4), katup isi ulang < 50,0 L (%Q0.6 Refill_Valve) & alarm (%Q0.5), serta fuzzer invarian Python 10.000 pindai (Simulasi, Bukan PLCSIM).",
       "metrics": [
         "10 Modul IEC 61131-3",
         "0 Tumpang Tindih (Sim Python 10k)",
         "E-Stop NC Perangkat Keras (%I0.1)"
       ],
-      "cover_caption": "Diagram waktu saling kunci Siemens S7-1200 CPU 1214 (Konveyor %Q0.0 vs Katup Isi 5 dtk %Q0.1)",
+      "cover_caption": "Diagram waktu saling kunci Siemens S7-1200 CPU 1214 (Konveyor %Q0.0 vs Katup Isi 5 s %Q0.1)",
       "live_app_label": "Studio PLC",
       "live_app_cta": "Buka Studio PLC S7-1200",
       "cv_track": {
@@ -1019,8 +1019,8 @@
         },
         {
           "title": "Saling Kunci Konveyor vs Katup",
-          "target": "0 Tumpang Tindih / 5,0 dtk",
-          "detail": "Pastikan konveyor `%Q0.0` dan katup pengisian `%Q0.1` tidak pernah aktif bersamaan selama siklus penuangan botol 5,0 dtk."
+          "target": "0 Tumpang Tindih / 5,0 s",
+          "detail": "Pastikan konveyor `%Q0.0` dan katup pengisian `%Q0.1` tidak pernah aktif bersamaan selama siklus penuangan botol 5,0 s."
         },
         {
           "title": "Batas Proses Analog Terskala",
@@ -1040,9 +1040,9 @@
         {
           "choice": "Bit Pengunci Tepi Naik `#statDwellActive` dibanding Gerbang Timer `NOT %Q0.0`",
           "decision": "Menangkap tepi naik `%I0.2` (`#iBottleSensor AND NOT #statPrevBottle`) ke `#statDwellActive`, lalu menetapkan `#qConveyor := #statRunLatch AND NOT #statDwellActive` dan `#qFillValve := #statRunLatch AND #statDwellActive AND NOT #qConveyor`.",
-          "rejected": "Mengikat pewaktu 5 dtk langsung pada `#iBottleSensor AND NOT #qConveyor`, yang memicu deadlock ketika konveyor sedang berjalan.",
-          "consequence": "Menjamin transisi jeda isi 5 dtk deterministik dan nol tumpang tindih `%Q0.0`/`%Q0.1` sepanjang 10.000 pindai fuzzer acak.",
-          "rationale": "Menghilangkan deadlock siklus scan saat konveyor berjalan sehingga transisi jeda isi 5 dtk selalu deterministik."
+          "rejected": "Mengikat pewaktu 5 s langsung pada `#iBottleSensor AND NOT #qConveyor`, yang memicu deadlock ketika konveyor sedang berjalan.",
+          "consequence": "Menjamin transisi jeda isi 5 s deterministik dan nol tumpang tindih `%Q0.0`/`%Q0.1` sepanjang 10.000 pindai fuzzer acak.",
+          "rationale": "Menghilangkan deadlock siklus scan saat konveyor berjalan sehingga transisi jeda isi 5 s selalu deterministik."
         },
         {
           "choice": "Anggaran Siklus Scan Deterministik & Fuzzer Invarian Python 10k Pindai (CI)",
@@ -1141,7 +1141,7 @@
       },
       "card_summary": "Lini pengisian botol otomatis berisiko tumpah dan rusak jika konveyor dan katup isi aktif bersamaan. Saya memprogram sepuluh modul PLC Siemens S7-1200 IEC 61131-3 dengan E-Stop NC perangkat keras dan nol tumpang tindih pada 10.000 simulasi scan.",
       "ownership": "Karya rekayasa mandiri: 10 modul Siemens TIA Portal (LAD/FBD/SCL) & Beckhoff TwinCAT 3, video demo offline & fuzzer Python 10.000 pindai",
-      "hero_summary": "Lini pengisian botol otomatis berisiko mengalami tumpahan cairan dan kecelakaan mekanis bila konveyor dan katup isi aktif bersamaan atau kabel tombol berhenti putus tanpa terdeteksi. Saya secara mandiri memprogram sepuluh modul PLC IEC 61131-3 deterministik pada Siemens S7-1200 TIA Portal dan Beckhoff TwinCAT 3. Lini pengisian susu ini menerapkan E-Stop NC perangkat keras, jeda isi 5,0 dtk, dan nol tumpang tindih pada 10.000 pindai simulasi Python.",
+      "hero_summary": "Lini pengisian botol otomatis berisiko mengalami tumpahan cairan dan kecelakaan mekanis bila konveyor dan katup isi aktif bersamaan atau kabel tombol berhenti putus tanpa terdeteksi. Saya secara mandiri memprogram sepuluh modul PLC IEC 61131-3 deterministik pada Siemens S7-1200 TIA Portal dan Beckhoff TwinCAT 3. Lini pengisian susu ini menerapkan E-Stop NC perangkat keras, jeda isi 5,0 s, dan nol tumpang tindih pada 10.000 pindai simulasi Python.",
       "context_paragraphs": [
         "Mesin pembotolan industri menuntut saling kunci fail-safe agar konveyor tidak pernah bergerak ketika katup solenoid sedang menuang cairan. Penggunaan kabel tombol darurat Normally Open sama berbahayanya karena kabel putus membuat kontroler gagal menerima perintah berhenti.",
         "Saya membangun sepuluh program modular [[IEC 61131-3|Standar Internasional Bahasa Pemrograman PLC]] untuk Siemens S7-1200 CPU 1214C dan Beckhoff TwinCAT 3 [[ST|Structured Text]]. Demi transparansi verifikasi, eksekusi offline TIA Portal direkam dalam video demo, sementara fuzzer mesin status Python menguji 10.000 pindai acak."
@@ -1153,7 +1153,7 @@
         },
         {
           "action": "Urutkan",
-          "detail": "Sensor botol `%I0.2` menghentikan konveyor `%Q0.0`, mengunci silang katup `%Q0.1`, dan menjalankan timer TON pengisian 5,0 dtk."
+          "detail": "Sensor botol `%I0.2` menghentikan konveyor `%Q0.0`, mengunci silang katup `%Q0.1`, dan menjalankan timer TON pengisian 5,0 s."
         },
         {
           "action": "Kendalikan",
@@ -1194,7 +1194,7 @@
           },
           {
             "label": "Timer Durasi Isi",
-            "value": "Siklus TON 5,0 dtk pada pemicu `%I0.2`"
+            "value": "Siklus TON 5,0 s pada pemicu `%I0.2`"
           },
           {
             "label": "Batas Suhu / Level Tangki",
@@ -1505,7 +1505,7 @@
       "tradeoffs": [
         {
           "choice": "Stage 0 Aman + Eskalasi Multi-Sensor 3 Tahap dibanding Ambang Gas Tunggal",
-          "decision": "Menghitung gangguan aktif lintas api IR, panas DHT11, dan gas MQ-135 (`abnormalCount = 0..3`) untuk memisahkan status waspada (`Tahap 1`), bahaya (`Tahap 2`), dan sirine penuh (`Tahap 3`).",
+          "decision": "Menghitung gangguan aktif lintas api IR, panas DHT11, dan gas MQ-135 (`abnormalCount = Tahap 0/1/2`) untuk memisahkan status waspada (`Tahap 1`), bahaya (`Tahap 2`), dan sirine penuh (`Tahap 3`).",
           "rejected": "Memicu sirine evakuasi instan dari lonjakan gas MQ-135 tunggal akibat fluktuasi kelembapan, debu, atau asap masakan jauh.",
           "consequence": "Dimodelkan pada 50.000 frame sintetis (Simulasi Lab 05) menekan alarm palsu 89% dengan sensitivitas 97,8%, sambil menerima tambahan jumlah pin dan kalibrasi sensor.",
           "rationale": "Dimodelkan dalam simulasi Monte Carlo 50.000 frame (Lab 05) menurunkan alarm palsu 89% dengan sensitivitas simulasi 97,8%."
@@ -1536,7 +1536,7 @@
         },
         {
           "metric": "Logika Stage 0 Aman + Eskalasi 3 Tahap",
-          "target": "Pemetaan deterministik `abnormalCount` 0..3",
+          "target": "Pemetaan deterministik `abnormalCount` Tahap 0/1/2",
           "verified": "Stage 0 Aman / Tahap 1 Waspada / Tahap 2 Bahaya / Tahap 3 Sirine",
           "method": "Uji Bangku Firmware (`EWS_Kebakaran_Hutan.ino`)",
           "tier": "Uji Bangku",
@@ -1601,7 +1601,7 @@
         },
         {
           "mode": "Loop Blocking `delay(200)` pada Sirine Tahap 3",
-          "impact": "Jeda blocking 2,0 dtk menahan penyegaran sensor selama 5 siklus bunyi sirine.",
+          "impact": "Jeda blocking 2,0 s menahan penyegaran sensor selama 5 siklus bunyi sirine.",
           "mitigation": "Dicatat jujur di Rev A; Rev B mengubah pulsa Tahap 3 menjadi timer non-blocking `millis()` agar OLED/sensor tetap responsif penuh.",
           "status": "As-Built + Rev B"
         }
@@ -1686,7 +1686,7 @@
           },
           {
             "lead": "Uji Bangku vs Simulasi",
-            "detail": "Perangkat perfboard, OLED & logika eskalasi 0..3 = Uji Bangku; metrik ROC 97,8% / -89% = Simulasi (bukan uji bakar lapangan)"
+            "detail": "Perangkat perfboard, OLED & logika eskalasi Tahap 0/1/2 = Uji Bangku; metrik ROC 97,8% / -89% = Simulasi (bukan uji bakar lapangan)"
           },
           {
             "lead": "Keselamatan Listrik Rev B",
@@ -1720,8 +1720,8 @@
       "constraints": [
         {
           "title": "Ambang Kering Ultrasonik",
-          "target": "Pindai 2,0 dtk / >= 20,0 cm",
-          "detail": "Evaluasi jarak air HC-SR04 tiap 2,0 dtk dan aktifkan LED lokal serta status `'KURANG'` begitu permukaan air turun hingga `>= 20,0 cm`."
+          "target": "Pindai 2,0 s / >= 20,0 cm",
+          "detail": "Evaluasi jarak air HC-SR04 tiap 2,0 s dan aktifkan LED lokal serta status `'KURANG'` begitu permukaan air turun hingga `>= 20,0 cm`."
         },
         {
           "title": "Ingest Parameter Aman SQLi",
@@ -1866,7 +1866,7 @@
       "system_flow": [
         {
           "action": "Ukur",
-          "detail": "Setiap 2,0 dtk, ESP32 menghitung jarak muka air tandon (`Distance_cm = t_echo_us * 0,034 / 2`) bersama suhu dan kelembapan DHT22."
+          "detail": "Setiap 2,0 s, ESP32 menghitung jarak muka air tandon (`Distance_cm = t_echo_us * 0,034 / 2`) bersama suhu dan kelembapan DHT22."
         },
         {
           "action": "Peringatkan",
@@ -1903,7 +1903,7 @@
         "setpoints": [
           {
             "label": "Interval Pencuplikan",
-            "value": "Siklus baca ultrasonik + DHT22 setiap 2,0 dtk"
+            "value": "Siklus baca ultrasonik + DHT22 setiap 2,0 s"
           },
           {
             "label": "Ambang Air Rev A",
@@ -2185,12 +2185,12 @@
     {
       "tag": "STAR 02 · DISIPLIN HSE/K3 UTILITAS",
       "title": "Siaga Utilitas 20 kV PEPARNAS XVII Tanpa Insiden",
-      "body": "Situasi: Penyulang tegangan menengah 20 kV harus tetap beroperasi tanpa padam selama siaga nasional PEPARNAS XVII di PT PLN UP3 Surakarta, sementara catatan Excel bulanan PDKB 2024 memiliki baseline Februari yang kosong. Aksi: Mendampingi siaga switchgear 20 kV berstandar HSE/K3 bersama tim ULTG, UP3, dan vendor, lalu membangun skrip Python IEEE 1366 secara mandiri dengan Jendela A seragam (Jan + Mar-Jun) sambil menahan total kWh yang belum terekonsiliasi. Hasil: Nol insiden HSE/K3 dan nol pemadaman tak terencana selama siaga, dengan penurunan teraudit Jendela A sebesar -53,4% SAIDI (53,45%) dan -68,4% SAIFI (68,39%)."
+      "body": "Situasi: Penyulang tegangan menengah 20 kV harus tetap beroperasi tanpa padam selama siaga nasional PEPARNAS XVII di PT PLN (Persero), sementara catatan Excel bulanan PDKB 2024 memiliki baseline Februari yang kosong. Aksi: Mendampingi siaga switchgear 20 kV berstandar HSE/K3 bersama tim distribusi utilitas dan vendor, lalu membangun skrip Python IEEE 1366 secara mandiri dengan Jendela A seragam (Jan + Mar-Jun) sambil menahan total kWh yang belum terekonsiliasi. Hasil: Nol insiden HSE/K3 dan nol pemadaman tak terencana selama siaga, dengan penurunan teraudit Jendela A sebesar -53,4% SAIDI (53,45%) dan -68,4% SAIFI (68,39%)."
     },
     {
       "tag": "STAR 03 · TRANSLASI OT-IT",
       "title": "Panel Kontaktor Lantai Pabrik hingga API Enterprise Teraudit",
-      "body": "Situasi: Perangkat proteksi motor 15 kW di lantai produksi dan estimasi biaya manufaktur lintas divisi di PT INKA membutuhkan ketepatan waktu deterministik, penguncian konkurensi, dan jejak audit anti-manipulasi. Aksi: Merancang dan menguji bangku panel proteksi ESP32 FreeRTOS dual-core secara mandiri (debounce bangku 7,0 dtk, latch NVS tahan mati-daya) serta membangun platform tata kelola biaya Laravel 11 / PHP 8.3 bersama tim. Hasil: Pemisahan OT Core 1 500 ms / Web HMI Core 0 10 ms terverifikasi bersama 394 tes PHPUnit privat (> 6.255 asersi) lulus 100% dengan penghematan payload HTTP 304 ETag -85%."
+      "body": "Situasi: Perangkat proteksi motor 15 kW di lantai produksi dan estimasi biaya manufaktur lintas divisi di PT INKA membutuhkan ketepatan waktu deterministik, penguncian konkurensi, dan jejak audit anti-manipulasi. Aksi: Merancang dan menguji bangku panel proteksi ESP32 FreeRTOS dual-core secara mandiri (debounce bangku 7,0 s, latch NVS tahan mati-daya) serta membangun platform tata kelola biaya Laravel 11 / PHP 8.3 bersama tim. Hasil: Pemisahan OT Core 1 500 ms / Web HMI Core 0 10 ms terverifikasi bersama 394 tes PHPUnit privat (> 6.255 asersi) lulus 100% dengan penghematan payload HTTP 304 ETag -85%."
     }
   ]
 }

@@ -14,8 +14,10 @@
     vLine: 380.0,
     tempC: 62.4,
     nvsLatched: false,
+    shortCircuitFault: false,
     ndeath: false,
     shelveRemainingSec: 0,
+    sboTimeoutSec: 0,
     selectedDevice: "KM1",
     sboArmed: false,
     audioEnabled: false,
@@ -27,6 +29,7 @@
   var sharedAudioCtx = null;
 
   var alarms = [
+    { id: "ALM_SC", prio: "P1 CRIT", tag: "BUS_ISC_20KA", desc: "3-Ph Bus Short-Circuit Isc >= 20.21 kA (IEC 60947-2 Icu >= 25 kA)", state: "Normal" },
     { id: "ALM_OC", prio: "P1 CRIT", tag: "I_AVG_OC", desc: "Motor Overcurrent >= 29.49 A (> 7.0 s)", state: "Normal" },
     { id: "ALM_TH", prio: "P1 CRIT", tag: "TT_101_HI", desc: "Stator / Bearing Temp >= 100.0 \u00b0C", state: "Normal" },
     { id: "ALM_SG", prio: "P2 WARN", tag: "V_BUS_SAG", desc: "Bus Undervoltage < 342.0 VAC", state: "Normal" },
@@ -79,21 +82,27 @@
   }
 
   function recomputeAlarms() {
-    var suppressed = !state.pmtClosed;
+    var suppressed = !state.pmtClosed && !state.shortCircuitFault;
     var conds = {
+      ALM_SC: state.shortCircuitFault,
       ALM_OC: state.iAvg >= 29.49 && state.km1Closed && !state.inrushActive,
       ALM_TH: state.tempC >= 100.0,
       ALM_SG: state.vLine < 342.0,
       ALM_CM: state.ndeath,
     };
 
-    if (conds.ALM_OC || conds.ALM_TH) {
+    if (conds.ALM_SC) {
+      state.nvsLatched = true;
+      state.km1Closed = false;
+      state.pmtClosed = false;
+    } else if (conds.ALM_OC || conds.ALM_TH) {
       state.nvsLatched = true;
       state.km1Closed = false;
     }
 
+    var newP1Msgs = [];
     alarms.forEach(function (a) {
-      if (suppressed && a.id !== "ALM_CM") {
+      if (suppressed && a.id !== "ALM_CM" && a.id !== "ALM_SC") {
         a.state = "Suppressed/OOS";
         return;
       }
@@ -102,12 +111,13 @@
         return;
       }
       var active = Boolean(conds[a.id]);
-      if ((a.id === "ALM_OC" || a.id === "ALM_TH") && state.nvsLatched && !active && (a.state === "Unack-Active" || a.state === "Ack-Active" || a.state === "Latched")) {
+      if ((a.id === "ALM_OC" || a.id === "ALM_TH" || a.id === "ALM_SC") && state.nvsLatched && !active && (a.state === "Unack-Active" || a.state === "Ack-Active" || a.state === "Latched")) {
         a.state = "Latched";
       } else if (active) {
         if (a.state === "Normal" || a.state === "RTN-Unack" || a.state === "Suppressed/OOS") {
           a.state = "Unack-Active";
           playChime(a.prio === "P1 CRIT" ? 880 : 587);
+          if (a.prio === "P1 CRIT") newP1Msgs.push(a.tag + ": " + a.desc);
         }
       } else if (a.state === "Unack-Active") {
         a.state = "RTN-Unack";
@@ -115,6 +125,9 @@
         a.state = "Normal";
       }
     });
+    if (newP1Msgs.length && byId("scada-live-alert")) {
+      byId("scada-live-alert").textContent = "CRITICAL ALARM TRIP: " + newP1Msgs.join("; ");
+    }
   }
 
   function renderSoe() {
@@ -130,6 +143,19 @@
       });
       tb.appendChild(tr);
     });
+    updateAlarmKpi();
+  }
+
+  function updateAlarmKpi() {
+    var kpiEl = byId("scada-alarm-kpi");
+    if (!kpiEl) return;
+    var activeCnt = alarms.filter(function (x) { return x.state === "Unack-Active" || x.state === "Ack-Active" || x.state === "Latched"; }).length;
+    var unackCnt = alarms.filter(function (x) { return x.state === "Unack-Active" || x.state === "RTN-Unack"; }).length;
+    var shelvedCnt = alarms.filter(function (x) { return x.state === "Shelved"; }).length;
+    var statusTxt = unackCnt === 0
+      ? "EEMUA 191 OK (<= 1/10 min target)"
+      : (unackCnt <= 2 ? "EEMUA 191 Manageable (<= 2/10 min max)" : "EEMUA 191 Burst Alert (flood > 10/10 min)");
+    kpiEl.textContent = "Active: " + activeCnt + " · Unack: " + unackCnt + " · Shelved: " + shelvedCnt + " · " + statusTxt;
   }
 
   function renderAlarms() {
@@ -157,6 +183,7 @@
       tr.appendChild(tdS);
       tb.appendChild(tr);
     });
+    updateAlarmKpi();
   }
 
   function renderUplot() {
@@ -187,7 +214,7 @@
           { stroke: "#A6B1BC", grid: { stroke: "#222B35" }, font: "12px monospace" },
         ],
         series: [
-          { label: (document.documentElement.lang === "id") ? "t (dtk)" : "t (s)" },
+          { label: "t (s)" },
           { label: "I_avg (A)", stroke: "#34D399", width: 2.2 },
           { label: (document.documentElement.lang === "id") ? "Trip 29,49 A" : "Trip 29.49 A", stroke: "#FDA4AF", width: 1.5, dash: [5, 4] },
         ],
@@ -195,7 +222,7 @@
     } else {
       var sLabels = mount.querySelectorAll(".u-legend .u-series .u-label");
       if (sLabels.length >= 3) {
-        sLabels[0].textContent = (document.documentElement.lang === "id") ? "t (dtk)" : "t (s)";
+        sLabels[0].textContent = "t (s)";
         sLabels[2].textContent = (document.documentElement.lang === "id") ? "Trip 29,49 A" : "Trip 29.49 A";
       }
       state.plot.setData([xs, ia, trip]);
@@ -270,10 +297,28 @@
     if (byId("scada-shelve-cd")) {
       byId("scada-shelve-cd").textContent = state.shelveRemainingSec > 0 ? state.shelveRemainingSec + " s" : "Inactive";
     }
+    if (byId("sbo-arm-countdown")) {
+      byId("sbo-arm-countdown").textContent = state.sboArmed
+        ? ("SBOw ARMED (" + state.selectedDevice + ") · Auto-cancel in " + state.sboTimeoutSec + " s (Esc to cancel)")
+        : "SBOw Idle (15 s auto-cancel timeout · Hotkeys: A/R/1-5/Esc)";
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("obp:scada-state", {
+        detail: {
+          pmtClosed: Boolean(state.pmtClosed),
+          lbsClosed: Boolean(state.lbsClosed),
+          km1Closed: Boolean(state.km1Closed),
+          mode: (state.nvsLatched || state.shortCircuitFault) ? "fault" : "auto",
+          iAvg: state.iAvg,
+          vLine: state.vLine,
+          tempC: state.tempC,
+        },
+      }));
+    } catch (_e) {}
     renderUplot();
   }
 
-  /* View tabs */
+  /* View tabs with WAI-ARIA 1.2 roving tabindex & vertical arrow keys */
   var viewHeadings = {
     "l2-sld": "L2 · 20 kV / 400 V Substation & 15 kW Motor Protection SLD",
     "l1-kpi": "L1 · Plant KPI Overview (20 kV Distribution + 15 kW Compressor)",
@@ -281,19 +326,36 @@
     "soe-log": "SOE · Sequence of Events Millisecond Ledger",
     "uns-tree": "UNS · ISA-95 MQTT Sparkplug B Telemetry Quality",
   };
-  document.querySelectorAll("[data-scada-view]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var target = btn.getAttribute("data-scada-view");
-      document.querySelectorAll("[data-scada-view]").forEach(function (b) {
-        b.setAttribute("aria-selected", b === btn ? "true" : "false");
-      });
-      document.querySelectorAll("[data-scada-panel]").forEach(function (p) {
-        p.hidden = p.id !== "scada-view-" + target;
-      });
-      if (byId("scada-view-heading") && viewHeadings[target]) {
-        byId("scada-view-heading").textContent = viewHeadings[target];
+  var scadaTabs = Array.from(document.querySelectorAll("[data-scada-view]"));
+  function activateScadaView(btn, moveFocus) {
+    if (!btn) return;
+    var target = btn.getAttribute("data-scada-view");
+    scadaTabs.forEach(function (b) {
+      var isAct = b === btn;
+      b.setAttribute("aria-selected", isAct ? "true" : "false");
+      b.tabIndex = isAct ? 0 : -1;
+    });
+    document.querySelectorAll("[data-scada-panel]").forEach(function (p) {
+      p.hidden = p.id !== "scada-view-" + target;
+    });
+    if (byId("scada-view-heading") && viewHeadings[target]) {
+      byId("scada-view-heading").textContent = viewHeadings[target];
+    }
+    if (target === "l3-diag") renderUplot();
+    if (moveFocus) btn.focus();
+  }
+  scadaTabs.forEach(function (btn, idx) {
+    btn.addEventListener("click", function () { activateScadaView(btn, false); });
+    btn.addEventListener("keydown", function (e) {
+      var nextIdx = -1;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") nextIdx = (idx + 1) % scadaTabs.length;
+      else if (e.key === "ArrowUp" || e.key === "ArrowLeft") nextIdx = (idx - 1 + scadaTabs.length) % scadaTabs.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = scadaTabs.length - 1;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        activateScadaView(scadaTabs[nextIdx], true);
       }
-      if (target === "l3-diag") renderUplot();
     });
   });
 
@@ -320,30 +382,44 @@
     });
   });
 
+  function disarmSbo() {
+    state.sboArmed = false;
+    state.sboTimeoutSec = 0;
+    if (byId("sbo-exec-btn")) byId("sbo-exec-btn").disabled = true;
+  }
+
   if (byId("sbo-arm-btn")) {
     byId("sbo-arm-btn").addEventListener("click", function () {
       state.sboArmed = true;
+      state.sboTimeoutSec = 15;
       if (byId("sbo-exec-btn")) byId("sbo-exec-btn").disabled = false;
-      pushSoe(state.selectedDevice, "SBO Select-Arm staged for switch toggle", "ADVISORY");
+      pushSoe(state.selectedDevice, "SBOw Select-Arm staged (15 s auto-cancel timeout)", "ADVISORY");
+      syncUi();
     });
   }
   if (byId("sbo-cancel-btn")) {
     byId("sbo-cancel-btn").addEventListener("click", function () {
-      state.sboArmed = false;
-      if (byId("sbo-exec-btn")) byId("sbo-exec-btn").disabled = true;
+      disarmSbo();
+      syncUi();
     });
   }
   document.addEventListener("keydown", function (e) {
+    var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
     if (e.key === "Escape" && state.sboArmed) {
-      state.sboArmed = false;
-      if (byId("sbo-exec-btn")) byId("sbo-exec-btn").disabled = true;
+      disarmSbo();
+      syncUi();
+      return;
     }
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = String(e.key || "").toLowerCase();
+    if (k === "a" && byId("scada-ack-all")) { e.preventDefault(); byId("scada-ack-all").click(); }
+    else if (k === "r" && byId("scada-reset-latch")) { e.preventDefault(); byId("scada-reset-latch").click(); }
+    else if (k >= "1" && k <= "5" && scadaTabs[Number(k) - 1]) { e.preventDefault(); activateScadaView(scadaTabs[Number(k) - 1], false); }
   });
   if (byId("sbo-exec-btn")) {
     byId("sbo-exec-btn").addEventListener("click", function () {
       if (!state.sboArmed) return;
-      state.sboArmed = false;
-      this.disabled = true;
+      disarmSbo();
       if (state.selectedDevice === "PMT") state.pmtClosed = !state.pmtClosed;
       else if (state.selectedDevice === "LBS") state.lbsClosed = !state.lbsClosed;
       else if (!state.nvsLatched) state.km1Closed = !state.km1Closed;
@@ -355,16 +431,20 @@
   /* Chaos injection buttons */
   document.querySelectorAll("[data-chaos]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      document.querySelectorAll("[data-chaos]").forEach(function (b) { b.classList.remove("is-active"); });
-      btn.classList.add("is-active");
+      document.querySelectorAll("[data-chaos]").forEach(function (b) {
+        var isAct = b === btn;
+        b.classList.toggle("is-active", isAct);
+        b.setAttribute("aria-pressed", isAct ? "true" : "false");
+      });
       if (state.inrushTimer) {
         window.clearInterval(state.inrushTimer);
         state.inrushTimer = null;
       }
       state.inrushActive = false;
+      state.shortCircuitFault = false;
       var mode = btn.getAttribute("data-chaos");
       if (mode === "nominal") {
-        state.iAvg = 25.64; state.vLine = 380.0; state.tempC = 62.4; state.ndeath = false; state.pmtClosed = true; state.lbsClosed = true; state.km1Closed = true;
+        state.iAvg = 25.64; state.vLine = 380.0; state.tempC = 62.4; state.ndeath = false; state.pmtClosed = true; state.lbsClosed = true; state.km1Closed = true; state.nvsLatched = false;
         pushSoe("SYS", "Chaos reset: Nominal 25.64 A", "INFO");
       } else if (mode === "inrush") {
         state.inrushActive = true;
@@ -395,6 +475,11 @@
       } else if (mode === "sag") {
         state.vLine = 332.0;
         pushSoe("V_BUS_SAG", "Undervoltage bus sag 332.0 VAC < 342.0 V", "P2 WARN");
+      } else if (mode === "shortcircuit") {
+        state.shortCircuitFault = true;
+        state.iAvg = 20210.0;
+        state.vLine = 112.0;
+        pushSoe("BUS_ISC_20KA", "3-Ph Bus Fault Isc 20.21 kA (Ip 40.54 kA) cleared by Icu >= 25 kA breaker; PMT-201 & KM1 tripped", "P1 CRIT");
       } else if (mode === "ndeath") {
         state.ndeath = true;
         pushSoe("SPB_NDEATH", "MQTT Sparkplug B NDEATH comms lost", "WARN");
@@ -422,18 +507,28 @@
   }
   if (byId("scada-reset-latch")) {
     byId("scada-reset-latch").addEventListener("click", function () {
-      state.nvsLatched = false; state.iAvg = 25.64; state.tempC = 62.4; state.km1Closed = true;
-      alarms.forEach(function (a) { if (a.state === "Latched") a.state = "Normal"; });
+      state.nvsLatched = false; state.shortCircuitFault = false; state.iAvg = 25.64; state.vLine = 380.0; state.tempC = 62.4; state.pmtClosed = true; state.lbsClosed = true; state.km1Closed = true;
+      alarms.forEach(function (a) { if (a.state === "Latched" || a.state === "Unack-Active" || a.state === "Ack-Active") a.state = "Normal"; });
       pushSoe("NVS_RESET", "Manual fault latch reset verified", "OPERATOR");
       syncUi();
     });
   }
 
   window.setInterval(function () {
+    var changed = false;
     if (state.shelveRemainingSec > 0) {
       state.shelveRemainingSec -= 1;
-      syncUi();
+      changed = true;
     }
+    if (state.sboArmed && state.sboTimeoutSec > 0) {
+      state.sboTimeoutSec -= 1;
+      if (state.sboTimeoutSec <= 0) {
+        disarmSbo();
+        pushSoe(state.selectedDevice, "SBOw Select-Arm auto-cancelled after 15 s timeout", "ADVISORY");
+      }
+      changed = true;
+    }
+    if (changed) syncUi();
   }, 1000);
 
   if (byId("scada-flow-btn")) {
@@ -470,6 +565,7 @@
         "Timestamp: " + new Date().toISOString(),
         "PMT-201: " + (state.pmtClosed ? "CLOSED" : "OPEN") + " | LBS-202: " + (state.lbsClosed ? "CLOSED" : "OPEN") + " | KM1: " + (state.km1Closed ? "CLOSED" : "OPEN"),
         "I_avg: " + state.iAvg.toFixed(2) + " A | V_LL: " + state.vLine.toFixed(1) + " VAC | TT-101: " + state.tempC.toFixed(1) + " \u00b0C",
+        "IEC 60947-2 Coordination Ref: 630 kVA / 400 V / 4.5% Z -> Isc 20.21 kA, Ip 40.54 kA, Breaker Icu >= 25 kA, MCCB 40 A",
         "NVS Latch: " + (state.nvsLatched ? "TRIPPED" : "CLEAR") + " | Sparkplug NDEATH: " + (state.ndeath ? "BAD_COMM_FAILURE" : "GOOD"),
       ].join("\n");
       var hex = "webcrypto-unavailable";

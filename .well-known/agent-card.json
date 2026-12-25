@@ -1,8 +1,8 @@
 {
   "schema_version": "a2a/1.0",
   "name": "Oktafian Bayu Prakosa Verified Engineering Portfolio Agent",
-  "version": "21.0.0",
-  "description": "Bilingual OT-IT & Electrical Engineering portfolio with 48 canonical MPA pages across EN & /id/ (+2 Pyodide WASM labs), 9 verified engineering projects, 10 Blender CAD GLBs (9 Systems + Java Map), a Remote MCP Server (5 tools), 13 Cloudflare Edge APIs, 5 interactive engineering workspaces, bilingual EN/ID Q&A, JD matcher, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS anchors.",
+  "version": "2.1.0",
+  "description": "Bilingual OT-IT & Electrical Engineering portfolio with 48 canonical MPA pages (52 HTML total) across EN & /id/ (+2 Pyodide WASM labs), 9 verified engineering projects, 10 Blender 4.2 CAD GLBs, a Remote MCP Server (5 tools + 5 resources), 13 Cloudflare Edge APIs, 5 interactive engineering workspaces, OpenAPI 3.1 contract, and third-party DOI/DSpace/ETS anchors.",
   "provider": {
     "organization": "Oktafian Bayu Prakosa, S.T.",
     "url": "https://github.com/oktafianbp",
@@ -42,7 +42,7 @@
     {
       "id": "remote-mcp-server",
       "name": "Model Context Protocol (JSON-RPC 2.0)",
-      "description": "Exposes 5 engineering and recruiting tools plus 3 resources over stateless HTTP MCP.",
+      "description": "Exposes 5 engineering and recruiting tools plus 5 resources (including dossier://3d/models-manifest) over stateless HTTP MCP.",
       "endpoint": "https://oktafianbp-portfolio.pages.dev/api/mcp"
     },
     {

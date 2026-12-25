@@ -1,19 +1,22 @@
 # Oktafian Bayu Prakosa, S.T.
 
-> Electrical, Automation & Industrial Software Engineer (OT-IT). B.Eng. Electrical Engineering UII (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20 / 4.00) and ETS TOEFL ITP 590 (Silver, Cert. No. 1507638, Listening 63/68 C1). Portfolio verified against claims.json across 20 kV PT PLN (Persero) PDKB reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3), 15 kW 3-phase motor protection Dual-Core Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC interlocks, and 394-test Laravel 11 cost governance APIs. Immediately available for Indonesia and global relocation.
+> Electrical, Automation & Industrial Software Engineer (OT-IT). B.Eng. Electrical Engineering UII (IABEE Cert. 00083.A Washington Accord, BAN-PT & LAM Teknik Unggul, GPA 3.20 / 4.00, 144 SKS), SMK Telkom Malang TKJ (Akreditasi A, 89.94/100, UKK SRK/479 MikroTik & Cisco), and ETS TOEFL ITP 590 (Silver, Cert. No. 1507638, Listening 63/68 C1). Covers 20 kV PT PLN (Persero) PDKB reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3), 15 kW 3-phase motor protection Dual-Core Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC interlocks, and 394-test Laravel 11 cost governance APIs. Immediately available for Indonesia and global relocation.
 
 ## Primary Hubs & Machine-Readable Endpoints
 - [Portfolio Overview (EN)](https://oktafianbp.github.io/): Canonical English engineering portfolio and executive summary.
 - [Portfolio Overview (ID)](https://oktafianbp.github.io/id/): Build-time static Indonesian engineering portfolio.
 - [All 9 Case Studies Archive](https://oktafianbp.github.io/projects/): Dedicated technical case studies across OT power, PLC/SCADA, IIoT, and enterprise software.
-- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): Illustrative exploded 3D reconstructions (10 GLBs: 9 Systems + 1 Java Map) with Cycles Studio Posters, Wireframe/X-Ray inspection, and verified bench photos.
+- [Verified Skills & Standards Matrix](https://oktafianbp.github.io/skills/): Four engineering pillars, Purdue L0-L4 competencies, and IEC/IEEE/PUIL 2020 toolchain.
+- [Experience, Leadership & Education](https://oktafianbp.github.io/about/): PT INKA & PT PLN placements, STAR leadership, UII & SMK Telkom records, and 3D Java field map.
+- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): 10 illustrative Blender 4.2 CAD GLB models (1125.8 KB total) with Cycles posters, Wireframe/X-Ray, and bench photos.
 - [9 Engineering Simulation Labs](https://oktafianbp.github.io/labs/): Zero-login static verification reports (+2 Pyodide Python WASM modules).
 - [4 Engineering Field Notes](https://oktafianbp.github.io/notes/): First-principles monographs on CT sizing, dual-core EMC, IEEE 1366 Window A, and SHA-256 governance.
 - [Full Dossier Markdown](https://oktafianbp.github.io/llms-full.txt): Extended machine-readable dossier with all 9 case studies, 9 labs, and Purdue L0-L4 skills.
-- [JSON Resume v1.0.0](https://oktafianbp.github.io/resume.json): Standardized machine-readable resume aligned with claims.json.
-- [A2A Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json): Agent-to-Agent discovery descriptor (v21.4.1).
+- [JSON Resume v1.0.0](https://oktafianbp.github.io/resume.json): Standardized machine-readable resume (education: UII S.T. + SMK Telkom Malang TKJ).
+- [Public Verification Ledger](https://oktafianbp.github.io/data/verification_ledger.json): Third-party DOI, DSpace, ETS TOEFL, UKK, and industrial proof anchors.
+- [A2A Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json): Agent-to-Agent discovery descriptor (v2.1.0).
 - [OpenAPI 3.1 Specification](https://oktafianbp-portfolio.pages.dev/api/openapi.json): Contract covering 13 Cloudflare Edge APIs.
-- [Remote MCP Server](https://oktafianbp-portfolio.pages.dev/api/mcp): Stateless JSON-RPC 2.0 MCP endpoint (5 tools).
+- [Remote MCP Server](https://oktafianbp-portfolio.pages.dev/api/mcp): Stateless JSON-RPC 2.0 MCP endpoint (5 tools + 5 resources including dossier://3d/models-manifest).
 
 ## Interactive Engineering Workspaces
 - [ISA-101 SCADA Control Room](https://oktafianbp.github.io/scada/): Interactive 20 kV switchgear & 15 kW motor protection mimic.
@@ -24,7 +27,7 @@
 
 ## Dedicated Engineering Case Studies (9 Systems)
 - [01 - 15 kW 3-Phase Motor Protection & Dual-Core SCADA](https://oktafianbp.github.io/projects/motor-scada/): PT Industri Kereta Api (Persero) · Engineering Intern (Individual Build) · Aug 2026 - Present (10 ms HMI / 500 ms OT | 7.0 s Debounce (Bench)).
-- [02 - 20 kV Distribution Operations & PDKB Live-Line Reliability](https://oktafianbp.github.io/projects/pln-20kv-pdkb/): PT PLN UP3 Surakarta · Engineering Internship (Kerja Praktik) · Oct - Nov 2024 (-53.4% SAIDI (Window A) | -68.4% SAIFI (Window A)).
+- [02 - 20 kV Distribution Operations & PDKB Live-Line Reliability](https://oktafianbp.github.io/projects/pln-20kv-pdkb/): PT PLN (Persero) · Engineering Internship (Kerja Praktik) · Oct - Nov 2024 (-53.4% SAIDI (Window A) | -68.4% SAIFI (Window A)).
 - [03 - Community-Service Solar LED Lighting Study (Community Park / RTH Cingkrang)](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/): KKN UII Angkatan 70 · Field Technical Team Leader (5 EE Peers) & JUPAMU Co-Author · Jan - Feb 2025 (6 Solar LED Points | 11 to 12 h/night (~1 Week)).
 - [04 - Enterprise Cost Governance & Pricing Automation Platform](https://oktafianbp.github.io/projects/enterprise-cost-governance/): PT Industri Kereta Api (Persero) · Engineering Intern (Team Build) · Aug 2026 - Present (394 PHPUnit Tests | -85% ETag Payload).
 - [05 - Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite](https://oktafianbp.github.io/projects/s7-1200-plc-suite/): Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025 (10 IEC 61131-3 Modules | 0 Overlaps (10k Python Sim)).
@@ -33,7 +36,7 @@
 - [08 - ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry](https://oktafianbp.github.io/projects/hydroponic-telemetry/): Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025 (HC-SR04 >= 20.0 cm Interlock | Prepared-SQL PHP/MySQL AppSec).
 - [09 - Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor](https://oktafianbp.github.io/projects/smart-parking-telemetry/): Universitas Islam Indonesia · Embedded Systems · 2024 - 2025 (9,600 bps Dual-MCU UART | 100.00% IR Sep (Simulation)).
 
-## Consolidated Master CV Utama Utuh (2-Page ATS PDF) & 8-Page Monograph
+## Consolidated Master CV (2-Page ATS PDF) & 8-Page Monograph
 - [Master Engineering CV (EN, 2-Page ATS PDF)](https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf): Consolidated English ATS resume.
 - [Master CV Bahasa Indonesia (ID, 2-Page ATS PDF)](https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf): Consolidated Indonesian ATS resume.
 - [8-Page Technical Engineering Monograph (PDF)](https://oktafianbp.github.io/assets/docs/Monograph_Oktafian_Bayu_Prakosa_8p.pdf): Extended technical dossier with architecture decision records (ADRs).
@@ -44,4 +47,4 @@
 - [ETS TOEFL ITP 590 Certificate (PDF)](https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf): Silver Cert. No. 1507638 (07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
 - [GitHub](https://github.com/oktafianbp): Canonical repositories | [GitLab](https://gitlab.com/oktafianbp) | [LinkedIn](https://www.linkedin.com/in/oktafianbp) | Email: ooktafian77@gmail.com.
 
-Manifest Digest (SHA-256): d58fb36ed8e8 | Pages: 48 HTML (+2 WASM) | Version: 21.4.1
+Manifest Digest (SHA-256): 1461c9b51278 | Pages: 52 HTML (+2 WASM) | Version: 2.1.0

@@ -90,20 +90,20 @@
       {
         "p": 1,
         "k1": "High FPR",
-        "k2": "Stage 1 Warn",
+        "k2": "Stage 0/1 Advisory",
         "note": "Single IR sun-glint triggers advisory LED only."
       },
       {
         "p": 2,
         "k1": "ROC Optimal",
-        "k2": "Stage 2 Alert",
+        "k2": "Stage 1 Waspada",
         "note": "2-of-3 fusion cuts outdoor false alarms sharply."
       },
       {
         "p": 3,
         "k1": "Zero FPR",
-        "k2": "Stage 3 Siren",
-        "note": "IR + Heat >= 30 °C + MQ-135 > 1800 fires full evacuation latch."
+        "k2": "Stage 2 Danger",
+        "note": "IR + Heat >= 30.0 °C + MQ-135 > 1800 fires exclusive Stage 2 Bahaya piezo buzzer latch (GPIO 23)."
       }
     ]
   },

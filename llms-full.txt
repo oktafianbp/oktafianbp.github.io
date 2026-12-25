@@ -1,19 +1,22 @@
 # Oktafian Bayu Prakosa, S.T.
 
-> Electrical, Automation & Industrial Software Engineer (OT-IT). B.Eng. Electrical Engineering UII (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20 / 4.00) and ETS TOEFL ITP 590 (Silver, Cert. No. 1507638, Listening 63/68 C1). Portfolio verified against claims.json across 20 kV PT PLN (Persero) PDKB reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3), 15 kW 3-phase motor protection Dual-Core Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC interlocks, and 394-test Laravel 11 cost governance APIs. Immediately available for Indonesia and global relocation.
+> Electrical, Automation & Industrial Software Engineer (OT-IT). B.Eng. Electrical Engineering UII (IABEE Cert. 00083.A Washington Accord, BAN-PT & LAM Teknik Unggul, GPA 3.20 / 4.00, 144 SKS), SMK Telkom Malang TKJ (Akreditasi A, 89.94/100, UKK SRK/479 MikroTik & Cisco), and ETS TOEFL ITP 590 (Silver, Cert. No. 1507638, Listening 63/68 C1). Covers 20 kV PT PLN (Persero) PDKB reliability (Window A: -53.4% SAIDI, -68.4% SAIFI, 0 HSE/K3), 15 kW 3-phase motor protection Dual-Core Web SCADA at PT INKA (Persero), Siemens S7-1200 PLC interlocks, and 394-test Laravel 11 cost governance APIs. Immediately available for Indonesia and global relocation.
 
 ## Primary Hubs & Machine-Readable Endpoints
 - [Portfolio Overview (EN)](https://oktafianbp.github.io/): Canonical English engineering portfolio and executive summary.
 - [Portfolio Overview (ID)](https://oktafianbp.github.io/id/): Build-time static Indonesian engineering portfolio.
 - [All 9 Case Studies Archive](https://oktafianbp.github.io/projects/): Dedicated technical case studies across OT power, PLC/SCADA, IIoT, and enterprise software.
-- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): Illustrative exploded 3D reconstructions (10 GLBs: 9 Systems + 1 Java Map) with Cycles Studio Posters, Wireframe/X-Ray inspection, and verified bench photos.
+- [Verified Skills & Standards Matrix](https://oktafianbp.github.io/skills/): Four engineering pillars, Purdue L0-L4 competencies, and IEC/IEEE/PUIL 2020 toolchain.
+- [Experience, Leadership & Education](https://oktafianbp.github.io/about/): PT INKA & PT PLN placements, STAR leadership, UII & SMK Telkom records, and 3D Java field map.
+- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): 10 illustrative Blender 4.2 CAD GLB models (1125.8 KB total) with Cycles posters, Wireframe/X-Ray, and bench photos.
 - [9 Engineering Simulation Labs](https://oktafianbp.github.io/labs/): Zero-login static verification reports (+2 Pyodide Python WASM modules).
 - [4 Engineering Field Notes](https://oktafianbp.github.io/notes/): First-principles monographs on CT sizing, dual-core EMC, IEEE 1366 Window A, and SHA-256 governance.
 - [Full Dossier Markdown](https://oktafianbp.github.io/llms-full.txt): Extended machine-readable dossier with all 9 case studies, 9 labs, and Purdue L0-L4 skills.
-- [JSON Resume v1.0.0](https://oktafianbp.github.io/resume.json): Standardized machine-readable resume aligned with claims.json.
-- [A2A Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json): Agent-to-Agent discovery descriptor (v21.4.1).
+- [JSON Resume v1.0.0](https://oktafianbp.github.io/resume.json): Standardized machine-readable resume (education: UII S.T. + SMK Telkom Malang TKJ).
+- [Public Verification Ledger](https://oktafianbp.github.io/data/verification_ledger.json): Third-party DOI, DSpace, ETS TOEFL, UKK, and industrial proof anchors.
+- [A2A Agent Card](https://oktafianbp.github.io/.well-known/agent-card.json): Agent-to-Agent discovery descriptor (v2.1.0).
 - [OpenAPI 3.1 Specification](https://oktafianbp-portfolio.pages.dev/api/openapi.json): Contract covering 13 Cloudflare Edge APIs.
-- [Remote MCP Server](https://oktafianbp-portfolio.pages.dev/api/mcp): Stateless JSON-RPC 2.0 MCP endpoint (5 tools).
+- [Remote MCP Server](https://oktafianbp-portfolio.pages.dev/api/mcp): Stateless JSON-RPC 2.0 MCP endpoint (5 tools + 5 resources including dossier://3d/models-manifest).
 
 ## Interactive Engineering Workspaces
 - [ISA-101 SCADA Control Room](https://oktafianbp.github.io/scada/): Interactive 20 kV switchgear & 15 kW motor protection mimic.
@@ -24,7 +27,7 @@
 
 ## Dedicated Engineering Case Studies (9 Systems)
 - [01 - 15 kW 3-Phase Motor Protection & Dual-Core SCADA](https://oktafianbp.github.io/projects/motor-scada/): PT Industri Kereta Api (Persero) · Engineering Intern (Individual Build) · Aug 2026 - Present (10 ms HMI / 500 ms OT | 7.0 s Debounce (Bench)).
-- [02 - 20 kV Distribution Operations & PDKB Live-Line Reliability](https://oktafianbp.github.io/projects/pln-20kv-pdkb/): PT PLN UP3 Surakarta · Engineering Internship (Kerja Praktik) · Oct - Nov 2024 (-53.4% SAIDI (Window A) | -68.4% SAIFI (Window A)).
+- [02 - 20 kV Distribution Operations & PDKB Live-Line Reliability](https://oktafianbp.github.io/projects/pln-20kv-pdkb/): PT PLN (Persero) · Engineering Internship (Kerja Praktik) · Oct - Nov 2024 (-53.4% SAIDI (Window A) | -68.4% SAIFI (Window A)).
 - [03 - Community-Service Solar LED Lighting Study (Community Park / RTH Cingkrang)](https://oktafianbp.github.io/projects/kkn-rth-cingkrang-solar/): KKN UII Angkatan 70 · Field Technical Team Leader (5 EE Peers) & JUPAMU Co-Author · Jan - Feb 2025 (6 Solar LED Points | 11 to 12 h/night (~1 Week)).
 - [04 - Enterprise Cost Governance & Pricing Automation Platform](https://oktafianbp.github.io/projects/enterprise-cost-governance/): PT Industri Kereta Api (Persero) · Engineering Intern (Team Build) · Aug 2026 - Present (394 PHPUnit Tests | -85% ETag Payload).
 - [05 - Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite](https://oktafianbp.github.io/projects/s7-1200-plc-suite/): Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025 (10 IEC 61131-3 Modules | 0 Overlaps (10k Python Sim)).
@@ -33,7 +36,7 @@
 - [08 - ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry](https://oktafianbp.github.io/projects/hydroponic-telemetry/): Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025 (HC-SR04 >= 20.0 cm Interlock | Prepared-SQL PHP/MySQL AppSec).
 - [09 - Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor](https://oktafianbp.github.io/projects/smart-parking-telemetry/): Universitas Islam Indonesia · Embedded Systems · 2024 - 2025 (9,600 bps Dual-MCU UART | 100.00% IR Sep (Simulation)).
 
-## Consolidated Master CV Utama Utuh (2-Page ATS PDF) & 8-Page Monograph
+## Consolidated Master CV (2-Page ATS PDF) & 8-Page Monograph
 - [Master Engineering CV (EN, 2-Page ATS PDF)](https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf): Consolidated English ATS resume.
 - [Master CV Bahasa Indonesia (ID, 2-Page ATS PDF)](https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf): Consolidated Indonesian ATS resume.
 - [8-Page Technical Engineering Monograph (PDF)](https://oktafianbp.github.io/assets/docs/Monograph_Oktafian_Bayu_Prakosa_8p.pdf): Extended technical dossier with architecture decision records (ADRs).
@@ -44,7 +47,7 @@
 - [ETS TOEFL ITP 590 Certificate (PDF)](https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf): Silver Cert. No. 1507638 (07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
 - [GitHub](https://github.com/oktafianbp): Canonical repositories | [GitLab](https://gitlab.com/oktafianbp) | [LinkedIn](https://www.linkedin.com/in/oktafianbp) | Email: ooktafian77@gmail.com.
 
-Manifest Digest (SHA-256): d58fb36ed8e8 | Pages: 48 HTML (+2 WASM) | Version: 21.4.1
+Manifest Digest (SHA-256): 1461c9b51278 | Pages: 52 HTML (+2 WASM) | Version: 2.1.0
 
 ---
 
@@ -57,9 +60,9 @@ Manifest Digest (SHA-256): d58fb36ed8e8 | Pages: 48 HTML (+2 WASM) | Version: 21
 - Stack: ESP32 FreeRTOS, Modbus RTU RS-485, IEC 60947-4-1 AC-3, Fuji SC-N2
 - Decision (ADR): Pinned 500 ms Schneider PM2230 RS-485 polling (Float32 ABCD default with manual CDAB toggle), MAX31865 PT100 health checks, bench-verified 7.0 s fault debounce, and NVS latching on Core 1 while isolating the 10 ms Web HMI on Core 0 across 5 kV EL817 optocouplers.
 
-### 02 - 20 kV Distribution Operations & PDKB Live-Line Reliability (PT PLN UP3 Surakarta · Engineering Internship (Kerja Praktik) · Oct - Nov 2024)
+### 02 - 20 kV Distribution Operations & PDKB Live-Line Reliability (PT PLN (Persero) · Engineering Internship (Kerja Praktik) · Oct - Nov 2024)
 - URL (EN): https://oktafianbp.github.io/projects/pln-20kv-pdkb/ | URL (ID): https://oktafianbp.github.io/id/projects/pln-20kv-pdkb/ | Repo: https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/ieee1366_pdkb_analyzer.py
-- Summary: Supported HSE/K3-governed 20 kV switchgear standby alongside ULTG, UP3, and vendor teams during PEPARNAS XVII (zero unplanned outages, zero HSE/K3 incidents), and individually built Python IEEE 1366 and pandapower scripts auditing 2024 PDKB reliability under Window A (Jan + Mar-Jun): -53.4% aggregate SAIDI and -68.4% aggregate SAIFI.
+- Summary: Supported HSE/K3-governed 20 kV switchgear standby alongside utility distribution and vendor teams during PEPARNAS XVII (zero unplanned outages, zero HSE/K3 incidents), and individually built Python IEEE 1366 and pandapower scripts auditing 2024 PDKB reliability under Window A (Jan + Mar-Jun): -53.4% aggregate SAIDI and -68.4% aggregate SAIFI.
 - Metrics: -53.4% SAIDI (Window A) | -68.4% SAIFI (Window A) | 0 HSE/K3 Incidents · Zero Outages
 - Stack: IEEE 1366, 20 kV Switchgear, PUIL 2020, pandapower
 - Decision (ADR): Standardized IEEE 1366 reporting strictly on Window A (Jan + Mar-Jun, 5 complete baseline months): aggregate SAIDI fell from 98.75 to 45.97 min/customer (-53.45%, rounded -53.4%) and aggregate SAIFI fell from 7.15 to 2.26 (-68.39%, rounded -68.4%). Quarantined unverified cumulative kWh and operation counts while modeling 20 kV radial voltage profiles in pandapower (simulation).
@@ -75,7 +78,7 @@ Manifest Digest (SHA-256): d58fb36ed8e8 | Pages: 48 HTML (+2 WASM) | Version: 21
 - URL (EN): https://oktafianbp.github.io/projects/enterprise-cost-governance/ | URL (ID): https://oktafianbp.github.io/id/projects/enterprise-cost-governance/ | Repo: https://github.com/oktafianbp/enterprise-manufacturing-cost-governance
 - Summary: Eliminated spreadsheet rounding drift and parallel cross-division edit conflicts on a Laravel 11 & MySQL 8.0 manufacturing cost governance platform, cutting read-heavy dashboard API payloads by 85% via HTTP 304 ETag and verifying 394 PHPUnit tests (> 6,255 assertions). Enforces multi-tier Role-Based Access Control (RBAC), HTTP 409/422 concurrency locks, and an append-only SHA-256 audit chain (public docs use anonymized sample parameters for NDA compliance).
 - Metrics: 394 PHPUnit Tests | -85% ETag Payload | SHA-256 + SoD RBAC
-- Stack: Laravel 11 / PHP 8.3, MySQL 8.0, OWASP Top 10:2025, SHA-256 Chain
+- Stack: Laravel 11 / PHP 8.3, MySQL 8.0, OWASP Top 10, SHA-256 Chain
 - Decision (ADR): Enforced server-side integer minor-unit arithmetic, InnoDB row locking (`lockForUpdate()`) with HTTP 403/409/422 boundaries, strong HTTP 304 ETag caching (-85% payload), and an append-only SHA-256 audit chain verified across 394 private tests.
 
 ### 05 - Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite (Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025)
@@ -159,8 +162,8 @@ Manifest Digest (SHA-256): d58fb36ed8e8 | Pages: 48 HTML (+2 WASM) | Version: 21
 ---
 
 ## Complete Verified Skill Matrix (Purdue L0 to L4, Zero Fake % Bars)
-- **L0 / Field Power & Protection** | Core: IEC 60947-4-1 AC-3 Motor Panels, 20 kV Distribution & PDKB, 300/5 A CT & Schneider PM2230, 3-Wire PT100 & MAX31865, EL817 5 kV Opto-Isolation, Off-Grid Solar & 12 V 7 Ah SLA | Applied: PUIL 2020 (SNI 0225:2020), HSE/K3 Live-Line Safety Audit, Fuji SC-N2 AC-3 Contactors, PWM SCC & XL4015 Buck DC-DC | Exposure: ETAP Load-Flow (Exposure / Coursework), LTspice & Proteus (Exposure / Coursework), AutoCAD Electrical (Exposure), Blender 4.2 CAD-as-Code
-- **L1 / PLC & Embedded Control** | Core: Siemens SIMATIC S7-1200, TIA Portal (LAD / FBD / SCL), IEC 61131-3 Safety Interlocks, ESP32 Dual-Core FreeRTOS, Arduino C/C++ Firmware | Applied: Beckhoff TwinCAT 3 (ST), Python 10k-Scan PLC Fuzzer (Sim), NVS Flash Fault Latching, HC-SR04 / TCRT5000 / DHT22, MQ-135 / IR Flame / SSD1306 | Exposure: TwinCAT 3 Scope / Simulation (Exposure), ESP8266 Dual-MCU UART, Hysteresis & Threshold Control Loops
-- **L2 / Fieldbus, SCADA & IIoT** | Core: Modbus RTU (EIA/TIA-485-A), WebSocket HMI (10 ms Core 0), ANSI/ISA-101 / IEC 63303 HMI, ANSI/ISA-18.2 Alarm Tiers, SIM7000E 4G LTE / NB-IoT | Applied: MQTT Telemetry (ThingsBoard), MikroTik VLAN / Routing (UKK), Wireshark Packet Diagnostics, Blynk Cloud & SMS Push, 9,600 bps UART Multiplexing | Exposure: IEC 62443-3-2 Segmentation (Exposure), NIST SP 800-82 Rev. 3 (Exposure), OPC UA Concepts (Exposure)
-- **L3 / Enterprise Fullstack & AppSec** | Core: Laravel 11 / PHP 8.3, MySQL 8.0 (InnoDB / SQL), REST API (OpenAPI 3.1), HTML5 / Modern CSS / Vanilla JS, PHPUnit & Pytest (394+ Tests) | Applied: OWASP Top 10:2025 / ASVS 5.0, SHA-256 Append-Only Audit, RBAC & SoD Write-Locks, HTTP 304 ETag Caching, W3C DTCG OKLCH & WCAG 2.2 AA | Exposure: RFC 9457 Problem JSON, OpenAPI 3.1 & Edge API Contracts
-- **L4 / Edge Cloud, Data & AI Automation** | Core: Python (NumPy / SciPy / Matplotlib), GitHub Actions CI/CD (SHA-Pinned), GitLab CI/CD & Dual-Forge, Google Colab Pro Notebooks, Gaussian Naive Bayes / TinyML | Applied: pandapower & pvlib, emlearn C99 Quantization, Monte Carlo VaR (100k Trials), Cloudflare Pages Functions, Playwright + axe-core QA, Docker & Linux CLI, marimo Pyodide WASM | Exposure: MATLAB / Simulink (Exposure / Coursework), CycloneDX 1.6 SBOM & Gitleaks, Docs-as-Code (Jinja2 / WeasyPrint PDF)
+- **L0 / Field Power & Protection** | Core: IEC 60947-4-1 AC-3 Motor Panels, 20 kV Distribution & PDKB, 300/5 A CT & Schneider PM2230, 3-Wire PT100 & MAX31865, EL817 5 kV Opto-Isolation, Off-Grid Solar & 12 V 7 Ah SLA, Single-Line Diagrams (IEC 60617) & Panel Layout | Applied: PUIL 2020 (SNI 0225:2020), HSE/K3 Live-Line Safety Audit, Fuji SC-N2 AC-3 Contactors, PWM SCC & XL4015 Buck DC-DC, Electronic System Design & Signal Conditioning | Exposure: ETAP Load-Flow (Exposure / Coursework), LTspice & Proteus (Exposure / Coursework), AutoCAD Electrical (Exposure), Blender 4.2 Parametric CAD, Electric Vehicle (EV) Powertrain Fundamentals (Exposure)
+- **L1 / PLC & Embedded Control** | Core: Siemens SIMATIC S7-1200, TIA Portal (LAD / FBD / SCL), IEC 61131-3 Safety Interlocks, ESP32 Dual-Core FreeRTOS, Arduino C/C++ Firmware | Applied: Beckhoff TwinCAT 3 (ST), Python 10k-Scan PLC Fuzzer (Sim), NVS Flash Fault Latching, HC-SR04 / TCRT5000 / DHT22, MQ-135 / IR Flame / SSD1306, Control Systems & Industrial Instrumentation | Exposure: TwinCAT 3 Scope / Simulation (Exposure), ESP8266 Dual-MCU UART, Hysteresis & Threshold Control Loops
+- **L2 / Fieldbus, SCADA & IIoT** | Core: Modbus RTU (EIA/TIA-485-A), WebSocket HMI (10 ms Core 0), ANSI/ISA-101 / IEC 63303 HMI, ANSI/ISA-18.2 Alarm Tiers, SIM7000E 4G LTE / NB-IoT | Applied: MQTT Telemetry (ThingsBoard), MikroTik VLAN / Routing (UKK), Wireshark Packet Diagnostics, Blynk Cloud & SMS Push, 9,600 bps UART Multiplexing, Cisco & MikroTik Routing/VLAN (TKJ UKK SRK/479), LAN/WAN, Fiber Optics & Linux/Windows Server | Exposure: IEC 62443-3-2 Segmentation (Exposure), NIST SP 800-82 Rev. 3 (Exposure), OPC UA Concepts (Exposure)
+- **L3 / Enterprise Fullstack & AppSec** | Core: Laravel 11 / PHP 8.3, MySQL 8.0 (InnoDB / SQL), REST API (OpenAPI 3.1), HTML5 / Modern CSS / Vanilla JS, PHPUnit & Pytest (394+ Tests) | Applied: OWASP Top 10 / ASVS 5.0, SHA-256 Append-Only Audit, RBAC & SoD Write-Locks, HTTP 304 ETag Caching, W3C DTCG OKLCH & WCAG 2.2 AA | Exposure: RFC 9457 Problem JSON, OpenAPI 3.1 & Edge API Contracts
+- **L4 / Edge Cloud, Data & AI Automation** | Core: Python (NumPy / SciPy / Matplotlib), GitHub Actions CI/CD (SHA-Pinned), GitLab CI/CD & Dual-Forge, Google Colab Pro Notebooks, Gaussian Naive Bayes / TinyML | Applied: pandapower & pvlib, emlearn C99 Quantization, Monte Carlo VaR (100k Trials), Cloudflare Pages Functions, Playwright + axe-core QA, Docker & Linux CLI, marimo Pyodide WASM, Engineering Project Management & ML Classification | Exposure: MATLAB / Simulink (Exposure / Coursework), CycloneDX 1.6 SBOM & Gitleaks, Docs-as-Code (Jinja2 / WeasyPrint PDF)

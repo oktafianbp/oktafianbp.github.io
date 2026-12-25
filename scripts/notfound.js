@@ -3,6 +3,23 @@
   var mount = document.getElementById("notfound-suggest");
   if (!mount) return;
   var path = (window.location.pathname || "").toLowerCase();
+  var legacyAliases = [
+    { rx: /\/projects\/01[-_]/, href: "/projects/motor-scada/" },
+    { rx: /\/projects\/02[-_]/, href: "/projects/pln-20kv-pdkb/" },
+    { rx: /\/projects\/03[-_]/, href: "/projects/kkn-rth-cingkrang-solar/" },
+    { rx: /\/projects\/04[-_]/, href: "/projects/enterprise-cost-governance/" },
+    { rx: /\/projects\/05[-_]/, href: "/projects/s7-1200-plc-suite/" },
+    { rx: /\/projects\/06[-_]/, href: "/projects/solar-paddy-telemetry/" },
+    { rx: /\/projects\/07[-_]/, href: "/projects/forest-fire-ews/" },
+    { rx: /\/projects\/08[-_]/, href: "/projects/hydroponic-telemetry/" },
+    { rx: /\/projects\/09[-_]/, href: "/projects/smart-parking-telemetry/" },
+  ];
+  var aliasHit = legacyAliases.find(function (a) { return a.rx.test(path); });
+  if (aliasHit && window.location && typeof window.location.replace === "function") {
+    var prefix = path.indexOf("/id/") === 0 ? "/id" : "";
+    window.location.replace(prefix + aliasHit.href);
+    return;
+  }
   var routes = [
     { rx: /(hmi|isa-101|control|alarm)/, title: "ISA-101 SCADA Control Room (/scada/)", href: "/scada/" },
     { rx: /(ladder|scl|rs485|studio|crc)/, title: "IEC 61131-3 PLC & Modbus Studio (/plc-studio/)", href: "/plc-studio/" },

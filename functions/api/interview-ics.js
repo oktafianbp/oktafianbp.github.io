@@ -40,7 +40,7 @@ export async function onRequestGet(context) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Oktafian Bayu Prakosa//Engineering Portfolio v21.4.1//EN",
+    "PRODID:-//Oktafian Bayu Prakosa//Engineering Portfolio//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

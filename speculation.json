@@ -1,13 +1,49 @@
 {
   "prefetch": [
     {
+      "tag": "portfolio-prefetch",
       "source": "document",
       "where": {
         "and": [
           { "href_matches": "/*" },
+          { "not": { "href_matches": "/api" } },
           { "not": { "href_matches": "/api/*" } },
           { "not": { "href_matches": "/*.pdf" } },
-          { "not": { "href_matches": "*/wasm/*" } }
+          { "not": { "href_matches": "*/wasm/*" } },
+          { "not": { "selector_matches": "[rel~=nofollow]" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "tag": "portfolio-prerender",
+      "source": "document",
+      "where": {
+        "and": [
+          {
+            "or": [
+              { "href_matches": "/projects/*" },
+              { "href_matches": "/id/projects/*" },
+              { "href_matches": "/skills/" },
+              { "href_matches": "/id/skills/" },
+              { "href_matches": "/about/" },
+              { "href_matches": "/id/about/" },
+              { "href_matches": "/scada/" },
+              { "href_matches": "/plc-studio/" },
+              { "href_matches": "/twin/" },
+              { "href_matches": "/labs/" },
+              { "href_matches": "/labs/*" },
+              { "href_matches": "/id/" }
+            ]
+          },
+          { "not": { "href_matches": "/api" } },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/*.pdf" } },
+          { "not": { "href_matches": "*/wasm/*" } },
+          { "not": { "href_matches": "/*\\?*" } },
+          { "not": { "selector_matches": "[rel~=nofollow]" } }
         ]
       },
       "eagerness": "moderate"

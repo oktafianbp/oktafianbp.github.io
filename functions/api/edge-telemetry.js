@@ -82,7 +82,7 @@ export async function onRequestGet(context) {
     return new Response(
       JSON.stringify({
         origin: "cloudflare-pages",
-        version: "21.4.1",
+        version: "2.1.0",
         colo: cf.colo || "EDGE",
         tls: cf.tlsVersion || "TLSv1.3",
         http: cf.httpProtocol || "HTTP/2",
@@ -100,17 +100,18 @@ export async function onRequestGet(context) {
 
   const body = {
     origin: "cloudflare-pages",
-    version: "21.4.1",
+    version: "2.1.0",
     colo: cf.colo || "EDGE",
     country: cf.country || "XX",
     tls: cf.tlsVersion || "TLSv1.3",
     http: cf.httpProtocol || "HTTP/2",
-    generated_at: snap.generated_at || "2026-12-17",
+    generated_at: snap.generated_at || "2026-12-25",
     summary: snap.summary || { public_repos: repos.length, active_workflows: 10, workflows_passing: 10 },
     labs_count: 9,
     wasm_labs_count: 2,
     apps_count: 5,
     edge_endpoints_count: 13,
+    models_3d: { count: 10, total_kb: 1125.8, budget_kb: 1200.0, codec: "EXT_meshopt_compression", clearcoat: true },
     geo_framing: buildGeoFraming(cf.country || "XX"),
     repos,
   };

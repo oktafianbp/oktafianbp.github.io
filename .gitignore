@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .lighthouseci/
+_pages_dist/
 scratch/
 
 # PII & Private Tool Safety Guards (NEVER publish to public GitHub Pages)

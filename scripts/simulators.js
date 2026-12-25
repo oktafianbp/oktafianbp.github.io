@@ -208,7 +208,7 @@
     }
     var width = Math.max(260, Math.min(540, (mount.clientWidth || 460) - 20));
     var plotTitle = isIdLang()
-      ? "Grafik Arus As-Built vs Trip Khusus 7,0 dtk (29,49 A)"
+      ? "Grafik Arus As-Built vs Trip Khusus 7,0 s (29,49 A)"
       : "As-Built Current Trace vs Custom 7.0 s Trip (29.49 A)";
     if (!motorPlot) {
       mount.innerHTML = "";
@@ -224,7 +224,7 @@
           { stroke: "#A6B1BC", grid: { stroke: "#222B35" }, font: "12px monospace" }
         ],
         series: [
-          { label: isIdLang() ? "t (dtk)" : "t (s)" },
+          { label: "t (s)" },
           { label: "I_avg (A)", stroke: "#34D399", width: 2.2 },
           { label: isIdLang() ? "Trip 29,49 A" : "Trip 29.49 A", stroke: "#F87171", width: 1.5, dash: [5, 4] }
         ]
@@ -234,7 +234,7 @@
       if (titleNode) titleNode.textContent = plotTitle;
       var seriesLabels = mount.querySelectorAll(".u-legend .u-series .u-label");
       if (seriesLabels.length >= 3) {
-        seriesLabels[0].textContent = isIdLang() ? "t (dtk)" : "t (s)";
+        seriesLabels[0].textContent = "t (s)";
         seriesLabels[2].textContent = isIdLang() ? "Trip 29,49 A" : "Trip 29.49 A";
       }
       motorPlot.setData([xs, ia, trip]);
@@ -265,7 +265,7 @@
     var color = stateMode === "fault" ? "#F87171" : (stateMode === "warn" ? "#FBBF24" : "#34D399");
     var label = stateMode === "fault"
       ? (idMode ? "K1 TERBUKA (TRIP)" : "K1 OPEN (TRIP)")
-      : (stateMode === "warn" ? (idMode ? "DEBOUNCE 7,0 dtk" : "7.0 s DEBOUNCE") : (idMode ? "K1 TERTUTUP" : "K1 CLOSED"));
+      : (stateMode === "warn" ? (idMode ? "DEBOUNCE 7,0 s" : "7.0 s DEBOUNCE") : (idMode ? "K1 TERTUTUP" : "K1 CLOSED"));
     var bladeEndX = stateMode === "fault" ? 228 : 254;
     var bladeEndY = stateMode === "fault" ? 30 : 48;
     var barWidth = Math.min(260, Math.max(10, (dispCur / 45.0) * 220));
@@ -371,7 +371,7 @@
         ? "STATUS: NORMAL | PROTEKSI 3 FASA SEHAT (Core 1 = 500 ms)"
         : "STATE: NORMAL | 3-PHASE PROTECTION HEALTHY (Core 1 = 500 ms)";
       contactorEl.textContent = idM ? "TERTUTUP (K1 Aktif)" : "CLOSED (K1 Energized)";
-      debounceEl.textContent = idM ? "Siaga (0,0 dtk)" : "Idle (0.0 s)";
+      debounceEl.textContent = idM ? "Siaga (0,0 s)" : "Idle (0.0 s)";
       mode = "ok";
     }
 
@@ -545,7 +545,7 @@
   // Lab 02: Part A: PT PLN (Persero) 20 kV PDKB (Window A: Jan + Mar-Jun) | Part B: Exploratory Night LED Energy Sizer.
   var PLN_LEDGER = {
     jan: { customers: "Regional 20 kV Network", saidi: "25.00 vs 13.74 min", saifi: "1.44x vs 0.55x", kwh: "0.000 kWh (Switching)", rp: "0 Outages (Switching)" },
-    feb: { customers: "Regional 20 kV Network", saidi: "Excluded (No SAIDI baseline)", saifi: "1.44x vs 0.44x", kwh: "Monthly row (BELUM_TERBUKTI total)", rp: "0 HSE/K3 Incidents" },
+    feb: { customers: "Regional 20 kV Network", saidi: "Excluded (No SAIDI baseline)", saifi: "1.44x vs 0.44x", kwh: "Excluded from Window A (reconciliation pending)", rp: "0 HSE/K3 Incidents" },
     mar: { customers: "Regional 20 kV Network", saidi: "25.00 vs 11.82 min", saifi: "1.47x vs 0.47x", kwh: "Window A Month (Reconciling)", rp: "0 HSE/K3 Incidents" },
     apr: { customers: "Regional 20 kV Network", saidi: "14.75 vs 5.99 min", saifi: "1.41x vs 0.41x", kwh: "Window A Month (Reconciling)", rp: "0 HSE/K3 Incidents" },
     may: { customers: "Regional 20 kV Network", saidi: "20.00 vs 9.06 min", saifi: "1.45x vs 0.45x", kwh: "Window A Month (Reconciling)", rp: "0 HSE/K3 Incidents" },
@@ -1110,12 +1110,16 @@
   var iecV = byId("iec-v");
   var iecPf = byId("iec-pf");
   var iecEff = byId("iec-eff");
+  var iecTxKva = byId("iec-tx-kva");
+  var iecTxZ = byId("iec-tx-z");
   var iecPin = byId("iec-pin");
   var iecInom = byId("iec-inom");
   var iecTrip = byId("iec-trip");
   var iecInrush = byId("iec-inrush");
   var iecCt = byId("iec-ct");
   var iecAc3 = byId("iec-ac3");
+  var iecIsc = byId("iec-isc");
+  var iecIcu = byId("iec-icu");
   var iecVerifyBtn = byId("iec-api-verify-btn");
   var iecApiStatus = byId("iec-api-status");
 
@@ -1125,16 +1129,20 @@
     var v = parseLocaleNum(iecV.value);
     var pf = parseLocaleNum(iecPf.value);
     var eff = parseLocaleNum(iecEff.value);
-    if (!isFinite(kw) || kw <= 0 || kw > 1000 || !isFinite(v) || v < 100 || v > 35000 || !isFinite(pf) || pf <= 0.1 || pf > 1.0 || !isFinite(eff) || eff <= 0.1 || eff >= 1.0) {
+    var txKva = iecTxKva ? parseLocaleNum(iecTxKva.value) : 630;
+    var txZ = iecTxZ ? parseLocaleNum(iecTxZ.value) : 4.5;
+    if (!Number.isFinite(kw) || kw <= 0 || kw > 1000 || !Number.isFinite(v) || v < 100 || v > 35000 || !Number.isFinite(pf) || pf <= 0.1 || pf > 1.0 || !Number.isFinite(eff) || eff <= 0.1 || eff >= 1.0 || !Number.isFinite(txKva) || txKva < 10 || txKva > 20000 || !Number.isFinite(txZ) || txZ < 1.5 || txZ > 20.0) {
       if (iecPin) iecPin.textContent = "--";
       if (iecInom) iecInom.textContent = isIdLang() ? "Tidak valid" : "Invalid";
       if (iecTrip) iecTrip.textContent = "--";
       if (iecInrush) iecInrush.textContent = "--";
       if (iecCt) iecCt.textContent = "--";
       if (iecAc3) iecAc3.textContent = "--";
+      if (iecIsc) iecIsc.textContent = "--";
+      if (iecIcu) iecIcu.textContent = "--";
       if (iecApiStatus) iecApiStatus.textContent = isIdLang()
-        ? "Di luar batas fisika (kW 0,1-1000, V 100-35000, PF 0,1-1,0, Eff < 1,0)."
-        : "Out of physical bounds (kW 0.1-1000, V 100-35000, PF 0.1-1.0, Eff < 1.0).";
+        ? "Di luar batas fisika (kW 0,1-1000, V 100-35000, PF 0,1-1,0, Eff < 1,0, Trafo 10-20000 kVA, %Z 1,5-20)."
+        : "Out of physical bounds (kW 0.1-1000, V 100-35000, PF 0.1-1.0, Eff < 1.0, Tx 10-20000 kVA, %Z 1.5-20).";
       return null;
     }
     var pInKw = kw / eff;
@@ -1148,18 +1156,29 @@
     var stdContactors = [12, 18, 25, 32, 40, 50, 65, 80, 95, 125, 150, 220, 300];
     var contactorA = stdContactors.find(function (c) { return c >= iNom * 1.35; }) || Math.ceil(iNom * 1.35);
 
+    var iTxNom = (txKva * 1000) / (Math.sqrt(3) * v);
+    var iscKa = (iTxNom / (txZ / 100)) / 1000;
+    var kappa = 1.02 + 0.98 * Math.exp(-0.9);
+    var ipKa = iscKa * Math.SQRT2 * kappa;
+    var stdIcu = [6, 10, 15, 25, 36, 50, 70, 100, 150];
+    var icuKa = stdIcu.find(function (c) { return c >= iscKa * 1.15; }) || Math.ceil((iscKa * 1.15) / 10) * 10;
+    var stdMccb = [16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 630, 800, 1000, 1250, 1600];
+    var mccbA = stdMccb.find(function (c) { return c >= iNom * 1.25; }) || Math.ceil((iNom * 1.25) / 50) * 50;
+
     if (iecPin) iecPin.textContent = fmtNum(pInKw, 2) + " kW";
     if (iecInom) iecInom.textContent = fmtNum(iNomRounded, 2) + " A";
     if (iecTrip) iecTrip.textContent = fmtNum(iTrip, 2) + " A (" + fmtNum(1.15, 2) + "x)";
     if (iecInrush) iecInrush.textContent = fmtNum(iInrush6, 1) + " - " + fmtNum(iInrush7, 1) + " A (DOL)";
     if (iecCt) iecCt.textContent = ctPrimary + "/5 A";
     if (iecAc3) iecAc3.textContent = contactorA + " A (AC-3)";
+    if (iecIsc) iecIsc.textContent = fmtNum(iscKa, 2) + " kA (Ip " + fmtNum(ipKa, 2) + " kA)";
+    if (iecIcu) iecIcu.textContent = ">= " + icuKa + " kA / " + mccbA + " A MCCB";
     if (iecApiStatus && /Out of physical bounds|Di luar batas fisika/i.test(iecApiStatus.textContent || "")) {
       iecApiStatus.textContent = isIdLang()
         ? "Input valid (kalkulasi lokal aktif)."
         : "Valid parameters (local IE3 calculation updated).";
     }
-    return { kw: kw, v: v, pf: pf, eff: eff, pInKw: Number(pInKw.toFixed(2)), iNom: iNomRounded, ctPrimary: ctPrimary, contactorA: contactorA };
+    return { kw: kw, v: v, pf: pf, eff: eff, txKva: txKva, txZ: txZ, pInKw: Number(pInKw.toFixed(2)), iNom: iNomRounded, ctPrimary: ctPrimary, contactorA: contactorA, iscKa: Number(iscKa.toFixed(2)), icuKa: icuKa, mccbA: mccbA };
   }
 
   window.addEventListener("obp:langchange", function () {
@@ -1168,7 +1187,7 @@
   });
 
   if (iecBox || iecKw) {
-    [iecKw, iecV, iecPf, iecEff].forEach(function (el) {
+    [iecKw, iecV, iecPf, iecEff, iecTxKva, iecTxZ].forEach(function (el) {
       if (el) {
         el.addEventListener("input", computeIecSizing);
         el.addEventListener("change", computeIecSizing);
@@ -1183,7 +1202,7 @@
         var host = (window.location && window.location.hostname) || "";
         var isEdgeHost = host.indexOf(".pages.dev") !== -1 || host === "api.minutes.my.id" || host === "oktafian.minutes.my.id";
         var bases = isEdgeHost ? [""] : ["https://api.minutes.my.id", "https://oktafianbp-portfolio.pages.dev"];
-        var qs = "?kw=" + encodeURIComponent(res.kw) + "&v=" + encodeURIComponent(res.v) + "&pf=" + encodeURIComponent(res.pf) + "&eff=" + encodeURIComponent(res.eff);
+        var qs = "?kw=" + encodeURIComponent(res.kw) + "&v=" + encodeURIComponent(res.v) + "&pf=" + encodeURIComponent(res.pf) + "&eff=" + encodeURIComponent(res.eff) + "&tx_kva=" + encodeURIComponent(res.txKva) + "&tx_z=" + encodeURIComponent(res.txZ);
         if (iecApiStatus) iecApiStatus.textContent = isId ? "Memverifikasi ke Edge API..." : "Verifying via /api/calc-motor...";
         iecVerifyBtn.disabled = true;
         var t0 = typeof performance !== "undefined" ? performance.now() : Date.now();

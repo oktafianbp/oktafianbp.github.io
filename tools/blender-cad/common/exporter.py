@@ -1,5 +1,6 @@
-"""glTF 2.0 (.glb) exporter preserving custom extras (explodeVec, housing) and COLOR_0
+"""glTF 2.0 (.glb) exporter preserving custom extras (explodeVec, housing, partInfo) and COLOR_0
 across Blender 4.2 LTS and 2.93+ fallback.
+Coordinate invariant: Blender right-handed +Z-up is exported to glTF/Three.js +Y-up via export_yup=True.
 """
 import os
 import bpy

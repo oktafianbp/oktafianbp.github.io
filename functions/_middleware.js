@@ -16,8 +16,11 @@ export async function onRequest(context) {
     out.headers.set("X-Frame-Options", "DENY");
     out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     out.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
-    out.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()");
+    out.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()");
     out.headers.set("Server-Timing", `edge;dur=${dur};desc="Cloudflare Pages Function"`);
+    if (url.pathname.startsWith("/api/")) {
+      out.headers.set("Access-Control-Expose-Headers", "Server-Timing, X-Request-Id, ETag, X-RateLimit-Limit, X-RateLimit-Remaining, Retry-After");
+    }
     if (url.pathname.startsWith("/api/") || url.hostname.endsWith(".pages.dev")) {
       out.headers.set("X-Robots-Tag", "noindex, nofollow");
     }
@@ -46,7 +49,7 @@ export async function onRequest(context) {
           "X-Frame-Options": "DENY",
           "Referrer-Policy": "strict-origin-when-cross-origin",
           "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
-          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
           "X-Robots-Tag": "noindex, nofollow",
           "Server-Timing": `edge;dur=${dur}`,
         },

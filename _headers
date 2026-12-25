@@ -3,7 +3,7 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   X-Robots-Tag: noindex, nofollow
@@ -12,11 +12,11 @@
 
 /
   Speculation-Rules: "/speculation.json"
-  Link: </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/core.min.css?v=21.4.1>; rel=preload; as=style
+  Link: </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/core.min.css?v=20261225>; rel=preload; as=style
 
 /index.html
   Speculation-Rules: "/speculation.json"
-  Link: </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/core.min.css?v=21.4.1>; rel=preload; as=style
+  Link: </assets/fonts/plus-jakarta-sans-var.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </assets/fonts/source-serif-4-600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </styles/core.min.css?v=20261225>; rel=preload; as=style
 
 /projects/*
   Speculation-Rules: "/speculation.json"
@@ -65,6 +65,14 @@
   Cross-Origin-Resource-Policy: cross-origin
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400
+
+/assets/og/*
+  Cross-Origin-Resource-Policy: cross-origin
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
+/assets/models/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 
 /assets/badges/*
   Cross-Origin-Resource-Policy: cross-origin

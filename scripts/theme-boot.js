@@ -7,7 +7,7 @@
     root.dataset.theme = "light";
   }
 
-  // CSP-safe non-blocking stylesheet promoter (zero inline onload handlers).
+  // CSP-safe non-blocking stylesheet promoter + hashless deep-link scroll cleanup.
   function enableDeferredCss() {
     var links = document.querySelectorAll("link[data-defer-css]");
     for (var j = 0; j < links.length; j += 1) {
@@ -17,7 +17,15 @@
       var hashId = window.location.hash.slice(1);
       window.requestAnimationFrame(function () {
         var el = document.getElementById(hashId);
-        if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+        if (el) {
+          el.scrollIntoView({ behavior: "auto", block: "start" });
+          if (window.location.protocol !== "file:" && typeof history !== "undefined" && typeof history.replaceState === "function") {
+            try {
+              var pClean = (window.location.pathname || "/").replace(/\/{2,}/g, "/").replace(/\/index\.html$/i, "/");
+              history.replaceState(null, "", pClean + (window.location.search || ""));
+            } catch (_rh) {}
+          }
+        }
       });
     }
   }
@@ -36,6 +44,19 @@
   // Canonicalize address bar on HTTP(S): collapse duplicate slashes and strip trailing /index.html.
   var rawPath = window.location.pathname || "/";
   var cleanPath = rawPath.replace(/\/{2,}/g, "/").replace(/\/index\.html$/i, "/");
+
+  // Redirect legacy homepage hash anchors (#skills-matrix, #about, #standards) to clean MPA pages.
+  var rawHash = (window.location.hash || "").toLowerCase();
+  if (
+    window.location.protocol !== "file:" &&
+    (cleanPath === "/" || cleanPath === "/id/") &&
+    (rawHash === "#skills-matrix" || rawHash === "#standards" || rawHash === "#about")
+  ) {
+    var destSeg = rawHash === "#about" ? "about/" : "skills/";
+    window.location.replace(cleanPath + destSeg + (window.location.search || ""));
+    return;
+  }
+
   if (
     window.location.protocol !== "file:" &&
     rawPath !== cleanPath &&
@@ -69,18 +90,18 @@
     if (qLang === "id" && window.location.protocol !== "file:") {
       var target = null;
       if (normPath === "/") target = "/id/";
-      else if (/^\/(?:projects(?:\/[^\/]+)?\/?|3d-showcase\/?)$/.test(normPath)) {
+      else if (/^\/(?:projects(?:\/[^\/]+)?\/?|3d-showcase\/?|skills\/?|about\/?)$/.test(normPath)) {
         target = "/id" + (normPath.endsWith("/") ? normPath : (normPath + "/"));
       }
       if (target) {
         sp.delete("lang");
         var qs = sp.toString();
         localStorage.setItem("obp-lang", "id");
-        window.location.replace(target + (qs ? "?" + qs : "") + (window.location.hash || ""));
+        window.location.replace(target + (qs ? "?" + qs : ""));
         return;
       }
     }
-    var hasStaticIdSibling = (normPath === "/" || /^\/(?:projects(?:\/[^\/]+)?\/?|3d-showcase\/?)$/.test(normPath));
+    var hasStaticIdSibling = (normPath === "/" || /^\/(?:projects(?:\/[^\/]+)?\/?|3d-showcase\/?|skills\/?|about\/?)$/.test(normPath));
     // Never inject partial Indonesian navbar strings onto static English pages that have a full /id/ counterpart.
     isId = (!hasStaticIdSibling) && (qLang === "id" || (!qLang && localStorage.getItem("obp-lang") === "id"));
   } catch (_e2) {}
@@ -90,12 +111,13 @@
   var CRIT_I18N = {
     "top.avail": "TERSEDIA · SIAP GLOBAL",
     "top.proofs": "5 Bukti Terverifikasi",
-    "top.scorecard": "Checklist Rekruter",
+    "top.scorecard": "Ringkasan 5 Baris HR",
     "nav.apps": "Aplikasi",
     "nav.matcher": "Ringkasan",
     "nav.work": "Karya",
     "nav.skills": "Keahlian",
     "nav.labs": "Lab (9)",
+    "nav.studio3d": "3D CAD",
     "nav.about": "Profil",
     "nav.ask": "Tanya",
     "nav.jump": "Cari",
@@ -107,14 +129,14 @@
     "hero.cta_primary": "Unduh Master CV (PDF)",
     "hero.cta_secondary": "Telusuri 9 Studi Kasus",
     "hero.cta_gmail": "Hubungi / Jadwal",
-    "hero.proof_strip": "9 Proyek Terpasang & Bangku Uji · 9 Lab Colab Pro (+2 Python WASM) · 10/10 CI Publik Hijau · 10 Model 3D Blender GLB",
+    "hero.proof_strip": "PT INKA SCADA 15 kW & Platform Biaya (394 Tes) · PT PLN PDKB 20 kV (0 K3) · PLC Siemens S7-1200 · Skripsi UII & DOI JUPAMU",
     "hero.plate_kicker": "TAMPILAN SISTEM 3D INTERAKTIF",
     "hero.btn_load_3d": "Muat Visual 3D",
     "hero.btn_scan": "Uji Alur Sinyal",
     "hero.btn_top": "Sudut Atas",
     "top.engine3d": "3D: Penuh",
     "hero.stage_caption_default": "Aktif: Pratinjau 3D motor 15 kW & bus sinyal OT-IT (as-built 25,64 A, 10 ms Web HMI Core 0 / 500 ms OT Core 1). Klik Muat Visual 3D atau Alur Sistem.",
-    "matcher.kicker": "01 / PROFIL NILAI HARI-1 TERPADU · BUKTI LAPANGAN & INDUSTRI",
+    "matcher.kicker": "03 / RINGKASAN REKAYASA · BUKTI LAPANGAN & INDUSTRI",
     "matcher.heading": "Nilai Kerja & Pengalaman Nyata Oktafian Sejak Hari Pertama"
   };
 

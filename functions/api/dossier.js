@@ -5,16 +5,16 @@ export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const cf = context.request.cf || {};
   const payload = {
-    version: "21.4.1",
+    version: "2.1.0",
     architecture: {
-      mpa_pages: 48,
+      mpa_pages: 52,
       static_bilingual_routes: "EN root + build-time static /id/",
       engineering_projects: 9,
       public_repos: 10,
       interactive_apps: 5,
       edge_apis: 13,
       blender_cad_glbs: 10,
-      studio_posters_webp: 10,
+      studio_posters_webp: 20,
       pinout_schematics: 9,
       colab_labs: 9,
       pyodide_wasm_labs: 2,
@@ -30,8 +30,11 @@ export async function onRequestGet(context) {
     canonical_urls: {
       portfolio_primary: "https://oktafianbp.github.io/",
       portfolio_id_static: "https://oktafianbp.github.io/id/",
+      portfolio_edge_custom: "https://api.minutes.my.id/",
       portfolio_edge: "https://oktafianbp-portfolio.pages.dev/",
-      claims_ssot: "https://oktafianbp.github.io/data/claims.json",
+      verification_ledger: "https://oktafianbp.github.io/data/verification_ledger.json",
+      skills_matrix: "https://oktafianbp.github.io/skills/",
+      about_timeline: "https://oktafianbp.github.io/about/",
       json_resume: "https://oktafianbp.github.io/resume.json",
       llms_txt: "https://oktafianbp.github.io/llms.txt",
       github: "https://github.com/oktafianbp",
@@ -91,13 +94,24 @@ export async function onRequestGet(context) {
       contact: `${url.origin}/api/contact`,
     },
   };
-  return new Response(JSON.stringify(payload, null, 2) + "\n", {
-    status: 200,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Access-Control-Allow-Origin": "*",
-      "Cross-Origin-Resource-Policy": "cross-origin",
-      "Cache-Control": "public, max-age=900, stale-while-revalidate=3600",
-    },
-  });
+  const body = JSON.stringify(payload, null, 2) + "\n";
+  let h = 2166136261;
+  for (let i = 0; i < body.length; i += 1) {
+    h ^= body.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const etag = `W/"${(h >>> 0).toString(16)}-${body.length}"`;
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Access-Control-Allow-Origin": "*",
+    "Cross-Origin-Resource-Policy": "cross-origin",
+    "Cache-Control": "public, max-age=900, stale-while-revalidate=3600",
+    "ETag": etag,
+    "Vary": "Accept-Encoding",
+  };
+  const inm = context.request.headers.get("If-None-Match") || "";
+  if (inm && inm.includes(etag)) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(body, { status: 200, headers });
 }

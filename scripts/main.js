@@ -6,6 +6,9 @@
   }
 
   var ROOT = (document.body && document.body.dataset && document.body.dataset.root) || "";
+  var LANG_ROOT = (document.body && document.body.dataset && document.body.dataset.langRoot !== undefined)
+    ? document.body.dataset.langRoot
+    : ROOT;
   var toastEl = byId("toast-announcer");
   var toastTimer = null;
 
@@ -335,7 +338,7 @@
     [/\b29\.49\s*A\b/g, "29,49 A"],
     [/\b29\.14\s*A\b/g, "29,14 A"],
     [/\b16\.30\s*kW\b/g, "16,30 kW"],
-    [/\b7\.0\s*s\b/g, "7,0 dtk"],
+    [/\b7\.0\s*s\b/g, "7,0 s"],
     [/\b53\.4%/g, "53,4%"],
     [/\b68\.4%/g, "68,4%"],
     [/\b93\.34%/g, "93,34%"],
@@ -710,12 +713,57 @@
     adrDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeAdrModal(); });
   }
 
+  function smoothScrollClean(el) {
+    if (!el) return;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+    try { el.focus({ preventScroll: true }); } catch (_f) {}
+    if (window.location.protocol !== "file:" && window.location.hash && typeof history !== "undefined" && typeof history.replaceState === "function") {
+      try {
+        var cleanPath = (window.location.pathname || "/").replace(/\/{2,}/g, "/").replace(/\/index\.html$/i, "/");
+        history.replaceState(null, "", cleanPath + (window.location.search || ""));
+      } catch (_rs) {}
+    }
+  }
+
+  // Hashless smooth-scroll interceptor: keeps the address bar clean without #fragment clutter.
+  document.addEventListener("click", function (ev) {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var anchor = ev.target && ev.target.closest ? ev.target.closest('a[href*="#"]') : null;
+    if (!anchor || anchor.classList.contains("skip-link") || anchor.hasAttribute("download")) return;
+    var tgtAttr = (anchor.getAttribute("target") || "").toLowerCase();
+    if (tgtAttr && tgtAttr !== "_self") return;
+    var rawHref = anchor.getAttribute("href") || "";
+    if (!rawHref || rawHref === "#") return;
+    try {
+      var dest = new URL(anchor.href, window.location.href);
+      var curPath = (window.location.pathname || "/").replace(/\/index\.html$/i, "/");
+      var destPath = (dest.pathname || "/").replace(/\/index\.html$/i, "/");
+      if (dest.origin !== window.location.origin || destPath !== curPath || !dest.hash || dest.hash.length < 2) return;
+      var targetEl = document.getElementById(dest.hash.slice(1));
+      if (!targetEl) return;
+      ev.preventDefault();
+      smoothScrollClean(targetEl);
+    } catch (_e) {}
+  });
+
   function navTo(rel) {
-    if (rel && rel.charAt(0) === "#" && document.getElementById(rel.slice(1))) {
-      window.location.hash = rel;
+    var cleanRel = String(rel || "");
+    if (cleanRel === "#skills-matrix" || cleanRel === "#standards") cleanRel = "skills/";
+    else if (cleanRel === "#about") cleanRel = "about/";
+    else if (cleanRel === "#work") cleanRel = "projects/";
+    if (cleanRel.charAt(0) === "#") {
+      var localEl = document.getElementById(cleanRel.slice(1));
+      if (localEl) {
+        smoothScrollClean(localEl);
+        return;
+      }
+      window.location.href = LANG_ROOT + cleanRel;
       return;
     }
-    window.location.href = ROOT + rel;
+    var isLocalized = /^(?:projects\/|skills\/|about\/|3d-showcase\/)/.test(cleanRel);
+    window.location.href = (isLocalized ? LANG_ROOT : ROOT) + cleanRel;
   }
 
   var COMMANDS = [
@@ -725,18 +773,17 @@
     { label: "Launch /design-system/ Design Tokens, APCA & SBOM", meta: "Docs", keys: "design system tokens dtcg apca symbols sbom", run: function () { navTo("design-system/"); } },
     { label: "Launch /api-docs/ OpenAPI 3.1 & Verification APIs", meta: "Docs", keys: "api docs openapi mcp remote server json-rpc", run: function () { navTo("api-docs/"); } },
     { label: "Ask Project Details & Availability [?] (EN / ID)", meta: "Q&A", keys: "ask q&a availability pln inka toefl iabee question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
-    { label: "Open Recruiter Evaluation Checklist (5-Line Brief)", meta: "HR", keys: "checklist recruiter hr evaluation summary brief copy", run: function () { var b = document.querySelector("[data-open-scorecard]"); if (b) b.click(); } },
+    { label: "Open Hiring Manager 5-Line Brief Builder", meta: "HR", keys: "checklist recruiter hr evaluation summary brief copy", run: function () { var b = document.querySelector("[data-open-scorecard]"); if (b) b.click(); } },
     { label: "Verify 5 Core External Proofs (DOI, DSpace, ETS, PLN/INKA)", meta: "Verify", keys: "verify ledger proof doi dspace toefl sbom authenticity", run: function () { var b = byId("verify-open-btn") || document.querySelector("[data-open-verify]"); if (b) b.click(); } },
-    { label: "Start 30-Second Fundamentals Check (#fundamentals)", meta: "Check", keys: "troubleshoot drill quiz physics iec ct emc e-stop", run: function () { navTo("#troubleshoot-drill"); } },
-    { label: "Run Live Edge Self-Test & 13 APIs (/api-docs/)", meta: "Edge", keys: "cloudflare edge self-test openapi card health latency 13", run: function () { navTo("api-docs/"); } },
+    { label: "Start 30-Second Fundamentals Check", meta: "Check", keys: "troubleshoot drill quiz physics iec ct emc e-stop", run: function () { navTo("#troubleshoot-drill"); } },
+    { label: "Run Live Edge APIs & OpenAPI 3.1 (/api-docs/)", meta: "Edge", keys: "cloudflare edge openapi card health latency 13", run: function () { navTo("api-docs/"); } },
     { label: "Download Contact vCard (.vcf)", meta: "Export", keys: "vcard vcf contact outlook save", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/vcard", "_blank", "noopener,noreferrer"); } },
-    { label: "Open First-Principles Engineering ROI Estimator", meta: "Bench", keys: "roi calculator estimator kwh capex etag", run: function () { var t = byId("tab-roi"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); } },
-    { label: "Unified Day-1 Overview & Proof Index", meta: "Overview", keys: "overview summary value track proof cv", run: function () { navTo("#role-matcher"); } },
-    { label: "Fundamentals-First Troubleshooting Log (4 Field Cases)", meta: "Proof", keys: "fundamentals troubleshooting debug emc rtos plc", run: function () { navTo("#fundamentals"); } },
-    { label: "Run Motor SCADA 5-Stage Auto-FAT Commissioning", meta: "Auto", keys: "motor scada auto fat sequence commissioning iec60947", run: function () { var t = document.querySelector("[data-sim-tab='sim-motor-scada']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("motor-btn-auto-fat"); if (b) b.click(); } },
-    { label: "Start Siemens S7-1200 PLC Auto-Cycle Bottling Loop", meta: "Auto", keys: "plc s7-1200 auto cycle conveyor valve interlock", run: function () { var t = document.querySelector("[data-sim-tab='sim-plc-s7']"); if (t) t.click(); var s = byId("simulators"); if (s) s.scrollIntoView({ behavior: "smooth" }); var b = byId("plc-btn-autocycle"); if (b) b.click(); } },
-    { label: "Inspect Live Cloudflare Edge APIs & OpenAPI 3.1 (/api-docs/)", meta: "Edge", keys: "cloudflare edge api probe health jd-match dossier ics 13", run: function () { navTo("api-docs/"); } },
-    { label: "Flagship Works Overview", meta: "Home", keys: "top work portfolio", run: function () { navTo("#work"); } },
+    { label: "Open Engineering Scenario Estimator (Workbench)", meta: "Bench", keys: "roi calculator estimator kwh capex etag", run: function () { var t = byId("tab-roi"); if (t) t.click(); var s = byId("simulators"); if (s) smoothScrollClean(s); else navTo("scada/"); } },
+    { label: "Engineering Overview & Proof Index", meta: "Overview", keys: "overview summary value track proof cv", run: function () { navTo("#role-matcher"); } },
+    { label: "Field Diagnostics & Troubleshooting Log (4 Cases)", meta: "Proof", keys: "fundamentals troubleshooting debug emc rtos plc", run: function () { navTo("#fundamentals"); } },
+    { label: "Run Motor SCADA 5-Stage Auto-FAT Commissioning", meta: "Auto", keys: "motor scada auto fat sequence commissioning iec60947", run: function () { var t = document.querySelector("[data-sim-tab='sim-motor-scada']"); if (t) t.click(); var s = byId("simulators"); if (s) smoothScrollClean(s); var b = byId("motor-btn-auto-fat"); if (b) b.click(); } },
+    { label: "Start Siemens S7-1200 PLC Auto-Cycle Bottling Loop", meta: "Auto", keys: "plc s7-1200 auto cycle conveyor valve interlock", run: function () { var t = document.querySelector("[data-sim-tab='sim-plc-s7']"); if (t) t.click(); var s = byId("simulators"); if (s) smoothScrollClean(s); var b = byId("plc-btn-autocycle"); if (b) b.click(); } },
+    { label: "All 9 Verified Projects Archive (/projects/)", meta: "Work", keys: "top work portfolio projects archive", run: function () { navTo("projects/"); } },
     { label: "Case Study 01: 15 kW Motor SCADA", meta: "Project", keys: "motor scada pm2230 modbus", run: function () { navTo("projects/motor-scada/"); } },
     { label: "Case Study 02: 20 kV Distribution & PDKB Reliability (Intern)", meta: "Project", keys: "pln pdkb saidi saifi 20kv distribution", run: function () { navTo("projects/pln-20kv-pdkb/"); } },
     { label: "Case Study 03: Solar-Powered LED Street Lighting Study (RTH Cingkrang)", meta: "Project", keys: "kkn solar led jupamu cingkrang tepus", run: function () { navTo("projects/kkn-rth-cingkrang-solar/"); } },
@@ -746,7 +793,9 @@
     { label: "Case Study 07: ESP32 Multi-Sensor Forest Fire Early Warning", meta: "Project", keys: "fire ews esp32 mq135 dht11 ir flame", run: function () { navTo("projects/forest-fire-ews/"); } },
     { label: "Case Study 08: ESP32 Hydroponic Climate & Ultrasonic Telemetry", meta: "Project", keys: "hydroponic esp32 dht22 hcsr04 php mysql", run: function () { navTo("projects/hydroponic-telemetry/"); } },
     { label: "Case Study 09: Dual-Controller Smart Parking Safety Telemetry", meta: "Project", keys: "parking arduino esp8266 uart tcrt5000 ldr", run: function () { navTo("projects/smart-parking-telemetry/"); } },
-    { label: "All Verified Skills & Specializations (L0-L4)", meta: "Skills", keys: "skills matrix specialization plc scada laravel python puil", run: function () { navTo("#skills-matrix"); } },
+    { label: "Verified Skills & Standards Matrix (/skills/)", meta: "Skills", keys: "skills matrix specialization plc scada laravel python puil standards", run: function () { navTo("skills/"); } },
+    { label: "Experience, STAR Leadership & 3D Java Map (/about/)", meta: "About", keys: "timeline star pln inka iabee toefl java map globe about", run: function () { navTo("about/"); } },
+    { label: "3D Blender CAD Systems Gallery (/3d-showcase/)", meta: "3D", keys: "3d blender cad glb gallery diorama", run: function () { navTo("3d-showcase/"); } },
     { label: "All 9 Zero-Login Colab Engineering Reports (+2 WASM)", meta: "Labs", keys: "colab pandapower pvlib tinyml var roc hydroponic parking wasm marimo", run: function () { navTo("labs/"); } },
     { label: "Live Python WASM: Lab 02 Motor Inrush (marimo)", meta: "WASM", keys: "wasm pyodide marimo motor inrush ct", run: function () { navTo("labs/02-iec60947-motor-inrush-ct/wasm/"); } },
     { label: "Live Python WASM: Lab 06 S7-1200 PLC (marimo)", meta: "WASM", keys: "wasm pyodide marimo siemens plc s7-1200", run: function () { navTo("labs/06-plc-s7-1200-scan-interlock/wasm/"); } },
@@ -754,8 +803,7 @@
     { label: "Download JSON Resume v1.0.0 (resume.json)", meta: "JSON", keys: "json resume schema api machine readable", run: function () { window.open(ROOT + "resume.json", "_blank", "noopener,noreferrer"); } },
     { label: "Inspect Live Edge API /api/dossier (JSON)", meta: "Edge", keys: "edge api dossier json cloudflare", run: function () { window.open("https://oktafianbp-portfolio.pages.dev/api/dossier", "_blank", "noopener,noreferrer"); } },
     { label: "Interactive SCADA Workbench", meta: "Bench", keys: "simulator twin waveform", run: function () { navTo("#simulators"); } },
-    { label: "Experience, STAR Leadership & Coursework", meta: "About", keys: "timeline star pln inka iabee toefl", run: function () { navTo("#about"); } },
-    { label: "MADR v4 Architecture Decisions (6)", meta: "Modal", keys: "adr decisions trade-off", run: openAdrModal },
+    { label: "MADR v4 Architecture Decisions (9)", meta: "Modal", keys: "adr decisions trade-off", run: openAdrModal },
     { label: "Download Unified Master CV (EN/ID) & 8-Page Monograph", meta: "CV", keys: "resume pdf master cv monograph dossier", run: function () { navTo("#dossier"); } },
     { label: "Toggle Light / Carbon Dark Theme", meta: "Action", keys: "theme mode color", run: function () { applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true); } },
     { label: "Switch Language (EN / ID)", meta: "Action", keys: "language bahasa indonesia", run: toggleLang },
@@ -790,7 +838,7 @@
   function hydrateCmdCatalog() {
     if (cmdHydrated) return Promise.resolve();
     if (cmdContentPromise) return cmdContentPromise;
-    cmdContentPromise = fetch(ROOT + "data/portfolio_content.json")
+    cmdContentPromise = fetch(ROOT + "data/search_index.json")
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (data) {
         if (cmdHydrated) return;
@@ -798,13 +846,13 @@
         var seen = {};
         COMMANDS.forEach(function (c) { seen[c.label.toLowerCase()] = true; });
 
-        (data.all_projects || []).forEach(function (pr) {
-          var target = pr.primary_url || "";
+        (data.projects || []).forEach(function (pr) {
+          var target = pr.href || "";
           var isExt = target.indexOf("http") === 0;
           addCmdEntry(seen, {
-            label: "Project " + (pr.num || "") + ": " + pr.title,
+            label: pr.label,
             meta: "Project",
-            keys: [pr.title, pr.org, pr.summary, pr.metrics, (pr.stack || []).join(" "), pr.cat].join(" "),
+            keys: pr.keys || "",
             run: function () {
               if (isExt) window.open(target, "_blank", "noopener,noreferrer");
               else navTo(target);
@@ -821,25 +869,21 @@
           });
         });
 
-        (data.skill_matrix || []).forEach(function (row) {
-          ["core", "applied", "exposure"].forEach(function (tier) {
-            (row[tier] || []).forEach(function (sk) {
-              addCmdEntry(seen, {
-                label: sk.name + " (" + row.layer + " " + tier + ")",
-                meta: "Skill",
-                keys: [sk.name, row.domain, row.layer, tier].join(" "),
-                run: function () { navTo(sk.href || "#skills-matrix"); }
-              });
-            });
+        (data.skills || []).forEach(function (sk) {
+          addCmdEntry(seen, {
+            label: sk.label,
+            meta: "Skill",
+            keys: sk.keys || "",
+            run: function () { navTo(sk.href || "skills/"); }
           });
         });
 
-        (data.standards_matrix || []).forEach(function (st) {
+        (data.standards || []).forEach(function (st) {
           addCmdEntry(seen, {
-            label: "Standard: " + st.domain + " - " + st.standards,
+            label: st.label,
             meta: "Standard",
-            keys: [st.domain, st.standards, st.stack].join(" "),
-            run: function () { navTo("#standards"); }
+            keys: st.keys || "",
+            run: function () { navTo("skills/"); }
           });
         });
 
@@ -949,16 +993,50 @@
     }
   });
 
-  // Purdue / ISA-95 L0-L3 layer switcher.
+  // Purdue / ISA-95 L0-L4 layer filter (role="group" + aria-pressed).
   var purdueBtns = Array.prototype.slice.call(document.querySelectorAll("[data-purdue-layer]"));
   var purdueBoxes = Array.prototype.slice.call(document.querySelectorAll("[data-purdue-box]"));
   purdueBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var target = btn.getAttribute("data-purdue-layer") || "all";
-      purdueBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      purdueBtns.forEach(function (b) {
+        var active = b === btn;
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+        b.classList.toggle("is-active", active);
+      });
       purdueBoxes.forEach(function (box) {
         var k = box.getAttribute("data-purdue-box");
         box.setAttribute("data-active", (target === "all" || target === k) ? "true" : "false");
+      });
+    });
+  });
+
+  // WAI-ARIA 1.2 roving tabindex + Arrow/Home/End navigation across all [role="tablist"] groups.
+  Array.prototype.slice.call(document.querySelectorAll('[role="tablist"]')).forEach(function (tablist) {
+    var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+    if (tabs.length < 2) return;
+    function syncRoving() {
+      var hasSel = tabs.some(function (t) { return t.getAttribute("aria-selected") === "true"; });
+      tabs.forEach(function (t, i) {
+        var isSel = hasSel ? (t.getAttribute("aria-selected") === "true") : (i === 0);
+        t.tabIndex = isSel ? 0 : -1;
+      });
+    }
+    syncRoving();
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () { window.setTimeout(syncRoving, 0); });
+      tab.addEventListener("keydown", function (ev) {
+        var next = -1;
+        if (ev.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (ev.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else if (ev.key === "Home") next = 0;
+        else if (ev.key === "End") next = tabs.length - 1;
+        if (next !== -1) {
+          ev.preventDefault();
+          tabs[next].click();
+          tabs[next].focus();
+          syncRoving();
+        }
       });
     });
   });
@@ -973,7 +1051,7 @@
     briefEnBtn.addEventListener("click", function () {
       copyText(
         "Oktafian Bayu Prakosa, S.T. | Electrical, Automation & Industrial Software Engineer (IABEE Electrical Engineering, IEA Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) 20 kV Distribution & PDKB (PT PLN UP3 Surakarta Intern): Window A (Jan + Mar-Jun) aggregate SAIDI -53.4%, SAIFI -68.4%, 0 HSE/K3 incidents & 0 outages during PEPARNAS XVII standby alongside ULTG, UP3, and vendor teams.\n" +
+        "1) 20 kV Distribution & PDKB (PT PLN (Persero) Intern, Sukoharjo): Window A (Jan + Mar-Jun) aggregate SAIDI -53.4%, SAIFI -68.4%, 0 HSE/K3 incidents & 0 outages during PEPARNAS XVII standby alongside utility distribution and vendor teams.\n" +
         "2) 15 kW Motor Protection & Enterprise Software (PT INKA Intern): Individual Dual-Core ESP32 SCADA build (10 ms Core 0 HMI, 500 ms Core 1 guard, 7.0 s bench debounce, NVS power-cycle latch) + team Laravel 11 / PHP 8.3 cost governance (394 tests, -85% ETag, SHA-256 chain).\n" +
         "3) Field Technical Team Leader & JUPAMU 1(3) co-author (DOI 10.66031/jupamu.v1i3.297), UII Solar Paddy Thesis (FC-28 93.34%, n = 50, 12 V 7 Ah SLA), Siemens S7-1200 PLC, & 9 zero-login Colab reports.\n" +
         "Portfolio & Master CV: https://oktafianbp.github.io/ | Email: ooktafian77@gmail.com",
@@ -986,8 +1064,8 @@
     briefIdBtn.addEventListener("click", function () {
       copyText(
         "Oktafian Bayu Prakosa, S.T. | Engineer Elektro, Otomasi & Perangkat Lunak Industri (S1 Teknik Elektro UII terakreditasi IABEE Washington Accord; ETS TOEFL ITP 590 Silver, Listening 63/68 C1).\n" +
-        "1) Distribusi 20 kV & PDKB (Magang PT PLN UP3 Surakarta): Jendela A (Jan + Mar-Jun) SAIDI turun 53,4%, SAIFI turun 68,4%, 0 insiden HSE/K3 & 0 padam saat siaga PEPARNAS XVII bersama tim ULTG, UP3, dan vendor.\n" +
-        "2) PT INKA (Persero): Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (karya mandiri: HMI Core 0 10 ms, Core 1 500 ms, tunda 7,0 dtk uji bangku, latch NVS) + platform tata kelola biaya Laravel 11 / PHP 8.3 (tim: 394 tes, -85% ETag, rantai SHA-256).\n" +
+        "1) Distribusi 20 kV & PDKB (Magang PT PLN (Persero), Sukoharjo): Jendela A (Jan + Mar-Jun) SAIDI turun 53,4%, SAIFI turun 68,4%, 0 insiden HSE/K3 & 0 padam saat siaga PEPARNAS XVII bersama tim distribusi utilitas dan vendor.\n" +
+        "2) PT INKA (Persero): Panel proteksi motor 15 kW & Web SCADA Dual-Core ESP32 (karya mandiri: HMI Core 0 10 ms, Core 1 500 ms, tunda 7,0 s uji bangku, latch NVS) + platform tata kelola biaya Laravel 11 / PHP 8.3 (tim: 394 tes, -85% ETag, rantai SHA-256).\n" +
         "3) Team Leader Teknis Lapangan & rekan penulis JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297), Skripsi Sawah Surya UII (FC-28 93,34%, n = 50, SLA 12 V 7 Ah), PLC S7-1200, & 9 laporan Colab.\n" +
         "Portofolio & Master CV: https://oktafianbp.github.io/id/ | Email: ooktafian77@gmail.com",
         "Ringkasan HRD Bahasa Indonesia berhasil disalin."
@@ -1041,19 +1119,26 @@
   }
 
   if (telBody) {
-    fetch(ROOT + "data/repos_snapshot.json")
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) {
-        cachedSnap = d;
-        var s = d.summary || {};
-        renderTelRows(d, "VERIFIED SNAPSHOT · " + (s.public_repos || d.repos.length) + " repos · " + (s.workflows_passing || 0) + "/" + (s.active_workflows || 0) + " CI pass", "ok");
-      })
-      .catch(function () {
-        if (telPill) {
-          telPill.setAttribute("data-state", "error");
-          telPill.textContent = "Snapshot unavailable · Click Refresh API when online.";
-        }
-      });
+    var loadTelemetrySnapshot = function () {
+      fetch(ROOT + "data/repos_snapshot.json")
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (d) {
+          cachedSnap = d;
+          var s = d.summary || {};
+          renderTelRows(d, "VERIFIED SNAPSHOT · " + (s.public_repos || d.repos.length) + " repos · " + (s.workflows_passing || 0) + "/" + (s.active_workflows || 0) + " CI pass", "ok");
+        })
+        .catch(function () {
+          if (telPill) {
+            telPill.setAttribute("data-state", "error");
+            telPill.textContent = "Snapshot unavailable · Click Refresh API when online.";
+          }
+        });
+    };
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", loadTelemetrySnapshot, { once: true });
+    } else {
+      loadTelemetrySnapshot();
+    }
   }
 
   if (telRefresh) {
@@ -1082,99 +1167,7 @@
     });
   }
 
-  // Hero Executive Summary (default) / Full Technical View switch
-  var modeBtns = Array.prototype.slice.call(document.querySelectorAll("[data-view-mode-btn]"));
-  if (modeBtns.length) {
-    function setReadingMode(m) {
-      var mode = m === "full" ? "full" : "hr";
-      if (mode === "hr") {
-        document.documentElement.setAttribute("data-view-mode", "hr");
-        document.documentElement.setAttribute("data-visitor-mode", "hr");
-      } else {
-        document.documentElement.removeAttribute("data-view-mode");
-        document.documentElement.removeAttribute("data-visitor-mode");
-      }
-      var briefStrip = document.getElementById("recruiter-brief-strip");
-      if (briefStrip) briefStrip.hidden = mode !== "hr";
-      modeBtns.forEach(function (b) {
-        var active = b.getAttribute("data-view-mode-btn") === mode;
-        b.setAttribute("aria-pressed", active ? "true" : "false");
-        b.classList.toggle("is-active", active);
-      });
-      syncSectionSequence(mode);
-      window.dispatchEvent(new CustomEvent("obp:viewmode", { detail: { mode: mode } }));
-      if (mode === "full") {
-        window.dispatchEvent(new CustomEvent("obp:viewmode-full"));
-      }
-    }
-    modeBtns.forEach(function (b) {
-      b.addEventListener("click", function () { setReadingMode(b.getAttribute("data-view-mode-btn")); });
-    });
-    var hrExitBtn = document.getElementById("hr-exit-btn");
-    if (hrExitBtn) {
-      hrExitBtn.addEventListener("click", function () { setReadingMode("full"); });
-    }
-    var fullOnlyHashes = {
-      "#workspaces": 1,
-      "#studio-3d-showcase": 1,
-      "#purdue-section": 1,
-      "#fundamentals": 1,
-      "#simulators": 1,
-      "#sim-motor-scada": 1,
-      "#sim-power-pdkb": 1,
-      "#sim-plc-s7": 1,
-      "#sim-cost-governance": 1,
-      "#sim-naive-bayes": 1,
-      "#labs-showcase": 1,
-      "#telemetry": 1,
-    };
-    function scrollToHashAfterExpand(hashStr, instant) {
-      var targetId = String(hashStr || "").replace(/^#/, "");
-      if (!targetId) return;
-      var el = document.getElementById(targetId);
-      if (!el) return;
-      var beh = instant ? "auto" : "smooth";
-      window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () {
-          el.scrollIntoView({ behavior: beh, block: "start" });
-        });
-      });
-    }
-    document.querySelectorAll('a[href^="#"]').forEach(function (lnk) {
-      var h = lnk.getAttribute("href") || "";
-      if (fullOnlyHashes[h]) {
-        lnk.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          setReadingMode("full");
-          try { history.replaceState(null, "", h); } catch (_e) {}
-          scrollToHashAfterExpand(h);
-        });
-      }
-    });
-    window.addEventListener("hashchange", function () {
-      var hNow = window.location.hash || "";
-      if (fullOnlyHashes[hNow]) {
-        setReadingMode("full");
-        scrollToHashAfterExpand(hNow);
-      }
-    });
-    var qSearch = window.location.search || "";
-    var qHash = window.location.hash || "";
-    if (qSearch.indexOf("mode=full") !== -1 || fullOnlyHashes[qHash]) {
-      setReadingMode("full");
-      if (fullOnlyHashes[qHash]) {
-        scrollToHashAfterExpand(qHash, true);
-        window.addEventListener("load", function () {
-          var targetEl = document.getElementById(qHash.replace(/^#/, ""));
-          if (targetEl) targetEl.scrollIntoView({ behavior: "auto", block: "start" });
-        }, { once: true });
-      }
-    } else {
-      setReadingMode("hr");
-    }
-  } else {
-    syncSectionSequence();
-  }
+  syncSectionSequence();
 
   // /projects/ Hub Domain Filter Pills, Instant Keyword Search, Card #05 Dual-View Tabs, /labs/ Track Filters, Case Study Sticky TOC & Copy Code
   (function initHubAndCaseStudyUi() {
@@ -1406,23 +1399,38 @@
     });
   })();
 
-  // On-demand 3D script loader for homepage (defers ~213 KB of 3D JS until click, scroll, or ?mode=full).
+  // On-demand 3D viewer loader reading build version and SRI map from <head> metadata.
   (function () {
     if (!document.body || document.body.getAttribute("data-defer-3d") !== "1") return;
     var bundlePromise = null;
     var queuedSlots = [];
     var pendingHeroReplay = false;
-    var files = [
-      "scripts/v14_3d_studio.js?v=21.4.1",
-      "scripts/v15_webgl_core.js?v=21.4.1",
-      "scripts/v15_scenes.js?v=21.4.1",
-      "scripts/v17_three_pbr_core.js?v=21.4.1",
-    ];
+    var verMeta = document.querySelector('meta[name="obp-asset-ver"]');
+    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261225";
+    var sriMap = {};
+    try {
+      var sriMeta = document.querySelector('meta[name="obp-sri-map"]');
+      if (sriMeta && sriMeta.getAttribute("content")) sriMap = JSON.parse(sriMeta.getAttribute("content"));
+    } catch (_e) {}
+    var hasPbr = Boolean(document.querySelector("canvas[data-pbr-scene]"));
+    var hasWebgl1 = Boolean(document.querySelector("canvas[data-3d-scene]"));
+    var files = [];
+    if (hasPbr) files.push("scripts/cad-studio.js?v=" + assetVer);
+    if (hasWebgl1) {
+      files.push("scripts/webgl-engine.js?v=" + assetVer);
+      files.push("scripts/webgl-scenes.js?v=" + assetVer);
+    }
+    if (hasPbr) files.push("scripts/pbr-viewer.js?v=" + assetVer);
     function loadSeq(idx) {
       if (idx >= files.length) return Promise.resolve();
       return new Promise(function (resolve) {
         var s = document.createElement("script");
         s.src = ROOT + files[idx];
+        var baseName = files[idx].split("?")[0].split("/").pop();
+        if (sriMap[baseName]) {
+          s.integrity = sriMap[baseName];
+          s.crossOrigin = "anonymous";
+        }
         s.async = false;
         s.onload = function () { resolve(loadSeq(idx + 1)); };
         s.onerror = function () { resolve(loadSeq(idx + 1)); };
@@ -1520,17 +1528,6 @@
       });
     }
   })();
-
-  // Strictly lazy-load private presenter module ONLY when ?admin=1 is explicitly active.
-  try {
-    var spAdmin = new URLSearchParams(window.location.search || "");
-    if (spAdmin.get("admin") === "1") {
-      var admScript = document.createElement("script");
-      admScript.src = ROOT + "scripts/admin_presenter.js?v=21.4.1";
-      admScript.defer = true;
-      document.head.appendChild(admScript);
-    }
-  } catch (_e) {}
 
   // Register Network-First + SWR Service Worker with immediate update check.
   if ("serviceWorker" in navigator && window.location && window.location.protocol.indexOf("http") === 0) {

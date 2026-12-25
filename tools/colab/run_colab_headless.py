@@ -1,22 +1,21 @@
-"""Headless runner for fase4b_cad_build.ipynb inside Google Colab CPU runtime.
+"""Headless runner for blender_cad_pipeline.ipynb inside Google Colab CPU runtime.
 
 Invoked via:
-  wsl colab exec -s fase4b -f <repo>/tools/colab/run_colab_headless.py
+  wsl colab exec -s cad-repro -f <repo>/tools/colab/run_colab_headless.py
 
-Executes every code cell of /content/fase4b_cad_build.ipynb sequentially with
+Executes every code cell of /content/blender_cad_pipeline.ipynb sequentially with
 COLAB_HEADLESS=1, fail-fast on any error, and confirms that both
-/content/fase4b_work/colab_audit_report.json and
-/content/fase4b_work/fase4b_glbs_linux_repro.zip exist.
+/content/cad_work/colab_audit_report.json and
+/content/cad_work/cad_glbs_linux_repro.zip exist.
 """
 from __future__ import annotations
 
 import json
 import os
 import pathlib
-import sys
 import traceback
 
-NB_PATH = pathlib.Path("/content/fase4b_cad_build.ipynb")
+NB_PATH = pathlib.Path("/content/blender_cad_pipeline.ipynb")
 
 
 def main() -> int:
@@ -41,8 +40,8 @@ def main() -> int:
             traceback.print_exc()
             raise RuntimeError(f"Cell {cid} failed: {exc}") from exc
 
-    report_path = pathlib.Path("/content/fase4b_work/colab_audit_report.json")
-    zip_path = pathlib.Path("/content/fase4b_work/fase4b_glbs_linux_repro.zip")
+    report_path = pathlib.Path("/content/cad_work/colab_audit_report.json")
+    zip_path = pathlib.Path("/content/cad_work/cad_glbs_linux_repro.zip")
     if not report_path.is_file() or not zip_path.is_file():
         raise RuntimeError("Expected output artifacts missing after notebook run.")
 
@@ -51,7 +50,8 @@ def main() -> int:
         f"Report={report_path.stat().st_size} B, Archive={zip_path.stat().st_size / 1024.0:.1f} KB",
         flush=True,
     )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

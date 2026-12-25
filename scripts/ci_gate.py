@@ -1,4 +1,4 @@
-"""Automated multi-page frontend quality, claims SSOT recomputation, BELUM_TERBUKTI blocklist, JSON-LD, SRI, a11y, byte-budget, orphan, grade, and privacy gate."""
+"""Automated multi-page frontend quality, JSON-LD, SRI, accessibility, byte-budget, orphan, and privacy gate."""
 import argparse
 import collections
 import csv
@@ -11,8 +11,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CV_WORKSPACE_ROOT = ROOT.parent.parent
-CLAIMS_JSON_PATH = ROOT / "data" / "claims.json"
-CSS_PATHS = [ROOT / "styles" / "monograph.css", ROOT / "styles" / "v9_atelier.css", ROOT / "styles" / "v13_apps.css", ROOT / "styles" / "v14_3d_studio.css", ROOT / "styles" / "v15_webgl_3d.css", ROOT / "styles" / "v16_3d_experience.css"]
+CLAIMS_JSON_PATH = CV_WORKSPACE_ROOT / "src" / "audit" / "claims_internal.json"
+LEDGER_JSON_PATH = ROOT / "data" / "verification_ledger.json"
+CSS_PATHS = [ROOT / "styles" / "monograph.css", ROOT / "styles" / "components.css", ROOT / "styles" / "workspaces.css", ROOT / "styles" / "cad-studio.css", ROOT / "styles" / "webgl-stage.css", ROOT / "styles" / "spatial-ui.css"]
 TOKENS_CSS_PATH = ROOT / "styles" / "tokens.css"
 TOKENS_JSON_PATH = ROOT / "data" / "tokens.json"
 SNAP_PATH = ROOT / "data" / "repos_snapshot.json"
@@ -24,24 +25,24 @@ FORBIDDEN_SUBSTRINGS = [
     "glints", "2027", "+62 822",
 ]
 FORBIDDEN_UNVERIFIED_PATTERNS = [
-    ("C2.1 unverified kWh 18,143", r"18[.,]143"),
-    ("C2.1 unverified kWh 18,233", r"18[.,]233"),
-    ("C2.1 derived Scope-2 15.78 tCO2e", r"15[.,]78\s*tCO2e?"),
-    ("C2.2 obsolete SAIDI > 55%", r"(?:>|&gt;)\s*55\s*%"),
-    ("C2.3 unverified 347 PDKB count", r"\b347\s*(?:PDKB|live-line|jobs|points|pekerjaan|titik|cumulative)\b"),
-    ("C1.1 downgraded 87.6% savings", r"87[.,]6\s*%"),
-    ("C1.1 downgraded 6 x 100 Wp", r"6\s*[x\u00d7]\s*100\s*Wp"),
-    ("C1.1 downgraded 600 Wp installed", r"600\s*Wp?\s*(?:off-grid|solar|terpasang|installed|pju)"),
-    ("C1.1 downgraded grid extension", r"grid[\s-]extension|perluasan\s+jaringan|conventional\s+grid-wired"),
-    ("C3.2 forbidden IEC Trip Threshold label", r"IEC\s+Trip\s+Threshold|Ambang\s+Trip\s+IEC"),
-    ("C3.5 forbidden Trip Latch Speed < 10 ms", r"Trip\s+Latch\s+Speed\s*(?:<|&lt;)\s*10\s*ms"),
-    ("C4.3 unverified zero-variance BOM", r"zero-variance\s+(?:BOM|Rp)|0%\s+variance|2[.,]302[.,]000|2\.30M"),
-    ("P0 student NIM pattern", r"\b215240\d{2}\b"),
-    ("D7 banned hyperbole", r"\b(?:Beyond-Standard|Principal-grade|Top\s+0\.1%|Grade\s+A)\b"),
-    ("D7 BIPM SI non-standard hr/hrs unit", r"\b\d+(?:\.\d+)?\s*hrs?\b"),
-    ("D7 forbidden Unicode em/en dash", r"[\u2014\u2013]"),
-    ("Fase 3 consolidated CV policy (no Track A/B or Master Hybrid)", r"\b(?:Track\s+[AB]|Jalur\s+[AB]|Master\s+Hybrid)\b"),
-    ("Anti-Vibe-Code: banned dead-code or AI-meta leaks", r"GRILL_BANK|Atelier\s+Automaton|hallucination_risk|zeroHallucinationGuardrail"),
+    ("unverified kWh 18,143", r"18[.,]143"),
+    ("unverified kWh 18,233", r"18[.,]233"),
+    ("unverified Scope-2 15.78 tCO2e", r"15[.,]78\s*tCO2e?"),
+    ("obsolete SAIDI > 55%", r"(?:>|&gt;)\s*55\s*%"),
+    ("unverified 347 PDKB count", r"\b347\s*(?:PDKB|live-line|jobs|points|pekerjaan|titik|cumulative)\b"),
+    ("retired 87.6% savings", r"87[.,]6\s*%"),
+    ("retired 6 x 100 Wp", r"6\s*[x\u00d7]\s*100\s*Wp"),
+    ("retired 600 Wp installed", r"600\s*Wp?\s*(?:off-grid|solar|terpasang|installed|pju)"),
+    ("retired grid extension phrase", r"grid[\s-]extension|perluasan\s+jaringan|conventional\s+grid-wired"),
+    ("invalid IEC Trip Threshold label", r"IEC\s+Trip\s+Threshold|Ambang\s+Trip\s+IEC"),
+    ("invalid Trip Latch Speed < 10 ms", r"Trip\s+Latch\s+Speed\s*(?:<|&lt;)\s*10\s*ms"),
+    ("unverified zero-variance BOM", r"zero-variance\s+(?:BOM|Rp)|0%\s+variance|2[.,]302[.,]000|2\.30M"),
+    ("student ID pattern", r"\b215240\d{2}\b"),
+    ("hyperbolic copy", r"\b(?:Beyond-Standard|Principal-grade|Top\s+0\.1%|Grade\s+A)\b"),
+    ("non-SI hr/hrs unit", r"\b\d+(?:\.\d+)?\s*hrs?\b"),
+    ("forbidden Unicode dash", r"[\u2014\u2013]"),
+    ("legacy multi-track CV label", r"\b(?:Track\s+[AB]|Jalur\s+[AB]|Master\s+Hybrid)\b"),
+    ("retired internal label", r"GRILL_BANK|Atelier\s+Automaton|hallucination_risk|zeroHallucinationGuardrail"),
 ]
 BANNED_REGEXES = [
     r"\b\d{16}\b",
@@ -82,7 +83,7 @@ BANNED_TOKEN_SHA256 = {
     "c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d",
     "8316b399af66208937f9fe28d70a160fa0d26060ab53df53cb5ab55c10eb4cfe",
 }
-FORBIDDEN_BUZZWORDS = [
+DISALLOWED_MARKETING_TERMS = [
     "ai powered", "next-generation", "revolutionary", "seamless",
     "cutting-edge", "effortless", "myriad", "plethora",
 ]
@@ -95,8 +96,6 @@ REQUIRED_ROOT_FILES = [
     "llms.txt",
     "llms-full.txt",
     "resume.json",
-    "resume-power.json",
-    "resume-systems.json",
     "speculation.json",
     "_headers",
     "_routes.json",
@@ -109,7 +108,8 @@ REQUIRED_ROOT_FILES = [
     "CITATION.cff",
     ".well-known/security.txt",
     "data/tokens.json",
-    "data/claims.json",
+    "data/verification_ledger.json",
+    "data/search_index.json",
     "data/case_studies_id.json",
     "data/adrs.json",
     "data/i18n_id.json",
@@ -122,26 +122,25 @@ REQUIRED_ROOT_FILES = [
     "data/models_manifest.json",
     "data/node_contract.json",
     "tools/blender-cad/build_all.py",
-    "tools/colab/fase4b_cad_build.ipynb",
-    "tools/colab/generate_fase4b_notebook.py",
+    "tools/colab/blender_cad_pipeline.ipynb",
+    "tools/colab/generate_cad_notebook.py",
     "styles/tokens.css",
     "styles/monograph.css",
-    "styles/v9_atelier.css",
-    "styles/v13_apps.css",
-    "styles/v14_3d_studio.css",
-    "styles/v15_webgl_3d.css",
-    "styles/v16_3d_experience.css",
+    "styles/components.css",
+    "styles/workspaces.css",
+    "styles/cad-studio.css",
+    "styles/webgl-stage.css",
+    "styles/spatial-ui.css",
     "scripts/theme-boot.js",
     "scripts/main.js",
-    "scripts/v9_kinetic.js",
-    "scripts/v11_flagship.js",
-    "scripts/v12_copilot.js",
-    "scripts/v13_os.js",
-    "scripts/v14_3d_studio.js",
-    "scripts/v15_webgl_core.js",
-    "scripts/v15_scenes.js",
-    "scripts/v17_three_pbr_core.js",
-    "scripts/v16_3d_experience.js",
+    "scripts/interactions.js",
+    "scripts/dossier-ui.js",
+    "scripts/evaluation-tools.js",
+    "scripts/cad-studio.js",
+    "scripts/webgl-engine.js",
+    "scripts/webgl-scenes.js",
+    "scripts/pbr-viewer.js",
+    "scripts/spatial-ui.js",
     "scripts/app_scada.js",
     "scripts/app_plc_studio.js",
     "scripts/app_twin.js",
@@ -155,8 +154,12 @@ REQUIRED_ROOT_FILES = [
     "twin/index.html",
     "design-system/index.html",
     "api-docs/index.html",
+    "skills/index.html",
+    "about/index.html",
     "id/index.html",
     "id/projects/index.html",
+    "id/skills/index.html",
+    "id/about/index.html",
     "id/3d-showcase/index.html",
     "projects/motor-scada/index.html",
     "projects/pln-20kv-pdkb/index.html",
@@ -172,7 +175,6 @@ REQUIRED_ROOT_FILES = [
     "scripts/vendor/panzoom.min.js",
     "scripts/vendor/fuse.basic.min.js",
     "scripts/vendor/metric-roll.js",
-    "scripts/vendor/anime.iife.min.js",
     "scripts/vendor/drawflow.min.js",
     "scripts/vendor/drawflow.min.css",
     "scripts/vendor/driver.js.iife.js",
@@ -227,22 +229,44 @@ def _resolve_local_target(page_path: pathlib.Path, clean_url: str) -> bool:
     return target.is_file() or (target.is_dir() and (target / "index.html").is_file())
 
 
-def validate_claims_ssot(check_local_dossier: bool = True) -> list[str]:
-    """Validate claims.json schema, recompute raw-data metrics, and enforce BELUM_TERBUKTI blocklist on dossier artifacts."""
+def validate_verification_ledger(check_local_dossier: bool = True) -> list[str]:
+    """Validate public verification_ledger.json and optional local private audit ledger."""
     errs: list[str] = []
+    if not LEDGER_JSON_PATH.is_file():
+        return [f"Missing public verification ledger: {LEDGER_JSON_PATH}"]
+    try:
+        pub = json.loads(LEDGER_JSON_PATH.read_text(encoding="utf-8"))
+        if not pub.get("credentials") or not pub.get("publications_and_archives"):
+            errs.append("[data/verification_ledger.json] Missing credentials or publications_and_archives.")
+    except json.JSONDecodeError as exc:
+        errs.append(f"[data/verification_ledger.json] Invalid JSON: {exc}")
+
+    # Enforce strict quarantine of internal/private files from public site/
+    for quarantined in (
+        ROOT / "data" / "claims.json",
+        ROOT / "scripts" / "admin_presenter.js",
+        ROOT / "scripts" / "v13_os.js",
+        ROOT / "ROADMAP.md",
+        ROOT / "docs" / "CUSTOM_DOMAIN_SETUP.md",
+        ROOT / "resume-power.json",
+        ROOT / "resume-systems.json",
+    ):
+        if quarantined.exists():
+            errs.append(f"[Public Hygiene] Quarantined file must not exist in site/: {quarantined.relative_to(ROOT)}")
+
     if not CLAIMS_JSON_PATH.is_file():
-        return [f"Missing required SSOT ledger: {CLAIMS_JSON_PATH}"]
+        return errs
 
     raw_txt = CLAIMS_JSON_PATH.read_text(encoding="utf-8")
     if "\u2014" in raw_txt or "\u2013" in raw_txt:
-        errs.append("[data/claims.json] Forbidden em-dash or en-dash detected.")
+        errs.append("[internal audit ledger] Forbidden dash detected.")
     if re.search(r"\b215240\d{2}\b", raw_txt):
-        errs.append("[data/claims.json] Literal student NIM pattern detected.")
+        errs.append("[internal audit ledger] Literal student ID pattern detected.")
 
     try:
         data = json.loads(raw_txt)
     except json.JSONDecodeError as exc:
-        return [f"[data/claims.json] Invalid JSON: {exc}"]
+        return errs + [f"[internal audit ledger] Invalid JSON: {exc}"]
 
     req_cols = {
         "ID", "klaim", "semua_lokasi_tayang", "sumber_file_dan_halaman",
@@ -377,20 +401,20 @@ def validate_claims_ssot(check_local_dossier: bool = True) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Portfolio & Claims SSOT CI Gate.")
-    parser.add_argument("--fase1", action="store_true", help="Run Fase 1 claims.json recomputation & consolidated Master CV/Monograph gate only.")
+    parser = argparse.ArgumentParser(description="Portfolio static site quality gate.")
+    parser.add_argument("--ledger-only", action="store_true", help="Run verification ledger and local PDF checks only.")
     args, _ = parser.parse_known_args()
 
     errors: list[str] = []
-    errors.extend(validate_claims_ssot(check_local_dossier=True))
+    errors.extend(validate_verification_ledger(check_local_dossier=True))
 
-    if args.fase1:
+    if args.ledger_only:
         if errors:
-            print(f"CI GATE FASE 1 FAILED ({len(errors)} issue(s)):")
+            print(f"VERIFICATION LEDGER FAILED ({len(errors)} issue(s)):")
             for e in errors:
                 print("  -", e)
             return 1
-        print("CI GATE FASE 1 PASS: claims.json (21 entries), raw CSV/IE3/FC-28/RAB recomputations, BELUM_TERBUKTI blocklist & 5 consolidated local PDFs (2/2/8/1/1p) verified 100% clean.")
+        print("VERIFICATION LEDGER PASS: public verification_ledger.json and local PDF checks verified.")
         return 0
 
     css_combined = "\n".join(p.read_text(encoding="utf-8") for p in CSS_PATHS if p.exists())
@@ -519,8 +543,20 @@ def main() -> int:
             if "alt=" not in tag:
                 errors.append(f"[{rel_page}] <img> missing alt: {tag[:90]}")
 
-        if 'http-equiv="refresh"' not in html and 'fetchpriority="high"' not in prose_only:
+        app_no_hero_img = {
+            "api-docs/index.html",
+            "design-system/index.html",
+            "plc-studio/index.html",
+            "scada/index.html",
+            "twin/index.html",
+            "skills/index.html",
+            "id/skills/index.html",
+        }
+        is_text_note = rel_page.startswith("notes/")
+        if 'http-equiv="refresh"' not in html and rel_page not in app_no_hero_img and not is_text_note and 'fetchpriority="high"' not in prose_only:
             errors.append(f"[{rel_page}] Missing fetchpriority='high' LCP image.")
+        if re.search(r'<img\b[^>]*favicon\.svg[^>]*fetchpriority="high"', prose_only, re.I):
+            errors.append(f"[{rel_page}] Small favicon.svg must not carry fetchpriority='high'.")
 
         for a_tag in re.findall(r"<a\b[^>]*>", prose_only, re.I):
             if 'target="_blank"' in a_tag and ("noopener" not in a_tag or "noreferrer" not in a_tag):
@@ -540,7 +576,7 @@ def main() -> int:
                 errors.append(f"[{rel_page}] Forbidden letter grade matched: {gpat}")
         if _contains_hashed_ban(low_prose):
             errors.append(f"[{rel_page}] Forbidden hashed token detected.")
-        for bw in FORBIDDEN_BUZZWORDS:
+        for bw in DISALLOWED_MARKETING_TERMS:
             if re.search(rf"\b{re.escape(bw)}\b", low_prose):
                 errors.append(f"[{rel_page}] Buzzword detected: {bw!r}")
         if re.search(r"={5,}", html):
@@ -654,12 +690,12 @@ def main() -> int:
     for extra in (
         ROOT / "manifest.webmanifest",
         ROOT / "scripts" / "main.js",
-        ROOT / "scripts" / "v9_kinetic.js",
+        ROOT / "scripts" / "interactions.js",
         ROOT / "scripts" / "simulators.js",
-        ROOT / "scripts" / "v17_three_pbr_core.js",
+        ROOT / "scripts" / "pbr-viewer.js",
         ROOT / "styles" / "fonts.css",
         ROOT / "styles" / "monograph.css",
-        ROOT / "styles" / "v9_atelier.css",
+        ROOT / "styles" / "components.css",
     ):
         if extra.exists():
             ref_corpus_parts.append(extra.read_text(encoding="utf-8"))
@@ -708,8 +744,8 @@ def main() -> int:
     else:
         errors.append("Missing theme-boot.js.")
 
-    for jf in list((ROOT / "data").rglob("*.json")) + [ROOT / "resume.json", ROOT / "resume-power.json", ROOT / "resume-systems.json"]:
-        if not jf.exists() or jf.name == "claims.json":
+    for jf in list((ROOT / "data").rglob("*.json")) + [ROOT / "resume.json"]:
+        if not jf.exists():
             continue
         jtxt = jf.read_text(encoding="utf-8")
         for gpat in FORBIDDEN_GRADE_REGEXES:
@@ -747,13 +783,22 @@ def main() -> int:
             if re.search(u_pat, w_title_and_nb, re.I):
                 errors.append(f"[WASM C1-C5 Gate:{wf.relative_to(ROOT)}] Blocked pattern ({u_lbl}): {u_pat}")
 
-    # Verify JSON Resume v1.0.0 schema basics
+    # Verify JSON Resume v1.0.0 schema basics + Education/Work invariants
     rj = ROOT / "resume.json"
     if rj.exists():
         rd = json.loads(rj.read_text(encoding="utf-8"))
         for k in ("$schema", "basics", "work", "education", "skills", "projects", "meta"):
             if k not in rd:
                 errors.append(f"resume.json missing key: {k}")
+        if len(rd.get("education", [])) != 2:
+            errors.append(f"resume.json must have exactly 2 education entries (UII + SMK Telkom Malang), got {len(rd.get('education', []))}.")
+        if len(rd.get("work", [])) != 2:
+            errors.append(f"resume.json must have exactly 2 industrial work entries (PT INKA + PT PLN), got {len(rd.get('work', []))}.")
+        rj_raw = rj.read_text(encoding="utf-8")
+        if re.search(r"\b(?:UP3|ULTG)\b", rj_raw):
+            errors.append("resume.json contains retired UP3/ULTG token.")
+        if "Power Electronics & Motor Drives" in rj_raw:
+            errors.append("resume.json contains forbidden coursework 'Power Electronics & Motor Drives'.")
 
     if SNAP_PATH.exists():
         snap = json.loads(SNAP_PATH.read_text(encoding="utf-8"))
@@ -769,15 +814,31 @@ def main() -> int:
 
     for req_file in REQUIRED_ROOT_FILES:
         if not (ROOT / req_file).exists():
-            errors.append(f"Missing required v9.0 file: {req_file}")
+            errors.append(f"Missing required root file: {req_file}")
 
     for req_id in (
-        "about", "dossier", "simulators", "skills-matrix", "purdue-section",
+        "dossier", "simulators", "fundamentals", "purdue-section",
         "mobile-nav-btn", "mobile-drawer", "adr-open-btn", "cmd-dialog",
-        "contact-dialog", "hero-bus-svg", "relocation-globe-canvas", "work",
+        "contact-dialog", "hero-bus-svg", "work",
     ):
         if req_id not in index_id_set:
-            errors.append(f"Missing v9.0 id={req_id!r} on index.html.")
+            errors.append(f"Missing core id={req_id!r} on index.html.")
+
+    # Verify dedicated MPA pages own the extracted skills & about anchors
+    for mpa_rel, mpa_ids in (
+        ("skills/index.html", ("skills-matrix", "purdue-signal-strip", "skill-tab-table")),
+        ("id/skills/index.html", ("skills-matrix", "purdue-signal-strip", "skill-tab-table")),
+        ("about/index.html", ("about", "relocation-globe-canvas", "java-career-3d-canvas")),
+        ("id/about/index.html", ("about", "relocation-globe-canvas", "java-career-3d-canvas")),
+    ):
+        mpa_p = ROOT / mpa_rel
+        if not mpa_p.is_file():
+            errors.append(f"Missing dedicated MPA page: {mpa_rel}")
+        else:
+            mpa_txt = mpa_p.read_text(encoding="utf-8")
+            for mid in mpa_ids:
+                if f'id="{mid}"' not in mpa_txt:
+                    errors.append(f"[{mpa_rel}] Missing required id={mid!r}.")
 
     for colab_svg in (
         "assets/diagrams/colab_01_pdkb_pvlib_lcoe.svg",
@@ -814,8 +875,8 @@ def main() -> int:
         if len(mm_models) < 10:
             errors.append(f"Expected 10 illustrative GLBs in models_manifest.json, found {len(mm_models)}.")
         total_glb_kb = sum((ROOT / m["file"]).stat().st_size / 1024.0 for m in mm_models.values() if (ROOT / m["file"]).exists())
-        if total_glb_kb > 1200.0:
-            errors.append(f"Total 10 GLB size {total_glb_kb:.1f} KB exceeded 1200.0 KB ceiling.")
+        if not (1100.0 <= total_glb_kb <= 1175.0) or total_glb_kb > 1200.0:
+            errors.append(f"Total 10 GLB size {total_glb_kb:.1f} KB outside Hard Pass Band [1100.0, 1175.0] KB (<= 1200.0 KB).")
         total_poster_kb = 0.0
         for mk, mv in mm_models.items():
             glb_p = ROOT / mv["file"]
@@ -836,6 +897,18 @@ def main() -> int:
                 total_poster_kb += p_kb
                 if p_kb >= 25.0:
                     errors.append(f"Poster {poster_rel} ({p_kb:.1f} KB) exceeded < 25.0 KB cap.")
+                # Dual-format Cycles posters (600w WebP + 1200w/600w AVIF)
+                slug_base = pathlib.Path(poster_rel).stem
+                pdir = (ROOT / poster_rel).parent
+                for rel_extra, cap_kb in (
+                    (pdir / f"{slug_base}-600w.webp", 10.0),
+                    (pdir / f"{slug_base}.avif", 18.0),
+                    (pdir / f"{slug_base}-600w.avif", 8.0),
+                ):
+                    if not rel_extra.exists():
+                        errors.append(f"Missing poster variant: {rel_extra.relative_to(ROOT)}")
+                    elif rel_extra.stat().st_size / 1024.0 > cap_kb:
+                        errors.append(f"Poster variant {rel_extra.name} exceeded {cap_kb:.1f} KB cap.")
         if total_poster_kb >= 250.0:
             errors.append(f"Total 10 Studio Poster WebP size ({total_poster_kb:.1f} KB) exceeded < 250.0 KB cap.")
 
@@ -878,8 +951,28 @@ def main() -> int:
                 miss_h = [hn for hn in spec.get("housing_nodes", []) if hn not in h_nodes]
                 if miss_h:
                     errors.append(f"GLB {spec['file']} missing housing_nodes: {miss_h}")
+                # Every GLB carries extras.partInfo EN/ID + non-zero explodeVec
+                part_nodes = [n for n in g.get("nodes", []) if isinstance((n.get("extras") or {}).get("partInfo"), dict)]
+                if not part_nodes:
+                    errors.append(f"GLB {spec['file']} missing extras.partInfo metadata nodes.")
+                for pn in part_nodes:
+                    pi = pn["extras"]["partInfo"]
+                    for req_k in ("partId", "label_en", "label_id", "spec_en", "spec_id", "honesty_tag", "pinout_ref"):
+                        if req_k not in pi:
+                            errors.append(f"GLB {spec['file']} node {pn.get('name')} missing key partInfo.{req_k}")
+                        elif req_k != "pinout_ref" and not pi.get(req_k):
+                            errors.append(f"GLB {spec['file']} node {pn.get('name')} empty partInfo.{req_k}")
+                        elif req_k == "pinout_ref" and sk != "pbr-java-career-map" and not pi.get(req_k):
+                            errors.append(f"GLB {spec['file']} node {pn.get('name')} missing partInfo.pinout_ref")
+                explode_nodes = [
+                    n for n in g.get("nodes", [])
+                    if isinstance((n.get("extras") or {}).get("explodeVec"), list)
+                    and any(abs(float(v)) > 1e-6 for v in n["extras"]["explodeVec"])
+                ]
+                if sk != "pbr-java-career-map" and not explode_nodes:
+                    errors.append(f"GLB {spec['file']} missing non-zero extras.explodeVec.")
 
-    # Verify mirrored CAD-as-Code tools/ hygiene + Colab notebook SHA-256 parity (0 drift, 0 PII, 0 dashes)
+    # Verify mirrored parametric Blender CAD tools/ hygiene + Colab notebook SHA-256 parity (0 drift, 0 PII, 0 dashes)
     tools_root = ROOT / "tools"
     if tools_root.is_dir():
         for bad_dir in ("node_modules", "_staging_build", "_raw_build", "__pycache__"):
@@ -892,7 +985,7 @@ def main() -> int:
                 ttxt = tf.read_text(encoding="utf-8", errors="ignore")
                 if "\u2014" in ttxt or "\u2013" in ttxt:
                     errors.append(f"[tools/{tf.relative_to(tools_root)}] Forbidden em-dash or en-dash.")
-        gen_nb = tools_root / "colab" / "generate_fase4b_notebook.py"
+        gen_nb = tools_root / "colab" / "generate_cad_notebook.py"
         if gen_nb.is_file():
             import subprocess
             v_res = subprocess.run([sys.executable, str(gen_nb), "--verify"], capture_output=True, text=True, check=False)
@@ -918,14 +1011,88 @@ def main() -> int:
             if css_ref not in idx_txt:
                 errors.append(f"_headers CSS preload mismatch (double-download risk): {css_ref}")
 
+    # Enforce BIPM SI time unit symbol ("s", never non-SI "dtk") across site scripts, ID data JSONs & built ID pages
+    for js_file in sorted((ROOT / "scripts").glob("*.js")):
+        js_txt = js_file.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r"\bdtk\b", js_txt):
+            errors.append(f"[scripts/{js_file.name}] Non-SI unit 'dtk' detected; use BIPM SI symbol 's'.")
+    for data_name in ("case_studies_id.json", "dossier_qa.json", "i18n_id.json"):
+        dp = ROOT / "data" / data_name
+        if dp.is_file() and re.search(r"\bdtk\b", dp.read_text(encoding="utf-8")):
+            errors.append(f"[data/{data_name}] Non-SI unit 'dtk' detected; use BIPM SI symbol 's'.")
+    i18n_id_path = ROOT / "data" / "i18n_phrases_id.json"
+    if i18n_id_path.is_file():
+        i18n_obj = json.loads(i18n_id_path.read_text(encoding="utf-8"))
+        dtk_hits = [k for k, v in i18n_obj.items() if isinstance(v, str) and re.search(r"\bdtk\b", v)]
+        if dtk_hits:
+            errors.append(f"[data/i18n_phrases_id.json] {len(dtk_hits)} non-SI 'dtk' value(s) detected: {dtk_hits[:5]}")
+    for id_html in sorted((ROOT / "id").rglob("index.html")):
+        if re.search(r"\bdtk\b", id_html.read_text(encoding="utf-8", errors="ignore")):
+            errors.append(f"[{id_html.relative_to(ROOT)}] Non-SI unit 'dtk' detected; use BIPM SI symbol 's'.")
+
+    # Licenses, 16 OG Cards, 27 Diagram SVGs, Cache Lockstep, Zero UP3/ULTG
+    for lic_rel in ("scripts/vendor/LICENSE-three.txt", "scripts/vendor/LICENSE-meshoptimizer.txt"):
+        if not (ROOT / lic_rel).is_file():
+            errors.append(f"Missing vendor license file: {lic_rel}")
+    if headers_path.is_file() and "interest-cohort" in headers_path.read_text(encoding="utf-8"):
+        errors.append("_headers still contains deprecated interest-cohort=() permission policy.")
+    sw_path = ROOT / "sw.js"
+    if sw_path.is_file():
+        sw_txt = sw_path.read_text(encoding="utf-8")
+        if "obp-workspace-20261225" not in sw_txt or "obp-3d-assets-20261225" not in sw_txt:
+            errors.append("sw.js missing dual-cache constants (obp-workspace-20261225 & obp-3d-assets-20261225).")
+    if index_html_path.is_file():
+        idx_v = index_html_path.read_text(encoding="utf-8")
+        if 'name="obp-asset-ver" content="20261225"' not in idx_v:
+            errors.append('index.html missing <meta name="obp-asset-ver" content="20261225">.')
+        if 'name="obp-sri-map"' not in idx_v:
+            errors.append('index.html missing <meta name="obp-sri-map">.')
+    scenes_p = ROOT / "scripts" / "webgl-scenes.js"
+    if scenes_p.is_file() and "setInterval" in scenes_p.read_text(encoding="utf-8"):
+        errors.append("webgl-scenes.js still contains setInterval polling (must use CustomEvents).")
+    og_16 = [
+        "assets/og-card.png",
+        "assets/og/og-motor.png", "assets/og/og-pln.png", "assets/og/og-solar.png",
+        "assets/og/og-governance.png", "assets/og/og-plc.png", "assets/og/og-paddy.png",
+        "assets/og/og-fire.png", "assets/og/og-hydroponic.png", "assets/og/og-parking.png",
+        "assets/og/og-3d-showcase.png", "assets/og/og-scada.png", "assets/og/og-plc-studio.png",
+        "assets/og/og-twin.png", "assets/og/og-labs.png", "assets/og/og-projects.png",
+    ]
+    for og_rel in og_16:
+        if not (ROOT / og_rel).is_file():
+            errors.append(f"Missing OG card: {og_rel}")
+    p2_webp = ROOT / "assets" / "media" / "p2_portal_concept.webp"
+    if p2_webp.is_file() and p2_webp.stat().st_size > 48 * 1024:
+        errors.append(f"p2_portal_concept.webp ({p2_webp.stat().st_size / 1024:.1f} KB) exceeded 48 KB cap.")
+    diag_svgs = sorted((ROOT / "assets" / "diagrams").glob("*.svg"))
+    if len(diag_svgs) < 27:
+        errors.append(f"Expected >= 27 diagram SVGs, found {len(diag_svgs)}.")
+    for ds in diag_svgs:
+        dtxt = ds.read_text(encoding="utf-8", errors="ignore")
+        if "<title" not in dtxt or "<desc" not in dtxt:
+            errors.append(f"Diagram SVG missing <title>/<desc>: {ds.name}")
+    for html_p in html_pages:
+        htxt = html_p.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r"\b(?:UP3|ULTG)\b", htxt):
+            errors.append(f"[{html_p.relative_to(ROOT)}] Retired UP3/ULTG token leaked in built HTML.")
+        if "#0A2420" in htxt.upper():
+            errors.append(f"[{html_p.relative_to(ROOT)}] Legacy #0A2420 color leaked in built HTML.")
+        if "Power Electronics & Motor Drives" in htxt or "Power Electronics &amp; Motor Drives" in htxt:
+            errors.append(f"[{html_p.relative_to(ROOT)}] Forbidden UII coursework phrase leaked.")
+        if "Stage 3 Siren" in htxt:
+            errors.append(f"[{html_p.relative_to(ROOT)}] Forbidden 'Stage 3 Siren' claim leaked.")
+        rel_s = str(html_p.relative_to(ROOT)).replace("\\", "/")
+        if "v13_os.js" in htxt or "admin_presenter.js" in htxt:
+            errors.append(f"[{rel_s}] Retired script referenced in built HTML.")
+
     if errors:
-        print(f"CI GATE v9.0 FAILED ({len(errors)} issue(s)):")
+        print(f"SITE QUALITY GATE FAILED ({len(errors)} issue(s)):")
         for e in errors:
             print("  -", e)
         return 1
 
     print(
-        f"CI GATE v9.0 PASS: {len(html_pages)} MPA HTML pages (+2 WASM), {total_ids} IDs, "
+        f"SITE QUALITY GATE PASS: {len(html_pages)} MPA HTML pages (+2 WASM), {total_ids} IDs, "
         f"{asset_count} assets (0 orphans, <=300KB), {total_table_scrolls} .table-scroll, "
         f"{len(html_pages)}/{len(html_pages)} JSON-LD, 9/9 Colab SVGs, SRI + resume.json + Edge Functions + MCP clean."
     )

@@ -1,6 +1,6 @@
 {
   "name": "oktafianbp-blender-cad-pipeline",
-  "version": "21.2.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Deterministic glTF 2.0 + EXT_meshopt_compression CAD optimization toolchain",
   "dependencies": {

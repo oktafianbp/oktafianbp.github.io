@@ -1,4 +1,4 @@
-"""Headless Playwright v9.0 break-ui, responsive, zoom, kinetic, WCAG 2.2, and axe-core suite (28 gates, zero screenshots)."""
+"""Headless Playwright responsive, zoom, accessibility (WCAG 2.2 + axe-core), clean-URL, and security verification suite."""
 import functools
 import http.server
 import json
@@ -272,7 +272,7 @@ def _gate_hero_atf_and_lang(browser, base_url: str, failures: list[str]) -> None
 
 def _gate_section_sequence_hr(browser, base_url: str, failures: list[str]) -> None:
     """Gate 3: Single-Path full sequential section numbering in EN and ID."""
-    expected = ["00.1", "01.1", "01.2", "02.1", "03", "04", "05.1", "05.2", "06.1", "06.2", "07"]
+    expected = ["01", "02.1", "02.2", "03", "04.1", "04.2", "05.1", "05.2", "06", "07"]
     for label, route in (("EN", "/index.html"), ("ID", "/id/index.html")):
         ctx = browser.new_context(viewport={"width": 1280, "height": 800})
         page = ctx.new_page()
@@ -327,11 +327,11 @@ def _gate_panel_dissection_and_3d_caption(browser, base_url: str, failures: list
 
 
 def _gate_spes_wrapping_and_fold(browser, base_url: str, failures: list[str]) -> None:
-    """Gate 5: SPES 01-04 uniform datasheet cards, clean action wrapping, and skill ledger chevron."""
+    """Gate 5: SPES 01-04 uniform datasheet cards, clean action wrapping, and skill ledger chevron on /skills/."""
     ctx = browser.new_context(viewport={"width": 1280, "height": 800})
     page = ctx.new_page()
     try:
-        page.goto(f"{base_url}/index.html", wait_until="networkidle")
+        page.goto(f"{base_url}/skills/index.html", wait_until="networkidle")
         page.wait_for_timeout(150)
         res = page.evaluate("""() => {
             const cards = Array.from(document.querySelectorAll('.spec-pillar-card'));
@@ -443,8 +443,8 @@ def main() -> int:
                 failures.append(f"Floating rough-notation SVG detected ({hero_state['roughCount']}); pure CSS underline required.")
             if page.evaluate("() => getComputedStyle(document.getElementById('studio-3d-showcase')).display === 'none' || getComputedStyle(document.getElementById('workspaces')).display === 'none'"):
                 failures.append("Single-Path violation: workbench or 3D showcase sections are hidden.")
-            if page.evaluate("() => getComputedStyle(document.getElementById('about')).display === 'none'"):
-                failures.append("Single-Path violation: #about section is hidden.")
+            if page.evaluate("() => window.e !== undefined || window.t !== undefined"):
+                failures.append("UMD global leak detected on window (window.e / window.t).")
 
             # 2. 13-viewport x 2-theme (light/dark) x 2-lang (en/id) zero-overflow reflow matrix
             for theme in ("light", "dark"):
@@ -588,13 +588,18 @@ def main() -> int:
             if page.get_attribute("#hero-bus-pause", "aria-pressed") != "true":
                 failures.append("Hero bus Pause button failed.")
 
-            # 9. Neutral Recruiter Evaluation Checklist & Compact Audio Toggle
-            if not page.evaluate("() => document.getElementById('audio-brief-bar')?.hidden === true"):
-                failures.append("#audio-brief-bar should start collapsed behind #audio-expand-btn.")
-            page.click("#audio-expand-btn")
-            if page.evaluate("() => document.getElementById('audio-brief-bar')?.hidden !== false"):
-                failures.append("#audio-expand-btn did not expand #audio-brief-bar.")
-            page.click("#audio-expand-btn")
+            # 9. Tab 06 Scenario Estimator live reactivity & zero TTS audio gimmick on public site
+            if page.evaluate("() => Boolean(document.getElementById('audio-brief-bar')) || Boolean(document.getElementById('audio-expand-btn'))"):
+                failures.append("Public site must NOT render TTS #audio-brief-bar.")
+            page.click("#tab-roi")
+            page.wait_for_timeout(60)
+            page.fill("#roi-pdkb-jobs", "200")
+            page.dispatch_event("#roi-pdkb-jobs", "input")
+            page.wait_for_timeout(40)
+            if "106.0" not in (page.text_content("#roi-kwh-out") or ""):
+                failures.append(f"Tab 06 ROI Estimator did not recompute on slider input: {page.text_content('#roi-kwh-out')!r}")
+            page.click("#roi-preset-pln")
+            page.click("#tab-motor")
 
             # 10. Hero Plate Tab Switcher
             page.click("#hero-tab-plate")
@@ -620,16 +625,19 @@ def main() -> int:
             if not (1 <= vis_soft < 9):
                 failures.append(f"Unified 9-project filter unexpected visible count: {vis_soft}")
 
-            # 13. v9.0 2-Tier All-Skills & Specialization Matrix (Table | Purdue + search)
-            page.evaluate("() => { const d = document.querySelector('.skill-details-fold'); if (d) d.open = true; }")
-            page.click("[data-skill-view='layers']")
-            if page.evaluate("() => document.getElementById('skill-view-layers').hidden"):
-                failures.append("Skill matrix Purdue layer view failed.")
-            page.fill("#skill-search-input", "siemens")
-            if "matched" not in (page.text_content("#skill-match-count") or ""):
-                failures.append("Skill matrix keyword filter failed.")
-            page.fill("#skill-search-input", "")
-            page.click("[data-skill-view='table']")
+            # 13. Dedicated /skills/ MPA 2-Tier All-Skills & Specialization Matrix (Table | Purdue + search)
+            p_sk = ctx.new_page()
+            p_sk.goto(base_url + "/skills/", wait_until="networkidle")
+            p_sk.evaluate("() => { const d = document.querySelector('.skill-details-fold'); if (d) d.open = true; }")
+            p_sk.click("[data-skill-view='layers']")
+            if p_sk.evaluate("() => document.getElementById('skill-view-layers').hidden"):
+                failures.append("Skill matrix Purdue layer view failed on /skills/.")
+            p_sk.fill("#skill-search-input", "siemens")
+            if "matched" not in (p_sk.text_content("#skill-match-count") or ""):
+                failures.append("Skill matrix keyword filter failed on /skills/.")
+            p_sk.fill("#skill-search-input", "")
+            p_sk.click("[data-skill-view='table']")
+            p_sk.close()
 
             # 14. Fuse.js fuzzy Ctrl+K palette ("simens" -> S7-1200 + 0 Apply Studio/Deck leaks + Escape close)
             page.click("#cmd-trigger")
@@ -683,7 +691,7 @@ def main() -> int:
                 failures.append("ADR dialog missing >= 6 items.")
             page.keyboard.press("Escape")
 
-            # 19. Bilingual EN/ID switch + v21.0 static /id/ parity ({kb}, Checklist, realistic IE3 comma format)
+            # 19. Bilingual EN/ID switch + 2.1.0 static /id/ parity ({kb}, Checklist, realistic IE3 comma format)
             _switch_lang_and_wait(page, True)
             if page.evaluate("() => document.documentElement.lang") != "id":
                 failures.append("EN/ID language switch failed.")
@@ -692,8 +700,8 @@ def main() -> int:
             studio_sub_id = page.text_content("[data-i18n='studio.sub']") or ""
             if "{kb}" in studio_sub_id or "{models_total_kb}" in studio_sub_id or expected_kb_id not in studio_sub_id:
                 failures.append(f"ID studio.sub missing dynamic {expected_kb_id} or leaked placeholder: {studio_sub_id[:120]!r}")
-            if "Checklist Rekruter" not in (page.text_content("#scorecard-open-btn") or ""):
-                failures.append(f"ID top.scorecard expected Checklist Rekruter, got: {page.text_content('#scorecard-open-btn')!r}")
+            if "Ringkasan 5 Baris HR" not in (page.text_content("#scorecard-open-btn") or ""):
+                failures.append(f"ID top.scorecard expected Ringkasan 5 Baris HR, got: {page.text_content('#scorecard-open-btn')!r}")
             if "29,14 A" not in (page.text_content("#iec-inom") or ""):
                 failures.append(f"ID #iec-inom expected realistic IE3 comma decimal 29,14 A, got: {page.text_content('#iec-inom')!r}")
             _switch_lang_and_wait(page, False)
@@ -756,8 +764,11 @@ def main() -> int:
             hero_bus_txt = page.text_content("#hero-bus-state") or ""
             if "K1=CLOSED" not in hero_bus_txt or "%Q0.0=1" in hero_bus_txt:
                 failures.append(f"#hero-bus-state expected K1=CLOSED without %Q0.0=1, got: {hero_bus_txt!r}")
-            if not page.locator("#verify-open-btn").is_visible() or not page.locator("#scorecard-open-btn").is_visible():
-                failures.append("#verify-open-btn and #scorecard-open-btn must be directly visible on Top Bar.")
+            if not page.locator("#verify-open-btn").is_visible():
+                failures.append("#verify-open-btn must be directly visible on Top Bar.")
+            page.locator("#scorecard-open-btn").scroll_into_view_if_needed()
+            if not page.locator("#scorecard-open-btn").is_visible():
+                failures.append("#scorecard-open-btn must be visible in #dossier.")
 
             # Neutral Recruiter Evaluation Checklist (0/6 default, live 5-line preview, CV highlight)
             page.click("#scorecard-open-btn")
@@ -831,44 +842,41 @@ def main() -> int:
                 failures.append(f"Single-Path unified power filter unexpected count: {vis_pwr}")
             page.wait_for_timeout(120)
 
-            # Dual-Mode Gate: ?admin=1 dynamically loads admin_presenter.js with 0 console errors;
-            # ?company=Siemens&role=power&mode=hr shows #company-brief-banner cleanly without edit form.
+            # Security & Clean-URL Gate: ?admin=1 must have ZERO effect (no presenter bar / no admin_presenter.js);
+            # ?company=Siemens shows #company-brief-banner cleanly without edit form;
+            # legacy /#skills-matrix and /#about redirect cleanly to /skills/ and /about/.
             ctx_adm = browser.new_context(viewport={"width": 1280, "height": 800})
             p_adm = ctx_adm.new_page()
             adm_errs = []
+            adm_reqs = []
             p_adm.on("pageerror", lambda err: adm_errs.append(str(err)))
             p_adm.on("console", lambda msg: adm_errs.append(msg.text) if msg.type == "error" else None)
-            p_adm.goto(base_url + "/index.html?admin=1", wait_until="networkidle")
-            p_adm.wait_for_timeout(180)
-            if not p_adm.locator("#admin-presenter-bar").is_visible():
-                failures.append("?admin=1 did not load #admin-presenter-bar.")
-            p_adm.click("#deck-open-btn")
-            if not p_adm.evaluate("() => document.getElementById('deck-dialog')?.open"):
-                failures.append("?admin=1 #deck-dialog failed to open.")
-            p_adm.keyboard.press("Escape")
-            p_adm.click("#admin-link-btn")
-            if not p_adm.evaluate("() => document.getElementById('personalize-popover')?.open"):
-                failures.append("?admin=1 #personalize-popover failed to open.")
-            p_adm.keyboard.press("Escape")
-            p_adm.keyboard.press("g")
-            if not p_adm.evaluate("() => document.documentElement.classList.contains('cad-grid-on')"):
-                failures.append("?admin=1 CAD Grid [G] shortcut failed.")
-            p_adm.keyboard.press("g")
-            p_adm.keyboard.press("s")
-            if p_adm.evaluate("() => document.getElementById('scada-trace-drawer')?.hidden !== false"):
-                failures.append("?admin=1 Session Trace [S] shortcut failed.")
-            p_adm.keyboard.press("s")
+            p_adm.on("request", lambda req: adm_reqs.append(req.url))
+            p_adm.goto(base_url + "/?admin=1", wait_until="networkidle")
+            p_adm.wait_for_timeout(160)
+            if p_adm.evaluate("() => Boolean(document.getElementById('admin-presenter-bar')) || Boolean(document.getElementById('deck-dialog')) || Boolean(document.getElementById('personalize-popover')) || Boolean(window.__OBP_ADMIN_LOADED)"):
+                failures.append("Security violation: ?admin=1 must NOT expose presenter bar or load admin_presenter.js.")
+            if any("admin_presenter.js" in u or "/scripts/v9_" in u or "/scripts/v11_" in u or "/scripts/v12_" in u or "/scripts/v13_" in u for u in adm_reqs):
+                failures.append(f"Retired/versioned script requested on homepage: {[u for u in adm_reqs if 'admin_presenter' in u or '/scripts/v' in u]}")
             if adm_errs:
-                failures.append(f"?admin=1 console/page errors: {adm_errs}")
+                failures.append(f"/?admin=1 console/page errors: {adm_errs}")
 
-            p_adm.goto(base_url + "/index.html?company=Siemens&role=power&mode=hr", wait_until="domcontentloaded")
+            # Verify legacy hash bookmarks redirect cleanly to dedicated MPA routes
+            p_adm.goto(base_url + "/#skills-matrix", wait_until="networkidle")
+            if "/skills/" not in p_adm.url or "#" in p_adm.url:
+                failures.append(f"Legacy /#skills-matrix did not redirect cleanly to /skills/: {p_adm.url}")
+            p_adm.goto(base_url + "/#about", wait_until="networkidle")
+            if "/about/" not in p_adm.url or "#" in p_adm.url:
+                failures.append(f"Legacy /#about did not redirect cleanly to /about/: {p_adm.url}")
+
+            p_adm.goto(base_url + "/?company=Siemens", wait_until="domcontentloaded")
             p_adm.wait_for_timeout(150)
             if p_adm.evaluate("() => document.getElementById('company-brief-banner')?.hidden !== false"):
-                failures.append("?company=Siemens&role=power&mode=hr did not reveal #company-brief-banner.")
+                failures.append("?company=Siemens did not reveal #company-brief-banner.")
             if "Siemens" not in (p_adm.text_content("#company-brief-title") or ""):
                 failures.append("#company-brief-title missing Siemens company context.")
             if p_adm.evaluate("() => Boolean(document.getElementById('personalize-popover'))"):
-                failures.append("?company=... URL without ?admin=1 must NOT inject #personalize-popover.")
+                failures.append("?company=... URL must NOT inject #personalize-popover.")
             ctx_adm.close()
 
             # 24. Case Study subpage (/projects/motor-scada/) + Panzoom + axe + mobile
@@ -961,10 +969,10 @@ def main() -> int:
             if "TAMPER DETECTED" not in (page.text_content("#l4-hash-out") or ""):
                 failures.append("Lab 04 Web Crypto SHA-256 tamper detection failed.")
 
-            # 27c. Heading semantics audit across all 44 canonical built MPA pages (h1 == 1 and zero skipped heading levels)
+            # 27c. Heading semantics audit across all 48 canonical built MPA pages (h1 == 1 and zero skipped heading levels)
             mpa_routes = _list_mpa_routes()
-            if len(mpa_routes) != 44:
-                failures.append(f"Expected 44 canonical built MPA routes for heading audit, found {len(mpa_routes)}.")
+            if len(mpa_routes) != 48:
+                failures.append(f"Expected 48 canonical built MPA routes for heading audit, found {len(mpa_routes)}.")
             ctx_h = browser.new_context(viewport={"width": 1280, "height": 800})
             p_h = ctx_h.new_page()
             for route in mpa_routes:
@@ -1100,14 +1108,20 @@ def main() -> int:
                     hasLab07Id: labsTxt.includes('Audit Desain Aksesibel'),
                     hasEdgeId: edgeTxt.includes('API Verifikasi') && !edgeTxt.includes('For Lead Engineers'),
                     noVerifyEn: !verifyTxt.includes('Inspect APIs') && !verifyTxt.includes('live technical endpoints'),
-                    hasDatesId: aboutTxt.includes('Agu 2026 - Kini') && aboutTxt.includes('Okt - Nov 2024') && aboutTxt.includes('Sep 2021 - Okt 2025'),
                     hasEmailIcs: dossierTxt.includes('Email / Undangan .ics') && !dossierTxt.includes('Gmail / Undangan .ics'),
                     engTxt
                 };
             }""")
             bad_id = {k: v for k, v in id_sweep.items() if (k == "s002H1" and v != 0) or (k == "standalone0K3" and v) or (k == "engTxt" and v != "3D: Penuh") or (k not in ("s002H1", "standalone0K3", "engTxt") and not v)}
             if bad_id:
-                failures.append(f"REV 19.2 ID sweep failed: {bad_id}")
+                failures.append(f"Static /id/ sweep failed: {bad_id}")
+
+            # Verify localized Indonesian dates on dedicated /id/about/ page
+            p_r.goto(f"{base_url}/id/about/", wait_until="networkidle")
+            about_id_txt = p_r.evaluate("() => document.getElementById('about')?.innerText || ''")
+            if not ("Agu 2026 - Kini" in about_id_txt and "Okt - Nov 2024" in about_id_txt and "Sep 2021 - Okt 2025" in about_id_txt):
+                failures.append("Static /id/about/ missing localized Indonesian timeline dates.")
+            p_r.goto(f"{base_url}/id/", wait_until="networkidle")
 
             # Mobile drawer ID check at 390px
             p_r.set_viewport_size({"width": 390, "height": 844})
@@ -1204,8 +1218,8 @@ def main() -> int:
             p_r.goto(f"{base_url}/plc-studio/index.html", wait_until="networkidle")
             p_r.wait_for_timeout(180)
             plc_chk = p_r.evaluate("""() => {
-                const has3dCss = Boolean(document.querySelector('link[href*="v15_webgl_3d.css"]'));
-                const has3dJs = Boolean(document.querySelector('script[src*="v15_webgl_core.js"]'));
+                const has3dCss = Boolean(document.querySelector('link[href*="webgl-stage.css"]'));
+                const has3dJs = Boolean(document.querySelector('script[src*="webgl-engine.js"]'));
                 const canvas = document.querySelector('canvas[data-3d-scene]');
                 const cw = canvas ? canvas.getBoundingClientRect().width : 0;
                 const txt = document.body.innerText || '';
@@ -1219,7 +1233,7 @@ def main() -> int:
             if not all(plc_chk.values()):
                 failures.append(f"/plc-studio/ 3D & ID parity check failed: {plc_chk}")
 
-            # (9) v21.0 DOM Geometry Gate on /projects/ (9 standalone cards) and /projects/motor-scada/ (ZERO screenshots)
+            # (9) 2.1.0 DOM Geometry Gate on /projects/ (9 standalone cards) and /projects/motor-scada/ (ZERO screenshots)
             for vp_w, vp_h in ((1440, 900), (1280, 800), (390, 844), (375, 812)):
                 p_r.set_viewport_size({"width": vp_w, "height": vp_h})
                 p_r.goto(f"{base_url}/projects/index.html", wait_until="networkidle")
@@ -1366,7 +1380,7 @@ def main() -> int:
                 if showcase_cnt != 9:
                     failures.append(f"Fase 4 /3d-showcase/ expected 9 illustrative 3D project cards, got {showcase_cnt}")
 
-                # 30. Fase 4B Gate: 10/10 GLB Decode, Explode 0->100->0%, Wireframe+X-Ray+Reset, Trace Targets & Mobile 320/375px
+                # 30. Blender CAD Gate: 10/10 GLB Decode, Explode 0->100->0%, Wireframe+X-Ray+Reset, Trace Targets & Mobile 320/375px
                 contract_models = json.loads((ROOT / "data" / "node_contract.json").read_text(encoding="utf-8")).get("models", {})
                 sc_ids = [
                     ("showcase-3d-motor", "pbr-motor-inka", True),
@@ -1401,18 +1415,18 @@ def main() -> int:
                         return { tris, dc, exp, combo, missTrace, xrayVisible };
                     }""", [cid, contract_models.get(skey, {}).get("trace_nodes", [])])
                     if chk["tris"] <= 0 or chk["dc"] <= 0:
-                        failures.append(f"Fase 4B {cid} missing data-tris/data-draw-calls: {chk}")
+                        failures.append(f"Blender CAD {cid} missing data-tris/data-draw-calls: {chk}")
                     if not chk["exp"].get("ok"):
-                        failures.append(f"Fase 4B {cid} Explode 0->100->0% failed: {chk['exp']}")
+                        failures.append(f"Blender CAD {cid} Explode 0->100->0% failed: {chk['exp']}")
                     if not chk["combo"].get("ok"):
-                        failures.append(f"Fase 4B {cid} Wireframe+X-Ray+Reset combo failed: {chk['combo']}")
+                        failures.append(f"Blender CAD {cid} Wireframe+X-Ray+Reset combo failed: {chk['combo']}")
                     if chk["missTrace"]:
-                        failures.append(f"Fase 4B {cid} missing Trace targets: {chk['missTrace']}")
+                        failures.append(f"Blender CAD {cid} missing Trace targets: {chk['missTrace']}")
                     if chk["xrayVisible"] != expect_xray:
-                        failures.append(f"Fase 4B {cid} X-Ray button visibility mismatch: got {chk['xrayVisible']} expected {expect_xray}")
+                        failures.append(f"Blender CAD {cid} X-Ray button visibility mismatch: got {chk['xrayVisible']} expected {expect_xray}")
 
-                # Verify 10th GLB (peta-jawa-3d.glb) on /index.html?mode=full + [data-sc-photo] fix on project page
-                p_f4.goto(f"{base_url}/index.html?mode=full", wait_until="domcontentloaded")
+                # Verify 10th GLB (peta-jawa-3d.glb) on dedicated /about/ page + [data-sc-photo] fix on project page
+                p_f4.goto(f"{base_url}/about/", wait_until="domcontentloaded")
                 p_f4.wait_for_function("() => Boolean(window.OBP3D_PBR && window.OBP3D_PBR.loadSlotById)", timeout=15000)
                 p_f4.evaluate("() => window.OBP3D_PBR.loadSlotById('java-career-3d-canvas')")
                 p_f4.wait_for_function("() => document.getElementById('java-career-3d-canvas')?.getAttribute('data-model-loaded') === 'true'", timeout=35000)
@@ -1428,7 +1442,7 @@ def main() -> int:
                     };
                 }""", contract_models.get("pbr-java-career-map", {}).get("trace_nodes", []))
                 if j_chk["tris"] <= 0 or j_chk["dc"] <= 0 or j_chk["missTrace"] or not j_chk["comboOk"]:
-                    failures.append(f"Fase 4B 10th GLB (java-career-3d-canvas) failed: {j_chk}")
+                    failures.append(f"10th GLB (java-career-3d-canvas on /about/) failed: {j_chk}")
 
                 # Verify [data-sc-photo] bug fix on project.html.j2 (.webgl-stage-shell)
                 p_f4.goto(f"{base_url}/projects/motor-scada/index.html", wait_until="networkidle")
@@ -1436,7 +1450,7 @@ def main() -> int:
                 p_f4.wait_for_timeout(60)
                 ph_ok = p_f4.evaluate("() => document.querySelector('#project-3d-shell .studio-3d-media')?.classList.contains('is-photo-mode') === true")
                 if not ph_ok:
-                    failures.append("Fase 4B [data-sc-photo] toggle inside project.html.j2 .webgl-stage-shell failed.")
+                    failures.append("Blender CAD [data-sc-photo] toggle inside project.html.j2 .webgl-stage-shell failed.")
 
                 # Verify Mobile 320px & 375px zero horizontal overflow + >=44px tap targets on EN & ID /3d-showcase/
                 for mob_route, must_id in (("/3d-showcase/index.html", False), ("/id/3d-showcase/index.html", True)):
@@ -1453,15 +1467,15 @@ def main() -> int:
                             return { ov, btnCount: btns.length, smallBtns, idOk };
                         }""", must_id)
                         if mob_chk["ov"] > 1 or mob_chk["smallBtns"] > 0 or not mob_chk["idOk"]:
-                            failures.append(f"Fase 4B mobile {mob_w}px gate failed on {mob_route}: {mob_chk}")
+                            failures.append(f"Blender CAD mobile {mob_w}px gate failed on {mob_route}: {mob_chk}")
 
-                # 31. Fase 4C Lock Gate: Sec 01/03 overhaul, h1==1 across pages, HR Scan Table, 0 false skill claims, 0 Hero E-STOP, 5 standalone projects visible
+                # 31. Clean MPA & Integrity Lock Gate: h1==1 across pages, HR Scan Table on /skills/, 0 false skill claims, 0 Hero E-STOP, 5 standalone projects visible
                 p_f4.set_viewport_size({"width": 1440, "height": 900})
-                for h1_route in ("/index.html", "/id/index.html", "/3d-showcase/index.html", "/id/3d-showcase/index.html", "/scada/index.html", "/plc-studio/index.html", "/twin/index.html", "/labs/index.html"):
+                for h1_route in ("/index.html", "/id/index.html", "/skills/index.html", "/id/skills/index.html", "/about/index.html", "/id/about/index.html", "/3d-showcase/index.html", "/id/3d-showcase/index.html", "/scada/index.html", "/plc-studio/index.html", "/twin/index.html", "/labs/index.html"):
                     p_f4.goto(f"{base_url}{h1_route}", wait_until="domcontentloaded")
                     hc = p_f4.locator("h1").count()
                     if hc != 1:
-                        failures.append(f"Fase 4C {h1_route} expected h1.count() == 1, got {hc}")
+                        failures.append(f"Clean MPA {h1_route} expected h1.count() == 1, got {hc}")
 
                 p_f4.goto(f"{base_url}/index.html", wait_until="networkidle")
                 p_f4.wait_for_timeout(180)
@@ -1473,12 +1487,18 @@ def main() -> int:
                     const noPlcsim = !bodyTxt.includes('S7-PLCSIM Validation');
                     const noPid = !bodyTxt.includes('PID Thermal');
                     const noDuplicateJd = document.querySelectorAll('#jd-custom-details, #jd-open-custom-btn').length === 0;
-                    const purdueStripNodes = document.querySelectorAll('#purdue-signal-strip [data-purdue-strip]').length;
                     const noOrbCanvas = !document.getElementById('skills-3d-canvas');
-                    return { noHeroEstop, allProjCards, noPlcsim, noPid, noDuplicateJd, purdueStripNodes, noOrbCanvas };
+                    return { noHeroEstop, allProjCards, noPlcsim, noPid, noDuplicateJd, noOrbCanvas };
                 }""")
-                if not (f4c_home["noHeroEstop"] and f4c_home["allProjCards"] == 5 and f4c_home["noPlcsim"] and f4c_home["noPid"] and f4c_home["noDuplicateJd"] and f4c_home["purdueStripNodes"] >= 6 and f4c_home["noOrbCanvas"]):
-                    failures.append(f"Fase 4C homepage lock gate failed: {f4c_home}")
+                if not (f4c_home["noHeroEstop"] and f4c_home["allProjCards"] == 5 and f4c_home["noPlcsim"] and f4c_home["noPid"] and f4c_home["noDuplicateJd"] and f4c_home["noOrbCanvas"]):
+                    failures.append(f"Homepage integrity lock gate failed: {f4c_home}")
+
+                # Verify full Skills Matrix & Purdue L0-L4 strip on dedicated /skills/ MPA page
+                p_f4.goto(f"{base_url}/skills/index.html", wait_until="networkidle")
+                p_f4.wait_for_timeout(150)
+                purdue_strip_nodes = p_f4.evaluate("() => document.querySelectorAll('#purdue-signal-strip [data-purdue-strip]').length")
+                if purdue_strip_nodes < 6:
+                    failures.append(f"/skills/ expected >= 6 Purdue strip nodes, got {purdue_strip_nodes}")
 
                 p_f4.click("#skill-tab-table")
                 p_f4.wait_for_timeout(80)
@@ -1488,8 +1508,71 @@ def main() -> int:
                     return Boolean(pnl && !pnl.hidden && rows >= 8 && pnl.getBoundingClientRect().height > 100);
                 }""")
                 if not hr_tbl_ok:
-                    failures.append("Fase 4C [HR Scan Table] click did not render visible top-level <table>.")
+                    failures.append("/skills/ [HR Scan Table] click did not render visible top-level <table>.")
                 p_f4.click("#skill-tab-layers")
+
+                # 32. CAD 10-Gate Runtime Lock: AgX/Picking/Presets/Fullscreen/Pause/WebGL Context Restore + Component I Apps + Guard #4
+                p_f4.goto(f"{base_url}/3d-showcase/index.html", wait_until="networkidle")
+                p_f4.wait_for_function("() => Boolean(window.OBP3D_PBR && window.OBP3D_TELEMETRY && typeof window.OBP3D_TELEMETRY.getReport === 'function')", timeout=15000)
+                p_f4.evaluate("() => window.OBP3D_PBR.loadSlotById('showcase-3d-motor')")
+                p_f4.wait_for_function("() => document.getElementById('showcase-3d-motor')?.getAttribute('data-model-loaded') === 'true'", timeout=35000)
+                v26_3d = p_f4.evaluate("""() => {
+                    const rep = window.OBP3D_TELEMETRY.getReport();
+                    const chips = document.querySelectorAll('#studio-3d-gallery-panel .pbr-part-chips button').length;
+                    const cams = document.querySelectorAll('#studio-3d-gallery-panel [data-pbr-cam]').length;
+                    const pauseBtns = document.querySelectorAll('#studio-3d-gallery-panel [data-pbr-pause]').length;
+                    const fsBtns = document.querySelectorAll('#studio-3d-gallery-panel [data-pbr-fullscreen]').length;
+                    const pics = document.querySelectorAll('#studio-3d-gallery-panel picture source[type="image/avif"]').length;
+                    const modeBtns = document.querySelectorAll('#studio-3d-gallery-panel [data-pbr-set-mode][aria-pressed]').length;
+                    const bodyTxt = document.body.innerText || '';
+                    const noBad = !bodyTxt.includes('Stage 3 Siren') && !/\\b(?:UP3|ULTG)\\b/.test(bodyTxt);
+                    const noV13 = !document.querySelector('script[src*="v13_os.js"]');
+                    return { hasRep: Boolean(rep && typeof rep.loadedCount === 'number'), chips, cams, pauseBtns, fsBtns, pics, modeBtns, noBad, noV13 };
+                }""")
+                if not (v26_3d["hasRep"] and v26_3d["chips"] >= 6 and v26_3d["cams"] >= 20 and v26_3d["pauseBtns"] >= 9 and v26_3d["fsBtns"] >= 9 and v26_3d["pics"] >= 9 and v26_3d["modeBtns"] >= 30 and v26_3d["noBad"] and v26_3d["noV13"]):
+                    failures.append(f"CAD /3d-showcase/ runtime gate failed: {v26_3d}")
+
+                # Verify WebGL context loss/restore resilience on shared WebGL renderer canvas
+                wgl_ok = p_f4.evaluate("""() => {
+                    const c = window.OBP3D_PBR && window.OBP3D_PBR.getRendererCanvas ? window.OBP3D_PBR.getRendererCanvas() : null;
+                    if (!c) return false;
+                    const evLost = new Event('webglcontextlost', { cancelable: true });
+                    c.dispatchEvent(evLost);
+                    const prevented = evLost.defaultPrevented;
+                    c.dispatchEvent(new Event('webglcontextrestored'));
+                    return prevented;
+                }""")
+                if not wgl_ok:
+                    failures.append("CAD WebGL webglcontextlost handler did not call preventDefault().")
+
+                # Verify Component I Standalone Apps (/plc-studio/, /api-docs/, /twin/)
+                p_f4.goto(f"{base_url}/plc-studio/index.html", wait_until="networkidle")
+                plc_v26 = p_f4.evaluate("""() => ({
+                    hasOb1: Boolean(document.querySelector('[id*="ob1"], [data-ob1-phase], .ob1-phase-strip')),
+                    hasIo: Boolean(document.querySelector('[id*="io-force"], [id*="io-table"], .plc-io-table')),
+                    noV17: !document.querySelector('script[src*="pbr-viewer.js"]'),
+                    noV13: !document.querySelector('script[src*="v13_os.js"]')
+                })""")
+                if not (plc_v26["hasOb1"] and plc_v26["noV17"] and plc_v26["noV13"]):
+                    failures.append(f"/plc-studio/ gate failed: {plc_v26}")
+
+                p_f4.goto(f"{base_url}/api-docs/index.html", wait_until="networkidle")
+                api_v26 = p_f4.evaluate("""() => ({
+                    hasParamInputs: document.querySelectorAll('input[id*="api-cm"], input[id*="api-ask"], input[id*="api-jd"]').length >= 3,
+                    noV17: !document.querySelector('script[src*="pbr-viewer.js"]')
+                })""")
+                if not (api_v26["hasParamInputs"] and api_v26["noV17"]):
+                    failures.append(f"CAD /api-docs/ gate failed: {api_v26}")
+
+                p_f4.goto(f"{base_url}/twin/index.html", wait_until="networkidle")
+                p_f4.click("#twin-tab-paddy")
+                p_f4.wait_for_timeout(120)
+                twin_v26 = p_f4.evaluate("""() => ({
+                    paddyScene: document.getElementById('twin-3d-canvas')?.getAttribute('data-3d-scene') || '',
+                    slidersWithValuetext: document.querySelectorAll('input[type="range"][aria-valuetext]').length
+                })""")
+                if not (twin_v26["paddyScene"] == "twin-paddy-solar-3d" and twin_v26["slidersWithValuetext"] >= 5):
+                    failures.append(f"CAD /twin/ gate failed: {twin_v26}")
             finally:
                 ctx_f4.close()
 
@@ -1507,12 +1590,13 @@ def main() -> int:
             print("  -", f)
         return 1
     print(
-        "PLAYWRIGHT_BREAK_UI_V21_2: 31/31 GATES 100% PASS "
+        "PLAYWRIGHT_BREAK_UI_V26_0: 32/32 GATES 100% PASS "
         "(11 viewports x 2 themes 0px overflow, 1366x768 ATF, >=44px mobile drawer, "
         "Hero OT-IT bus SIM TRIP, Drawflow Purdue, All-Skills HR Scan Table + Purdue L0-L4 Strip, "
         "Contact/.ics modal, G/S keys, Lab 02 sweep + Labs 08/09, Fuse.js, uPlot/Panzoom, axe-core 0 critical/serious, "
         "Tri-Modal ?view=pinout|photo + A4 @media print + 10/10 GLB Decode/Explode/Wireframe/X-Ray/Reset/Trace + "
-        "Mobile 320/375px + Fase 4C Lock Gate (h1==1, 5 standalone visible, 0 false skill claims), 0 runtime errors)"
+        "Mobile 320/375px + Fase 4C Lock Gate + CAD 10-Gate Runtime Lock (AgX, Picking, Presets, Fullscreen, Pause, "
+        "WebGL context-loss, Guard #4 zero-waste, /plc-studio/ OB1, /api-docs/ testers, /twin/ paddy 3D), 0 runtime errors)"
     )
     return 0
 

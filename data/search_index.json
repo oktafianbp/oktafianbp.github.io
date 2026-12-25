@@ -1,0 +1,451 @@
+{
+  "projects": [
+    {
+      "label": "Project 01: 15 kW 3-Phase Motor Protection & Dual-Core Web SCADA",
+      "href": "projects/motor-scada/",
+      "keys": "15 kW 3-Phase Motor Protection & Dual-Core Web SCADA PT Industri Kereta Api (Persero) · Engineering Intern (Individual Build) · Aug 2026 - Present Industrial compressors face nuisance startup trips and network stalls on single-core controllers. I individually built and bench-tested a dual-core ESP32 protection and Web SCADA panel separating 500 ms Modbus protection from a 10 ms Web HMI. 10 ms HMI / 500 ms OT · 7.0 s Debounce (Bench) · 300/5 A CT + NVS Latch ESP32 FreeRTOS Modbus RTU IEC 60947 AC-3 Fuji SC-N2 plc"
+    },
+    {
+      "label": "Project 02: 20 kV Distribution Operations & PDKB Live-Line Reliability",
+      "href": "projects/pln-20kv-pdkb/",
+      "keys": "20 kV Distribution Operations & PDKB Live-Line Reliability PT PLN (Persero) · Engineering Internship (Kerja Praktik) · Oct - Nov 2024 Planned 20 kV feeder shutdowns interrupt downstream customers and inflate utility outage indices. During my PT PLN (Persero) internship, I built Python IEEE 1366 reliability scripts proving Window A SAIDI fell 53.4% and SAIFI fell 68.4%. -53.4% SAIDI (Window A) · -68.4% SAIFI (Window A) · 0 HSE/K3 Incidents · Zero Outages IEEE 1366 20 kV Switchgear PUIL 2020 pandapower power"
+    },
+    {
+      "label": "Project 03: Community-Service Solar LED Lighting Study (RTH Cingkrang)",
+      "href": "projects/kkn-rth-cingkrang-solar/",
+      "keys": "Community-Service Solar LED Lighting Study (RTH Cingkrang) KKN UII Angkatan 70 · Field Technical Team Leader (5 EE Peers) & JUPAMU Co-Author · Jan - Feb 2025 Rural public parks often lack evening lighting because grid trenching and monthly bills exceed village budgets. Leading five Electrical Engineering peers, I deployed six standalone solar LED poles running 11 to 12 hours per night. 6 Solar LED Points · 11 to 12 h/night (~1 Week) · JUPAMU DOI 10.66031 Off-Grid Solar LED Site Mapping Field Testing JUPAMU 1(3) power"
+    },
+    {
+      "label": "Project 04: Enterprise Cost Governance & Pricing Automation Platform",
+      "href": "projects/enterprise-cost-governance/",
+      "keys": "Enterprise Cost Governance & Pricing Automation Platform PT Industri Kereta Api (Persero) · Engineering Intern (Team Build) · Aug 2026 - Present Multi-division railcar cost estimates risk rounding drift and silent post-approval edits in manual spreadsheets. With the PT INKA team, I engineered a Laravel 11 and PHP 8.3 governance platform passing 394 automated tests with SHA-256 audit chains. 394 PHPUnit Tests · -85% ETag Payload · SHA-256 + SoD RBAC Laravel 11 / PHP 8.3 MySQL 8.0 SHA-256 Chain OWASP Top 10 software"
+    },
+    {
+      "label": "Project 05: Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite",
+      "href": "projects/s7-1200-plc-suite/",
+      "keys": "Siemens S7-1200 (CPU 1214) & Beckhoff TwinCAT 3 PLC Suite Universitas Islam Indonesia · Industrial Automation Lab · Jan 2025 Automated bottling lines risk spills and mechanical hazards when conveyors and fill valves energize together. I programmed ten Siemens S7-1200 IEC 61131-3 modules featuring hardwired NC emergency stops and zero overlaps across 10,000 simulated scans. 10 IEC 61131-3 Modules · 0 Overlaps (10k Python Sim) · Hardwired NC E-Stop (%I0.1) Siemens S7-1200 TIA Portal TwinCAT 3 IEC 61131-3 plc"
+    },
+    {
+      "label": "Project 06: Off-Grid Solar 4G LTE Paddy Field Telemetry (UII Thesis)",
+      "href": "projects/solar-paddy-telemetry/",
+      "keys": "Off-Grid Solar 4G LTE Paddy Field Telemetry (UII Thesis) Universitas Islam Indonesia · 2-Person B.Eng. Final Thesis · 2024 - 2025 Remote paddy fields lack mains power and stable Wi-Fi for continuous soil monitoring. In a two-person UII thesis, we built an off-grid 4G LTE solar telemetry pole achieving 93.34% FC-28 moisture accuracy across 50 field samples. 93.34% FC-28 Acc (n = 50) · 12 V 7 Ah SLA + PWM + XL4015 · UII DSpace 123456789/58423 Arduino UNO SIM7000E 4G LTE FC-28 & TCS3200 12 V 7 Ah SLA iiot"
+    },
+    {
+      "label": "Project 07: Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node",
+      "href": "projects/forest-fire-ews/",
+      "keys": "Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node Universitas Islam Indonesia · 2-Person Team Project · Dec 2024 Single gas sensors trigger frequent false wildfire alarms from ambient smoke or heat. Our two-person UII team soldered an autonomous ESP32 three-sensor early-warning node driving local OLED and siren escalation without requiring cloud connectivity. Multi-Sensor Fusion Hardware · 97.8% TPR / -89% FP (Simulation) · 3-Stage OLED + Siren Escalation ESP32 C++ IR Flame + MQ-135 SSD1306 OLED SciPy ROC (Sim) iiot"
+    },
+    {
+      "label": "Project 08: ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
+      "href": "projects/hydroponic-telemetry/",
+      "keys": "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025 Hydroponic pumps suffer dry-run damage when nutrient tank levels drop unnoticed, while basic PHP backends invite SQL injection. I built an ESP32 ultrasonic reservoir monitor paired with a parameterized PHP and MySQLi telemetry portal. HC-SR04 >= 20.0 cm Interlock · Prepared-SQL PHP/MySQL AppSec · 2 Live Hardware Demo Videos ESP32 DHT22 + HC-SR04 PHP / MySQL Prepared SQL iiot"
+    },
+    {
+      "label": "Project 09: Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor",
+      "href": "projects/smart-parking-telemetry/",
+      "keys": "Dual-Controller Smart Parking Occupancy & Thermal Safety Monitor Universitas Islam Indonesia · Embedded Systems · 2024 - 2025 Running multi-sensor parking safety checks and blocking Wi-Fi uploads on one microcontroller delays local alarms. I split real-time sensing and buzzer alerts onto an Arduino Uno bridged over 9,600 bps UART to an ESP8266 gateway. 9,600 bps Dual-MCU UART · 100.00% IR Sep (Simulation) · 4 Sensor Modalities + Blynk Arduino Uno ESP8266 UART TCRT5000 / SW-420 Blynk IoT iiot"
+    }
+  ],
+  "skills": [
+    {
+      "label": "IEC 60947-4-1 AC-3 Motor Panels (L0 core)",
+      "href": "projects/motor-scada/",
+      "keys": "IEC 60947-4-1 AC-3 Motor Panels L0 / Field Power & Protection L0 core"
+    },
+    {
+      "label": "20 kV Distribution & PDKB (L0 core)",
+      "href": "projects/pln-20kv-pdkb/",
+      "keys": "20 kV Distribution & PDKB L0 / Field Power & Protection L0 core"
+    },
+    {
+      "label": "300/5 A CT & Schneider PM2230 (L0 core)",
+      "href": "labs/02-iec60947-motor-inrush-ct/",
+      "keys": "300/5 A CT & Schneider PM2230 L0 / Field Power & Protection L0 core"
+    },
+    {
+      "label": "3-Wire PT100 & MAX31865 (L0 core)",
+      "href": "projects/motor-scada/",
+      "keys": "3-Wire PT100 & MAX31865 L0 / Field Power & Protection L0 core"
+    },
+    {
+      "label": "EL817 5 kV Opto-Isolation (L0 core)",
+      "href": "projects/motor-scada/",
+      "keys": "EL817 5 kV Opto-Isolation L0 / Field Power & Protection L0 core"
+    },
+    {
+      "label": "Off-Grid Solar & 12 V 7 Ah SLA (L0 core)",
+      "href": "projects/solar-paddy-telemetry/",
+      "keys": "Off-Grid Solar & 12 V 7 Ah SLA L0 / Field Power & Protection L0 core"
+    },
+    {
+      "label": "Single-Line Diagrams (IEC 60617) & Panel Layout (L0 core)",
+      "href": "3d-showcase/",
+      "keys": "Single-Line Diagrams (IEC 60617) & Panel Layout L0 / Field Power & Protection L0 core"
+    },
+    {
+      "label": "PUIL 2020 (SNI 0225:2020) (L0 applied)",
+      "href": "projects/motor-scada/",
+      "keys": "PUIL 2020 (SNI 0225:2020) L0 / Field Power & Protection L0 applied"
+    },
+    {
+      "label": "HSE/K3 Live-Line Safety Audit (L0 applied)",
+      "href": "projects/pln-20kv-pdkb/",
+      "keys": "HSE/K3 Live-Line Safety Audit L0 / Field Power & Protection L0 applied"
+    },
+    {
+      "label": "Fuji SC-N2 AC-3 Contactors (L0 applied)",
+      "href": "projects/motor-scada/",
+      "keys": "Fuji SC-N2 AC-3 Contactors L0 / Field Power & Protection L0 applied"
+    },
+    {
+      "label": "PWM SCC & XL4015 Buck DC-DC (L0 applied)",
+      "href": "projects/solar-paddy-telemetry/",
+      "keys": "PWM SCC & XL4015 Buck DC-DC L0 / Field Power & Protection L0 applied"
+    },
+    {
+      "label": "Electronic System Design & Signal Conditioning (L0 applied)",
+      "href": "projects/motor-scada/",
+      "keys": "Electronic System Design & Signal Conditioning L0 / Field Power & Protection L0 applied"
+    },
+    {
+      "label": "ETAP Load-Flow (Exposure / Coursework) (L0 exposure)",
+      "href": "about/",
+      "keys": "ETAP Load-Flow (Exposure / Coursework) L0 / Field Power & Protection L0 exposure"
+    },
+    {
+      "label": "LTspice & Proteus (Exposure / Coursework) (L0 exposure)",
+      "href": "about/",
+      "keys": "LTspice & Proteus (Exposure / Coursework) L0 / Field Power & Protection L0 exposure"
+    },
+    {
+      "label": "AutoCAD Electrical (Exposure) (L0 exposure)",
+      "href": "projects/motor-scada/",
+      "keys": "AutoCAD Electrical (Exposure) L0 / Field Power & Protection L0 exposure"
+    },
+    {
+      "label": "Blender 4.2 Parametric CAD (L0 exposure)",
+      "href": "3d-showcase/",
+      "keys": "Blender 4.2 Parametric CAD L0 / Field Power & Protection L0 exposure"
+    },
+    {
+      "label": "Electric Vehicle (EV) Powertrain Fundamentals (Exposure) (L0 exposure)",
+      "href": "about/",
+      "keys": "Electric Vehicle (EV) Powertrain Fundamentals (Exposure) L0 / Field Power & Protection L0 exposure"
+    },
+    {
+      "label": "Siemens SIMATIC S7-1200 (L1 core)",
+      "href": "projects/s7-1200-plc-suite/",
+      "keys": "Siemens SIMATIC S7-1200 L1 / PLC & Embedded Control L1 core"
+    },
+    {
+      "label": "TIA Portal (LAD / FBD / SCL) (L1 core)",
+      "href": "labs/06-plc-s7-1200-scan-interlock/",
+      "keys": "TIA Portal (LAD / FBD / SCL) L1 / PLC & Embedded Control L1 core"
+    },
+    {
+      "label": "IEC 61131-3 Safety Interlocks (L1 core)",
+      "href": "labs/06-plc-s7-1200-scan-interlock/",
+      "keys": "IEC 61131-3 Safety Interlocks L1 / PLC & Embedded Control L1 core"
+    },
+    {
+      "label": "ESP32 Dual-Core FreeRTOS (L1 core)",
+      "href": "projects/motor-scada/",
+      "keys": "ESP32 Dual-Core FreeRTOS L1 / PLC & Embedded Control L1 core"
+    },
+    {
+      "label": "Arduino C/C++ Firmware (L1 core)",
+      "href": "projects/smart-parking-telemetry/",
+      "keys": "Arduino C/C++ Firmware L1 / PLC & Embedded Control L1 core"
+    },
+    {
+      "label": "Beckhoff TwinCAT 3 (ST) (L1 applied)",
+      "href": "projects/s7-1200-plc-suite/",
+      "keys": "Beckhoff TwinCAT 3 (ST) L1 / PLC & Embedded Control L1 applied"
+    },
+    {
+      "label": "Python 10k-Scan PLC Fuzzer (Sim) (L1 applied)",
+      "href": "labs/06-plc-s7-1200-scan-interlock/",
+      "keys": "Python 10k-Scan PLC Fuzzer (Sim) L1 / PLC & Embedded Control L1 applied"
+    },
+    {
+      "label": "NVS Flash Fault Latching (L1 applied)",
+      "href": "projects/motor-scada/",
+      "keys": "NVS Flash Fault Latching L1 / PLC & Embedded Control L1 applied"
+    },
+    {
+      "label": "HC-SR04 / TCRT5000 / DHT22 (L1 applied)",
+      "href": "projects/hydroponic-telemetry/",
+      "keys": "HC-SR04 / TCRT5000 / DHT22 L1 / PLC & Embedded Control L1 applied"
+    },
+    {
+      "label": "MQ-135 / IR Flame / SSD1306 (L1 applied)",
+      "href": "projects/forest-fire-ews/",
+      "keys": "MQ-135 / IR Flame / SSD1306 L1 / PLC & Embedded Control L1 applied"
+    },
+    {
+      "label": "Control Systems & Industrial Instrumentation (L1 applied)",
+      "href": "projects/s7-1200-plc-suite/",
+      "keys": "Control Systems & Industrial Instrumentation L1 / PLC & Embedded Control L1 applied"
+    },
+    {
+      "label": "TwinCAT 3 Scope / Simulation (Exposure) (L1 exposure)",
+      "href": "projects/s7-1200-plc-suite/",
+      "keys": "TwinCAT 3 Scope / Simulation (Exposure) L1 / PLC & Embedded Control L1 exposure"
+    },
+    {
+      "label": "ESP8266 Dual-MCU UART (L1 exposure)",
+      "href": "projects/smart-parking-telemetry/",
+      "keys": "ESP8266 Dual-MCU UART L1 / PLC & Embedded Control L1 exposure"
+    },
+    {
+      "label": "Hysteresis & Threshold Control Loops (L1 exposure)",
+      "href": "projects/s7-1200-plc-suite/",
+      "keys": "Hysteresis & Threshold Control Loops L1 / PLC & Embedded Control L1 exposure"
+    },
+    {
+      "label": "Modbus RTU (EIA/TIA-485-A) (L2 core)",
+      "href": "projects/motor-scada/",
+      "keys": "Modbus RTU (EIA/TIA-485-A) L2 / Fieldbus, SCADA & IIoT L2 core"
+    },
+    {
+      "label": "WebSocket HMI (10 ms Core 0) (L2 core)",
+      "href": "scada/",
+      "keys": "WebSocket HMI (10 ms Core 0) L2 / Fieldbus, SCADA & IIoT L2 core"
+    },
+    {
+      "label": "ANSI/ISA-101 / IEC 63303 HMI (L2 core)",
+      "href": "scada/",
+      "keys": "ANSI/ISA-101 / IEC 63303 HMI L2 / Fieldbus, SCADA & IIoT L2 core"
+    },
+    {
+      "label": "ANSI/ISA-18.2 Alarm Tiers (L2 core)",
+      "href": "scada/",
+      "keys": "ANSI/ISA-18.2 Alarm Tiers L2 / Fieldbus, SCADA & IIoT L2 core"
+    },
+    {
+      "label": "SIM7000E 4G LTE / NB-IoT (L2 core)",
+      "href": "projects/solar-paddy-telemetry/",
+      "keys": "SIM7000E 4G LTE / NB-IoT L2 / Fieldbus, SCADA & IIoT L2 core"
+    },
+    {
+      "label": "MQTT Telemetry (ThingsBoard) (L2 applied)",
+      "href": "projects/motor-scada/",
+      "keys": "MQTT Telemetry (ThingsBoard) L2 / Fieldbus, SCADA & IIoT L2 applied"
+    },
+    {
+      "label": "MikroTik VLAN / Routing (UKK) (L2 applied)",
+      "href": "about/",
+      "keys": "MikroTik VLAN / Routing (UKK) L2 / Fieldbus, SCADA & IIoT L2 applied"
+    },
+    {
+      "label": "Wireshark Packet Diagnostics (L2 applied)",
+      "href": "about/",
+      "keys": "Wireshark Packet Diagnostics L2 / Fieldbus, SCADA & IIoT L2 applied"
+    },
+    {
+      "label": "Blynk Cloud & SMS Push (L2 applied)",
+      "href": "projects/solar-paddy-telemetry/",
+      "keys": "Blynk Cloud & SMS Push L2 / Fieldbus, SCADA & IIoT L2 applied"
+    },
+    {
+      "label": "9,600 bps UART Multiplexing (L2 applied)",
+      "href": "projects/smart-parking-telemetry/",
+      "keys": "9,600 bps UART Multiplexing L2 / Fieldbus, SCADA & IIoT L2 applied"
+    },
+    {
+      "label": "Cisco & MikroTik Routing/VLAN (TKJ UKK SRK/479) (L2 applied)",
+      "href": "about/",
+      "keys": "Cisco & MikroTik Routing/VLAN (TKJ UKK SRK/479) L2 / Fieldbus, SCADA & IIoT L2 applied"
+    },
+    {
+      "label": "LAN/WAN, Fiber Optics & Linux/Windows Server (L2 applied)",
+      "href": "about/",
+      "keys": "LAN/WAN, Fiber Optics & Linux/Windows Server L2 / Fieldbus, SCADA & IIoT L2 applied"
+    },
+    {
+      "label": "IEC 62443-3-2 Segmentation (Exposure) (L2 exposure)",
+      "href": "skills/",
+      "keys": "IEC 62443-3-2 Segmentation (Exposure) L2 / Fieldbus, SCADA & IIoT L2 exposure"
+    },
+    {
+      "label": "NIST SP 800-82 Rev. 3 (Exposure) (L2 exposure)",
+      "href": "skills/",
+      "keys": "NIST SP 800-82 Rev. 3 (Exposure) L2 / Fieldbus, SCADA & IIoT L2 exposure"
+    },
+    {
+      "label": "OPC UA Concepts (Exposure) (L2 exposure)",
+      "href": "skills/",
+      "keys": "OPC UA Concepts (Exposure) L2 / Fieldbus, SCADA & IIoT L2 exposure"
+    },
+    {
+      "label": "Laravel 11 / PHP 8.3 (L3 core)",
+      "href": "projects/enterprise-cost-governance/",
+      "keys": "Laravel 11 / PHP 8.3 L3 / Enterprise Fullstack & AppSec L3 core"
+    },
+    {
+      "label": "MySQL 8.0 (InnoDB / SQL) (L3 core)",
+      "href": "projects/enterprise-cost-governance/",
+      "keys": "MySQL 8.0 (InnoDB / SQL) L3 / Enterprise Fullstack & AppSec L3 core"
+    },
+    {
+      "label": "REST API (OpenAPI 3.1) (L3 core)",
+      "href": "projects/enterprise-cost-governance/",
+      "keys": "REST API (OpenAPI 3.1) L3 / Enterprise Fullstack & AppSec L3 core"
+    },
+    {
+      "label": "HTML5 / Modern CSS / Vanilla JS (L3 core)",
+      "href": "labs/07-design-system-oklch-apca/",
+      "keys": "HTML5 / Modern CSS / Vanilla JS L3 / Enterprise Fullstack & AppSec L3 core"
+    },
+    {
+      "label": "PHPUnit & Pytest (394+ Tests) (L3 core)",
+      "href": "projects/enterprise-cost-governance/",
+      "keys": "PHPUnit & Pytest (394+ Tests) L3 / Enterprise Fullstack & AppSec L3 core"
+    },
+    {
+      "label": "OWASP Top 10 / ASVS 5.0 (L3 applied)",
+      "href": "projects/enterprise-cost-governance/",
+      "keys": "OWASP Top 10 / ASVS 5.0 L3 / Enterprise Fullstack & AppSec L3 applied"
+    },
+    {
+      "label": "SHA-256 Append-Only Audit (L3 applied)",
+      "href": "labs/04-cost-governance-var-sha256/",
+      "keys": "SHA-256 Append-Only Audit L3 / Enterprise Fullstack & AppSec L3 applied"
+    },
+    {
+      "label": "RBAC & SoD Write-Locks (L3 applied)",
+      "href": "projects/enterprise-cost-governance/",
+      "keys": "RBAC & SoD Write-Locks L3 / Enterprise Fullstack & AppSec L3 applied"
+    },
+    {
+      "label": "HTTP 304 ETag Caching (L3 applied)",
+      "href": "projects/enterprise-cost-governance/",
+      "keys": "HTTP 304 ETag Caching L3 / Enterprise Fullstack & AppSec L3 applied"
+    },
+    {
+      "label": "W3C DTCG OKLCH & WCAG 2.2 AA (L3 applied)",
+      "href": "labs/07-design-system-oklch-apca/",
+      "keys": "W3C DTCG OKLCH & WCAG 2.2 AA L3 / Enterprise Fullstack & AppSec L3 applied"
+    },
+    {
+      "label": "RFC 9457 Problem JSON (L3 exposure)",
+      "href": "#telemetry",
+      "keys": "RFC 9457 Problem JSON L3 / Enterprise Fullstack & AppSec L3 exposure"
+    },
+    {
+      "label": "OpenAPI 3.1 & Edge API Contracts (L3 exposure)",
+      "href": "api-docs/",
+      "keys": "OpenAPI 3.1 & Edge API Contracts L3 / Enterprise Fullstack & AppSec L3 exposure"
+    },
+    {
+      "label": "Python (NumPy / SciPy / Matplotlib) (L4 core)",
+      "href": "labs/",
+      "keys": "Python (NumPy / SciPy / Matplotlib) L4 / Edge Cloud, Data & AI Automation L4 core"
+    },
+    {
+      "label": "GitHub Actions CI/CD (SHA-Pinned) (L4 core)",
+      "href": "#telemetry",
+      "keys": "GitHub Actions CI/CD (SHA-Pinned) L4 / Edge Cloud, Data & AI Automation L4 core"
+    },
+    {
+      "label": "GitLab CI/CD & Dual-Forge (L4 core)",
+      "href": "#telemetry",
+      "keys": "GitLab CI/CD & Dual-Forge L4 / Edge Cloud, Data & AI Automation L4 core"
+    },
+    {
+      "label": "Google Colab Pro Notebooks (L4 core)",
+      "href": "labs/",
+      "keys": "Google Colab Pro Notebooks L4 / Edge Cloud, Data & AI Automation L4 core"
+    },
+    {
+      "label": "Gaussian Naive Bayes / TinyML (L4 core)",
+      "href": "labs/03-edge-tinyml-emlearn-quantization/",
+      "keys": "Gaussian Naive Bayes / TinyML L4 / Edge Cloud, Data & AI Automation L4 core"
+    },
+    {
+      "label": "pandapower & pvlib (L4 applied)",
+      "href": "labs/01-pln-20kv-pdkb-solar-lcoe/",
+      "keys": "pandapower & pvlib L4 / Edge Cloud, Data & AI Automation L4 applied"
+    },
+    {
+      "label": "emlearn C99 Quantization (L4 applied)",
+      "href": "labs/03-edge-tinyml-emlearn-quantization/",
+      "keys": "emlearn C99 Quantization L4 / Edge Cloud, Data & AI Automation L4 applied"
+    },
+    {
+      "label": "Monte Carlo VaR (100k Trials) (L4 applied)",
+      "href": "labs/04-cost-governance-var-sha256/",
+      "keys": "Monte Carlo VaR (100k Trials) L4 / Edge Cloud, Data & AI Automation L4 applied"
+    },
+    {
+      "label": "Cloudflare Pages Functions (L4 applied)",
+      "href": "#telemetry",
+      "keys": "Cloudflare Pages Functions L4 / Edge Cloud, Data & AI Automation L4 applied"
+    },
+    {
+      "label": "Playwright + axe-core QA (L4 applied)",
+      "href": "#telemetry",
+      "keys": "Playwright + axe-core QA L4 / Edge Cloud, Data & AI Automation L4 applied"
+    },
+    {
+      "label": "Docker & Linux CLI (L4 applied)",
+      "href": "skills/",
+      "keys": "Docker & Linux CLI L4 / Edge Cloud, Data & AI Automation L4 applied"
+    },
+    {
+      "label": "marimo Pyodide WASM (L4 applied)",
+      "href": "labs/02-iec60947-motor-inrush-ct/wasm/",
+      "keys": "marimo Pyodide WASM L4 / Edge Cloud, Data & AI Automation L4 applied"
+    },
+    {
+      "label": "Engineering Project Management & ML Classification (L4 applied)",
+      "href": "labs/03-edge-tinyml-emlearn-quantization/",
+      "keys": "Engineering Project Management & ML Classification L4 / Edge Cloud, Data & AI Automation L4 applied"
+    },
+    {
+      "label": "MATLAB / Simulink (Exposure / Coursework) (L4 exposure)",
+      "href": "about/",
+      "keys": "MATLAB / Simulink (Exposure / Coursework) L4 / Edge Cloud, Data & AI Automation L4 exposure"
+    },
+    {
+      "label": "CycloneDX 1.6 SBOM & Gitleaks (L4 exposure)",
+      "href": "#telemetry",
+      "keys": "CycloneDX 1.6 SBOM & Gitleaks L4 / Edge Cloud, Data & AI Automation L4 exposure"
+    },
+    {
+      "label": "Docs-as-Code (Jinja2 / WeasyPrint PDF) (L4 exposure)",
+      "href": "#dossier",
+      "keys": "Docs-as-Code (Jinja2 / WeasyPrint PDF) L4 / Edge Cloud, Data & AI Automation L4 exposure"
+    }
+  ],
+  "standards": [
+    {
+      "label": "Standard: Motor & Panel Protection - IEC 60947-4-1 AC-3, IEC 62053-21, IEC 60751, FMEA, PUIL 2020 (SNI 0225:2020)",
+      "keys": "Motor & Panel Protection IEC 60947-4-1 AC-3, IEC 62053-21, IEC 60751, FMEA, PUIL 2020 (SNI 0225:2020) Schneider PM2220/2230, 300/5 A CT, Fuji SC-N2, PT100 + MAX31865, EL817"
+    },
+    {
+      "label": "Standard: Electrical Design & SLD - IEC 60617 Graphical Symbols, IEC 60445 / PUIL 2020 Conductor Coding, IEC 60204-1 Control Wiring, ISO 13850 E-Stop",
+      "keys": "Electrical Design & SLD IEC 60617 Graphical Symbols, IEC 60445 / PUIL 2020 Conductor Coding, IEC 60204-1 Control Wiring, ISO 13850 E-Stop Single-Line Diagrams (SLD), Panel Layout & Wiring, Electronic System Design, Blender 4.2 Parametric CAD, AutoCAD/ETAP/LTspice/Proteus (Exposure)"
+    },
+    {
+      "label": "Standard: Power Grid & Solar PV - IEEE 1366 (Window A SAIDI/SAIFI), 20 kV HSE/K3 Live-Line, PUIL 2020 (SNI 0225:2020)",
+      "keys": "Power Grid & Solar PV IEEE 1366 (Window A SAIDI/SAIFI), 20 kV HSE/K3 Live-Line, PUIL 2020 (SNI 0225:2020) PMT/LBS/DS switchgear, PWM SCC & SLA power rails, pandapower, pvlib, ETAP, MATLAB"
+    },
+    {
+      "label": "Standard: Industrial Automation - IEC 61131-3 (LAD/FBD/SCL), ANSI/ISA-101 / IEC 63303 & ISA-18.2",
+      "keys": "Industrial Automation IEC 61131-3 (LAD/FBD/SCL), ANSI/ISA-101 / IEC 63303 & ISA-18.2 Siemens S7-1200 (TIA Portal LAD/FBD/SCL), Beckhoff TwinCAT 3, AutoCAD Electrical (Exposure)"
+    },
+    {
+      "label": "Standard: IIoT & Edge ML - FreeRTOS fixed-interval tasks, MQTT ThingsBoard telemetry",
+      "keys": "IIoT & Edge ML FreeRTOS fixed-interval tasks, MQTT ThingsBoard telemetry ESP32, Arduino UNO, MAX485 RS-485 Modbus RTU, SIM7000E 4G LTE, emlearn C99"
+    },
+    {
+      "label": "Standard: Enterprise Software & OT-IT - Aligned with RBAC Segregation of Duties, OWASP Top 10, ASVS 5.0, NIST SP 800-82",
+      "keys": "Enterprise Software & OT-IT Aligned with RBAC Segregation of Duties, OWASP Top 10, ASVS 5.0, NIST SP 800-82 Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, GitLab/GitHub CI, CycloneDX 1.6"
+    },
+    {
+      "label": "Standard: Documentation & Comms - ISO 24495-1 Plain Language, Diataxis, C4, MADR v4, BIPM SI",
+      "keys": "Documentation & Comms ISO 24495-1 Plain Language, Diataxis, C4, MADR v4, BIPM SI English FEED/FAT/SAT coordination, MikroTik UKK (SRK/479)"
+    }
+  ]
+}

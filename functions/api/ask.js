@@ -109,7 +109,7 @@ async function handleQuery(rawQuery, mode, context) {
 
   if (!q) {
     return new Response(JSON.stringify({
-      version: "21.4.1",
+      version: "2.1.0",
       grounded: true,
       source_verified: true,
       candidate: "Oktafian Bayu Prakosa, S.T.",
@@ -124,14 +124,14 @@ async function handleQuery(rawQuery, mode, context) {
   const bestRow = ranked[0];
   if (!bestRow || bestRow.score < 3) {
     return new Response(JSON.stringify({
-      version: "21.4.1",
+      version: "2.1.0",
       grounded: true,
       source_verified: true,
       matched_intent: null,
       answer_en: "That topic is outside Oktafian's verified CV, PT PLN, PT INKA (Persero), UII Thesis, MADR ADRs, and JUPAMU DOI records. To avoid guessing, please contact ooktafian77@gmail.com directly or ask about 20 kV PDKB, 15 kW Motor SCADA, Siemens S7-1200, Laravel 11 / SHA-256, UII Thesis, Remote MCP, TOEFL 590, or availability.",
       answer_id: "Topik tersebut berada di luar data terverifikasi (CV, PT PLN, PT INKA (Persero), Skripsi UII, ADR, dan DOI JUPAMU). Agar tidak mengarang fakta, silakan hubungi ooktafian77@gmail.com langsung atau tanyakan soal PDKB 20 kV, Motor SCADA 15 kW, PLC S7-1200, Laravel SHA-256, Remote MCP, TOEFL 590, atau kesiapan relokasi.",
       citations: [
-        { label: "Direct Contact & D1 Inbox", href: "https://oktafianbp.github.io/#dossier" },
+        { label: "Experience & Contact", href: "https://oktafianbp.github.io/about/" },
         { label: "JSON Resume v1.0", href: "https://oktafianbp.github.io/resume.json" },
       ],
       suggested_questions: intents.slice(0, 5).map((x) => ({ id: x.id, q_en: x.q_en, q_id: x.q_id })),
@@ -175,7 +175,7 @@ async function handleQuery(rawQuery, mode, context) {
     .map((it) => ({ id: it.id, q_en: it.q_en, q_id: it.q_id }));
 
   return new Response(JSON.stringify({
-    version: "21.4.1",
+    version: "2.1.0",
     grounded: true,
     synthesis_mode: synthesisMode,
     total_kb_chunks: intents.length,

@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="05 Siemens S7-1200 Automated Milk-Filling &amp; Thermal Interlock PLC - STATUS: DERIVED FROM FIRMWARE">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="svg-title-05 svg-desc-05">
+<title id="svg-title-05">05 Siemens S7-1200 Automated Milk-Filling &amp; Thermal Interlock PLC - STATUS: DERIVED FROM FIRMWARE</title>
+<desc id="svg-desc-05">CPU 1214C DC/DC/DC I/O Tag Allocation, Fail-Safe E-Stop &amp; Mutual Exclusion. Source: FB_MilkFillingLine.scl, FC_AnalogScaling.scl, s7_1200_io_tag_table.csv | Units: BIPM SI (V, s, °C, L). Verification: 10 IEC 61131-3 modules + 10,000-scan Python invariant fuzzer (Simulation: 0 conveyor/solenoid overlap states)</desc>
 <defs>
 <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECE8" stroke-width="0.65"/>

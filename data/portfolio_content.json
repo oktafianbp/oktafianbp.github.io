@@ -46,7 +46,7 @@
         "url": "https://drive.google.com/file/d/1B1XJzpXz8K2oT6LGUUatet3S9i-Sa73w/view?usp=sharing"
       }
     },
-    "version": "21.4.1",
+    "version": "2.1.0",
     "resume_json_url": "resume.json",
     "llms_full_url": "llms-full.txt"
   },
@@ -60,9 +60,9 @@
     },
     "cta_secondary": {
       "label": "Explore All 9 Case Studies",
-      "href": "#work"
+      "href": "projects/"
     },
-    "proof_strip": "9 Commissioned & Bench Projects · 9 Colab Pro Labs (+2 Python WASM) · 10/10 Public CI Green · 10 Blender 3D GLBs"
+    "proof_strip": "PT INKA 15 kW SCADA & 394-Test Cost Platform · PT PLN 20 kV PDKB (0 HSE/K3) · Siemens S7-1200 PLC · UII Thesis & JUPAMU DOI"
   },
   "kpi_strip": [
     {
@@ -456,8 +456,8 @@
       "is_primary": true,
       "badge": "20 kV UTILITY DISTRIBUTION · IEEE 1366",
       "title": "20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "org": "PT PLN UP3 Surakarta · Engineering Internship (Kerja Praktik) · Oct - Nov 2024",
-      "summary": "Supported HSE/K3-governed 20 kV switchgear standby alongside ULTG, UP3, and vendor teams during PEPARNAS XVII (zero unplanned outages, zero HSE/K3 incidents), and individually built Python IEEE 1366 and pandapower scripts auditing 2024 PDKB reliability under Window A (Jan + Mar-Jun): -53.4% aggregate SAIDI and -68.4% aggregate SAIFI.",
+      "org": "PT PLN (Persero) · Engineering Internship (Kerja Praktik) · Oct - Nov 2024",
+      "summary": "Supported HSE/K3-governed 20 kV switchgear standby alongside utility distribution and vendor teams during PEPARNAS XVII (zero unplanned outages, zero HSE/K3 incidents), and individually built Python IEEE 1366 and pandapower scripts auditing 2024 PDKB reliability under Window A (Jan + Mar-Jun): -53.4% aggregate SAIDI and -68.4% aggregate SAIFI.",
       "metrics": [
         "-53.4% SAIDI (Window A)",
         "-68.4% SAIFI (Window A)",
@@ -499,7 +499,7 @@
         "alt_id": "Diagram satu garis penyulang distribusi 20 kV dengan PMT, LBS, DS, dan jumper bypass bertegangan PDKB"
       },
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/ieee1366_pdkb_analyzer.py",
-      "context": "Utility distribution crews face a constant tension between maintaining energized 20 kV feeders and preventing customer blackouts. During the national PEPARNAS XVII event at PT PLN UP3 Surakarta, live 20 kV switchgear required strict [[HSE|Health, Safety, and Environment]] standby alongside ULTG, UP3, and vendor teams so critical venues stayed continuously energized. Using provided 2024 operational Excel logs, I independently wrote Python [[IEEE 1366|IEEE Guide for Electric Power Distribution Reliability Indices]] and `pandapower` scripts to quantify [[PDKB|Pekerjaan Dalam Keadaan Bertegangan (Live-Line Maintenance)]] performance honestly. Excluding February, which lacks a non-PDKB baseline, isolates one uniform five-month Window A dataset without mixing denominators.",
+      "context": "Utility distribution crews face a constant tension between maintaining energized 20 kV feeders and preventing customer blackouts. During the national PEPARNAS XVII event at PT PLN (Persero), live 20 kV switchgear required strict [[HSE|Health, Safety, and Environment]] standby alongside utility distribution and vendor teams so critical venues stayed continuously energized. Using provided 2024 operational Excel logs, I independently wrote Python [[IEEE 1366|IEEE Guide for Electric Power Distribution Reliability Indices]] and `pandapower` scripts to quantify [[PDKB|Pekerjaan Dalam Keadaan Bertegangan (Live-Line Maintenance)]] performance honestly. Excluding February, which lacks a non-PDKB baseline, isolates one uniform five-month Window A dataset without mixing denominators.",
       "constraints": [
         {
           "title": "Energized 20 kV HSE/K3 Safety",
@@ -560,9 +560,9 @@
         },
         {
           "metric": "PEPARNAS XVII Standby Continuity & HSE/K3",
-          "target": "Zero outages & zero safety incidents with ULTG, UP3 & vendor teams",
+          "target": "Zero outages & zero safety incidents with utility distribution and vendor teams",
           "verified": "0 unplanned outages · 0 HSE/K3 incidents",
-          "method": "Field Standby Attendance (PT PLN UP3 Surakarta)",
+          "method": "Field Standby Attendance (PT PLN (Persero))",
           "badge_code": "FIELD"
         },
         {
@@ -648,11 +648,11 @@
         "rev_b_label": "Audited Analytics Pipeline (Rev B · Reproducible CI)",
         "rev_b": "Deterministic individual Python IEEE 1366 Window A analyzer (`src/ieee1366_pdkb_analyzer.py`) + individual `pandapower` 20 kV radial feeder voltage-profile simulation + CI quarantine blocking unreconciled kWh totals."
       },
-      "card_summary": "Planned 20 kV feeder shutdowns interrupt downstream customers and inflate utility outage indices. During my PT PLN UP3 Surakarta internship, I built Python IEEE 1366 reliability scripts proving Window A SAIDI fell 53.4% and SAIFI fell 68.4%.",
-      "ownership": "Individual Python IEEE 1366 & pandapower scripts (from provided Excel logs); PEPARNAS XVII 20 kV standby with ULTG, UP3 & vendor teams",
-      "hero_summary": "Scheduled 20 kV feeder shutdowns cut downstream power and raise utility outage indices. During my Engineering Internship (Kerja Praktik) at PT PLN UP3 Surakarta, I supported PEPARNAS XVII 20 kV standby with ULTG, UP3, and vendor teams. I also individually built Python IEEE 1366 and pandapower scripts verifying Window A SAIDI fell 53.4% and SAIFI fell 68.4%.",
+      "card_summary": "Planned 20 kV feeder shutdowns interrupt downstream customers and inflate utility outage indices. During my PT PLN (Persero) internship, I built Python IEEE 1366 reliability scripts proving Window A SAIDI fell 53.4% and SAIFI fell 68.4%.",
+      "ownership": "Individual Python IEEE 1366 & pandapower scripts (from provided Excel logs); PEPARNAS XVII 20 kV standby with utility distribution and vendor teams",
+      "hero_summary": "Scheduled 20 kV feeder shutdowns cut downstream power and raise utility outage indices. During my Engineering Internship (Kerja Praktik) at PT PLN (Persero), I supported PEPARNAS XVII 20 kV standby with utility distribution and vendor teams. I also individually built Python IEEE 1366 and pandapower scripts verifying Window A SAIDI fell 53.4% and SAIFI fell 68.4%.",
       "context_paragraphs": [
-        "Utility distribution crews balance energized 20 kV maintenance against customer blackouts. During PEPARNAS XVII at PT PLN UP3 Surakarta, live 20 kV switchgear required strict [[HSE|Health, Safety, and Environment]] standby. ULTG, UP3, and vendor teams kept critical venues continuously energized.",
+        "Utility distribution crews balance energized 20 kV maintenance against customer blackouts. During PEPARNAS XVII at PT PLN (Persero), live 20 kV switchgear required strict [[HSE|Health, Safety, and Environment]] standby. utility distribution and vendor teams kept critical venues continuously energized.",
         "Using provided 2024 operational Excel logs, I independently built Python [[IEEE 1366|IEEE Guide for Electric Power Distribution Reliability Indices]] and `pandapower` scripts to audit [[PDKB|Pekerjaan Dalam Keadaan Bertegangan (Live-Line Maintenance)]] performance. Excluding February (missing non-PDKB baseline) isolates one uniform five-month Window A dataset."
       ],
       "system_flow": [
@@ -717,11 +717,11 @@
         "scope_items": [
           {
             "lead": "Ownership",
-            "detail": "Python IEEE 1366 & `pandapower` scripts written individually; PEPARNAS XVII standby performed with ULTG, UP3 & vendor teams"
+            "detail": "Python IEEE 1366 & `pandapower` scripts written individually; PEPARNAS XVII standby performed with utility distribution and vendor teams"
           },
           {
             "lead": "Public Disclosure",
-            "detail": "PT PLN UP3 Surakarta approved for public listing; feeder IDs, substation tags & customer records stay anonymized"
+            "detail": "PT PLN (Persero) approved for public listing; feeder IDs, substation tags & customer records stay anonymized"
           },
           {
             "lead": "Ledger Quarantine",
@@ -1048,7 +1048,7 @@
       "stack": [
         "Laravel 11 / PHP 8.3",
         "MySQL 8.0",
-        "OWASP Top 10:2025",
+        "OWASP Top 10",
         "SHA-256 Chain"
       ],
       "cover_img": "assets/media/p2_portal_concept.webp",
@@ -1476,7 +1476,7 @@
       ],
       "equation": "Safety Invariant: NOT (%Q0.0_Conveyor AND %Q0.1_FillValve) AND (NOT %I0.1_NC_EStop => ALL %Q = FALSE)",
       "code_lang": "IEC 61131-3 SCL (Verbatim FB_MilkFillingLine.scl)",
-      "code_snippet": "FUNCTION_BLOCK \"FB_MilkFillingLine\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      iStart : Bool;          // %I0.0 Start Pushbutton (NO)\n      iStopNC : Bool;         // %I0.1 Stop / Emergency Stop (NC healthy = TRUE)\n      iBottleSensor : Bool;   // %I0.2 Photoelectric Bottle Sensor\n      iTankTempC : Real;      // Scaled tank temperature (deg C)\n      iTankLevelL : Real;     // Scaled milk tank volume (Liters)\n   END_VAR\n\n   VAR_OUTPUT\n      qConveyor : Bool;       // %Q0.0 Conveyor Motor\n      qFillValve : Bool;      // %Q0.1 Bottle Filling Solenoid\n      qHeater : Bool;         // %Q0.4 Tank Heater (< 63.0 C)\n      qAlarm : Bool;          // %Q0.5 Operator Alarm Beacon\n      qRefillValve : Bool;    // %Q0.6 Supply Refill Valve (< 50.0 L)\n   END_VAR\n\n   VAR\n      statRunLatch : Bool := FALSE;\n      statDwellActive : Bool := FALSE;\n      statPrevBottle : Bool := FALSE;\n      tonFillDwell : TON;\n   END_VAR\n\nBEGIN\n   // Hardwired fail-safe stop priority: immediately de-energize all outputs\n   IF NOT #iStopNC THEN\n      #statRunLatch := FALSE;\n      #statDwellActive := FALSE;\n      #qConveyor := FALSE;\n      #qFillValve := FALSE;\n      #qHeater := FALSE;\n      #qRefillValve := FALSE;\n      #qAlarm := TRUE;\n      #statPrevBottle := #iBottleSensor;\n      RETURN;\n   END_IF;\n\n   IF #iStart THEN\n      #statRunLatch := TRUE;\n   END_IF;\n\n   // Rising-edge bottle detection pauses conveyor for 5 s volumetric fill dwell\n   IF #statRunLatch AND #iBottleSensor AND NOT #statPrevBottle AND NOT #statDwellActive THEN\n      #statDwellActive := TRUE;\n   END_IF;\n   #statPrevBottle := #iBottleSensor;\n\n   #tonFillDwell(IN := #statDwellActive AND #statRunLatch,\n                 PT := T#5S);\n\n   IF #tonFillDwell.Q THEN\n      #statDwellActive := FALSE;\n   END_IF;\n\n   // Mutual exclusion: conveyor runs ONLY when dwell/fill is inactive\n   #qConveyor := #statRunLatch AND NOT #statDwellActive;\n   #qFillValve := #statRunLatch AND #statDwellActive AND NOT #qConveyor;\n\n   // Closed-loop thermal and tank inventory safeguards\n   #qHeater := #statRunLatch AND (#iTankTempC < 63.0);\n   #qRefillValve := #statRunLatch AND (#iTankLevelL < 50.0);\n   #qAlarm := (#statRunLatch AND (#iTankLevelL < 50.0));\nEND_FUNCTION_BLOCK",
+      "code_snippet": "FUNCTION_BLOCK \"FB_MilkFillingLine\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      iStart : Bool;          // %I0.0 Start Pushbutton (NO)\n      iStopNC : Bool;         // %I0.1 Stop / Emergency Stop (NC healthy = TRUE)\n      iBottleSensor : Bool;   // %I0.2 Photoelectric Bottle Sensor\n      iTankTempC : Real;      // Scaled tank temperature (deg C)\n      iTankLevelL : Real;     // Scaled milk tank volume (Liters)\n   END_VAR\n\n   VAR_OUTPUT\n      qConveyor : Bool;       // %Q0.0 Conveyor Motor\n      qFillValve : Bool;      // %Q0.1 Bottle Filling Solenoid\n      qHeater : Bool;         // %Q0.4 Tank Heater (< 63.0 °C)\n      qAlarm : Bool;          // %Q0.5 Operator Alarm Beacon\n      qRefillValve : Bool;    // %Q0.6 Supply Refill Valve (< 50.0 L)\n   END_VAR\n\n   VAR\n      statRunLatch : Bool := FALSE;\n      statDwellActive : Bool := FALSE;\n      statPrevBottle : Bool := FALSE;\n      tonFillDwell : TON;\n   END_VAR\n\nBEGIN\n   // Hardwired fail-safe stop priority: immediately de-energize all outputs\n   IF NOT #iStopNC THEN\n      #statRunLatch := FALSE;\n      #statDwellActive := FALSE;\n      #qConveyor := FALSE;\n      #qFillValve := FALSE;\n      #qHeater := FALSE;\n      #qRefillValve := FALSE;\n      #qAlarm := TRUE;\n      #statPrevBottle := #iBottleSensor;\n      RETURN;\n   END_IF;\n\n   IF #iStart THEN\n      #statRunLatch := TRUE;\n   END_IF;\n\n   // Rising-edge bottle detection pauses conveyor for 5 s volumetric fill dwell\n   IF #statRunLatch AND #iBottleSensor AND NOT #statPrevBottle AND NOT #statDwellActive THEN\n      #statDwellActive := TRUE;\n   END_IF;\n   #statPrevBottle := #iBottleSensor;\n\n   #tonFillDwell(IN := #statDwellActive AND #statRunLatch,\n                 PT := T#5S);\n\n   IF #tonFillDwell.Q THEN\n      #statDwellActive := FALSE;\n   END_IF;\n\n   // Mutual exclusion: conveyor runs ONLY when dwell/fill is inactive\n   #qConveyor := #statRunLatch AND NOT #statDwellActive;\n   #qFillValve := #statRunLatch AND #statDwellActive AND NOT #qConveyor;\n\n   // Closed-loop thermal and tank inventory safeguards\n   #qHeater := #statRunLatch AND (#iTankTempC < 63.0);\n   #qRefillValve := #statRunLatch AND (#iTankLevelL < 50.0);\n   #qAlarm := (#statRunLatch AND (#iTankLevelL < 50.0));\nEND_FUNCTION_BLOCK",
       "gallery": [],
       "diagrams": [
         {
@@ -1993,7 +1993,7 @@
       "constraints": [
         {
           "title": "Three-Modality Voting Escalation",
-          "target": "Stage 0 Safe -> Stage 3 Siren",
+          "target": "Stage 0 Safe -> Stage 2 Danger",
           "detail": "Fuse IR flame (`< 2000`), DHT11 heat (`>= 30.0 °C`), and MQ-135 gas (`> 1800`) into four repeatable local alert stages without cloud reliance."
         },
         {
@@ -2043,7 +2043,7 @@
         {
           "metric": "Stage 0 Safe + 3-Stage Escalation Logic",
           "target": "Deterministic `abnormalCount` 0..3 mapping",
-          "verified": "Stage 0 Safe / Stage 1 Advisory / Stage 2 Danger / Stage 3 Siren",
+          "verified": "Stage 0 Safe / Stage 1 Advisory / Stage 2 Danger / Stage 2 Danger",
           "method": "Firmware Bench (`EWS_Kebakaran_Hutan.ino`)",
           "tier": "Bench",
           "badge_code": "BENCH"
@@ -2079,7 +2079,7 @@
         "Published a 50,000-frame synthetic ROC calibration notebook (Lab 05, explicitly labeled Simulation) verifying 97.8% sensitivity and -89% false alarm rate.",
         "Documented Rev B 5 V to 3.3 V voltage-divider protection for the MQ-135 ADC interface."
       ],
-      "equation": "abnormalCount = (IR < 2000) + (Temp >= 30.0 C) + (MQ135 > 1800) [0=Safe, 1..3=Escalation] | Rev B: V_adc = 5.0 V * (18 / (10 + 18)) = 3.21 V <= 3.3 V",
+      "equation": "abnormalCount = (IR < 2000) + (Temp >= 30.0 °C) + (MQ135 > 1800) [Stage 0=Normal, 1=Waspada, 2=Bahaya] | Rev B: V_adc = 5.0 V * (18 / (10 + 18)) = 3.21 V <= 3.3 V",
       "code_lang": "C++ (Verbatim Excerpt · firmware/EWS_Kebakaran_Hutan.ino)",
       "code_snippet": "void loop() {\n  int   fireSensorValue      = analogRead(FIRE_SENSOR_PIN);\n  int   gasSensorAnalogValue = analogRead(GAS_SENSOR_ANALOG_PIN);\n  float temperature = dht.readTemperature();\n  float humidity    = dht.readHumidity();\n\n  if (isnan(temperature) || isnan(humidity)) {\n    Serial.println(\"Failed to read from DHT sensor!\");\n    return;\n  }\n\n  bool fireDetected = fireSensorValue < FIRE_THRESHOLD;\n  bool gasHigh       = gasSensorAnalogValue > GAS_THRESHOLD;\n  bool tempHigh      = temperature >= TEMP_THRESHOLD;\n\n  if (!tempHigh && !gasHigh && !fireDetected) {\n    digitalWrite(LED1_PIN, HIGH); digitalWrite(LED2_PIN, LOW); digitalWrite(LED3_PIN, LOW);\n    noTone(BUZZER_PIN);\n  } else {\n    int abnormalCount = tempHigh + gasHigh + fireDetected;\n    if (abnormalCount == 1) {\n      digitalWrite(LED1_PIN, LOW); digitalWrite(LED2_PIN, HIGH); digitalWrite(LED3_PIN, LOW);\n      tone(BUZZER_PIN, 1000, 200);\n    } else if (abnormalCount == 2) {\n      digitalWrite(LED1_PIN, LOW); digitalWrite(LED2_PIN, LOW); digitalWrite(LED3_PIN, HIGH);\n      tone(BUZZER_PIN, 1000, 500);\n    } else {\n      for (int i = 0; i < 5; i++) {\n        digitalWrite(LED1_PIN, HIGH); digitalWrite(LED2_PIN, HIGH); digitalWrite(LED3_PIN, HIGH);\n        tone(BUZZER_PIN, 1000); delay(200);\n        digitalWrite(LED1_PIN, LOW); digitalWrite(LED2_PIN, LOW); digitalWrite(LED3_PIN, LOW);\n        noTone(BUZZER_PIN); delay(200);\n      }\n    }\n  }\n  delay(UPDATE_INTERVAL);\n}",
       "gallery": [
@@ -2148,7 +2148,7 @@
           "status": "As-Built Firmware"
         },
         {
-          "mode": "Blocking `delay(200)` Loop During Stage 3 Siren",
+          "mode": "Blocking `delay(200)` Loop During Stage 2 Danger",
           "impact": "2.0 s blocking loop pauses sensor refresh while siren toggles 5 cycles.",
           "mitigation": "Documented honestly in Rev A; Rev B refactors Stage 3 pulsing to non-blocking `millis()` timer so OLED/sensors remain continuously responsive.",
           "status": "As-Built + Rev B"
@@ -2233,7 +2233,7 @@
           },
           {
             "lead": "Bench vs Simulation",
-            "detail": "Perfboard hardware, OLED & 0..3 escalation logic = Bench; 97.8% TPR / -89% FP ROC stats = Simulation (not outdoor burn test)"
+            "detail": "Perfboard hardware, OLED & exclusive 3-level escalation (Stage 0/1/2) = Bench; 97.8% TPR / -89% FP ROC stats = Simulation (not outdoor burn test)"
           },
           {
             "lead": "Rev B Electrical Safety",
@@ -2865,8 +2865,8 @@
       "cat": "power",
       "badge": "PT PLN (Persero) · 20 kV DISTRIBUTION",
       "title": "20 kV Distribution Operations & PDKB Live-Line Reliability",
-      "org": "PT PLN UP3 Surakarta · Engineering Internship (Kerja Praktik) · Oct - Nov 2024",
-      "summary": "Planned 20 kV feeder shutdowns interrupt downstream customers and inflate utility outage indices. During my PT PLN UP3 Surakarta internship, I built Python IEEE 1366 reliability scripts proving Window A SAIDI fell 53.4% and SAIFI fell 68.4%.",
+      "org": "PT PLN (Persero) · Engineering Internship (Kerja Praktik) · Oct - Nov 2024",
+      "summary": "Planned 20 kV feeder shutdowns interrupt downstream customers and inflate utility outage indices. During my PT PLN (Persero) internship, I built Python IEEE 1366 reliability scripts proving Window A SAIDI fell 53.4% and SAIFI fell 68.4%.",
       "metrics": "-53.4% SAIDI (Window A) · -68.4% SAIFI (Window A) · 0 HSE/K3 Incidents · Zero Outages",
       "stack": [
         "IEEE 1366",
@@ -2914,7 +2914,7 @@
         "Laravel 11 / PHP 8.3",
         "MySQL 8.0",
         "SHA-256 Chain",
-        "OWASP Top 10:2025"
+        "OWASP Top 10"
       ],
       "primary_url": "projects/enterprise-cost-governance/",
       "primary_label": "Case Study",
@@ -3055,9 +3055,9 @@
     },
     {
       "year": "2024",
-      "title": "20 kV Distribution Operations & PDKB Live-Line Study (PT PLN UP3 Surakarta)",
+      "title": "20 kV Distribution Operations & PDKB Live-Line Study (PT PLN (Persero))",
       "discipline": "Utility Power / IEEE 1366",
-      "proof": "Window A (5 complete months): -53.4% SAIDI / -68.4% SAIFI · 0 HSE/K3 with ULTG/UP3/vendor",
+      "proof": "Window A (5 complete months): -53.4% SAIDI / -68.4% SAIFI · 0 HSE/K3 with utility distribution/utility distribution/vendor",
       "case_url": "projects/pln-20kv-pdkb/",
       "lab_url": "labs/01-pln-20kv-pdkb-solar-lcoe/",
       "repo_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/blob/main/src/ieee1366_pdkb_analyzer.py"
@@ -3124,6 +3124,11 @@
       "stack": "Schneider PM2220/2230, 300/5 A CT, Fuji SC-N2, PT100 + MAX31865, EL817"
     },
     {
+      "domain": "Electrical Design & SLD",
+      "standards": "IEC 60617 Graphical Symbols, IEC 60445 / PUIL 2020 Conductor Coding, IEC 60204-1 Control Wiring, ISO 13850 E-Stop",
+      "stack": "Single-Line Diagrams (SLD), Panel Layout & Wiring, Electronic System Design, Blender 4.2 Parametric CAD, AutoCAD/ETAP/LTspice/Proteus (Exposure)"
+    },
+    {
       "domain": "Power Grid & Solar PV",
       "standards": "IEEE 1366 (Window A SAIDI/SAIFI), 20 kV HSE/K3 Live-Line, PUIL 2020 (SNI 0225:2020)",
       "stack": "PMT/LBS/DS switchgear, PWM SCC & SLA power rails, pandapower, pvlib, ETAP, MATLAB"
@@ -3140,7 +3145,7 @@
     },
     {
       "domain": "Enterprise Software & OT-IT",
-      "standards": "Aligned with RBAC Segregation of Duties, OWASP Top 10:2025, ASVS 5.0, NIST SP 800-82",
+      "standards": "Aligned with RBAC Segregation of Duties, OWASP Top 10, ASVS 5.0, NIST SP 800-82",
       "stack": "Laravel 11, PHP 8.3, MySQL 8.0, OpenAPI 3.1, GitLab/GitHub CI, CycloneDX 1.6"
     },
     {
@@ -3162,38 +3167,38 @@
       },
       {
         "period": "Oct - Nov 2024",
-        "org": "PT PLN UP3 Surakarta",
+        "org": "PT PLN (Persero) · Sukoharjo, Central Java",
         "role": "20 kV Distribution Engineering Intern (Kerja Praktik) · Sukoharjo",
         "bullets": [
-          "Supported HSE/K3-supervised 20 kV switchgear inspections alongside ULTG, UP3, and vendor teams during PEPARNAS XVII national standby (0 safety incidents, 0 unplanned outages).",
+          "Supported HSE/K3-supervised 20 kV switchgear inspections alongside utility distribution and vendor teams during PEPARNAS XVII national standby (0 safety incidents, 0 unplanned outages).",
           "Individually built Python IEEE 1366 and pandapower scripts auditing 2024 PDKB live-line reliability under standardized Window A (Jan + Mar-Jun, 5 complete months): -53.4% aggregate SAIDI and -68.4% aggregate SAIFI."
         ]
       },
       {
         "period": "Sep 2021 - Oct 2025",
         "org": "Universitas Islam Indonesia (UII)",
-        "role": "B.Eng. (S.T.) Electrical Engineering · GPA 3.20 / 4.00 · 144 SKS",
+        "role": "B.Eng. (S.T.) Electrical Engineering · IABEE Cert. 00083.A · BAN-PT & LAM Teknik Unggul · GPA 3.20 / 4.00 · 144 SKS",
         "bullets": [
-          "IABEE-accredited S.T. program, substantially equivalent under the IEA Washington Accord (Full Signatory, June 2023) alongside BAN-PT Unggul accreditation.",
-          "Co-built 2.2 m solar-powered 4G LTE paddy telemetry thesis achieving 93.34% FC-28 moisture accuracy (n = 50, mean error 6.66%, Table 5.1; archived in UII DSpace 123456789/58423)."
+          "IABEE-accredited S.T. program (Cert. 00083.A), substantially equivalent under the IEA Washington Accord (Full Signatory) alongside BAN-PT & LAM Teknik Unggul accreditation.",
+          "Co-built 2.2 m solar-powered 4G LTE paddy telemetry thesis achieving 93.34% FC-28 moisture accuracy (n = 50, mean error 6.66%, Table 5.1; UII DSpace 123456789/58423)."
         ]
       },
       {
         "period": "2018 - 2021",
         "org": "SMK Telkom Malang",
-        "role": "Computer & Network Engineering · Vocational Diploma",
+        "role": "Computer & Network Engineering (TKJ) · Akreditasi A · Avg 89.94/100 · Cisco & MikroTik",
         "bullets": [
-          "Certified via UKK Industry Competency Assessment (PT BEON Intermedia x MikroTik VLAN & Routing, Reg. No. SRK/479)."
+          "Certified via UKK Industry Competency Assessment (PT BEON Intermedia x MikroTik VLAN & Routing, Reg. No. SRK/479) covering Cisco/MikroTik routing, LAN/WAN/Fiber Optics, and Linux/Windows Server administration.",
+          "Completed a 2020 pandemic-era remote online vocational practicum with PT PLN Udiklat Pandaan (explicitly separated from onsite industrial utility internships)."
         ]
       }
     ],
     "coursework_subjects": [
-      "Power System Protection & Switchgear",
-      "Smart Grid Systems",
-      "Industrial PLC & SCADA Systems",
-      "Renewable Energy Systems",
-      "Microprocessors & Embedded IIoT",
-      "Power Electronics & Motor Drives"
+      "Power Systems, Protection, Smart Grid & Renewable Energy (Sistem Tenaga Listrik, Sistem Proteksi Tenaga Listrik, Sistem Smart Grid, Energi Terbarukan)",
+      "Industrial Automation, Control, PLC/SCADA & Instrumentation (PLC dan SCADA, Sistem Kendali, Instrumentasi dan Pengukuran, Perancangan Sistem Elektronis)",
+      "Embedded Microprocessors, Cellular/Telecom & Machine Learning (Sistem Komputer dan Mikroprosesor, Sistem Telekomunikasi, Sistem Komunikasi Selular, Pembelajaran Mesin)",
+      "Engineering Standards, Project Management & Biomedical Systems (Standar Rekayasa, Manajemen Proyek, Sistem Biomedis)",
+      "Vocational TKJ Foundation (Cisco & MikroTik Routing/VLAN UKK SRK/479, LAN/WAN/Fiber Optics, Linux & Windows Server Administration)"
     ],
     "star_stories": [
       {
@@ -3204,7 +3209,7 @@
       {
         "tag": "STAR 02 · UTILITY HSE/K3 DISCIPLINE",
         "title": "Zero-Incident 20 kV PEPARNAS XVII Utility Standby",
-        "body": "Situation: Energized 20 kV medium-voltage feeders required zero-outage continuity during PEPARNAS XVII national standby at PT PLN UP3 Surakarta, while monthly 2024 PDKB reliability spreadsheets had an incomplete February baseline. Action: Supported HSE/K3-supervised 20 kV switchgear standby alongside ULTG, UP3, and vendor teams, then individually built Python IEEE 1366 scripts standardizing uniform Window A (Jan + Mar-Jun) while quarantining unreconciled cumulative kWh totals. Result: Zero HSE/K3 incidents and zero unplanned outages during standby, with auditable Window A reductions of -53.4% SAIDI (53.45%) and -68.4% SAIFI (68.39%)."
+        "body": "Situation: Energized 20 kV medium-voltage feeders required zero-outage continuity during PEPARNAS XVII national standby at PT PLN (Persero), while monthly 2024 PDKB reliability spreadsheets had an incomplete February baseline. Action: Supported HSE/K3-supervised 20 kV switchgear standby alongside utility distribution and vendor teams, then individually built Python IEEE 1366 scripts standardizing uniform Window A (Jan + Mar-Jun) while quarantining unreconciled cumulative kWh totals. Result: Zero HSE/K3 incidents and zero unplanned outages during standby, with auditable Window A reductions of -53.4% SAIDI (53.45%) and -68.4% SAIFI (68.39%)."
       },
       {
         "tag": "STAR 03 · OT-IT TRANSLATION",
@@ -3314,6 +3319,11 @@
           "name": "Off-Grid Solar & 12 V 7 Ah SLA",
           "count": 2,
           "href": "projects/solar-paddy-telemetry/"
+        },
+        {
+          "name": "Single-Line Diagrams (IEC 60617) & Panel Layout",
+          "count": 4,
+          "href": "3d-showcase/"
         }
       ],
       "applied": [
@@ -3336,18 +3346,23 @@
           "name": "PWM SCC & XL4015 Buck DC-DC",
           "count": 2,
           "href": "projects/solar-paddy-telemetry/"
+        },
+        {
+          "name": "Electronic System Design & Signal Conditioning",
+          "count": 4,
+          "href": "projects/motor-scada/"
         }
       ],
       "exposure": [
         {
           "name": "ETAP Load-Flow (Exposure / Coursework)",
           "count": 1,
-          "href": "#about"
+          "href": "about/"
         },
         {
           "name": "LTspice & Proteus (Exposure / Coursework)",
           "count": 1,
-          "href": "#about"
+          "href": "about/"
         },
         {
           "name": "AutoCAD Electrical (Exposure)",
@@ -3355,9 +3370,14 @@
           "href": "projects/motor-scada/"
         },
         {
-          "name": "Blender 4.2 CAD-as-Code",
+          "name": "Blender 4.2 Parametric CAD",
           "count": 10,
           "href": "3d-showcase/"
+        },
+        {
+          "name": "Electric Vehicle (EV) Powertrain Fundamentals (Exposure)",
+          "count": 1,
+          "href": "about/"
         }
       ]
     },
@@ -3417,6 +3437,11 @@
           "name": "MQ-135 / IR Flame / SSD1306",
           "count": 2,
           "href": "projects/forest-fire-ews/"
+        },
+        {
+          "name": "Control Systems & Industrial Instrumentation",
+          "count": 3,
+          "href": "projects/s7-1200-plc-suite/"
         }
       ],
       "exposure": [
@@ -3455,7 +3480,7 @@
         {
           "name": "ANSI/ISA-101 / IEC 63303 HMI",
           "count": 2,
-          "href": "#simulators"
+          "href": "scada/"
         },
         {
           "name": "ANSI/ISA-18.2 Alarm Tiers",
@@ -3477,12 +3502,12 @@
         {
           "name": "MikroTik VLAN / Routing (UKK)",
           "count": 1,
-          "href": "#about"
+          "href": "about/"
         },
         {
           "name": "Wireshark Packet Diagnostics",
           "count": 1,
-          "href": "#about"
+          "href": "about/"
         },
         {
           "name": "Blynk Cloud & SMS Push",
@@ -3493,23 +3518,33 @@
           "name": "9,600 bps UART Multiplexing",
           "count": 1,
           "href": "projects/smart-parking-telemetry/"
+        },
+        {
+          "name": "Cisco & MikroTik Routing/VLAN (TKJ UKK SRK/479)",
+          "count": 2,
+          "href": "about/"
+        },
+        {
+          "name": "LAN/WAN, Fiber Optics & Linux/Windows Server",
+          "count": 2,
+          "href": "about/"
         }
       ],
       "exposure": [
         {
           "name": "IEC 62443-3-2 Segmentation (Exposure)",
           "count": 1,
-          "href": "#purdue-section"
+          "href": "skills/"
         },
         {
           "name": "NIST SP 800-82 Rev. 3 (Exposure)",
           "count": 1,
-          "href": "#purdue-section"
+          "href": "skills/"
         },
         {
           "name": "OPC UA Concepts (Exposure)",
           "count": 1,
-          "href": "#standards"
+          "href": "skills/"
         }
       ]
     },
@@ -3546,7 +3581,7 @@
       ],
       "applied": [
         {
-          "name": "OWASP Top 10:2025 / ASVS 5.0",
+          "name": "OWASP Top 10 / ASVS 5.0",
           "count": 2,
           "href": "projects/enterprise-cost-governance/"
         },
@@ -3644,19 +3679,24 @@
         {
           "name": "Docker & Linux CLI",
           "count": 2,
-          "href": "#standards"
+          "href": "skills/"
         },
         {
           "name": "marimo Pyodide WASM",
           "count": 2,
           "href": "labs/02-iec60947-motor-inrush-ct/wasm/"
+        },
+        {
+          "name": "Engineering Project Management & ML Classification",
+          "count": 3,
+          "href": "labs/03-edge-tinyml-emlearn-quantization/"
         }
       ],
       "exposure": [
         {
           "name": "MATLAB / Simulink (Exposure / Coursework)",
           "count": 1,
-          "href": "#about"
+          "href": "about/"
         },
         {
           "name": "CycloneDX 1.6 SBOM & Gitleaks",
@@ -3684,7 +3724,7 @@
     {
       "id": "solo",
       "label": "Surakarta / Sukoharjo, ID",
-      "role": "PT PLN (Persero) UP3 Surakarta (Sukoharjo) · 20 kV PDKB Reliability (Window A)",
+      "role": "PT PLN (Persero) (Sukoharjo, Central Java) · 20 kV PDKB Reliability (Window A)",
       "lat": -7.5755,
       "lng": 110.8243,
       "kind": "field",
@@ -3705,6 +3745,15 @@
       "role": "RTH Cingkrang Solar LED Study (JUPAMU 1(3))",
       "lat": -7.9666,
       "lng": 110.602,
+      "kind": "field",
+      "size": 0.07
+    },
+    {
+      "id": "malang",
+      "label": "Malang, ID",
+      "role": "SMK Telkom Malang (TKJ) · UKK SRK/479 MikroTik & Cisco",
+      "lat": -7.9778,
+      "lng": 112.6589,
       "kind": "field",
       "size": 0.07
     },

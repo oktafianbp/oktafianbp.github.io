@@ -1,22 +1,18 @@
-"""Generator 05 (Fase 4B, Normalized Studio Diorama Scale, 100% Pinout Architecture Parity):
-Multi-Division Enterprise Cost Governance & Append-Only SHA-256 Audit Architecture.
-Parity verified strictly against pinout_04_enterprise_cost_governance.svg:
-- Octagonal dark-steel dais representing MySQL 8.0 InnoDB ACID + Fixed-Precision Integer Engine
-  with 6 radial bus conduits to multi-division SoD RBAC approval towers.
-- 6 beveled division server towers with stepped blade bezels, ventilation ribs & animated led_div_1..6.
-- Central cylindrical SHA-256 cryptographic hash chain core with separated outer locking housing
-  (grp_sha256_vault_shell, extras.housing=True) revealing solid inner locking splines and
-  glowing led_sha256_core during X-Ray Housing.
-- Orbital HTTP 304 Strong SHA-256 ETag cache ring (-85% redundant payload).
+"""Generator 05 (Normalized Studio Diorama Scale, 1 unit = 1 m, Blender +Z-up -> glTF +Y-up):
+PT INKA Enterprise Manufacturing Cost Governance RBAC & Append-Only SHA-256 Audit Vault.
+Architecture parity with pinout_04_enterprise_cost_governance.svg (Laravel 11 / MySQL 8.0 / OWASP Top 10).
 """
 import math
 import os
 import sys
+import bpy
+from mathutils import Matrix
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common.materials import palette
 from common.utils import (
     reset_scene,
+    set_cad_lod,
     make_group,
     add_box,
     add_cyl,
@@ -25,83 +21,617 @@ from common.utils import (
     add_hex_bolt,
     ground_to_z,
     merge_static_children,
+    tag_part_meta,
 )
 from common.exporter import export_glb
 
 OUT = sys.argv[-1]
 reset_scene()
+set_cad_lod(bevel_min=0.32, bevel2_min=0.80, cyl_caps=(5, 6, 8, 10), bevel_cap_min=0.35, torus_u=10, torus_v=4, tube_thin=4, tube_thick=5)
 m = palette()
 
-GROUND_Z = -0.94
+# Diorama seating and clearance invariants (m, Blender +Z-up; Three.js +Y = Blender +Z)
+GROUND_Z = -0.940
+BASEPLATE_H = 0.044
+DAIS_H = 0.068
+DAIS_TOP_Z = GROUND_Z + BASEPLATE_H + DAIS_H
+DIV_RADIUS = 1.640
+VAULT_CENTER_Z = GROUND_Z + 1.000
+ETAG_RADIUS = 1.120
+ETAG_TILT_RAD = 0.140
+
+
+def _join_objects(objs, target_name, parent=None):
+    """Applies modifiers (WeightedNormal last) and joins objs into one named mesh."""
+    bpy.context.view_layer.update()
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in objs:
+        if ob.modifiers:
+            bpy.context.view_layer.objects.active = ob
+            ob.select_set(True)
+            mods = sorted(list(ob.modifiers), key=lambda md: 1 if md.type == "WEIGHTED_NORMAL" else 0)
+            for mod in mods:
+                try:
+                    bpy.ops.object.modifier_apply(modifier=mod.name)
+                except Exception:
+                    pass
+            ob.select_set(False)
+
+    if len(objs) == 1:
+        merged = objs[0]
+    else:
+        for ob in objs:
+            ob.select_set(True)
+        bpy.context.view_layer.objects.active = objs[0]
+        bpy.ops.object.join()
+        merged = bpy.context.view_layer.objects.active
+        bpy.ops.object.select_all(action="DESELECT")
+
+    merged.name = target_name
+    if parent is not None and merged.parent != parent:
+        merged.parent = parent
+    return merged
+
+
+def _build_div_led_template():
+    """Builds one shared emissive mesh datablock for led_div_1..6 (top beacon + 4 SoD state LED bars)."""
+    parts = [
+        add_box(
+            "tmp_led_crown",
+            (0.26, 0.26, 0.068),
+            (0.0, 0.0, 0.908),
+            mat=m["led_blue"],
+            bevel=0.008,
+            bevel_segments=1,
+        ),
+    ]
+    # 4 stacked status bars map to DRAFT, REVISION_REQUESTED, UNDER_REVIEW, APPROVED
+    for idx, bz in enumerate((0.605, 0.638, 0.672, 0.705)):
+        parts.append(
+            add_box(
+                f"tmp_led_sod_{idx}",
+                (0.018, 0.24, 0.017),
+                (0.246, 0.0, bz),
+                mat=m["led_blue"],
+                bevel=0.0,
+            )
+        )
+    merged = _join_objects(parts, "tmp_led_div_template")
+    mesh_data = merged.data
+    bpy.data.objects.remove(merged, do_unlink=True)
+    return mesh_data
+
+
 root = make_group("grp_root_vault")
 
-# ------------------------------------------------------------------
-# 1. Octagonal ACID & Integer-Engine Dais + 6 Radial Data-Bus Channels
-# ------------------------------------------------------------------
+# Brushed aluminum baseplate, stepped ACID InnoDB dais, engraved radial busways, and octagonal pedestal
 grp_base = make_group("grp_base_grid", loc=(0.0, 0.0, 0.0), parent=root)
-add_cyl("dais_outer", 2.24, 2.16, 0.10, 12, (0.0, 0.0, GROUND_Z + 0.05), mat=m["chassis"], parent=grp_base, bevel_caps=0.014)
-add_cyl("dais_inner", 1.16, 1.10, 0.06, 12, (0.0, 0.0, GROUND_Z + 0.13), mat=m["steel_dark"], parent=grp_base, bevel_caps=0.008)
-add_cyl("vault_pedestal", 0.64, 0.56, 0.24, 16, (0.0, 0.0, GROUND_Z + 0.28), mat=m["cast_iron"], parent=grp_base, bevel_caps=0.012)
+tag_part_meta(
+    grp_base,
+    part_id="acid_base_dais",
+    label_en="MySQL 8.0 InnoDB ACID Dais & Integer Busways",
+    label_id="Dais ACID MySQL 8.0 InnoDB & Busway Integer",
+    spec_en=(
+        "ACID transactions with InnoDB lockForUpdate() row locks on quotations and ledger tail; "
+        "fixed-precision integer minor-unit math eliminates IEEE-754 float drift across 6 divisions."
+    ),
+    spec_id=(
+        "Transaksi ACID dengan kunci baris InnoDB lockForUpdate() pada kuotasi dan ekor ledger; "
+        "aritmetika bilangan bulat minor-unit meniadakan galat pembulatan IEEE-754 lintas 6 divisi."
+    ),
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_04",
+)
+
+# Subtle brushed aluminum baseplate seated at GROUND_Z with corner mounting pads and hex fasteners
+add_box(
+    "baseplate_alu",
+    (4.42, 4.42, BASEPLATE_H),
+    (0.0, 0.0, GROUND_Z + BASEPLATE_H * 0.5),
+    mat=m["brushed_alu"],
+    parent=grp_base,
+    bevel=0.014,
+    bevel_segments=1,
+)
+for ci, (cx, cy) in enumerate(((-1.96, -1.96), (1.96, -1.96), (1.96, 1.96), (-1.96, 1.96))):
+    add_box(
+        f"corner_pad_{ci}",
+        (0.32, 0.32, 0.018),
+        (cx, cy, GROUND_Z + BASEPLATE_H + 0.009),
+        mat=m["steel_dark"],
+        parent=grp_base,
+        bevel=0.0,
+    )
+    add_cyl(
+        f"corner_washer_{ci}",
+        0.072,
+        0.072,
+        0.012,
+        12,
+        (cx, cy, GROUND_Z + BASEPLATE_H + 0.024),
+        mat=m["steel"],
+        parent=grp_base,
+    )
+    add_hex_bolt(
+        f"corner_bolt_{ci}",
+        0.048,
+        0.036,
+        (cx, cy, GROUND_Z + BASEPLATE_H + 0.048),
+        mat=m["brass"],
+        parent=grp_base,
+    )
+
+# Outer 12-sided foundation dais (apothem 2.01 m > tower outer edge 1.94 m) and octagonal ACID deck
+add_cyl(
+    "dais_outer",
+    2.14,
+    2.08,
+    DAIS_H,
+    12,
+    (0.0, 0.0, GROUND_Z + BASEPLATE_H + DAIS_H * 0.5),
+    rot=(0.0, 0.0, math.pi / 12.0),
+    mat=m["chassis"],
+    parent=grp_base,
+    bevel_caps=0.014,
+)
+add_cyl(
+    "dais_inner_oct",
+    1.18,
+    1.12,
+    0.056,
+    8,
+    (0.0, 0.0, DAIS_TOP_Z + 0.028),
+    rot=(0.0, 0.0, math.pi / 8.0),
+    mat=m["steel_dark"],
+    parent=grp_base,
+    bevel_caps=0.008,
+)
+
+# Central octagonal vault pedestal and machined turntable bearing collar
+PED_BASE_Z = DAIS_TOP_Z + 0.056
+add_cyl(
+    "vault_pedestal",
+    0.68,
+    0.58,
+    0.200,
+    8,
+    (0.0, 0.0, PED_BASE_Z + 0.100),
+    rot=(0.0, 0.0, math.pi / 8.0),
+    mat=m["cast_iron"],
+    parent=grp_base,
+    bevel_caps=0.012,
+)
+add_cyl(
+    "pedestal_flange",
+    0.72,
+    0.70,
+    0.032,
+    8,
+    (0.0, 0.0, PED_BASE_Z + 0.016),
+    rot=(0.0, 0.0, math.pi / 8.0),
+    mat=m["brushed_alu"],
+    parent=grp_base,
+)
+add_cyl(
+    "pedestal_bearing",
+    0.54,
+    0.50,
+    0.036,
+    20,
+    (0.0, 0.0, PED_BASE_Z + 0.218),
+    mat=m["steel"],
+    parent=grp_base,
+)
+
+# 6 engraved radial ACID database busways converging into the central octagonal vault pedestal
 for i in range(6):
     a = (i / 6.0) * math.pi * 2.0
-    add_box(f"bus_conduit_{i}", (1.06, 0.10, 0.035), (math.cos(a) * 1.12, math.sin(a) * 1.12, GROUND_Z + 0.115), rot=(0, 0, a), mat=m["steel"], parent=grp_base, bevel=0.005, bevel_segments=1)
-    add_box(f"bus_cap_{i}", (0.34, 0.14, 0.022), (math.cos(a) * 0.94, math.sin(a) * 0.94, GROUND_Z + 0.136), rot=(0, 0, a), mat=m["brass"], parent=grp_base, bevel=0.003, bevel_segments=1)
-    add_hex_bolt(f"dais_bolt_{i}", 0.038, 0.024, (math.cos(a + 0.52) * 1.98, math.sin(a + 0.52) * 1.98, GROUND_Z + 0.112), mat=m["brass"], parent=grp_base)
+    ca, sa = math.cos(a), math.sin(a)
+    add_box(
+        f"bus_trough_{i}",
+        (0.84, 0.16, 0.056),
+        (ca * 1.00, sa * 1.00, DAIS_TOP_Z + 0.028),
+        rot=(0.0, 0.0, a),
+        mat=m["powder_dark"],
+        parent=grp_base,
+        bevel=0.0,
+    )
+    for side_s, off_y in (("l", -0.078), ("r", 0.078)):
+        rx = ca * 1.00 - sa * off_y
+        ry = sa * 1.00 + ca * off_y
+        add_box(
+            f"bus_rail_{i}_{side_s}",
+            (0.84, 0.026, 0.072),
+            (rx, ry, DAIS_TOP_Z + 0.036),
+            rot=(0.0, 0.0, a),
+            mat=m["steel"],
+            parent=grp_base,
+            bevel=0.0,
+        )
+    add_box(
+        f"bus_copper_{i}",
+        (0.82, 0.036, 0.018),
+        (ca * 1.00, sa * 1.00, DAIS_TOP_Z + 0.064),
+        rot=(0.0, 0.0, a),
+        mat=m["copper"],
+        parent=grp_base,
+        bevel=0.0,
+    )
+    add_box(
+        f"bus_clamp_{i}",
+        (0.11, 0.21, 0.030),
+        (ca * 0.96, sa * 0.96, DAIS_TOP_Z + 0.078),
+        rot=(0.0, 0.0, a),
+        mat=m["brass"],
+        parent=grp_base,
+        bevel=0.0,
+    )
+    add_box(
+        f"bus_port_{i}",
+        (0.14, 0.19, 0.115),
+        (ca * 0.64, sa * 0.64, DAIS_TOP_Z + 0.088),
+        rot=(0.0, 0.0, a),
+        mat=m["steel_dark"],
+        parent=grp_base,
+        bevel=0.0,
+    )
+    ba_mid = a + math.pi / 6.0
+    add_hex_bolt(
+        f"dais_bolt_{i}",
+        0.038,
+        0.028,
+        (math.cos(ba_mid) * 1.90, math.sin(ba_mid) * 1.90, DAIS_TOP_Z + 0.014),
+        mat=m["brass"],
+        parent=grp_base,
+    )
 
 merge_static_children(grp_base)
 ground_to_z(grp_base, GROUND_Z)
 
-# ------------------------------------------------------------------
-# 2. 6 Modular Beveled Division Approval Nodes (SoD RBAC Towers)
-# ------------------------------------------------------------------
+# 6 distinct RBAC Segregation-of-Duties (SoD) division towers matching pinout_04
+DIV_SPECS = [
+    {
+        "idx": 1,
+        "part_id": "sod_div_engineering",
+        "accent": m["anodized_teal"],
+        "label_en": "Division 1: Engineering (BOM & Spec)",
+        "label_id": "Divisi 1: Engineering (BOM & Spesifikasi)",
+        "spec_en": (
+            "Initiates DRAFT BoQ and technical specs using fixed-precision integer minor-units "
+            "(zero IEEE-754 drift); HTTP 403 SoD blocks self-approval."
+        ),
+        "spec_id": (
+            "Menginisiasi DRAFT BoQ dan spesifikasi teknis memakai integer minor-unit presisi tetap "
+            "(nol galat IEEE-754); HTTP 403 SoD memblokir persetujuan mandiri."
+        ),
+        "style": "engineering",
+    },
+    {
+        "idx": 2,
+        "part_id": "sod_div_ppc",
+        "accent": m["brushed_alu"],
+        "label_en": "Division 2: PPC (Routing & Schedule)",
+        "label_id": "Divisi 2: PPC (Routing & Penjadwalan)",
+        "spec_en": (
+            "Validates routing and manufacturing schedules across 4 SoD states (DRAFT, "
+            "REVISION_REQUESTED, UNDER_REVIEW, APPROVED) under InnoDB lockForUpdate() and HTTP 409 OCC."
+        ),
+        "spec_id": (
+            "Memvalidasi routing dan jadwal manufaktur lintas 4 status SoD (DRAFT, "
+            "REVISION_REQUESTED, UNDER_REVIEW, APPROVED) dengan InnoDB lockForUpdate() dan HTTP 409 OCC."
+        ),
+        "style": "ppc",
+    },
+    {
+        "idx": 3,
+        "part_id": "sod_div_procurement",
+        "accent": m["copper"],
+        "label_en": "Division 3: Procurement (Vendor Pricing)",
+        "label_id": "Divisi 3: Procurement (Harga Vendor)",
+        "spec_en": (
+            "Ingests vendor quotes and Incoterms 2020 rollups under strict FormRequest validation; "
+            "concurrent stale edits rejected with HTTP 409 OCC and cross-division writes blocked by HTTP 403."
+        ),
+        "spec_id": (
+            "Memasukkan penawaran vendor dan agregasi Incoterms 2020 dengan validasi FormRequest ketat; "
+            "suntingan paralel usang ditolak HTTP 409 OCC dan tulis lintas divisi ditolak HTTP 403."
+        ),
+        "style": "procurement",
+    },
+    {
+        "idx": 4,
+        "part_id": "sod_div_finance",
+        "accent": m["brass"],
+        "label_en": "Division 4: Finance (Margin & FX Engine)",
+        "label_id": "Divisi 4: Finance (Margin & Kurs)",
+        "spec_en": (
+            "Executes server-side integer minor-unit margin and FX calculations; mutations are frozen "
+            "with HTTP 422 Approved Lock once status enters UNDER_REVIEW or APPROVED."
+        ),
+        "spec_id": (
+            "Menghitung margin dan kurs integer minor-unit sisi server; mutasi dibekukan oleh "
+            "kunci HTTP 422 Approved Lock begitu status masuk UNDER_REVIEW atau APPROVED."
+        ),
+        "style": "finance",
+    },
+    {
+        "idx": 5,
+        "part_id": "sod_div_qa_audit",
+        "accent": m["anodized_teal"],
+        "label_en": "Division 5: QA/Audit (Compliance Gate)",
+        "label_id": "Divisi 5: QA/Audit (Gerbang Kepatuhan)",
+        "spec_en": (
+            "Verifies SoD transition compliance and O(1) append-only SHA-256 chain (100% 1-byte app-layer "
+            "tamper detection; DBA write-access caveat mitigated in [Rev B] via KMS HMAC and WORM)."
+        ),
+        "spec_id": (
+            "Memverifikasi kepatuhan transisi SoD dan rantai SHA-256 append-only O(1) (deteksi 100% "
+            "ubahan 1 byte level aplikasi; risiko DBA dimitigasi pada [Rev B] lewat KMS HMAC dan WORM)."
+        ),
+        "style": "qa_audit",
+    },
+    {
+        "idx": 6,
+        "part_id": "sod_div_management",
+        "accent": m["brass"],
+        "label_en": "Division 6: Management (Executive Sign-Off)",
+        "label_id": "Divisi 6: Manajemen (Persetujuan Eksekutif)",
+        "spec_en": (
+            "Issues final APPROVED sign-off enforcing immutable HTTP 422 Approved Lock gate; "
+            "HTTP 403 SoD Deny prevents initiating division from self-approving quotations."
+        ),
+        "spec_id": (
+            "Menerbitkan pengesahan APPROVED yang menegakkan gerbang beku HTTP 422 Approved Lock; "
+            "HTTP 403 SoD Deny mencegah divisi penginisiasi menyetujui kuotasi sendiri."
+        ),
+        "style": "management",
+    },
+]
+
+SOD_STATE_TRIMS = (m["steel"], m["brass"], m["copper"], m["anodized_teal"])
+led_div_mesh = _build_div_led_template()
+
 grp_divs = make_group("grp_divisions", loc=(0.0, 0.0, 0.0), parent=root)
-DAIS_TOP_Z = GROUND_Z + 0.10
-for i in range(6):
+for i, dspec in enumerate(DIV_SPECS):
     a = (i / 6.0) * math.pi * 2.0
-    px, py = math.cos(a) * 1.66, math.sin(a) * 1.56
+    px, py = math.cos(a) * DIV_RADIUS, math.sin(a) * DIV_RADIUS
+    # Explode vectors use glTF/Three.js +Y-up coordinates (gx=bx, gy=bz, gz=-by)
     dg = make_group(
         f"inst_div_{i+1}",
         loc=(px, py, DAIS_TOP_Z),
         rot=(0.0, 0.0, a),
         parent=grp_divs,
-        explode=(math.cos(a) * 0.72, 0.22, -math.sin(a) * 0.72),
+        explode=(math.cos(a) * 0.76, 0.24, -math.sin(a) * 0.76),
     )
-    add_box(f"div_base_{i}", (0.56, 0.56, 0.09), (0.0, 0.0, 0.045), mat=m["chassis"], parent=dg, bevel=0.012, bevel_segments=1)
-    add_box(f"div_body_{i}", (0.48, 0.48, 0.74), (0.0, 0.0, 0.46), mat=m["cast_iron"], parent=dg, bevel=0.022, bevel_segments=1)
-    # Stepped blade bezels & ventilation ribs
-    for fi, fz in enumerate((0.22, 0.38, 0.54, 0.70)):
-        add_box(f"div_fin_{i}_{fi}", (0.52, 0.36, 0.032), (0.0, 0.0, fz), mat=m["steel_dark"], parent=dg, bevel=0.005, bevel_segments=1)
-    add_box(f"div_blade_face_{i}", (0.50, 0.24, 0.56), (0.0, 0.0, 0.46), mat=m["powder_dark"], parent=dg, bevel=0.006, bevel_segments=1)
-    add_box(f"div_cap_{i}", (0.50, 0.50, 0.06), (0.0, 0.0, 0.86), mat=m["steel"], parent=dg, bevel=0.010, bevel_segments=1)
+    tag_part_meta(
+        dg,
+        part_id=dspec["part_id"],
+        label_en=dspec["label_en"],
+        label_id=dspec["label_id"],
+        spec_en=dspec["spec_en"],
+        spec_id=dspec["spec_id"],
+        honesty_tag="[As-Built]",
+        pinout_ref="pinout_04",
+    )
+
+    accent = dspec["accent"]
+
+    # Stepped machined plinth and inward ACID busway docking port (-X faces vault)
+    add_box(f"div_plinth0_{i}", (0.60, 0.56, 0.036), (0.0, 0.0, 0.018), mat=m["chassis"], parent=dg, bevel=0.0)
+    add_box(f"div_plinth1_{i}", (0.54, 0.50, 0.056), (0.0, 0.0, 0.064), mat=m["brushed_alu"], parent=dg, bevel=0.0)
+    add_box(f"div_dock_{i}", (0.11, 0.20, 0.105), (-0.28, 0.0, 0.068), mat=m["cast_iron"], parent=dg, bevel=0.0)
+    add_box(f"div_dock_cu_{i}", (0.05, 0.09, 0.045), (-0.33, 0.0, 0.058), mat=m["copper"], parent=dg, bevel=0.0)
+
+    # Main server tower chassis with recessed front blade bay
+    add_box(f"div_body_{i}", (0.43, 0.44, 0.72), (-0.01, 0.0, 0.462), mat=m["cast_iron"], parent=dg, bevel=0.0)
+    add_box(f"div_recess_bg_{i}", (0.024, 0.34, 0.62), (0.214, 0.0, 0.462), mat=m["powder_dark"], parent=dg, bevel=0.0)
+
+    # 3 recessed hot-swap server blades + division ID stripe
+    for bi_s, bz in enumerate((0.20, 0.34, 0.48)):
+        blade_mat = m["steel_dark"] if (bi_s % 2 == 0) else m["brushed_alu"]
+        add_box(f"div_blade_{i}_{bi_s}", (0.044, 0.29, 0.088), (0.224, 0.0, bz), mat=blade_mat, parent=dg, bevel=0.0)
+    add_box(f"div_blade_id_{i}", (0.018, 0.28, 0.020), (0.244, 0.0, 0.505), mat=accent, parent=dg, bevel=0.0)
+
+    # Recessed 4-SoD-state status bezel housing the 4 emissive LED bars (DRAFT .. APPROVED)
+    add_box(f"div_sod_frame_{i}", (0.036, 0.32, 0.165), (0.225, 0.0, 0.655), mat=m["steel_dark"], parent=dg, bevel=0.0)
+
+    # Through-body cooling heat-sink ribs spanning both flanks + rear inward ACID bus riser
+    for fi, fz in enumerate((0.30, 0.56)):
+        add_box(f"div_fin_{i}_{fi}", (0.34, 0.485, 0.028), (-0.02, 0.0, fz), mat=m["steel_dark"], parent=dg, bevel=0.0)
+    add_box(f"div_rear_bus_{i}", (0.026, 0.046, 0.52), (-0.236, 0.0, 0.40), mat=m["copper"], parent=dg, bevel=0.0)
+
+    # Machined top cap + division accent trim band
+    add_box(f"div_cap_{i}", (0.48, 0.48, 0.052), (0.0, 0.0, 0.848), mat=m["steel"], parent=dg, bevel=0.010, bevel_segments=1)
+    add_box(f"div_cap_band_{i}", (0.495, 0.495, 0.016), (0.0, 0.0, 0.822), mat=accent, parent=dg, bevel=0.0)
+
+    # Division-unique top crown differentiation (clear of central 0.26 x 0.26 beacon)
+    style = dspec["style"]
+    if style == "engineering":
+        for si_f, sy_f in enumerate((-0.175, 0.175)):
+            add_box(f"div_eng_rib_{si_f}", (0.36, 0.044, 0.056), (0.0, sy_f, 0.902), mat=m["anodized_teal"], parent=dg, bevel=0.0)
+    elif style == "ppc":
+        for si_p, sy_p in enumerate((-0.16, 0.0, 0.16)):
+            add_box(f"div_ppc_blk_{si_p}", (0.068, 0.090, 0.052), (-0.185, sy_p, 0.900), mat=m["brushed_alu"], parent=dg, bevel=0.0)
+    elif style == "procurement":
+        for si_v, sy_v in enumerate((-0.13, 0.13)):
+            add_cyl(f"div_proc_port_{si_v}", 0.046, 0.038, 0.064, 10, (-0.18, sy_v, 0.906), mat=m["copper"], parent=dg)
+    elif style == "finance":
+        for fxi, fpx in enumerate((-0.175, 0.175)):
+            add_box(f"div_fin_alu_{fxi}", (0.056, 0.28, 0.054), (fpx, 0.0, 0.901), mat=m["brass"], parent=dg, bevel=0.0)
+    elif style == "qa_audit":
+        add_cyl("div_qa_collar", 0.215, 0.200, 0.036, 8, (0.0, 0.0, 0.892), rot=(0.0, 0.0, math.pi / 8.0), mat=m["anodized_teal"], parent=dg)
+    elif style == "management":
+        for ms, mx_b in enumerate((-0.178, 0.178)):
+            add_box(f"div_mgmt_bar_{ms}", (0.048, 0.34, 0.062), (mx_b, 0.0, 0.905), mat=m["brass"], parent=dg, bevel=0.0)
+
     merge_static_children(dg)
-    add_box(f"led_div_{i+1}", (0.34, 0.34, 0.09), (0.0, 0.0, 0.935), mat=m["led_blue"], parent=dg, bevel=0.008, bevel_segments=1)
 
-# ------------------------------------------------------------------
-# 3. Central SHA-256 Hash Chain Vault (X-Ray Outer Sleeve Shell + Solid Inner Splines & Core)
-# ------------------------------------------------------------------
-grp_vault = make_group("grp_sha256_vault", loc=(0.0, 0.0, GROUND_Z + 0.96), parent=root, explode=(0.0, 0.75, 0.0))
-# Outer protective sleeve & collars tagged housing=True -> grp_sha256_vault_shell!
-add_cyl("vault_drum_top", 0.50, 0.46, 0.14, 18, (0.0, 0.0, 0.38), mat=m["steel"], parent=grp_vault, bevel_caps=0.012, housing=True)
-add_cyl("vault_drum_bot", 0.46, 0.50, 0.14, 18, (0.0, 0.0, -0.38), mat=m["steel"], parent=grp_vault, bevel_caps=0.012, housing=True)
-add_cyl("vault_core_sleeve", 0.41, 0.41, 0.64, 14, (0.0, 0.0, 0.0), mat=m["chassis"], parent=grp_vault, housing=True)
-# Solid internal cryptographic locking splines, notched hash rings & orbital cage
-for ti in range(6):
-    ta = (ti / 6.0) * math.pi * 2.0
-    add_box(f"vault_rib_{ti}", (0.09, 0.055, 0.76), (math.cos(ta) * 0.46, math.sin(ta) * 0.46, 0.0), rot=(0, 0, ta), mat=m["copper"], parent=grp_vault, bevel=0.006, bevel_segments=1)
-    add_cyl(f"vault_pin_{ti}", 0.028, 0.028, 0.12, 8, (math.cos(ta) * 0.30, math.sin(ta) * 0.30, 0.0), (0, math.pi * 0.5, ta), mat=m["brass"], parent=grp_vault)
-add_torus("vault_cage_ring", 0.66, 0.032, 28, 10, (0.0, 0.0, 0.0), (0.45, 0.30, 0.0), mat=m["steel"], parent=grp_vault)
+    # Instanced shared emissive mesh guarantees 1 unique primitive across all 6 led_div_1..6
+    led_obj = bpy.data.objects.new(f"led_div_{i+1}", led_div_mesh)
+    led_obj.location = (0.0, 0.0, 0.0)
+    led_obj.parent = dg
+    bpy.context.collection.objects.link(led_obj)
+
+# Central octagonal SHA-256 ledger vault: X-Ray outer armor shell + solid internal chained blocks & hash core
+grp_vault = make_group(
+    "grp_sha256_vault",
+    loc=(0.0, 0.0, VAULT_CENTER_Z),
+    parent=root,
+    explode=(0.0, 0.82, 0.0),
+)
+tag_part_meta(
+    grp_vault,
+    part_id="sha256_audit_vault",
+    label_en="Append-Only SHA-256 Audit Vault (X-Ray Armor)",
+    label_id="Brankas Audit SHA-256 Append-Only (Armor X-Ray)",
+    spec_en=(
+        "Chains H(n) = SHA256(prev_hash || canonical_payload || actor || ts) inside the ACID transaction "
+        "to catch 1-byte app-layer tampering in O(1) memory. Honest caveat: a privileged DBA with direct DB "
+        "write access could recompute an unkeyed chain; [Rev B] adds KMS HMAC signing and WORM storage."
+    ),
+    spec_id=(
+        "Merangkai H(n) = SHA256(prev_hash || canonical_payload || actor || ts) dalam transaksi ACID "
+        "untuk mendeteksi mutasi 1 byte level aplikasi dalam memori O(1). Batas jujur: DBA berhak tulis "
+        "langsung ke basis data dapat menghitung ulang rantai tanpa kunci; [Rev B] menambah KMS HMAC dan WORM."
+    ),
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_04",
+)
+
+# Layered octagonal armor shell (housing=True -> grp_sha256_vault_shell for X-Ray reveal)
+add_cyl("vault_crown_top", 0.46, 0.54, 0.13, 8, (0.0, 0.0, 0.39), rot=(0.0, 0.0, math.pi / 8.0), mat=m["steel"], parent=grp_vault, bevel_caps=0.014, housing=True)
+add_cyl("vault_trim_top", 0.54, 0.56, 0.036, 8, (0.0, 0.0, 0.468), rot=(0.0, 0.0, math.pi / 8.0), mat=m["brushed_alu"], parent=grp_vault, housing=True)
+add_cyl("vault_crown_bot", 0.54, 0.46, 0.13, 8, (0.0, 0.0, -0.39), rot=(0.0, 0.0, math.pi / 8.0), mat=m["steel"], parent=grp_vault, bevel_caps=0.014, housing=True)
+add_cyl("vault_trim_bot", 0.56, 0.54, 0.036, 8, (0.0, 0.0, -0.468), rot=(0.0, 0.0, math.pi / 8.0), mat=m["brushed_alu"], parent=grp_vault, housing=True)
+add_cyl("vault_armor_drum", 0.45, 0.45, 0.65, 8, (0.0, 0.0, 0.0), rot=(0.0, 0.0, math.pi / 8.0), mat=m["chassis"], parent=grp_vault, housing=True)
+for rband_i, rbz in enumerate((-0.145, 0.145)):
+    add_cyl(f"vault_armor_band_{rband_i}", 0.485, 0.485, 0.044, 8, (0.0, 0.0, rbz), rot=(0.0, 0.0, math.pi / 8.0), mat=m["steel_dark"], parent=grp_vault, housing=True)
+add_cyl("vault_hatch_top", 0.34, 0.28, 0.078, 8, (0.0, 0.0, 0.520), rot=(0.0, 0.0, math.pi / 8.0), mat=m["anodized_teal"], parent=grp_vault, bevel_caps=0.008, housing=True)
+add_box("vault_hatch_bar", (0.34, 0.056, 0.032), (0.0, 0.0, 0.570), mat=m["steel"], parent=grp_vault, bevel=0.0, housing=True)
+
+for ri in range(8):
+    ra = (ri / 8.0) * math.pi * 2.0 + math.pi / 8.0
+    ca, sa = math.cos(ra), math.sin(ra)
+    add_box(f"vault_buttress_{ri}", (0.078, 0.064, 0.78), (ca * 0.47, sa * 0.47, 0.0), rot=(0.0, 0.0, ra), mat=m["cast_iron"] if (ri % 2 == 0) else m["brushed_alu"], parent=grp_vault, bevel=0.0, housing=True)
+
+# Solid internal cryptographic ledger chain & locking splines (stay solid during X-Ray)
+add_cyl("vault_spindle", 0.062, 0.062, 1.04, 14, (0.0, 0.0, -0.055), mat=m["steel"], parent=grp_vault)
+add_cyl("vault_dock_journal", 0.22, 0.18, 0.095, 14, (0.0, 0.0, -0.525), mat=m["brushed_alu"], parent=grp_vault)
+
+# Stacked octagonal chained ledger blocks H(n-1) & H(n) framing the central hash core chamber
+for blk_i, (bkz, bmat) in enumerate(((-0.245, m["copper"]), (0.245, m["brass"]))):
+    add_cyl(f"ledger_block_{blk_i}", 0.34, 0.34, 0.135, 8, (0.0, 0.0, bkz), rot=(0.0, 0.0, math.pi / 8.0), mat=bmat, parent=grp_vault, bevel_caps=0.010)
+    add_cyl(f"ledger_groove_{blk_i}", 0.355, 0.355, 0.026, 8, (0.0, 0.0, bkz), rot=(0.0, 0.0, math.pi / 8.0), mat=m["powder_dark"], parent=grp_vault)
+
+# 6 vertical cryptographic hash-chain link splines with stepped brass couplers
+for si in range(6):
+    sa_a = (si / 6.0) * math.pi * 2.0
+    ca, sa = math.cos(sa_a), math.sin(sa_a)
+    add_cyl(f"chain_spline_{si}", 0.022, 0.022, 0.72, 8, (ca * 0.355, sa * 0.355, 0.0), mat=m["copper"], parent=grp_vault)
+    add_cyl(f"chain_coupler_{si}", 0.034, 0.034, 0.054, 8, (ca * 0.355, sa * 0.355, 0.0), mat=m["brass"], parent=grp_vault)
+
+# Tilted outer cryptographic gimbal cage ring with 6 radial clamp bosses
+gimbal_parts = [
+    add_torus("vault_cage_ring", 0.635, 0.023, 28, 8, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), mat=m["steel"]),
+]
+for gi in range(6):
+    ga = (gi / 6.0) * math.pi * 2.0
+    gimbal_parts.append(
+        add_box(
+            f"vault_cage_boss_{gi}",
+            (0.052, 0.068, 0.056),
+            (math.cos(ga) * 0.635, math.sin(ga) * 0.635, 0.0),
+            rot=(0.0, 0.0, ga),
+            mat=m["brass"] if (gi % 2 == 0) else m["brushed_alu"],
+            bevel=0.0,
+        )
+    )
+gimbal_mesh = _join_objects(gimbal_parts, "vault_gimbal_assembled", parent=grp_vault)
+gimbal_mesh.data.transform(Matrix.Rotation(0.42, 4, "X") @ Matrix.Rotation(0.28, 4, "Y"))
+gimbal_mesh.data.update()
+
 merge_static_children(grp_vault, shell_name="grp_sha256_vault_shell")
-add_octa("led_sha256_core", 0.34, (0.0, 0.0, 0.0), mat=m["led_teal"], parent=grp_vault)
 
-# ------------------------------------------------------------------
-# 4. Orbital HTTP 304 Strong SHA-256 ETag Cache Ring (-85% Payload)
-# ------------------------------------------------------------------
-grp_etag = make_group("grp_etag_ring", loc=(0.0, 0.0, GROUND_Z + 0.96), parent=root, explode=(0.0, 0.42, 0.0))
-add_torus("etag_ring_body", 1.14, 0.028, 36, 10, (0.0, 0.0, 0.0), (0.16, 0.0, 0.0), mat=m["led_teal"], parent=grp_etag)
-for ei in range(6):
-    ea = (ei / 6.0) * math.pi * 2.0
-    add_box(f"etag_node_{ei}", (0.09, 0.09, 0.09), (math.cos(ea) * 1.14, math.sin(ea) * 1.14, math.sin(ea) * 0.18), mat=m["led_teal"], parent=grp_etag, bevel=0.010, bevel_segments=1)
-em = merge_static_children(grp_etag, keep_prefixes=())
-em.name = "fx_etag_torus"
+# Glowing cryptographic hash core (faceted octahedron + twin orthogonal merkle rings)
+core_parts = [
+    add_octa("tmp_core_octa", 0.245, (0.0, 0.0, 0.0), mat=m["led_teal"]),
+    add_torus("tmp_core_ring_a", 0.285, 0.015, 12, 4, (0.0, 0.0, 0.0), (math.pi * 0.35, 0.0, 0.0), mat=m["led_teal"]),
+    add_torus("tmp_core_ring_b", 0.285, 0.015, 12, 4, (0.0, 0.0, 0.0), (math.pi * 0.35, 0.0, math.pi * 0.5), mat=m["led_teal"]),
+]
+led_core = _join_objects(core_parts, "led_sha256_core", parent=grp_vault)
+tag_part_meta(
+    led_core,
+    part_id="sha256_hash_core_revb",
+    label_en="SHA-256 Hash Core & [Rev B] KMS HMAC / WORM Roadmap",
+    label_id="Inti Hash SHA-256 & Peta Jalan [Rev B] KMS HMAC / WORM",
+    spec_en=(
+        "Unkeyed SHA-256 core flags app-layer tampering immediately; [Rev B] closes the privileged-DBA "
+        "write-access boundary with KMS-backed HMAC-SHA256 signing, WORM immutable audit sink, and external witness."
+    ),
+    spec_id=(
+        "Inti SHA-256 tanpa kunci menandai manipulasi level aplikasi seketika; [Rev B] menutup celah "
+        "akses tulis DBA dengan penandatanganan HMAC-SHA256 berbasis KMS, penyimpanan WORM, dan jangkar eksternal."
+    ),
+    honesty_tag="[Rev B]",
+    pinout_ref="pinout_04",
+)
+
+# Beveled orbiting HTTP 304 Strong SHA-256 ETag cache ring (-85% payload) with radial telemetry nodes
+grp_etag = make_group(
+    "grp_etag_ring",
+    loc=(0.0, 0.0, VAULT_CENTER_Z),
+    parent=root,
+    explode=(0.0, 0.38, 0.0),
+)
+tag_part_meta(
+    grp_etag,
+    part_id="http_304_etag_ring",
+    label_en="HTTP 304 Strong SHA-256 ETag Cache Ring (-85% Payload)",
+    label_id="Cincin Cache HTTP 304 Strong SHA-256 ETag (-85% Payload)",
+    spec_en=(
+        "Strong deterministic SHA-256 ETag negotiation (If-None-Match -> HTTP 304 Not Modified) cuts "
+        "read-dashboard payload by -85%, cleanly decoupled from mutation expected_version HTTP 409 OCC."
+    ),
+    spec_id=(
+        "Negosiasi Strong SHA-256 ETag deterministik (If-None-Match -> HTTP 304 Not Modified) memangkas "
+        "payload dasbor baca sebesar -85%, terpisah bersih dari kunci mutasi expected_version HTTP 409 OCC."
+    ),
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_04",
+)
+
+# Build ring flat in XY, join into fx_etag_torus (2 prims: s_metal carrier + led_teal track), then tilt cleanly
+etag_parts = [
+    add_torus("etag_glow_track", ETAG_RADIUS, 0.024, 16, 4, (0.0, 0.0, 0.0), mat=m["led_teal"]),
+]
+
+for si in range(6):
+    ea = (si / 6.0) * math.pi * 2.0
+    ca, sa = math.cos(ea), math.sin(ea)
+    # 6 primary radial telemetry pods (outer radius 1.21 m < tower inner face 1.33 m)
+    etag_parts.append(
+        add_box(
+            f"etag_pod_body_{si}",
+            (0.105, 0.135, 0.088),
+            (ca * ETAG_RADIUS, sa * ETAG_RADIUS, 0.0),
+            rot=(0.0, 0.0, ea),
+            mat=m["chassis"],
+            bevel=0.0,
+        )
+    )
+    etag_parts.append(
+        add_box(
+            f"etag_pod_led_{si}",
+            (0.088, 0.092, 0.056),
+            (ca * (ETAG_RADIUS + 0.016), sa * (ETAG_RADIUS + 0.016), 0.0),
+            rot=(0.0, 0.0, ea),
+            mat=m["led_teal"],
+            bevel=0.0,
+        )
+    )
+
+fx_etag = _join_objects(etag_parts, "fx_etag_torus", parent=grp_etag)
+fx_etag.data.transform(Matrix.Rotation(ETAG_TILT_RAD, 4, "X"))
+fx_etag.data.update()
 
 export_glb(OUT)

@@ -1,18 +1,32 @@
-/* Service worker: network-first HTML/CSS/JS with MIME validation and lean core-shell precache. */
-const CACHE_NAME = "obp-workspace-v21-4-1";
+/* Service worker: dual-cache (workspace + 3D assets), network-first shell, MIME validation. */
+const CACHE_NAME = "obp-workspace-20261225";
+const ASSETS_3D_CACHE = "obp-3d-assets-20261225";
+const ALLOWED_CACHES = [CACHE_NAME, ASSETS_3D_CACHE];
 const CORE_ASSETS = [
   "./",
   "./id/",
+  "./skills/",
+  "./about/",
   "./manifest.webmanifest",
   "./resume.json",
-  "./styles/core.min.css?v=21.4.1",
-  "./styles/deferred.min.css?v=21.4.1",
-  "./scripts/theme-boot.js?v=21.4.1",
-  "./scripts/main.js?v=21.4.1",
+  "./styles/core.min.css?v=20261225",
+  "./styles/deferred.min.css?v=20261225",
+  "./scripts/theme-boot.js?v=20261225",
+  "./scripts/main.js?v=20261225",
   "./data/i18n_id.json",
   "./data/i18n_phrases_id.json",
-  "./data/repos_snapshot.json"
+  "./data/repos_snapshot.json",
+  "./data/models_manifest.json",
+  "./data/search_index.json"
 ];
+
+function is3dAssetPath(pathname) {
+  return (
+    pathname.indexOf("/assets/models/") !== -1 ||
+    pathname.endsWith(".glb") ||
+    pathname.endsWith(".avif")
+  );
+}
 
 function isNetworkFirstPath(pathname) {
   return (
@@ -21,6 +35,7 @@ function isNetworkFirstPath(pathname) {
     pathname.endsWith(".css") ||
     pathname.endsWith(".js") ||
     pathname.endsWith("repos_snapshot.json") ||
+    pathname.endsWith("models_manifest.json") ||
     pathname.endsWith("resume.json") ||
     pathname.indexOf("/api/") !== -1
   );
@@ -31,6 +46,9 @@ function isValidMimeForPath(pathname, res) {
   const ct = (res.headers.get("content-type") || "").toLowerCase();
   if (pathname.endsWith(".css") && ct.indexOf("text/css") === -1) return false;
   if ((pathname.endsWith(".js") || pathname.endsWith(".mjs")) && ct.indexOf("javascript") === -1) return false;
+  if (pathname.endsWith(".glb") && ct.indexOf("gltf") === -1 && ct.indexOf("octet-stream") === -1) return false;
+  if (pathname.endsWith(".webp") && ct.indexOf("image/webp") === -1) return false;
+  if (pathname.endsWith(".avif") && ct.indexOf("image/avif") === -1) return false;
   return true;
 }
 
@@ -55,7 +73,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => ALLOWED_CACHES.indexOf(k) === -1).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -91,8 +109,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  const targetCache = is3dAssetPath(url.pathname) ? ASSETS_3D_CACHE : CACHE_NAME;
   event.respondWith(
-    caches.open(CACHE_NAME).then((cache) =>
+    caches.open(targetCache).then((cache) =>
       cache.match(req).then((cached) => {
         const networkFetch = fetch(req)
           .then((res) => {

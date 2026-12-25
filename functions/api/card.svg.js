@@ -34,7 +34,7 @@ const TRACK_CARDS = {
     m3Label: "DEVSECOPS & EDGE",
     m3Val: "13 Live APIs",
     m3Sub: "Remote MCP · 0 CVEs",
-    footer: "OWASP Top 10:2025 · -85% ETag · 40-char SHA CI · oktafianbp.github.io/",
+    footer: "OWASP Top 10 · -85% ETag · 40-char SHA CI · oktafianbp.github.io/",
   },
   master: {
     kicker: "ELECTRICAL, AUTOMATION & INDUSTRIAL SOFTWARE (OT-IT)",
@@ -52,11 +52,20 @@ const TRACK_CARDS = {
 };
 
 function esc(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: CORS_HEADERS });
+}
+
+function weakEtag(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i += 1) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `W/"card-${(h >>> 0).toString(16)}"`;
 }
 
 export async function onRequestGet(context) {
@@ -64,11 +73,12 @@ export async function onRequestGet(context) {
   const raw = (url.searchParams.get("track") || "master").toLowerCase();
   const track = raw === "power" || raw === "systems" ? raw : "master";
   const c = TRACK_CARDS[track];
-  const colo = (context.request.cf && context.request.cf.colo) ? String(context.request.cf.colo) : "EDGE";
 
   const svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="210" viewBox="0 0 640 210" role="img" aria-label="Oktafian Bayu Prakosa Verified Engineering Card">',
-    '  <rect x="0.5" y="0.5" width="639" height="209" rx="12" fill="#11161C" stroke="#2D3B48"/>',
+    '  <title>Oktafian Bayu Prakosa, S.T. - ' + esc(c.kicker) + '</title>',
+    '  <desc>' + esc(`${c.m1Label}: ${c.m1Val} (${c.m1Sub}); ${c.m2Label}: ${c.m2Val} (${c.m2Sub}); ${c.m3Label}: ${c.m3Val} (${c.m3Sub})`) + '</desc>',
+    '  <rect x="0.5" y="0.5" width="639" height="209" rx="12" fill="#0E1114" stroke="#2D3B48"/>',
     '  <rect x="1" y="1" width="638" height="3" rx="2" fill="#34D399"/>',
     '  <text x="22" y="30" fill="#5EEAD4" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">' + esc(c.kicker) + '</text>',
     '  <text x="618" y="30" text-anchor="end" fill="#A3B1C2" font-family="ui-monospace,monospace" font-size="10.5">VERIFIED LIVE</text>',
@@ -89,11 +99,14 @@ export async function onRequestGet(context) {
     '</svg>\n',
   ].join("\n");
 
-  return new Response(svg, {
-    status: 200,
-    headers: Object.assign({
-      "Content-Type": "image/svg+xml; charset=utf-8",
-      "Cache-Control": "public, max-age=900",
-    }, CORS_HEADERS),
-  });
+  const etag = weakEtag(svg);
+  const headers = Object.assign({
+    "Content-Type": "image/svg+xml; charset=utf-8",
+    "Cache-Control": "public, max-age=900, stale-while-revalidate=3600",
+    "ETag": etag,
+  }, CORS_HEADERS);
+  if (context.request.headers.get("If-None-Match") === etag) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(svg, { status: 200, headers });
 }

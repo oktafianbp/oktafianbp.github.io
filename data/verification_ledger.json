@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0.0",
+  "candidate": "Oktafian Bayu Prakosa, S.T.",
+  "updated_on": "2026-12-25",
+  "scope": "Public third-party and primary-source verification anchors for portfolio credentials and engineering projects.",
+  "credentials": [
+    {
+      "id": "degree-uii-iabee",
+      "title": "B.Eng. (S.T.) Electrical Engineering, Universitas Islam Indonesia",
+      "summary": "GPA 3.20 / 4.00 (144 SKS). Accredited BAN-PT/LAM Teknik Unggul and IABEE Cert. 00083.A (IEA Washington Accord Full Signatory).",
+      "period": "2021-09 to 2025-10"
+    },
+    {
+      "id": "toefl-itp-590",
+      "title": "ETS TOEFL ITP Level 1 Score 590 (Silver Certificate)",
+      "summary": "Tested 2025-10-07. Overall CEFR B2 (Listening 63/68 C1, Structure 63/68, Reading 51/67). Certificate No. 1507638.",
+      "url": "https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf"
+    },
+    {
+      "id": "ukk-mikrotik-srk479",
+      "title": "Network Technician Competency (PT BEON Intermedia x MikroTik)",
+      "summary": "SMK Telkom Malang TKJ (avg 89.94/100). Enterprise VLAN and routing certification, Reg. No. SRK/479.",
+      "url": "https://drive.google.com/file/d/1CcKF1Rx9FG0MWGyoltRwYh8qVrMhT_oG/view?usp=sharing"
+    }
+  ],
+  "publications_and_archives": [
+    {
+      "id": "jupamu-rth-cingkrang",
+      "title": "Community-Service Study on Six Solar-Powered LED Lighting Points at RTH Cingkrang, Gunung Kidul",
+      "venue": "JUPAMU Vol. 1 No. 3 (May 2026)",
+      "doi": "10.66031/jupamu.v1i3.297",
+      "url": "https://doi.org/10.66031/jupamu.v1i3.297",
+      "summary": "Field technical lead for 5 EE peers deploying 6 standalone solar LED lighting points; ~1 week field checks recorded ~11-12 h/night on clear days."
+    },
+    {
+      "id": "uii-dspace-thesis",
+      "title": "Solar 4G LTE Paddy Field Telemetry and Soil Sensing (B.Eng. Thesis, 2-Person Team)",
+      "venue": "Universitas Islam Indonesia DSpace Institutional Repository",
+      "handle": "123456789/58423",
+      "url": "https://dspace.uii.ac.id/handle/123456789/58423",
+      "summary": "Arduino UNO + SIM7000E + 12 V 7 Ah SLA + PWM SCC + XL4015; 93.34% FC-28 moisture accuracy (n = 50, mean error 6.66%, Table 5.1)."
+    }
+  ],
+  "industrial_and_engineering_records": [
+    {
+      "id": "inka-motor-scada",
+      "organization": "PT Industri Kereta Api (Persero)",
+      "scope": "Individual build (Aug 2026 - Present)",
+      "summary": "15 kW 3-phase motor protection panel (Schneider PM2230 RS-485, 300/5 A Class 0.5 CT, PT100 3-wire, Fuji SC-N2 40 A AC-3, 5 kV EL817 opto-isolation) with ESP32 Dual-Core FreeRTOS (500 ms Core 1 protection, 7.0 s bench debounce, NVS latch; 10 ms Core 0 Web HMI).",
+      "case_study": "https://oktafianbp.github.io/projects/motor-scada/",
+      "repository": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada"
+    },
+    {
+      "id": "inka-cost-governance",
+      "organization": "PT Industri Kereta Api (Persero)",
+      "scope": "Team build, anonymized public reference parameters for NDA compliance (Aug 2026 - Present)",
+      "summary": "Laravel 11 / PHP 8.3 / MySQL 8.0 multi-division cost governance platform with RBAC Segregation of Duties, HTTP 409/422 concurrency locks, SHA-256 audit chain, -85% HTTP 304 ETag payload reduction, and 394 automated tests (> 6,255 assertions).",
+      "case_study": "https://oktafianbp.github.io/projects/enterprise-cost-governance/",
+      "repository": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance"
+    },
+    {
+      "id": "pln-20kv-pdkb",
+      "organization": "PT PLN (Persero), Sukoharjo, Central Java",
+      "scope": "Electrical Distribution Engineer Intern (Oct - Nov 2024)",
+      "summary": "Supported live 20 kV switchgear standby alongside utility distribution and vendor teams during PEPARNAS XVII (0 outages, 0 HSE/K3 incidents). Uniform Window A (Jan + Mar-Jun, 5 complete baseline months): SAIDI -53.4% (98.75 to 45.97 min/cust), SAIFI -68.4% (7.15 to 2.26).",
+      "case_study": "https://oktafianbp.github.io/projects/pln-20kv-pdkb/",
+      "repository": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering"
+    },
+    {
+      "id": "siemens-s7-1200-plc",
+      "organization": "Universitas Islam Indonesia Industrial Automation Lab",
+      "scope": "Siemens S7-1200 CPU 1214 & Beckhoff TwinCAT 3 (Jan 2025)",
+      "summary": "10 IEC 61131-3 LAD/FBD/SCL control modules with hardwired NC E-Stop (%I0.1) and mutual-exclusion bottle-filling interlocks (0 overlap states across 10,000 simulated Python scans).",
+      "case_study": "https://oktafianbp.github.io/projects/s7-1200-plc-suite/",
+      "repository": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite"
+    }
+  ]
+}

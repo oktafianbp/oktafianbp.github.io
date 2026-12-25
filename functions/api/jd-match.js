@@ -1,15 +1,14 @@
 /**
  * GET /api/jd-match?preset=power|automation|datacenter|software|risk
  * POST /api/jd-match { "jd": "..." }
- * Serverless rule-based Recruiter JD-to-Evidence API (<2 ms CPU, grounded in verified portfolio records).
- * Synchronized 1:1 with oktafianbp.github.io #role-matcher and automation/career_os_cli.py.
+ * Serverless rule-based Recruiter JD-to-Evidence API (< 2 ms CPU, grounded in verified portfolio records).
  */
 const PRESETS = {
   power: "Electrical Power Distribution Engineer - 20 kV switchgear, PDKB live-line maintenance, IEEE 1366 SAIDI SAIFI reliability, PUIL 2020, IEC 60947 motor protection, ETAP, Solar PV off-grid lighting, TOEFL >= 550.",
   automation: "Industrial Automation & PLC/SCADA Engineer - Siemens S7-1200 TIA Portal (LAD FBD SCL), Beckhoff TwinCAT 3, Modbus RTU RS-485, ANSI/ISA-101 HMI, IEC 61131-3 interlocks, E-Stop NC safety.",
   datacenter: "Data Center Critical Infrastructure & Controls Engineer - 20 kV / 380 VAC electrical distribution, BMS/SCADA Modbus RS-485, PT100 thermal telemetry, 300/5 A CT coordination, shift-ready, C1 English listening.",
-  software: "Industrial IoT & Full-Stack Systems Engineer - ESP32 Dual-Core FreeRTOS, MQTT Sparkplug B, Laravel 11 PHP 8.3, MySQL 8.0, Python SciPy, Docker, GitLab CI/CD, OWASP Top 10:2025, Cloudflare Edge.",
-  risk: "Technology Risk & OT Security Consulting (Big 4) - Purdue ISA-95 segmentation, SHA-256 tamper-evident audit trails, role-based Segregation of Duties (RBAC), OWASP Top 10:2025, CycloneDX SBOM, IEEE 1366 ESG.",
+  software: "Industrial IoT & Full-Stack Systems Engineer - ESP32 Dual-Core FreeRTOS, MQTT Sparkplug B, Laravel 11 PHP 8.3, MySQL 8.0, Python SciPy, Docker, GitLab CI/CD, OWASP Top 10, Cloudflare Edge.",
+  risk: "Technology Risk & OT Security Consulting (Big 4) - Purdue ISA-95 segmentation, SHA-256 tamper-evident audit trails, role-based Segregation of Duties (RBAC), OWASP Top 10, CycloneDX SBOM, IEEE 1366 ESG.",
 };
 
 const RULES = [
@@ -22,7 +21,7 @@ const RULES = [
   { kw: ["purdue", "isa-95", "iec 62443", "nist", "ot security", "ot-it", "segmentation", "industrial security"], tag: "Purdue ISA-95 & OT Segmentation (aligned with IEC 62443)", track: "risk", proofId: "motor" },
   { kw: ["iso 37001", "segregation", "rbac", "governance", "compliance", "big 4", "technology risk", "tech risk", "advisory", "risk"], tag: "Role-Based Access Control (RBAC) & Segregation of Duties", track: "risk", proofId: "cost" },
   { kw: ["sha-256", "sha256", "tamper", "audit", "immutable", "hash chain", "ledger"], tag: "SHA-256 Tamper-Evident Audit Chain", track: "risk", proofId: "cost" },
-  { kw: ["owasp", "zero-trust", "security", "appsec", "csp", "turnstile"], tag: "OWASP Top 10:2025 & Zero-Trust AppSec", track: "risk", proofId: "cost" },
+  { kw: ["owasp", "zero-trust", "security", "appsec", "csp", "turnstile"], tag: "OWASP Top 10 & Zero-Trust AppSec", track: "risk", proofId: "cost" },
   { kw: ["sbom", "cyclonedx", "ci/cd", "devsecops", "github actions", "gitlab", "docker", "osv", "gitleaks"], tag: "CycloneDX 1.6 SBOM & DevSecOps CI/CD", track: "systems", proofId: "labs" },
   { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Automated Tests)", track: "systems", proofId: "cost" },
   { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "emc", "opto", "mqtt", "sparkplug", "4g", "lte"], tag: "ESP32 Dual-Core FreeRTOS & 5 kV Isolation", track: "systems", proofId: "iiot" },
@@ -144,7 +143,7 @@ function evaluate(rawText, origin) {
 
   const meta = TRACKS[win];
   return {
-    version: "21.4.1",
+    version: "2.1.0",
     candidate: "Oktafian Bayu Prakosa, S.T.",
     deterministic: true,
     fit_verdict: matched.length >= 4 ? "STRONG_FIT" : (matched.length >= 1 ? "DIRECT_FIT" : "BASELINE"),

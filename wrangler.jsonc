@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "oktafianbp-portfolio",
   "compatibility_date": "2026-12-15",
-  "pages_build_output_dir": ".",
+  "pages_build_output_dir": "_pages_dist",
   "vars": {
     "TURNSTILE_HOSTNAMES": "oktafianbp-portfolio.pages.dev,oktafianbp.github.io,oktafian.minutes.my.id,api.minutes.my.id"
   },

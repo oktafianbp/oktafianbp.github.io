@@ -1,39 +1,43 @@
-"""Colab GPU T4 Cycles CUDA renderer for 10 Studio Poster WebP assets.
+"""Colab Pro GPU (L4/T4) & Local Blender 4.2.23 LTS Cycles Renderer for Studio Posters & OG Sources.
 
-Invoked inside a named GPU session (wsl colab new -s fase4b-gpu --gpu T4):
-  wsl colab exec -s fase4b-gpu -f <repo>/tools/colab/render_posters_cycles.py
+Supports two execution modes using the exact same Blender 4.2.23 LTS Cycles AgX + OIDN scene pipeline:
+1. Colab GPU mode (default on Linux /content): invoked via WSL2 `colab exec` or `ssh colab-l4` / `ssh colab-gpu`
+   with CUDA acceleration, producing `/content/posters_v26.zip`.
+2. Local fallback mode (`--local`): runs local Windows/Linux `Blender 4.2.23 LTS` directly into
+   `website_portfolio/site/assets/models/posters/` and `_colab_repro/og_renders/`.
 
-Design guarantees:
-- Uses official Blender 4.2.23 LTS Linux tarball (SHA-256 verified), identical
-  to local Windows Blender 4.2.23 LTS.
-- Executes 01..10_*.py directly inside Blender (never imports meshopt GLBs,
-  since Blender's glTF importer does not support EXT_meshopt_compression).
-- Renders 1200x675 (16:9) Cycles CUDA 64-sample studio renders with
-  OpenImageDenoise and cameras aligned with DEFAULT_CAMS in v17_three_pbr_core.js.
-- Auto-tunes Pillow WebP quality (82 -> 76 -> 70 -> 64 -> 58 -> 52 -> 46 -> 40)
-  until 10/10 posters are strictly < 25.0 KB each (< 250.0 KB total).
-- Writes /content/posters_webp.zip containing all 10 WebP files + posters_report.json.
+Visual & Standards Guarantees (Blender 4.2.23 LTS):
+- Cycles 160 samples (`adaptive_threshold=0.015`), OpenImageDenoise (`ALBEDO_NORMAL`)
+- Color Management: `AgX` + look `AgX - Medium High Contrast` (1:1 parity with Three.js `AgXToneMapping`)
+- Camera framing aligned with ISO 5456-3 and `DEFAULT_CAMS` in `pbr-viewer.js` + ground AO shadow catcher
+- Dual-format `<picture>` outputs per model:
+  1. `<slug>.webp` (1200x675, strictly < 25.0 KB, 10-model total < 250.0 KB per `ci_gate.py`)
+  2. `<slug>-600w.webp` (600x338, < 10.0 KB)
+  3. `<slug>.avif` (1200x675, < 18.0 KB)
+  4. `<slug>-600w.avif` (600x338, < 8.0 KB)
+  5. `_colab_repro/og_renders/<slug>_og_src.png` (960x540 high-contrast studio render for 16 OG Cards)
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import zipfile
 
-WORK_DIR = pathlib.Path("/content/fase4b_posters")
+WORK_DIR = pathlib.Path("/content/v26_posters")
 CAD_ZIP = pathlib.Path("/content/cad_sources.zip")
-OUT_ZIP = pathlib.Path("/content/posters_webp.zip")
+OUT_ZIP = pathlib.Path("/content/posters_v26.zip")
 
 BLENDER_VERSION = "4.2.23"
 BLENDER_TAR_NAME = f"blender-{BLENDER_VERSION}-linux-x64.tar.xz"
 BLENDER_URL = f"https://download.blender.org/release/Blender4.2/{BLENDER_TAR_NAME}"
 BLENDER_SHA256 = "bea0eb3146be13eae6225409a117b215184f41b7f79e799f97cb3abb8f6dc404"
 
-# Inner Blender Python script executed once inside Blender 4.2.23 LTS (CUDA Cycles)
 BLENDER_RENDER_INNER = r'''
 import json
 import math
@@ -45,8 +49,9 @@ import sys
 import bpy
 from mathutils import Vector
 
-CAD_DIR = pathlib.Path(sys.argv[-2])
-PNG_DIR = pathlib.Path(sys.argv[-1])
+CAD_DIR = pathlib.Path(sys.argv[-3])
+PNG_DIR = pathlib.Path(sys.argv[-2])
+SAMPLES = int(sys.argv[-1])
 PNG_DIR.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(CAD_DIR))
@@ -57,7 +62,7 @@ exporter_mod.export_glb = lambda *a, **k: None
 
 MODELS = [
     ("01_motor_15kw_scada.py", "motor-15kw-scada", {"yaw": -0.42, "pitch": 0.36, "dist": 5.75, "tx": -0.05, "ty": -0.18, "tz": 0.0}),
-    ("02_pln_20kv_pdkb.py", "pln-20kv-pdkb", {"yaw": -0.46, "pitch": 0.34, "dist": 6.35, "tx": 0.0, "ty": 0.20, "tz": 0.0}),
+    ("02_pln_20kv_pdkb.py", "pln-20kv-pdkb", {"yaw": -0.46, "pitch": 0.34, "dist": 6.40, "tx": 0.0, "ty": 0.20, "tz": 0.0}),
     ("03_kkn_rth_cingkrang.py", "kkn-rth-cingkrang", {"yaw": -0.56, "pitch": 0.48, "dist": 6.40, "tx": 0.0, "ty": -0.10, "tz": 0.0}),
     ("04_plc_s71200_line.py", "plc-s71200-line", {"yaw": -0.42, "pitch": 0.38, "dist": 6.45, "tx": -0.22, "ty": 0.06, "tz": 0.0}),
     ("05_cost_governance_vault.py", "cost-governance-vault", {"yaw": -0.44, "pitch": 0.44, "dist": 5.70, "tx": 0.0, "ty": 0.05, "tz": 0.0}),
@@ -69,34 +74,40 @@ MODELS = [
 ]
 
 
-def configure_cycles_gpu(scene):
+def configure_cycles(scene, samples):
     scene.render.engine = "CYCLES"
-    scene.cycles.samples = 64
+    scene.cycles.samples = samples
     scene.cycles.use_adaptive_sampling = True
-    scene.cycles.adaptive_threshold = 0.02
+    scene.cycles.adaptive_threshold = 0.015
     scene.cycles.use_denoising = True
     try:
         scene.cycles.denoiser = "OPENIMAGEDENOISE"
+        scene.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
     except Exception:
         pass
-    scene.cycles.max_bounces = 6
-    scene.cycles.diffuse_bounces = 3
-    scene.cycles.glossy_bounces = 3
+    scene.cycles.max_bounces = 8
+    scene.cycles.diffuse_bounces = 4
+    scene.cycles.glossy_bounces = 4
     scene.cycles.transmission_bounces = 4
-    scene.cycles.transparent_max_bounces = 4
+    scene.cycles.transparent_max_bounces = 6
 
     device_used = "CPU"
     try:
         prefs = bpy.context.preferences.addons["cycles"].preferences
-        prefs.compute_device_type = "CUDA"
-        prefs.get_devices()
-        cuda_devs = [d for d in prefs.devices if d.type == "CUDA"]
-        if cuda_devs:
-            for d in prefs.devices:
-                d.use = (d.type == "CUDA")
-            scene.cycles.device = "GPU"
-            device_used = f"CUDA ({cuda_devs[0].name})"
-        else:
+        for dev_type in ("OPTIX", "CUDA"):
+            try:
+                prefs.compute_device_type = dev_type
+                prefs.get_devices()
+                gpu_devs = [d for d in prefs.devices if d.type == dev_type]
+                if gpu_devs:
+                    for d in prefs.devices:
+                        d.use = (d.type == dev_type)
+                    scene.cycles.device = "GPU"
+                    device_used = f"{dev_type} ({gpu_devs[0].name})"
+                    break
+            except Exception:
+                continue
+        if device_used == "CPU":
             scene.cycles.device = "CPU"
     except Exception as exc:
         scene.cycles.device = "CPU"
@@ -107,27 +118,31 @@ def configure_cycles_gpu(scene):
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
-    scene.view_settings.view_transform = "AgX" if "AgX" in [it.identifier for it in scene.view_settings.bl_rna.properties["view_transform"].enum_items] else "Filmic"
-    try:
+
+    vt_items = [it.identifier for it in scene.view_settings.bl_rna.properties["view_transform"].enum_items]
+    scene.view_settings.view_transform = "AgX" if "AgX" in vt_items else "Filmic"
+    look_items = [it.identifier for it in scene.view_settings.bl_rna.properties["look"].enum_items]
+    if "AgX - Medium High Contrast" in look_items:
+        scene.view_settings.look = "AgX - Medium High Contrast"
+    elif "Medium High Contrast" in look_items:
+        scene.view_settings.look = "Medium High Contrast"
+    else:
         scene.view_settings.look = "None"
-    except Exception:
-        pass
-    scene.view_settings.exposure = 0.25
+    scene.view_settings.exposure = 0.30
     return device_used
 
 
 def setup_studio_stage(scene, cam_cfg):
-    # Neutral slate studio world sharp in both Light and Dark themes
-    world = bpy.data.worlds.new("StudioWorld")
+    # Carbon Graphite #0E1114 inspired studio world with crisp rim contrast
+    world = bpy.data.worlds.new("StudioWorldV26")
     scene.world = world
     world.use_nodes = True
     nt = world.node_tree
     bg = nt.nodes.get("Background")
     if bg:
-        bg.inputs["Color"].default_value = (0.045, 0.068, 0.105, 1.0)
-        bg.inputs["Strength"].default_value = 0.85
+        bg.inputs["Color"].default_value = (0.042, 0.054, 0.072, 1.0)
+        bg.inputs["Strength"].default_value = 0.90
 
-    # Compute scene min Z so subtle matte studio floor sits flush underneath
     min_z = 999.0
     for obj in bpy.data.objects:
         if obj.type == "MESH":
@@ -137,19 +152,19 @@ def setup_studio_stage(scene, cam_cfg):
                     min_z = wc.z
     floor_z = (min_z - 0.004) if min_z < 900.0 else -0.94
 
-    bpy.ops.mesh.primitive_plane_add(size=24.0, location=(0.0, 0.0, floor_z))
+    # Matte studio ground plane with subtle contact AO reflection
+    bpy.ops.mesh.primitive_plane_add(size=28.0, location=(0.0, 0.0, floor_z))
     floor = bpy.context.active_object
     floor.name = "_studio_floor"
     fmat = bpy.data.materials.new("mat_studio_floor")
     fmat.use_nodes = True
     bsdf = fmat.node_tree.nodes.get("Principled BSDF")
     if bsdf:
-        bsdf.inputs["Base Color"].default_value = (0.038, 0.055, 0.082, 1.0)
-        bsdf.inputs["Roughness"].default_value = 0.62
+        bsdf.inputs["Base Color"].default_value = (0.036, 0.046, 0.062, 1.0)
+        bsdf.inputs["Roughness"].default_value = 0.58
         bsdf.inputs["Metallic"].default_value = 0.08
     floor.data.materials.append(fmat)
 
-    # Calibrated 3-point studio area lights matching v17_three_pbr_core.js (Three.js -> Blender: x, -z, y)
     def add_area(name, loc, target, energy, color, size):
         ld = bpy.data.lights.new(name=name, type="AREA")
         ld.energy = energy
@@ -162,15 +177,16 @@ def setup_studio_stage(scene, cam_cfg):
         lo.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
         return lo
 
+    # Three.js Y-up -> Blender Z-up: bx=gx, by=-gz, bz=gy
     tgt = (cam_cfg["tx"], -cam_cfg["tz"], cam_cfg["ty"])
-    add_area("_key_light", (4.8, -4.4, 6.8), tgt, energy=950.0, color=(1.0, 0.96, 0.90), size=3.8)
-    add_area("_rim_light", (-4.8, 4.0, 3.6), tgt, energy=520.0, color=(0.58, 0.78, 1.0), size=3.2)
-    add_area("_fill_light", (-2.5, -4.5, 2.2), tgt, energy=280.0, color=(0.82, 0.88, 0.96), size=4.2)
+    add_area("_key_light", (4.8, -4.4, 6.8), tgt, energy=1050.0, color=(1.0, 0.96, 0.91), size=3.8)
+    add_area("_rim_light", (-4.8, 4.0, 3.8), tgt, energy=580.0, color=(0.56, 0.84, 0.98), size=3.2)
+    add_area("_fill_light", (-2.6, -4.6, 2.4), tgt, energy=310.0, color=(0.82, 0.90, 0.96), size=4.4)
 
-    # Camera aligned identically with DEFAULT_CAMS (Three.js Y-up -> Blender Z-up)
+    # ISO 5456-3 calibrated 3/4 studio camera matching DEFAULT_CAMS (FOV 35 deg)
     yaw = cam_cfg["yaw"]
     pitch = cam_cfg["pitch"]
-    dist = cam_cfg["dist"] * 1.06
+    dist = cam_cfg["dist"] * 1.05
     gx = cam_cfg["tx"] + dist * math.cos(pitch) * math.sin(yaw)
     gy = cam_cfg["ty"] + dist * math.sin(pitch)
     gz = cam_cfg["tz"] + dist * math.cos(pitch) * math.cos(yaw)
@@ -179,7 +195,7 @@ def setup_studio_stage(scene, cam_cfg):
     cam_data = bpy.data.cameras.new("StudioCam")
     cam_data.sensor_fit = "VERTICAL"
     cam_data.sensor_height = 24.0
-    cam_data.lens = 24.0 / (2.0 * math.tan(math.radians(36.0) / 2.0))
+    cam_data.lens = 24.0 / (2.0 * math.tan(math.radians(35.0) / 2.0))
     cam_data.clip_start = 0.05
     cam_data.clip_end = 100.0
     cam_obj = bpy.data.objects.new("StudioCam", cam_data)
@@ -201,10 +217,10 @@ for script_name, slug, cam_cfg in MODELS:
         sys.argv = orig_argv
 
     scene = bpy.context.scene
-    dev = configure_cycles_gpu(scene)
+    dev = configure_cycles(scene, SAMPLES)
     if device_summary is None:
         device_summary = dev
-        print(f"[CYCLES DEVICE] {device_summary}", flush=True)
+        print(f"[CYCLES DEVICE] {device_summary} | samples={SAMPLES} | AgX={scene.view_settings.look}", flush=True)
     setup_studio_stage(scene, cam_cfg)
     out_png = PNG_DIR / f"{slug}.png"
     scene.render.filepath = str(out_png)
@@ -213,35 +229,205 @@ for script_name, slug, cam_cfg in MODELS:
 '''
 
 
+def _encode_dual_format_posters(png_dir: pathlib.Path, out_posters_dir: pathlib.Path, og_src_dir: pathlib.Path, engine_desc: str) -> dict:
+    from PIL import Image, features
+
+    out_posters_dir.mkdir(parents=True, exist_ok=True)
+    og_src_dir.mkdir(parents=True, exist_ok=True)
+    has_avif = bool(features.check("avif"))
+    if not has_avif:
+        raise RuntimeError("Pillow AVIF codec is required for dual-format <picture> posters.")
+
+    webp_q_1200 = [82, 76, 70, 64, 58, 52, 46, 40, 34]
+    webp_q_600 = [78, 72, 66, 60, 52, 44]
+    avif_q_1200 = [62, 56, 50, 44, 38, 32]
+    avif_q_600 = [58, 52, 46, 40, 34]
+
+    items = []
+    tot_w1200 = 0
+    tot_w600 = 0
+    tot_a1200 = 0
+    tot_a600 = 0
+
+    for png_path in sorted(png_dir.glob("*.png")):
+        slug = png_path.stem
+        im1200 = Image.open(png_path).convert("RGB")
+        assert im1200.size == (1200, 675), f"Unexpected poster size {im1200.size} for {slug}"
+        im600 = im1200.resize((600, 338), Image.Resampling.LANCZOS)
+        im960 = im1200.resize((960, 540), Image.Resampling.LANCZOS)
+
+        # Save local high-res 960x540 PNG for 16 Cycles-composited OG Cards
+        og_png = og_src_dir / f"{slug}_og_src.png"
+        im960.save(og_png, format="PNG", optimize=True)
+
+        # 1. WebP 1200x675 (< 25.0 KB strict ci_gate)
+        w1200_path = out_posters_dir / f"{slug}.webp"
+        q_w1200 = webp_q_1200[-1]
+        for q in webp_q_1200:
+            im1200.save(w1200_path, format="WEBP", quality=q, method=6)
+            q_w1200 = q
+            if w1200_path.stat().st_size < 25 * 1024:
+                break
+        sz_w1200 = w1200_path.stat().st_size
+        assert sz_w1200 < 25 * 1024, f"{w1200_path.name} ({sz_w1200/1024:.1f} KB) >= 25.0 KB"
+
+        # 2. WebP 600x338 (< 10.0 KB)
+        w600_path = out_posters_dir / f"{slug}-600w.webp"
+        q_w600 = webp_q_600[-1]
+        for q in webp_q_600:
+            im600.save(w600_path, format="WEBP", quality=q, method=6)
+            q_w600 = q
+            if w600_path.stat().st_size < 10 * 1024:
+                break
+        sz_w600 = w600_path.stat().st_size
+        assert sz_w600 < 10 * 1024, f"{w600_path.name} ({sz_w600/1024:.1f} KB) >= 10.0 KB"
+
+        # 3. AVIF 1200x675 (< 18.0 KB)
+        a1200_path = out_posters_dir / f"{slug}.avif"
+        q_a1200 = avif_q_1200[-1]
+        for q in avif_q_1200:
+            im1200.save(a1200_path, format="AVIF", quality=q, speed=6)
+            q_a1200 = q
+            if a1200_path.stat().st_size < 18 * 1024:
+                break
+        sz_a1200 = a1200_path.stat().st_size
+        assert sz_a1200 < 18 * 1024, f"{a1200_path.name} ({sz_a1200/1024:.1f} KB) >= 18.0 KB"
+
+        # 4. AVIF 600x338 (< 8.0 KB)
+        a600_path = out_posters_dir / f"{slug}-600w.avif"
+        q_a600 = avif_q_600[-1]
+        for q in avif_q_600:
+            im600.save(a600_path, format="AVIF", quality=q, speed=6)
+            q_a600 = q
+            if a600_path.stat().st_size < 8 * 1024:
+                break
+        sz_a600 = a600_path.stat().st_size
+        assert sz_a600 < 8 * 1024, f"{a600_path.name} ({sz_a600/1024:.1f} KB) >= 8.0 KB"
+
+        tot_w1200 += sz_w1200
+        tot_w600 += sz_w600
+        tot_a1200 += sz_a1200
+        tot_a600 += sz_a600
+
+        items.append({
+            "slug": slug,
+            "webp_1200_kb": round(sz_w1200 / 1024.0, 1),
+            "webp_1200_q": q_w1200,
+            "webp_600_kb": round(sz_w600 / 1024.0, 1),
+            "avif_1200_kb": round(sz_a1200 / 1024.0, 1),
+            "avif_1200_q": q_a1200,
+            "avif_600_kb": round(sz_a600 / 1024.0, 1),
+            "og_src": og_png.name,
+        })
+        print(
+            f"  [POSTER PASS] {slug:24s} "
+            f"W1200={sz_w1200/1024:4.1f}KB(q{q_w1200}) W600={sz_w600/1024:3.1f}KB | "
+            f"A1200={sz_a1200/1024:4.1f}KB(q{q_a1200}) A600={sz_a600/1024:3.1f}KB",
+            flush=True,
+        )
+
+    assert len(items) == 10, f"Expected 10 poster sets, got {len(items)}"
+    total_w1200_kb = round(tot_w1200 / 1024.0, 1)
+    assert total_w1200_kb < 250.0, f"Total 10 WebP 1200w ({total_w1200_kb} KB) >= 250.0 KB"
+
+    return {
+        "engine": engine_desc,
+        "resolution": "1200x675 & 600x338 (16:9)",
+        "count": len(items),
+        "total_webp_1200_kb": total_w1200_kb,
+        "total_webp_600_kb": round(tot_w600 / 1024.0, 1),
+        "total_avif_1200_kb": round(tot_a1200 / 1024.0, 1),
+        "total_avif_600_kb": round(tot_a600 / 1024.0, 1),
+        "budget_webp_1200_total_kb": 250.0,
+        "posters": items,
+    }
+
+
+def _resolve_local_blender() -> str:
+    env_bin = os.environ.get("BLENDER_BIN")
+    if env_bin and pathlib.Path(env_bin).exists():
+        return env_bin
+    if os.name == "nt":
+        p = pathlib.Path(r"D:\Tools\blender-4.2-lts\blender.exe")
+        if p.exists():
+            return str(p)
+    found = shutil.which("blender")
+    if found:
+        return found
+    raise FileNotFoundError("Local Blender 4.2.23 LTS not found.")
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Cycles AgX + OIDN studio poster renderer (Colab GPU or local).")
+    parser.add_argument("--local", action="store_true", help="Run locally using installed Blender 4.2.23 LTS")
+    parser.add_argument("--samples", type=int, default=160, help="Cycles samples (default 160)")
+    args = parser.parse_args()
+
+    if args.local:
+        repo_root = pathlib.Path(__file__).resolve().parent.parent.parent
+        cad_dir = repo_root / "tools" / "blender-cad"
+        posters_dir = repo_root / "website_portfolio" / "site" / "assets" / "models" / "posters"
+        og_src_dir = repo_root / "_colab_repro" / "og_renders"
+        work_tmp = repo_root / "_colab_repro" / "_cycles_tmp"
+        png_dir = work_tmp / "png"
+        if work_tmp.exists():
+            shutil.rmtree(work_tmp)
+        png_dir.mkdir(parents=True, exist_ok=True)
+        inner_py = work_tmp / "_cycles_inner.py"
+        inner_py.write_text(BLENDER_RENDER_INNER, encoding="utf-8")
+        blender_bin = _resolve_local_blender()
+        subprocess.run(
+            [
+                blender_bin,
+                "--background",
+                "--factory-startup",
+                "--python-exit-code",
+                "1",
+                "--python",
+                str(inner_py),
+                "--",
+                str(cad_dir),
+                str(png_dir),
+                str(args.samples),
+            ],
+            check=True,
+        )
+        report = _encode_dual_format_posters(
+            png_dir,
+            posters_dir,
+            og_src_dir,
+            f"Blender {BLENDER_VERSION} LTS Cycles ({args.samples} spp, AgX - Medium High Contrast + OIDN)",
+        )
+        rep_path = repo_root / "_colab_repro" / "posters_report_v26.json"
+        rep_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        shutil.rmtree(work_tmp, ignore_errors=True)
+        print(f"[LOCAL CYCLES PASS] 40 poster files + 10 OG PNGs ready | WebP1200={report['total_webp_1200_kb']}KB AVIF1200={report['total_avif_1200_kb']}KB")
+        return 0
+
+    # Colab GPU Linux mode
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     if not CAD_ZIP.is_file():
         raise RuntimeError(f"Missing uploaded CAD source zip: {CAD_ZIP}")
 
-    # 1. System libraries + Pillow
     pkgs = ["libsm6", "libxrender1", "libxi6", "libxxf86vm1", "libxkbcommon0", "libgl1", "libxfixes3", "xz-utils"]
     subprocess.run(["apt-get", "update", "-qq"], check=True)
     subprocess.run(["apt-get", "install", "-y", "-qq"] + pkgs, check=True)
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow>=11.0.0"], check=True)
 
-    # 2. Official Blender 4.2.23 LTS Linux tarball + SHA-256
     blender_dir = WORK_DIR / f"blender-{BLENDER_VERSION}-linux-x64"
     blender_bin = blender_dir / "blender"
     if not blender_bin.is_file():
         tar_path = WORK_DIR / BLENDER_TAR_NAME
         if not tar_path.is_file():
-            print(f"[DOWNLOAD] {BLENDER_URL}", flush=True)
             subprocess.run(["curl", "-fsSL", "-o", str(tar_path), BLENDER_URL], check=True)
         h = hashlib.sha256()
         with tar_path.open("rb") as f:
             for chunk in iter(lambda: f.read(1024 * 1024), b""):
                 h.update(chunk)
         assert h.hexdigest() == BLENDER_SHA256, f"Blender SHA-256 mismatch: {h.hexdigest()}"
-        print(f"[SHA-256 OK] {h.hexdigest()}", flush=True)
         subprocess.run(["tar", "-xf", str(tar_path), "-C", str(WORK_DIR)], check=True)
         tar_path.unlink(missing_ok=True)
 
-    # 3. Extract clean CAD sources
     cad_dir = WORK_DIR / "cad_src"
     cad_dir.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(CAD_ZIP, "r") as zf:
@@ -250,10 +436,8 @@ def main() -> int:
     inner_py = WORK_DIR / "_cycles_inner.py"
     inner_py.write_text(BLENDER_RENDER_INNER, encoding="utf-8")
     png_dir = WORK_DIR / "png"
-    webp_dir = WORK_DIR / "webp"
-    webp_dir.mkdir(parents=True, exist_ok=True)
-
-    # 4. Run Blender 4.2.23 Cycles CUDA
+    posters_dir = WORK_DIR / "posters"
+    og_src_dir = WORK_DIR / "og_renders"
     subprocess.run(
         [
             str(blender_bin),
@@ -266,63 +450,30 @@ def main() -> int:
             "--",
             str(cad_dir),
             str(png_dir),
+            str(args.samples),
         ],
         check=True,
     )
 
-    # 5. Auto-tune Pillow WebP quality until 10/10 posters < 25.0 KB (< 250.0 KB total)
-    from PIL import Image
-
-    qualities = [82, 76, 70, 64, 58, 52, 46, 40, 34]
-    report_items = []
-    total_bytes = 0
-    for png_path in sorted(png_dir.glob("*.png")):
-        slug = png_path.stem
-        out_webp = webp_dir / f"{slug}.webp"
-        img = Image.open(png_path).convert("RGB")
-        assert img.size == (1200, 675), f"Unexpected poster size {img.size} for {slug}"
-        chosen_q = qualities[-1]
-        for q in qualities:
-            img.save(out_webp, format="WEBP", quality=q, method=6)
-            sz = out_webp.stat().st_size
-            chosen_q = q
-            if sz < 25 * 1024:
-                break
-        sz = out_webp.stat().st_size
-        assert sz < 25 * 1024, f"Poster {out_webp.name} ({sz / 1024.0:.1f} KB) exceeded 25.0 KB cap"
-        total_bytes += sz
-        report_items.append({
-            "file": out_webp.name,
-            "width": 1200,
-            "height": 675,
-            "quality": chosen_q,
-            "bytes": sz,
-            "kb": round(sz / 1024.0, 1),
-        })
-        print(f"  [WEBP PASS] {out_webp.name:30s} q={chosen_q:2d} -> {sz / 1024.0:5.1f} KB (< 25.0 KB)", flush=True)
-
-    assert len(report_items) == 10, f"Expected 10 WebP posters, got {len(report_items)}"
-    total_kb = round(total_bytes / 1024.0, 1)
-    assert total_kb < 250.0, f"Total posters {total_kb} KB exceeded 250.0 KB cap"
-
-    report = {
-        "engine": f"Blender {BLENDER_VERSION} LTS Cycles CUDA (64 samples + OpenImageDenoise)",
-        "resolution": "1200x675 (16:9)",
-        "count": len(report_items),
-        "total_kb": total_kb,
-        "budget_total_kb": 250.0,
-        "posters": report_items,
-    }
-    report_path = WORK_DIR / "posters_report.json"
+    report = _encode_dual_format_posters(
+        png_dir,
+        posters_dir,
+        og_src_dir,
+        f"Blender {BLENDER_VERSION} LTS Cycles CUDA ({args.samples} spp, AgX - Medium High Contrast + OIDN)",
+    )
+    report_path = WORK_DIR / "posters_report_v26.json"
     report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     with zipfile.ZipFile(OUT_ZIP, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for item in report_items:
-            zf.write(webp_dir / item["file"], arcname=item["file"])
-        zf.write(report_path, arcname="posters_report.json")
+        for p in sorted(posters_dir.glob("*")):
+            zf.write(p, arcname=f"posters/{p.name}")
+        for p in sorted(og_src_dir.glob("*.png")):
+            zf.write(p, arcname=f"og_renders/{p.name}")
+        zf.write(report_path, arcname="posters_report_v26.json")
 
-    print(f"[POSTERS PASS] 10/10 WebP posters ready: {total_kb:.1f} KB total -> {OUT_ZIP}", flush=True)
+    print(f"[COLAB PASS] 40 poster files + 10 OG renders packaged -> {OUT_ZIP}", flush=True)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -42,9 +42,14 @@ jobs:
         run: |
           node --check scripts/theme-boot.js
           node --check scripts/main.js
-          node --check scripts/v9_kinetic.js
-          node --check scripts/v11_flagship.js
-          node --check scripts/v12_copilot.js
+          node --check scripts/interactions.js
+          node --check scripts/dossier-ui.js
+          node --check scripts/evaluation-tools.js
+          node --check scripts/cad-studio.js
+          node --check scripts/webgl-engine.js
+          node --check scripts/webgl-scenes.js
+          node --check scripts/pbr-viewer.js
+          node --check scripts/spatial-ui.js
           node --check scripts/notfound.js
           node --check scripts/simulators.js
           node --check sw.js
@@ -60,6 +65,9 @@ jobs:
           node --check --input-type=module < functions/api/vcard.js
           node --check --input-type=module < functions/api/dossier.js
           node --check --input-type=module < functions/api/contact.js
+          node --check --input-type=module < functions/api/mcp.js
+          node --check --input-type=module < functions/api/calc-motor.js
+          node --check tools/stage_pages_dist.mjs
 
       - name: Run HTML, WebP byte-budget, orphan, DTCG token, and privacy gate
         run: python scripts/ci_gate.py

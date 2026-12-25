@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="01 15 kW 3-Phase Motor Protection &amp; Dual-Core ESP32 Web SCADA - STATUS: AS-BUILT + PROPOSED REV B">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="svg-title-01 svg-desc-01">
+<title id="svg-title-01">01 15 kW 3-Phase Motor Protection &amp; Dual-Core ESP32 Web SCADA - STATUS: AS-BUILT + PROPOSED REV B</title>
+<desc id="svg-desc-01">Hardware Pinout, 5 kV Opto-Isolation &amp; RS-485 Modbus RTU Topology. Source: sistemproteksimotor_pm2230.ino &amp; terminal_block_wiring_schedule.csv | Units: BIPM SI (V, A, kW, ms, s). As-built firmware: 25.64 A / 29.49 A trip / 16.50 kW / 7.0 s custom debounce | Realistic IE3 ref: 29.14 A / 16.30 kW (PF 0.85, eta 0.92)</desc>
 <defs>
 <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECE8" stroke-width="0.65"/>

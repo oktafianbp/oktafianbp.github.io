@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="06 Off-Grid Solar Paddy Field Telemetry (Arduino UNO + SIM7000E 4G) - STATUS: DERIVED FROM FIRMWARE (POST-PIVOT AS-BUILT)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="svg-title-06 svg-desc-06">
+<title id="svg-title-06">06 Off-Grid Solar Paddy Field Telemetry (Arduino UNO + SIM7000E 4G) - STATUS: DERIVED FROM FIRMWARE (POST-PIVOT AS-BUILT)</title>
+<desc id="svg-desc-06">Post-Pivot As-Built Power Rail, FC-28 Moisture, TCS3200 RGB, MicroSD &amp; 4G LTE/NB-IoT. Source: paddy_field_monitor.ino + UII B.Eng. Thesis Tables 5.1-5.8 (pp. 75-84, Appendix p. 91) | Units: BIPM SI (V, Ah, %). Post-pivot from NodeMCU ESP32 -&gt; Arduino UNO (Table 5.5) | FC-28: 93.34% acc (n=50, 6.66% err) | TCS3200: 6 paddy soil samples</desc>
 <defs>
 <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECE8" stroke-width="0.65"/>

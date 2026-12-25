@@ -1,9 +1,12 @@
 """Blender 4.2 LTS (and 2.93+ fallback) hard-surface CAD geometry & audit helpers:
-- Normalized Studio Diorama Scale (consistent turntable proportions, exact camera & Explode parity)
+- Normalized Studio Diorama Scale (1 Blender unit = 1 m studio scale; Z-up -> glTF +Y-up via
+  exporter export_yup=True; Three.js <-> Blender coordinate transform: bx=gx, by=-gz, bz=gy)
 - Blender 4.1+/4.2 shading: face smooth + mesh.set_sharp_from_angle() + WeightedNormal(keep_sharp=True)
   as FINAL modifier (zero use_auto_smooth on 4.1+, zero headless shade_auto_smooth operator)
 - Blender 4.2 color_attributes ('Col', BYTE_COLOR, CORNER) with < 3.2 vertex_colors fallback
 - Dedicated housing shell separation (extras.housing=True) for clean X-Ray Housing reveal
+- glTF extras.partInfo metadata tagging for Raycast Component Picking + Quick-Chips (EN/ID)
+- IEC 60445 / PUIL 2020 alternating Green-Yellow PE conductor and ISO 13850 E-Stop helpers
 - In-Blender pre-export mesh audit: 0 inverted normals, 0 zero-area faces, 0 unapplied static scale,
   coplanar overlapping hidden-face removal without touching internal Explode/X-Ray components.
 """
@@ -17,8 +20,49 @@ BLENDER_41 = bpy.app.version >= (4, 1, 0)
 BLENDER_32 = bpy.app.version >= (3, 2, 0)
 SHARP_ANGLE_RAD = math.radians(38.0)
 
+_CAD_LOD = {
+    "bevel_min": 0.030,
+    "bevel2_min": 0.25,
+    "cyl_caps": (6, 10, 14, 18),
+    "bevel_cap_min": 0.045,
+    "torus_u": 18,
+    "torus_v": 6,
+    "tube_thin": 6,
+    "tube_thick": 8,
+    "cat_steps": 12,
+    "pe_stripes": 8,
+}
+
+
+def set_cad_lod(
+    bevel_min=0.030,
+    bevel2_min=0.25,
+    cyl_caps=(6, 10, 14, 18),
+    bevel_cap_min=0.045,
+    torus_u=18,
+    torus_v=6,
+    tube_thin=6,
+    tube_thick=8,
+    cat_steps=12,
+    pe_stripes=8,
+):
+    """Calibrates parametric hard-surface tessellation density per model without dropping components."""
+    _CAD_LOD.update({
+        "bevel_min": float(bevel_min),
+        "bevel2_min": float(bevel2_min),
+        "cyl_caps": tuple(int(x) for x in cyl_caps),
+        "bevel_cap_min": float(bevel_cap_min),
+        "torus_u": int(torus_u),
+        "torus_v": int(torus_v),
+        "tube_thin": int(tube_thin),
+        "tube_thick": int(tube_thick),
+        "cat_steps": int(cat_steps),
+        "pe_stripes": int(pe_stripes),
+    })
+
 
 def reset_scene():
+    set_cad_lod()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     if not bpy.context.scene:
         bpy.ops.scene.new(type="NEW")
@@ -44,6 +88,82 @@ def mark_housing(obj):
     """Marks a mesh or empty node as an X-Ray Housing target (exported as glTF extras.housing=true)."""
     obj["housing"] = True
     return obj
+
+
+def tag_part_meta(obj, part_id, label_en, label_id, spec_en, spec_id, honesty_tag, pinout_ref=""):
+    """Attaches bilingual Raycast Component Picking metadata as glTF extras.partInfo."""
+    obj["partInfo"] = {
+        "partId": str(part_id),
+        "label_en": str(label_en),
+        "label_id": str(label_id),
+        "spec_en": str(spec_en),
+        "spec_id": str(spec_id),
+        "honesty_tag": str(honesty_tag),
+        "pinout_ref": str(pinout_ref),
+    }
+    return obj
+
+
+def add_pe_striped_cable(
+    name,
+    points,
+    radius=0.018,
+    segs_rad=8,
+    mat_green=None,
+    mat_yellow=None,
+    parent=None,
+    stripes=10,
+):
+    """IEC 60445 / SNI 0225:2020 (PUIL 2020) PE earth conductor with alternating Green-Yellow bands."""
+    pts = [Vector(p) for p in points]
+    if len(pts) < 2:
+        return None
+    # Resample polyline into evenly spaced segments for crisp 50/50 green-yellow stripe geometry
+    seg_lens = [(pts[i + 1] - pts[i]).length for i in range(len(pts) - 1)]
+    total_len = sum(seg_lens)
+    if total_len < 1e-5:
+        return None
+    n_bands = max(2, min(int(stripes), _CAD_LOD["pe_stripes"]))
+    segs_rad = min(int(segs_rad), _CAD_LOD["tube_thin"])
+    sample_pts = []
+    for k in range(n_bands + 1):
+        target = (k / float(n_bands)) * total_len
+        acc = 0.0
+        chosen = pts[-1]
+        for i, sl in enumerate(seg_lens):
+            if acc + sl >= target - 1e-7 and sl > 1e-7:
+                t = max(0.0, min(1.0, (target - acc) / sl))
+                chosen = pts[i].lerp(pts[i + 1], t)
+                break
+            acc += sl
+        sample_pts.append(chosen)
+    created = []
+    for k in range(n_bands):
+        band_mat = mat_green if (k % 2 == 0) else mat_yellow
+        seg_obj = add_tube_path(
+            f"{name}_b{k:02d}",
+            [sample_pts[k], sample_pts[k + 1]],
+            radius=radius,
+            segs_rad=segs_rad,
+            mat=band_mat,
+            parent=parent,
+        )
+        created.append(seg_obj)
+    return created
+
+
+def add_estop_iso13850(prefix, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, pal=None, scale=1.0):
+    """ISO 13850 Emergency Stop: RAL 3001 safety red mushroom head on RAL 1003 yellow collar."""
+    s = float(scale)
+    grp = make_group(f"{prefix}_estop_iso13850", loc=loc, rot=rot, parent=parent)
+    mat_y = pal.get("estop_yellow_ral1003", pal["safety_amber"]) if pal else None
+    mat_r = pal.get("estop_red_ral3001", pal["safety_red"]) if pal else None
+    mat_d = pal.get("powder_dark", pal["steel_dark"]) if pal else None
+    add_box(f"{prefix}_es_base", size=(0.14 * s, 0.14 * s, 0.04 * s), loc=(0, 0, 0.02 * s), mat=mat_y, parent=grp, bevel=0.008 * s)
+    add_cyl(f"{prefix}_es_collar", r1=0.058 * s, r2=0.052 * s, depth=0.025 * s, segs=18, loc=(0, 0, 0.052 * s), mat=mat_y, parent=grp)
+    add_cyl(f"{prefix}_es_stem", r1=0.024 * s, r2=0.024 * s, depth=0.045 * s, segs=14, loc=(0, 0, 0.082 * s), mat=mat_d, parent=grp)
+    add_cyl(f"{prefix}_es_head", r1=0.048 * s, r2=0.056 * s, depth=0.036 * s, segs=20, loc=(0, 0, 0.118 * s), mat=mat_r, parent=grp, bevel_caps=0.006 * s)
+    return grp
 
 
 def _apply_sharp_shading(obj, mesh, smooth=True):
@@ -144,17 +264,23 @@ def add_box(
         v.co.y *= size[1]
         v.co.z *= size[2]
     if bevel > 0:
-        max_b = min(size[0], size[1], size[2]) * 0.24
-        b_amt = min(bevel, max_b)
-        if b_amt > 1e-4:
-            bmesh.ops.bevel(
-                bm,
-                geom=list(bm.edges),
-                offset=b_amt,
-                segments=bevel_segments,
-                affect="EDGES",
-                clamp_overlap=True,
-            )
+        min_dim = min(size[0], size[1], size[2])
+        if min_dim < _CAD_LOD["bevel_min"]:
+            bevel = 0.0
+        else:
+            if bevel_segments > 1 and min_dim < _CAD_LOD["bevel2_min"]:
+                bevel_segments = 1
+            max_b = min_dim * 0.24
+            b_amt = min(bevel, max_b)
+            if b_amt > 1e-4:
+                bmesh.ops.bevel(
+                    bm,
+                    geom=list(bm.edges),
+                    offset=b_amt,
+                    segments=bevel_segments,
+                    affect="EDGES",
+                    clamp_overlap=True,
+                )
     return _finalize_mesh(
         name, bm, mat, loc=loc, rot=rot, parent=parent, smooth=(bevel_segments >= 2), explode=explode, housing=housing
     )
@@ -177,6 +303,18 @@ def add_cyl(
 ):
     if r2 is None:
         r2 = r1
+    r_max = max(float(r1), float(r2))
+    c0, c1, c2, c3 = _CAD_LOD["cyl_caps"]
+    if r_max < 0.025:
+        segs = min(int(segs), c0)
+    elif r_max < 0.055:
+        segs = min(int(segs), c1)
+    elif r_max < 0.14:
+        segs = min(int(segs), c2)
+    else:
+        segs = min(int(segs), c3)
+    if r_max < _CAD_LOD["bevel_cap_min"]:
+        bevel_caps = 0.0
     bm = bmesh.new()
     if bpy.app.version >= (3, 0, 0):
         bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=r1, radius2=r2, depth=depth)
@@ -206,6 +344,8 @@ def add_torus(
     explode=None,
     housing=False,
 ):
+    seg_u = min(int(seg_u), _CAD_LOD["torus_u"])
+    seg_v = min(int(seg_v), _CAD_LOD["torus_v"])
     bm = bmesh.new()
     verts = []
     for u in range(seg_u):
@@ -228,6 +368,7 @@ def add_torus(
 
 def add_tube_path(name, points, radius=0.022, segs_rad=8, mat=None, parent=None, housing=False):
     """Swept circular tube along arbitrary 3D polyline (catenary wires, cables, jumpers)."""
+    segs_rad = min(int(segs_rad), _CAD_LOD["tube_thin"] if radius < 0.030 else _CAD_LOD["tube_thick"])
     bm = bmesh.new()
     pts = [Vector(p) for p in points]
     rings = []
@@ -258,6 +399,7 @@ def add_tube_path(name, points, radius=0.022, segs_rad=8, mat=None, parent=None,
 
 
 def add_catenary_cable(name, p1, p2, sag=0.14, radius=0.018, steps=12, segs_rad=8, mat=None, parent=None):
+    steps = min(int(steps), _CAD_LOD["cat_steps"])
     v1, v2 = Vector(p1), Vector(p2)
     pts = []
     for i in range(steps + 1):

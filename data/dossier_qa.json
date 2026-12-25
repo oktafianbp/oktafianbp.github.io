@@ -1,5 +1,5 @@
 {
-  "version": "21.0.0",
+  "version": "2.1.0",
   "policy": "Source-grounded verification, zero private PII, zero per-course letter grades. Every fact traces verbatim to CV, LinkedIn, PT INKA (Persero), PT PLN (Persero), UII Thesis, ADRs, and JUPAMU DOI.",
   "intents": [
     {
@@ -80,7 +80,7 @@
       "q_en": "How was Web SCADA latency kept < 10 ms without blocking protection?",
       "q_id": "Bagaimana menjaga Web SCADA < 10 ms tanpa mengganggu proteksi?",
       "a_en": "Blocking Wi-Fi/HTTP reconnects in a single-loop scheduler can stall RS-485 Modbus polling. Oktafian individually engineered a Dual-Core ESP32 architecture pinning deterministic 500 ms Schneider PM2230 RS-485 Modbus RTU (9,600 bps 8N1 runtime default + manual Serial SCAN probe), SPI MAX31865 PT100 protection, bench-verified 7.0 s continuous debounce, and NVS flash power-cycle latching strictly to Core 1, isolating the 10 ms Core 0 WebSocket HMI and ThingsBoard MQTT to Core 0, plus left/right 220 VAC vs 3.3 V/5 V duct separation and 5 kV EL817 optocouplers driving a 40 A AC-3 (Ith 60 A) Fuji SC-N2 contactor (+37.3% vs IE3 29.14 A / +56.0% vs 25.64 A as-built).",
-      "a_id": "Rekoneksi Wi-Fi/HTTP yang memblokir pada loop tunggal dapat menghambat polling Modbus RS-485. Oktafian secara mandiri merancang arsitektur Dual-Core ESP32 yang mengunci loop proteksi deterministik 500 ms Modbus RTU RS-485 (Schneider PM2230, bawaan 9.600 bps 8N1 + probe diagnostik Serial SCAN manual), SPI PT100, debounce berkelanjutan 7,0 dtk teruji bangku, dan latch NVS ke Core 1, memisahkan tick HMI Web Core 0 10 ms + MQTT ke Core 0, serta memisahkan jalur kabel 220 VAC kiri vs 3,3 V/5 V kanan memakai optocoupler EL817 5 kV dan kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, +37,3% vs IE3 29,14 A / +56,0% vs 25,64 A as-built).",
+      "a_id": "Rekoneksi Wi-Fi/HTTP yang memblokir pada loop tunggal dapat menghambat polling Modbus RS-485. Oktafian secara mandiri merancang arsitektur Dual-Core ESP32 yang mengunci loop proteksi deterministik 500 ms Modbus RTU RS-485 (Schneider PM2230, bawaan 9.600 bps 8N1 + probe diagnostik Serial SCAN manual), SPI PT100, debounce berkelanjutan 7,0 s teruji bangku, dan latch NVS ke Core 1, memisahkan tick HMI Web Core 0 10 ms + MQTT ke Core 0, serta memisahkan jalur kabel 220 VAC kiri vs 3,3 V/5 V kanan memakai optocoupler EL817 5 kV dan kontaktor Fuji SC-N2 40 A AC-3 (Ith 60 A, +37,3% vs IE3 29,14 A / +56,0% vs 25,64 A as-built).",
       "citations": [
         {
           "label": "Motor SCADA Case Study",
@@ -114,8 +114,8 @@
       ],
       "q_en": "What were the verified PT PLN 20 kV PDKB & PEPARNAS XVII results?",
       "q_id": "Apa hasil terukur magang PT PLN 20 kV PDKB dan siaga PEPARNAS XVII?",
-      "a_en": "At PT PLN UP3 Surakarta (Oct-Nov 2024), Oktafian supported HSE/K3-supervised 20 kV switchgear inspections alongside ULTG, UP3, and vendor teams during PEPARNAS XVII standby with zero safety incidents and zero outages. Independently analyzing 2024 PDKB data in Python under uniform Window A (Jan + Mar-Jun, excluding February where the no-PDKB SAIDI baseline is absent), aggregate SAIDI fell 53.4% and SAIFI fell 68.4%. Cumulative kWh and unit count remain qualitative pending physical signed-report reconciliation.",
-      "a_id": "Di PT PLN UP3 Surakarta (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan bersama tim ULTG, UP3, dan vendor selama siaga PEPARNAS XVII dengan 0 insiden HSE/K3 dan 0 pemadaman. Secara mandiri mengolah data PDKB 2024 memakai Python dengan metode Jendela A seragam (Jan + Mar-Jun, mengecualikan Februari yang tidak memiliki baseline SAIDI tanpa PDKB), SAIDI agregat turun 53,4% dan SAIFI turun 68,4%. Total kWh kumulatif dan jumlah pekerjaan ditahan sebagai deskripsi kualitatif hingga rekonsiliasi laporan fisik selesai.",
+      "a_en": "At PT PLN (Persero) (Oct-Nov 2024), Oktafian supported HSE/K3-supervised 20 kV switchgear inspections alongside utility distribution and vendor teams during PEPARNAS XVII standby with zero safety incidents and zero outages. Independently analyzing 2024 PDKB data in Python under uniform Window A (Jan + Mar-Jun, excluding February where the no-PDKB SAIDI baseline is absent), aggregate SAIDI fell 53.4% and SAIFI fell 68.4%. Cumulative kWh and unit count remain qualitative pending physical signed-report reconciliation.",
+      "a_id": "Di PT PLN (Persero) (Okt-Nov 2024), Oktafian mendampingi inspeksi jaringan 20 kV bertegangan bersama tim distribusi utilitas dan vendor selama siaga PEPARNAS XVII dengan 0 insiden HSE/K3 dan 0 pemadaman. Secara mandiri mengolah data PDKB 2024 memakai Python dengan metode Jendela A seragam (Jan + Mar-Jun, mengecualikan Februari yang tidak memiliki baseline SAIDI tanpa PDKB), SAIDI agregat turun 53,4% dan SAIFI turun 68,4%. Total kWh kumulatif dan jumlah pekerjaan ditahan sebagai deskripsi kualitatif hingga rekonsiliasi laporan fisik selesai.",
       "citations": [
         {
           "label": "20 kV PDKB Case Study",
@@ -166,7 +166,7 @@
         },
         {
           "label": "Lab 01 Night Simulation",
-          "href": "labs/01-pln-20kv-pdkb-lcoe/"
+          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
         }
       ],
       "followups": [
@@ -328,7 +328,7 @@
       "citations": [
         {
           "label": "All 11 Projects Catalog",
-          "href": "#all-projects"
+          "href": "projects/"
         },
         {
           "label": "Interactive Labs Hub",
@@ -366,7 +366,7 @@
       "citations": [
         {
           "label": "Education & Timeline",
-          "href": "#about"
+          "href": "about/"
         },
         {
           "label": "JSON Resume v1.0",
@@ -434,7 +434,7 @@
       "citations": [
         {
           "label": "Field Relocation Globe",
-          "href": "#about"
+          "href": "about/"
         },
         {
           "label": "Contact & Schedule",
@@ -462,12 +462,12 @@
       ],
       "q_en": "How does Oktafian use AI & automation with first-principles verification?",
       "q_id": "Bagaimana Oktafian memakai AI & otomasi dengan kuat secara fundamental (berbasis verifikasi prinsip pertama)?",
-      "a_en": "Oktafian treats AI as an accelerator only after verifying first-principles physics, IEC/IEEE equations, NC hardware safety logic, and SQL/ACID invariants. Every deliverable passes deterministic gates: 394 PHPUnit tests (> 6,255 assertions), Playwright + axe-core checks, Lighthouse CI (>= 98), 40-char SHA-pinned workflows (0 CVEs, CycloneDX 1.6 SBOM with 32 packages), and 9 public Google Colab + 2 Pyodide WASM verifications.",
-      "a_id": "Oktafian menggunakan AI sebagai akselerator setelah mengunci persamaan fisika/IEC/IEEE, logika keselamatan NC hardware, dan skema ACID terlebih dahulu. Setiap kode wajib lolos gerbang deterministik: 394 tes PHPUnit, uji Playwright + axe-core, Lighthouse CI, CycloneDX 1.6 SBOM (0 CVE), serta 9 lab Google Colab (+2 WASM).",
+      "a_en": "Oktafian uses AI tooling only after verifying first-principles physics, IEC/IEEE equations, NC hardware safety logic, and SQL/ACID invariants. Every deliverable passes deterministic gates: 394 PHPUnit tests (> 6,255 assertions), Playwright + axe-core checks, Lighthouse CI (>= 98), 40-char SHA-pinned workflows (0 CVEs, CycloneDX 1.6 SBOM with 181 components), and 9 public Google Colab + 2 Pyodide WASM verifications.",
+      "a_id": "Oktafian hanya memanfaatkan perkakas AI setelah mengunci persamaan fisika/IEC/IEEE, logika keselamatan NC hardware, dan skema ACID terlebih dahulu. Setiap kode wajib lolos gerbang deterministik: 394 tes PHPUnit, uji Playwright + axe-core, Lighthouse CI, CycloneDX 1.6 SBOM (181 komponen, 0 CVE), serta 9 lab Google Colab (+2 WASM).",
       "citations": [
         {
           "label": "Fundamentals & Troubleshooting",
-          "href": "#fundamentals"
+          "href": "skills/"
         },
         {
           "label": "Design System & SBOM Foundry",
@@ -499,8 +499,8 @@
       ],
       "q_en": "Why is Oktafian suited for Big 4 Technology Risk, OT Security, or ESG?",
       "q_id": "Mengapa cocok untuk Big 4 Technology Risk, OT Security, atau ESG?",
-      "a_en": "Oktafian bridges physical OT safety (Purdue L0-L2 electrical protection, hardwired NC PLC interlocks) with audited IT governance: role-based Segregation of Duties (RBAC) across multi-tier roles, OWASP Top 10:2025, append-only SHA-256 tamper-detection chains verified by 394 tests (including honest threat-model notes for Rev B HMAC/WORM hardening), CycloneDX 1.6 SBOM governance, plus IEEE 1366 20 kV reliability analysis (Window A: -53.4% SAIDI, -68.4% SAIFI).",
-      "a_id": "Oktafian menjembatani keselamatan OT fisik (proteksi listrik Purdue L0-L2, interlock PLC NC) dengan tata kelola TI teraudit: Segregation of Duties berbasis peran (RBAC), OWASP Top 10:2025, rantai audit SHA-256 yang diverifikasi 394 tes (termasuk catatan jujur model ancaman untuk penguatan HMAC/WORM Rev B), CycloneDX 1.6 SBOM, serta analisis keandalan distribusi 20 kV IEEE 1366 (Jendela A: SAIDI -53,4%, SAIFI -68,4%).",
+      "a_en": "Oktafian bridges physical OT safety (Purdue L0-L2 electrical protection, hardwired NC PLC interlocks) with audited IT governance: role-based Segregation of Duties (RBAC) across multi-tier roles, OWASP Top 10, append-only SHA-256 tamper-detection chains verified by 394 tests (including honest threat-model notes for Rev B HMAC/WORM hardening), CycloneDX 1.6 SBOM governance, plus IEEE 1366 20 kV reliability analysis (Window A: -53.4% SAIDI, -68.4% SAIFI).",
+      "a_id": "Oktafian menjembatani keselamatan OT fisik (proteksi listrik Purdue L0-L2, interlock PLC NC) dengan tata kelola TI teraudit: Segregation of Duties berbasis peran (RBAC), OWASP Top 10, rantai audit SHA-256 yang diverifikasi 394 tes (termasuk catatan jujur model ancaman untuk penguatan HMAC/WORM Rev B), CycloneDX 1.6 SBOM, serta analisis keandalan distribusi 20 kV IEEE 1366 (Jendela A: SAIDI -53,4%, SAIFI -68,4%).",
       "citations": [
         {
           "label": "Cost Governance Study",
@@ -543,7 +543,7 @@
         },
         {
           "label": "Data Center Value Fit",
-          "href": "#role-matcher"
+          "href": "skills/"
         }
       ],
       "followups": [
@@ -676,7 +676,7 @@
       "q_en": "ADR-0001: Why isolate protection on ESP32 Core 1 instead of a single loop?",
       "q_id": "ADR-0001: Mengapa memisahkan proteksi ke Core 1 ESP32 daripada memakai satu loop?",
       "a_en": "Per MADR ADR-0001, blocking Wi-Fi TCP reconnects or HTTP client reads can stall a single-core Arduino loop, delaying overcurrent evaluation or disrupting RS-485 timing. Pinning Modbus RTU (500 ms) + MAX31865 PT100 + bench-verified 7.0 s debounce + NVS latching to Core 1 isolates protection scan deadlines from Core 0 WebSocket HMI (< 10 ms tick), passing shared snapshots via mutex-guarded buffers.",
-      "a_id": "Sesuai ADR-0001, rekoneksi Wi-Fi/TCP yang memblokir di satu loop dapat menghambat pembacaan RS-485 atau menunda evaluasi arus lebih. Mengunci polling Modbus (500 ms) + PT100 + debounce 7,0 dtk teruji bangku + latch NVS di Core 1 memisahkan tenggat proteksi dari WebSocket HMI Core 0 (tick 10 ms) melalui buffer bermutex.",
+      "a_id": "Sesuai ADR-0001, rekoneksi Wi-Fi/TCP yang memblokir di satu loop dapat menghambat pembacaan RS-485 atau menunda evaluasi arus lebih. Mengunci polling Modbus (500 ms) + PT100 + debounce 7,0 s teruji bangku + latch NVS di Core 1 memisahkan tenggat proteksi dari WebSocket HMI Core 0 (tick 10 ms) melalui buffer bermutex.",
       "citations": [
         {
           "label": "Motor SCADA Case Study",
@@ -1287,7 +1287,7 @@
       "citations": [
         {
           "label": "Grid & Solar Lab 01",
-          "href": "labs/01-pln-20kv-pdkb-lcoe/"
+          "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
         },
         {
           "label": "2.5D Utility Twin (/twin/)",
@@ -1322,7 +1322,8 @@
         },
         {
           "label": "Privacy Policy (PRIVACY.md)",
-          "href": "PRIVACY.md"
+          "href": "https://github.com/oktafianbp/oktafianbp.github.io/blob/main/PRIVACY.md",
+          "ext": true
         }
       ],
       "followups": [
@@ -1351,11 +1352,12 @@
       "citations": [
         {
           "label": "Security Policy (SECURITY.md)",
-          "href": "SECURITY.md"
+          "href": "https://github.com/oktafianbp/oktafianbp.github.io/blob/main/SECURITY.md",
+          "ext": true
         },
         {
-          "label": "CI Telemetry Section",
-          "href": "#telemetry"
+          "label": "CI Telemetry & Design Foundry",
+          "href": "design-system/"
         }
       ],
       "followups": [
@@ -1377,10 +1379,10 @@
         "license",
         "spdx"
       ],
-      "q_en": "How are the CycloneDX 1.6 SBOM (32 components) and 0-CVE gate verified?",
-      "q_id": "Bagaimana verifikasi CycloneDX 1.6 SBOM (32 paket) dan gerbang 0 CVE dilakukan?",
-      "a_en": "An automated local audit pipeline generates a CycloneDX 1.6 Software Bill of Materials covering 32 pinned workspace dependencies, cross-checks both OSV and pip-audit vulnerability feeds (0 CVEs), verifies SPDX licenses, and runs under a strict Zero-Bot repository rule (zero automated dependency-bot PR noise). The full searchable SBOM table is inspectable live at /design-system/#sbom.",
-      "a_id": "Pipeline audit menghasilkan CycloneDX 1.6 SBOM berisi 32 komponen dependensi terverifikasi, memindai kerentanan via OSV dan pip-audit (hasil 0 CVE), memverifikasi lisensi SPDX, serta bebas PR bot otomatis. Tabel SBOM lengkap dapat dicari langsung secara interaktif di /design-system/#sbom.",
+      "q_en": "How are the CycloneDX 1.6 SBOM (181 components) and 0-CVE gate verified?",
+      "q_id": "Bagaimana verifikasi CycloneDX 1.6 SBOM (181 komponen) dan gerbang 0 CVE dilakukan?",
+      "a_en": "An automated local audit pipeline generates a CycloneDX 1.6 Software Bill of Materials covering 181 pinned workspace dependencies, cross-checks both OSV and pip-audit vulnerability feeds (0 OSV CVEs), verifies SPDX licenses, and runs under a strict Zero-Bot repository rule (zero automated dependency-bot PR noise). The full searchable SBOM table is inspectable live at /design-system/.",
+      "a_id": "Pipeline audit menghasilkan CycloneDX 1.6 SBOM berisi 181 komponen dependensi terverifikasi, memindai kerentanan via OSV dan pip-audit (hasil 0 OSV CVE), memverifikasi lisensi SPDX, serta bebas PR bot otomatis. Tabel SBOM lengkap dapat dicari langsung secara interaktif di /design-system/.",
       "citations": [
         {
           "label": "Open /design-system/ SBOM Explorer",
@@ -1414,11 +1416,11 @@
       "citations": [
         {
           "label": "Education & Credentials",
-          "href": "#about"
+          "href": "about/"
         },
         {
           "label": "Verify Anchor 04",
-          "href": "#role-matcher"
+          "href": "data/verification_ledger.json"
         }
       ],
       "followups": [
@@ -1479,18 +1481,118 @@
       "a_id": "Prinsip kejujuran ketat: kredensial tersertifikasi resmi adalah S.T. UII (BAN-PT Unggul & IABEE Washington Accord), ETS TOEFL ITP 590 (1507638), dan UKK MikroTik (SRK/479). Adapun proyek memakai prinsip rekayasa IEC 60947-4-1, IEC 61131-3, IEEE 1366, ISA-101/18.2, PUIL 2020, RBAC governance, dan OWASP ASVS tanpa pernah mengklaim sertifikasi pribadi pihak ketiga yang belum diambil.",
       "citations": [
         {
-          "label": "Verify 7 Proof Anchors",
-          "href": "#role-matcher"
+          "label": "Verify Proof Ledger",
+          "href": "data/verification_ledger.json"
         },
         {
           "label": "Standards Alignment Matrix",
-          "href": "#fundamentals"
+          "href": "skills/"
         }
       ],
       "followups": [
         "education_iabee_smk",
         "toefl_english",
         "nda_clean_room_policy"
+      ]
+    },
+    {
+      "id": "uii_curriculum_iabee",
+      "keywords": [
+        "uii",
+        "iabee",
+        "00083",
+        "00083.a",
+        "washington accord",
+        "coursework",
+        "kurikulum",
+        "mata kuliah",
+        "transkrip",
+        "144 sks",
+        "lam teknik",
+        "sld",
+        "iec 60617"
+      ],
+      "q_en": "What accreditation and coursework clusters back Oktafian's B.Eng. at UII?",
+      "q_id": "Apa akreditasi dan klaster mata kuliah S1 Teknik Elektro Oktafian di UII?",
+      "a_en": "Oktafian graduated in B.Eng. (S.T.) Electrical Engineering from Universitas Islam Indonesia (Oct 2025, GPA 3.20/4.00, 144 SKS), accredited BAN-PT & LAM Teknik Unggul and internationally recognized under IABEE Cert. 00083.A (IEA Washington Accord Full Signatory). Four core transcript clusters cover: (1) Power Systems, Protection, Smart Grid & Renewable Energy; (2) PLC/SCADA, Control Systems, Instrumentation & Electronic System Design; (3) Microprocessors, Cellular/Telecom & Machine Learning; and (4) Engineering Standards, Project Management & Biomedical Systems (zero individual course grades disclosed).",
+      "a_id": "Oktafian lulus S1 (S.T.) Teknik Elektro Universitas Islam Indonesia (Okt 2025, IPK 3,20/4,00, 144 SKS), terakreditasi BAN-PT & LAM Teknik Unggul serta IABEE Cert. 00083.A (IEA Washington Accord Full Signatory). Empat klaster mata kuliah utamanya meliputi: (1) Sistem Tenaga Listrik, Proteksi Tenaga Listrik, Smart Grid & Energi Terbarukan; (2) PLC & SCADA, Sistem Kendali, Instrumentasi & Perancangan Sistem Elektronis; (3) Mikroprosesor, Telekomunikasi Selular & Pembelajaran Mesin; serta (4) Standar Rekayasa, Manajemen Proyek & Sistem Biomedis (tanpa mempublikasikan nilai huruf per mata kuliah).",
+      "citations": [
+        {
+          "label": "Academic Profile (#about)",
+          "href": "about/"
+        }
+      ],
+      "followups": [
+        "smk_telkom_malang_tkj",
+        "pln_pdkb_results",
+        "plc_s7_1200"
+      ]
+    },
+    {
+      "id": "smk_telkom_malang_tkj",
+      "keywords": [
+        "smk",
+        "telkom",
+        "malang",
+        "tkj",
+        "mikrotik",
+        "cisco",
+        "srk/479",
+        "beon",
+        "vlan",
+        "routing",
+        "fiber",
+        "pandaan",
+        "udiklat",
+        "89.94"
+      ],
+      "q_en": "What IT/OT networking foundation does Oktafian have from SMK Telkom Malang (TKJ)?",
+      "q_id": "Apa fondasi jaringan OT-IT Oktafian dari SMK Telkom Malang (TKJ)?",
+      "a_en": "Before university, Oktafian graduated from SMK Telkom Malang in Computer & Network Engineering (TKJ, Akreditasi A, average 89.94/100) and passed the PT BEON Intermedia x MikroTik UKK Industry Competency Assessment (Reg. No. SRK/479) covering Cisco/MikroTik routing & VLANs, LAN/WAN/Fiber Optics, and Linux/Windows Server administration. During the 2020 pandemic, he completed a remote online vocational school practicum with PT PLN Udiklat Pandaan, which is transparently kept separate from onsite industrial internships.",
+      "a_id": "Sebelum kuliah, Oktafian lulus dari SMK Telkom Malang jurusan Teknik Komputer dan Jaringan (TKJ, Akreditasi A, rata-rata 89,94/100) serta lulus Uji Kompetensi Keahlian (UKK) industri PT BEON Intermedia x MikroTik (No. Reg. SRK/479) yang mencakup routing & VLAN Cisco/MikroTik, LAN/WAN/Fiber Optik, dan administrasi Linux/Windows Server. Pada masa pandemi 2020 ia mengikuti PKL sekolah secara daring bersama PT PLN Udiklat Pandaan yang dipisahkan secara transparan dari pengalaman magang industri lapangan.",
+      "citations": [
+        {
+          "label": "Career Timeline (#about)",
+          "href": "about/"
+        }
+      ],
+      "followups": [
+        "uii_curriculum_iabee",
+        "dual_core_emc",
+        "cost_governance_laravel"
+      ]
+    },
+    {
+      "id": "cad_3d_showcase_v26",
+      "keywords": [
+        "3d",
+        "glb",
+        "blender",
+        "cad",
+        "agx",
+        "cycles",
+        "showcase",
+        "raycast",
+        "picking",
+        "explode",
+        "1125",
+        "clearcoat",
+        "iec 60445"
+      ],
+      "q_en": "How were the 10 interactive 3D Blender CAD engineering dioramas engineered?",
+      "q_id": "Bagaimana 10 diorama 3D Blender CAD interaktif di portofolio ini dibangun?",
+      "a_en": "All 10 hard-surface parametric Blender CAD models (9 systems + 1 Java career map) were generated deterministically in Blender 4.2 LTS using IEC 60445/PUIL 2020 conductor colors, ISO 13850 E-Stops, Khronos PBR Clearcoat, and EXT_meshopt_compression totaling 1,125.8 KB (<= 1,200 KB cap, 0 gltf-validator errors/warnings). They render with Three.js AgXToneMapping, 160 spp Cycles AgX+OIDN WebP/AVIF posters, 35+ firmware-synced simulation modes, raycast clickable part inspection (97 partInfo nodes), camera presets, and native fullscreen dialog.",
+      "a_id": "Seluruh 10 model parametric Blender CAD hard-surface (9 sistem + 1 peta karier Jawa) dibangun secara deterministik di Blender 4.2 LTS memakai kode warna kabel IEC 60445/PUIL 2020, E-Stop ISO 13850, Khronos PBR Clearcoat, dan EXT_meshopt_compression dengan total 1.125,8 KB (<= plafon 1.200 KB, 0 error/warning gltf-validator). Semuanya dirender dengan Three.js AgXToneMapping, poster Cycles 160 spp AgX+OIDN WebP/AVIF, 35+ mode simulasi sinkron firmware, inspeksi komponen klik raycast (97 node partInfo), preset kamera, dan dialog layar penuh.",
+      "citations": [
+        {
+          "label": "3D Blender CAD Gallery",
+          "href": "3d-showcase/"
+        }
+      ],
+      "followups": [
+        "ct_300_5a_inrush",
+        "plc_s7_1200",
+        "pln_pdkb_results"
       ]
     }
   ]
