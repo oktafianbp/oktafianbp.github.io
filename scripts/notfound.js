@@ -31,14 +31,14 @@
     { rx: /(kkn|solar|pv|jupamu|cingkrang|tepus)/, title: "KKN UII RTH Cingkrang Solar LED Study", href: "/projects/kkn-rth-cingkrang-solar/" },
     { rx: /(plc|s7|siemens|twincat|interlock)/, title: "Siemens S7-1200 & TwinCAT 3 PLC Suite", href: "/projects/s7-1200-plc-suite/" },
     { rx: /(paddy|thesis|skripsi|sawah|fc28|tcs3200)/, title: "UII Solar 4G LTE Paddy Telemetry Thesis", href: "/projects/solar-paddy-telemetry/" },
-    { rx: /(fire|ews|mq135|flame|kebakaran)/, title: "ESP32 3-Sensor Forest Fire Early Warning", href: "/projects/forest-fire-ews/" },
+    { rx: /(fire|ews|mq135|flame|kebakaran)/, title: "ESP32 Multi-Sensor Forest Fire Early Warning", href: "/projects/forest-fire-ews/" },
     { rx: /(hydro|hidroponik|hcsr04|ultrasonic)/, title: "ESP32 Hydroponic Reservoir Telemetry", href: "/projects/hydroponic-telemetry/" },
     { rx: /(park|parkir|tcrt5000|uart)/, title: "Dual-MCU Smart Parking Safety Monitor", href: "/projects/smart-parking-telemetry/" },
     { rx: /(cost|laravel|sha256|rbac|governance|audit)/, title: "Enterprise Cost Governance Study", href: "/projects/enterprise-cost-governance/" },
     { rx: /(lab|colab|wasm|sim|notebook|thesis|fire|hydro|park)/, title: "9 Engineering Colab & WASM Labs", href: "/labs/" },
-    { rx: /(cv|resume|pdf|hire|contact|vcard|ics)/, title: "Download 2p ATS CVs & Contact", href: "/#dossier" },
+    { rx: /(cv|resume|pdf|hire|contact|vcard|ics)/, title: "Download 2p ATS CVs & Contact", href: "/about/" },
     { rx: /(ask|bot|qa|question)/, title: "Ask Project Details & Availability", href: "/?open=ask" },
-    { rx: /(scorecard|checklist|recruiter)/, title: "Recruiter Checklist & Summary", href: "/#dossier" }
+    { rx: /(scorecard|checklist|recruiter)/, title: "Recruiter Checklist & Summary", href: "/about/" }
   ];
   var match = routes.find(function (r) { return r.rx.test(path); });
   if (!match) return;
