@@ -51,9 +51,16 @@
       color: var(--ink-muted);
       line-height: 1.55;
     }
+    .notfound-match {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-wrap: anywhere;
+    }
     .routes {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
       gap: 10px;
     }
     a.route-btn {
@@ -64,12 +71,15 @@
       min-height: 44px;
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid #767676;
       background: var(--bg-canvas);
       color: var(--ink-primary);
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
+    }
+    [data-theme="dark"] a.route-btn {
+      border-color: #8A99A8;
     }
     a.route-btn:hover,
     a.route-btn:focus-visible {
@@ -88,7 +98,7 @@
     <span class="code-tag">HTTP 404 · TELEMETRY ROUTE NOT FOUND</span>
     <h1>Endpoint outside active workspace map</h1>
     <p>The requested URL does not match a published path on this workspace. Jump directly to one of the verified engineering routes below:</p>
-    <div id="notfound-suggest" style="margin-bottom:12px;"></div>
+    <div id="notfound-suggest" role="status" aria-live="polite" style="margin-bottom:12px;"></div>
     <div class="routes">
       <a class="route-btn" href="/"><span>Main Engineering Portfolio</span><span>Home</span></a>
       <a class="route-btn" href="/projects/"><span>All 9 Case Studies</span><span>/projects/</span></a>
