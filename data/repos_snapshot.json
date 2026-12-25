@@ -1,16 +1,42 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-25T14:16:57Z",
+  "generated_at": "2026-12-25T14:30:02Z",
   "owner": "oktafianbp",
   "source": "github_actions_snapshot",
   "summary": {
     "public_repos": 10,
     "engineering_repos": 8,
     "engineering_ci_passing": 8,
-    "active_workflows": 9,
-    "workflows_passing": 9
+    "active_workflows": 10,
+    "workflows_passing": 10
   },
   "repos": [
+    {
+      "name": "oktafianbp.github.io",
+      "description": "Bilingual OT-IT Electrical & Automation Engineering Portfolio (52 MPA HTML + 2 WASM, 10 Blender 4.2 CAD GLBs, 5 Workspaces, 13 Cloudflare Edge APIs & Remote MCP v2.1.0)",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 14383,
+      "pushed_at": "2026-12-25T14:23:52Z",
+      "html_url": "https://github.com/oktafianbp/oktafianbp.github.io",
+      "topics": [
+        "cloudflare-pages",
+        "electrical-engineering",
+        "iec-60947",
+        "ieee-1366",
+        "plc",
+        "portfolio",
+        "scada"
+      ],
+      "ci": {
+        "name": "Deploy Public Portfolio to GitHub Pages",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-25T14:24:25Z",
+        "url": "https://github.com/oktafianbp/oktafianbp.github.io/actions/runs/51799188594"
+      }
+    },
     {
       "name": "esp32-hydroponic-reservoir-telemetry",
       "description": "ESP32 Hydroponic Climate & HC-SR04 Ultrasonic Reservoir Interlock (>= 20.0 cm) with Hardened Prepared-Statement PHP/MySQL Dashboard",
@@ -29,11 +55,11 @@
         "ultrasonic"
       ],
       "ci": {
-        "name": "Hydroponic PHP Security & Firmware CI",
+        "name": "Mirror to GitLab Dual-Forge",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-25T14:12:30Z",
-        "url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry/actions/runs/51797467585"
+        "updated_at": "2026-12-25T14:10:15Z",
+        "url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry/actions/runs/51797467516"
       }
     },
     {
@@ -115,32 +141,6 @@
       }
     },
     {
-      "name": "oktafianbp.github.io",
-      "description": "Bilingual OT-IT Electrical & Automation Engineering Portfolio (52 MPA HTML + 2 WASM, 10 Blender 4.2 CAD GLBs, 5 Workspaces, 13 Cloudflare Edge APIs & Remote MCP v2.1.0)",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 14383,
-      "pushed_at": "2026-12-25T14:08:52Z",
-      "html_url": "https://github.com/oktafianbp/oktafianbp.github.io",
-      "topics": [
-        "cloudflare-pages",
-        "electrical-engineering",
-        "iec-60947",
-        "ieee-1366",
-        "plc",
-        "portfolio",
-        "scada"
-      ],
-      "ci": {
-        "name": "Portfolio Quality Gate & Telemetry Sync",
-        "status": "in_progress",
-        "conclusion": "none",
-        "updated_at": "2026-12-25T14:16:51Z",
-        "url": "https://github.com/oktafianbp/oktafianbp.github.io/actions/runs/51798304152"
-      }
-    },
-    {
       "name": "iot-smart-parking-safety-telemetry",
       "description": "Dual-Controller Arduino Uno + ESP8266 9,600 bps UART Smart Parking Occupancy & Thermal Safety Monitor (>= 32.0 deg C Alert)",
       "language": "C++",
@@ -183,11 +183,11 @@
         "sensor-fusion"
       ],
       "ci": {
-        "name": "Multi-Sensor Fusion Alarm CI",
+        "name": "Mirror to GitLab Dual-Forge",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-24T08:13:48Z",
-        "url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/runs/51542971048"
+        "updated_at": "2026-12-24T08:11:59Z",
+        "url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/runs/51542970908"
       }
     },
     {
@@ -234,11 +234,11 @@
         "twincat3"
       ],
       "ci": {
-        "name": "PLC Safety Interlock Verification CI",
+        "name": "Mirror to GitLab Dual-Forge",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-24T08:11:50Z",
-        "url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite/actions/runs/51542933594"
+        "updated_at": "2026-12-24T08:11:56Z",
+        "url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite/actions/runs/51542933494"
       }
     },
     {
@@ -260,11 +260,11 @@
         "scada"
       ],
       "ci": {
-        "name": "Protection & Modbus Verification CI",
+        "name": "Mirror to GitLab Dual-Forge",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-24T08:13:56Z",
-        "url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/runs/51542886292"
+        "updated_at": "2026-12-24T08:11:29Z",
+        "url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/runs/51542886263"
       }
     }
   ]

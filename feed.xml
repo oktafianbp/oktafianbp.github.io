@@ -3,11 +3,18 @@
   <title>Oktafian Bayu Prakosa Engineering &amp; CI Telemetry Feed</title>
   <link href="https://oktafianbp.github.io/feed.xml" rel="self"/>
   <link href="https://oktafianbp.github.io/"/>
-  <updated>2026-12-25T14:16:57Z</updated>
+  <updated>2026-12-25T14:30:02Z</updated>
   <id>https://oktafianbp.github.io/</id>
   <author><name>Oktafian Bayu Prakosa, S.T.</name></author>
   <entry>
-    <title>esp32-hydroponic-reservoir-telemetry (Hydroponic PHP Security &amp; Firmware CI: success)</title>
+    <title>oktafianbp.github.io (Deploy Public Portfolio to GitHub Pages: success)</title>
+    <link href="https://github.com/oktafianbp/oktafianbp.github.io"/>
+    <id>https://github.com/oktafianbp/oktafianbp.github.io#2026-12-25T14:23:52Z</id>
+    <updated>2026-12-25T14:23:52Z</updated>
+    <summary>Bilingual OT-IT Electrical &amp; Automation Engineering Portfolio (52 MPA HTML + 2 WASM, 10 Blender 4.2 CAD GLBs, 5 Workspaces, 13 Cloudflare Edge APIs &amp; Remote MCP v2.1.0)</summary>
+  </entry>
+  <entry>
+    <title>esp32-hydroponic-reservoir-telemetry (Mirror to GitLab Dual-Forge: success)</title>
     <link href="https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry"/>
     <id>https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry#2026-12-25T14:10:03Z</id>
     <updated>2026-12-25T14:10:03Z</updated>
@@ -35,13 +42,6 @@
     <summary>Electrical, Power &amp; Automation Engineer | 20 kV Systems, Motor Protection, PLC/SCADA &amp; IIoT.</summary>
   </entry>
   <entry>
-    <title>oktafianbp.github.io (Portfolio Quality Gate &amp; Telemetry Sync: none)</title>
-    <link href="https://github.com/oktafianbp/oktafianbp.github.io"/>
-    <id>https://github.com/oktafianbp/oktafianbp.github.io#2026-12-25T14:08:52Z</id>
-    <updated>2026-12-25T14:08:52Z</updated>
-    <summary>Bilingual OT-IT Electrical &amp; Automation Engineering Portfolio (52 MPA HTML + 2 WASM, 10 Blender 4.2 CAD GLBs, 5 Workspaces, 13 Cloudflare Edge APIs &amp; Remote MCP v2.1.0)</summary>
-  </entry>
-  <entry>
     <title>iot-smart-parking-safety-telemetry (Mirror to GitLab Dual-Forge: success)</title>
     <link href="https://github.com/oktafianbp/iot-smart-parking-safety-telemetry"/>
     <id>https://github.com/oktafianbp/iot-smart-parking-safety-telemetry#2026-12-24T08:11:58Z</id>
@@ -49,7 +49,7 @@
     <summary>Dual-Controller Arduino Uno + ESP8266 9,600 bps UART Smart Parking Occupancy &amp; Thermal Safety Monitor (&gt;= 32.0 deg C Alert)</summary>
   </entry>
   <entry>
-    <title>esp32-forest-fire-early-warning (Multi-Sensor Fusion Alarm CI: success)</title>
+    <title>esp32-forest-fire-early-warning (Mirror to GitLab Dual-Forge: success)</title>
     <link href="https://github.com/oktafianbp/esp32-forest-fire-early-warning"/>
     <id>https://github.com/oktafianbp/esp32-forest-fire-early-warning#2026-12-24T08:11:47Z</id>
     <updated>2026-12-24T08:11:47Z</updated>
@@ -63,14 +63,14 @@
     <summary>Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry &amp; On-Device Soil Classifier (93.34% Field Accuracy, n = 50, UII DSpace Thesis)</summary>
   </entry>
   <entry>
-    <title>siemens-s7-1200-plc-automation-suite (PLC Safety Interlock Verification CI: success)</title>
+    <title>siemens-s7-1200-plc-automation-suite (Mirror to GitLab Dual-Forge: success)</title>
     <link href="https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite"/>
     <id>https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite#2026-12-24T08:11:33Z</id>
     <updated>2026-12-24T08:11:33Z</updated>
     <summary>Siemens S7-1200 (TIA Portal) &amp; Beckhoff TwinCAT 3 IEC 61131-3 PLC Suite (10 Modules, 10,000-Scan Safety Interlock Fuzzer)</summary>
   </entry>
   <entry>
-    <title>industrial-3phase-motor-protection-scada (Protection &amp; Modbus Verification CI: success)</title>
+    <title>industrial-3phase-motor-protection-scada (Mirror to GitLab Dual-Forge: success)</title>
     <link href="https://github.com/oktafianbp/industrial-3phase-motor-protection-scada"/>
     <id>https://github.com/oktafianbp/industrial-3phase-motor-protection-scada#2026-12-24T08:11:14Z</id>
     <updated>2026-12-24T08:11:14Z</updated>

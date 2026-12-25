@@ -1791,6 +1791,17 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
   text-decoration: none;
 }
 
+@media (max-width: 900px) {
+  .brand-mark,
+  .breadcrumb-nav a,
+  .hdr-btn {
+    min-block-size: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 .case-hero-lead {
   max-width: 68ch;
   line-height: 1.65;

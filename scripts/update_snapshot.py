@@ -88,7 +88,7 @@ def main():
         name = r["name"]
         ci = {"name": "", "status": "none", "conclusion": "none", "updated_at": "", "url": ""}
         try:
-            runs = api_get(f"https://api.github.com/repos/{OWNER}/{name}/actions/runs?per_page=1").get("workflow_runs", [])
+            runs = api_get(f"https://api.github.com/repos/{OWNER}/{name}/actions/runs?status=completed&per_page=1").get("workflow_runs", [])
             if runs:
                 w = runs[0]
                 ci = {
