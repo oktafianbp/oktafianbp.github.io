@@ -1789,6 +1789,10 @@ html[data-theme="dark"] .swiss-table tbody tr:hover td {
 .breadcrumb-nav a {
   color: var(--accent-emerald);
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding-block: 2px;
 }
 
 @media (max-width: 900px) {
