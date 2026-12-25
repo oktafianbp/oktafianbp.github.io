@@ -47,6 +47,7 @@ const EXCLUDED_EXACT = new Set([
   "lighthouserc.json",
   "wrangler.jsonc",
   ".editorconfig",
+  ".gitattributes",
   ".gitignore",
   ".lycheeignore",
 ]);

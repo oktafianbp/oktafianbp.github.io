@@ -7,6 +7,22 @@ export async function onRequest(context) {
   const reqId = crypto.randomUUID();
   const url = new URL(context.request.url);
 
+  if (!url.pathname.startsWith("/api/")) {
+    return new Response("Not Found\n", {
+      status: 404,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Request-Id": reqId,
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+        "X-Robots-Tag": "noindex, nofollow",
+      },
+    });
+  }
+
   try {
     const response = await context.next();
     const out = new Response(response.body, response);

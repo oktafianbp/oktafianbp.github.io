@@ -1,0 +1,2 @@
+# Enforce LF line endings on SRI-hashed vendor assets so Windows == Linux == Live SHA-384 bytes
+scripts/vendor/** text eol=lf

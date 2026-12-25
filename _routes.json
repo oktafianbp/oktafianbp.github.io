@@ -1,12 +1,24 @@
 {
   "version": 1,
-  "include": ["/api/*"],
-  "exclude": [
-    "/assets/*",
-    "/styles/*",
-    "/scripts/*",
-    "/data/*",
-    "/labs/*",
-    "/projects/*"
-  ]
+  "include": [
+    "/api/*",
+    "/data/claims.json",
+    "/data/portfolio_content.json",
+    "/data/case_studies_id.json",
+    "/data/node_contract.json",
+    "/data/vendor_sri.json",
+    "/scripts/ci_gate.py",
+    "/scripts/update_snapshot.py",
+    "/scripts/admin_presenter.js",
+    "/scripts/v13_os.js",
+    "/tests/*",
+    "/tools/*",
+    "/notebooks/*",
+    "/README.md",
+    "/ROADMAP.md",
+    "/PRIVACY.md",
+    "/SECURITY.md",
+    "/wrangler.jsonc"
+  ],
+  "exclude": []
 }

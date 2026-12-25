@@ -52,6 +52,7 @@ jobs:
             --exclude='lighthouserc.json' \
             --exclude='wrangler.jsonc' \
             --exclude='.editorconfig' \
+            --exclude='.gitattributes' \
             --exclude='.gitignore' \
             --exclude='.lycheeignore' \
             --exclude='_headers' \
