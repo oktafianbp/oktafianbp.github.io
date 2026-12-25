@@ -1,45 +1,91 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-19T04:58:56Z",
+  "generated_at": "2026-12-25T14:16:57Z",
   "owner": "oktafianbp",
   "source": "github_actions_snapshot",
   "summary": {
     "public_repos": 10,
     "engineering_repos": 8,
     "engineering_ci_passing": 8,
-    "active_workflows": 10,
-    "workflows_passing": 10
+    "active_workflows": 9,
+    "workflows_passing": 9
   },
   "repos": [
     {
-      "name": "oktafianbp.github.io",
-      "description": "Interactive Electrical, Power & Automation Engineering Portfolio (44 MPA Pages, 10 3D GLBs, 9 Colab Labs & 2 Live Pyodide WASM Apps) - Oktafian Bayu Prakosa, S.T.",
-      "language": "HTML",
+      "name": "esp32-hydroponic-reservoir-telemetry",
+      "description": "ESP32 Hydroponic Climate & HC-SR04 Ultrasonic Reservoir Interlock (>= 20.0 cm) with Hardened Prepared-Statement PHP/MySQL Dashboard",
+      "language": "PHP",
       "stars": 0,
       "forks": 0,
-      "size_kb": 6879,
-      "pushed_at": "2026-12-17T09:35:46Z",
-      "html_url": "https://github.com/oktafianbp/oktafianbp.github.io",
+      "size_kb": 68,
+      "pushed_at": "2026-12-25T14:10:03Z",
+      "html_url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry",
       "topics": [
-        "electrical-engineering",
         "esp32",
-        "fullstack",
-        "industrial-automation",
-        "modbus-rtu",
-        "plc",
-        "portfolio",
-        "power-systems",
-        "pwa",
-        "scada",
-        "siemens-s7-1200",
-        "w3c-design-tokens"
+        "hydroponics",
+        "iiot",
+        "mysql",
+        "php",
+        "ultrasonic"
       ],
       "ci": {
-        "name": "Portfolio Quality Gate & Telemetry Sync",
+        "name": "Hydroponic PHP Security & Firmware CI",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-17T09:38:37Z",
-        "url": "https://github.com/oktafianbp/oktafianbp.github.io/actions/runs/50022130960"
+        "updated_at": "2026-12-25T14:12:30Z",
+        "url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry/actions/runs/51797467585"
+      }
+    },
+    {
+      "name": "enterprise-manufacturing-cost-governance",
+      "description": "Multi-Division Manufacturing Cost Governance & Pricing Automation (Laravel 11, PHP 8.3, MySQL 8.0, OWASP Top 10, SHA-256 Audit Chain, 394 PHPUnit Tests)",
+      "language": "PHP",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 380,
+      "pushed_at": "2026-12-25T14:09:20Z",
+      "html_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
+      "topics": [
+        "cost-governance",
+        "enterprise-software",
+        "laravel",
+        "owasp",
+        "php",
+        "rbac",
+        "sha256"
+      ],
+      "ci": {
+        "name": "Reference Architecture Verification",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-25T14:09:35Z",
+        "url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/runs/51797377363"
+      }
+    },
+    {
+      "name": "power-grid-pdkb-and-solar-pv-engineering",
+      "description": "20 kV Distribution Reliability (IEEE 1366 PDKB Window A: -53.4% SAIDI, -68.4% SAIFI) & Community Solar LED Study (JUPAMU DOI)",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 627,
+      "pushed_at": "2026-12-25T14:09:12Z",
+      "html_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
+      "topics": [
+        "20kv-distribution",
+        "ieee-1366",
+        "pandapower",
+        "power-systems",
+        "puil-2020",
+        "pvlib",
+        "solar-pv"
+      ],
+      "ci": {
+        "name": "Mirror to GitLab Dual-Forge",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-25T14:09:25Z",
+        "url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/runs/51797360961"
       }
     },
     {
@@ -48,8 +94,8 @@
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "size_kb": 52,
-      "pushed_at": "2026-12-17T06:05:29Z",
+      "size_kb": 88,
+      "pushed_at": "2026-12-25T14:08:59Z",
       "html_url": "https://github.com/oktafianbp/oktafianbp",
       "topics": [
         "devsecops",
@@ -64,227 +110,161 @@
         "name": "Profile Integrity & Hygiene CI",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-17T06:05:39Z",
-        "url": "https://github.com/oktafianbp/oktafianbp/actions/runs/49988965935"
+        "updated_at": "2026-12-25T14:09:16Z",
+        "url": "https://github.com/oktafianbp/oktafianbp/actions/runs/51797336231"
+      }
+    },
+    {
+      "name": "oktafianbp.github.io",
+      "description": "Bilingual OT-IT Electrical & Automation Engineering Portfolio (52 MPA HTML + 2 WASM, 10 Blender 4.2 CAD GLBs, 5 Workspaces, 13 Cloudflare Edge APIs & Remote MCP v2.1.0)",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 14383,
+      "pushed_at": "2026-12-25T14:08:52Z",
+      "html_url": "https://github.com/oktafianbp/oktafianbp.github.io",
+      "topics": [
+        "cloudflare-pages",
+        "electrical-engineering",
+        "iec-60947",
+        "ieee-1366",
+        "plc",
+        "portfolio",
+        "scada"
+      ],
+      "ci": {
+        "name": "Portfolio Quality Gate & Telemetry Sync",
+        "status": "in_progress",
+        "conclusion": "none",
+        "updated_at": "2026-12-25T14:16:51Z",
+        "url": "https://github.com/oktafianbp/oktafianbp.github.io/actions/runs/51798304152"
+      }
+    },
+    {
+      "name": "iot-smart-parking-safety-telemetry",
+      "description": "Dual-Controller Arduino Uno + ESP8266 9,600 bps UART Smart Parking Occupancy & Thermal Safety Monitor (>= 32.0 deg C Alert)",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 58,
+      "pushed_at": "2026-12-24T08:11:58Z",
+      "html_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry",
+      "topics": [
+        "arduino",
+        "embedded-systems",
+        "esp8266",
+        "iot",
+        "smart-parking",
+        "uart"
+      ],
+      "ci": {
+        "name": "Mirror to GitLab Dual-Forge",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-24T08:12:13Z",
+        "url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry/actions/runs/51543002041"
+      }
+    },
+    {
+      "name": "esp32-forest-fire-early-warning",
+      "description": "Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node (IR Flame + MQ-135 + DHT11, 50k-Frame ROC Calibration, 97.8% Sensitivity)",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 11918,
+      "pushed_at": "2026-12-24T08:11:47Z",
+      "html_url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning",
+      "topics": [
+        "early-warning",
+        "embedded-systems",
+        "esp32",
+        "iot",
+        "roc-analysis",
+        "sensor-fusion"
+      ],
+      "ci": {
+        "name": "Multi-Sensor Fusion Alarm CI",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-24T08:13:48Z",
+        "url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/runs/51542971048"
       }
     },
     {
       "name": "solar-iot-paddy-field-telemetry",
-      "description": "Off-grid solar-powered 4G LTE/NB-IoT field telemetry pole with SIM7000E, TCS3200, FC-28, and on-device Gaussian Naive Bayes soil classification (93.34% field accuracy).",
+      "description": "Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry & On-Device Soil Classifier (93.34% Field Accuracy, n = 50, UII DSpace Thesis)",
       "language": "C++",
       "stars": 0,
       "forks": 0,
-      "size_kb": 765,
-      "pushed_at": "2026-12-17T05:55:51Z",
+      "size_kb": 792,
+      "pushed_at": "2026-12-24T08:11:39Z",
       "html_url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry",
       "topics": [
+        "4g-lte",
         "arduino",
-        "edge-ml",
-        "industrial-iot",
-        "naive-bayes",
-        "sensor-calibration",
-        "sim7000e",
+        "esp32",
+        "iiot",
+        "precision-agriculture",
         "solar-pv",
-        "telemetry"
+        "tinyml"
       ],
       "ci": {
         "name": "Solar IoT Thesis & Naive Bayes CI",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-17T05:56:10Z",
-        "url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry/actions/runs/49987643545"
-      }
-    },
-    {
-      "name": "enterprise-manufacturing-cost-governance",
-      "description": "Enterprise reference architecture for multi-division manufacturing cost estimation, Segregation-of-Duties RBAC, Incoterms 2020 cascades, and SHA-256 hash-chained audit logs.",
-      "language": "PHP",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 559,
-      "pushed_at": "2026-12-17T05:55:41Z",
-      "html_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
-      "topics": [
-        "audit-trail",
-        "cost-engineering",
-        "enterprise-architecture",
-        "incoterms",
-        "laravel-architecture",
-        "owasp-top-10",
-        "php",
-        "rbac",
-        "sha256"
-      ],
-      "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-17T05:55:53Z",
-        "url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/runs/49987619864"
+        "updated_at": "2026-12-24T08:12:27Z",
+        "url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry/actions/runs/51542950277"
       }
     },
     {
       "name": "siemens-s7-1200-plc-automation-suite",
-      "description": "Siemens SIMATIC S7-1200 PLC industrial automation suite in TIA Portal (LAD and FBD) featuring an automated bottle-filling line and 10 industrial control modules.",
+      "description": "Siemens S7-1200 (TIA Portal) & Beckhoff TwinCAT 3 IEC 61131-3 PLC Suite (10 Modules, 10,000-Scan Safety Interlock Fuzzer)",
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "size_kb": 2325,
-      "pushed_at": "2026-12-17T05:55:33Z",
+      "size_kb": 2339,
+      "pushed_at": "2026-12-24T08:11:33Z",
       "html_url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite",
       "topics": [
-        "function-block-diagram",
         "iec-61131-3",
         "industrial-automation",
-        "ladder-logic",
         "plc",
-        "scada",
-        "scl",
         "siemens-s7-1200",
-        "tia-portal"
+        "tia-portal",
+        "twincat3"
       ],
       "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
+        "name": "PLC Safety Interlock Verification CI",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-17T05:55:43Z",
-        "url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite/actions/runs/49987602875"
-      }
-    },
-    {
-      "name": "power-grid-pdkb-and-solar-pv-engineering",
-      "description": "20 kV live-line (PDKB) IEEE 1366 Window A reliability study and RTH Cingkrang community solar LED lighting study (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 592,
-      "pushed_at": "2026-12-17T05:55:26Z",
-      "html_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
-      "topics": [
-        "20kv",
-        "electrical-engineering",
-        "ieee-1366",
-        "medium-voltage",
-        "power-systems",
-        "renewable-energy",
-        "saidi-saifi",
-        "solar-pv"
-      ],
-      "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-17T05:55:34Z",
-        "url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/runs/49987586749"
+        "updated_at": "2026-12-24T08:11:50Z",
+        "url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite/actions/runs/51542933594"
       }
     },
     {
       "name": "industrial-3phase-motor-protection-scada",
-      "description": "Industrial 3-phase 15 kW motor protection and dual-core FreeRTOS Web SCADA controller using ESP32, Schneider PM2230 (Modbus RS485), 300/5 A CTs, and 3-wire PT100.",
+      "description": "15 kW 3-Phase Induction Motor Protection & Dual-Core ESP32 Web SCADA (IEC 60947-4-1, Schneider PM2230 RS-485, 300/5 A CT, Fuji SC-N2 40 A AC-3)",
       "language": "C++",
       "stars": 0,
       "forks": 0,
-      "size_kb": 771,
-      "pushed_at": "2026-12-17T05:55:17Z",
+      "size_kb": 815,
+      "pushed_at": "2026-12-24T08:11:14Z",
       "html_url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada",
       "topics": [
-        "electrical-engineering",
         "esp32",
         "freertos",
         "iec-60947",
         "industrial-automation",
         "modbus-rtu",
         "motor-protection",
-        "pt100",
-        "rs485",
-        "scada",
-        "schneider-electric",
-        "thingsboard"
+        "scada"
       ],
       "ci": {
         "name": "Protection & Modbus Verification CI",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-17T05:55:36Z",
-        "url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/runs/49987568324"
-      }
-    },
-    {
-      "name": "esp32-forest-fire-early-warning",
-      "description": "Standalone ESP32 multi-sensor fire early warning hardware fusing IR flame, DHT11 thermal, and MQ-135 gas sensing with SSD1306 OLED telemetry and 3-stage alarm interlocks.",
-      "language": "C++",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 11899,
-      "pushed_at": "2026-12-16T06:51:49Z",
-      "html_url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning",
-      "topics": [
-        "embedded-c",
-        "esp32",
-        "fire-detection",
-        "mq135",
-        "oled-ssd1306",
-        "safety-systems",
-        "sensor-fusion"
-      ],
-      "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-16T06:51:58Z",
-        "url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/runs/49738562044"
-      }
-    },
-    {
-      "name": "iot-smart-parking-safety-telemetry",
-      "description": "Dual-controller Arduino Uno and ESP8266 bay occupancy and thermal safety monitor with TCRT5000 IR sensing, LDR dark-zone lighting, SW-420 impact, and mobile alerts.",
-      "language": "Jupyter Notebook",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 42,
-      "pushed_at": "2026-12-06T12:05:38Z",
-      "html_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry",
-      "topics": [
-        "arduino",
-        "blynk",
-        "embedded-systems",
-        "esp8266",
-        "fire-detection",
-        "sensor-fusion",
-        "smart-parking"
-      ],
-      "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-06T12:05:46Z",
-        "url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry/actions/runs/47647318419"
-      }
-    },
-    {
-      "name": "esp32-hydroponic-reservoir-telemetry",
-      "description": "Real-time hydroponic climate and ultrasonic reservoir depth telemetry system using ESP32, DHT22, HC-SR04, low-water threshold alerts, prepared-SQL PHP/MySQL ingest, and session-authenticated dashboard.",
-      "language": "Jupyter Notebook",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 48,
-      "pushed_at": "2026-12-06T12:05:33Z",
-      "html_url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry",
-      "topics": [
-        "dht22",
-        "embedded-systems",
-        "esp32",
-        "hc-sr04",
-        "iot-dashboard",
-        "php-mysql",
-        "telemetry"
-      ],
-      "ci": {
-        "name": "Hydroponic PHP Security & Firmware CI",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-06T12:05:53Z",
-        "url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry/actions/runs/47647308549"
+        "updated_at": "2026-12-24T08:13:56Z",
+        "url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/runs/51542886292"
       }
     }
   ]
