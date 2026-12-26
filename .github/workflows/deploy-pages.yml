@@ -36,6 +36,7 @@ jobs:
             --exclude='functions/' \
             --exclude='notebooks/' \
             --exclude='scripts/*.py' \
+            --exclude='scripts/vendor/LICENSE-animejs.txt' \
             --exclude='data/claims.json' \
             --exclude='data/case_studies_id.json' \
             --exclude='data/node_contract.json' \

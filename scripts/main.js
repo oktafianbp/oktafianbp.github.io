@@ -932,6 +932,8 @@
       cmdList.appendChild(li);
     });
     if (cmdInput) {
+      var isOpen = Boolean(cmdDialog && cmdDialog.open);
+      cmdInput.setAttribute("aria-expanded", (isOpen && filteredCmds.length > 0) ? "true" : "false");
       if (filteredCmds.length) {
         cmdInput.setAttribute("aria-activedescendant", "cmd-opt-" + cmdIdx);
         var activeLi = byId("cmd-opt-" + cmdIdx);
@@ -950,12 +952,16 @@
     if (cmdInput) cmdInput.value = "";
     cmdIdx = 0;
     hydrateCmdCatalog();
-    renderCmdList();
     if (typeof cmdDialog.showModal === "function" && !cmdDialog.open) cmdDialog.showModal();
+    renderCmdList();
     if (cmdInput) cmdInput.focus();
   }
   function closeCmd() {
     if (!cmdDialog) return;
+    if (cmdInput) {
+      cmdInput.setAttribute("aria-expanded", "false");
+      cmdInput.removeAttribute("aria-activedescendant");
+    }
     if (typeof cmdDialog.close === "function" && cmdDialog.open) cmdDialog.close();
     if (lastCmdFocus && typeof lastCmdFocus.focus === "function") lastCmdFocus.focus();
   }
@@ -966,6 +972,12 @@
   if (cmdDialog) {
     cmdDialog.addEventListener("click", function (e) { if (e.target === cmdDialog) closeCmd(); });
     cmdDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeCmd(); });
+    cmdDialog.addEventListener("close", function () {
+      if (cmdInput) {
+        cmdInput.setAttribute("aria-expanded", "false");
+        cmdInput.removeAttribute("aria-activedescendant");
+      }
+    });
   }
   if (cmdInput) {
     cmdInput.addEventListener("input", function () { cmdIdx = 0; renderCmdList(); });
@@ -1397,6 +1409,20 @@
     Array.prototype.slice.call(document.querySelectorAll("[data-print-case]")).forEach(function (btn) {
       btn.addEventListener("click", function () { window.print(); });
     });
+    window.addEventListener("beforeprint", function () {
+      Array.prototype.slice.call(document.querySelectorAll("details.case-eng-module")).forEach(function (d) {
+        if (!d.open) {
+          d.setAttribute("data-print-opened", "1");
+          d.open = true;
+        }
+      });
+    });
+    window.addEventListener("afterprint", function () {
+      Array.prototype.slice.call(document.querySelectorAll("details.case-eng-module[data-print-opened='1']")).forEach(function (d) {
+        d.open = false;
+        d.removeAttribute("data-print-opened");
+      });
+    });
   })();
 
   // On-demand 3D viewer loader reading build version and SRI map from <head> metadata.
@@ -1406,7 +1432,7 @@
     var queuedSlots = [];
     var pendingHeroReplay = false;
     var verMeta = document.querySelector('meta[name="obp-asset-ver"]');
-    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261225";
+    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261226";
     var sriMap = {};
     try {
       var sriMeta = document.querySelector('meta[name="obp-sri-map"]');
@@ -1493,7 +1519,7 @@
       if (new URLSearchParams(window.location.search || "").get("mode") === "full") ensure3dLoaded();
     } catch (_e) {}
     document.addEventListener("pointerdown", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest("#hero-3d-wrap, [data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode]")) {
+      if (ev.target && ev.target.closest && ev.target.closest("#hero-3d-wrap, [data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-wake-3d], [data-focus-node]")) {
         if (ev.target.closest("#engine3d-mode-btn")) return;
         ensure3dLoaded(false);
       }
@@ -1512,7 +1538,7 @@
         });
         return;
       }
-      if (ev.target && ev.target.closest && ev.target.closest("[data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode]")) {
+      if (ev.target && ev.target.closest && ev.target.closest("[data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-wake-3d], [data-focus-node]")) {
         ensure3dLoaded(true);
       }
     }, true);

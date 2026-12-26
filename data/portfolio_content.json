@@ -446,7 +446,133 @@
             "detail": "`firmware/sistemproteksimotor_pm2230.ino` (Float32 ABCD default; manual CDAB toggle via NVS/HTTP/Serial)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-M1",
+          "part": "3-Phase Industrial Air Compressor Motor (IE3 Reference Basis)",
+          "rating": "15 kW (20 HP), 380 VAC, 50 Hz, 29.14 A FLA (PF 0.85, eta 0.92)",
+          "rationale": "As-built firmware uses 25.64 A shaft basis (PF 0.889, eta 1.00); IE3 29.14 A FLA (16.30 kW P_in) serves as the nameplate reference for Rev B pickup rescaling.",
+          "tier": "IE3 Reference",
+          "focus_node": "motor_15kw_stator"
+        },
+        {
+          "ref": "-KM1",
+          "part": "Fuji Electric SC-N2 Main Line Contactor",
+          "rating": "40 A AC-3 (18.5 kW @ 380 VAC), Ith 60 A, 220 VAC coil",
+          "rationale": "Provides IEC 60947-4-1 AC-3 switching margin above 25.64 A as-built and 29.14 A IE3 FLA; 180 A DOL inrush ride-through is validated via Simulation.",
+          "tier": "As-Built Bench",
+          "focus_node": "contactor_fuji_scn2"
+        },
+        {
+          "ref": "-P1",
+          "part": "Schneider EasyLogic PM2230 + 3x METSECT5MA030 Current Transformers",
+          "rating": "METSEPM2230 Class 0.5S; 3x CT 300/5 A IEC 61869-2 Class 0.5",
+          "rationale": "300/5 A CTs preserve headroom for ~150-180 A DOL startup (8.5%-9.7% In at steady state, just below 10% In accuracy bound); RS-485 Term 22/23/25.",
+          "tier": "As-Built Bench",
+          "focus_node": "scada_lv_bay"
+        },
+        {
+          "ref": "-BT1",
+          "part": "3-Wire PT100 Stator RTD Probe + MAX31865 SPI Converter",
+          "rating": "IEC 60751 +/-0.5 °C; Trip >= 100.0 °C (3.0 s glitch rejection)",
+          "rationale": "Monitors compressor stator winding temperature over VSPI (GPIO 5/18/19/23) independently of line-current telemetry.",
+          "tier": "As-Built Bench",
+          "focus_node": "pt100_rtd_probe"
+        },
+        {
+          "ref": "-K1",
+          "part": "Dual-Channel EL817 Optocoupler Relay Barrier + 5 V Alarm Buzzer",
+          "rating": "5 kV isolation (GPIO 26 coil, GPIO 32 lamps, GPIO 27 buzzer)",
+          "rationale": "Galvanically isolates 3.3 V ESP32 logic from 220 VAC SC-N2 coil transients; Left HV/Relay duct physically segregated from Right LV duct.",
+          "tier": "As-Built Bench",
+          "focus_node": "el817_5kv_barrier"
+        },
+        {
+          "ref": "-A1",
+          "part": "ESP32 Dual-Core Controller + 16x2 I2C LCD + MAX485 (Rev B Shifter)",
+          "rating": "Core 1 500 ms trip loop; Core 0 10 ms Web HMI; 5 V -> 3.3 V RX",
+          "rationale": "As-built uses NVS fault latching + 7.0 s custom debounce (>= 29.49 A); Rev B adds a MAX485 5 V -> 3.3 V level shifter on RO -> GPIO 16 (or 3.3 V MAX3485).",
+          "tier": "Rev B",
+          "focus_node": "esp32_core1_ot_led"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "UART2 RS-485 (GPIO 16 RX / GPIO 17 TX)",
+          "signal": "Differential RS-485 A+/B- -> PM2230 Term 22 (D1+) / 23 (D0-) / 25 (Com)",
+          "protocol": "Modbus RTU 9600 bps 8N1 (ABCD / CDAB toggle)",
+          "scaling_limit": "Reg 3000-3004 I_R/S/T >= 29.49 A; 3020-3024 V < 342.0 or > 399.0 VAC (7.0 s)",
+          "notes": "Core 1 polls every 500 ms; Rev B adds 5 V -> 3.3 V level shifter between MAX485 RO and GPIO 16."
+        },
+        {
+          "channel": "VSPI (GPIO 5 CS, 18 SCK, 19 MISO, 23 MOSI)",
+          "signal": "3-wire PT100 RTD resistance -> MAX31865 digital conversion",
+          "protocol": "Hardware VSPI bus",
+          "scaling_limit": "Trip >= 100.0 °C after 3.0 s glitch rejection (+/-0.5 °C)",
+          "notes": "Supports bench bypass flag (ENABLE_PT100_SENSOR = false -> 28.5 °C) during meter-only bench checks."
+        },
+        {
+          "channel": "DO Left Header P26 (GPIO 26)",
+          "signal": "3.3 V logic -> EL817 CH1 -> Fuji SC-N2 A1 coil",
+          "protocol": "Discrete Digital Output (5 kV opto-isolated)",
+          "scaling_limit": "De-energizes 220 VAC coil within 500 ms poll cycle post-debounce",
+          "notes": "Trip state latches into ESP32 NVS Flash to prevent automatic restart after power cycling."
+        },
+        {
+          "channel": "DO Left Header P32 & P27 (GPIO 32, GPIO 27)",
+          "signal": "EL817 CH2 -> SPDT Green/Red pilot lamps & 5 V active buzzer",
+          "protocol": "Discrete Digital Output",
+          "scaling_limit": "Buzzer 10 s cycle (5 s ON / 5 s OFF) on latched trip",
+          "notes": "Fail-safe NO/NC physical status indication; HV coil wiring kept in Left HV/Relay duct."
+        },
+        {
+          "channel": "I2C Bus (GPIO 21 SDA / GPIO 22 SCL)",
+          "signal": "16x2 character panel LCD via PCF8574 expander",
+          "protocol": "I2C 100 kHz",
+          "scaling_limit": "8 rotating local telemetry pages updated on Core 0 (10 ms tick)",
+          "notes": "Displays live I_R/S/T, V_RS/ST/TR, P_total, PT100 temperature, and latched fault codes."
+        },
+        {
+          "channel": "Wi-Fi / HTTP & MQTT (Core 0)",
+          "signal": "Local Web SCADA HMI (Port 80) & ThingsBoard Cloud MQTT (Port 1883)",
+          "protocol": "HTTP REST / JSON + MQTT (FreeRTOS mutex)",
+          "scaling_limit": "Reg 3060 P_TOTAL >= 16.50 kW; Reg 3204 E_ACTIVE Int64 Wh",
+          "notes": "ENABLE_THINGSBOARD can be set false during offline bench tests to avoid DNS timeout blocking."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "Fault",
+          "scenario": "Sustained phase overcurrent (>= 29.49 A as-built) or overload (>= 16.50 kW)",
+          "expected_behavior": "Core 1 runs custom 7.0 s debounce (FAULT_VALIDATION_MS = 7000 ms); if sustained, trips EL817 CH1 (GPIO 26), opens SC-N2, pulses GPIO 27 buzzer, and writes NVS latch.",
+          "recovery": "Clear mechanical compressor overload, verify I_R/S/T < 29.49 A and P_TOTAL < 16.50 kW, then issue an explicit operator NVS reset via Web SCADA."
+        },
+        {
+          "phase": "SAT",
+          "scenario": "180 A DOL startup inrush vs steady-state CT accuracy margin (Simulation / Bench)",
+          "expected_behavior": "Custom 7.0 s debounce rides through brief DOL inrush (< 7.0 s) in Simulation without nuisance tripping; 300/5 A CTs sit at 8.5%-9.7% In at 25.64-29.14 A.",
+          "recovery": "Retain upstream IEC 60947-4-1 thermal overload relay for inverse-time protection; rescale OVERCURRENT_A to 115% of IE3 29.14 A FLA in Rev B."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Stator overheat (PT100 >= 100.0 °C) or line voltage fault (< 342.0 VAC or > 399.0 VAC)",
+          "expected_behavior": "PT100 trips after 3.0 s glitch rejection; undervoltage/overvoltage trips after 7.0 s debounce unless BYPASS_UNDERVOLT_FOR_TEST = true in dry bench mode.",
+          "recovery": "Restore compressor cooling airflow and 380 VAC supply balance; confirm BYPASS_UNDERVOLT_FOR_TEST = false before field energizing, then clear NVS latch."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Power-cycle while tripped or RS-485 register/word-order mismatch on meter swap",
+          "expected_behavior": "NVS Flash holds SC-N2 open across reboot (blocking unsafe auto-restart); CONFIG_MISMATCH triggers if PDU base offset or Float32 word order disagrees.",
+          "recovery": "Inspect mechanical shaft and rotor before NVS reset; toggle -1 / 0 PDU offset and ABCD / CDAB word swap in Web SCADA without reflashing firmware."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "MAX485 5 V TTL RO pin driving 3.3 V ESP32 GPIO 16 directly (As-Built Audit)",
+          "expected_behavior": "Bench prototype operates short-term but exposes GPIO 16 to 5 V overvoltage stress; unshielded coil switching can cause transient METER_SENSOR_ERROR.",
+          "recovery": "Install Rev B MAX485 5 V -> 3.3 V bidirectional level shifter (or 1k/2k divider / 3.3 V MAX3485) and tie EIA/TIA-485-A common to PM2230 Term 25."
+        }
+      ]
     },
     {
       "id": "pln-20kv-pdkb",
@@ -732,7 +858,112 @@
             "detail": "`src/ieee1366_pdkb_analyzer.py` & `tests/test_power_and_solar_metrics.py` (`power-grid-pdkb-and-solar-pv-engineering`)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-F1",
+          "part": "20 kV Medium-Voltage Overhead & Underground Distribution Feeders",
+          "rating": "20 kV 3-phase nominal, Central Java regional network",
+          "rationale": "Primary distribution trunks inspected for conductor clearance, insulator flashover prevention, and termination integrity during Oct-Nov 2024 fieldwork.",
+          "tier": "As-Built Field",
+          "focus_node": "wires_20kv_sutm"
+        },
+        {
+          "ref": "-Q1",
+          "part": "20 kV Circuit Breaker (PMT), Load Break Switch (LBS) & Disconnecting Switch (DS)",
+          "rating": "20 kV class switching & protection switchgear",
+          "rationale": "Verified protection relay readiness and switching discipline; maintained 0 outages across assigned feeders during PEPARNAS XVII national event standby.",
+          "tier": "As-Built Field",
+          "focus_node": "pmt_lbs_ds_switchgear"
+        },
+        {
+          "ref": "-T1",
+          "part": "20 kV / 400 V Distribution Transformers (Pole-Mounted & Kiosk)",
+          "rating": "20 kV primary / 400 V secondary, oil-immersed",
+          "rationale": "Field diagnostics covering dielectric oil levels, porcelain bushing integrity, protective earthing continuity, and 3-phase load balancing.",
+          "tier": "As-Built Field",
+          "focus_node": "trafo_20kv_400v"
+        },
+        {
+          "ref": "-W1",
+          "part": "PDKB Live-Line Insulated Bypass & Jumper Intervention Set",
+          "rating": "20 kV energized work (Bertegangan / K3 Live-Line SOP)",
+          "rationale": "Supports energized jumpering and insulator replacements without dropping downstream customers, achieving Window A reliability gains with 0 HSE/K3 incidents.",
+          "tier": "As-Built Field",
+          "focus_node": "pdkb_bypass_jumper"
+        },
+        {
+          "ref": "-L1",
+          "part": "IEEE 1366 Window A Reliability Ledger & K3 Safety Scope",
+          "rating": "5 complete months (Jan + Mar-Jun 2024): SAIDI -53.4%, SAIFI -68.4%",
+          "rationale": "Standardizes SAIDI (98.75 -> 45.97) and SAIFI (7.15 -> 2.26) over identical complete-baseline months; excludes incomplete Feb and flags cumulative kWh UNVERIFIED_PENDING_LEDGER.",
+          "tier": "As-Built Field",
+          "focus_node": "pdkb_boom_truck"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "Window A SAIDI Index (Jan + Mar-Jun 2024)",
+          "signal": "Customer interruption duration across 5 complete baseline months",
+          "protocol": "IEEE 1366 CSV Ledger (pln_20kv_pdkb_2024.csv)",
+          "scaling_limit": "98.75 -> 45.97 min/customer (-53.4% aggregate; -53.45% exact)",
+          "notes": "February excluded because saidi_without_pdkb_min is missing and saidi_with_pdkb_min contains '?'."
+        },
+        {
+          "channel": "Window A SAIFI Index (Jan + Mar-Jun 2024)",
+          "signal": "Customer interruption frequency across 5 complete baseline months",
+          "protocol": "IEEE 1366 CSV Ledger (ieee1366_pdkb_analyzer.py)",
+          "scaling_limit": "7.15 -> 2.26 interruptions/customer (-68.4% aggregate; -68.39% exact)",
+          "notes": "Evaluated over the exact same Window A months as SAIDI for uniform baseline comparison."
+        },
+        {
+          "channel": "Peak Monthly Window A Reduction (Jun 2024)",
+          "signal": "Single-month SAIDI and SAIFI improvement during live feeder work",
+          "protocol": "Field Operations Log -> Anonymized CSV",
+          "scaling_limit": "SAIDI 14.00 -> 5.36 min/cust; SAIFI 1.38 -> 0.38 intr/cust",
+          "notes": "Commercial tariff, revenue, and customer-count columns omitted for utility confidentiality."
+        },
+        {
+          "channel": "PEPARNAS XVII Standby & K3 Telemetry",
+          "signal": "20 kV PMT/LBS/DS readiness and feeder health verification",
+          "protocol": "Field Dispatch & K3 Permit-to-Work Checklist",
+          "scaling_limit": "0 feeder outages; 0 HSE/K3 safety incidents",
+          "notes": "Pre-event oil, bushing, earthing, and load-balance diagnostics completed on assigned feeders."
+        },
+        {
+          "channel": "Cumulative Energy & Op-Count Integrity Gate",
+          "signal": "Preserved kWh and total intervention-count reconciliation",
+          "protocol": "Python CI Integrity Check (DISCREPANCY_STATUS)",
+          "scaling_limit": "UNVERIFIED_PENDING_LEDGER (withheld from fixed headline claims)",
+          "notes": "Withheld until monthly CSV rows are reconciled page-by-page against the physical signed internship ledger."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "Audit",
+          "scenario": "February 2024 row lacks saidi_without_pdkb_min baseline and has uncertain 14.00? entry",
+          "expected_behavior": "ieee1366_pdkb_analyzer.py excludes incomplete February rows so both SAIDI (-53.4%) and SAIFI (-68.4%) use one uniform 5-month Window A baseline.",
+          "recovery": "Retain February exclusion in Window A aggregates and verify original signed logbook sheets before restoring any 6-month rollup."
+        },
+        {
+          "phase": "SAT",
+          "scenario": "20 kV feeder requires insulator replacement or jumper work without customer outage",
+          "expected_behavior": "PDKB live-line bypass sustains energized feeder continuity during intervention, eliminating planned outage duration across Window A jobs.",
+          "recovery": "Verify K3 insulated PPE, phase clearance, and PMT/LBS protection settings prior to bypass; record 0 HSE/K3 incidents upon completion."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "PEPARNAS XVII standby readiness check on 20 kV transformers and switchgear",
+          "expected_behavior": "Transformer oil level, bushing condition, earthing continuity, and phase balance pass inspection; PMT/LBS/DS sustain 0 outages.",
+          "recovery": "Escalate low dielectric oil, bushing tracking, or excessive phase unbalance to planned maintenance outside the national event standby window."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "Legacy summary totals diverge from monthly CSV preserved-energy rows",
+          "expected_behavior": "Analyzer outputs UNVERIFIED_PENDING_LEDGER for cumulative_kwh_status and operation_count_status to prevent unverified public claims.",
+          "recovery": "Reconcile physical signed internship records page-by-page before publishing cumulative kWh or operation totals."
+        }
+      ]
     },
     {
       "id": "kkn-rth-cingkrang-solar",
@@ -1017,7 +1248,7 @@
           },
           {
             "lead": "Field vs Simulation",
-            "detail": "6 poles & ~11-12 h/night (~1 week) = Field; `offgrid_pv_sizer.py` overcast autonomy curves = Simulation"
+            "detail": "6 poles & ~11-12 h/night (~1 week) = Field; `src/offgrid_pv_sizer.py` overcast autonomy curves = Simulation"
           },
           {
             "lead": "Primary-Source Discipline",
@@ -1028,7 +1259,112 @@
             "detail": "`src/offgrid_pv_sizer.py` (`power-grid-pdkb-and-solar-pv-engineering`) & JUPAMU DOI `10.66031/jupamu.v1i3.297`"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-PV1",
+          "part": "Off-Grid Solar PV Modules (6x RTH Cingkrang Lighting Points)",
+          "rating": "Standalone DC solar harvesting (2 Panggung, 2 Taman, 2 Parkir)",
+          "rationale": "Charges dedicated pole storage during daylight for six community green-space lighting points at RTH Cingkrang, Gunung Kidul (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).",
+          "tier": "As-Built Field",
+          "focus_node": "lamps_all"
+        },
+        {
+          "ref": "-B1",
+          "part": "Automatic Dusk-to-Dawn LDR Twilight Sensor & Charge Control",
+          "rating": "Autonomous dusk ON / dawn OFF switching",
+          "rationale": "Automates nightly operation without manual switching across Panggung, Taman, and Parkir zones; IoT monitoring is strictly a future proposal only.",
+          "tier": "As-Built Field",
+          "focus_node": "cones_all"
+        },
+        {
+          "ref": "-G1",
+          "part": "Standalone Pole Battery Pack (Per-Point Storage)",
+          "rating": "Supports ~11-12 h/night clear-sky operation (~1-week field test)",
+          "rationale": "Sustains dusk-to-dawn LED lighting under clear skies; observed runtime becomes shorter after overcast days with reduced solar recharge.",
+          "tier": "As-Built Field",
+          "focus_node": "zone_panggung"
+        },
+        {
+          "ref": "-E1",
+          "part": "6x Outdoor Solar LED Luminaires (2 Panggung, 2 Taman, 2 Parkir)",
+          "rating": "6 independent solar LED public lighting points",
+          "rationale": "Co-authored community-service installation evaluated over ~1 week of field testing, achieving roughly 11-12 h/night on clear days.",
+          "tier": "As-Built Field",
+          "focus_node": "led_lamps_all"
+        },
+        {
+          "ref": "-S1",
+          "part": "Exploratory PV/Battery Sizing & CAPEX Model (offgrid_pv_sizer.py)",
+          "rating": "Simulated 15 W LED, 11.5 h/night, 85% eff., 2-night @ 80% DoD",
+          "rationale": "Parameterized simulation model (202.94 Wh/night/point; 507.35 Wh battery @ 80% DoD) kept separate from field data; remote IoT telemetry remains future proposal only.",
+          "tier": "Simulation",
+          "focus_node": "zone_parkir"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "PV Module -> Charge Controller",
+          "signal": "Daytime DC charging power across 6 standalone poles",
+          "protocol": "Autonomous Off-Grid DC Bus",
+          "scaling_limit": "Clear-sky recharge yields ~11-12 h/night; shorter on overcast days",
+          "notes": "Evaluated over ~1-week field test across 2 Panggung, 2 Taman, and 2 Parkir points."
+        },
+        {
+          "channel": "LDR Twilight Sensor -> LED Driver",
+          "signal": "Ambient light threshold for dusk-to-dawn control",
+          "protocol": "Analog Photoresistor / Switching Logic",
+          "scaling_limit": "Automatic dusk ON, dawn OFF",
+          "notes": "Eliminates manual switching across all 6 RTH Cingkrang public lighting zones."
+        },
+        {
+          "channel": "Battery Pack -> LED Luminaire",
+          "signal": "Overnight DC discharge to outdoor LED fixture",
+          "protocol": "Direct DC Load Output",
+          "scaling_limit": "~11-12 h/night clear-sky duty cycle",
+          "notes": "Runtime decreases during overcast periods when daytime PV energy harvest drops."
+        },
+        {
+          "channel": "Exploratory Sizing Model (offgrid_pv_sizer.py)",
+          "signal": "Parameterized nightly demand and 80% DoD autonomy calculation",
+          "protocol": "Python Deterministic Simulation",
+          "scaling_limit": "15 W x 11.5 h / 0.85 eff. = 202.94 Wh/point (1217.64 Wh total)",
+          "notes": "Exploratory simulation only (507.35 Wh/point for 2-night autonomy at 80% DoD); not measured field logs."
+        },
+        {
+          "channel": "Remote IoT Telemetry (Future Proposal Only)",
+          "signal": "Proposed battery SoC and luminaire status uplink",
+          "protocol": "Not Deployed in Field Study (Rev B Concept)",
+          "scaling_limit": "0 active wireless links in as-built RTH installation",
+          "notes": "Referenced in JUPAMU 1(3) DOI 10.66031/jupamu.v1i3.297 strictly as a future development proposal."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "SAT",
+          "scenario": "~1-week field observation across 6 points (2 Panggung, 2 Taman, 2 Parkir)",
+          "expected_behavior": "Under clear skies, LDR automatically energizes luminaires at dusk and maintains ~11-12 h/night illumination until dawn.",
+          "recovery": "Verify dusk/dawn switching across all 6 poles and inspect nearby tree canopy for daytime panel shading."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Overcast weather reduces daytime PV charging energy",
+          "expected_behavior": "Battery reserve depletes earlier, yielding shorter nightly lighting hours than the ~11-12 h clear-sky observation.",
+          "recovery": "Clean dust from PV modules, check charge-controller cut-off health, and apply exploratory Simulation sizing (2-night autonomy @ 80% DoD) for future upgrades."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "False daytime activation or stuck-ON lamp from dirty or shadowed LDR sensor",
+          "expected_behavior": "Obstructed LDR misreads daylight as dusk and drains battery capacity prematurely during daytime hours.",
+          "recovery": "Clean LDR optical window, shield sensor from direct luminaire spill light, and confirm reliable dawn shut-off."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "Claim hygiene review against unverified wattage, utility cable trenching, or live IoT telemetry claims",
+          "expected_behavior": "Documentation constrains field claims strictly to 6 solar LED points, ~1-week test, ~11-12 h/night clear runtime, and JUPAMU 1(3) DOI 10.66031/jupamu.v1i3.297.",
+          "recovery": "Keep IoT monitoring explicitly labeled as a future proposal only and keep offgrid_pv_sizer.py metrics tagged as Simulation."
+        }
+      ]
     },
     {
       "id": "enterprise-cost-governance",
@@ -1331,7 +1667,133 @@
         ]
       },
       "code_badge": "Anonymized Laravel Reference Pattern (Private Production Architecture)",
-      "code_badge_i18n": "proj.code_badge_ref"
+      "code_badge_i18n": "proj.code_badge_ref",
+      "bom_matrix": [
+        {
+          "ref": "-A1",
+          "part": "src/DivisionAccessPolicy.php (6-Division SoD RBAC Engine)",
+          "rating": "6 divisions | DRAFT / REVISION_REQUESTED editable only",
+          "rationale": "Enforces per-department write ownership across engineering, logistics, human_capital, finance, commercial, and executive while forcing EXECUTIVE_APPROVER to read-only (HTTP 403 FORBIDDEN_SOD).",
+          "tier": "Anonymized NDA-Safe",
+          "focus_node": "sod_div_engineering"
+        },
+        {
+          "ref": "-A2",
+          "part": "CostConsolidationEngine.php (Integer Minor-Unit Aggregator)",
+          "rating": "64-bit integer minor units | EXW <= FOB <= CFR <= CIF <= DDP",
+          "rationale": "Eliminates IEEE-754 floating-point rounding drift across multi-unit industrial bids and enforces monotonic Incoterms 2020 cost ladders plus spreadsheet formula neutralization.",
+          "tier": "Anonymized NDA-Safe",
+          "focus_node": "acid_base_dais"
+        },
+        {
+          "ref": "-N1",
+          "part": "OpenAPI 3.1 Idempotency & OCC Concurrency Gate",
+          "rating": "HTTP 409 OCC | HTTP 422 Approval Lock | Idempotency-Key",
+          "rationale": "Rejects stale revision timestamps with HTTP 409 CONCURRENT_MODIFICATION_CONFLICT and blocks upstream edits with HTTP 422 during UNDER_REVIEW or APPROVED states.",
+          "tier": "Anonymized NDA-Safe",
+          "focus_node": "http_304_etag_ring"
+        },
+        {
+          "ref": "-N2",
+          "part": "Conditional HTTP 304 Strong ETag Cache Ring",
+          "rating": "-85% intranet payload transfer | If-None-Match validation",
+          "rationale": "Serves deterministic ETag digests on audit-chain and consolidated bid reads so unchanged intranet polling clients receive lightweight HTTP 304 responses.",
+          "tier": "Anonymized NDA-Safe",
+          "focus_node": "http_304_etag_ring"
+        },
+        {
+          "ref": "-S1",
+          "part": "src/TamperEvidentAuditChain.php (SHA-256 Hash Ledger)",
+          "rating": "SHA-256(seq|actor|action|request_id|payload_json|prev_hash)",
+          "rationale": "Links every approval state transition to a 64-zero GENESIS_HASH and detects single-row tampering in CI tests; unkeyed chain carries an honest DBA rewrite caveat.",
+          "tier": "CI-Test",
+          "focus_node": "sha256_audit_vault"
+        },
+        {
+          "ref": "-S2",
+          "part": "Rev B KMS HMAC-SHA256 Signer & WORM Audit Anchor",
+          "rating": "External KMS/HSM key + WORM log + Merkle root anchor",
+          "rationale": "Closes the unkeyed SHA-256 privileged-DBA rewrite gap by signing entries with an out-of-band KMS secret and replicating immutable digests to WORM storage.",
+          "tier": "Rev B",
+          "focus_node": "sha256_hash_core_revb"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "POST /api/v1/sample-bids/{bidId}/consolidate",
+          "signal": "Idempotency-Key header + minor-unit integer BOM payload",
+          "protocol": "HTTPS / OpenAPI 3.1 REST JSON",
+          "scaling_limit": "HTTP 200 monotonic ladder | HTTP 409 OCC | HTTP 422 lock",
+          "notes": "Requires matching revision version and editable workflow state (DRAFT or REVISION_REQUESTED)."
+        },
+        {
+          "channel": "GET /api/v1/sample-bids/{bidId}/audit-chain",
+          "signal": "If-None-Match Strong ETag header -> SHA-256 chain verdict",
+          "protocol": "HTTPS REST JSON + RFC 9110 ETag",
+          "scaling_limit": "HTTP 304 (-85% intranet payload cut)",
+          "notes": "Recomputes chain from GENESIS_HASH using hash_equals() constant-time comparison."
+        },
+        {
+          "channel": "RBAC Policy Gate (assertCanMutateModule)",
+          "signal": "actorDivision, actorRole, targetModule, projectState",
+          "protocol": "In-process PHP 8.2 strict_types policy call",
+          "scaling_limit": "6 isolated divisions | HTTP 403 on cross-division or approver write",
+          "notes": "Enforces Segregation of Duties between cost-input divisions and EXECUTIVE_APPROVER."
+        },
+        {
+          "channel": "Spreadsheet Export Sanitizer (sanitizeSpreadsheetCell)",
+          "signal": "Leading character check (=, +, -, @, TAB, CR)",
+          "protocol": "CSV / XLSX Cell Output Filter",
+          "scaling_limit": "CWE-1236 prefix quote (') neutralization",
+          "notes": "Neutralizes spreadsheet formula injection before exporting consolidated bid matrices."
+        },
+        {
+          "channel": "CI Automated Regression Suite",
+          "signal": "394 tests (> 6,255 assertions) incl. unsafeMutatePayloadForTest",
+          "protocol": "PHPUnit / Pest deterministic test runner",
+          "scaling_limit": "100% pass on anonymized contract fixtures",
+          "notes": "Verifies OCC 409, approval lock 422, SoD 403, minor-unit math, and tamper detection."
+        },
+        {
+          "channel": "Rev B Out-of-Band Audit Sink",
+          "signal": "HMAC-SHA256 entry + periodic Merkle root anchor",
+          "protocol": "KMS API + Append-only WORM Storage",
+          "scaling_limit": "External trust boundary outside primary SQL DB",
+          "notes": "Mitigates the unkeyed SHA-256 caveat where a privileged DBA could rewrite historical rows."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "Interlock",
+          "scenario": "Stale client submits consolidation update after another division saved a newer revision.",
+          "expected_behavior": "DivisionAccessPolicy detects expectedVersion !== actualVersion and aborts with HTTP 409 CONCURRENT_MODIFICATION_CONFLICT.",
+          "recovery": "Client fetches latest revision via ETag-validated GET, reconciles minor-unit delta, and retries with a fresh Idempotency-Key."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Engineering or Logistics attempts to edit cost inputs while bid is UNDER_REVIEW or APPROVED.",
+          "expected_behavior": "Policy blocks mutation with HTTP 422 PROJECT_LOCKED_UNDER_APPROVAL; database state and audit chain remain untouched.",
+          "recovery": "Authorized reviewer transitions state back to REVISION_REQUESTED with logged reason before upstream edits resume."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "EXECUTIVE_APPROVER attempts direct mutation on an operational cost module, or division writes outside its boundary.",
+          "expected_behavior": "Policy raises HTTP 403 FORBIDDEN_SOD or FORBIDDEN_DIVISION_BOUNDARY immediately before business logic runs.",
+          "recovery": "Route requested correction to the owning functional division user and record an approval review comment."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "TamperEvidentAuditChain::verifyIntegrity() returns false due to modified payload_json or broken prev_hash link.",
+          "expected_behavior": "Verification halts on the first hash_equals() mismatch, flags compromised seq index, and blocks export/approval.",
+          "recovery": "Freeze bid workflow, restore verified snapshot from append-only audit backup, and escalate to Rev B KMS HMAC + WORM verification."
+        },
+        {
+          "phase": "FAT",
+          "scenario": "Full anonymized regression suite checks minor-unit rounding, ETag 304 cache hit, and formula-injection export.",
+          "expected_behavior": "All 394 tests (> 6,255 assertions) pass with monotonic EXW <= FOB <= CFR <= CIF <= DDP ladders and -85% ETag bandwidth reduction.",
+          "recovery": "Any assertion failure blocks release tag until deterministic integer math or policy guard is restored."
+        }
+      ]
     },
     {
       "id": "s7-1200-plc-suite",
@@ -1476,7 +1938,7 @@
       ],
       "equation": "Safety Invariant: NOT (%Q0.0_Conveyor AND %Q0.1_FillValve) AND (NOT %I0.1_NC_EStop => ALL %Q = FALSE)",
       "code_lang": "IEC 61131-3 SCL (Verbatim FB_MilkFillingLine.scl)",
-      "code_snippet": "FUNCTION_BLOCK \"FB_MilkFillingLine\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      iStart : Bool;          // %I0.0 Start Pushbutton (NO)\n      iStopNC : Bool;         // %I0.1 Stop / Emergency Stop (NC healthy = TRUE)\n      iBottleSensor : Bool;   // %I0.2 Photoelectric Bottle Sensor\n      iTankTempC : Real;      // Scaled tank temperature (deg C)\n      iTankLevelL : Real;     // Scaled milk tank volume (Liters)\n   END_VAR\n\n   VAR_OUTPUT\n      qConveyor : Bool;       // %Q0.0 Conveyor Motor\n      qFillValve : Bool;      // %Q0.1 Bottle Filling Solenoid\n      qHeater : Bool;         // %Q0.4 Tank Heater (< 63.0 °C)\n      qAlarm : Bool;          // %Q0.5 Operator Alarm Beacon\n      qRefillValve : Bool;    // %Q0.6 Supply Refill Valve (< 50.0 L)\n   END_VAR\n\n   VAR\n      statRunLatch : Bool := FALSE;\n      statDwellActive : Bool := FALSE;\n      statPrevBottle : Bool := FALSE;\n      tonFillDwell : TON;\n   END_VAR\n\nBEGIN\n   // Hardwired fail-safe stop priority: immediately de-energize all outputs\n   IF NOT #iStopNC THEN\n      #statRunLatch := FALSE;\n      #statDwellActive := FALSE;\n      #qConveyor := FALSE;\n      #qFillValve := FALSE;\n      #qHeater := FALSE;\n      #qRefillValve := FALSE;\n      #qAlarm := TRUE;\n      #statPrevBottle := #iBottleSensor;\n      RETURN;\n   END_IF;\n\n   IF #iStart THEN\n      #statRunLatch := TRUE;\n   END_IF;\n\n   // Rising-edge bottle detection pauses conveyor for 5 s volumetric fill dwell\n   IF #statRunLatch AND #iBottleSensor AND NOT #statPrevBottle AND NOT #statDwellActive THEN\n      #statDwellActive := TRUE;\n   END_IF;\n   #statPrevBottle := #iBottleSensor;\n\n   #tonFillDwell(IN := #statDwellActive AND #statRunLatch,\n                 PT := T#5S);\n\n   IF #tonFillDwell.Q THEN\n      #statDwellActive := FALSE;\n   END_IF;\n\n   // Mutual exclusion: conveyor runs ONLY when dwell/fill is inactive\n   #qConveyor := #statRunLatch AND NOT #statDwellActive;\n   #qFillValve := #statRunLatch AND #statDwellActive AND NOT #qConveyor;\n\n   // Closed-loop thermal and tank inventory safeguards\n   #qHeater := #statRunLatch AND (#iTankTempC < 63.0);\n   #qRefillValve := #statRunLatch AND (#iTankLevelL < 50.0);\n   #qAlarm := (#statRunLatch AND (#iTankLevelL < 50.0));\nEND_FUNCTION_BLOCK",
+      "code_snippet": "FUNCTION_BLOCK \"FB_MilkFillingLine\"\n{ S7_Optimized_Access := 'TRUE' }\nVERSION : 0.1\n   VAR_INPUT\n      iStart : Bool;          // %I0.0 Start Pushbutton (NO)\n      iStopNC : Bool;         // %I0.1 Stop / Emergency Stop (NC healthy = TRUE)\n      iBottleSensor : Bool;   // %I0.2 Photoelectric Bottle Sensor\n      iTankTempC : Real;      // Scaled tank temperature (deg C)\n      iTankLevelL : Real;     // Scaled milk tank volume (Liters)\n   END_VAR\n\n   VAR_OUTPUT\n      qConveyor : Bool;       // %Q0.0 Conveyor Motor\n      qFillValve : Bool;      // %Q0.1 Bottle Filling Solenoid\n      qHeater : Bool;         // %Q0.4 Tank Heater (< 63.0 C)\n      qAlarm : Bool;          // %Q0.5 Operator Alarm Beacon\n      qRefillValve : Bool;    // %Q0.6 Supply Refill Valve (< 50.0 L)\n   END_VAR\n\n   VAR\n      statRunLatch : Bool := FALSE;\n      statDwellActive : Bool := FALSE;\n      statPrevBottle : Bool := FALSE;\n      tonFillDwell : TON;\n   END_VAR\n\nBEGIN\n   // Hardwired fail-safe stop priority: immediately de-energize all outputs\n   IF NOT #iStopNC THEN\n      #statRunLatch := FALSE;\n      #statDwellActive := FALSE;\n      #qConveyor := FALSE;\n      #qFillValve := FALSE;\n      #qHeater := FALSE;\n      #qRefillValve := FALSE;\n      #qAlarm := TRUE;\n      #statPrevBottle := #iBottleSensor;\n      RETURN;\n   END_IF;\n\n   IF #iStart THEN\n      #statRunLatch := TRUE;\n   END_IF;\n\n   // Rising-edge bottle detection pauses conveyor for 5 s volumetric fill dwell\n   IF #statRunLatch AND #iBottleSensor AND NOT #statPrevBottle AND NOT #statDwellActive THEN\n      #statDwellActive := TRUE;\n   END_IF;\n   #statPrevBottle := #iBottleSensor;\n\n   #tonFillDwell(IN := #statDwellActive AND #statRunLatch,\n                 PT := T#5S);\n\n   IF #tonFillDwell.Q THEN\n      #statDwellActive := FALSE;\n   END_IF;\n\n   // Mutual exclusion: conveyor runs ONLY when dwell/fill is inactive\n   #qConveyor := #statRunLatch AND NOT #statDwellActive;\n   #qFillValve := #statRunLatch AND #statDwellActive AND NOT #qConveyor;\n\n   // Closed-loop thermal and tank inventory safeguards\n   #qHeater := #statRunLatch AND (#iTankTempC < 63.0);\n   #qRefillValve := #statRunLatch AND (#iTankLevelL < 50.0);\n   #qAlarm := (#statRunLatch AND (#iTankLevelL < 50.0));\nEND_FUNCTION_BLOCK",
       "gallery": [],
       "diagrams": [
         {
@@ -1618,10 +2080,136 @@
           },
           {
             "lead": "Source Anchor",
-            "detail": "`src/FB_MilkFillingLine.scl`, `src/FC_AnalogScaling.scl` & `tests/test_plc_invariants.py`"
+            "detail": "`plc_scl/FB_MilkFillingLine.scl`, `plc_scl/FC_AnalogScaling.scl` & `tests/test_plc_interlocks.py`"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-K1",
+          "part": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC",
+          "rating": "24 V DC supply | 14 DI / 10 DO / 2 AI | FB_MilkFillingLine",
+          "rationale": "Executes deterministic SCL scan logic with FC_AnalogScaling (0-27648 counts) and enforces strict mutual exclusion between conveyor indexing and bottle filling.",
+          "tier": "Simulation",
+          "focus_node": "plc_s71200_rack"
+        },
+        {
+          "ref": "-S1",
+          "part": "Hardwired NC Emergency Stop + NO Start Pushbutton",
+          "rating": "24 V DC | %I0.1 Stop_EStop_NC (NC=1 healthy) | %I0.0 Start_PB",
+          "rationale": "Provides fail-safe break-to-stop priority at the top of FB_MilkFillingLine so wire-break or E-Stop actuation immediately drops all Q outputs and asserts %Q0.5 alarm.",
+          "tier": "Simulation",
+          "focus_node": "estop_i01_iso13850"
+        },
+        {
+          "ref": "-B1",
+          "part": "Photoelectric Bottle Proximity Sensor + Analog Tank Probes",
+          "rating": "%I0.2 24 V DC PNP | %IW64 Temp & %IW66 Level (0-27648)",
+          "rationale": "Rising-edge detection on %I0.2 latches the 5.0 s TON volumetric dwell while %IW64 and %IW66 feed closed-loop pasteurization temperature and 0-200 L tank inventory.",
+          "tier": "Simulation",
+          "focus_node": "sensor_i02_photoelectric"
+        },
+        {
+          "ref": "-M1",
+          "part": "Bottle Indexing Conveyor Drive Relay",
+          "rating": "%Q0.0 Bool | Active iff statRunLatch AND NOT statDwellActive",
+          "rationale": "Drives bottle transport between filling cycles and drops immediately whenever the 5.0 s fill dwell is active or %I0.1 Stop_EStop_NC opens.",
+          "tier": "Simulation",
+          "focus_node": "conveyor_drive_q00"
+        },
+        {
+          "ref": "-Y1",
+          "part": "Milk Dispensing Solenoid + Supply Refill Valve",
+          "rating": "%Q0.1 5.0 s TON Fill Valve | %Q0.6 Refill (< 50.0 L)",
+          "rationale": "%Q0.1 energizes strictly when statDwellActive is true and %Q0.0 is false (0 overlaps across 10,000 fuzzer scans); %Q0.6 opens below 50.0 L.",
+          "tier": "Simulation",
+          "focus_node": "nozzle_q01_filling_solenoid"
+        },
+        {
+          "ref": "-E1",
+          "part": "Pasteurization Tank Heater Contactor & Alarm Beacon",
+          "rating": "%Q0.4 Heater (< 63.0 °C) | %Q0.5 Alarm (E-Stop or < 50.0 L)",
+          "rationale": "Maintains pasteurization setpoint below 63.0 °C only while statRunLatch is active and drives %Q0.5 operator beacon during E-Stop fault or low tank inventory.",
+          "tier": "Simulation",
+          "focus_node": "tank_thermal_level_loop"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "%I0.0 (Start_PB) / %I0.1 (Stop_EStop_NC)",
+          "signal": "24 V DC Digital Inputs (NO Start, NC Fail-Safe Stop)",
+          "protocol": "S7-1200 Onboard DI",
+          "scaling_limit": "Logic 1 = healthy on %I0.1; 0 triggers immediate RETURN",
+          "notes": "%I0.1 is evaluated first in FB_MilkFillingLine to clear statRunLatch and statDwellActive."
+        },
+        {
+          "channel": "%I0.2 (Bottle_Sensor)",
+          "signal": "24 V DC Photoelectric Proximity Rising Edge",
+          "protocol": "S7-1200 Onboard DI (statPrevBottle edge detector)",
+          "scaling_limit": "Triggers tonFillDwell PT = T#5S (5.0 s)",
+          "notes": "Ignores steady-state high until bottle clears, preventing double fills on a single bottle."
+        },
+        {
+          "channel": "%IW64 (Tank_Temp_Raw)",
+          "signal": "0-27648 Int -> iTankTempC (Real °C)",
+          "protocol": "S7-1200 AI via FC_AnalogScaling (NORM_X / SCALE_X)",
+          "scaling_limit": "Clamped [0, 27648]; %Q0.4 active at < 63.0 °C",
+          "notes": "Heater shuts off automatically when tank temperature reaches >= 63.0 °C or run latch drops."
+        },
+        {
+          "channel": "%IW66 (Tank_Level_Raw)",
+          "signal": "0-27648 Int -> iTankLevelL (Real 0-200 L)",
+          "protocol": "S7-1200 AI via FC_AnalogScaling (0.0-200.0 L)",
+          "scaling_limit": "%Q0.6 refill & %Q0.5 alarm active at < 50.0 L",
+          "notes": "Replenishes supply tank below 50.0 L while alerting operator via %Q0.5 beacon."
+        },
+        {
+          "channel": "%Q0.0 (Conveyor_Drive) / %Q0.1 (Filling_Solenoid)",
+          "signal": "24 V DC Interlocked Digital Outputs",
+          "protocol": "S7-1200 Onboard DO (Mutex Boolean Guard)",
+          "scaling_limit": "Invariant: Q0.0 AND Q0.1 == FALSE on every scan",
+          "notes": "Verified across 10,000-scan randomized Python fuzzer (plc_scan_verifier.py) with 0 overlaps."
+        },
+        {
+          "channel": "%Q0.4 (Tank_Heater) / %Q0.5 (System_Alarm) / %Q0.6 (Refill_Valve)",
+          "signal": "24 V DC Process Safeguard Outputs",
+          "protocol": "S7-1200 Onboard DO",
+          "scaling_limit": "All de-energized except %Q0.5=TRUE on %I0.1=0 fault",
+          "notes": "Thermal and level actuators require statRunLatch=TRUE and healthy %I0.1 NC circuit."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "Interlock",
+          "scenario": "Hardwired NC E-Stop (%I0.1) opens or cable breaks mid-fill while %Q0.1 solenoid and %Q0.4 heater are energized.",
+          "expected_behavior": "FB_MilkFillingLine clears statRunLatch and statDwellActive, drops %Q0.0, %Q0.1, %Q0.4, %Q0.6 to FALSE in 1 scan, and raises %Q0.5 alarm.",
+          "recovery": "Verify physical E-Stop loop continuity (%I0.1 == TRUE), clear jammed bottle if any, and press %I0.0 Start_PB."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Photoelectric sensor %I0.2 detects a bottle arriving on the moving conveyor (%Q0.0 == TRUE).",
+          "expected_behavior": "%Q0.0 drops to FALSE on the exact same scan %Q0.1 energizes for 5.0 s TON dwell; Q0.0 & Q0.1 == FALSE holds unconditionally.",
+          "recovery": "Automatic transition once tonFillDwell.Q completes after 5.0 s; conveyor resumes only after %Q0.1 closes."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Tank level %IW66 drops below 50.0 L during active production run.",
+          "expected_behavior": "PLC energizes %Q0.6 Refill_Valve and asserts %Q0.5 System_Alarm while continuing controlled batch safeguards.",
+          "recovery": "Confirm upstream milk supply pressure restores level >= 50.0 L so %Q0.6 and %Q0.5 clear automatically."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Pasteurization tank temperature %IW64 falls below 63.0 °C while run latch is active.",
+          "expected_behavior": "%Q0.4 Tank_Heater energizes until iTankTempC reaches >= 63.0 °C; drops immediately if %I0.1 opens.",
+          "recovery": "Monitor %IW64 rise toward 63.0 °C; inspect heater contactor or PT100 transmitter if temperature fails to recover."
+        },
+        {
+          "phase": "FAT",
+          "scenario": "10,000-scan randomized input fuzzer in plc_scan_verifier.py exercises rapid Start/E-Stop/Sensor/AI transitions.",
+          "expected_behavior": "0 mutual-exclusion overlaps between %Q0.0 and %Q0.1 across all 10,000 scans and exact 5.0 s fill dwell timing.",
+          "recovery": "Any overlap count > 0 or dwell timing drift fails the CI simulation gate before TIA Portal deployment."
+        }
+      ]
     },
     {
       "id": "solar-paddy-telemetry",
@@ -1937,7 +2525,126 @@
             "detail": "`firmware/paddy_field_monitor.ino`, `firmware/naive_bayes_weights.h` (`NB_NUM_CLASSES 2`) & UII Thesis Ch. 5"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-G1",
+          "part": "Off-Grid Solar PV + PWM Solar Charge Controller + 12 V 7 Ah SLA",
+          "rating": "17.36-21.41 V open-loop | 11.56-12.60 V closed-loop load | 2.2 m pole",
+          "rationale": "Powers the post-pivot field telemetry box autonomously in paddy fields (UII DSpace 58423, Tables 5.3-5.4 & 5.8) using a 2.2 m galvanized mounting mast.",
+          "tier": "As-Built Field",
+          "focus_node": "solar_pv_array"
+        },
+        {
+          "ref": "-U1",
+          "part": "XL4015 Adjustable DC-DC Buck Converter (5 V Rail)",
+          "rating": "12 V SLA input -> 5 V regulated DC | Post-pivot from LM2596",
+          "rationale": "Replaces LM2596 to deliver higher continuous current headroom without thermal droop during SIM7000E 4G LTE/NB-IoT transmit bursts.",
+          "tier": "As-Built Field",
+          "focus_node": "uno_sim7000e_power_bay"
+        },
+        {
+          "ref": "-A1",
+          "part": "Arduino UNO (ATmega328P) + TCS3200 Color Sensor",
+          "rating": "32 KB Flash / 2 KB SRAM | S0=D6, S1=D7, S2=A3, S3=A4, OUT=D2",
+          "rationale": "Runs trimmed TinyGSM 0.12.0 + Blynk 1.3.2 (BLYNK_NO_* macros) and executes fixed-point int32 Q10 Gaussian Naive Bayes fertility inference across 6 field soil samples.",
+          "tier": "As-Built Field",
+          "focus_node": "sim7000e_rf_uplink"
+        },
+        {
+          "ref": "-B1",
+          "part": "FC-28 Soil Moisture Sensor Probe (Analog A0)",
+          "rating": "93.34% reading accuracy (n=50, 6.66% mean error vs Soil Meter)",
+          "rationale": "Samples volumetric paddy soil moisture on analog channel A0; single-definition accuracy benchmarked against a calibrated reference Soil Meter across 50 readings.",
+          "tier": "As-Built Field",
+          "focus_node": "fc28_tcs3200_soil_pod"
+        },
+        {
+          "ref": "-D1",
+          "part": "MicroSD SPI Data Logger Shield",
+          "rating": "CS=D10, MOSI=D11, MISO=D12, SCK=D13 | SD 1.3.0 library",
+          "rationale": "Persists timestamped moisture and soil fertility classification locally on MicroSD whenever 4G cellular coverage drops in rural paddy plots.",
+          "tier": "As-Built Field",
+          "focus_node": "uno_sim7000e_power_bay"
+        },
+        {
+          "ref": "-N1",
+          "part": "SIM7000E 4G LTE/NB-IoT Cellular Modem",
+          "rating": "SoftSerial D3 RX / D4 TX | PWRKEY D5 | RESET A5 | 30 s uplink",
+          "rationale": "Transmits moisture and soil class payloads to Blynk virtual pins V0..V4 and dispatches threshold SMS alerts over rural 4G/NB-IoT bands.",
+          "tier": "As-Built Field",
+          "focus_node": "sim7000e_rf_uplink"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "Solar PV / PWM SCC / 12 V 7 Ah SLA -> XL4015",
+          "signal": "DC Power Bus (17.36-21.41 V PV open -> 11.56-12.60 V battery -> 5 V)",
+          "protocol": "PWM Charge Control + Buck DC-DC",
+          "scaling_limit": "5 V regulated rail for UNO, SIM7000E, sensors, MicroSD",
+          "notes": "XL4015 replaced LM2596 in post-pivot hardware to sustain cellular TX current peaks."
+        },
+        {
+          "channel": "A0 (FC-28 Soil Moisture)",
+          "signal": "0-5 V Analog -> 10-bit ADC (0-1023)",
+          "protocol": "ATmega328P Single-Ended ADC",
+          "scaling_limit": "93.34% accuracy, n=50, 6.66% mean error vs Soil Meter",
+          "notes": "Mapped to soil moisture percentage and reported every 30 s (30000 ms) to Blynk and MicroSD."
+        },
+        {
+          "channel": "D6 (S0), D7 (S1), A3 (S2), A4 (S3), D2 (TCS_OUT)",
+          "signal": "Photodiode Frequency Square Wave (R/G/B filter multiplexing)",
+          "protocol": "GPIO Filter Select + pulseIn Frequency Capture",
+          "scaling_limit": "COLOR_SAMPLES = 100 | 6 field samples | int32 Q10 Naive Bayes",
+          "notes": "Fixed-point NBModelInt (MODEL_SUBUR / MODEL_KURANG) avoids AVR soft-float Flash bloat in 32 KB Flash."
+        },
+        {
+          "channel": "D10 (CS), D11 (MOSI), D12 (MISO), D13 (SCK)",
+          "signal": "SPI Bus (MicroSD Local Failover Logger)",
+          "protocol": "Hardware SPI via Arduino SD 1.3.0",
+          "scaling_limit": "30 s log cadence when 4G uplink is unavailable",
+          "notes": "Prevents telemetry gap during SIM7000E reconnect or rural base-station fades."
+        },
+        {
+          "channel": "D3 (RX), D4 (TX), D5 (PWRKEY), A5 (RESET)",
+          "signal": "UART AT Commands + Modem Power/Reset Control",
+          "protocol": "SoftwareSerial + TinyGSM 0.12.0 + Blynk 1.3.2 (V0..V4)",
+          "scaling_limit": "TINY_GSM_RX_BUFFER=64 | BLYNK_MAX_SENDBYTES=64",
+          "notes": "Buffers trimmed specifically to fit within ATmega328P 2 KB SRAM alongside SD 1.3.0."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "SAT",
+          "scenario": "Rural 4G LTE/NB-IoT uplink drops during paddy field monitoring cycle.",
+          "expected_behavior": "Firmware retains sensor cadence (30 s), writes telemetry rows to MicroSD SPI (D10-D13), and retries SIM7000E registration via PWRKEY D5 / RESET A5.",
+          "recovery": "Verify APN ('internet') and SIM credit/signal; historical samples remain intact on MicroSD card."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "ATmega328P SRAM exhaustion risk when compiling TinyGSM + Blynk + SD simultaneously.",
+          "expected_behavior": "Macro trims (BLYNK_NO_BUILTIN, BLYNK_NO_FLOAT, 64-byte buffers) and PROGMEM labels keep RAM bounded with zero dynamic heap allocation in NBModelInt.",
+          "recovery": "Keep BLYNK_NO_* and TINY_GSM_RX_BUFFER=64 pins intact; never re-enable float printf in AVR builds."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "TCS3200 returns out-of-range frequency or ambiguous class boundary between fertile and poor soil.",
+          "expected_behavior": "Fixed-point int32 classifier outputs SOIL_INVALID or SOIL_AMBIGUOUS instead of forcing a false fertile classification.",
+          "recovery": "Clean photodiode lens surface of paddy mud, shade ambient glare, and resample 100 color cycles."
+        },
+        {
+          "phase": "SAT",
+          "scenario": "Extended cloudy weather drops 12 V 7 Ah SLA battery voltage toward lower closed-loop threshold (11.56 V).",
+          "expected_behavior": "PWM SCC disconnects deep discharge load before cell sulfation while XL4015 holds 5 V MCU rail down to dropout margin.",
+          "recovery": "Inspect solar PV tilt/shading on the 2.2 m pole and allow PWM bulk recharge back to 12.60 V under load."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "Field accuracy verification of FC-28 moisture probe against calibrated Soil Meter reference.",
+          "expected_behavior": "Across n=50 field measurements (UII DSpace 58423 Table 5.1), mean error measures 6.66% (93.34% accuracy).",
+          "recovery": "Recalibrate dry/wet ADC endpoints if soil clay salinity changes significantly between seasons."
+        }
+      ]
     },
     {
       "id": "forest-fire-ews",
@@ -1948,7 +2655,7 @@
       "badge": "EMBEDDED SAFETY HARDWARE · ESP32",
       "title": "Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node",
       "org": "Universitas Islam Indonesia · 2-Person Team Project · Dec 2024",
-      "summary": "Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into Stage 0 Safe plus 3-stage escalation (`Stage 1 Advisory -> Stage 2 Danger -> Stage 3 Confirmed Siren`) with SSD1306 OLED readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.",
+      "summary": "Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into 3-stage escalation (`Stage 0 Normal -> Stage 1 Waspada -> Stage 2 Bahaya`, with 3/3 5x all-LED strobe) with SSD1306 OLED readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.",
       "metrics": [
         "Multi-Sensor Fusion Hardware",
         "97.8% TPR / -89% FP (Simulation)",
@@ -1989,7 +2696,7 @@
         "alt_id": "Skema pinout ESP32 sinkron firmware untuk node peringatan dini kebakaran hutan dengan pembagi ADC MQ-135 Rev B"
       },
       "repo_url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning",
-      "context": "Outdoor wildfire monitoring fails when alarms depend on a single sensor threshold. Sunlight reflections can trigger standalone [[IR|Infrared]] flame receivers, while ambient humidity shifts or camp smoke saturate MQ-135 gas cells even when no combustion hazard exists. Our two-person UII team soldered an autonomous ESP32 perfboard node fusing three orthogonal modalities into a local four-state machine (Stage 0 Safe through Stage 3 Confirmed Siren) with an SSD1306 [[OLED|Organic Light-Emitting Diode]] display. Because outdoor burn trials were unsafe on campus, companion 50,000-frame [[ROC|Receiver Operating Characteristic]] metrics in Lab 05 are strictly labeled Simulation.",
+      "context": "Outdoor wildfire monitoring fails when alarms depend on a single sensor threshold. Sunlight reflections can trigger standalone [[IR|Infrared]] flame receivers, while ambient humidity shifts or camp smoke saturate MQ-135 gas cells even when no combustion hazard exists. Our two-person UII team soldered an autonomous ESP32 perfboard node fusing three orthogonal modalities into a local 3-stage escalation machine (Stage 0 Normal, Stage 1 Waspada 200 ms beep, Stage 2 Bahaya 500 ms pulse / 3/3 5x strobe) with an SSD1306 [[OLED|Organic Light-Emitting Diode]] display. Because outdoor burn trials were unsafe on campus, companion 50,000-frame [[ROC|Receiver Operating Characteristic]] metrics in Lab 05 are strictly labeled Simulation.",
       "constraints": [
         {
           "title": "Three-Modality Voting Escalation",
@@ -2004,14 +2711,14 @@
         {
           "title": "Responsive Non-Blocking Escalation",
           "target": "Local OLED + Non-Blocking Rev B",
-          "detail": "Keep live readings visible on SSD1306 OLED during alerts and replace Rev A Stage 3 `delay(200)` siren pulses with `millis()` timers in Rev B."
+          "detail": "Keep live readings visible on SSD1306 OLED during alerts and replace Rev A 3/3 full-alarm `delay(200)` strobe pulses with `millis()` timers in Rev B."
         }
       ],
-      "decision": "Implemented autonomous local multi-sensor voting (`abnormalCount = tempHigh + gasHigh + fireDetected`, `Stage 0 Safe` through `Stage 3 Confirmed Siren`) on ESP32 with SSD1306 OLED readout and staged LED/buzzer alerts, independent of forest Wi-Fi coverage, paired with a Rev B `10 kOhm / 18 kOhm` MQ-135 ADC divider and SciPy ROC simulation (Lab 05).",
+      "decision": "Implemented autonomous local multi-sensor voting (`abnormalCount = tempHigh + gasHigh + fireDetected`: `Stage 0 Normal` 0/3, `Stage 1 Waspada` 1/3 + 200 ms beep, `Stage 2 Bahaya` 2/3 500 ms pulse / 3/3 5x strobe) on ESP32 with SSD1306 OLED readout and staged LED/buzzer alerts, independent of forest Wi-Fi coverage, paired with a Rev B `10 kOhm / 18 kOhm` MQ-135 ADC divider and SciPy ROC simulation (Lab 05).",
       "tradeoffs": [
         {
           "choice": "Stage 0 Safe + 3-Stage Multi-Sensor Escalation over Single MQ-135 Threshold",
-          "decision": "Counted active faults across IR flame, DHT11 heat, and MQ-135 gas (`abnormalCount = 0..3`) to separate advisory warnings (`Stage 1`) from danger (`Stage 2`) and confirmed full siren (`Stage 3`).",
+          "decision": "Counted active faults across IR flame, DHT11 heat, and MQ-135 gas (`abnormalCount = 0..3`) to separate advisory warnings (`Stage 1 Waspada`, 1/3 + 200 ms beep) from danger (`Stage 2 Bahaya`, 2/3 500 ms pulse and 3/3 5x all-LED strobe).",
           "rejected": "Triggering an immediate evacuation siren from a single MQ-135 gas spike caused by humidity drift, dust, or distant cooking smoke.",
           "consequence": "Modeled across 50,000 synthetic frames (Lab 05 Simulation) to cut false alarms by 89% at 97.8% sensitivity, while trading slightly higher hardware pin count and calibration effort.",
           "rationale": "Modeled in 50,000-frame Monte Carlo simulation (Lab 05) to cut single-sensor false alarms by 89% while maintaining 97.8% simulated true positive rate."
@@ -2043,7 +2750,7 @@
         {
           "metric": "Stage 0 Safe + 3-Stage Escalation Logic",
           "target": "Deterministic `abnormalCount` 0..3 mapping",
-          "verified": "Stage 0 Safe / Stage 1 Advisory / Stage 2 Danger / Stage 2 Danger",
+          "verified": "Stage 0 Normal (0/3) / Stage 1 Waspada (1/3) / Stage 2 Bahaya (2/3 & 3/3 strobe)",
           "method": "Firmware Bench (`EWS_Kebakaran_Hutan.ino`)",
           "tier": "Bench",
           "badge_code": "BENCH"
@@ -2089,7 +2796,7 @@
           "h": 1100,
           "caption": "Assembled ESP32 multi-sensor fire node (DHT11 + MQ-135 + IR + OLED)",
           "alt": "Assembled ESP32 forest fire early warning perfboard enclosure",
-          "alt_id": "Rakitan node peringatan dini kebakaran hutan ESP32 dengan 3 sensor"
+          "alt_id": "Rakitan node peringatan dini kebakaran hutan ESP32 multi-sensor"
         },
         {
           "src": "assets/media/fire_schematic.webp",
@@ -2116,7 +2823,7 @@
           "h": 302,
           "caption": "Colab Simulation: 50,000-Frame Synthetic Fire Fusion ROC Curve",
           "alt": "Colab multi-sensor fire fusion ROC simulation plot",
-          "alt_id": "Kurva ROC simulasi Colab 50.000 frame untuk fusi 3 sensor kebakaran"
+          "alt_id": "Kurva ROC simulasi Colab 50.000 frame untuk fusi multi-sensor kebakaran"
         }
       ],
       "next_slug": "hydroponic-telemetry",
@@ -2138,7 +2845,7 @@
         {
           "mode": "Single-Sensor Nuisance Trigger (Sunlight IR / Dust)",
           "impact": "False evacuation sirens erode operator trust in remote fire monitoring.",
-          "mitigation": "2-of-3 danger voting (`Stage 2`) and 3-of-3 confirmed siren (`Stage 3`) reduce synthetic false alarms by -89% in Lab 05 Simulation.",
+          "mitigation": "Majority >= 2-of-3 danger voting (`Stage 2 Bahaya`, plus 3/3 5x strobe) reduces synthetic false alarms by -89% in Lab 05 Simulation.",
           "status": "Firmware + Lab 05 Sim"
         },
         {
@@ -2150,22 +2857,22 @@
         {
           "mode": "Blocking `delay(200)` Loop During Stage 2 Danger",
           "impact": "2.0 s blocking loop pauses sensor refresh while siren toggles 5 cycles.",
-          "mitigation": "Documented honestly in Rev A; Rev B refactors Stage 3 pulsing to non-blocking `millis()` timer so OLED/sensors remain continuously responsive.",
+          "mitigation": "Documented honestly in Rev A; Rev B refactors 3/3 strobe pulsing to non-blocking `millis()` timer so OLED/sensors remain continuously responsive.",
           "status": "As-Built + Rev B"
         }
       ],
       "rev_delta": {
         "rev_a_label": "As-Built Bench Prototype (Rev A · Soldered Perfboard)",
-        "rev_a": "ESP32 + IR Flame (`GPIO 34 < 2000`) + DHT11 (`GPIO 13 >= 30.0 °C`) + MQ-135 (`GPIO 32 > 1800`, direct 5 V AO) + SSD1306 OLED (`GPIO 21/22`) + 3 LEDs (`GPIO 2/4/15`) + Buzzer (`GPIO 23`); Stage 0 Safe + Stage 1/2/3 escalation (`EWS_Kebakaran_Hutan.ino`).",
+        "rev_a": "ESP32 + IR Flame (`GPIO 34 < 2000`) + DHT11 (`GPIO 13 >= 30.0 °C`) + MQ-135 (`GPIO 32 > 1800`, direct 5 V AO) + SSD1306 OLED (`GPIO 21/22`) + 3 LEDs (`GPIO 2/4/15`) + Buzzer (`GPIO 23`); Stage 0 Normal / Stage 1 Waspada / Stage 2 Bahaya (3/3 5x strobe) (`EWS_Kebakaran_Hutan.ino`).",
         "rev_b_label": "Hardened Field Node (Rev B · Electrical & Firmware Spec)",
-        "rev_b": "Add `10 kOhm / 18 kOhm` resistive divider (`3.21 V <= 3.3 V`) + 3.3 V Schottky clamp on MQ-135 `GPIO 32`, replace Stage 3 `delay(200)` with non-blocking `millis()` state timer, upgrade DHT11 to IP-shielded SHT31/DHT22, and add optional LoRaWAN telemetry."
+        "rev_b": "Add `10 kOhm / 18 kOhm` resistive divider (`3.21 V <= 3.3 V`) + 3.3 V Schottky clamp on MQ-135 `GPIO 32`, replace 3/3 strobe `delay(200)` with non-blocking `millis()` state timer, upgrade DHT11 to IP-shielded SHT31/DHT22, and add optional LoRaWAN telemetry."
       },
       "card_summary": "Single gas sensors trigger frequent false wildfire alarms from ambient smoke or heat. Our two-person UII team soldered an autonomous ESP32 three-sensor early-warning node driving local OLED and siren escalation without requiring cloud connectivity.",
       "ownership": "2-person UII team project (Oktafian Bayu Prakosa & Muhammad Daffa Aqil): perfboard soldering, ESP32 voting firmware & companion Lab 05 ROC simulation",
       "hero_summary": "Single gas or flame detectors trigger frequent outdoor false alarms from sunlight glare, humidity drift, or cooking smoke. Together with teammate Muhammad Daffa Aqil at UII, I soldered and programmed an autonomous ESP32 three-sensor fire early-warning node. Bench hardware fuses IR flame, DHT11 heat, and MQ-135 gas into local OLED and siren escalation, while Lab 05 simulates 97.8% sensitivity and 89% fewer false alarms.",
       "context_paragraphs": [
         "Outdoor wildfire monitoring fails when alarms depend on a single sensor threshold. Sunlight reflections can trigger standalone [[IR|Infrared]] flame receivers, while ambient humidity shifts or camp smoke saturate MQ-135 gas cells without real fire.",
-        "Our two-person UII team soldered an autonomous ESP32 perfboard node with an SSD1306 [[OLED|Organic Light-Emitting Diode]] display. It fuses three orthogonal sensors into a four-state machine (Stage 0 Safe through Stage 3 Confirmed Siren). Because campus burn trials were unsafe, Lab 05 50,000-frame [[ROC|Receiver Operating Characteristic]] metrics are strictly labeled Simulation."
+        "Our two-person UII team soldered an autonomous ESP32 perfboard node with an SSD1306 [[OLED|Organic Light-Emitting Diode]] display. It fuses three orthogonal sensors into a 3-stage escalation machine (Stage 0 Normal, Stage 1 Waspada, Stage 2 Bahaya with 3/3 5x strobe). Because campus burn trials were unsafe, Lab 05 50,000-frame [[ROC|Receiver Operating Characteristic]] metrics are strictly labeled Simulation."
       ],
       "system_flow": [
         {
@@ -2178,7 +2885,7 @@
         },
         {
           "action": "Escalate",
-          "detail": "Counts 0 through 3 drive Stage 0 Safe, Stage 1 Advisory, Stage 2 Danger, and Stage 3 Confirmed Siren across LEDs (`GPIO 2/4/15`) and buzzer (`GPIO 23`)."
+          "detail": "Counts 0 through 3 drive Stage 0 Normal (`GPIO 2`, buzzer OFF), Stage 1 Waspada (`GPIO 4` + 200 ms beep), and Stage 2 Bahaya (`GPIO 15` + 500 ms pulse; 3/3 triggers 5x all-LED strobe + 1 kHz `GPIO 23`)."
         },
         {
           "action": "Display",
@@ -2219,7 +2926,7 @@
           },
           {
             "label": "Escalation Mapping",
-            "value": "0 Safe / 1 Advisory / 2 Danger / 3 Siren"
+            "value": "0/3 Normal · 1/3 Waspada · >= 2/3 Bahaya (3/3 Strobe)"
           },
           {
             "label": "Lab 05 ROC (Simulation)",
@@ -2244,7 +2951,133 @@
             "detail": "`firmware/EWS_Kebakaran_Hutan.ino` & Lab 05 (`esp32-forest-fire-early-warning`)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-B1",
+          "part": "ESP32-WROOM-32 DevKit MCU",
+          "rating": "3.3 V logic, 5 V USB supply, 12-bit ADC (0-4095), 500 ms loop",
+          "rationale": "Runs local multi-sensor voting, NaN DHT11 guard, SSD1306 I2C refresh, and exclusive 3-stage output control without cloud dependency.",
+          "tier": "As-Built Bench",
+          "focus_node": "esp32_oled_revb_pcb"
+        },
+        {
+          "ref": "-B2",
+          "part": "Multi-Sensor Array: IR Flame (GPIO 34) + MQ-135 (GPIO 32) + DHT11 (GPIO 13)",
+          "rating": "IR < 2000 ADC, MQ-135 > 1800 ADC, DHT11 >= 30.0 °C",
+          "rationale": "Corroborates optical flame, smoke/CO gas, and ambient heat across 3 independent modalities; Lab 05 ROC benchmark achieved 97.8% TPR and -89% FP (Simulation).",
+          "tier": "As-Built Bench",
+          "focus_node": "sensor_fusion_cluster"
+        },
+        {
+          "ref": "-B3",
+          "part": "SSD1306 128x64 I2C OLED Display",
+          "rating": "3.3 V I2C (GPIO 21 SDA / GPIO 22 SCL), addr 0x3C",
+          "rationale": "Displays live temperature (°C), humidity (%), gas ADC, flame ADC, and HIGH/LOW or YES/NO flags at 500 ms update cadence.",
+          "tier": "As-Built Bench",
+          "focus_node": "esp32_oled_revb_pcb"
+        },
+        {
+          "ref": "-B4",
+          "part": "3-Stage Exclusive Status LED Bank (Green / Yellow / Red)",
+          "rating": "GPIO 2 (Stage 0 Normal), GPIO 4 (Stage 1 Waspada), GPIO 15 (Stage 2 Bahaya)",
+          "rationale": "Enforces mutually exclusive visual escalation for 0/3, 1/3, and >= 2/3 abnormal sensor votes.",
+          "tier": "As-Built Bench",
+          "focus_node": "led_stage2_bahaya"
+        },
+        {
+          "ref": "-B5",
+          "part": "Active Piezo Buzzer Driver",
+          "rating": "GPIO 23 PWM/tone output, Stage 2 Bahaya interlock",
+          "rationale": "Sounds local acoustic alarm when >= 2/3 channels trigger (Stage 2 Bahaya) and clears via noTone(23) when abnormal count returns to 0/3.",
+          "tier": "Derived from Firmware",
+          "focus_node": "active_piezo_buzzer"
+        },
+        {
+          "ref": "-B6",
+          "part": "MQ-135 5 V-to-3.3 V Resistor Divider & ROC Fusion Model",
+          "rating": "10 kOhm / 18 kOhm divider (3.21 V max at GPIO 32); 97.8% TPR / -89% FP",
+          "rationale": "Rev B hardware protects ESP32 ADC1 from 5 V MQ-135 heater-module swing; Lab 05 ROC tuning validates multi-sensor false-positive reduction under Simulation.",
+          "tier": "Rev B",
+          "focus_node": "sensor_fusion_cluster"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "GPIO 34 (ADC1_CH6 / VP)",
+          "signal": "IR Flame Analog Out",
+          "protocol": "12-bit ADC (input-only)",
+          "scaling_limit": "0-4095 raw; fireDetected when ADC < 2000",
+          "notes": "Lower ADC reading indicates stronger IR flame irradiance; sampled every 500 ms."
+        },
+        {
+          "channel": "GPIO 32 (ADC1_CH4)",
+          "signal": "MQ-135 Gas / Smoke Analog Out",
+          "protocol": "12-bit ADC (3.3 V max)",
+          "scaling_limit": "0-4095 raw; gasHigh when ADC > 1800",
+          "notes": "Rev B places a 10 kOhm / 18 kOhm voltage divider to clamp 5 V sensor output safely below 3.3 V."
+        },
+        {
+          "channel": "GPIO 13",
+          "signal": "DHT11 Ambient Temp & Humidity",
+          "protocol": "1-wire proprietary digital",
+          "scaling_limit": "tempHigh when >= 30.0 °C",
+          "notes": "Firmware checks isnan(temperature) || isnan(humidity) and skips the cycle on read failure."
+        },
+        {
+          "channel": "GPIO 21 (SDA) / GPIO 22 (SCL)",
+          "signal": "SSD1306 OLED Display Bus",
+          "protocol": "I2C (addr 0x3C, 3.3 V)",
+          "scaling_limit": "128x64 px monochrome, 500 ms refresh",
+          "notes": "Halts in setup() if SSD1306_SWITCHCAPVCC buffer allocation fails."
+        },
+        {
+          "channel": "GPIO 2 / GPIO 4 / GPIO 15",
+          "signal": "Stage 0 / Stage 1 / Stage 2 LEDs",
+          "protocol": "3.3 V Digital Output",
+          "scaling_limit": "0/3 -> GPIO 2; 1/3 -> GPIO 4; >= 2/3 -> GPIO 15",
+          "notes": "Exclusive state machine guarantees only one stage LED is HIGH at any evaluation step."
+        },
+        {
+          "channel": "GPIO 23 + UART0",
+          "signal": "Piezo Buzzer + Serial Debug",
+          "protocol": "tone()/noTone() + UART 9,600 bps",
+          "scaling_limit": "Alarm active on >= 2/3 abnormal channels",
+          "notes": "Lab 05 ROC benchmark shows 97.8% TPR and -89% FP vs single-sensor baseline (Simulation)."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "FAT",
+          "scenario": "Single-channel transient spike (e.g., MQ-135 > 1800 ADC only while flame >= 2000 and temp < 30.0 °C)",
+          "expected_behavior": "abnormalCount equals 1/3; state machine enters Stage 1 Waspada (GPIO 4 Yellow LED HIGH, Green/Red LOW, advisory short beep), suppressing Stage 2 false evacuation.",
+          "recovery": "Clear smoke/gas source until MQ-135 <= 1800; controller auto-resets to Stage 0 Normal (GPIO 2 Green HIGH, noTone(23))."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Multi-channel corroboration (>= 2/3 abnormal: IR < 2000 and MQ-135 > 1800, or all 3/3 channels active)",
+          "expected_behavior": "State machine transitions to Stage 2 Bahaya: GPIO 15 Red LED HIGH, GPIO 2/4 LOW, and GPIO 23 active piezo buzzer pulses 500 ms at 1 kHz (and 3/3 votes trigger 5x all-LED strobe + 1 kHz alarm, matching Lab 05 97.8% TPR / -89% FP Simulation profile).",
+          "recovery": "Extinguish flame/cool sensor below 30.0 °C and ventilate gas below 1800 ADC; system drops to Stage 1 then Stage 0 automatically."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "DHT11 wiring open or checksum failure returning NaN on GPIO 13",
+          "expected_behavior": "isnan() guard prints 'Failed to read from DHT sensor!' to Serial 9,600 bps and returns early from loop() without corrupting OLED telemetry or triggering false Stage 2.",
+          "recovery": "Inspect GPIO 13 data line and pull-up resistor; valid readings resume on the next 500 ms cycle."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "SSD1306 OLED disconnected or I2C bus locked at boot",
+          "expected_behavior": "display.begin(SSD1306_SWITCHCAPVCC, 0x3C) fails, prints 'SSD1306 allocation failed' over Serial, and halts in setup() safety trap.",
+          "recovery": "Verify 3.3 V VCC, GND, GPIO 21 (SDA), and GPIO 22 (SCL) continuity, then power-cycle or press EN reset."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "MQ-135 5 V analog output driven directly into 3.3 V ESP32 GPIO 32 at full saturation",
+          "expected_behavior": "Without attenuation, > 3.3 V stresses ADC1_CH4 clamping diodes; Rev B 10 kOhm / 18 kOhm divider scales 5.0 V down to 3.21 V linear ADC range.",
+          "recovery": "Install Rev B 10 kOhm (series) / 18 kOhm (to GND) divider on GPIO 32 and re-verify GAS_THRESHOLD = 1800 calibration."
+        }
+      ]
     },
     {
       "id": "hydroponic-telemetry",
@@ -2541,10 +3374,136 @@
           },
           {
             "lead": "Source Anchor",
-            "detail": "`web/post_data.php`, `docs/schema.sql` & `firmware/esp32_hydroponic.ino` (`esp32-hydroponic-reservoir-telemetry`)"
+            "detail": "`post_data.php`, `docs/schema.sql` & `hydroponic-iot-monitor.ino` (`esp32-hydroponic-reservoir-telemetry`)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-B1",
+          "part": "ESP32 Wi-Fi Telemetry Controller",
+          "rating": "3.3 V logic, 802.11 b/g/n Wi-Fi, 115,200 bps Serial, 2 s HTTP POST",
+          "rationale": "Samples microclimate and ultrasonic reservoir distance every 2 s, drives local LED indicators, and submits form-encoded telemetry to post_data.php.",
+          "tier": "As-Built Monitoring",
+          "focus_node": "esp32_telemetry_controller"
+        },
+        {
+          "ref": "-B2",
+          "part": "HC-SR04 Ultrasonic Reservoir Level Sensor",
+          "rating": "5 V supply, GPIO 23 TRIG (10 us), GPIO 22 ECHO, 20.0 cm threshold",
+          "rationale": "Measures water surface distance via duration * 0.034 / 2 to classify reservoir state as CUKUP (< 20.0 cm) or KURANG (>= 20.0 cm).",
+          "tier": "As-Built Monitoring",
+          "focus_node": "hcsr04_sonar_cone"
+        },
+        {
+          "ref": "-B3",
+          "part": "DHT22 Ambient Microclimate Sensor",
+          "rating": "GPIO 15 data, 3.3 V supply, -40.0 to 80.0 °C / 0-100% RH",
+          "rationale": "Captures greenhouse air temperature and relative humidity alongside water level for MySQLi persistence in sensor_data.data.",
+          "tier": "As-Built Monitoring",
+          "focus_node": "nft_rack_sensors"
+        },
+        {
+          "ref": "-B4",
+          "part": "Reservoir CUKUP Status LED (LED1)",
+          "rating": "GPIO 12 active HIGH when distance < 20.0 cm",
+          "rationale": "Provides immediate bench visual confirmation that reservoir water surface is within safe operating height.",
+          "tier": "As-Built Monitoring",
+          "focus_node": "led1_water_ok"
+        },
+        {
+          "ref": "-B5",
+          "part": "Reservoir KURANG Low-Water Alert LED (LED2)",
+          "rating": "GPIO 14 active HIGH when distance >= 20.0 cm",
+          "rationale": "Signals low-water alert locally and mirrors server-side ENUM('CUKUP', 'KURANG') calculation in post_data.php.",
+          "tier": "As-Built Monitoring",
+          "focus_node": "led2_water_low"
+        },
+        {
+          "ref": "-B6",
+          "part": "Rev B ECHO 1 kOhm / 2 kOhm Divider & Optional Dry-Run Pump Cutoff Relay",
+          "rating": "1 kOhm / 2 kOhm (5.0 V -> 3.33 V at GPIO 22); optional pump interlock on >= 20.0 cm",
+          "rationale": "Strictly separates Rev B hardware protection (5 V ECHO clamping for ESP32) and optional dry-run pump cutoff from the As-Built Monitoring baseline.",
+          "tier": "Rev B",
+          "focus_node": "revb_echo_divider_relay"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "GPIO 23 (TRIG) / GPIO 22 (ECHO)",
+          "signal": "HC-SR04 Ultrasonic Distance",
+          "protocol": "10 us trigger pulse + pulseIn() echo",
+          "scaling_limit": "distance = duration * 0.034 / 2 (cm); threshold 20.0 cm",
+          "notes": "As-Built Monitoring wires ECHO directly; Rev B adds 1 kOhm / 2 kOhm divider to clamp 5.0 V ECHO to 3.33 V."
+        },
+        {
+          "channel": "GPIO 15",
+          "signal": "DHT22 Air Temp & Humidity",
+          "protocol": "1-wire digital",
+          "scaling_limit": "DECIMAL(6,2) °C & % RH in sensor_data.data",
+          "notes": "Read every 2 s prior to ultrasonic measurement and HTTP POST uplink."
+        },
+        {
+          "channel": "GPIO 12 (LED1)",
+          "signal": "CUKUP Reservoir Indicator",
+          "protocol": "3.3 V Digital Output",
+          "scaling_limit": "HIGH when distance < 20.0 cm (led1_status = 1)",
+          "notes": "Mutually exclusive with GPIO 14; As-Built Monitoring only (no pump actuator connected)."
+        },
+        {
+          "channel": "GPIO 14 (LED2)",
+          "signal": "KURANG Low-Water Alert Indicator",
+          "protocol": "3.3 V Digital Output",
+          "scaling_limit": "HIGH when distance >= 20.0 cm (led2_status = 1)",
+          "notes": "Rev B optionally ties this low-water state to a dry-run pump cutoff relay."
+        },
+        {
+          "channel": "Wi-Fi HTTP POST (2 s)",
+          "signal": "Telemetry Uplink to post_data.php",
+          "protocol": "application/x-www-form-urlencoded over HTTP",
+          "scaling_limit": "temperature, humidity, distance (delay 2000 ms)",
+          "notes": "post_data.php enforces POST (405 otherwise) and FILTER_VALIDATE_FLOAT (422 on invalid/NaN payload)."
+        },
+        {
+          "channel": "MySQLi Prepared Statement",
+          "signal": "Database Persistence (sensor_data.data)",
+          "protocol": "MySQL 8.0 InnoDB bind_param('dddiis')",
+          "scaling_limit": "Server derives led1_status, led2_status, status_air ('CUKUP'|'KURANG')",
+          "notes": "As-Built login.php uses SHA-256 CHAR(64); Rev B migrates to password_hash() Argon2id/bcrypt VARCHAR(255)."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "FAT",
+          "scenario": "Reservoir water level drops so HC-SR04 distance reaches >= 20.0 cm",
+          "expected_behavior": "GPIO 12 LED1 turns LOW, GPIO 14 LED2 turns HIGH, and post_data.php inserts led1_status=0, led2_status=1, status_air='KURANG' into sensor_data.data.",
+          "recovery": "Refill reservoir until measured distance falls below 20.0 cm; GPIO 12 LED1 restores HIGH within one 2 s cycle."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "DHT22 fails to respond (NaN) or malformed float posted to post_data.php",
+          "expected_behavior": "FILTER_VALIDATE_FLOAT in post_data.php rejects non-numeric/NaN fields with HTTP 422 ('Invalid sensor payload.') before touching MySQLi, protecting database integrity.",
+          "recovery": "Check DHT22 GPIO 15 wiring and add firmware isnan() pre-check before http.POST()."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Wi-Fi link drops during 2 s telemetry cycle",
+          "expected_behavior": "WiFi.status() != WL_CONNECTED skips HTTPClient POST, logs 'WiFi Disconnected' over 115,200 bps Serial, and keeps local GPIO 12/14 level indication active.",
+          "recovery": "Verify AP availability and server IP reachability; add WiFi.reconnect() watchdog if outage persists."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "HC-SR04 5 V ECHO pulse applied to 3.3 V ESP32 GPIO 22 over continuous duty",
+          "expected_behavior": "Rev B 1 kOhm (series) / 2 kOhm (to GND) resistor divider attenuates 5.0 V ECHO down to 3.33 V while preserving logic-HIGH threshold.",
+          "recovery": "Wire the 1 kOhm / 2 kOhm divider between HC-SR04 ECHO and GPIO 22 and verify clean pulseIn() edge timing."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "Dry-run pump protection when reservoir remains in KURANG state (>= 20.0 cm)",
+          "expected_behavior": "Optional Rev B pump cutoff relay opens when distance >= 20.0 cm, preventing submersible pump impeller damage (not present in As-Built Monitoring).",
+          "recovery": "Replenish tank below 20.0 cm and reset optional relay latch to resume circulation."
+        }
+      ]
     },
     {
       "id": "smart-parking-telemetry",
@@ -2621,7 +3580,7 @@
           "choice": "Split Dual-MCU (Uno Real-Time Sensors + `D12` Buzzer vs Blocking Wi-Fi ESP8266)",
           "decision": "Dedicated Arduino Uno (6x 10-bit ADC, 5 V native) to continuous sensor polling and local `D8-D11` LED + `D12 Alarm Buzzer` alerting while offloading Wi-Fi/Blynk reconnects to ESP8266 over SoftwareSerial UART.",
           "rejected": "Single ESP8266 NodeMCU with external analog multiplexer, where blocking Blynk/Wi-Fi retries stall local sensor and buzzer alerting.",
-          "consequence": "Keeps local bay LEDs and `D12` fire/vibration buzzer operational even when Wi-Fi drops, at the cost of a 9,600 bps serial bridge requiring a Rev B `1 kOhm / 2 kOhm` 5 V -> 3.3 V divider.",
+          "consequence": "Keeps local bay/thermal LEDs (`D8-D11`) and `D12` SW-420 vibration buzzer operational even when Wi-Fi drops, at the cost of a 9,600 bps serial bridge requiring a Rev B `1 kOhm / 2 kOhm` 5 V -> 3.3 V divider.",
           "rationale": "Isolates real-time 5 V ADC sampling and local LED / D12 alarm buzzer actuation from blocking ESP8266 Wi-Fi reconnect delays."
         },
         {
@@ -2633,7 +3592,7 @@
         },
         {
           "choice": "TCRT5000 Ambient-Light Threshold Calibration (`<= 850`) & `D12` Buzzer Fault Logic",
-          "decision": "Calibrated TCRT5000 reflective IR occupancy against bench baselines (`1000` vacant vs `550` occupied, threshold `<= 850`, verified `100.00%` in Lab 09 Monte Carlo) and tied `D12 Alarm Buzzer` to DHT22 `>= 32.0 °C` and SW-420 impact triggers.",
+          "decision": "Calibrated TCRT5000 reflective IR occupancy against bench baselines (`1000` vacant vs `550` occupied, threshold `<= 850`, verified `100.00%` in Lab 09 Monte Carlo) and mapped DHT22 `>= 32.0 °C` to the `D8` thermal LED and SW-420 impact triggers to `D11` LED + `D12` alarm buzzer (`1,000 ms`).",
           "rejected": "Using uncalibrated digital comparator output (`pinIRd`) alone, which proved sensitive to ambient daylight drift and collided with `DHTPIN` on `D6`.",
           "consequence": "Delivers clean analog occupancy separation with debounce margin in Rev B and responsive local audible alerting via `D12`, while decoupling `pinIRd` off `D6`.",
           "rationale": "Analog TCRT5000 calibration (<= 850) avoids digital-comparator drift and frees D6 exclusively for DHT22 while D12 buzzer handles local safety faults."
@@ -2740,7 +3699,7 @@
         {
           "mode": "Wi-Fi / Blynk Cloud Disconnect",
           "impact": "Mobile dashboard stalls during garage Wi-Fi outage.",
-          "mitigation": "Split Dual-MCU architecture keeps Uno sensor loop, `D8-D11` bay LEDs, and `D12 Alarm Buzzer` (`>= 32.0 °C` / SW-420 impact) running autonomously offline.",
+          "mitigation": "Split Dual-MCU architecture keeps Uno sensor loop, `D8-D11` status LEDs (`D8` thermal `>= 32.0 °C`, `D9` LDR, `D10` bay, `D11` shock), and `D12` SW-420 vibration buzzer running autonomously offline.",
           "status": "As-Built Verified"
         }
       ],
@@ -2764,7 +3723,7 @@
         },
         {
           "action": "Alert",
-          "detail": "Local Uno logic immediately drives bay status LEDs (`D8-D11`) and triggers the `D12` alarm buzzer on overheat (`>= 32.0 °C`) or vibration."
+          "detail": "Local Uno logic immediately drives `D8-D11` status LEDs (`D8` overheat `>= 32.0 °C`, `D9` LDR lamp, `D10` bay occupancy, `D11` shock) and triggers the `D12` alarm buzzer on SW-420 vibration."
         },
         {
           "action": "Encode",
@@ -2809,7 +3768,7 @@
           },
           {
             "label": "Thermal Fire Alert",
-            "value": "DHT22 >= 32.0 °C triggers `D12` Buzzer"
+            "value": "DHT22 >= 32.0 °C -> `D8` LED; SW-420 -> `D11`+`D12`"
           },
           {
             "label": "Rev B UART Level Shift",
@@ -2831,10 +3790,136 @@
           },
           {
             "lead": "Source Anchor",
-            "detail": "`firmware/smart-parking-arduino-uno.ino` & `tests/test_parking_telemetry.py` (`iot-smart-parking-safety-telemetry`)"
+            "detail": "`smart-parking-arduino-uno.ino` & `tests/test_parking_telemetry.py` (`iot-smart-parking-safety-telemetry`)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-B1",
+          "part": "Dual-MCU Core: 5 V Arduino UNO + 3.3 V ESP8266 NodeMCU",
+          "rating": "UNO 5 V ATmega328P (9,600 bps) + ESP8266 3.3 V Wi-Fi (115,200 bps debug)",
+          "rationale": "Separates deterministic 5 V field sensor acquisition and local indicators on Arduino UNO from non-blocking Blynk Cloud Wi-Fi telemetry on ESP8266.",
+          "tier": "As-Built Bench",
+          "focus_node": "dual_mcu_enclosure"
+        },
+        {
+          "ref": "-B2",
+          "part": "TCRT5000 IR Bay Sensor (A1) & Static Non-Actuated Site Barrier",
+          "rating": "A1 analog > 850 clear / <= 850 occupied -> D10 LED; static barrier (NO barrier servo)",
+          "rationale": "Detects bay occupancy at A1 (bench occupied 550, clear > 850) while documenting that the physical site barrier is static and non-actuated (zero barrier servo).",
+          "tier": "As-Built Bench",
+          "focus_node": "smart_parking_deck"
+        },
+        {
+          "ref": "-B3",
+          "part": "Multi-Hazard Bay Sensors: LDR (A0 -> D9), DHT22 (D6 -> D8), SW-420 (D7 -> D11/D12)",
+          "rating": "LDR >= 600 dark (bench 863); DHT22 >= 32.0 °C fire alert; SW-420 == 1 -> 1 s buzzer",
+          "rationale": "Drives automatic bay lighting (D9), thermal fire indicator (D8), and vibration intrusion alarm (D11 LED + D12 buzzer with 1 s hold).",
+          "tier": "As-Built Bench",
+          "focus_node": "dual_mcu_enclosure"
+        },
+        {
+          "ref": "-B4",
+          "part": "UART SoftwareSerial Telemetry Bridge (9,600 bps 8N1)",
+          "rating": "UNO D2 TX / D3 RX -> ESP8266 GPIO 14 RX / GPIO 12 TX; 25.0 ms burst",
+          "rationale": "Streams 4 offset-multiplexed integer frames (+1000 LDR, +200 Temp, +300 Shock, +2000 IR) to Blynk V0-V3 without hardware UART contention.",
+          "tier": "Derived from Firmware",
+          "focus_node": "revb_uart_level_shifter"
+        },
+        {
+          "ref": "-B5",
+          "part": "Rev B 1 kOhm / 2 kOhm UART Level Divider & D6 pinIRd Decoupling",
+          "rating": "5.0 V UNO TX -> 3.33 V ESP8266 GPIO 14 RX; decouple shared pinIRd=6 from DHTPIN=6",
+          "rationale": "Protects 3.3 V ESP8266 GPIO 14 from 5 V UNO D2 swing and resolves the firmware pin conflict where unused pinIRd=6 collided with DHT22 D6.",
+          "tier": "Rev B",
+          "focus_node": "revb_uart_level_shifter"
+        },
+        {
+          "ref": "-B6",
+          "part": "TCRT5000 Occupancy & UART Offset Multiplexing Test Suite",
+          "rating": "100.00% Simulation accuracy; Blynk V0 clamped <= 999",
+          "rationale": "Verifies TCRT5000 <= 850 detection and offset packet round-trip (test_parking_telemetry.py) under Simulation, enforcing V0 <= 999 so LDR + 1000 never enters >= 2000 IR band.",
+          "tier": "Simulation",
+          "focus_node": "ldr_streetlight_d9"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "UNO A0 -> D9 (Blynk V0)",
+          "signal": "LDR Darkness & Bay Lamp Control",
+          "protocol": "10-bit ADC -> Digital Out + UART +1000 offset",
+          "scaling_limit": "Dark when >= 600 (bench 863); V0 clamped <= 999 (frame 1000-1999)",
+          "notes": "Clamping raw 10-bit LDR <= 999 prevents frame >= 2000 from colliding with the TCRT5000 IR channel."
+        },
+        {
+          "channel": "UNO A1 -> D10 (Blynk V1)",
+          "signal": "TCRT5000 IR Bay Occupancy",
+          "protocol": "10-bit ADC -> Digital Out + UART +2000 offset",
+          "scaling_limit": "> 850 clear / <= 850 occupied (bench 550); 100.00% Simulation",
+          "notes": "Site barrier is static and non-actuated (NO barrier servo); occupancy triggers D10 LED and V1 telemetry."
+        },
+        {
+          "channel": "UNO D6 -> D8 (Blynk V2)",
+          "signal": "DHT22 Thermal Fire Warning",
+          "protocol": "1-wire digital -> Digital Out + UART +200 offset",
+          "scaling_limit": "D8 LED3 HIGH when >= 32.0 °C (frame 200-299)",
+          "notes": "Rev B decouples unused pinIRd=6 from D6 so pinMode(pinIRd, INPUT) never disrupts DHT22 bus timing."
+        },
+        {
+          "channel": "UNO D7 -> D11/D12 (Blynk V3)",
+          "signal": "SW-420 Shock / Impact Alarm",
+          "protocol": "Digital Input -> D11 LED + D12 Buzzer + UART +300",
+          "scaling_limit": "getaran == 1 triggers 1,000 ms (1 s) hold (frame 300-399)",
+          "notes": "Buzzer D12 is silenced when shock clears and IR bay returns > 850."
+        },
+        {
+          "channel": "UNO D2/D3 -> ESP8266 GPIO 14/12",
+          "signal": "Inter-MCU UART Telemetry Link",
+          "protocol": "SoftwareSerial 9,600 bps 8N1, 25.0 ms burst",
+          "scaling_limit": "4 newline-delimited ASCII ints per loop cycle",
+          "notes": "Rev B inserts 1 kOhm / 2 kOhm divider on UNO D2 TX -> ESP8266 GPIO 14 RX (5.0 V -> 3.33 V)."
+        },
+        {
+          "channel": "ESP8266 Wi-Fi -> Blynk Cloud",
+          "signal": "Virtual Pins V0-V3 Telemetry",
+          "protocol": "Blynk over TCP port 80 (1,000 ms timer + loop)",
+          "scaling_limit": "V0 (0-999), V1 (>= 0), V2 (0-99 °C), V3 (0/1)",
+          "notes": "NodeMCU.parseInt() + '\\n' framing demultiplexes incoming packets and pushes updates to Blynk."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "FAT",
+          "scenario": "Vehicle occupies parking slot (TCRT5000 A1 drops <= 850, e.g., bench 550) with static non-actuated barrier",
+          "expected_behavior": "UNO drives D10 LED HIGH and transmits 2550 (550 + 2000) over 9,600 bps UART; ESP8266 decodes frame >= 2000 and updates Blynk V1 = 550 (100.00% Simulation parity).",
+          "recovery": "Vehicle exits bay so A1 > 850; D10 turns LOW and V1 reports clear value."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Bay ambient temperature rises >= 32.0 °C or SW-420 D7 detects impact",
+          "expected_behavior": "DHT22 >= 32.0 °C latches D8 thermal warning LED HIGH (Blynk V2); SW-420 == 1 activates D11 LED and D12 buzzer for 1 s (Blynk V3 = 1).",
+          "recovery": "Cool ambient temperature below 32.0 °C and allow SW-420 vibration to settle to 0; D8/D11/D12 clear automatically."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Raw 10-bit LDR ADC reading reaches 1000-1023 under total sensor open/darkness",
+          "expected_behavior": "Without clamping, kegelapan + 1000 produces 2000-2023, misrouting the LDR packet into ESP8266's >= 2000 TCRT5000 V1 branch.",
+          "recovery": "Clamp LDR value to <= 999 (min(kegelapan, 999)) before adding +1000 so Blynk V0 stays isolated in 1000-1999."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "Shared pin 6 conflict between DHTPIN=6 and const int pinIRd=6 on Arduino UNO",
+          "expected_behavior": "In As-Built code, pinMode(pinIRd, INPUT) shares D6 with DHT22; Rev B reassigns pinIRd to a separate digital pin or removes the unused declaration.",
+          "recovery": "Decouple pinIRd from D6 in firmware, recompile, and verify stable DHT22 >= 32.0 °C switching."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "5 V Arduino UNO D2 UART TX connected directly to 3.3 V ESP8266 GPIO 14 RX",
+          "expected_behavior": "Rev B 1 kOhm / 2 kOhm voltage divider drops 5.0 V TX pulses to 3.33 V at GPIO 14 while keeping clean 9,600 bps 8N1 framing.",
+          "recovery": "Solder 1 kOhm (series from D2) and 2 kOhm (GPIO 14 to common GND) and confirm newline packet framing in ESP8266 Serial Monitor."
+        }
+      ]
     }
   ],
   "all_projects": [

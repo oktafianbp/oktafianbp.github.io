@@ -8,7 +8,7 @@
 - [All 9 Case Studies Archive](https://oktafianbp.github.io/projects/): Dedicated technical case studies across OT power, PLC/SCADA, IIoT, and enterprise software.
 - [Verified Skills & Standards Matrix](https://oktafianbp.github.io/skills/): Four engineering pillars, Purdue L0-L4 competencies, and IEC/IEEE/PUIL 2020 toolchain.
 - [Experience, Leadership & Education](https://oktafianbp.github.io/about/): PT INKA & PT PLN placements, STAR leadership, UII & SMK Telkom records, and 3D Java field map.
-- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): 10 illustrative Blender 4.2 CAD GLB models (1125.8 KB total) with Cycles posters, Wireframe/X-Ray, and bench photos.
+- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): 10 illustrative Blender 4.2 CAD GLB models (1157.8 KB total) with Cycles posters, Wireframe/X-Ray, and bench photos.
 - [9 Engineering Simulation Labs](https://oktafianbp.github.io/labs/): Zero-login static verification reports (+2 Pyodide Python WASM modules).
 - [4 Engineering Field Notes](https://oktafianbp.github.io/notes/): First-principles monographs on CT sizing, dual-core EMC, IEEE 1366 Window A, and SHA-256 governance.
 - [Full Dossier Markdown](https://oktafianbp.github.io/llms-full.txt): Extended machine-readable dossier with all 9 case studies, 9 labs, and Purdue L0-L4 skills.
@@ -47,7 +47,7 @@
 - [ETS TOEFL ITP 590 Certificate (PDF)](https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf): Silver Cert. No. 1507638 (07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
 - [GitHub](https://github.com/oktafianbp): Canonical repositories | [GitLab](https://gitlab.com/oktafianbp) | [LinkedIn](https://www.linkedin.com/in/oktafianbp) | Email: ooktafian77@gmail.com.
 
-Manifest Digest (SHA-256): 1461c9b51278 | Pages: 52 HTML (+2 WASM) | Version: 2.1.0
+Manifest Digest (SHA-256): ac6bc5b80a7c | Pages: 52 HTML (+2 WASM) | Version: 2.1.0
 
 ---
 
@@ -97,10 +97,10 @@ Manifest Digest (SHA-256): 1461c9b51278 | Pages: 52 HTML (+2 WASM) | Version: 2.
 
 ### 07 - Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node (Universitas Islam Indonesia · 2-Person Team Project · Dec 2024)
 - URL (EN): https://oktafianbp.github.io/projects/forest-fire-ews/ | URL (ID): https://oktafianbp.github.io/id/projects/forest-fire-ews/ | Repo: https://github.com/oktafianbp/esp32-forest-fire-early-warning
-- Summary: Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into Stage 0 Safe plus 3-stage escalation (`Stage 1 Advisory -> Stage 2 Danger -> Stage 3 Confirmed Siren`) with SSD1306 OLED readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.
+- Summary: Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into 3-stage escalation (`Stage 0 Normal -> Stage 1 Waspada -> Stage 2 Bahaya`, with 3/3 5x all-LED strobe) with SSD1306 OLED readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.
 - Metrics: Multi-Sensor Fusion Hardware | 97.8% TPR / -89% FP (Simulation) | 3-Stage OLED + Siren Escalation
 - Stack: ESP32 C++, IR Flame + MQ-135 + DHT11, SSD1306 OLED, SciPy ROC (Sim)
-- Decision (ADR): Implemented autonomous local multi-sensor voting (`abnormalCount = tempHigh + gasHigh + fireDetected`, `Stage 0 Safe` through `Stage 3 Confirmed Siren`) on ESP32 with SSD1306 OLED readout and staged LED/buzzer alerts, independent of forest Wi-Fi coverage, paired with a Rev B `10 kOhm / 18 kOhm` MQ-135 ADC divider and SciPy ROC simulation (Lab 05).
+- Decision (ADR): Implemented autonomous local multi-sensor voting (`abnormalCount = tempHigh + gasHigh + fireDetected`: `Stage 0 Normal` 0/3, `Stage 1 Waspada` 1/3 + 200 ms beep, `Stage 2 Bahaya` 2/3 500 ms pulse / 3/3 5x strobe) on ESP32 with SSD1306 OLED readout and staged LED/buzzer alerts, independent of forest Wi-Fi coverage, paired with a Rev B `10 kOhm / 18 kOhm` MQ-135 ADC divider and SciPy ROC simulation (Lab 05).
 
 ### 08 - ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry (Universitas Islam Indonesia · Electronic Systems Design · 2024 - 2025)
 - URL (EN): https://oktafianbp.github.io/projects/hydroponic-telemetry/ | URL (ID): https://oktafianbp.github.io/id/projects/hydroponic-telemetry/ | Repo: https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry

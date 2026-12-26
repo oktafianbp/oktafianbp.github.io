@@ -1253,7 +1253,7 @@
   if (typeof window.Panzoom === "function") {
     var pzMap = {};
     Array.prototype.slice.call(document.querySelectorAll("[data-panzoom-target]")).forEach(function (el) {
-      var pz = window.Panzoom(el, { maxScale: 4, minScale: 1, contain: "outside" });
+      var pz = window.Panzoom(el, { maxScale: 4, minScale: 1, contain: "outside", excludeClass: "svg-interactive-part" });
       if (el.id) pzMap[el.id] = pz;
     });
     Array.prototype.slice.call(document.querySelectorAll("[data-panzoom-in]")).forEach(function (b) {

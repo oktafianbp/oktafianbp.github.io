@@ -67,7 +67,7 @@ export async function onRequestGet(context) {
     accent = "#0B5D4E";
   } else if (metric === "3d") {
     label = "3D CAD GLBs";
-    value = "10 Models · 1,125.8 KB";
+    value = "10 Models · 1,157.9 KB";
     accent = "#0B5D4E";
   } else if (metric === "apps") {
     label = "Engineering Apps";

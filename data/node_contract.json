@@ -46,7 +46,8 @@
       "explode_nodes": [
         "grp_crossarm",
         "grp_pdkb_truck",
-        "grp_pmt_lbs"
+        "grp_pmt_lbs",
+        "grp_trafo_20kv"
       ],
       "trace_nodes": [
         "grp_pdkb_truck",
@@ -99,8 +100,11 @@
     "pbr-plc-s71200": {
       "file": "assets/models/plc-s71200-line.glb",
       "explode_nodes": [
+        "grp_bottles",
         "grp_conveyor",
+        "grp_filling_gantry",
         "grp_heater_tank",
+        "grp_i01_estop_iso13850",
         "grp_plc_rack"
       ],
       "trace_nodes": [
@@ -118,8 +122,11 @@
         "fx_fill_level",
         "fx_fluid_stream",
         "fx_laser_i02",
+        "grp_bottles",
         "grp_conveyor",
+        "grp_filling_gantry",
         "grp_heater_tank",
+        "grp_i01_estop_iso13850",
         "grp_plc_rack",
         "inst_bottle_1",
         "led_i01_estop",

@@ -4,7 +4,7 @@
   glTF-Validator (`gltf-transform validate`, 0 errors), checks node_contract.json after
   Three.js GLTFLoader.sanitizeNodeName rules, enforces <= 14 primitives, images == 0,
   TEXCOORD_0 == 0, COLOR_0 present, EXT_meshopt_compression (never KHR_meshopt_compression),
-  per-model ceilings (sum <= 1,150.0 KB), and total ceiling <= 1,200.0 KB.
+  per-model ceilings (sum <= 1,195.0 KB), and total ceiling <= 1,200.0 KB.
 - Promotes atomically from staging to production assets/models/ only after all assertions pass.
 """
 import argparse
@@ -22,16 +22,16 @@ TOTAL_BUDGET_KB = 1200.0
 MAX_PRIMITIVES = 14
 
 SPECS = [
-    ("01", "01_motor_15kw_scada.py", "motor-15kw-scada.glb", 210.0, "pbr-motor-inka", True),
-    ("02", "02_pln_20kv_pdkb.py", "pln-20kv-pdkb.glb", 165.0, "pbr-pln-pdkb", True),
-    ("03", "03_kkn_rth_cingkrang.py", "kkn-rth-cingkrang.glb", 105.0, "pbr-kkn-cingkrang", False),
-    ("04", "04_plc_s71200_line.py", "plc-s71200-line.glb", 150.0, "pbr-plc-s71200", True),
-    ("05", "05_cost_governance_vault.py", "cost-governance-vault.glb", 70.0, "pbr-enterprise-sha256", True),
+    ("01", "01_motor_15kw_scada.py", "motor-15kw-scada.glb", 202.0, "pbr-motor-inka", True),
+    ("02", "02_pln_20kv_pdkb.py", "pln-20kv-pdkb.glb", 166.0, "pbr-pln-pdkb", True),
+    ("03", "03_kkn_rth_cingkrang.py", "kkn-rth-cingkrang.glb", 109.0, "pbr-kkn-cingkrang", False),
+    ("04", "04_plc_s71200_line.py", "plc-s71200-line.glb", 160.0, "pbr-plc-s71200", True),
+    ("05", "05_cost_governance_vault.py", "cost-governance-vault.glb", 72.0, "pbr-enterprise-sha256", True),
     ("06", "06_skripsi_sawah_4g.py", "skripsi-sawah-4g.glb", 135.0, "pbr-thesis-paddy", True),
-    ("07", "07_peta_jawa_3d.py", "peta-jawa-3d.glb", 55.0, "pbr-java-career-map", False),
-    ("08", "08_forest_fire_ews.py", "forest-fire-ews.glb", 100.0, "pbr-fire-ews", True),
-    ("09", "09_hydroponic_telemetry.py", "hydroponic-telemetry.glb", 95.0, "pbr-hydroponic", True),
-    ("10", "10_smart_parking_dual_mcu.py", "smart-parking-dual-mcu.glb", 90.0, "pbr-smart-parking", True),
+    ("07", "07_peta_jawa_3d.py", "peta-jawa-3d.glb", 58.0, "pbr-java-career-map", False),
+    ("08", "08_forest_fire_ews.py", "forest-fire-ews.glb", 105.0, "pbr-fire-ews", True),
+    ("09", "09_hydroponic_telemetry.py", "hydroponic-telemetry.glb", 100.0, "pbr-hydroponic", True),
+    ("10", "10_smart_parking_dual_mcu.py", "smart-parking-dual-mcu.glb", 88.0, "pbr-smart-parking", True),
 ]
 
 

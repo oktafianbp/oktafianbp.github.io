@@ -1654,7 +1654,7 @@
   "Interactive TinyML Quantization (float32 vs int8) & SRAM Budget [SIMULATED]": "Kuantisasi TinyML Interaktif (float32 vs int8) & Anggaran SRAM [SIMULASI]",
   "Leaf Color Chart (LCC 2-5) Green-Channel Feature Separation Across Training Samples": "Pemisahan Fitur Kanal Hijau Leaf Color Chart (LCC 2-5) pada Sampel Latih",
   "Edit row 2 below (or drop a CSV file) to observe real SHA-256 chain recomputation breaking downstream digests immediately.": "Ubah baris 2 di bawah (atau jatuhkan file CSV) untuk mengamati perhitungan ulang rantai SHA-256 nyata yang langsung mendeteksi perubahan digest hilir.",
-  "Interactive 3 Sensor Fusion RoC Threshold & C99 Header Tuner [SIMULATED]": "Penyetel Ambang RoC Fusi 3 Sensor & Header C99 Interaktif [SIMULASI]",
+  "Interactive Multi-Sensor Fusion RoC Threshold & C99 Header Tuner [SIMULATED]": "Penyetel Ambang RoC Fusi Multi-Sensor & Header C99 Interaktif [SIMULASI]",
   "Estimated TPR / False Cut": "Estimasi TPR / Penurunan Alarm Semu",
   "Perceptual Contrast Verification Across v8.0 UI Pairs (APCA |Lc| vs WCAG Ratio)": "Verifikasi Kontras Perseptual pada Pasangan UI (APCA |Lc| vs Rasio WCAG)",
   "Engineering Field Notes & Architecture Decisions": "Catatan Lapangan Rekayasa & Keputusan Arsitektur",

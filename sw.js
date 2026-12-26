@@ -1,6 +1,6 @@
 /* Service worker: dual-cache (workspace + 3D assets), network-first shell, MIME validation. */
-const CACHE_NAME = "obp-workspace-20261225";
-const ASSETS_3D_CACHE = "obp-3d-assets-20261225";
+const CACHE_NAME = "obp-workspace-20261226";
+const ASSETS_3D_CACHE = "obp-3d-assets-20261226";
 const ALLOWED_CACHES = [CACHE_NAME, ASSETS_3D_CACHE];
 const CORE_ASSETS = [
   "./",
@@ -10,12 +10,14 @@ const CORE_ASSETS = [
   "./404.html",
   "./manifest.webmanifest",
   "./resume.json",
-  "./styles/tokens.css?v=20261225",
-  "./styles/core.min.css?v=20261225",
-  "./styles/deferred.min.css?v=20261225",
-  "./scripts/theme-boot.js?v=20261225",
-  "./scripts/notfound.js?v=20261225",
-  "./scripts/main.js?v=20261225",
+  "./styles/tokens.css?v=20261226",
+  "./styles/core.min.css?v=20261226",
+  "./styles/deferred.min.css?v=20261226",
+  "./scripts/theme-boot.js?v=20261226",
+  "./scripts/notfound.js?v=20261226",
+  "./scripts/main.js?v=20261226",
+  "./scripts/digital-twin-sim.js?v=20261226",
+  "./scripts/reactive-schematic.js?v=20261226",
   "./data/i18n_id.json",
   "./data/i18n_phrases_id.json",
   "./data/repos_snapshot.json",
@@ -45,13 +47,15 @@ function isNetworkFirstPath(pathname) {
 }
 
 function isValidMimeForPath(pathname, res) {
-  if (!res || !res.ok) return false;
+  if (!res || !res.ok || (res.type && res.type !== "basic")) return false;
   const ct = (res.headers.get("content-type") || "").toLowerCase();
   if (pathname.endsWith(".css") && ct.indexOf("text/css") === -1) return false;
   if ((pathname.endsWith(".js") || pathname.endsWith(".mjs")) && ct.indexOf("javascript") === -1) return false;
+  if (pathname.endsWith(".json") && ct.indexOf("application/json") === -1 && ct.indexOf("+json") === -1) return false;
   if (pathname.endsWith(".glb") && ct.indexOf("gltf") === -1 && ct.indexOf("octet-stream") === -1) return false;
   if (pathname.endsWith(".webp") && ct.indexOf("image/webp") === -1) return false;
   if (pathname.endsWith(".avif") && ct.indexOf("image/avif") === -1) return false;
+  if (pathname.endsWith(".svg") && ct.indexOf("image/svg+xml") === -1) return false;
   return true;
 }
 
@@ -89,44 +93,47 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.indexOf("/wasm/") !== -1 || url.pathname.indexOf("/api/") !== -1) return;
 
   if (req.mode === "navigate" || isNetworkFirstPath(url.pathname)) {
-    event.respondWith(
-      fetch(req, { cache: "no-cache" })
-        .then((res) => {
-          if (isValidMimeForPath(url.pathname, res)) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+    let cacheWritePromise = Promise.resolve();
+    const responsePromise = fetch(req, { cache: "no-cache" })
+      .then((res) => {
+        if (isValidMimeForPath(url.pathname, res)) {
+          const copy = res.clone();
+          cacheWritePromise = caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => null);
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(req, { ignoreSearch: true }).then((hit) => {
+          if (hit) return hit;
+          if (req.mode === "navigate") {
+            const isRoot = url.pathname === "/" || url.pathname === "/index.html";
+            return caches.match(isRoot ? "./" : "./404.html").then((fallback) => {
+              if (fallback) return fallback;
+              return caches.match("./").then((rootHit) => rootHit || Response.error());
+            });
           }
-          return res;
+          return Response.error();
         })
-        .catch(() =>
-          caches.match(req, { ignoreSearch: true }).then((hit) => {
-            if (hit) return hit;
-            if (req.mode === "navigate") {
-              const isRoot = url.pathname === "/" || url.pathname === "/index.html";
-              return caches.match(isRoot ? "./" : "./404.html").then((fallback) => {
-                if (fallback) return fallback;
-                return caches.match("./").then((rootHit) => rootHit || Response.error());
-              });
-            }
-            return Response.error();
-          })
-        )
-    );
+      );
+    event.respondWith(responsePromise);
+    event.waitUntil(responsePromise.then(() => cacheWritePromise, () => null));
     return;
   }
 
   const targetCache = is3dAssetPath(url.pathname) ? ASSETS_3D_CACHE : CACHE_NAME;
-  event.respondWith(
-    caches.open(targetCache).then((cache) =>
-      cache.match(req).then((cached) => {
-        const networkFetch = fetch(req)
-          .then((res) => {
-            if (isValidMimeForPath(url.pathname, res)) cache.put(req, res.clone());
-            return res;
-          })
-          .catch(() => cached || Response.error());
-        return cached || networkFetch;
-      })
-    )
+  const swrFlow = caches.open(targetCache).then((cache) =>
+    cache.match(req).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (isValidMimeForPath(url.pathname, res)) {
+            return cache.put(req, res.clone()).catch(() => null).then(() => res);
+          }
+          return res;
+        })
+        .catch(() => cached || Response.error());
+      return { response: cached || networkFetch, bgWork: networkFetch };
+    })
   );
+  event.respondWith(swrFlow.then((f) => f.response));
+  event.waitUntil(swrFlow.then((f) => f.bgWork).catch(() => null));
 });

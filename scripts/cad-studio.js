@@ -36,7 +36,7 @@
     },
     {
       id: "pln",
-      img: "assets/diagrams/saidi_comparison_2024.svg",
+      img: "assets/diagrams/saidi_comparison_2024.svg?v=20261226",
       title_en: "PT PLN (Persero) Internship: 2024 SAIDI With vs Without PDKB",
       title_id: "Kerja Praktik PT PLN (Persero): SAIDI 2024 Dengan vs Tanpa PDKB",
       spec_en: "Window A (Jan + Mar-Jun) · SAIDI -53.4% · SAIFI -68.4% · 0 HSE/K3 incidents",
@@ -69,7 +69,7 @@
     },
     {
       id: "plc",
-      img: "assets/diagrams/milk_filling_timing_diagram.svg",
+      img: "assets/diagrams/milk_filling_timing_diagram.svg?v=20261226",
       title_en: "Siemens S7-1200 CPU 1214C Automated Filling PLC",
       title_id: "PLC Siemens S7-1200 CPU 1214C Lini Pengisian Otomatis",
       spec_en: "%I0.1 NC E-Stop · %I0.2 Photoelectric · %Q0.0/%Q0.1 Mutual Exclusion · 10,000-Scan Fuzzer (0 Overlaps, Sim)",
@@ -82,7 +82,7 @@
       id: "fire",
       img: "assets/media/fire_hardware.webp",
       title_en: "ESP32 Multi-Sensor Forest Fire Early Warning Node",
-      title_id: "Node Peringatan Dini Kebakaran Hutan 3 Sensor ESP32",
+      title_id: "Node Peringatan Dini Kebakaran Hutan Multi-Sensor ESP32",
       spec_en: "IR Flame + MQ-135 + DHT11 + OLED SSD1306 · ROC 97.8% TPR / -89% FP (Simulation) · Rev B ADC Divider",
       spec_id: "Api IR + MQ-135 + DHT11 + OLED SSD1306 · ROC 97,8% TPR / -89% FP (Simulasi) · Pembagi ADC Rev B",
       href: "projects/forest-fire-ews/",
@@ -91,7 +91,7 @@
     },
     {
       id: "hydroponic",
-      img: "assets/diagrams/pinout_08_hydroponic_telemetry.svg",
+      img: "assets/diagrams/pinout_08_hydroponic_telemetry.svg?v=20261226",
       title_en: "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
       title_id: "Telemetri Iklim & Tandon Ultrasonik Hidroponik ESP32",
       spec_en: "DHT22 + HC-SR04 >= 20.0 cm Interlock · Prepared-SQL PHP/MySQL · Rev B 1 kOhm / 2 kOhm ECHO Divider",
@@ -102,7 +102,7 @@
     },
     {
       id: "parking",
-      img: "assets/diagrams/pinout_09_smart_parking.svg",
+      img: "assets/diagrams/pinout_09_smart_parking.svg?v=20261226",
       title_en: "Dual-Controller Smart Parking Occupancy & Thermal Monitor",
       title_id: "Monitor Okupansi & Keamanan Termal Parkir Cerdas Dual-MCU",
       spec_en: "Arduino Uno + ESP8266 9,600 bps UART · TCRT5000 100.00% Sep (Sim) · LDR + SW-420 + DHT22",

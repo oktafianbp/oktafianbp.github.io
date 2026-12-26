@@ -36,6 +36,7 @@ const EXCLUDED_EXACT = new Set([
   "data/node_contract.json",
   "data/portfolio_content.json",
   "data/vendor_sri.json",
+  "scripts/vendor/LICENSE-animejs.txt",
   "README.md",
   "CONTRIBUTING.md",
   "CODE_OF_CONDUCT.md",
@@ -110,6 +111,7 @@ const REQUIRED_STAGED = [
 const FORBIDDEN_STAGED = [
   "scripts/ci_gate.py",
   "scripts/update_snapshot.py",
+  "scripts/vendor/LICENSE-animejs.txt",
   "tests/playwright_break_ui.py",
   "tools/stage_pages_dist.mjs",
   "functions/_middleware.js",

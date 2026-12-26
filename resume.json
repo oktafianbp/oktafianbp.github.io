@@ -325,7 +325,7 @@
     },
     {
       "name": "Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node",
-      "description": "Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into Stage 0 Safe plus 3-stage escalation (`Stage 1 Advisory -> Stage 2 Danger -> Stage 3 Confirmed Siren`) with SSD1306 OLED readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.",
+      "description": "Co-built a standalone perfboard-soldered ESP32 fire early-warning prototype with Muhammad Daffa Aqil fusing IR Flame (< 2000 ADC), DHT11 temperature (>= 30.0 °C), and MQ-135 gas (> 1800 ADC) into 3-stage escalation (`Stage 0 Normal -> Stage 1 Waspada -> Stage 2 Bahaya`, with 3/3 5x all-LED strobe) with SSD1306 OLED readout. Companion 50,000-frame synthetic ROC simulation (Lab 05) models 97.8% sensitivity and -89% false alarms vs single-sensor thresholds.",
       "highlights": [
         "Multi-Sensor Fusion Hardware",
         "97.8% TPR / -89% FP (Simulation)",
@@ -388,8 +388,8 @@
     "version": "2.1.0",
     "track": "master",
     "cvPolicy": "Unified Master CV (EN & ID) + 8-Page Technical Monograph",
-    "lastModified": "2026-12-25T00:00:00Z",
-    "manifestDigest": "1461c9b51278",
+    "lastModified": "2026-12-26T00:00:00Z",
+    "manifestDigest": "ac6bc5b80a7c",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "engineeringApps": 5,

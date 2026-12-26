@@ -1416,6 +1416,11 @@ h3[id] {
   border-top: 1px solid #26313d;
 }
 
+.scada-trace-cmd:focus-within {
+  outline: 2px solid #5eead4;
+  outline-offset: -2px;
+}
+
 .scada-trace-cmd input {
   flex: 1;
   background: transparent;
@@ -1423,6 +1428,10 @@ h3[id] {
   color: #ffffff;
   font-family: var(--font-mono);
   font-size: 1rem;
+  outline: none;
+}
+
+.scada-trace-cmd input:focus-visible {
   outline: none;
 }
 

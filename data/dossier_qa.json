@@ -323,8 +323,8 @@
       ],
       "q_en": "What additional embedded IIoT hardware builds exist in the 10 repos?",
       "q_id": "Apa saja proyek hardware IIoT lain di antara 10 repositori GitHub?",
-      "a_en": "Beyond the 15 kW SCADA and 4G LTE Thesis pole, Oktafian built 3 more documented hardware systems: (1) ESP32 3 Sensor Forest Fire Early Warning fusing IR Flame (< 2000), DHT11 (>= 30 °C), and MQ-135 (> 1800) with OLED alerts and 97.8% sensitivity across 50k ROC frames (Lab 05); (2) ESP32 Hydroponic Telemetry with HC-SR04 (>= 20.0 cm) interlock and prepared-SQLi-safe PHP/MySQL portal (Lab 08 + YouTube demos); (3) Dual-MCU Arduino Uno + ESP8266 9,600 bps UART Smart Parking safety monitor (Lab 09).",
-      "a_id": "Selain SCADA 15 kW dan Skripsi 4G LTE, terdapat 3 proyek hardware terdokumentasi lainnya: (1) Detektor Kebakaran Hutan ESP32 fusi 3 sensor (IR Flame, DHT11 >= 30 °C, MQ-135, sensitivitas 97,8% pada 50 ribu frame ROC, Lab 05); (2) Hidroponik ESP32 + HC-SR04 >= 20,0 cm dengan portal PHP/MySQL anti-SQLi (Lab 08); (3) Smart Parking Dual-MCU Arduino Uno + ESP8266 UART 9,600 bps (Lab 09).",
+      "a_en": "Beyond the 15 kW SCADA and 4G LTE Thesis pole, Oktafian built 3 more documented hardware systems: (1) ESP32 Multi-Sensor Forest Fire Early Warning fusing IR Flame (< 2000), DHT11 (>= 30 °C), and MQ-135 (> 1800) with OLED alerts and 97.8% sensitivity across 50k ROC frames (Lab 05); (2) ESP32 Hydroponic Telemetry with HC-SR04 (>= 20.0 cm) interlock and prepared-SQLi-safe PHP/MySQL portal (Lab 08 + YouTube demos); (3) Dual-MCU Arduino Uno + ESP8266 9,600 bps UART Smart Parking safety monitor (Lab 09).",
+      "a_id": "Selain SCADA 15 kW dan Skripsi 4G LTE, terdapat 3 proyek hardware terdokumentasi lainnya: (1) Detektor Kebakaran Hutan ESP32 fusi multi-sensor (IR Flame, DHT11 >= 30 °C, MQ-135, sensitivitas 97,8% pada 50 ribu frame ROC, Lab 05); (2) Hidroponik ESP32 + HC-SR04 >= 20,0 cm dengan portal PHP/MySQL anti-SQLi (Lab 08); (3) Smart Parking Dual-MCU Arduino Uno + ESP8266 UART 9,600 bps (Lab 09).",
       "citations": [
         {
           "label": "All 11 Projects Catalog",
@@ -840,7 +840,7 @@
         "majority vote"
       ],
       "q_en": "ADR-0006: How did multi-sensor fusion cut forest-fire false alarms by 89%?",
-      "q_id": "ADR-0006: Bagaimana fusi 3 sensor menekan alarm palsu kebakaran hingga 89%?",
+      "q_id": "ADR-0006: Bagaimana fusi multi-sensor menekan alarm palsu kebakaran hingga 89%?",
       "a_en": "Single MQ-135 gas sensors drift violently with ambient humidity and dust. Fusing IR Flame (< 2000), DHT11 temperature (>= 30 °C with RoC rise), and MQ-135 (> 1800) with majority/weighted gating achieved 97.8% true-positive sensitivity and -89% false-positive rate across 50,000 simulated noise/drift frames (verified in Lab 05 ROC analyzer).",
       "a_id": "Sensor gas tunggal MQ-135 rentan drift akibat kelembapan dan debu. Menggabungkan IR Flame (< 2000), suhu DHT11 (>= 30 °C + laju naik RoC), dan MQ-135 (> 1800) meningkatkan sensitivitas deteksi menjadi 97,8% sekaligus memangkas alarm palsu 89% pada 50.000 frame uji ROC (Lab 05).",
       "citations": [
@@ -1575,14 +1575,14 @@
         "raycast",
         "picking",
         "explode",
-        "1125",
+        "1157",
         "clearcoat",
         "iec 60445"
       ],
       "q_en": "How were the 10 interactive 3D Blender CAD engineering dioramas engineered?",
       "q_id": "Bagaimana 10 diorama 3D Blender CAD interaktif di portofolio ini dibangun?",
-      "a_en": "All 10 hard-surface parametric Blender CAD models (9 systems + 1 Java career map) were generated deterministically in Blender 4.2 LTS using IEC 60445/PUIL 2020 conductor colors, ISO 13850 E-Stops, Khronos PBR Clearcoat, and EXT_meshopt_compression totaling 1,125.8 KB (<= 1,200 KB cap, 0 gltf-validator errors/warnings). They render with Three.js AgXToneMapping, 160 spp Cycles AgX+OIDN WebP/AVIF posters, 35+ firmware-synced simulation modes, raycast clickable part inspection (97 partInfo nodes), camera presets, and native fullscreen dialog.",
-      "a_id": "Seluruh 10 model parametric Blender CAD hard-surface (9 sistem + 1 peta karier Jawa) dibangun secara deterministik di Blender 4.2 LTS memakai kode warna kabel IEC 60445/PUIL 2020, E-Stop ISO 13850, Khronos PBR Clearcoat, dan EXT_meshopt_compression dengan total 1.125,8 KB (<= plafon 1.200 KB, 0 error/warning gltf-validator). Semuanya dirender dengan Three.js AgXToneMapping, poster Cycles 160 spp AgX+OIDN WebP/AVIF, 35+ mode simulasi sinkron firmware, inspeksi komponen klik raycast (97 node partInfo), preset kamera, dan dialog layar penuh.",
+      "a_en": "All 10 hard-surface parametric Blender CAD models (9 systems + 1 Java career map) were generated deterministically in Blender 4.2 LTS using IEC 60445/PUIL 2020 conductor colors, ISO 13850 E-Stops, Khronos PBR Clearcoat, and EXT_meshopt_compression totaling 1,157.9 KB (<= 1,200 KB cap, 0 gltf-validator errors/warnings). They render with Three.js AgXToneMapping, 160 spp Cycles AgX+OIDN WebP/AVIF posters, real-machine interactive controls + live telemetry HUD, raycast clickable part inspection (98 partInfo nodes), camera presets, and native fullscreen dialog.",
+      "a_id": "Seluruh 10 model parametric Blender CAD hard-surface (9 sistem + 1 peta karier Jawa) dibangun secara deterministik di Blender 4.2 LTS memakai kode warna kabel IEC 60445/PUIL 2020, E-Stop ISO 13850, Khronos PBR Clearcoat, dan EXT_meshopt_compression dengan total 1.157,9 KB (<= plafon 1.200 KB, 0 error/warning gltf-validator). Semuanya dirender dengan Three.js AgXToneMapping, poster Cycles 160 spp AgX+OIDN WebP/AVIF, kontrol simulasi alat nyata + HUD telemetri langsung, inspeksi komponen klik raycast (98 node partInfo), preset kamera, dan dialog layar penuh.",
       "citations": [
         {
           "label": "3D Blender CAD Gallery",

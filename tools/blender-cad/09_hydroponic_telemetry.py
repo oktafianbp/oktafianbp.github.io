@@ -1,25 +1,33 @@
-"""Generator 09 (Normalized Studio Diorama Scale, Pinout 08 & Firmware Parity):
+"""Generator 09 (Normalized Studio Diorama Scale, v26.2 Physical CAD Realism & Pinout 08 Parity):
 ESP32 Hydroponic NFT Nutrient Telemetry & Web Monitoring Rig.
+Coordinate invariant: Blender +Z-up exported to glTF +Y-up (1 Blender unit = 1 m studio scale).
 Verified against pinout_08_hydroponic_telemetry.svg, hydroponic-iot-monitor.ino, and post_data.php:
 - Translucent polycarbonate nutrient reservoir tank (grp_reservoir_shell, housing=True for X-Ray)
-  with bottom-pivoted dynamic water volume (fx_water_level, pal['water_clear']), internal submersible
-  circulation pump, vertical PVC riser pipe with true-union coupling & ball valve, return manifold
-  elbow, brass drain ball valve, graduated depth ruler (20.0 cm mark), and IEC 60445 PE bonding strap.
-- Explodable sloped multi-channel PVC NFT hydroponic rack (grp_nft_rack) with aluminum frame,
-  6 slotted net-pots with hydroton clay pebbles & multi-tier leafy plants, top-pivoted HC-SR04
-  ultrasonic transducer (TRIG GPIO 23, ECHO GPIO 22) + 40 kHz sonar cone (fx_sonar_cone),
-  and perforated white DHT22 ambient climate probe (GPIO 15).
+  with rim reinforcement ribs, bottom-pivoted dynamic water volume (fx_water_level, pal['water_clear']),
+  internal submersible circulation pump, vertical PVC riser with true-union coupling & ball valve,
+  submerged 90-deg return manifold elbow & diffuser, brass drain ball valve, anodized graduated
+  water-level sight gauge (9 scale ribs + 20.0 cm CUKUP/KURANG zone cutoff), and IEC 60445 PE bond.
+- Explodable 3.15 deg sloped twin-channel PVC NFT hydroponic rack (grp_nft_rack) with aluminum
+  frame, 6 flanged PVC net-cup collars, slotted net-pots, hydroton clay beds, tapered botanical
+  leaf rosettes, high-end inlet elbows & flow valves, low-end 90-deg return manifold elbows,
+  over-reservoir CNC-bracketed HC-SR04 twin 40 kHz ultrasonic transducer barrels (TRIG GPIO 23,
+  ECHO GPIO 22) + sonar cone (fx_sonar_cone), and louvered DHT22 climate probe with 3-tier
+  radiation-shield hood on central NFT mast (GPIO 15).
 - Explodable IP65 ESP32 controller enclosure (grp_esp32_box + grp_esp32_box_shell housing=True)
-  containing DIN rail, terminal blocks, ESP32 DevKit, 2 As-Built status LEDs (led_water_ok GPIO 12
-  < 20.0 cm CUKUP, led_water_low GPIO 14 >= 20.0 cm KURANG), and a separately tagged
-  [Rev B / Next Revision] sub-board (grp_revb_divider) with 1 kOhm / 2 kOhm ECHO voltage divider
-  (3.33 V on GPIO 22) and optional dry-run pump cutoff relay (NOT in As-Built firmware).
+  with 3-side perimeter neoprene seal, DIN rail, 6-way terminal blocks, ESP32 DevKitC (square
+  2.54 mm GPIO header pins), PG9 brass cable glands with internal locknuts & rubber seals,
+  2 As-Built status LEDs with stainless bezels & color-coded legend plaques (led_water_ok GPIO 12
+  < 20.0 cm CUKUP, led_water_low GPIO 14 >= 20.0 cm KURANG), and separately tagged
+  [Rev B / Next Revision] daughterboard (grp_revb_divider) featuring 1 kOhm / 2 kOhm ECHO voltage
+  divider (5.0 V * 2/3 = 3.33 V on GPIO 22) and optional dry-run pump cutoff relay (NOT As-Built).
+- Strict budget: primitives <= 14, draw calls <= 14, GLB <= 98.0 KB (hard cap 100.0 KB), 0 warn.
 """
 import math
 import os
 import sys
 
 import bmesh
+import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common.exporter import export_glb
@@ -42,7 +50,9 @@ from common.utils import (
 
 OUT = sys.argv[-1]
 reset_scene()
-set_cad_lod(bevel_min=0.38, bevel2_min=0.80, cyl_caps=(5, 6, 8, 10), bevel_cap_min=0.38, torus_u=10, torus_v=4, tube_thin=4, tube_thick=5, pe_stripes=6)
+# Calibrated tessellation: cyl_caps[2]=10 keeps 36 deg < 38 deg smooth shading on net-cups,
+# HC-SR04 barrels & DHT22 shields (fewer split verts than 8-sided sharp while rounder).
+set_cad_lod(bevel_min=0.40, bevel2_min=0.80, cyl_caps=(5, 6, 10, 10), bevel_cap_min=0.40, torus_u=10, torus_v=4, tube_thin=4, tube_thick=5, pe_stripes=6)
 m = palette()
 
 GROUND_Z = -0.90
@@ -136,6 +146,28 @@ def _add_sonar_cone(name, r_top, r_bot, depth, loc, mat, parent):
     return _finalize_mesh(name, bm, mat, loc=loc, parent=parent, smooth=True)
 
 
+def _add_leaf_blade(name, length, width, thickness, loc, rot, mat, parent):
+    """Watertight 6-vertex tapered botanical leaf blade (8 tris, closed manifold) rooted at petiole."""
+    bm = bmesh.new()
+    arch = length * 0.075
+    tip_z = -length * 0.035
+    v_base = bm.verts.new((0.0, 0.0, 0.0))
+    v_left = bm.verts.new((length * 0.44, width * 0.5, arch))
+    v_tip = bm.verts.new((length, 0.0, tip_z))
+    v_right = bm.verts.new((length * 0.44, -width * 0.5, arch))
+    v_top = bm.verts.new((length * 0.40, 0.0, arch + thickness * 0.5))
+    v_bot = bm.verts.new((length * 0.40, 0.0, arch - thickness * 0.5))
+    bm.faces.new((v_top, v_base, v_right))
+    bm.faces.new((v_top, v_right, v_tip))
+    bm.faces.new((v_top, v_tip, v_left))
+    bm.faces.new((v_top, v_left, v_base))
+    bm.faces.new((v_bot, v_right, v_base))
+    bm.faces.new((v_bot, v_tip, v_right))
+    bm.faces.new((v_bot, v_left, v_tip))
+    bm.faces.new((v_bot, v_base, v_left))
+    return _finalize_mesh(name, bm, mat, loc=loc, rot=rot, parent=parent, smooth=True)
+
+
 root = make_group("grp_root_hydroponic")
 
 # ------------------------------------------------------------------
@@ -157,10 +189,10 @@ add_box("drip_lip_right", (LIP_T, TRAY_D - LIP_T * 2.0, LIP_H), (TRAY_W * 0.5 - 
 for rx in (-1.52, -0.78, 0.0, 0.78, 1.52):
     add_box(f"drip_rib_{rx:.2f}", (0.036, TRAY_D - 0.16, 0.014), (rx, 0.0, TANK_BOT_Z + 0.007), mat=m["steel_dark"], parent=grp_res, bevel=0.003)
 
-# 6 vibration-damping leveling feet seated flush at GROUND_Z
-for sx in (-1.68, 0.0, 1.68):
+# 4 heavy-duty corner vibration-damping leveling feet seated flush at GROUND_Z
+for sx in (-1.68, 1.68):
     for sy in (-0.80, 0.80):
-        add_cyl(f"level_pad_{sx:.2f}_{sy:.2f}", 0.082, 0.072, 0.030, 12, (sx, sy, GROUND_Z + 0.015), mat=m["rubber"], parent=grp_res, bevel_caps=0.004)
+        add_cyl(f"level_pad_{sx:.2f}_{sy:.2f}", 0.086, 0.074, 0.030, 12, (sx, sy, GROUND_Z + 0.015), mat=m["rubber"], parent=grp_res, bevel_caps=0.004)
         add_cyl(f"level_stud_{sx:.2f}_{sy:.2f}", 0.030, 0.030, 0.024, 10, (sx, sy, GROUND_Z + 0.040), mat=m["galvanized_steel"], parent=grp_res)
         add_hex_bolt(f"level_nut_{sx:.2f}_{sy:.2f}", 0.044, 0.016, (sx, sy, GROUND_Z + 0.038), mat=m["brass"], parent=grp_res)
 
@@ -182,6 +214,11 @@ for rz, rtag in ((TANK_BOT_Z + 0.042, "bot"), (TANK_BOT_Z + TANK_H - 0.036, "top
     add_box(f"res_front_{rtag}_rail", (TANK_W, 0.064, 0.072), (TANK_X, TANK_Y - TANK_D * 0.5 + 0.032, rz), mat=m["chassis"], parent=grp_res, bevel=0.008, housing=True)
     add_box(f"res_left_{rtag}_rail", (0.064, TANK_D, 0.072), (TANK_X - TANK_W * 0.5 + 0.032, TANK_Y, rz), mat=m["chassis"], parent=grp_res, bevel=0.008, housing=True)
     add_box(f"res_right_{rtag}_rail", (0.064, TANK_D, 0.072), (TANK_X + TANK_W * 0.5 - 0.032, TANK_Y, rz), mat=m["chassis"], parent=grp_res, bevel=0.008, housing=True)
+
+# Molded front reservoir upper rim stiffening ribs & metallic rim trim lip (mat_cad_metal, housing=True)
+add_box("res_rim_trim_front", (TANK_W - 0.10, 0.026, 0.018), (TANK_X, TANK_Y - TANK_D * 0.5 + 0.014, TANK_BOT_Z + TANK_H + 0.004), mat=m["brushed_alu"], parent=grp_res, bevel=0.003, housing=True)
+for rbi, rbx in enumerate((-0.78, -0.46, -0.14, 0.14, 0.46, 0.78)):
+    add_box(f"res_rim_rib_{rbi}", (0.024, 0.020, 0.066), (TANK_X + rbx, TANK_Y - TANK_D * 0.5 - 0.008, TANK_BOT_Z + TANK_H - 0.036), mat=m["steel_dark"], parent=grp_res, bevel=0.003, housing=True)
 
 # Mid-height aluminum mullions on translucent front/side tank walls
 for mx in (-0.34, 0.34):
@@ -298,6 +335,8 @@ add_tube_path(
 )
 add_cyl("return_bulkhead_flange", 0.054, 0.054, 0.040, 14, (RET_X, RET_Y, TANK_BOT_Z + 0.82), mat=m["din_grey"], parent=grp_res, bevel_caps=0.005)
 add_cyl("return_elbow_collar", 0.044, 0.044, 0.068, 12, (RET_X, RET_Y, TANK_BOT_Z + 0.16), mat=m["din_grey"], parent=grp_res, bevel_caps=0.005)
+add_cyl("return_elbow_horiz", 0.042, 0.042, 0.064, 12, (RET_X - 0.046, RET_Y, TANK_BOT_Z + 0.16), (0.0, math.pi * 0.5, 0.0), mat=m["din_grey"], parent=grp_res, bevel_caps=0.005)
+add_cyl("return_diffuser_nozzle", 0.042, 0.032, 0.044, 12, (RET_X - 0.190, RET_Y, TANK_BOT_Z + 0.16), (0.0, math.pi * 0.5, 0.0), mat=m["anodized_teal"], parent=grp_res)
 
 # Left Side Brass Tank Drain Bulkhead & Quarter-Turn Ball Valve
 DRAIN_X = TANK_X - TANK_W * 0.5 - 0.04
@@ -307,14 +346,21 @@ add_cyl("drain_valve_body", 0.038, 0.038, 0.16, 12, (DRAIN_X - 0.05, DRAIN_Y, DR
 add_cyl("drain_hose_barb", 0.024, 0.020, 0.075, 10, (DRAIN_X - 0.15, DRAIN_Y, DRAIN_Z), (0.0, math.pi * 0.5, 0.0), mat=m["brass"], parent=grp_res)
 add_box("drain_valve_lever", (0.026, 0.15, 0.022), (DRAIN_X - 0.05, DRAIN_Y + 0.05, DRAIN_Z + 0.062), mat=m["safety_red"], parent=grp_res, bevel=0.004)
 
-# External Graduated Water Depth Sight Gauge (with 20.0 cm Low-Water Threshold Flag)
+# External Rim-Mounted Graduated Water-Level Scale Gauge (9 scale ribs + 20.0 cm CUKUP/KURANG cutoff)
 RULER_X = TANK_X - TANK_W * 0.5 + 0.16
-RULER_Y = TANK_Y - TANK_D * 0.5 - 0.012
-add_box("depth_ruler_strip", (0.056, 0.014, 0.60), (RULER_X, RULER_Y, TANK_BOT_Z + 0.39), mat=m["white_paint"], parent=grp_res, bevel=0.002)
+RULER_Y = TANK_Y - TANK_D * 0.5 - 0.008
+add_box("depth_scale_rail", (0.076, 0.014, 0.68), (RULER_X, RULER_Y, TANK_BOT_Z + 0.39), mat=m["brushed_alu"], parent=grp_res, bevel=0.003)
+for cz, ctag in ((TANK_BOT_Z + 0.042, "bot"), (TANK_BOT_Z + TANK_H - 0.036, "top")):
+    add_box(f"depth_clamp_{ctag}", (0.092, 0.032, 0.032), (RULER_X, RULER_Y + 0.006, cz), mat=m["galvanized_steel"], parent=grp_res, bevel=0.003)
+add_box("depth_ruler_strip", (0.058, 0.010, 0.60), (RULER_X, RULER_Y - 0.009, TANK_BOT_Z + 0.39), mat=m["white_paint"], parent=grp_res, bevel=0.002)
+add_box("depth_zone_ok", (0.012, 0.008, 0.31), (RULER_X + 0.021, RULER_Y - 0.014, TANK_BOT_Z + 0.515), mat=m["safety_green"], parent=grp_res, bevel=0.001)
+add_box("depth_zone_low", (0.012, 0.008, 0.25), (RULER_X + 0.021, RULER_Y - 0.014, TANK_BOT_Z + 0.235), mat=m["safety_red"], parent=grp_res, bevel=0.001)
 for ti in range(7):
-    tz = TANK_BOT_Z + 0.14 + ti * 0.082
-    add_box(f"depth_tick_{ti}", (0.034 if ti % 2 == 0 else 0.022, 0.008, 0.008), (RULER_X - 0.008, RULER_Y - 0.008, tz), mat=m["ic_black"], parent=grp_res, bevel=0.001)
-add_box("depth_thresh_20cm", (0.082, 0.018, 0.028), (RULER_X, RULER_Y - 0.009, TANK_BOT_Z + 0.36), mat=m["safety_red"], parent=grp_res, bevel=0.003)
+    tz = TANK_BOT_Z + 0.12 + ti * 0.089
+    is_major = (ti % 2 == 0)
+    add_box(f"depth_tick_{ti}", (0.036 if is_major else 0.022, 0.009, 0.009 if is_major else 0.007), (RULER_X - 0.010, RULER_Y - 0.015, tz), mat=m["ic_black"], parent=grp_res, bevel=0.001)
+add_box("depth_thresh_20cm", (0.098, 0.018, 0.026), (RULER_X + 0.004, RULER_Y - 0.016, TANK_BOT_Z + 0.36), mat=m["safety_red"], parent=grp_res, bevel=0.003)
+add_box("depth_thresh_ptr", (0.140, 0.010, 0.012), (RULER_X + 0.112, RULER_Y - 0.006, TANK_BOT_Z + 0.36), mat=m["safety_red"], parent=grp_res, bevel=0.002)
 
 # IEC 60445 / PUIL 2020 PE Green-Yellow Earth Bonding Strap (Aluminum Frame -> Chassis Tray)
 add_pe_striped_cable(
@@ -377,14 +423,13 @@ ground_to_z(grp_res, GROUND_Z)
 tag_part_meta(
     grp_res,
     part_id="reservoir_pump_assembly",
-    label_en="Reservoir Frame, Submersible Pump & PVC Riser",
-    label_id="Rangka Tandon, Pompa Celup & Pipa Riser PVC",
-    spec_en="Aluminum T-slot frame, submersible NFT pump, PVC riser with union & inline ball valve, return elbow, drain valve, 20.0 cm sight mark.",
-    spec_id="Rangka aluminium T-slot, pompa celup NFT, riser PVC dengan union & ball valve, elbow balik, katup kuras, tanda batas 20,0 cm.",
+    label_en="Reservoir Frame, Submersible Pump & Graduated Sight Gauge",
+    label_id="Rangka Tandon, Pompa Celup & Skala Ketinggian Air",
+    spec_en="Aluminum T-slot frame, submersible NFT pump, PVC riser with union & ball valve, submerged return elbow & diffuser, drain valve, anodized 20.0 cm graduated sight gauge.",
+    spec_id="Rangka aluminium T-slot, pompa celup NFT, riser PVC dengan union & ball valve, elbow balik tercelup & difuser, katup kuras, skala ketinggian air anodisasi 20,0 cm.",
     honesty_tag="[As-Built Monitoring]",
     pinout_ref=PINOUT_REF,
 )
-import bpy
 
 res_shell_obj = bpy.data.objects.get("grp_reservoir_shell")
 if res_shell_obj is not None:
@@ -435,26 +480,38 @@ for lx in (-TANK_W * 0.5 + 0.12, TANK_W * 0.5 - 0.12):
     for ly in (-TANK_D * 0.5 + 0.12, TANK_D * 0.5 - 0.12):
         add_hex_bolt(f"lid_thumb_{lx:.2f}_{ly:.2f}", 0.020, 0.020, (lx, ly, LID_Z + 0.032), mat=m["brass"], parent=grp_nft)
 
-# HC-SR04 Ultrasonic Water-Level Sensor (GPIO 23 TRIG / GPIO 22 ECHO)
+# HC-SR04 Twin Ultrasonic Transducer Barrels + CNC Mounting Bracket over Reservoir (GPIO 23 TRIG / GPIO 22 ECHO)
 US_X, US_Y = 0.20, -0.06
-add_box("hcsr04_top_cap", (0.34, 0.22, 0.048), (US_X, US_Y, LID_Z + 0.044), mat=m["din_grey"], parent=grp_nft, bevel=0.006)
-add_cyl("hcsr04_cable_gland", 0.024, 0.020, 0.042, 10, (US_X + 0.18, US_Y, LID_Z + 0.046), (0.0, math.pi * 0.5, 0.0), mat=m["brass"], parent=grp_nft)
-add_box("hcsr04_shroud", (0.40, 0.24, 0.088), (US_X, US_Y, LID_Z - 0.046), mat=m["steel_dark"], parent=grp_nft, bevel=0.008)
-add_box("hcsr04_pcb", (0.34, 0.17, 0.028), (US_X, US_Y, LID_Z - 0.044), mat=m["pcb_blue"], parent=grp_nft, bevel=0.003)
-add_cyl("hcsr04_xtal", 0.014, 0.014, 0.042, 10, (US_X, US_Y + 0.042, LID_Z - 0.064), (0.0, math.pi * 0.5, 0.0), mat=m["brushed_alu"], parent=grp_nft)
-for ui, ux in enumerate((-0.092, 0.092)):
-    add_cyl(f"hcsr04_trans_{ui}", 0.058, 0.058, 0.098, 18, (US_X + ux, US_Y, LID_Z - 0.096), mat=m["brushed_alu"], parent=grp_nft, bevel_caps=0.007)
-    add_cyl(f"hcsr04_rim_{ui}", 0.052, 0.048, 0.016, 16, (US_X + ux, US_Y, LID_Z - 0.146), mat=m["steel_dark"], parent=grp_nft)
-    add_cyl(f"hcsr04_mesh_{ui}", 0.042, 0.042, 0.012, 14, (US_X + ux, US_Y, LID_Z - 0.149), mat=m["ic_black"], parent=grp_nft)
-# 4-pin header & sensor cable along lid toward ESP32 stand
+add_box("hcsr04_port_collar", (0.42, 0.25, 0.030), (US_X, US_Y, LID_Z + 0.032), mat=m["din_grey"], parent=grp_nft, bevel=0.005)
+# CNC-bent aluminum U-arch over-reservoir mounting bracket + brass fasteners
+for bx in (-0.215, 0.215):
+    add_box(f"hcsr04_brk_arm_{bx:+.2f}", (0.028, 0.16, 0.092), (US_X + bx, US_Y, LID_Z + 0.068), mat=m["brushed_alu"], parent=grp_nft, bevel=0.004)
+    add_hex_bolt(f"hcsr04_brk_bolt_{bx:+.2f}", 0.014, 0.014, (US_X + bx, US_Y - 0.055, LID_Z + 0.030), mat=m["brass"], parent=grp_nft)
+add_box("hcsr04_brk_bridge", (0.46, 0.13, 0.022), (US_X, US_Y, LID_Z + 0.112), mat=m["brushed_alu"], parent=grp_nft, bevel=0.004)
+add_box("hcsr04_top_cap", (0.28, 0.15, 0.044), (US_X, US_Y + 0.015, LID_Z + 0.068), mat=m["din_grey"], parent=grp_nft, bevel=0.006)
+add_cyl("hcsr04_cable_gland", 0.024, 0.020, 0.042, 10, (US_X + 0.16, US_Y + 0.015, LID_Z + 0.068), (0.0, math.pi * 0.5, 0.0), mat=m["brass"], parent=grp_nft)
+add_box("hcsr04_lead_clip", (0.038, 0.036, 0.026), (0.64, US_Y + 0.015, LID_Z + 0.034), mat=m["din_grey"], parent=grp_nft, bevel=0.003)
+# Open-front mounting yoke revealing blue HC-SR04 PCB, 4.000 MHz crystal, SMD ICs & twin 40 kHz barrels
+add_box("hcsr04_shroud_back", (0.39, 0.036, 0.078), (US_X, US_Y + 0.092, LID_Z - 0.044), mat=m["steel_dark"], parent=grp_nft, bevel=0.005)
+add_box("hcsr04_pcb", (0.35, 0.172, 0.026), (US_X, US_Y, LID_Z - 0.044), mat=m["pcb_blue"], parent=grp_nft, bevel=0.003)
+add_cyl("hcsr04_xtal", 0.014, 0.014, 0.044, 10, (US_X, US_Y + 0.046, LID_Z - 0.062), (0.0, math.pi * 0.5, 0.0), mat=m["brushed_alu"], parent=grp_nft)
+for ici, icx in enumerate((-0.075, 0.0, 0.075)):
+    add_box(f"hcsr04_ic_{ici}", (0.034, 0.028, 0.012), (US_X + icx, US_Y - 0.056, LID_Z - 0.026), mat=m["ic_black"], parent=grp_nft, bevel=0.001)
+for ui, ux in enumerate((-0.094, 0.094)):
+    add_cyl(f"hcsr04_trans_{ui}", 0.060, 0.060, 0.098, 18, (US_X + ux, US_Y, LID_Z - 0.096), mat=m["brushed_alu"], parent=grp_nft, bevel_caps=0.007)
+    add_cyl(f"hcsr04_rim_{ui}", 0.056, 0.050, 0.016, 16, (US_X + ux, US_Y, LID_Z - 0.145), mat=m["steel_dark"], parent=grp_nft)
+    add_cyl(f"hcsr04_mesh_{ui}", 0.044, 0.044, 0.012, 14, (US_X + ux, US_Y, LID_Z - 0.149), mat=m["ic_black"], parent=grp_nft)
+    add_cyl(f"hcsr04_core_{ui}", 0.018, 0.018, 0.008, 10, (US_X + ux, US_Y, LID_Z - 0.151), mat=m["brushed_alu"], parent=grp_nft)
+# 4-pin Dupont header & orange TRIG/ECHO lead along lid toward ESP32 stand
+add_box("hcsr04_dupont_hdr", (0.088, 0.022, 0.026), (US_X, US_Y + 0.072, LID_Z - 0.020), mat=m["white_paint"], parent=grp_nft, bevel=0.002)
 for pi in range(4):
-    add_box(f"hcsr04_pin_{pi}", (0.008, 0.008, 0.030), (US_X - 0.030 + pi * 0.020, US_Y + 0.072, LID_Z - 0.020), mat=m["brass"], parent=grp_nft, bevel=0.001)
+    add_box(f"hcsr04_pin_{pi}", (0.008, 0.008, 0.030), (US_X - 0.030 + pi * 0.020, US_Y + 0.072, LID_Z - 0.036), mat=m["brass"], parent=grp_nft, bevel=0.001)
 add_tube_path(
     "hcsr04_sensor_lead",
     [
-        (US_X + 0.20, US_Y, LID_Z + 0.046),
-        (0.76, US_Y, LID_Z + 0.046),
-        (0.96, 0.26, LID_Z + 0.046),
+        (US_X + 0.18, US_Y + 0.015, LID_Z + 0.068),
+        (0.64, US_Y + 0.015, LID_Z + 0.044),
+        (0.96, 0.26, LID_Z + 0.044),
     ],
     radius=0.011,
     segs_rad=8,
@@ -508,6 +565,8 @@ for gy in GULLY_YS:
         mat=m["ic_black"],
         parent=grp_nft,
     )
+    add_cyl(f"nft_inlet_elbow_{gy:+.2f}", 0.030, 0.030, 0.046, 10, (IN_X, gy, IN_Z), (0.0, math.pi * 0.5, 0.0), mat=m["din_grey"], parent=grp_nft)
+    add_cyl(f"nft_inlet_valve_{gy:+.2f}", 0.020, 0.018, 0.026, 8, (IN_X, gy, IN_Z + 0.034), mat=m["anodized_teal"], parent=grp_nft)
     add_cyl(f"nft_inlet_grom_{gy:+.2f}", 0.026, 0.026, 0.024, 10, (IN_X + 0.048, gy, IN_Z), (0.0, math.pi * 0.5, 0.0), mat=m["rubber"], parent=grp_nft)
 
 OUT_X = GULLY_L * 0.5 - 0.02
@@ -525,6 +584,12 @@ add_tube_path(
     mat=m["white_paint"],
     parent=grp_nft,
 )
+# Crisp low-end PVC bulkhead drain outlets + twin 90-deg return manifold socket elbows
+for gy in GULLY_YS:
+    in_y = -0.034 if gy > 0.0 else 0.034
+    add_cyl(f"nft_drain_bulk_{gy:+.2f}", 0.046, 0.046, 0.024, 12, (OUT_X, gy, OUT_Z + 0.056), mat=m["din_grey"], parent=grp_nft)
+    add_cyl(f"nft_ret_elb_v_{gy:+.2f}", 0.035, 0.035, 0.046, 12, (OUT_X, gy, OUT_Z - 0.016), mat=m["din_grey"], parent=grp_nft)
+    add_cyl(f"nft_ret_elb_h_{gy:+.2f}", 0.035, 0.035, 0.048, 12, (OUT_X, gy + in_y, OUT_Z - 0.030), (math.pi * 0.5, 0.0, 0.0), mat=m["din_grey"], parent=grp_nft)
 add_tube_path(
     "nft_drain_drop",
     [
@@ -538,65 +603,79 @@ add_tube_path(
     parent=grp_nft,
 )
 add_cyl("nft_drain_tee", 0.038, 0.038, 0.064, 12, (OUT_X, 0.0, OUT_Z - 0.03), (math.pi * 0.5, 0.0, 0.0), mat=m["din_grey"], parent=grp_nft, bevel_caps=0.004)
+add_cyl("nft_drain_union", 0.044, 0.044, 0.040, 12, (0.74, 0.0, OUT_Z - 0.14), mat=m["anodized_teal"], parent=grp_nft)
 
-# 6 Horticultural Net-Pots + Hydroton Clay Pebbles + Multi-Tier Leafy Green Plants
+# 6 Flanged PVC Net-Cup Collars + Slotted Net-Pots + Hydroton Beds + Sculpted Botanical Leaf Rosettes
 POT_XS = (-0.70, 0.0, 0.70)
 pot_idx = 0
 for py in GULLY_YS:
     for px in POT_XS:
         pot_idx += 1
         z_surf = GULLY_Z - px * math.tan(SLOPE_ANG) + GULLY_H * 0.5
-        # Slotted net-pot cup + top lip seated along sloped channel
-        add_cyl(f"netpot_cup_{pot_idx}", 0.088, 0.112, 0.062, 14, (px, py, z_surf + 0.012), (0.0, SLOPE_ANG, 0.0), mat=m["ic_black"], parent=grp_nft, bevel_caps=0.005)
-        add_cyl(f"netpot_rim_{pot_idx}", 0.124, 0.124, 0.018, 16, (px, py, z_surf + 0.044), (0.0, SLOPE_ANG, 0.0), mat=m["ic_black"], parent=grp_nft, bevel_caps=0.003)
+        # Flanged PVC gully net-cup collar + slotted net-pot cup + rolled top lip
+        add_cyl(f"netpot_collar_{pot_idx}", 0.136, 0.130, 0.016, 16, (px, py, z_surf + 0.006), (0.0, SLOPE_ANG, 0.0), mat=m["din_grey"], parent=grp_nft)
+        add_cyl(f"netpot_cup_{pot_idx}", 0.088, 0.112, 0.056, 14, (px, py, z_surf + 0.016), (0.0, SLOPE_ANG, 0.0), mat=m["ic_black"], parent=grp_nft, bevel_caps=0.005)
+        add_cyl(f"netpot_rim_{pot_idx}", 0.122, 0.122, 0.016, 16, (px, py, z_surf + 0.046), (0.0, SLOPE_ANG, 0.0), mat=m["ic_black"], parent=grp_nft, bevel_caps=0.003)
         # Hydroton expanded clay substrate bed inside pot
-        add_cyl(f"hydroton_bed_{pot_idx}", 0.092, 0.096, 0.022, 12, (px, py, z_surf + 0.042), (0.0, SLOPE_ANG, 0.0), mat=m["terracotta_soil"], parent=grp_nft)
-        # Vertical gravitropic plant stem + 2 layered rosette leaf tiers
+        add_cyl(f"hydroton_bed_{pot_idx}", 0.098, 0.090, 0.022, 12, (px, py, z_surf + 0.044), (0.0, SLOPE_ANG, 0.0), mat=m["terracotta_soil"], parent=grp_nft)
+        # Vertical gravitropic plant stem + 2 layered tapered botanical rosette leaf tiers
         add_cyl(f"plant_stem_{pot_idx}", 0.022, 0.016, 0.145, 8, (px, py, z_surf + 0.115), mat=m["park_green"], parent=grp_nft)
         phase_off = pot_idx * 0.52
-        # Outer 5 spreading dark-green leaves
-        for li in range(5):
-            la = (li / 5.0) * math.pi * 2.0 + phase_off
-            add_box(
+        # Outer 4 spreading dark-green tapered leaves
+        for li in range(4):
+            la = (li / 4.0) * math.pi * 2.0 + phase_off
+            _add_leaf_blade(
                 f"plant_leaf_out_{pot_idx}_{li}",
-                (0.175, 0.092, 0.020),
-                (px + math.cos(la) * 0.112, py + math.sin(la) * 0.112, z_surf + 0.165),
-                rot=(0.0, -0.34, la),
+                length=0.205,
+                width=0.112,
+                thickness=0.022,
+                loc=(px + math.cos(la) * 0.014, py + math.sin(la) * 0.014, z_surf + 0.145),
+                rot=(0.0, -0.30, la),
                 mat=m["park_green"],
                 parent=grp_nft,
-                bevel=0.007,
             )
-        # Inner 4 upright vibrant-green heart leaves
-        for li in range(4):
-            la = (li / 4.0) * math.pi * 2.0 + phase_off + 0.42
-            add_box(
+        # Inner 3 upright vibrant-green tapered heart leaves
+        for li in range(3):
+            la = (li / 3.0) * math.pi * 2.0 + phase_off + 0.48
+            _add_leaf_blade(
                 f"plant_leaf_in_{pot_idx}_{li}",
-                (0.125, 0.068, 0.018),
-                (px + math.cos(la) * 0.064, py + math.sin(la) * 0.064, z_surf + 0.228),
-                rot=(0.0, -0.68, la),
+                length=0.145,
+                width=0.080,
+                thickness=0.018,
+                loc=(px + math.cos(la) * 0.010, py + math.sin(la) * 0.010, z_surf + 0.172),
+                rot=(0.0, -0.66, la),
                 mat=m["safety_green"],
                 parent=grp_nft,
-                bevel=0.006,
             )
 
-# DHT22 White Perforated Ambient Climate Sensor (GPIO 15) on Central Mast
+# DHT22 Louvered Ambient Climate Sensor Probe + 3-Tier Radiation Shield on Central NFT Mast (GPIO 15)
 DHT_Z = GULLY_Z + 0.34
-add_cyl("dht22_mast", 0.018, 0.018, 0.46, 12, (0.0, 0.0, GULLY_Z + 0.10), mat=m["brushed_alu"], parent=grp_nft)
-add_cyl("dht22_mast_base", 0.044, 0.044, 0.032, 12, (0.0, 0.0, GULLY_Z - 0.11), mat=m["galvanized_steel"], parent=grp_nft, bevel_caps=0.004)
-add_box("dht22_clip", (0.054, 0.056, 0.038), (0.0, 0.018, DHT_Z - 0.08), mat=m["din_grey"], parent=grp_nft, bevel=0.004)
-# Iconic white DHT22 housing + top mounting ear + front ventilation grille slots + 3-pin header
-add_box("dht22_white_body", (0.145, 0.092, 0.215), (0.0, 0.0, DHT_Z + 0.025), mat=m["white_paint"], parent=grp_nft, bevel=0.008)
-add_box("dht22_mount_tab", (0.088, 0.024, 0.046), (0.0, 0.030, DHT_Z + 0.152), mat=m["white_paint"], parent=grp_nft, bevel=0.004)
-add_cyl("dht22_tab_hole", 0.016, 0.016, 0.028, 10, (0.0, 0.030, DHT_Z + 0.154), (math.pi * 0.5, 0.0, 0.0), mat=m["ic_black"], parent=grp_nft)
-for gi in range(4):
-    add_box(f"dht22_slot_{gi}", (0.108, 0.014, 0.016), (0.0, -0.046, DHT_Z - 0.045 + gi * 0.036), mat=m["ic_black"], parent=grp_nft, bevel=0.002)
+add_cyl("dht22_mast", 0.018, 0.018, 0.48, 12, (0.0, 0.0, GULLY_Z + 0.11), mat=m["brushed_alu"], parent=grp_nft)
+add_cyl("dht22_mast_base", 0.046, 0.046, 0.032, 12, (0.0, 0.0, GULLY_Z - 0.11), mat=m["galvanized_steel"], parent=grp_nft, bevel_caps=0.004)
+add_box("dht22_clip", (0.056, 0.058, 0.038), (0.0, 0.018, DHT_Z - 0.08), mat=m["din_grey"], parent=grp_nft, bevel=0.004)
+add_box("dht22_wire_clip", (0.036, 0.034, 0.022), (0.0, 0.018, GULLY_Z + 0.08), mat=m["ic_black"], parent=grp_nft, bevel=0.002)
+# Iconic white DHT22 housing + top mounting ear + stainless fastener + recessed louvered ventilation grille
+add_box("dht22_white_body", (0.148, 0.090, 0.210), (0.0, 0.0, DHT_Z + 0.020), mat=m["white_paint"], parent=grp_nft, bevel=0.008)
+add_box("dht22_mount_tab", (0.088, 0.024, 0.046), (0.0, 0.030, DHT_Z + 0.148), mat=m["white_paint"], parent=grp_nft, bevel=0.004)
+add_hex_bolt("dht22_tab_bolt", 0.016, 0.024, (0.0, 0.030, DHT_Z + 0.150), (math.pi * 0.5, 0.0, 0.0), mat=m["brass"], parent=grp_nft)
+add_box("dht22_cavity", (0.118, 0.012, 0.146), (0.0, -0.044, DHT_Z + 0.012), mat=m["ic_black"], parent=grp_nft, bevel=0.001)
+for gi in range(5):
+    add_box(f"dht22_louver_{gi}", (0.122, 0.018, 0.011), (0.0, -0.052, DHT_Z - 0.046 + gi * 0.029), rot=(-0.38, 0.0, 0.0), mat=m["white_paint"], parent=grp_nft, bevel=0.001)
+for vx in (-0.036, 0.036):
+    add_box(f"dht22_vrib_{vx:+.2f}", (0.010, 0.014, 0.146), (vx, -0.050, DHT_Z + 0.012), mat=m["white_paint"], parent=grp_nft, bevel=0.001)
+# 3-tier greenhouse radiation-shield / mist canopy baffles above DHT22 on dual aluminum spacer rods
+for si, sz in enumerate((DHT_Z + 0.192, DHT_Z + 0.228, DHT_Z + 0.264)):
+    add_cyl(f"dht22_shield_{si}", 0.112 - si * 0.008, 0.096 - si * 0.008, 0.014, 16, (0.0, 0.0, sz), mat=m["white_paint"], parent=grp_nft)
+for rx in (-0.066, 0.066):
+    add_box(f"dht22_srod_{rx:+.2f}", (0.010, 0.010, 0.096), (rx, 0.0, DHT_Z + 0.214), mat=m["brushed_alu"], parent=grp_nft, bevel=0.001)
+# 3-pin Dupont plug shell + brass pins + 3-wire lead routed cleanly along central crossbar
+add_box("dht22_dupont_plug", (0.078, 0.024, 0.038), (0.0, -0.008, DHT_Z - 0.118), mat=m["ic_black"], parent=grp_nft, bevel=0.002)
 for pi in range(3):
-    add_box(f"dht22_pin_{pi}", (0.010, 0.010, 0.042), (-0.028 + pi * 0.028, -0.008, DHT_Z - 0.102), mat=m["brass"], parent=grp_nft, bevel=0.001)
-# DHT22 3-wire lead routed cleanly along central crossbar toward ESP32 box
+    add_box(f"dht22_pin_{pi}", (0.009, 0.009, 0.032), (-0.026 + pi * 0.026, -0.008, DHT_Z - 0.094), mat=m["brass"], parent=grp_nft, bevel=0.001)
 add_tube_path(
     "dht22_lead_wire",
     [
-        (0.0, 0.015, DHT_Z - 0.115),
+        (0.0, 0.015, DHT_Z - 0.125),
         (0.0, 0.04, GULLY_Z - 0.09),
         (0.96, 0.04, GULLY_Z - 0.12),
     ],
@@ -622,10 +701,10 @@ fx_sonar = _add_sonar_cone(
 tag_part_meta(
     grp_nft,
     part_id="nft_rack_sensors",
-    label_en="Sloped NFT Hydroponic Rack, HC-SR04 & DHT22",
-    label_id="Rak Hidroponik NFT Miring, HC-SR04 & DHT22",
-    spec_en="3.15 deg sloped twin PVC NFT channels with 6 net-pots & leafy greens, HC-SR04 ultrasonic sensor (TRIG GPIO 23 / ECHO GPIO 22), and DHT22 climate probe (GPIO 15).",
-    spec_id="2 kanal PVC NFT miring 3,15 derajat dengan 6 net-pot & tanaman daun, sensor ultrasonik HC-SR04 (TRIG GPIO 23 / ECHO GPIO 22), serta probe iklim DHT22 (GPIO 15).",
+    label_en="Sloped NFT Rack, Bracketed HC-SR04 & Louvered DHT22",
+    label_id="Rak NFT Miring, HC-SR04 Braket CNC & DHT22 Berlouvre",
+    spec_en="3.15 deg sloped twin PVC NFT channels with 6 flanged net-cup collars, inlet/return manifold elbows, CNC-bracketed HC-SR04 twin 40 kHz barrels (GPIO 23/22), and louvered radiation-shielded DHT22 probe (GPIO 15).",
+    spec_id="2 kanal PVC NFT miring 3,15 derajat dengan 6 kerah net-cup berflensa, elbow manifold masuk/balik, HC-SR04 tabung ganda 40 kHz berbraket CNC (GPIO 23/22), serta probe DHT22 berlouvre pelindung radiasi (GPIO 15).",
     honesty_tag="[As-Built Monitoring]",
     pinout_ref=PINOUT_REF,
 )
@@ -659,8 +738,10 @@ add_box("ip_bezel_left", (0.062, 0.036, BH - 0.08), (-BW * 0.5 + 0.031, -BD * 0.
 add_box("ip_bezel_right", (0.062, 0.036, BH - 0.08), (BW * 0.5 - 0.031, -BD * 0.5 + 0.018, 0.0), mat=m["din_grey"], parent=grp_box, bevel=0.008, housing=True)
 add_box("ip_front_apron", (BW - 0.04, 0.036, 0.25), (0.0, -BD * 0.5 + 0.018, -BH * 0.5 + 0.145), mat=m["din_grey"], parent=grp_box, bevel=0.008, housing=True)
 add_box("ip_apron_plate", (BW - 0.14, 0.014, 0.18), (0.0, -BD * 0.5 - 0.004, -BH * 0.5 + 0.145), mat=m["panel_dark"], parent=grp_box, bevel=0.004, housing=True)
-# Perimeter IP65 rubber seal + 2 right side clasps + 2 left hinges + 4 wall-mount ears
+# Perimeter 3-side IP65 rubber seal + 2 right side clasps + 2 left hinges + 4 wall-mount ears
 add_box("ip_gasket_top", (BW - 0.06, 0.014, 0.016), (0.0, -BD * 0.5 + 0.042, BH * 0.5 - 0.056), mat=m["ic_black"], parent=grp_box, bevel=0.002, housing=True)
+for gx, gtag in ((-BW * 0.5 + 0.052, "l"), (BW * 0.5 - 0.052, "r")):
+    add_box(f"ip_gasket_{gtag}", (0.014, 0.014, BH - 0.34), (gx, -BD * 0.5 + 0.042, 0.11), mat=m["ic_black"], parent=grp_box, bevel=0.002, housing=True)
 for lz in (-0.18, 0.22):
     add_box(f"ip_clasp_{lz:+.2f}", (0.038, 0.072, 0.115), (BW * 0.5 + 0.016, -BD * 0.5 + 0.070, lz), mat=m["ic_black"], parent=grp_box, bevel=0.006, housing=True)
     add_cyl(f"ip_hinge_{lz:+.2f}", 0.022, 0.022, 0.105, 10, (-BW * 0.5 - 0.012, -BD * 0.5 + 0.038, lz), mat=m["din_grey"], parent=grp_box, housing=True)
@@ -695,11 +776,10 @@ add_box("hydro_esp32_ldo", (0.044, 0.018, 0.032), (ESP_X - 0.065, ESP_Y - 0.018,
 for bx in (-0.075, 0.075):
     add_box(f"esp_btn_b_{bx:+.2f}", (0.028, 0.018, 0.032), (ESP_X + bx, ESP_Y - 0.020, ESP_Z - 0.215), mat=m["steel"], parent=grp_box, bevel=0.002)
     add_cyl(f"esp_btn_c_{bx:+.2f}", 0.009, 0.009, 0.016, 8, (ESP_X + bx, ESP_Y - 0.032, ESP_Z - 0.215), (math.pi * 0.5, 0.0, 0.0), mat=m["ic_black"], parent=grp_box)
-# Dual GPIO pin header strips (left & right rails with brass pins)
+# Dual GPIO pin header strips (left & right rails with 2.54 mm brass pin bus)
 for hx in (-0.125, 0.125):
     add_box(f"esp_hdr_{hx:+.2f}", (0.024, 0.042, 0.42), (ESP_X + hx, ESP_Y - 0.028, ESP_Z - 0.015), mat=m["ic_black"], parent=grp_box, bevel=0.002)
-    for pi in range(10):
-        add_cyl(f"esp_pin_{hx:+.2f}_{pi}", 0.0055, 0.0055, 0.024, 6, (ESP_X + hx, ESP_Y - 0.056, ESP_Z - 0.195 + pi * 0.040), (math.pi * 0.5, 0.0, 0.0), mat=m["brass"], parent=grp_box)
+    add_box(f"esp_pin_bus_{hx:+.2f}", (0.010, 0.024, 0.37), (ESP_X + hx, ESP_Y - 0.056, ESP_Z - 0.015), mat=m["brass"], parent=grp_box, bevel=0.001)
 
 # Internal point-to-point control wiring (ESP32 -> DIN terminals -> LEDs & Rev B sub-board)
 add_tube_path("wire_5v_bus", [(-0.25, BP_Y - 0.09, -0.13), (-0.25, BP_Y - 0.08, 0.02), (ESP_X - 0.125, ESP_Y - 0.05, ESP_Z - 0.15)], radius=0.009, segs_rad=6, mat=m["ctrl_ac_red"], parent=grp_box)
@@ -709,40 +789,59 @@ add_tube_path("wire_echo22", [(0.038, BP_Y - 0.09, -0.13), (0.14, BP_Y - 0.08, 0
 add_tube_path("wire_led12", [(ESP_X + 0.125, ESP_Y - 0.05, ESP_Z - 0.03), (-0.17, -0.06, -0.20), (-0.17, -0.14, -0.345)], radius=0.008, segs_rad=6, mat=m["safety_green"], parent=grp_box)
 add_tube_path("wire_led14", [(ESP_X + 0.125, ESP_Y - 0.05, ESP_Z + 0.01), (0.17, -0.06, -0.20), (0.17, -0.14, -0.345)], radius=0.008, segs_rad=6, mat=m["safety_red"], parent=grp_box)
 
-# 3 Machined Brass PG9 Cable Glands along bottom enclosure wall
+# 3 Machined Brass PG9 Cable Glands (internal locknut + sealing gasket + hex body + dome nut + boot)
 for gi, gx in enumerate((-0.22, 0.0, 0.22)):
-    add_cyl(f"hydro_gland_b_{gi}", 0.036, 0.036, 0.044, 6, (gx, 0.0, -BH * 0.5 - 0.022), mat=m["brass"], parent=grp_box)
-    add_cyl(f"hydro_gland_n_{gi}", 0.030, 0.022, 0.046, 12, (gx, 0.0, -BH * 0.5 - 0.064), mat=m["brass"], parent=grp_box, bevel_caps=0.004)
-    add_cyl(f"hydro_gland_r_{gi}", 0.022, 0.018, 0.024, 10, (gx, 0.0, -BH * 0.5 - 0.096), mat=m["rubber"], parent=grp_box)
+    add_hex_bolt(f"hydro_gland_in_{gi}", 0.040, 0.018, (gx, 0.0, -BH * 0.5 + 0.053), mat=m["brass"], parent=grp_box)
+    add_cyl(f"hydro_gland_w_{gi}", 0.042, 0.042, 0.010, 10, (gx, 0.0, -BH * 0.5 - 0.005), mat=m["rubber"], parent=grp_box)
+    add_cyl(f"hydro_gland_b_{gi}", 0.036, 0.036, 0.044, 6, (gx, 0.0, -BH * 0.5 - 0.028), mat=m["brass"], parent=grp_box)
+    add_cyl(f"hydro_gland_n_{gi}", 0.030, 0.022, 0.046, 12, (gx, 0.0, -BH * 0.5 - 0.068), mat=m["brass"], parent=grp_box, bevel_caps=0.004)
+    add_cyl(f"hydro_gland_r_{gi}", 0.022, 0.018, 0.028, 10, (gx, 0.0, -BH * 0.5 - 0.100), mat=m["rubber"], parent=grp_box)
 
-# Machined Stainless Panel-Mount Bezels for LED1 CUKUP (GPIO 12) & LED2 KURANG (GPIO 14)
+# Panel-Mount Stainless Bezels + Rear Jam-Nuts + Color-Coded Escutcheons for GPIO 12 (CUKUP) & GPIO 14 (KURANG)
 LED_Y = -BD * 0.5 - 0.012
 LED_Z = -BH * 0.5 + 0.145
-for gi, gx in enumerate((-0.17, 0.17)):
-    add_cyl(f"hydro_led_bez_{gi}", 0.050, 0.044, 0.034, 16, (gx, LED_Y, LED_Z), (math.pi * 0.5, 0.0, 0.0), mat=m["brushed_alu"], parent=grp_box, bevel_caps=0.005)
-    add_cyl(f"hydro_led_cup_{gi}", 0.036, 0.036, 0.018, 14, (gx, LED_Y - 0.014, LED_Z), (math.pi * 0.5, 0.0, 0.0), mat=m["steel_dark"], parent=grp_box)
+for gi, (gx, tag_mat) in enumerate(((-0.17, m["safety_green"]), (0.17, m["safety_red"]))):
+    add_cyl(f"hydro_led_bez_{gi}", 0.056, 0.046, 0.036, 16, (gx, LED_Y, LED_Z), (math.pi * 0.5, 0.0, 0.0), mat=m["brushed_alu"], parent=grp_box, bevel_caps=0.005)
+    add_cyl(f"hydro_led_cup_{gi}", 0.036, 0.036, 0.018, 14, (gx, LED_Y - 0.015, LED_Z), (math.pi * 0.5, 0.0, 0.0), mat=m["steel_dark"], parent=grp_box)
+    add_hex_bolt(f"hydro_led_nut_{gi}", 0.044, 0.018, (gx, -BD * 0.5 + 0.045, LED_Z), (math.pi * 0.5, 0.0, 0.0), mat=m["brass"], parent=grp_box)
+    add_box(f"hydro_led_plq_{gi}", (0.156, 0.010, 0.038), (gx, LED_Y - 0.002, LED_Z - 0.068), mat=m["white_paint"], parent=grp_box, bevel=0.002)
+    add_box(f"hydro_led_bar_{gi}", (0.132, 0.010, 0.014), (gx, LED_Y - 0.008, LED_Z - 0.068), mat=tag_mat, parent=grp_box, bevel=0.001)
 
-# Separately Pickable [Rev B / Next Revision] Hardening Sub-Board (mat_cad_matte only -> 1 prim)
+# Separately Pickable [Rev B / Next Revision] Hardening Daughterboard (mat_cad_matte ONLY -> 1 prim)
 grp_revb = make_group("grp_revb_divider", loc=(0.20, BP_Y - 0.040, 0.15), parent=grp_box)
 add_box("revb_pcb_base", (0.24, 0.024, 0.48), (0.0, 0.0, 0.0), mat=m["safety_amber"], parent=grp_revb, bevel=0.004)
-# Red revision border strips marking Rev B / Next Revision zone
-add_box("revb_bar_top", (0.244, 0.028, 0.024), (0.0, -0.002, 0.228), mat=m["safety_red"], parent=grp_revb, bevel=0.002)
-add_box("revb_bar_bot", (0.244, 0.028, 0.024), (0.0, -0.002, -0.228), mat=m["safety_red"], parent=grp_revb, bevel=0.002)
-# 1 kOhm (brown-black-red) & 2 kOhm (red-black-red) axial ECHO divider resistors (5 V -> 3.33 V)
-for rz, b1_mat, rtag in ((0.16, m["wire_l1_brown"], "r1k"), (0.07, m["safety_red"], "r2k")):
-    add_cyl(f"{rtag}_body", 0.022, 0.022, 0.115, 12, (0.0, -0.028, rz), (0.0, math.pi * 0.5, 0.0), mat=m["white_paint"], parent=grp_revb, bevel_caps=0.004)
-    add_cyl(f"{rtag}_b1", 0.0235, 0.0235, 0.014, 12, (-0.032, -0.028, rz), (0.0, math.pi * 0.5, 0.0), mat=b1_mat, parent=grp_revb)
-    add_cyl(f"{rtag}_b2", 0.0235, 0.0235, 0.014, 12, (-0.008, -0.028, rz), (0.0, math.pi * 0.5, 0.0), mat=m["ic_black"], parent=grp_revb)
-    add_cyl(f"{rtag}_b3", 0.0235, 0.0235, 0.014, 12, (0.016, -0.028, rz), (0.0, math.pi * 0.5, 0.0), mat=m["safety_red"], parent=grp_revb)
-    for lx in (-0.074, 0.074):
-        add_cyl(f"{rtag}_lead_{lx:+.2f}", 0.006, 0.006, 0.040, 6, (lx, -0.028, rz), (0.0, math.pi * 0.5, 0.0), mat=m["din_grey"], parent=grp_revb)
-# Optional 5 V Dry-Run Pump Cutoff Relay Cube + PC817 Optocoupler + 3-Way COM/NO/NC Terminal
-add_box("revb_relay_cube", (0.145, 0.115, 0.135), (0.0, -0.068, -0.065), mat=m["ctrl_dc_blue"], parent=grp_revb, bevel=0.008)
-add_box("revb_opto_ic", (0.044, 0.026, 0.056), (-0.056, -0.024, -0.168), mat=m["ic_black"], parent=grp_revb, bevel=0.003)
-add_cyl("revb_diode", 0.012, 0.012, 0.054, 10, (0.042, -0.024, -0.168), (0.0, math.pi * 0.5, 0.0), mat=m["ic_black"], parent=grp_revb)
-add_box("revb_term_blk", (0.165, 0.064, 0.052), (0.0, -0.042, -0.195), mat=m["safety_green"], parent=grp_revb, bevel=0.004)
+# 4 white nylon mounting standoffs seating daughterboard cleanly off subplate
+for sx in (-0.095, 0.095):
+    for sz in (-0.205, 0.205):
+        add_box(f"revb_st_{sx:+.2f}_{sz:+.2f}", (0.018, 0.032, 0.018), (sx, 0.022, sz), mat=m["white_paint"], parent=grp_revb, bevel=0.001)
+# Red revision border strips + white Rev B legend plaque + red horizontal zone separator
+add_box("revb_bar_top", (0.244, 0.028, 0.022), (0.0, -0.002, 0.228), mat=m["safety_red"], parent=grp_revb, bevel=0.002)
+add_box("revb_bar_bot", (0.244, 0.028, 0.022), (0.0, -0.002, -0.228), mat=m["safety_red"], parent=grp_revb, bevel=0.002)
+add_box("revb_lbl_hdr", (0.214, 0.008, 0.028), (0.0, -0.014, 0.198), mat=m["white_paint"], parent=grp_revb, bevel=0.001)
+add_box("revb_zone_sep", (0.232, 0.012, 0.012), (0.0, -0.015, 0.022), mat=m["safety_red"], parent=grp_revb, bevel=0.001)
+# Silkscreen divider bus tracks (5.0 V ECHO IN -> R1 1 kOhm -> 3.33 V GPIO 22 tap -> R2 2 kOhm -> GND)
+add_box("revb_bus_5v", (0.145, 0.006, 0.010), (-0.020, -0.014, 0.172), mat=m["ctrl_interlock_orange"], parent=grp_revb, bevel=0.001)
+add_box("revb_bus_3v3", (0.145, 0.006, 0.010), (-0.010, -0.014, 0.110), mat=m["wire_pe_yellow"], parent=grp_revb, bevel=0.001)
+add_box("revb_bus_gnd", (0.145, 0.006, 0.010), (-0.020, -0.014, 0.044), mat=m["ic_black"], parent=grp_revb, bevel=0.001)
+# 3-pin ECHO divider I/O header block (5V / 3.33V / GND) on right edge of divider section
+add_box("revb_hdr_blk", (0.028, 0.026, 0.112), (0.092, -0.024, 0.108), mat=m["ic_black"], parent=grp_revb, bevel=0.002)
+for hi, hz in enumerate((0.142, 0.108, 0.074)):
+    add_box(f"revb_hdr_pin_{hi}", (0.010, 0.024, 0.010), (0.092, -0.042, hz), mat=m["din_grey"], parent=grp_revb, bevel=0.001)
+# 1 kOhm (brown-red) & 2 kOhm (red-red) axial ECHO divider resistors (5.0 V -> 3.33 V)
+for rz, b1_mat, rtag in ((0.142, m["wire_l1_brown"], "r1k"), (0.074, m["safety_red"], "r2k")):
+    add_cyl(f"{rtag}_body", 0.020, 0.020, 0.105, 10, (-0.022, -0.028, rz), (0.0, math.pi * 0.5, 0.0), mat=m["white_paint"], parent=grp_revb, bevel_caps=0.004)
+    add_cyl(f"{rtag}_b1", 0.0215, 0.0215, 0.016, 10, (-0.046, -0.028, rz), (0.0, math.pi * 0.5, 0.0), mat=b1_mat, parent=grp_revb)
+    add_cyl(f"{rtag}_b3", 0.0215, 0.0215, 0.016, 10, (0.004, -0.028, rz), (0.0, math.pi * 0.5, 0.0), mat=m["safety_red"], parent=grp_revb)
+    for lx in (-0.082, 0.038):
+        add_box(f"{rtag}_lead_{lx:+.2f}", (0.022, 0.020, 0.009), (lx, -0.020, rz), mat=m["din_grey"], parent=grp_revb, bevel=0.001)
+# Optional 5 V Dry-Run Pump Cutoff Relay Cube + PC817 Optocoupler + Flyback Diode + 3-Way COM/NO/NC Terminal
+add_box("revb_relay_cube", (0.145, 0.115, 0.130), (0.0, -0.068, -0.062), mat=m["ctrl_dc_blue"], parent=grp_revb, bevel=0.008)
+add_box("revb_relay_mark", (0.088, 0.008, 0.022), (0.0, -0.128, -0.032), mat=m["white_paint"], parent=grp_revb, bevel=0.001)
+add_box("revb_opto_ic", (0.044, 0.026, 0.054), (-0.056, -0.024, -0.156), mat=m["ic_black"], parent=grp_revb, bevel=0.003)
+add_cyl("revb_diode", 0.012, 0.012, 0.054, 10, (0.042, -0.024, -0.156), (0.0, math.pi * 0.5, 0.0), mat=m["ic_black"], parent=grp_revb)
+add_box("revb_term_blk", (0.165, 0.064, 0.050), (0.0, -0.042, -0.194), mat=m["safety_green"], parent=grp_revb, bevel=0.004)
 for sx in (-0.048, 0.0, 0.048):
-    add_cyl(f"revb_tscr_{sx:+.2f}", 0.011, 0.011, 0.018, 8, (sx, -0.076, -0.195), (math.pi * 0.5, 0.0, 0.0), mat=m["din_grey"], parent=grp_revb)
+    add_cyl(f"revb_tscr_{sx:+.2f}", 0.011, 0.011, 0.018, 8, (sx, -0.076, -0.194), (math.pi * 0.5, 0.0, 0.0), mat=m["din_grey"], parent=grp_revb)
 merge_static_children(grp_revb)
 
 merge_static_children(grp_box, shell_name="grp_esp32_box_shell")
@@ -799,10 +898,10 @@ if box_shell_obj is not None:
 tag_part_meta(
     grp_revb,
     part_id="revb_echo_divider_relay",
-    label_en="Rev B Hardening Sub-Board (1 kOhm / 2 kOhm Divider & Optional Relay)",
-    label_id="Sub-Board Peningkatan Rev B (Pembagi 1 kOhm / 2 kOhm & Relai Opsional)",
-    spec_en="Proposed next-revision hardware (NOT in As-Built firmware): 1 kOhm / 2 kOhm ECHO voltage divider (5.0 V * 2/3 = 3.33 V on GPIO 22) and optional dry-run pump cutoff relay.",
-    spec_id="Usulan perangkat keras revisi berikutnya (BELUM ada di firmware As-Built): pembagi tegangan ECHO 1 kOhm / 2 kOhm (5,0 V * 2/3 = 3,33 V pada GPIO 22) dan relai pemutus pompa kering opsional.",
+    label_en="Rev B 1 kOhm / 2 kOhm ECHO Divider & Optional Pump Cutoff",
+    label_id="Daughterboard Rev B: Pembagi ECHO 1 kOhm / 2 kOhm & Cutoff Pompa Opsional",
+    spec_en="Proposed next-revision daughterboard (NOT in As-Built monitoring firmware): upper 1 kOhm / 2 kOhm ECHO voltage divider (5.0 V * 2/3 = 3.33 V on GPIO 22) and lower optional 5 V dry-run pump cutoff relay + PC817 optocoupler.",
+    spec_id="Usulan daughterboard revisi berikutnya (BELUM ada di firmware monitoring As-Built): zona atas pembagi tegangan ECHO 1 kOhm / 2 kOhm (5,0 V * 2/3 = 3,33 V pada GPIO 22) dan zona bawah relai pemutus pompa kering 5 V opsional + optokopler PC817.",
     honesty_tag="[Rev B / Next Revision]",
     pinout_ref=PINOUT_REF,
 )

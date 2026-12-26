@@ -1,11 +1,12 @@
 """Generator 05 (Normalized Studio Diorama Scale, 1 unit = 1 m, Blender +Z-up -> glTF +Y-up):
-PT INKA Enterprise Manufacturing Cost Governance RBAC & Append-Only SHA-256 Audit Vault.
+Enterprise Manufacturing Cost Governance RBAC & Append-Only SHA-256 Audit Vault (v26.2).
 Architecture parity with pinout_04_enterprise_cost_governance.svg (Laravel 11 / MySQL 8.0 / OWASP Top 10).
 """
 import math
 import os
 import sys
 import bpy
+import bmesh
 from mathutils import Matrix
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,12 +23,13 @@ from common.utils import (
     ground_to_z,
     merge_static_children,
     tag_part_meta,
+    _finalize_mesh,
 )
 from common.exporter import export_glb
 
 OUT = sys.argv[-1]
 reset_scene()
-set_cad_lod(bevel_min=0.32, bevel2_min=0.80, cyl_caps=(5, 6, 8, 10), bevel_cap_min=0.35, torus_u=10, torus_v=4, tube_thin=4, tube_thick=5)
+set_cad_lod(bevel_min=0.32, bevel2_min=0.80, cyl_caps=(5, 6, 10, 10), bevel_cap_min=0.35, torus_u=10, torus_v=4, tube_thin=4, tube_thick=5)
 m = palette()
 
 # Diorama seating and clearance invariants (m, Blender +Z-up; Three.js +Y = Blender +Z)
@@ -71,6 +73,101 @@ def _join_objects(objs, target_name, parent=None):
     if parent is not None and merged.parent != parent:
         merged.parent = parent
     return merged
+
+
+def _add_portal_arch(name, depth, outer_w, inner_w, outer_h, inner_h, loc, rot, mat, parent):
+    """Watertight inverted-U conduit bridge portal extruded along local X, seated at local z=0."""
+    bm = bmesh.new()
+    hx = depth * 0.5
+    ho = outer_w * 0.5
+    hi = inner_w * 0.5
+    prof = (
+        (-ho, 0.0),
+        (-hi, 0.0),
+        (-hi, inner_h),
+        (hi, inner_h),
+        (hi, 0.0),
+        (ho, 0.0),
+        (ho, outer_h),
+        (-ho, outer_h),
+    )
+    vl = [bm.verts.new((-hx, y, z)) for y, z in prof]
+    vr = [bm.verts.new((hx, y, z)) for y, z in prof]
+    n = len(prof)
+    for k in range(n):
+        kn = (k + 1) % n
+        bm.faces.new((vl[k], vr[k], vr[kn], vl[kn]))
+    for a, b, c in ((0, 1, 2), (0, 2, 7), (2, 3, 6), (2, 6, 7), (3, 4, 5), (3, 5, 6)):
+        bm.faces.new((vr[a], vr[b], vr[c]))
+        bm.faces.new((vl[a], vl[c], vl[b]))
+    return _finalize_mesh(name, bm, mat, loc=loc, rot=rot, parent=parent, smooth=False)
+
+
+def _add_fin_prism(name, bot_len, bot_w, top_len, top_w, height, top_shift_x, loc, rot, mat, parent):
+    """Watertight 3-sided tapered prism pointing along local -X (18 split verts, 8 tris)."""
+    bm = bmesh.new()
+    vb = [
+        bm.verts.new((-bot_len * 0.55, 0.0, 0.0)),
+        bm.verts.new((bot_len * 0.45, bot_w * 0.5, 0.0)),
+        bm.verts.new((bot_len * 0.45, -bot_w * 0.5, 0.0)),
+    ]
+    vt = [
+        bm.verts.new((top_shift_x - top_len * 0.55, 0.0, height)),
+        bm.verts.new((top_shift_x + top_len * 0.45, top_w * 0.5, height)),
+        bm.verts.new((top_shift_x + top_len * 0.45, -top_w * 0.5, height)),
+    ]
+    for k in range(3):
+        kn = (k + 1) % 3
+        bm.faces.new((vb[k], vb[kn], vt[kn], vt[k]))
+    bm.faces.new((vt[0], vt[1], vt[2]))
+    bm.faces.new((vb[2], vb[1], vb[0]))
+    return _finalize_mesh(name, bm, mat, loc=loc, rot=rot, parent=parent, smooth=False)
+
+
+def _add_bevel_ring(name, major_r, minor_r, seg_u=10, loc=(0, 0, 0), rot=(0, 0, 0), mat=None, parent=None, housing=False):
+    """Watertight 10x3 chamfered lock ring (36 deg circumferential <= 38 deg sharp split -> 60 verts)."""
+    bm = bmesh.new()
+    verts = []
+    for u in range(seg_u):
+        th = (u / float(seg_u)) * math.pi * 2.0
+        ct, st = math.cos(th), math.sin(th)
+        ring = []
+        for v in range(3):
+            ph = (v / 3.0) * math.pi * 2.0
+            rr = major_r + minor_r * math.cos(ph)
+            ring.append(bm.verts.new((rr * ct, rr * st, minor_r * math.sin(ph))))
+        verts.append(ring)
+    for u in range(seg_u):
+        un = (u + 1) % seg_u
+        for v in range(3):
+            vn = (v + 1) % 3
+            bm.faces.new((verts[u][v], verts[un][v], verts[un][vn], verts[u][vn]))
+    return _finalize_mesh(name, bm, mat, loc=loc, rot=rot, parent=parent, smooth=True, housing=housing)
+
+
+def _add_tapered_prism(name, bot_xy, top_xy, height, top_shift_x, loc, rot, mat, parent):
+    """Watertight 8-vertex tapered frustum prism seated at local z=0."""
+    bm = bmesh.new()
+    bx, by = bot_xy[0] * 0.5, bot_xy[1] * 0.5
+    tx, ty = top_xy[0] * 0.5, top_xy[1] * 0.5
+    vb = [
+        bm.verts.new((-bx, -by, 0.0)),
+        bm.verts.new((bx, -by, 0.0)),
+        bm.verts.new((bx, by, 0.0)),
+        bm.verts.new((-bx, by, 0.0)),
+    ]
+    vt = [
+        bm.verts.new((top_shift_x - tx, -ty, height)),
+        bm.verts.new((top_shift_x + tx, -ty, height)),
+        bm.verts.new((top_shift_x + tx, ty, height)),
+        bm.verts.new((top_shift_x - tx, ty, height)),
+    ]
+    for k in range(4):
+        kn = (k + 1) % 4
+        bm.faces.new((vb[k], vb[kn], vt[kn], vt[k]))
+    bm.faces.new((vt[0], vt[1], vt[2], vt[3]))
+    bm.faces.new((vb[3], vb[2], vb[1], vb[0]))
+    return _finalize_mesh(name, bm, mat, loc=loc, rot=rot, parent=parent, smooth=False)
 
 
 def _build_div_led_template():
@@ -142,21 +239,11 @@ for ci, (cx, cy) in enumerate(((-1.96, -1.96), (1.96, -1.96), (1.96, 1.96), (-1.
         parent=grp_base,
         bevel=0.0,
     )
-    add_cyl(
-        f"corner_washer_{ci}",
-        0.072,
-        0.072,
-        0.012,
-        12,
-        (cx, cy, GROUND_Z + BASEPLATE_H + 0.024),
-        mat=m["steel"],
-        parent=grp_base,
-    )
     add_hex_bolt(
         f"corner_bolt_{ci}",
         0.048,
         0.036,
-        (cx, cy, GROUND_Z + BASEPLATE_H + 0.048),
+        (cx, cy, GROUND_Z + BASEPLATE_H + 0.036),
         mat=m["brass"],
         parent=grp_base,
     )
@@ -184,7 +271,6 @@ add_cyl(
     rot=(0.0, 0.0, math.pi / 8.0),
     mat=m["steel_dark"],
     parent=grp_base,
-    bevel_caps=0.008,
 )
 
 # Central octagonal vault pedestal and machined turntable bearing collar
@@ -199,7 +285,6 @@ add_cyl(
     rot=(0.0, 0.0, math.pi / 8.0),
     mat=m["cast_iron"],
     parent=grp_base,
-    bevel_caps=0.012,
 )
 add_cyl(
     "pedestal_flange",
@@ -223,7 +308,15 @@ add_cyl(
     parent=grp_base,
 )
 
-# 6 engraved radial ACID database busways converging into the central octagonal vault pedestal
+# 6 engraved radial RBAC/SoD directional conduit bridges linking inst_div_1..6 to vault plinth
+BRIDGE_ACCENTS = (
+    m["anodized_teal"],
+    m["brushed_alu"],
+    m["copper"],
+    m["brass"],
+    m["anodized_teal"],
+    m["brass"],
+)
 for i in range(6):
     a = (i / 6.0) * math.pi * 2.0
     ca, sa = math.cos(a), math.sin(a)
@@ -257,31 +350,73 @@ for i in range(6):
         parent=grp_base,
         bevel=0.0,
     )
-    add_box(
-        f"bus_clamp_{i}",
-        (0.11, 0.21, 0.030),
-        (ca * 0.96, sa * 0.96, DAIS_TOP_Z + 0.078),
+    # Watertight RBAC/SoD conduit bridge portal straddling the radial trough near division dock
+    _add_portal_arch(
+        f"bridge_portal_{i}",
+        depth=0.072,
+        outer_w=0.228,
+        inner_w=0.146,
+        outer_h=0.132,
+        inner_h=0.088,
+        loc=(ca * 1.14, sa * 1.14, DAIS_TOP_Z),
         rot=(0.0, 0.0, a),
-        mat=m["brass"],
+        mat=m["brushed_alu"],
         parent=grp_base,
-        bevel=0.0,
     )
-    add_box(
+    # Inward-pointing directional SoD flow chevron guiding division commits into central vault plinth
+    _add_fin_prism(
+        f"bridge_chevron_{i}",
+        bot_len=0.122,
+        bot_w=0.116,
+        top_len=0.110,
+        top_w=0.102,
+        height=0.024,
+        top_shift_x=-0.004,
+        loc=(ca * 0.91, sa * 0.91, DAIS_TOP_Z + 0.072),
+        rot=(0.0, 0.0, a),
+        mat=BRIDGE_ACCENTS[i],
+        parent=grp_base,
+    )
+    # Tapered plinth abutment bridging the radial busway into the octagonal vault pedestal
+    _add_tapered_prism(
         f"bus_port_{i}",
-        (0.14, 0.19, 0.115),
-        (ca * 0.64, sa * 0.64, DAIS_TOP_Z + 0.088),
+        bot_xy=(0.175, 0.205),
+        top_xy=(0.115, 0.165),
+        height=0.155,
+        top_shift_x=-0.022,
+        loc=(ca * 0.65, sa * 0.65, DAIS_TOP_Z + 0.028),
         rot=(0.0, 0.0, a),
         mat=m["steel_dark"],
         parent=grp_base,
-        bevel=0.0,
     )
+
+    # Inter-division ETag 304 status gate pillar framing the orbiting cache ring (r=1.310, >=43 mm clear)
     ba_mid = a + math.pi / 6.0
-    add_hex_bolt(
-        f"dais_bolt_{i}",
-        0.038,
-        0.028,
-        (math.cos(ba_mid) * 1.90, math.sin(ba_mid) * 1.90, DAIS_TOP_Z + 0.014),
-        mat=m["brass"],
+    cm, sm = math.cos(ba_mid), math.sin(ba_mid)
+    _add_fin_prism(
+        f"etag_gate_col_{i}",
+        bot_len=0.150,
+        bot_w=0.160,
+        top_len=0.095,
+        top_w=0.105,
+        height=0.785,
+        top_shift_x=-0.014,
+        loc=(cm * 1.310, sm * 1.310, DAIS_TOP_Z),
+        rot=(0.0, 0.0, ba_mid),
+        mat=m["chassis"],
+        parent=grp_base,
+    )
+    _add_fin_prism(
+        f"etag_gate_head_{i}",
+        bot_len=0.125,
+        bot_w=0.116,
+        top_len=0.102,
+        top_w=0.094,
+        height=0.072,
+        top_shift_x=-0.008,
+        loc=(cm * 1.292, sm * 1.292, DAIS_TOP_Z + 0.785),
+        rot=(0.0, 0.0, ba_mid),
+        mat=m["anodized_teal"] if (i % 2 == 0) else m["brass"],
         parent=grp_base,
     )
 
@@ -508,6 +643,20 @@ for rband_i, rbz in enumerate((-0.145, 0.145)):
     add_cyl(f"vault_armor_band_{rband_i}", 0.485, 0.485, 0.044, 8, (0.0, 0.0, rbz), rot=(0.0, 0.0, math.pi / 8.0), mat=m["steel_dark"], parent=grp_vault, housing=True)
 add_cyl("vault_hatch_top", 0.34, 0.28, 0.078, 8, (0.0, 0.0, 0.520), rot=(0.0, 0.0, math.pi / 8.0), mat=m["anodized_teal"], parent=grp_vault, bevel_caps=0.008, housing=True)
 add_box("vault_hatch_bar", (0.34, 0.056, 0.032), (0.0, 0.0, 0.570), mat=m["steel"], parent=grp_vault, bevel=0.0, housing=True)
+# Top concentric brass seal bezel and 4 octagonal-aligned crown security lock bolts (housing=True)
+_add_bevel_ring("vault_hatch_seal_ring", 0.232, 0.015, 10, (0.0, 0.0, 0.562), mat=m["brass"], parent=grp_vault, housing=True)
+for cbi in range(4):
+    cba = (cbi * 0.5 + 0.25) * math.pi
+    add_box(
+        f"vault_crown_sec_bolt_{cbi}",
+        (0.046, 0.046, 0.026),
+        (math.cos(cba) * 0.440, math.sin(cba) * 0.440, 0.499),
+        rot=(0.0, 0.0, cba),
+        mat=m["brass"],
+        parent=grp_vault,
+        bevel=0.0,
+        housing=True,
+    )
 
 for ri in range(8):
     ra = (ri / 8.0) * math.pi * 2.0 + math.pi / 8.0
@@ -523,12 +672,27 @@ for blk_i, (bkz, bmat) in enumerate(((-0.245, m["copper"]), (0.245, m["brass"]))
     add_cyl(f"ledger_block_{blk_i}", 0.34, 0.34, 0.135, 8, (0.0, 0.0, bkz), rot=(0.0, 0.0, math.pi / 8.0), mat=bmat, parent=grp_vault, bevel_caps=0.010)
     add_cyl(f"ledger_groove_{blk_i}", 0.355, 0.355, 0.026, 8, (0.0, 0.0, bkz), rot=(0.0, 0.0, math.pi / 8.0), mat=m["powder_dark"], parent=grp_vault)
 
-# 6 vertical cryptographic hash-chain link splines with stepped brass couplers
+# Concentric cryptographic seal lock rings strictly inside octagonal armor drum apothem (0.4157 m)
+for sri, srz in enumerate((-0.156, 0.156)):
+    _add_bevel_ring(f"vault_seal_ring_inner_{sri}", 0.312, 0.015, 10, (0.0, 0.0, srz), mat=m["anodized_teal"], parent=grp_vault)
+_add_bevel_ring("vault_seal_ring_equator", 0.394, 0.014, 10, (0.0, 0.0, 0.0), mat=m["brushed_alu"], parent=grp_vault)
+
+# 6 vertical cryptographic hash-chain link splines, brass couplers, and radial security lock bolts
 for si in range(6):
     sa_a = (si / 6.0) * math.pi * 2.0
     ca, sa = math.cos(sa_a), math.sin(sa_a)
     add_cyl(f"chain_spline_{si}", 0.022, 0.022, 0.72, 8, (ca * 0.355, sa * 0.355, 0.0), mat=m["copper"], parent=grp_vault)
     add_cyl(f"chain_coupler_{si}", 0.034, 0.034, 0.054, 8, (ca * 0.355, sa * 0.355, 0.0), mat=m["brass"], parent=grp_vault)
+    sb_a = sa_a + math.pi / 6.0
+    add_box(
+        f"vault_int_sec_bolt_{si}",
+        (0.022, 0.034, 0.034),
+        (math.cos(sb_a) * 0.396, math.sin(sb_a) * 0.396, 0.0),
+        rot=(0.0, 0.0, sb_a),
+        mat=m["brass"],
+        parent=grp_vault,
+        bevel=0.0,
+    )
 
 # Tilted outer cryptographic gimbal cage ring with 6 radial clamp bosses
 gimbal_parts = [
@@ -603,6 +767,7 @@ tag_part_meta(
 # Build ring flat in XY, join into fx_etag_torus (2 prims: s_metal carrier + led_teal track), then tilt cleanly
 etag_parts = [
     add_torus("etag_glow_track", ETAG_RADIUS, 0.024, 16, 4, (0.0, 0.0, 0.0), mat=m["led_teal"]),
+    _add_bevel_ring("etag_carrier_ring", ETAG_RADIUS - 0.042, 0.013, 10, (0.0, 0.0, 0.0), mat=m["brushed_alu"]),
 ]
 
 for si in range(6):

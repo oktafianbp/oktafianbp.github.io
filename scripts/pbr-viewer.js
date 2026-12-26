@@ -35,7 +35,7 @@
     var activeCount = 0;
     slots.forEach(function (s) {
       if (s.loaded) loadedCount += 1;
-      if (s.inView && s.loaded && !s.paused) activeCount += 1;
+      if (s.visible && s.loaded && !s.paused) activeCount += 1;
     });
     return {
       version: getAssetVer(),
@@ -66,7 +66,7 @@
 
   function getAssetVer() {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261225";
+    return (m && m.getAttribute("content")) || "20261226";
   }
 
   function getSriHash(fileName) {
@@ -167,10 +167,10 @@
       { mode: "http_mysql", exp: 0.12, en: "Step 3/3: Prepared-SQL POST -> MySQL sensor_data.data", id: "Tahap 3/3: POST Prepared-SQL -> MySQL sensor_data.data" },
     ],
     "pbr-smart-parking": [
-      { mode: "bay_clear", exp: 0, en: "Step 1/4: Bay Clear (TCRT5000 A1 > 850 -> D11 Green, 100.00% Sim)", id: "Tahap 1/4: Slot Kosong (TCRT5000 A1 > 850 -> D11 Hijau, Sim 100,00%)" },
-      { mode: "bay_occupied", exp: 0.30, en: "Step 2/4: Bay Occupied (A1 <= 850 -> D8 Red) + 9,600 bps UART", id: "Tahap 2/4: Slot Terisi (A1 <= 850 -> D8 Merah) + UART 9.600 bps" },
-      { mode: "thermal_alert", exp: 0.45, en: "Step 3/4: DHT22 Thermal >= 32.0 \u00b0C (D10) & LDR Lamp (A0 -> D9)", id: "Tahap 3/4: Suhu DHT22 >= 32,0 \u00b0C (D10) & Lampu LDR (A0 -> D9)" },
-      { mode: "shock_alarm", exp: 0.40, en: "Step 4/4: SW-420 Shock (D7) -> D12 Buzzer (Static Site Barrier)", id: "Tahap 4/4: Getar SW-420 (D7) -> Buzzer D12 (Palang Statis Non-Aktuator)" },
+      { mode: "bay_clear", exp: 0, en: "Step 1/4: Bay Clear (TCRT5000 A1 > 850 · D10 OFF, 100.00% Sim)", id: "Tahap 1/4: Slot Kosong (TCRT5000 A1 > 850 · D10 Mati, Sim 100,00%)" },
+      { mode: "bay_occupied", exp: 0.30, en: "Step 2/4: Bay Occupied (A1 <= 850 -> D10 LED) + 9,600 bps UART", id: "Tahap 2/4: Slot Terisi (A1 <= 850 -> LED D10) + UART 9.600 bps" },
+      { mode: "thermal_alert", exp: 0.45, en: "Step 3/4: DHT22 Thermal >= 32.0 \u00b0C (D8 LED) & LDR Lamp (A0 -> D9)", id: "Tahap 3/4: Suhu DHT22 >= 32,0 \u00b0C (LED D8) & Lampu LDR (A0 -> D9)" },
+      { mode: "shock_alarm", exp: 0.40, en: "Step 4/4: SW-420 Shock (D7) -> D11 LED + D12 Buzzer (Static Barrier)", id: "Tahap 4/4: Getar SW-420 (D7) -> LED D11 + Buzzer D12 (Palang Statis)" },
     ],
     "pbr-java-career-map": [
       { pin: "malang", en: "1/5: SMK Telkom Malang (TKJ 2018-2021 · UKK SRK/479)", id: "1/5: SMK Telkom Malang (TKJ 2018-2021 · UKK SRK/479)" },
@@ -369,9 +369,25 @@
           if (s.canvas) s.canvas.classList.remove("is-pbr-ready");
         });
       });
+      function rebuildSharedEnvMap() {
+        if (!RoomEnvironment || !sharedRenderer) return;
+        try {
+          if (sharedEnvMap && typeof sharedEnvMap.dispose === "function") sharedEnvMap.dispose();
+          var pmrem = new THREE.PMREMGenerator(sharedRenderer);
+          var envScene = new RoomEnvironment();
+          sharedEnvMap = pmrem.fromScene(envScene, 0.04).texture;
+          if (typeof envScene.dispose === "function") envScene.dispose();
+          pmrem.dispose();
+          slots.forEach(function (s) {
+            if (s.scene) s.scene.environment = sharedEnvMap;
+          });
+        } catch (_envErr) {}
+      }
+
       sharedRenderer.domElement.addEventListener("webglcontextrestored", function () {
         contextLost = false;
-        logPbrEvent("context_restored", "sharedRenderer", "WebGL context restored");
+        rebuildSharedEnvMap();
+        logPbrEvent("context_restored", "sharedRenderer", "WebGL context restored & envMap rebuilt");
         slots.forEach(function (s) {
           if (s.visible && s.loaded) renderSlot(s, performance.now() / 1000);
         });
@@ -391,13 +407,7 @@
         depthWrite: false,
       });
 
-      if (RoomEnvironment) {
-        var pmrem = new THREE.PMREMGenerator(sharedRenderer);
-        var envScene = new RoomEnvironment();
-        sharedEnvMap = pmrem.fromScene(envScene, 0.04).texture;
-        if (typeof envScene.dispose === "function") envScene.dispose();
-        pmrem.dispose();
-      }
+      rebuildSharedEnvMap();
       return true;
     } catch (_e) {
       glErrorCount += 1;
@@ -517,9 +527,9 @@
       }
     }
 
-    // Limit merged CAD edges to primary hard-surface housings -> strictly <= 20 draw calls across all 7 models!
+    // Limit merged CAD edges to primary hard-surface housings -> strictly <= 20 draw calls across all models!
     explodeRoots.forEach(function (er) {
-      if (/^(grp_el817_barrier|grp_contactor_scn2|grp_ct_busbar|grp_crossarm|grp_lamps_all|grp_cones_all|grp_etag_ring|inst_div_\d+|grp_ip_box_door|grp_heater_tank|grp_conveyor|grp_plc_rack)$/.test(er.name)) return;
+      if (/^(grp_el817_barrier|grp_contactor_scn2|grp_ct_busbar|grp_crossarm|grp_lamps_all|grp_cones_all|grp_etag_ring|inst_div_\d+|grp_ip_box_door|grp_heater_tank|grp_conveyor|grp_plc_rack|grp_filling_gantry|grp_i01_estop_iso13850|grp_bottles)$/.test(er.name)) return;
       var invMat = new THREE.Matrix4().copy(er.matrixWorld).invert();
       extractGroupEdges(er, invMat);
     });
@@ -669,25 +679,75 @@
     if (!slot || !info) return;
     slot.selectedPart = info;
     var hud = document.getElementById(slot.id + "-part-hud");
-    if (!hud) return;
-    var isId = lang() === "id";
-    var lbl = isId ? (info.label_id || info.label_en) : (info.label_en || info.label_id);
-    var sp = isId ? (info.spec_id || info.spec_en) : (info.spec_en || info.spec_id);
-    var tag = info.honesty_tag || "[As-Built]";
-    var ref = info.pinout_ref ? (" · " + info.pinout_ref) : "";
-    hud.innerHTML = "";
-    var head = document.createElement("strong");
-    head.textContent = lbl + " ";
-    var badge = document.createElement("span");
-    badge.className = "pbr-honesty-tag";
-    badge.textContent = tag + ref;
-    var desc = document.createElement("span");
-    desc.className = "pbr-part-spec";
-    desc.textContent = sp;
-    hud.appendChild(head);
-    hud.appendChild(badge);
-    hud.appendChild(desc);
-    hud.hidden = false;
+    if (hud) {
+      var isId = lang() === "id";
+      var lbl = isId ? (info.label_id || info.label_en) : (info.label_en || info.label_id);
+      var sp = isId ? (info.spec_id || info.spec_en) : (info.spec_en || info.spec_id);
+      var tag = info.honesty_tag || "[As-Built]";
+      var ref = info.pinout_ref ? (" · " + info.pinout_ref) : "";
+      while (hud.firstChild) hud.removeChild(hud.firstChild);
+
+      var topRow = document.createElement("div");
+      topRow.className = "pbr-part-hud-head";
+      var titleBox = document.createElement("div");
+      var head = document.createElement("strong");
+      head.textContent = lbl + " ";
+      var badge = document.createElement("span");
+      badge.className = "pbr-honesty-tag";
+      badge.textContent = tag + ref;
+      titleBox.appendChild(head);
+      titleBox.appendChild(badge);
+      topRow.appendChild(titleBox);
+
+      var actionsBox = document.createElement("div");
+      actionsBox.className = "pbr-part-hud-actions";
+      var pinoutTab = document.getElementById("tab-view-pinout");
+      if (pinoutTab && info.partId) {
+        var pinBtn = document.createElement("button");
+        pinBtn.type = "button";
+        pinBtn.className = "webgl-ctrl-btn pbr-part-pin-btn";
+        pinBtn.textContent = isId ? "Lihat di Skematik" : "View in Schematic";
+        pinBtn.addEventListener("click", function () {
+          pinoutTab.click();
+          try {
+            window.dispatchEvent(new CustomEvent("obp:schematic-select-part", {
+              detail: { partId: info.partId, slotId: slot.id }
+            }));
+          } catch (_e) {}
+        });
+        actionsBox.appendChild(pinBtn);
+      }
+      var closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "webgl-ctrl-btn pbr-part-close-btn";
+      closeBtn.setAttribute("aria-label", isId ? "Tutup kartu spesifikasi komponen" : "Close component inspector");
+      closeBtn.textContent = "x";
+      closeBtn.addEventListener("click", function () {
+        hud.hidden = true;
+        var prevPart = slot.selectedPart;
+        var prevPartId = prevPart && (typeof prevPart === "object" ? prevPart.partId : String(prevPart));
+        slot.selectedPart = null;
+        var chips = document.getElementById(slot.id + "-part-chips");
+        if (chips) {
+          chips.querySelectorAll("[data-part-id]").forEach(function (b) {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          });
+        }
+        var backBtn = chips && prevPartId ? chips.querySelector('[data-part-id="' + prevPartId + '"]') : null;
+        if (!backBtn && chips) backBtn = chips.querySelector("button");
+        if (backBtn && typeof backBtn.focus === "function") backBtn.focus();
+      });
+      actionsBox.appendChild(closeBtn);
+      topRow.appendChild(actionsBox);
+
+      var desc = document.createElement("span");
+      desc.className = "pbr-part-spec";
+      desc.textContent = sp;
+      hud.appendChild(topRow);
+      hud.appendChild(desc);
+      hud.hidden = false;
+    }
     var chipWrap = document.getElementById(slot.id + "-part-chips");
     if (chipWrap) {
       chipWrap.querySelectorAll("[data-part-id]").forEach(function (b) {
@@ -696,7 +756,74 @@
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
     }
+    try {
+      window.dispatchEvent(new CustomEvent("obp:3d-part-selected", {
+        detail: { slotId: slot.id, scene: slot.kind, partId: info.partId, info: info }
+      }));
+    } catch (_e2) {}
     logPbrEvent("pick_part", slot.id, info.partId);
+  }
+
+  function focusPartInSlot(slot, partIdOrNodeName) {
+    if (!slot) return false;
+    var query = String(partIdOrNodeName || "").trim().toLowerCase();
+    if (!query) return false;
+    if (!slot.loaded) {
+      slot.pendingFocusPart = query;
+      slot.visible = true;
+      loadSlotModel(slot, true);
+      return true;
+    }
+    var matchedItem = null;
+    var list = slot.partInfos || [];
+    for (var i = 0; i < list.length; i += 1) {
+      var pid = String((list[i].info && list[i].info.partId) || "").toLowerCase();
+      var nm = String((list[i].node && list[i].node.name) || "").toLowerCase();
+      if (pid === query || nm === query) {
+        matchedItem = list[i];
+        break;
+      }
+    }
+    if (!matchedItem) {
+      for (var j = 0; j < list.length; j += 1) {
+        var pid2 = String((list[j].info && list[j].info.partId) || "").toLowerCase();
+        var nm2 = String((list[j].node && list[j].node.name) || "").toLowerCase();
+        var lbl2 = String((list[j].info && list[j].info.label_en) || "").toLowerCase();
+        if (pid2.indexOf(query) !== -1 || query.indexOf(pid2) !== -1 || nm2.indexOf(query) !== -1 || lbl2.indexOf(query) !== -1) {
+          matchedItem = list[j];
+          break;
+        }
+      }
+    }
+    var targetNode = matchedItem ? matchedItem.node : (slot.nodes && slot.nodes[partIdOrNodeName]) || null;
+    if (!matchedItem && !targetNode) return false;
+    if (targetNode && window.OBP_THREE && window.OBP_THREE.THREE) {
+      var THREE = window.OBP_THREE.THREE;
+      slot.modelRoot.updateMatrixWorld(true);
+      var box = new THREE.Box3().setFromObject(targetNode);
+      if (Number.isFinite(box.min.x)) {
+        var cen = new THREE.Vector3();
+        var sz = new THREE.Vector3();
+        box.getCenter(cen);
+        box.getSize(sz);
+        var radius = Math.max(0.85, sz.length() * 0.65);
+        slot.userOverride = true;
+        slot.targetCam.tx = cen.x;
+        slot.targetCam.ty = cen.y;
+        slot.targetCam.tz = cen.z;
+        slot.targetCam.dist = Math.max(2.9, Math.min(6.4, radius * 2.4));
+      }
+      slot.highlightNode = targetNode;
+      slot.highlightUntilMs = performance.now() + 1800;
+      slot.scanUntilMs = performance.now() + 900;
+    }
+    if (matchedItem && matchedItem.info) {
+      showPartHud(slot, matchedItem.info);
+    }
+    markInteraction();
+    renderSlot(slot, performance.now() / 1000);
+    kickLoop();
+    return Boolean(matchedItem || targetNode);
   }
 
   function renderPartChips(slot) {
@@ -704,8 +831,8 @@
     var wrap = document.getElementById(slot.id + "-part-chips");
     if (!wrap) return;
     var isId = lang() === "id";
-    wrap.innerHTML = "";
-    slot.partInfos.slice(0, 6).forEach(function (item) {
+    while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
+    slot.partInfos.slice(0, 8).forEach(function (item) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "webgl-ctrl-btn pbr-part-chip";
@@ -715,9 +842,7 @@
       btn.textContent = rawLbl.length > 26 ? (rawLbl.slice(0, 24) + "..") : rawLbl;
       btn.title = rawLbl;
       btn.addEventListener("click", function () {
-        showPartHud(slot, item.info);
-        markInteraction();
-        kickLoop();
+        focusPartInSlot(slot, item.info.partId);
       });
       wrap.appendChild(btn);
     });
@@ -745,9 +870,6 @@
         }
         cur = cur.parent;
       }
-    }
-    if (slot.partInfos && slot.partInfos.length) {
-      showPartHud(slot, slot.partInfos[0].info);
     }
   }
 
@@ -856,10 +978,8 @@
 
   function disposeSlot(slot) {
     if (!slot) return;
-    if (slot.demoTimer) {
-      window.clearInterval(slot.demoTimer);
-      slot.demoTimer = null;
-    }
+    slot.demoPlaying = false;
+    slot.demoElapsedSec = 0;
     disposeXrayClones(slot);
     if (slot.clonedLedMats) {
       slot.clonedLedMats.forEach(function (m) {
@@ -941,6 +1061,8 @@
     var n = slot.nodes;
     var st = slot.state;
     var kind = slot.kind;
+    var simSnap = (window.OBP_SIM && typeof window.OBP_SIM.getState === "function") ? window.OBP_SIM.getState(slot.id) : null;
+    var tel = (simSnap && simSnap.telemetry) ? simSnap.telemetry : null;
 
     if (slot.isMini) {
       slot.modelRoot.rotation.y = tSec * 0.85;
@@ -951,25 +1073,27 @@
     applyExplode(slot.modelRoot, slot.explode);
 
     if (kind === "pbr-motor-inka" || kind === "pbr-hero-motor") {
-      var mode = st.mode || "normal";
-      var isTrip = mode === "trip" || mode === "simtrip" || mode === "estop" || mode === "overcurrent" || mode === "thermal" || mode === "voltage_fault";
-      var isInrush = mode === "inrush" || mode === "dol_inrush" || mode === "fault";
-      var isThermM = mode === "thermal";
-      var isVoltM = mode === "voltage_fault";
-      var sp = isTrip ? 0 : (isInrush ? 2.6 : 1.0);
-      if (n.grp_rotor_shaft) n.grp_rotor_shaft.rotation.x = isTrip ? 0 : tSec * 4.5 * sp;
+      var mode = (simSnap && simSnap.mode) || st.mode || "normal";
+      var isTrip = tel ? Boolean(tel.nvsLatched) : (mode === "trip" || mode === "simtrip" || mode === "estop" || mode === "overcurrent" || mode === "thermal" || mode === "voltage_fault");
+      var isStandby = tel ? (tel.statusCode === "STANDBY") : false;
+      var isInrush = tel ? (tel.statusCode === "DEBOUNCE" || mode === "dol_inrush") : (mode === "inrush" || mode === "dol_inrush" || mode === "fault");
+      var isThermM = tel ? (tel.tempC >= 100.0 || tel.tripReason === "PT100") : (mode === "thermal");
+      var isVoltM = tel ? (tel.voltageV < 342.0 || tel.tripReason === "UNDERVOLT") : (mode === "voltage_fault");
+      var rpmRatio = tel ? (tel.rpm / 1465.0) : (isTrip ? 0 : (isInrush ? 1.35 : 1.0));
+      var k1Open = tel ? !tel.k1Closed : isTrip;
+      if (n.grp_rotor_shaft) n.grp_rotor_shaft.rotation.x = (isTrip || isStandby || rpmRatio <= 0.01) ? 0 : (tSec * 4.6 * Math.max(0.35, rpmRatio));
       if (n.grp_plunger) {
         if (n.grp_plunger.userData.baseZ == null) n.grp_plunger.userData.baseZ = n.grp_plunger.position.z;
-        n.grp_plunger.position.z = n.grp_plunger.userData.baseZ + (isTrip ? 0.06 : 0.0);
+        n.grp_plunger.position.z = n.grp_plunger.userData.baseZ + (k1Open ? 0.06 : 0.0);
       }
-      setMatTint(n.led_contactor_plunger, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6), 1.45);
+      setMatTint(n.led_contactor_plunger, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : (isStandby ? 0x64748b : 0x5eead4)), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : (isStandby ? 0x1e293b : 0x14b8a6)), isStandby ? 0.25 : 1.45);
       setMatTint(n.led_core1, isVoltM ? 0xfde68a : (isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4)), isVoltM ? 0xd97706 : (isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6)), 1.45);
       setMatTint(n.led_pt100, isThermM ? 0xfda4af : (isTrip ? 0xfde68a : 0x5eead4), isThermM ? 0xe11d48 : (isTrip ? 0xd97706 : 0x14b8a6), isThermM ? 1.75 : 1.4);
-      setMatTint(n.fx_opto_wall, isTrip ? 0xfda4af : 0x5eead4, null, null);
+      setMatTint(n.fx_opto_wall, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4), null, null);
     } else if (kind === "pbr-pln-pdkb") {
-      var pmPln = st.mode || "pdkb_live";
-      var out = pmPln === "outage";
-      var isLbs = pmPln === "lbs_switch";
+      var pmPln = (simSnap && simSnap.mode) || st.mode || "pdkb_live";
+      var out = tel ? !tel.energized : (pmPln === "outage");
+      var isLbs = tel ? (!tel.lbsClosed || pmPln === "lbs_switch") : (pmPln === "lbs_switch");
       var isK3 = pmPln === "k3_trafo";
       if (n.grp_pdkb_truck) n.grp_pdkb_truck.visible = !out;
       if (n.grp_pdkb_bucket) {
@@ -977,15 +1101,16 @@
         n.grp_pdkb_bucket.position.x = n.grp_pdkb_bucket.userData.baseX + Math.sin(tSec * (isK3 ? 0.5 : 1.1)) * (isK3 ? 0.02 : 0.04);
       }
       setMatTint(n.led_pmt_status, out ? 0xfda4af : (isLbs ? 0xfde68a : 0x5eead4), out ? 0xe11d48 : (isLbs ? 0xd97706 : 0x14b8a6), 1.5);
+      if (n.fx_jumper_bypass) n.fx_jumper_bypass.visible = !out;
       if (n.fx_wires_20kv) setMatTint(n.fx_wires_20kv, out ? 0x64748b : (isK3 ? 0x5eead4 : 0xfde68a), out ? 0x4c0519 : (isK3 ? 0x0f766e : 0xd97706), out ? 0.18 : 1.4);
       for (var w = 0; w < 3; w += 1) {
         setMatTint(n["fx_wire_" + w], out ? 0x64748b : 0xfde68a, out ? 0x4c0519 : 0xd97706, out ? 0.18 : 1.4);
       }
     } else if (kind === "pbr-kkn-cingkrang") {
-      var kMode = st.mode || "night_ldr";
-      var isOvercast = kMode === "overcast";
-      var hr = st.hour != null ? Number(st.hour) : ((kMode === "day" || kMode === "day_charge") ? 12 : (isOvercast ? 15 : 21));
-      var night = !isOvercast && (hr < 6 || hr >= 18);
+      var kMode = (simSnap && simSnap.mode) || st.mode || "night_ldr";
+      var isOvercast = tel ? Boolean(tel.overcast) : (kMode === "overcast");
+      var hr = tel ? Number(tel.hour) : (st.hour != null ? Number(st.hour) : ((kMode === "day" || kMode === "day_charge") ? 12 : (isOvercast ? 15 : 21)));
+      var night = tel ? Boolean(tel.lampsOn) : (!isOvercast && (hr < 6 || hr >= 18));
       slot.base.key.intensity = night ? 0.62 : (isOvercast ? 1.25 : 2.35);
       slot.base.scene.background.setHex(night ? 0x070d16 : (isOvercast ? 0x16202c : 0x102234));
       if (n.fx_cones_all) n.fx_cones_all.visible = night;
@@ -995,34 +1120,36 @@
         setMatTint(n["led_lamp_" + p], night ? 0xfef08a : 0x94a3b8, night ? 0xf59e0b : 0x1e293b, night ? 1.6 : 0.05);
       }
     } else if (kind === "pbr-plc-s71200") {
-      var plcM = st.mode || "auto_cycle";
-      var es = plcM === "estop";
-      var isLowLvl = plcM === "low_level";
-      var isThermH = plcM === "thermal_hold";
+      var plcM = (simSnap && simSnap.mode) || st.mode || "auto_cycle";
+      var es = tel ? !tel.iStopNC : (plcM === "estop");
+      var isLowLvl = tel ? Boolean(tel.qRefill) : (plcM === "low_level");
+      var isThermH = tel ? Boolean(tel.qHeater) : (plcM === "thermal_hold");
       var cyc = (es || isLowLvl) ? 0.48 : (tSec * 0.24) % 1;
-      var atSens = cyc > 0.35 && cyc < 0.68;
-      var filling = !es && !isLowLvl && atSens;
-      var bx = cyc < 0.35 ? (-1.65 + (cyc / 0.35) * 1.65) : (cyc < 0.68 ? 0 : ((cyc - 0.68) / 0.32) * 1.75);
+      var atSens = tel ? Boolean(tel.i02Sensor) : (cyc > 0.35 && cyc < 0.68);
+      var filling = tel ? Boolean(tel.qFillValve) : (!es && !isLowLvl && atSens);
+      var qConv = tel ? Boolean(tel.qConveyor) : (!es && !isLowLvl && !filling);
+      var bx = tel ? Number(tel.bottleX) : (cyc < 0.35 ? (-1.65 + (cyc / 0.35) * 1.65) : (cyc < 0.68 ? 0 : ((cyc - 0.68) / 0.32) * 1.75));
+      var fp = tel ? Number(tel.fillFrac) : (isLowLvl ? 0.25 : (cyc < 0.35 ? 0.12 : (cyc < 0.68 ? (0.12 + ((cyc - 0.35) / 0.33) * 0.88) : 1.0)));
       if (n.inst_bottle_1) n.inst_bottle_1.position.x = bx;
       if (n.fx_fill_level && n.fx_fill_level.userData.baseScale) {
-        var fp = isLowLvl ? 0.25 : (cyc < 0.35 ? 0.12 : (cyc < 0.68 ? (0.12 + ((cyc - 0.35) / 0.33) * 0.88) : 1.0));
-        n.fx_fill_level.scale.y = n.fx_fill_level.userData.baseScale.y * fp;
+        n.fx_fill_level.scale.y = n.fx_fill_level.userData.baseScale.y * Math.max(0.08, fp);
       }
       if (n.fx_fluid_stream) n.fx_fluid_stream.visible = filling;
       setMatTint(n.fx_laser_i02, atSens ? 0xfde68a : 0x5eead4, atSens ? 0xd97706 : 0x14b8a6, 1.3);
       setMatTint(n.led_i01_estop, es ? 0xfda4af : 0x5eead4, es ? 0xe11d48 : 0x14b8a6, 1.5);
       setMatTint(n.led_i02_sensor, atSens ? 0xfde68a : 0x334155, atSens ? 0xd97706 : 0x000000, atSens ? 1.4 : 0.1);
-      setMatTint(n.led_q00_conv, (!es && !isLowLvl && !filling) ? 0x5eead4 : 0x334155, (!es && !isLowLvl && !filling) ? 0x14b8a6 : 0x000000, (!es && !isLowLvl && !filling) ? 1.3 : 0.1);
-      setMatTint(n.led_q01_fill, filling ? 0x60a5fa : 0x334155, filling ? 0x2563eb : 0x000000, filling ? 1.5 : 0.1);
-      setMatTint(n.led_q04_heat, (!es && (isThermH || !isLowLvl)) ? 0xfde68a : 0x334155, (!es && (isThermH || !isLowLvl)) ? 0xd97706 : 0x000000, isThermH ? 1.75 : (!es ? 1.1 : 0.1));
+      setMatTint(n.led_q00_conv, qConv ? 0x5eead4 : 0x334155, qConv ? 0x14b8a6 : 0x000000, qConv ? 1.35 : 0.1);
+      setMatTint(n.led_q01_fill, filling ? 0x60a5fa : 0x334155, filling ? 0x2563eb : 0x000000, filling ? 1.55 : 0.1);
+      setMatTint(n.led_q04_heat, isThermH ? 0xfde68a : 0x334155, isThermH ? 0xd97706 : 0x000000, isThermH ? 1.75 : 0.12);
     } else if (kind === "pbr-enterprise-sha256") {
-      var eMode = st.mode || "sod_flow";
+      var eMode = (simSnap && simSnap.mode) || st.mode || "sod_flow";
       var etag = eMode === "etag" || eMode === "etag_304";
       var is409 = eMode === "occ_409";
       var is422 = eMode === "lock_422";
-      var hi = (Math.floor(tSec * 1.5) % 6) + 1;
+      var hi = tel ? Number(tel.activeDiv || 1) : ((Math.floor(tSec * 1.5) % 6) + 1);
       if (n.grp_sha256_vault) n.grp_sha256_vault.rotation.y = tSec * (etag ? 1.9 : (is422 ? 0.15 : 0.75));
       if (n.grp_etag_ring) n.grp_etag_ring.rotation.y = -tSec * (etag ? 1.7 : (is409 ? 0.1 : 0.6));
+      if (n.led_sha256_core) setMatTint(n.led_sha256_core, is422 ? 0xfda4af : (etag ? 0x5eead4 : 0x60a5fa), is422 ? 0xe11d48 : (etag ? 0x14b8a6 : 0x2563eb), 1.6);
       for (var d = 1; d <= 6; d += 1) {
         var act = d === hi || etag;
         var col = is409 ? 0xfde68a : (is422 ? 0xfda4af : (act ? 0x5eead4 : 0x3b82f6));
@@ -1030,10 +1157,10 @@
         setMatTint(n["led_div_" + d], col, em, act || is409 || is422 ? 1.5 : 0.35);
       }
     } else if (kind === "pbr-thesis-paddy") {
-      var tMode = st.mode || "lte_uplink";
+      var tMode = (simSnap && simSnap.mode) || st.mode || "lte_uplink";
       var sc = tMode === "scan" || tMode === "soil_nb_field";
-      var isOff = tMode === "sd_offline";
-      var isSol = tMode === "solar_charge";
+      var isOff = tel ? !tel.lteOnline : (tMode === "sd_offline");
+      var isSol = tMode === "solar_charge" || (tel && tel.pvIrrad >= 90);
       if (n.fx_rf_ring && n.fx_rf_ring.userData.baseScale) {
         n.fx_rf_ring.visible = !isOff;
         var u = (tSec * 0.8) % 1;
@@ -1041,26 +1168,29 @@
       }
       setMatTint(n.led_soil_scan, isOff ? 0xfda4af : (sc || isSol ? 0xfde68a : 0x5eead4), isOff ? 0xe11d48 : (sc || isSol ? 0xd97706 : 0x14b8a6), 1.5);
     } else if (kind === "pbr-fire-ews") {
-      var fm = st.mode || "stage1_waspada";
-      var isBahaya = fm === "stage2_bahaya" || fm === "siren";
-      var isWaspada = fm === "stage1_waspada" || fm === "stage2";
-      var isSafe = fm === "stage0_normal" || fm === "safe";
-      // Exclusive 3-stage firmware state machine: Stage 0 Normal (0/3), Stage 1 Waspada (1/3), Stage 2 Bahaya (>=2/3 + Active Piezo Buzzer GPIO 23)
-      setMatTint(n.led_stage1_green, isSafe ? 0x5eead4 : 0x334155, isSafe ? 0x14b8a6 : 0x000000, isSafe ? 1.5 : 0.1);
-      setMatTint(n.led_stage2_yellow, isWaspada ? 0xfde68a : 0x334155, isWaspada ? 0xd97706 : 0x000000, isWaspada ? 1.55 : 0.1);
-      setMatTint(n.led_stage3_red, isBahaya ? 0xfda4af : 0x334155, isBahaya ? 0xe11d48 : 0x000000, isBahaya ? 1.65 : 0.1);
+      var fm = (simSnap && simSnap.mode) || st.mode || "stage1_waspada";
+      var fVotes = tel ? Number(tel.votes) : (fm === "stage2_bahaya" ? 2 : (fm === "stage1_waspada" ? 1 : 0));
+      var isBahaya = tel ? (tel.stage === 2) : (fm === "stage2_bahaya" || fm === "siren");
+      var isWaspada = tel ? (tel.stage === 1) : (fm === "stage1_waspada" || fm === "stage2");
+      var isSafe = tel ? (tel.stage === 0) : (fm === "stage0_normal" || fm === "safe");
+      var isStrobe3 = fVotes >= 3 && Math.sin(tSec * 15.7) > 0;
+      // Firmware EWS_Kebakaran_Hutan.ino: 0/3 Green (buzzer OFF), 1/3 Yellow + 200ms beep, 2/3 Red + 500ms pulse, 3/3 5x all-LED strobe + 1kHz
+      setMatTint(n.led_stage1_green, (isSafe || isStrobe3) ? 0x5eead4 : 0x334155, (isSafe || isStrobe3) ? 0x14b8a6 : 0x000000, (isSafe || isStrobe3) ? 1.5 : 0.1);
+      setMatTint(n.led_stage2_yellow, (isWaspada || isStrobe3) ? 0xfde68a : 0x334155, (isWaspada || isStrobe3) ? 0xd97706 : 0x000000, (isWaspada || isStrobe3) ? 1.55 : 0.1);
+      setMatTint(n.led_stage3_red, ((isBahaya && fVotes < 3) || isStrobe3) ? 0xfda4af : 0x334155, ((isBahaya && fVotes < 3) || isStrobe3) ? 0xe11d48 : 0x000000, ((isBahaya && fVotes < 3) || isStrobe3) ? 1.65 : 0.1);
       if (n.fx_buzzer_ring && n.fx_buzzer_ring.userData.baseScale) {
-        n.fx_buzzer_ring.visible = isBahaya;
-        var bp = 0.75 + ((tSec * 2.2) % 1) * 0.95;
+        var beep1 = isWaspada && ((tSec % 1.2) < 0.25);
+        n.fx_buzzer_ring.visible = isBahaya || beep1;
+        var bp = 0.75 + ((tSec * (isBahaya ? 2.2 : 1.4)) % 1) * (isBahaya ? 0.95 : 0.55);
         n.fx_buzzer_ring.scale.copy(n.fx_buzzer_ring.userData.baseScale).multiplyScalar(bp);
       }
     } else if (kind === "pbr-hydroponic") {
-      var hMode = st.mode || "water_ok";
-      var lowW = hMode === "low" || hMode === "water_low";
+      var hMode = (simSnap && simSnap.mode) || st.mode || "water_ok";
+      var lowW = tel ? Boolean(tel.isLow) : (hMode === "low" || hMode === "water_low");
       var isHttp = hMode === "http_mysql";
       if (n.fx_water_level && n.fx_water_level.userData.baseScale) {
-        var targetFill = lowW ? 0.34 : 0.88;
-        n.fx_water_level.scale.y = n.fx_water_level.userData.baseScale.y * (targetFill + Math.sin(tSec * 1.4) * 0.03);
+        var targetFill = tel ? Number(tel.fillRatio) : (lowW ? 0.34 : 0.88);
+        n.fx_water_level.scale.y = n.fx_water_level.userData.baseScale.y * Math.max(0.10, targetFill + Math.sin(tSec * 1.4) * 0.025);
       }
       if (n.fx_sonar_cone && n.fx_sonar_cone.userData.baseScale) {
         var spWave = 0.85 + ((tSec * 1.1) % 1) * 0.3;
@@ -1069,23 +1199,23 @@
       setMatTint(n.led_water_ok, !lowW ? (isHttp ? 0x60a5fa : 0x5eead4) : 0x334155, !lowW ? (isHttp ? 0x2563eb : 0x14b8a6) : 0x000000, !lowW ? 1.5 : 0.1);
       setMatTint(n.led_water_low, lowW ? 0xfda4af : 0x334155, lowW ? 0xe11d48 : 0x000000, lowW ? 1.6 : 0.1);
     } else if (kind === "pbr-smart-parking") {
-      var pm = st.mode || "bay_occupied";
-      var isClear = pm === "free" || pm === "bay_clear";
-      var isOcc = !isClear;
-      var isTherm = pm === "thermal" || pm === "thermal_alert";
-      var isNight = pm === "night_lamp" || isTherm;
-      var isShock = pm === "shock_alarm";
+      var pm = (simSnap && simSnap.mode) || st.mode || "bay_occupied";
+      var isOcc = tel ? Boolean(tel.carPresent) : !(pm === "free" || pm === "bay_clear");
+      var isTherm = tel ? Boolean(tel.tempHigh) : (pm === "thermal" || pm === "thermal_alert");
+      var isNight = tel ? Boolean(tel.ldrDark) : (pm === "night_lamp" || isTherm);
+      var isShock = tel ? Boolean(tel.shockTrig) : (pm === "shock_alarm");
       if (n.grp_car_bay1) n.grp_car_bay1.visible = isOcc;
+      // Firmware smart-parking-arduino-uno.ino: D10=TCRT5000 occ (led_bay_occupied), D11=SW-420 shock LED (led_bay_free node), D8=DHT22 thermal (led_thermal_warn)
       setMatTint(n.led_bay_occupied, isOcc ? 0xfda4af : 0x334155, isOcc ? 0xe11d48 : 0x000000, isOcc ? 1.5 : 0.1);
-      setMatTint(n.led_bay_free, isClear ? 0x5eead4 : 0x334155, isClear ? 0x14b8a6 : 0x000000, isClear ? 1.5 : 0.1);
-      setMatTint(n.led_thermal_warn, (isTherm || isShock) ? 0xfde68a : 0x334155, (isTherm || isShock) ? 0xd97706 : 0x000000, (isTherm || isShock) ? 1.65 : 0.1);
+      setMatTint(n.led_bay_free, isShock ? 0xfda4af : 0x334155, isShock ? 0xe11d48 : 0x000000, isShock ? 1.65 : 0.1);
+      setMatTint(n.led_thermal_warn, isTherm ? 0xfde68a : 0x334155, isTherm ? 0xd97706 : 0x000000, isTherm ? 1.65 : 0.1);
       setMatTint(n.led_park_lamp, isNight ? 0xfef08a : 0x94a3b8, isNight ? 0xf59e0b : 0x1e293b, isNight ? 1.65 : 0.12);
       if (n.fx_uart_bus) {
         var pulseOn = Math.sin(tSec * (isShock ? 14.0 : 8.0)) > 0;
         setMatTint(n.fx_uart_bus, isShock ? 0xfda4af : (pulseOn ? 0x60a5fa : 0x3b82f6), isShock ? 0xe11d48 : (pulseOn ? 0x2563eb : 0x1d4ed8), pulseOn || isShock ? 1.6 : 0.55);
       }
     } else if (kind === "pbr-java-career-map") {
-      var focus = st.activePin || "inka";
+      var focus = (tel && tel.activePin) || st.activePin || "inka";
       Object.keys(JAVA_PINS).forEach(function (k) {
         var isHi = focus === "all_route" || k === focus;
         var pin = n["led_pin_" + k];
@@ -1202,11 +1332,11 @@
       var isT = pm0 === "thermal" || pm0 === "thermal_alert";
       var isSh = pm0 === "shock_alarm";
       var isNl = pm0 === "night_lamp";
-      var tPark = isC ? (isId ? "SLOT KOSONG (TCRT5000 > 850 · SIM 100%)" : "BAY CLEAR (TCRT5000 > 850 · 100% SIM)")
-        : (isT ? (isId ? "PERINGATAN TERMAL DHT22 >= 32,0 \u00b0C (D10)" : "DHT22 THERMAL ALERT >= 32.0 \u00b0C (D10)")
-        : (isSh ? (isId ? "ALARM GETARAN SW-420 (D7) -> BUZZER D12" : "SW-420 SHOCK ALARM (D7) -> D12 BUZZER")
+      var tPark = isC ? (isId ? "SLOT KOSONG (TCRT5000 > 850 · D10 MATI)" : "BAY CLEAR (TCRT5000 > 850 · D10 OFF)")
+        : (isT ? (isId ? "PERINGATAN TERMAL DHT22 >= 32,0 \u00b0C (LED D8)" : "DHT22 THERMAL ALERT >= 32.0 \u00b0C (D8 LED)")
+        : (isSh ? (isId ? "ALARM GETARAN SW-420 (D7) -> LED D11 + BUZZER D12" : "SW-420 SHOCK ALARM (D7) -> D11 LED + D12 BUZZER")
         : (isNl ? (isId ? "LAMPU MALAM LDR OTOMATIS (A0 -> D9)" : "LDR NIGHT LAMP AUTO-ON (A0 -> D9)")
-        : (isId ? "SLOT TERISI (TCRT5000 <= 850 · D8 MERAH)" : "BAY OCCUPIED (TCRT5000 <= 850 · D8 RED)"))));
+        : (isId ? "SLOT TERISI (TCRT5000 <= 850 · LED D10)" : "BAY OCCUPIED (TCRT5000 <= 850 · D10 LED)"))));
       return [
         { pos: [-0.45, 0.95 + exp * 0.45, 0.0], text: tPark, col: isC ? "#5EEAD4" : ((isT || isNl) ? "#FDE68A" : "#FDA4AF") },
         { pos: [1.02 + exp * 0.45, 0.42, -0.2], text: isId ? "UNO <-> ESP8266 UART 9.600 bps (PALANG STATIS)" : "UNO <-> ESP8266 9,600 bps UART (STATIC BARRIER)", col: "#93C5FD" },
@@ -1373,6 +1503,11 @@
             slot.canvas.setAttribute("data-has-xray", slot.housingMeshes && slot.housingMeshes.size > 0 ? "true" : "false");
           }
           bindScrollParallaxForSlot(slot);
+          if (slot.pendingFocusPart) {
+            var pf = slot.pendingFocusPart;
+            slot.pendingFocusPart = null;
+            focusPartInSlot(slot, pf);
+          }
           kickLoop();
         };
         var onErr = function () {
@@ -1478,10 +1613,18 @@
     }
   }
 
-  /* Adaptive FPS Loop: 60fps while interacting/demoing/scanning, ~26fps idle, 0fps offscreen/hidden */
+  /* Adaptive FPS Loop: 60fps while interacting/demoing/scanning, ~26fps idle, 0fps offscreen/hidden.
+   * All demo steps advance on deterministic delta-time (0 setInterval timers). */
+  var lastLoopNowMs = 0;
   function loop(nowMs) {
     rafId = null;
-    if (document.hidden || isEco() || !sharedRenderer) return;
+    if (document.hidden || isEco() || !sharedRenderer) {
+      lastLoopNowMs = 0;
+      return;
+    }
+    var dtSec = lastLoopNowMs > 0 ? Math.min(0.12, Math.max(0, (nowMs - lastLoopNowMs) / 1000)) : 0.016;
+    lastLoopNowMs = nowMs;
+
     var highRate = (nowMs - lastInteractMs) < 1600 || slots.some(function (s) {
       return s.visible && (s.dragging || s.demoPlaying || (s.scanUntilMs && nowMs < s.scanUntilMs));
     });
@@ -1494,9 +1637,21 @@
     var tSec = (nowMs || 0) / 1000;
     var anyVis = false;
     for (var i = 0; i < slots.length; i += 1) {
-      if (slots[i].visible && slots[i].loaded) {
+      var sl = slots[i];
+      if (sl.demoPlaying && !document.hidden && !isEco()) {
+        var seq = DEMO_SCRIPTS[sl.kind];
+        if (seq && seq.length) {
+          sl.demoElapsedSec = (sl.demoElapsedSec || 0) + dtSec;
+          if (sl.demoElapsedSec >= 2.4) {
+            sl.demoElapsedSec -= 2.4;
+            sl.demoStepIdx = (sl.demoStepIdx + 1) % seq.length;
+            applyDemoStep(sl, seq[sl.demoStepIdx]);
+          }
+        }
+      }
+      if (sl.visible && sl.loaded) {
         anyVis = true;
-        renderSlot(slots[i], tSec);
+        renderSlot(sl, tSec);
       }
     }
     if (anyVis && !isReduced()) rafId = window.requestAnimationFrame(loop);
@@ -1556,9 +1711,17 @@
 
   function applyDemoStep(slot, step) {
     if (!step) return;
-    if (step.mode) slot.state.mode = step.mode;
+    if (step.mode) {
+      slot.state.mode = step.mode;
+      if (window.OBP_SIM && typeof window.OBP_SIM.setMode === "function") {
+        window.OBP_SIM.setMode(slot.id, step.mode);
+      }
+    }
     if (step.hour != null) {
       slot.state.hour = step.hour;
+      if (window.OBP_SIM && typeof window.OBP_SIM.setParam === "function") {
+        window.OBP_SIM.setParam(slot.id, "hour", step.hour);
+      }
       var hl = document.getElementById("kkn-solar-hour-val");
       var hi = document.getElementById("kkn-solar-hour-range");
       if (hl) hl.textContent = String(step.hour).padStart(2, "0") + ":00 WIB";
@@ -1575,6 +1738,9 @@
       var p = JAVA_PINS[step.pin];
       slot.state.activePin = step.pin;
       slot.targetCam = { yaw: p.cam.yaw, pitch: p.cam.pitch, dist: p.cam.dist, tx: p.cam.tx, ty: p.cam.ty, tz: p.cam.tz };
+      if (window.OBP_SIM && typeof window.OBP_SIM.setMode === "function") {
+        window.OBP_SIM.setMode(slot.id, step.pin);
+      }
     }
     var badge = document.getElementById(slot.id + "-demo-badge");
     if (badge) badge.textContent = lang() === "id" ? step.id : step.en;
@@ -1584,10 +1750,7 @@
 
   function stopSlotDemo(slot, resetUi) {
     slot.demoPlaying = false;
-    if (slot.demoTimer) {
-      window.clearInterval(slot.demoTimer);
-      slot.demoTimer = null;
-    }
+    slot.demoElapsedSec = 0;
     var btn = document.querySelector('[data-pbr-demo="' + slot.id + '"]');
     if (btn) {
       btn.setAttribute("aria-pressed", "false");
@@ -1609,6 +1772,7 @@
     if (!seq || !seq.length) return;
     slot.userOverride = false;
     slot.demoPlaying = true;
+    slot.demoElapsedSec = 0;
     slot.demoStepIdx = 0;
     var card = slot.canvas.closest(".studio-3d-card");
     if (card) {
@@ -1623,11 +1787,7 @@
     }
     loadSlotModel(slot, true);
     applyDemoStep(slot, seq[0]);
-    slot.demoTimer = window.setInterval(function () {
-      if (!slot.demoPlaying || document.hidden || isEco()) return;
-      slot.demoStepIdx = (slot.demoStepIdx + 1) % seq.length;
-      applyDemoStep(slot, seq[slot.demoStepIdx]);
-    }, 2400);
+    kickLoop();
   }
 
   function boot() {
@@ -1665,8 +1825,11 @@
         scanUntilMs: 0,
         userOverride: false,
         demoPlaying: false,
-        demoTimer: null,
+        demoElapsedSec: 0,
         demoStepIdx: 0,
+        pendingFocusPart: null,
+        highlightNode: null,
+        highlightUntilMs: 0,
         dragging: false,
         dragMoved: 0,
         downX: 0,
@@ -1756,7 +1919,18 @@
         else if (ev.key === "r" || ev.key === "R") { resetSlotView(slot); }
         else if (ev.key === "w" || ev.key === "W") { slot.wireframe = !slot.wireframe; applyViewState(slot); }
         else if (ev.key === "x" || ev.key === "X") { slot.xray = !slot.xray; applyViewState(slot); }
-        else if (ev.key === " ") { slot.paused = !slot.paused; }
+        else if (ev.key === " ") {
+          slot.paused = !slot.paused;
+          if (window.OBP_SIM && typeof window.OBP_SIM.setPaused === "function") {
+            window.OBP_SIM.setPaused(slot.id, slot.paused);
+          }
+          document.querySelectorAll('[data-pbr-pause="' + slot.id + '"]').forEach(function (pb) {
+            pb.setAttribute("aria-pressed", slot.paused ? "true" : "false");
+            pb.classList.toggle("is-active", slot.paused);
+            var isIdK = lang() === "id";
+            pb.textContent = slot.paused ? (isIdK ? "Lanjut" : "Resume") : (isIdK ? "Jeda" : "Pause");
+          });
+        }
         else handled = false;
         if (handled) {
           ev.preventDefault();
@@ -1921,12 +2095,15 @@
           btn.classList.toggle("is-active", s.paused);
           var isId = lang() === "id";
           btn.textContent = s.paused ? (isId ? "Lanjut" : "Resume") : (isId ? "Jeda" : "Pause");
+          if (window.OBP_SIM && typeof window.OBP_SIM.setPaused === "function") {
+            window.OBP_SIM.setPaused(tid, s.paused);
+          }
           if (!s.paused) kickLoop();
         });
       });
     });
 
-    // Fullscreen Studio <dialog> (Modern Web Guidance: showModal, closedby=any, Esc & backdrop close, focus restore)
+    // Fullscreen Studio <dialog> (Modern Web Guidance: showModal, closedby=any, Esc & backdrop close, 0 innerHTML)
     function ensureFullscreenDialog() {
       if (fullscreenDialog) return fullscreenDialog;
       var dlg = document.createElement("dialog");
@@ -1934,14 +2111,41 @@
       dlg.className = "modal-dialog studio-3d-fs-dialog";
       dlg.setAttribute("closedby", "any");
       dlg.setAttribute("aria-labelledby", "studio-3d-fs-title");
-      dlg.innerHTML =
-        '<div class="modal-bar">' +
-        '<div><span class="ask-badge mono">3D STUDIO FULLSCREEN INSPECTOR</span><h2 id="studio-3d-fs-title">3D CAD Model</h2></div>' +
-        '<div class="deck-controls">' +
-        '<button type="button" class="hdr-btn" id="studio-3d-fs-reset">Reset View</button>' +
-        '<button type="button" class="hdr-btn" id="studio-3d-fs-close">Close (Esc)</button>' +
-        '</div></div>' +
-        '<div id="studio-3d-fs-stage" class="studio-3d-fs-stage"></div>';
+
+      var bar = document.createElement("div");
+      bar.className = "modal-bar";
+      var headWrap = document.createElement("div");
+      var badge = document.createElement("span");
+      badge.className = "ask-badge mono";
+      badge.textContent = "3D STUDIO FULLSCREEN INSPECTOR";
+      var h2 = document.createElement("h2");
+      h2.id = "studio-3d-fs-title";
+      h2.textContent = "3D CAD Model";
+      headWrap.appendChild(badge);
+      headWrap.appendChild(h2);
+
+      var ctrlWrap = document.createElement("div");
+      ctrlWrap.className = "deck-controls";
+      var resetBtn = document.createElement("button");
+      resetBtn.type = "button";
+      resetBtn.className = "hdr-btn";
+      resetBtn.id = "studio-3d-fs-reset";
+      resetBtn.textContent = "Reset View";
+      var closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "hdr-btn";
+      closeBtn.id = "studio-3d-fs-close";
+      closeBtn.textContent = "Close (Esc)";
+      ctrlWrap.appendChild(resetBtn);
+      ctrlWrap.appendChild(closeBtn);
+      bar.appendChild(headWrap);
+      bar.appendChild(ctrlWrap);
+
+      var stage = document.createElement("div");
+      stage.id = "studio-3d-fs-stage";
+      stage.className = "studio-3d-fs-stage";
+      dlg.appendChild(bar);
+      dlg.appendChild(stage);
       document.body.appendChild(dlg);
       function restoreCanvas() {
         if (fullscreenSlot && fullscreenOrigParent) {
@@ -1962,8 +2166,8 @@
       }
       dlg.addEventListener("close", restoreCanvas);
       dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
-      dlg.querySelector("#studio-3d-fs-close").addEventListener("click", function () { dlg.close(); });
-      dlg.querySelector("#studio-3d-fs-reset").addEventListener("click", function () { if (fullscreenSlot) resetSlotView(fullscreenSlot); });
+      closeBtn.addEventListener("click", function () { dlg.close(); });
+      resetBtn.addEventListener("click", function () { if (fullscreenSlot) resetSlotView(fullscreenSlot); });
       fullscreenDialog = dlg;
       return dlg;
     }
@@ -2112,6 +2316,9 @@
         var h = Number(kknHr.value || 21);
         var lbl = document.getElementById("kkn-solar-hour-val");
         if (lbl) lbl.textContent = String(h).padStart(2, "0") + ":00 WIB";
+        if (window.OBP_SIM && typeof window.OBP_SIM.setParam === "function") {
+          window.OBP_SIM.setParam("showcase-3d-kkn", "hour", h);
+        }
         slots.forEach(function (s) {
           if (s.id === "showcase-3d-kkn") {
             s.userOverride = true;
@@ -2125,10 +2332,94 @@
       });
     }
 
+    // Bind 2-way Digital Twin events (obp:3d-sim-state & obp:3d-focus-node) idempotently once
+    var JAVA_DESC_MAP = {
+      en: {
+        malang: "SMK Telkom Malang (2018 - 2021): Computer & Network Engineering (TKJ, avg 89.94/100), UKK Network Technician certification (PT BEON Intermedia x MikroTik, Reg. SRK/479).",
+        uii: "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00), 4G LTE/NB-IoT Thesis 93.34% (n=50), S7-1200 Lab, TOEFL ITP 590.",
+        pln: "PT PLN (Persero) - Sukoharjo, Central Java (Oct - Nov 2024): 20 kV PDKB (Window A: SAIDI -53.4%, SAIFI -68.4%), 0 HSE/K3 incidents.",
+        kkn: "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Field Technical Team Leader & co-author of 6-point solar LED lighting study (~11-12 h/night, ~1-week test), JUPAMU DOI 10.66031.",
+        inka: "PT INKA (Persero) Madiun (Aug 2026 - Present): 15 kW 3-Phase Motor Protection Web SCADA + Multi-Division Cost Governance Platform (394 tests)."
+      },
+      id: {
+        malang: "SMK Telkom Malang (2018 - 2021): Teknik Komputer & Jaringan (TKJ, rata-rata 89,94/100), sertifikasi UKK Teknisi Jaringan (PT BEON Intermedia x MikroTik, No. Reg. SRK/479).",
+        uii: "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (BAN-PT Unggul & IABEE Washington Accord, IPK 3,20/4,00), Skripsi 4G LTE/NB-IoT 93,34% (n=50), Lab PLC S7-1200, TOEFL ITP 590.",
+        pln: "PT PLN (Persero) - Sukoharjo, Jawa Tengah (Kerja Praktik, Okt - Nov 2024): PDKB 20 kV (Jendela A: SAIDI -53,4%, SAIFI -68,4%), 0 insiden HSE/K3.",
+        kkn: "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Ketua Tim Teknis & rekan penulis kajian 6 titik PJU LED surya (~11-12 jam/malam, uji ~1 pekan), JUPAMU DOI 10.66031.",
+        inka: "PT INKA (Persero) Madiun (Magang, Agu 2026 - Kini): Proteksi Motor 3 fasa 15 kW Web SCADA Dual-Core + Platform Tata Kelola Biaya Multi-Divisi (394 tes)."
+      }
+    };
+
+    if (!window.__OBP_PBR_SIM_BOUND) {
+      window.__OBP_PBR_SIM_BOUND = true;
+      window.addEventListener("obp:3d-sim-state", function (ev) {
+        var det = ev && ev.detail;
+        if (!det || !det.slotId) return;
+        var slot = slots.find(function (s) { return s.id === det.slotId; });
+        if (det.mode) {
+          document.querySelectorAll('[data-pbr-target="' + det.slotId + '"][data-pbr-set-mode]').forEach(function (b) {
+            var on = b.getAttribute("data-pbr-set-mode") === det.mode;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        if (det.slotId === "showcase-3d-kkn" && det.params && det.params.hour != null) {
+          var kknInp = document.getElementById("kkn-solar-hour-range");
+          var kknOut = document.getElementById("kkn-solar-hour-val");
+          var hh = Math.round(Number(det.params.hour));
+          if (kknInp && document.activeElement !== kknInp) kknInp.value = String(hh);
+          if (kknOut) kknOut.textContent = String(hh).padStart(2, "0") + ":00 WIB";
+        }
+        if (det.telemetry && det.telemetry.activePin && JAVA_PINS[det.telemetry.activePin]) {
+          var pinKey = det.telemetry.activePin;
+          document.querySelectorAll("[data-java-pin]").forEach(function (jb) {
+            var onPin = jb.getAttribute("data-java-pin") === pinKey;
+            jb.classList.toggle("is-active", onPin);
+            jb.setAttribute("aria-pressed", onPin ? "true" : "false");
+          });
+          var jReadout = document.getElementById("java-career-readout");
+          if (jReadout) {
+            var locMap = lang() === "id" ? JAVA_DESC_MAP.id : JAVA_DESC_MAP.en;
+            jReadout.textContent = locMap[pinKey] || locMap.inka;
+          }
+        }
+        if (!slot) return;
+        if (det.mode) slot.state.mode = det.mode;
+        if (det.params && det.params.hour != null) slot.state.hour = det.params.hour;
+        if (det.telemetry && det.telemetry.activePin && JAVA_PINS[det.telemetry.activePin]) {
+          var prevPin = slot.state.activePin;
+          slot.state.activePin = det.telemetry.activePin;
+          if (prevPin !== det.telemetry.activePin) {
+            var jp = JAVA_PINS[det.telemetry.activePin];
+            slot.targetCam = { yaw: jp.cam.yaw, pitch: jp.cam.pitch, dist: jp.cam.dist, tx: jp.cam.tx, ty: jp.cam.ty, tz: jp.cam.tz };
+          }
+        }
+        markInteraction();
+        if (slot.loaded && slot.visible) renderSlot(slot, performance.now() / 1000);
+        kickLoop();
+      });
+
+      window.addEventListener("obp:3d-focus-node", function (ev) {
+        var det = ev && ev.detail;
+        if (!det || !det.partId) return;
+        var slot = slots.find(function (s) { return s.id === det.slotId; }) || slots[0];
+        if (!slot) return;
+        var card = slot.canvas && slot.canvas.closest(".studio-3d-card, .webgl-stage-shell");
+        if (card) {
+          var media = card.querySelector(".studio-3d-media");
+          if (media) media.classList.remove("is-photo-mode");
+        }
+        focusPartInSlot(slot, det.partId);
+      });
+    }
+
     document.querySelectorAll("[data-java-pin]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-java-pin");
         var p = JAVA_PINS[key];
+        if (window.OBP_SIM && typeof window.OBP_SIM.setMode === "function") {
+          window.OBP_SIM.setMode("java-career-3d-canvas", key);
+        }
         slots.forEach(function (s) {
           if (s.id === "java-career-3d-canvas" && p) {
             s.userOverride = true;
@@ -2143,18 +2434,12 @@
         if (btn.parentElement) {
           btn.parentElement.querySelectorAll("[data-java-pin]").forEach(function (sib) {
             sib.classList.toggle("is-active", sib === btn);
+            sib.setAttribute("aria-pressed", sib === btn ? "true" : "false");
           });
         }
         var infoEl = document.getElementById("java-career-readout");
         if (infoEl) {
-          var isId = lang() === "id";
-          var desc = {
-            malang: isId ? "SMK Telkom Malang (2018 - 2021): Teknik Komputer & Jaringan (TKJ, rata-rata 89,94/100), sertifikasi UKK Teknisi Jaringan (PT BEON Intermedia x MikroTik, No. Reg. SRK/479)." : "SMK Telkom Malang (2018 - 2021): Computer & Network Engineering (TKJ, avg 89.94/100), UKK Network Technician certification (PT BEON Intermedia x MikroTik, Reg. SRK/479).",
-            uii: isId ? "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (BAN-PT Unggul & IABEE Washington Accord, IPK 3,20/4,00), Skripsi 4G LTE/NB-IoT 93,34% (n=50), Lab PLC S7-1200, TOEFL ITP 590." : "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00), 4G LTE/NB-IoT Thesis 93.34% (n=50), S7-1200 Lab, TOEFL ITP 590.",
-            pln: isId ? "PT PLN (Persero) - Sukoharjo, Jawa Tengah (Kerja Praktik, Okt - Nov 2024): PDKB 20 kV (Jendela A: SAIDI -53,4%, SAIFI -68,4%), 0 insiden HSE/K3." : "PT PLN (Persero) - Sukoharjo, Central Java (Oct - Nov 2024): 20 kV PDKB (Window A: SAIDI -53.4%, SAIFI -68.4%), 0 HSE/K3 incidents.",
-            kkn: isId ? "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Ketua Tim Teknis & rekan penulis kajian 6 titik PJU LED surya (~11-12 jam/malam, uji ~1 pekan), JUPAMU DOI 10.66031." : "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Field Technical Team Leader & co-author of 6-point solar LED lighting study (~11-12 h/night, ~1-week test), JUPAMU DOI 10.66031.",
-            inka: isId ? "PT INKA (Persero) Madiun (Magang, Agu 2026 - Kini): Proteksi Motor 3 fasa 15 kW Web SCADA Dual-Core + Platform Tata Kelola Biaya Multi-Divisi (394 tes)." : "PT INKA (Persero) Madiun (Aug 2026 - Present): 15 kW 3-Phase Motor Protection Web SCADA + Multi-Division Cost Governance Platform (394 tests).",
-          };
+          var desc = lang() === "id" ? JAVA_DESC_MAP.id : JAVA_DESC_MAP.en;
           infoEl.textContent = desc[key] || desc.inka;
         }
         kickLoop();
@@ -2376,6 +2661,38 @@
       var s = slots.find(function (x) { return x.id === id; });
       if (!s || !s.loaded || !s.nodes) return [];
       return Object.keys(s.nodes);
+    },
+    focusNode: function (id, partId) {
+      bootOnce();
+      var s = slots.find(function (x) { return x.id === id; }) || slots[0];
+      if (!s) return false;
+      return focusPartInSlot(s, partId);
+    },
+    getSlotSnapshot: function (id) {
+      var s = slots.find(function (x) { return x.id === id; });
+      if (!s || !s.loaded || !s.nodes) return null;
+      renderSlot(s, performance.now() / 1000);
+      var out = { id: s.id, kind: s.kind, mode: s.state.mode, nodes: {} };
+      Object.keys(s.nodes).forEach(function (k) {
+        var o = s.nodes[k];
+        if (!o) return;
+        var em = null;
+        if (o.isMesh && o.material) {
+          var mat = Array.isArray(o.material) ? o.material[0] : o.material;
+          if (mat && mat.emissive) em = mat.emissive.getHex();
+        }
+        out.nodes[k] = {
+          vis: Boolean(o.visible),
+          px: Number(o.position.x.toFixed(4)),
+          py: Number(o.position.y.toFixed(4)),
+          pz: Number(o.position.z.toFixed(4)),
+          rx: Number(o.rotation.x.toFixed(4)),
+          ry: Number(o.rotation.y.toFixed(4)),
+          sy: Number(o.scale.y.toFixed(4)),
+          em: em
+        };
+      });
+      return out;
     },
     auditViewCombo: function (id) {
       var s = slots.find(function (x) { return x.id === id; });

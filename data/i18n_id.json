@@ -114,7 +114,7 @@
   "studio.c5_desc": "Platform tata kelola biaya & otomasi harga Laravel 11 + MySQL 8.0 lintas multi-divisi (SoD RBAC), segel audit SHA-256, 394 tes otomatis, serta caching HTTP 304 ETag (-85%) dengan parameter sampel teranonimisasi demi kepatuhan NDA.",
   "studio.c5_cta": "Buka Arsitektur ->",
   "studio.c7_title": "Node Peringatan Dini Kebakaran Hutan ESP32",
-  "studio.c7_desc": "Prototipe perfboard ESP32 3 sensor (Api IR, MQ-135, DHT11) + layar OLED SSD1306 & eskalasi eksklusif 3 tahap (Tahap 0 Normal / 1 Waspada / 2 Bahaya buzzer piezo GPIO 23; simulasi ROC 50.000 frame: TPR 97,8% / FP -89%).",
+  "studio.c7_desc": "Prototipe perfboard ESP32 multi-sensor (Api IR, MQ-135, DHT11) + layar OLED SSD1306 & eskalasi eksklusif 3 tahap (Tahap 0 Normal / 1 Waspada / 2 Bahaya buzzer piezo GPIO 23; simulasi ROC 50.000 frame: TPR 97,8% / FP -89%).",
   "studio.c7_cta": "Buka Studi EWS ->",
   "studio.c8_title": "Telemetri Tandon Hidroponik ESP32 & PHP/MySQL",
   "studio.c8_desc": "Tandon hidroponik dengan monitoring HC-SR04 (>= 20,0 cm notifikasi/interlock pompa Rev B), DHT22, dan API PHP/MySQL prepared-statement aman (rekonstruksi 3D ilustratif).",

@@ -2,7 +2,8 @@
 UII Automation Lab - Siemens S7-1200 CPU 1214C Automated Dairy Bottling & Pasteurization PLC Line.
 Parity verified against pinout_05_s7_1200_plc.svg, FB_MilkFillingLine.scl, FC_AnalogScaling.scl,
 and s7_1200_io_tag_table.csv (all 10 PLC tags: %I0.0..%I0.2, %IW64, %IW66, %Q0.0..%Q0.6):
-- Siemens S7-1200 CPU 1214C DC/DC/DC + SM 1223 DI/DQ + SM 1231 AI + 24 VDC PSU on 35 mm DIN rail,
+- Siemens S7-1200 CPU 1214C DC/DC/DC + SM 1223 DI/DQ + SM 1231 AI + SITOP 24 VDC PSU + 2-pole MCB
+  breaker on 35 mm DIN rail, Siemens SIMATIC KTP400 Basic HMI panel bezel on right/top of backplate,
   slotted cable ducts, RJ45 PROFINET port, IEC 60204-1 blue 24 VDC / red AC / orange interlock
   wiring, IEC 60445 / PUIL 2020 green-yellow PE earth conductor, and 5 live animated I/O LEDs.
 - Operator Control Station: %I0.0 Green NO Start_PB + ISO 13850 %I0.1 Stop_EStop_NC (RAL 3001 red
@@ -10,8 +11,12 @@ and s7_1200_io_tag_table.csv (all 10 PLC tags: %I0.0..%I0.2, %IW64, %IW66, %Q0.0
 - 9-roller stainless steel conveyor (%Q0.0) with folded C-channel rails, cleats, pillow-block
   bearings, adjustable guide rails, finned gearhead drive motor, and %I0.2 photoelectric sensor.
 - Sanitary stainless pasteurization tank (X-Ray outer shell grp_heater_tank_shell) enclosing
-  helical copper immersion heater (%Q0.4 < 63.0 C), %IW64 PT100 probe, %IW66 level transducer,
-  %Q0.6 refill solenoid (< 50.0 L), and %Q0.1 pneumatic filling nozzle over inst_bottle_1.
+  helical copper immersion heater (%Q0.4 < 63.0 °C), %IW64 PT100 probe, %IW66 level transducer,
+  and %Q0.6 refill solenoid (< 50.0 L -> %Q0.6 refill & %Q0.5 alarm).
+- Dedicated stainless filling gantry sub-assembly (grp_filling_gantry) carrying the %Q0.1 5.0 s
+  pneumatic filling solenoid actuator, anti-drip nozzle, and fx_fluid_stream over inst_bottle_1.
+- 6 exploded sub-assemblies: grp_plc_rack, grp_i01_estop_iso13850, grp_conveyor, grp_heater_tank,
+  grp_filling_gantry, grp_bottles.
 - Coordinate invariant: Blender +Z-up exported to glTF +Y-up; conveyor centerline at y = -0.44,
   filling/sensor station at x = 0.0 matching inst_bottle_1 travel [-1.65, +1.75].
 """
@@ -42,7 +47,7 @@ from common.exporter import export_glb
 
 OUT = sys.argv[-1]
 reset_scene()
-set_cad_lod(bevel_min=0.20, bevel2_min=0.60, cyl_caps=(5, 6, 9, 11), bevel_cap_min=0.28, torus_u=10, torus_v=4, tube_thin=5, tube_thick=6, pe_stripes=6)
+set_cad_lod(bevel_min=0.24, bevel2_min=0.60, cyl_caps=(5, 6, 9, 11), bevel_cap_min=0.28, torus_u=10, torus_v=4, tube_thin=5, tube_thick=6, pe_stripes=6)
 m = palette()
 
 GROUND_Z = -0.94
@@ -119,23 +124,23 @@ def _add_helix_coil(name, cx, cy, z_bot, z_top, coil_r, turns, tube_r, parent, m
 grp_plc = make_group("grp_plc_rack", loc=(-1.12, 0.96, 0.0), parent=root, explode=(-0.48, 0.55, -0.45))
 
 # Control backplate, perimeter frame stiffeners, twin stanchions, cross-brace & bolted floor pads
-add_box("plc_backplate", (2.52, 0.070, 1.24), (0.08, 0.24, RACK_Z), mat=m["asphalt"], parent=grp_plc, bevel=0.014, bevel_segments=2)
-add_box("plc_frame_top", (2.56, 0.095, 0.042), (0.08, 0.23, RACK_Z + 0.62), mat=m["relief_slate"], parent=grp_plc, bevel=0.008, bevel_segments=1)
-add_box("plc_frame_bot", (2.56, 0.095, 0.042), (0.08, 0.23, RACK_Z - 0.62), mat=m["relief_slate"], parent=grp_plc, bevel=0.008, bevel_segments=1)
-for sx in (-1.18, 1.34):
+add_box("plc_backplate", (2.78, 0.070, 1.24), (0.21, 0.24, RACK_Z), mat=m["asphalt"], parent=grp_plc, bevel=0.014, bevel_segments=2)
+add_box("plc_frame_top", (2.82, 0.095, 0.042), (0.21, 0.23, RACK_Z + 0.62), mat=m["relief_slate"], parent=grp_plc, bevel=0.008, bevel_segments=1)
+add_box("plc_frame_bot", (2.82, 0.095, 0.042), (0.21, 0.23, RACK_Z - 0.62), mat=m["relief_slate"], parent=grp_plc, bevel=0.008, bevel_segments=1)
+for sx in (-1.18, 1.60):
     add_box(f"plc_frame_side_{sx}", (0.042, 0.095, 1.24), (sx, 0.23, RACK_Z), mat=m["relief_slate"], parent=grp_plc, bevel=0.008, bevel_segments=1)
-for bx in (-1.08, 1.24):
+for bx in (-1.08, 1.50):
     for bz in (RACK_Z - 0.55, RACK_Z + 0.55):
         add_hex_bolt(f"bp_bolt_{bx}_{bz}", r=0.020, h=0.022, loc=(bx, 0.195, bz), rot=(math.pi * 0.5, 0, 0), mat=m["din_grey"], parent=grp_plc)
 
-for lx in (-0.92, 1.04):
+for lx in (-0.92, 1.28):
     add_box(f"plc_post_{lx}", (0.090, 0.090, 0.52), (lx, 0.24, GROUND_Z + 0.30), mat=m["relief_slate"], parent=grp_plc, bevel=0.010, bevel_segments=2)
     add_box(f"plc_gusset_{lx}", (0.050, 0.160, 0.160), (lx, 0.18, GROUND_Z + 0.13), mat=m["asphalt"], parent=grp_plc, bevel=0.006, bevel_segments=1)
     add_box(f"plc_foot_{lx}", (0.28, 0.34, 0.044), (lx, 0.22, GROUND_Z + 0.022), mat=m["asphalt"], parent=grp_plc, bevel=0.008, bevel_segments=2)
     for fx in (-0.10, 0.10):
         for fy in (-0.12, 0.12):
             add_hex_bolt(f"plc_fbolt_{lx}_{fx}_{fy}", r=0.018, h=0.018, loc=(lx + fx, 0.22 + fy, GROUND_Z + 0.052), mat=m["din_grey"], parent=grp_plc)
-add_box("plc_post_crossbar", (1.92, 0.055, 0.065), (0.06, 0.24, GROUND_Z + 0.26), mat=m["panel_dark"], parent=grp_plc, bevel=0.006, bevel_segments=1)
+add_box("plc_post_crossbar", (2.16, 0.055, 0.065), (0.18, 0.24, GROUND_Z + 0.26), mat=m["panel_dark"], parent=grp_plc, bevel=0.006, bevel_segments=1)
 
 # Bottom cable-entry gland plate with 4 multi-stepped industrial glands
 add_box("plc_gland_plate", (0.72, 0.11, 0.028), (0.48, 0.16, RACK_Z - 0.635), mat=m["panel_dark"], parent=grp_plc, bevel=0.004, bevel_segments=1)
@@ -144,19 +149,19 @@ for gi, gx in enumerate((0.24, 0.40, 0.56, 0.72)):
 
 # Upper & lower slotted PVC wire ducts (Panduit-style trunking with comb fingers)
 for duct_tag, dz in (("top", RACK_Z + 0.51), ("bot", RACK_Z - 0.51)):
-    add_box(f"duct_base_{duct_tag}", (2.26, 0.11, 0.095), (0.10, 0.155, dz), mat=m["din_grey"], parent=grp_plc, bevel=0.006, bevel_segments=1)
-    add_box(f"duct_cover_{duct_tag}", (2.26, 0.022, 0.102), (0.10, 0.095, dz), mat=m["concrete"], parent=grp_plc, bevel=0.004, bevel_segments=1)
+    add_box(f"duct_base_{duct_tag}", (2.52, 0.11, 0.095), (0.23, 0.155, dz), mat=m["din_grey"], parent=grp_plc, bevel=0.006, bevel_segments=1)
+    add_box(f"duct_cover_{duct_tag}", (2.52, 0.022, 0.102), (0.23, 0.095, dz), mat=m["concrete"], parent=grp_plc, bevel=0.004, bevel_segments=1)
     slot_z = dz - 0.050 if duct_tag == "top" else dz + 0.050
-    for si in range(18):
-        sx = -0.96 + si * 0.125
-        add_box(f"duct_slot_{duct_tag}_{si}", (0.032, 0.075, 0.020), (sx, 0.145, slot_z), mat=m["panel_dark"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+    for si in range(16):
+        sx = -0.94 + si * 0.156
+        add_box(f"duct_slot_{duct_tag}_{si}", (0.036, 0.075, 0.020), (sx, 0.145, slot_z), mat=m["panel_dark"], parent=grp_plc, bevel=0.002, bevel_segments=1)
 
 # 35 mm Hat-Section DIN Rail + end clamps + mounting standoffs
-add_din_rail("plc_din_rail", length=2.28, loc=(0.10, 0.165, RACK_Z), rot=(-math.pi * 0.5, 0, 0), mat=m["din_grey"], parent=grp_plc)
-for sx in (-0.98, 0.10, 1.18):
+add_din_rail("plc_din_rail", length=2.56, loc=(0.24, 0.165, RACK_Z), rot=(-math.pi * 0.5, 0, 0), mat=m["din_grey"], parent=grp_plc)
+for sx in (-0.98, 0.24, 1.44):
     add_box(f"din_standoff_{sx}", (0.040, 0.042, 0.090), (sx, 0.195, RACK_Z), mat=m["panel_dark"], parent=grp_plc, bevel=0.003, bevel_segments=1)
     add_hex_bolt(f"din_screw_{sx}", r=0.014, h=0.016, loc=(sx, 0.155, RACK_Z), rot=(math.pi * 0.5, 0, 0), mat=m["concrete"], parent=grp_plc)
-for ex in (-1.00, 1.24):
+for ex in (-1.00, 1.52):
     add_box(f"din_endclamp_{ex}", (0.042, 0.15, 0.24), (ex, 0.11, RACK_Z), mat=m["ic_black"], parent=grp_plc, bevel=0.005, bevel_segments=1)
 
 # --- 1A. Siemens S7-1200 CPU 1214C DC/DC/DC (x = -0.44) ---
@@ -236,10 +241,28 @@ for ttag, tz, tcol in (("ac", RACK_Z - 0.31, m["panel_dark"]), ("dc", RACK_Z - 0
     for si in range(4):
         add_cyl(f"psu_sc_{ttag}_{si}", 0.014, 0.014, 0.018, 12, (PSU_X - 0.105 + si * 0.070, -0.235, tz), (math.pi * 0.5, 0, 0), mat=m["concrete"], parent=grp_plc)
 
-# DIN Rail Modular Terminal Block Bank (Right of PSU, x = +1.18): AC, 24 VDC, and PE Earth
+# --- 1C-2. 2-Pole Miniature Circuit Breaker (2P MCB 230 VAC Mains Protection) Beside SITOP PSU ---
+# Strictly s_matte (merges into grp_plc_rack_merged -> 0 extra primitives / 0 extra draw calls)
+MCB_X = 1.275
+add_box("mcb_2p_body", (0.190, 0.29, 0.56), (MCB_X, 0.005, RACK_Z), mat=m["din_grey"], parent=grp_plc, bevel=0.010, bevel_segments=2)
+add_box("mcb_2p_seam", (0.010, 0.305, 0.54), (MCB_X, 0.00, RACK_Z), mat=m["panel_dark"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_box("mcb_2p_nose", (0.184, 0.085, 0.26), (MCB_X, -0.165, RACK_Z), mat=m["concrete"], parent=grp_plc, bevel=0.008, bevel_segments=1)
+add_box("mcb_2p_label", (0.165, 0.014, 0.055), (MCB_X, -0.208, RACK_Z + 0.085), mat=m["white_paint"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_box("mcb_2p_toggle_slot", (0.158, 0.022, 0.082), (MCB_X, -0.205, RACK_Z - 0.025), mat=m["panel_dark"], parent=grp_plc, bevel=0.003, bevel_segments=1)
+for pi, px in enumerate((MCB_X - 0.046, MCB_X + 0.046)):
+    # IEC 60898 contact position window: red = closed/ON
+    add_box(f"mcb_2p_ind_{pi}", (0.042, 0.014, 0.022), (px, -0.209, RACK_Z + 0.032), mat=m["safety_red"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+    add_box(f"mcb_2p_lever_{pi}", (0.034, 0.058, 0.026), (px, -0.228, RACK_Z - 0.010), rot=(-0.38, 0.0, 0.0), mat=m["ic_black"], parent=grp_plc, bevel=0.003, bevel_segments=1)
+    for ttag, tz in (("top", RACK_Z + 0.215), ("bot", RACK_Z - 0.215)):
+        add_box(f"mcb_2p_well_{pi}_{ttag}", (0.062, 0.068, 0.068), (px, -0.125, tz), mat=m["panel_dark"], parent=grp_plc, bevel=0.003, bevel_segments=1)
+        add_cyl(f"mcb_2p_scr_{pi}_{ttag}", 0.016, 0.016, 0.020, 12, (px, -0.155, tz), (math.pi * 0.5, 0, 0), mat=m["concrete"], parent=grp_plc)
+add_box("mcb_2p_tiebar", (0.152, 0.030, 0.034), (MCB_X, -0.252, RACK_Z + 0.002), mat=m["ic_black"], parent=grp_plc, bevel=0.004, bevel_segments=1)
+add_box("mcb_2p_din_clip", (0.048, 0.042, 0.040), (MCB_X, 0.09, RACK_Z - 0.295), mat=m["safety_amber"], parent=grp_plc, bevel=0.003, bevel_segments=1)
+
+# DIN Rail Modular Terminal Block Bank (Right of 2P MCB, x = +1.40): AC, 24 VDC, and PE Earth
 tb_colors = [m["ctrl_ac_red"], m["wire_n_blue"], m["ctrl_dc_blue"], m["ctrl_dc_blue"], m["wire_pe_yellow"]]
 for tbi, tbc in enumerate(tb_colors):
-    tbx = 1.185 + tbi * 0.022
+    tbx = 1.400 + tbi * 0.022
     if tbi == 4:
         add_box(f"din_tb_{tbi}_g", (0.018, 0.22, 0.16), (tbx, 0.04, RACK_Z + 0.08), mat=m["wire_pe_green"], parent=grp_plc, bevel=0.003, bevel_segments=1)
         add_box(f"din_tb_{tbi}_y", (0.018, 0.22, 0.16), (tbx, 0.04, RACK_Z - 0.08), mat=m["wire_pe_yellow"], parent=grp_plc, bevel=0.003, bevel_segments=1)
@@ -253,9 +276,9 @@ add_pe_striped_cable(
     [
         (PSU_X + 0.105, -0.220, RACK_Z - 0.34),
         (PSU_X + 0.105, -0.245, RACK_Z - 0.45),
-        (1.273, -0.100, RACK_Z - 0.45),
-        (1.273, 0.020, RACK_Z - 0.14),
-        (1.273, 0.115, RACK_Z - 0.50),
+        (1.488, -0.100, RACK_Z - 0.45),
+        (1.488, 0.020, RACK_Z - 0.14),
+        (1.488, 0.115, RACK_Z - 0.50),
         (0.720, 0.150, RACK_Z - 0.50),
         (0.720, 0.150, RACK_Z - 0.65),
     ],
@@ -264,23 +287,35 @@ add_pe_striped_cable(
     parent=grp_plc, stripes=16,
 )
 
-# IEC 60204-1 Red AC control / mains feed + Light-Blue Neutral into 24 VDC PSU
+# IEC 60204-1 Red AC mains feed -> 2P MCB L-pole -> SITOP 24 VDC PSU + Light-Blue Neutral via N-pole
 add_tube_path(
     "wire_ac_red_feed",
     [
         (0.56, 0.150, RACK_Z - 0.64),
         (0.56, 0.130, RACK_Z - 0.49),
-        (PSU_X - 0.105, 0.130, RACK_Z - 0.49),
-        (PSU_X - 0.105, -0.235, RACK_Z - 0.44),
-        (PSU_X - 0.105, -0.235, RACK_Z - 0.33),
+        (MCB_X - 0.046, 0.130, RACK_Z - 0.49),
+        (MCB_X - 0.046, -0.155, RACK_Z - 0.42),
+        (MCB_X - 0.046, -0.155, RACK_Z - 0.24),
     ],
     radius=0.013, segs_rad=10, mat=m["ctrl_ac_red"], parent=grp_plc,
 )
 add_tube_path(
+    "wire_ac_red_mcb_to_psu",
+    [
+        (MCB_X - 0.046, -0.155, RACK_Z + 0.24),
+        (MCB_X - 0.046, -0.190, RACK_Z + 0.44),
+        (PSU_X - 0.105, 0.115, RACK_Z + 0.47),
+        (PSU_X - 0.105, 0.115, RACK_Z - 0.46),
+        (PSU_X - 0.105, -0.235, RACK_Z - 0.44),
+        (PSU_X - 0.105, -0.235, RACK_Z - 0.33),
+    ],
+    radius=0.012, segs_rad=10, mat=m["ctrl_ac_red"], parent=grp_plc,
+)
+add_tube_path(
     "wire_ac_red_heater_cmd",
     [
-        (1.185, -0.02, RACK_Z + 0.14),
-        (1.185, 0.13, RACK_Z + 0.48),
+        (1.400, -0.02, RACK_Z + 0.14),
+        (1.400, 0.13, RACK_Z + 0.48),
         (0.24, 0.13, RACK_Z + 0.48),
         (0.24, -0.19, RACK_Z + 0.40),
         (0.24, -0.19, RACK_Z + 0.28),
@@ -292,7 +327,19 @@ add_tube_path(
     [
         (0.40, 0.150, RACK_Z - 0.64),
         (0.40, 0.135, RACK_Z - 0.51),
-        (PSU_X - 0.035, 0.135, RACK_Z - 0.51),
+        (MCB_X + 0.046, 0.135, RACK_Z - 0.51),
+        (MCB_X + 0.046, -0.155, RACK_Z - 0.44),
+        (MCB_X + 0.046, -0.155, RACK_Z - 0.24),
+    ],
+    radius=0.012, segs_rad=10, mat=m["wire_n_blue"], parent=grp_plc,
+)
+add_tube_path(
+    "wire_ac_neutral_mcb_to_psu",
+    [
+        (MCB_X + 0.046, -0.155, RACK_Z + 0.24),
+        (MCB_X + 0.046, 0.125, RACK_Z + 0.48),
+        (PSU_X - 0.035, 0.125, RACK_Z + 0.48),
+        (PSU_X - 0.035, 0.125, RACK_Z - 0.48),
         (PSU_X - 0.035, -0.235, RACK_Z - 0.45),
         (PSU_X - 0.035, -0.235, RACK_Z - 0.33),
     ],
@@ -369,7 +416,8 @@ for sx in (-0.14, 0.14):
         add_hex_bolt(f"estop_scr_{sx}_{sz}", r=0.013, h=0.014, loc=(OP_X + sx, -0.115, ESTOP_Z + sz), rot=(math.pi * 0.5, 0, 0), mat=m["ic_black"], parent=grp_plc)
 
 # ISO 13850 E-Stop via common/utils.py helper (RAL 3001 red mushroom on RAL 1003 yellow collar)
-# Reparent stem to grp_plc (s_matte) so grp_i01_estop_iso13850 merges strictly into 1 s_gloss draw call.
+# Rename child meshes off the "grp_" keep_prefix so stem merges cleanly into grp_plc_rack_merged
+# (s_matte) and collar/base/head merge strictly into 1 s_gloss draw call on grp_i01_estop_iso13850.
 estop_pal = dict(m)
 estop_pal["powder_dark"] = m["panel_dark"]
 grp_estop = add_estop_iso13850(
@@ -386,6 +434,9 @@ for ch in list(grp_estop.children):
         rel_mat = grp_plc.matrix_world.inverted() @ ch.matrix_world
         ch.parent = grp_plc
         ch.matrix_local = rel_mat
+        ch.name = "i01_estop_stem"
+    else:
+        ch.name = ch.name.replace("grp_i01_", "i01_", 1)
 merge_static_children(grp_estop)
 
 # --- 1F. 3-Tier Status Stack Light & Acoustic Horn (%Q0.5 System_Alarm) Atop PLC Rack ---
@@ -414,6 +465,48 @@ add_cyl("horn_driver", 0.048, 0.048, 0.095, 20, (HORN_X, HORN_Y + 0.01, HORN_Z),
 add_cyl("horn_bell", 0.042, 0.096, 0.155, 24, (HORN_X, HORN_Y - 0.11, HORN_Z), (math.pi * 0.5, 0, 0), mat=m["concrete"], parent=grp_plc, bevel_caps=0.006)
 add_cyl("horn_phase_plug", 0.022, 0.010, 0.075, 16, (HORN_X, HORN_Y - 0.12, HORN_Z), (math.pi * 0.5, 0, 0), mat=m["panel_dark"], parent=grp_plc)
 
+# --- 1F-2. Siemens SIMATIC HMI KTP400 Basic Panel Bezel (Right/Top of PLC Backplate, s_matte) ---
+# Strictly s_matte (merges into grp_plc_rack_merged -> 0 extra primitives / 0 extra draw calls)
+HMI_X, HMI_Y, HMI_Z = 0.84, 0.065, RACK_Z + 0.96
+# Twin mounting stanchions bolted onto plc_frame_top
+for hx in (HMI_X - 0.28, HMI_X + 0.28):
+    add_box(f"hmi_mount_foot_{hx}", (0.11, 0.12, 0.024), (hx, 0.19, STK_BASE_Z + 0.012), mat=m["panel_dark"], parent=grp_plc, bevel=0.004, bevel_segments=1)
+    add_box(f"hmi_mount_post_{hx}", (0.056, 0.056, 0.14), (hx, 0.18, STK_BASE_Z + 0.08), mat=m["relief_slate"], parent=grp_plc, bevel=0.005, bevel_segments=1)
+    for bx in (-0.036, 0.036):
+        add_hex_bolt(f"hmi_mbolt_{hx}_{bx}", r=0.010, h=0.012, loc=(hx + bx, 0.19, STK_BASE_Z + 0.028), mat=m["din_grey"], parent=grp_plc)
+# Rear enclosure + widescreen Siemens KTP400 Basic front bezel + silver/grey perimeter trim
+add_box("hmi_ktp400_rear", (0.76, 0.135, 0.48), (HMI_X, HMI_Y + 0.095, HMI_Z), mat=m["asphalt"], parent=grp_plc, bevel=0.012, bevel_segments=2)
+add_box("hmi_ktp400_bezel", (0.86, 0.056, 0.58), (HMI_X, HMI_Y, HMI_Z), mat=m["relief_slate"], parent=grp_plc, bevel=0.014, bevel_segments=2)
+add_box("hmi_ktp400_trim", (0.82, 0.016, 0.54), (HMI_X, HMI_Y - 0.028, HMI_Z), mat=m["din_grey"], parent=grp_plc, bevel=0.005, bevel_segments=1)
+add_box("hmi_ktp400_fascia", (0.78, 0.016, 0.50), (HMI_X, HMI_Y - 0.036, HMI_Z), mat=m["asphalt"], parent=grp_plc, bevel=0.004, bevel_segments=1)
+add_box("hmi_ktp400_brand", (0.74, 0.012, 0.038), (HMI_X, HMI_Y - 0.044, HMI_Z + 0.215), mat=m["lcd_matte"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_box("hmi_ktp400_nameplate", (0.34, 0.010, 0.026), (HMI_X - 0.17, HMI_Y - 0.048, HMI_Z + 0.215), mat=m["white_paint"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+# Recessed 4.3-inch 16:9 TFT screen + SCADA process overview graphics (pure s_matte vertex colors)
+add_box("hmi_ktp400_scr_frame", (0.68, 0.016, 0.32), (HMI_X, HMI_Y - 0.042, HMI_Z + 0.022), mat=m["ic_black"], parent=grp_plc, bevel=0.004, bevel_segments=1)
+add_box("hmi_ktp400_screen", (0.63, 0.012, 0.275), (HMI_X, HMI_Y - 0.048, HMI_Z + 0.022), mat=m["lcd_matte"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_box("hmi_ui_header", (0.60, 0.008, 0.042), (HMI_X, HMI_Y - 0.053, HMI_Z + 0.130), mat=m["panel_dark"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_box("hmi_ui_auto_pill", (0.14, 0.008, 0.028), (HMI_X + 0.21, HMI_Y - 0.056, HMI_Z + 0.130), mat=m["safety_green"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_box("hmi_ui_tank_lvl", (0.11, 0.008, 0.155), (HMI_X - 0.21, HMI_Y - 0.054, HMI_Z + 0.015), mat=m["ctrl_dc_blue"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_box("hmi_ui_temp_bar", (0.24, 0.008, 0.036), (HMI_X + 0.05, HMI_Y - 0.054, HMI_Z + 0.055), mat=m["safety_amber"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_box("hmi_ui_conv_bar", (0.24, 0.008, 0.036), (HMI_X + 0.05, HMI_Y - 0.054, HMI_Z - 0.005), mat=m["safety_green"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_box("hmi_ui_status_bar", (0.24, 0.008, 0.028), (HMI_X + 0.05, HMI_Y - 0.054, HMI_Z - 0.058), mat=m["white_paint"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+# 4 Tactile Function Keys (F1-F4) directly below TFT display
+add_box("hmi_ktp400_key_tray", (0.68, 0.014, 0.072), (HMI_X, HMI_Y - 0.042, HMI_Z - 0.195), mat=m["ic_black"], parent=grp_plc, bevel=0.003, bevel_segments=1)
+for ki in range(4):
+    kx = HMI_X - 0.24 + ki * 0.16
+    add_box(f"hmi_ktp400_fkey_{ki}", (0.132, 0.016, 0.048), (kx, HMI_Y - 0.050, HMI_Z - 0.195), mat=m["din_grey"], parent=grp_plc, bevel=0.003, bevel_segments=1)
+    add_box(f"hmi_ktp400_fcap_{ki}", (0.056, 0.010, 0.016), (kx, HMI_Y - 0.056, HMI_Z - 0.195), mat=m["white_paint"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+# PROFINET drop cable from KTP400 rear housing into upper slotted wire duct
+add_tube_path(
+    "hmi_profinet_drop",
+    [
+        (HMI_X - 0.16, HMI_Y + 0.11, HMI_Z - 0.24),
+        (HMI_X - 0.16, 0.18, RACK_Z + 0.60),
+        (HMI_X - 0.16, 0.14, RACK_Z + 0.51),
+    ],
+    radius=0.013, segs_rad=10, mat=m["safety_green"], parent=grp_plc,
+)
+
 # --- 1G. 5 Live Animated I/O Status LEDs on S7-1200 Faceplate (Contract Required Nodes) ---
 led_specs = [
     (
@@ -430,8 +523,8 @@ led_specs = [
         "io_i02_bottle_sensor_led",
         "%I0.2 Bottle Sensor Status LED",
         "LED Status Sensor Botol %I0.2",
-        "CPU 1214C DI %I0.2 (Bottle_Sensor): photoelectric rising edge latches 5 s tonFillDwell and pauses %Q0.0 before enabling %Q0.1 (verified across 10,000 simulated scans).",
-        "DI %I0.2 CPU 1214C (Bottle_Sensor): tepi naik sensor fotolistrik mengunci jeda isi 5 s tonFillDwell dan menghentikan %Q0.0 sebelum mengaktifkan %Q0.1 (teruji 10.000 pindai simulasi).",
+        "CPU 1214C DI %I0.2 (Bottle_Sensor): photoelectric rising edge latches 5.0 s tonFillDwell and pauses %Q0.0 before enabling %Q0.1 (verified across 10,000 simulated scans).",
+        "DI %I0.2 CPU 1214C (Bottle_Sensor): tepi naik sensor fotolistrik mengunci jeda isi 5,0 s tonFillDwell dan menghentikan %Q0.0 sebelum mengaktifkan %Q0.1 (teruji 10.000 pindai simulasi).",
         "[Python Fuzzer Simulation]",
     ),
     (
@@ -448,8 +541,8 @@ led_specs = [
         "io_q01_filling_led",
         "%Q0.1 Filling Solenoid Status LED",
         "LED Status Solenoid Pengisian %Q0.1",
-        "CPU 1214C DQ %Q0.1 (Filling_Solenoid): energizes strictly during 5 s TON dwell while %Q0.0 is OFF and %I0.1 NC is healthy.",
-        "DQ %Q0.1 CPU 1214C (Filling_Solenoid): aktif ketat selama jeda TON 5 s saat %Q0.0 mati dan %I0.1 NC sehat.",
+        "CPU 1214C DQ %Q0.1 (Filling_Solenoid): energizes strictly during 5.0 s TON dwell while %Q0.0 is OFF and %I0.1 NC is healthy.",
+        "DQ %Q0.1 CPU 1214C (Filling_Solenoid): aktif ketat selama jeda TON 5,0 s saat %Q0.0 mati dan %I0.1 NC sehat.",
         "[Python Fuzzer Simulation]",
     ),
     (
@@ -472,13 +565,23 @@ for i, (lname, pid, len_t, lid_t, sen, sid, htag) in enumerate(led_specs):
 merge_static_children(grp_plc)
 ground_to_z(grp_plc, GROUND_Z)
 
+# Detach ISO 13850 E-Stop as a root-level exploded sub-assembly preserving exact world pose at explode=0
+bpy.context.view_layer.update()
+estop_world_loc = grp_estop.matrix_world.translation.copy()
+estop_world_rot = grp_estop.matrix_world.to_euler()
+grp_estop.parent = root
+grp_estop.location = estop_world_loc
+grp_estop.rotation_euler = estop_world_rot
+grp_estop.scale = (1.0, 1.0, 1.0)
+grp_estop["explodeVec"] = [-0.78, 0.30, -0.30]
+
 tag_part_meta(
     grp_plc,
     "plc_s71200_rack",
-    "Siemens S7-1200 CPU 1214C Rack, %I0.0 Start PB & %Q0.5 Stack Light",
-    "Rak PLC Siemens S7-1200 CPU 1214C, Tombol Start %I0.0 & Menara Alarm %Q0.5",
-    "DIN-rail (35 mm) CPU 1214C DC/DC/DC, SM 1223 DI/DQ, SM 1231 AI, 24 VDC PSU, %I0.0 Start_PB (NO), %Q0.5 System_Alarm 3-tier stack light/horn, IEC 60204-1 blue/red wiring + PE earth. 10 IEC 61131-3 SCL modules verified via 10,000-scan Python invariant fuzzer (0 mutex overlaps).",
-    "CPU 1214C DC/DC/DC pada rel DIN 35 mm, SM 1223 DI/DQ, SM 1231 AI, catu daya 24 VDC, tombol Start_PB %I0.0 (NO), menara lampu/klakson System_Alarm %Q0.5, kabel biru/merah IEC 60204-1 + pembumian PE. 10 modul SCL IEC 61131-3 diverifikasi fuzzer invarian Python 10.000 pindai (0 tumpang tindih).",
+    "Siemens S7-1200 CPU 1214C Rack, KTP400 HMI, 2P MCB & %Q0.5 Stack Light",
+    "Rak PLC Siemens S7-1200 CPU 1214C, HMI KTP400, MCB 2P & Menara Alarm %Q0.5",
+    "DIN-rail (35 mm) CPU 1214C DC/DC/DC, SM 1223 DI/DQ, SM 1231 AI, SITOP 24 VDC PSU, 2-pole MCB breaker, SIMATIC KTP400 Basic HMI bezel, %I0.0 Start_PB (NO), %Q0.5 System_Alarm 3-tier stack light/horn, IEC 60204-1 blue/red wiring + PE earth. 10 IEC 61131-3 SCL modules verified via 10,000-scan Python invariant fuzzer (0 mutex overlaps).",
+    "CPU 1214C DC/DC/DC pada rel DIN 35 mm, SM 1223 DI/DQ, SM 1231 AI, catu daya SITOP 24 VDC, MCB 2 kutub, bezel HMI SIMATIC KTP400 Basic, tombol Start_PB %I0.0 (NO), menara lampu/klakson System_Alarm %Q0.5, kabel biru/merah IEC 60204-1 + pembumian PE. 10 modul SCL IEC 61131-3 diverifikasi fuzzer invarian Python 10.000 pindai (0 tumpang tindih).",
     "[Python Fuzzer Simulation]",
     pinout_ref="pinout_05",
 )
@@ -612,8 +715,8 @@ tag_part_meta(
     "sensor_i02_photoelectric",
     "Photoelectric Bottle Sensor (%I0.2 Bottle_Sensor)",
     "Sensor Botol Fotolistrik (%I0.2 Bottle_Sensor)",
-    "Through-beam optical emitter/receiver pair aligned at x = 0.0 filling axis. Rising edge sets #statDwellActive, halts %Q0.0 Conveyor_Drive, and initiates 5 s TON fill dwell for %Q0.1.",
-    "Pasangan pemancar/penerima fotolistrik sejajar sumbu pengisian x = 0,0. Tepi naik mengaktifkan #statDwellActive, menghentikan konveyor %Q0.0, dan memulai jeda isi TON 5 s untuk %Q0.1.",
+    "Through-beam optical emitter/receiver pair aligned at x = 0.0 filling axis. Rising edge sets #statDwellActive, halts %Q0.0 Conveyor_Drive, and initiates 5.0 s TON fill dwell for %Q0.1.",
+    "Pasangan pemancar/penerima fotolistrik sejajar sumbu pengisian x = 0,0. Tepi naik mengaktifkan #statDwellActive, menghentikan konveyor %Q0.0, dan memulai jeda isi TON 5,0 s untuk %Q0.1.",
     "[As-Built]",
     pinout_ref="pinout_05",
 )
@@ -635,9 +738,8 @@ tag_part_meta(
 
 # ==================================================================
 # 3. Sanitary Stainless Pasteurization Tank (X-Ray Shell + Solid
-#    Internal %Q0.4 Copper Coil, %IW64 PT100, %IW66 Level, %Q0.6 Refill
-#    & %Q0.1 Pneumatic Filling Nozzle)
-#    Strictly s_metal across shell (1 dc) & solid internals (1 dc) + fx_fluid_stream (1 dc).
+#    Internal %Q0.4 Copper Coil, %IW64 PT100, %IW66 Level & %Q0.6 Refill)
+#    Strictly s_metal across shell (1 dc) & solid internals (1 dc).
 # ==================================================================
 grp_tank = make_group("grp_heater_tank", loc=(0.0, 0.0, 0.0), parent=root, explode=(0.55, 0.45, -0.35))
 TANK_X, TANK_Y = 1.24, 0.86
@@ -702,7 +804,7 @@ _add_helix_coil(
     "tank_q04_copper_helix", TANK_X, TANK_Y,
     z_bot=TANK_BOT_Z + 0.15, z_top=TANK_BOT_Z + 0.65,
     coil_r=0.295, turns=5, tube_r=0.023,
-    parent=grp_tank, mat=m["copper"], pts_per_turn=24, segs_rad=12,
+    parent=grp_tank, mat=m["copper"], pts_per_turn=16, segs_rad=12,
 )
 for bi in range(3):
     ba = (bi / 3.0) * math.pi * 2.0 + 0.35
@@ -765,65 +867,17 @@ _add_triclamp_union("refill_tc_in", (TANK_X + 0.24, TANK_Y + 0.14, TANK_BOT_Z + 
 # Pipe support tie bracket connecting riser to tank body
 add_box("refill_pipe_brace", (0.24, 0.036, 0.036), (TANK_X + 0.52, RF_Y, TANK_BOT_Z + 0.58), mat=m["steel_dark"], parent=grp_tank, bevel=0.004, bevel_segments=1)
 
-# --- 3F. Sanitary Feed Pipeline, Tri-Clamp Unions, Gantry Mast & %Q0.1 Pneumatic Filling Nozzle ---
+# --- 3F. Sanitary Feed Pipeline & Tank Outlet Tri-Clamp Union ---
 pipe_pts = [
     (TANK_X, TANK_Y, TANK_BOT_Z + 0.06),
     (TANK_X, TANK_Y - 0.58, TANK_BOT_Z + 0.06),
     (TANK_X, TANK_Y - 0.58, NOZ_Z + 0.30),
     (0.0, TANK_Y - 0.58, NOZ_Z + 0.30),
     (0.0, CONV_Y, NOZ_Z + 0.30),
-    (0.0, CONV_Y, NOZ_Z + 0.10),
+    (0.0, CONV_Y, NOZ_Z + 0.155),
 ]
 add_tube_path("feed_pipe", pipe_pts, radius=0.042, segs_rad=14, mat=m["brushed_alu"], parent=grp_tank)
 _add_triclamp_union("tc_tank_out", (TANK_X, TANK_Y - 0.58, TANK_BOT_Z + 0.22), (0, 0, 0), grp_tank, m, r_pipe=0.042)
-_add_triclamp_union("tc_gantry_in", (0.0, CONV_Y, NOZ_Z + 0.14), (0, 0, 0), grp_tank, m, r_pipe=0.042)
-
-# Heavy stainless nozzle gantry mast, floor anchor pad, gusset & cantilever arm
-add_box("gantry_base_pad", (0.28, 0.28, 0.036), (0.0, 0.26, GROUND_Z + 0.018), mat=m["chassis"], parent=grp_tank, bevel=0.008, bevel_segments=2)
-for gx in (-0.10, 0.10):
-    for gy in (-0.10, 0.10):
-        add_hex_bolt(f"gantry_bolt_{gx}_{gy}", r=0.015, h=0.016, loc=(gx, 0.26 + gy, GROUND_Z + 0.044), mat=m["steel"], parent=grp_tank)
-add_box("nozzle_gantry_post", (0.088, 0.088, 1.44), (0.0, 0.26, GROUND_Z + 0.74), mat=m["steel_dark"], parent=grp_tank, bevel=0.010, bevel_segments=2)
-add_box("nozzle_gantry_arm", (0.092, 0.84, 0.082), (0.0, -0.10, NOZ_Z + 0.30), mat=m["steel_dark"], parent=grp_tank, bevel=0.010, bevel_segments=2)
-add_box("nozzle_gantry_gusset", (0.048, 0.24, 0.24), (0.0, 0.12, NOZ_Z + 0.15), mat=m["steel"], parent=grp_tank, bevel=0.006, bevel_segments=1)
-add_box("nozzle_arm_clamp", (0.145, 0.145, 0.072), (0.0, CONV_Y, NOZ_Z + 0.28), mat=m["cast_iron"], parent=grp_tank, bevel=0.006, bevel_segments=1)
-
-# %Q0.1 Pneumatic Filling Solenoid Valve Actuator + Tie-Rods + Pilot Block + Anti-Drip Sanitary Nozzle
-add_cyl("q01_pneu_cyl", 0.082, 0.082, 0.22, 24, (0.0, CONV_Y, NOZ_Z + 0.44), mat=m["anodized_teal"], parent=grp_tank, bevel_caps=0.008)
-for ez in (NOZ_Z + 0.335, NOZ_Z + 0.545):
-    add_cyl(f"q01_endcap_{ez}", 0.092, 0.092, 0.028, 24, (0.0, CONV_Y, ez), mat=m["steel_dark"], parent=grp_tank, bevel_caps=0.004)
-for ti in range(4):
-    ta = (ti / 4.0) * math.pi * 2.0 + math.pi * 0.25
-    add_cyl(
-        f"q01_tierod_{ti}", 0.008, 0.008, 0.24, 10,
-        (math.cos(ta) * 0.084, CONV_Y + math.sin(ta) * 0.084, NOZ_Z + 0.44),
-        mat=m["steel"], parent=grp_tank,
-    )
-add_cyl("q01_pos_pin", 0.018, 0.018, 0.055, 16, (0.0, CONV_Y, NOZ_Z + 0.585), mat=m["brass"], parent=grp_tank, bevel_caps=0.004)
-add_box("q01_pilot_sol", (0.092, 0.088, 0.115), (-0.125, CONV_Y, NOZ_Z + 0.44), mat=m["powder_dark"], parent=grp_tank, bevel=0.008, bevel_segments=2)
-for pz in (NOZ_Z + 0.39, NOZ_Z + 0.49):
-    add_cyl(f"q01_air_fit_{pz}", 0.014, 0.014, 0.036, 14, (-0.185, CONV_Y, pz), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_tank)
-
-# Sanitary valve body & tapered brass anti-drip filling nozzle tip above inst_bottle_1
-add_cyl("q01_valve_body", 0.072, 0.068, 0.165, 24, (0.0, CONV_Y, NOZ_Z + 0.055), mat=m["brushed_alu"], parent=grp_tank, bevel_caps=0.006)
-add_cyl("valve_nozzle_tip", 0.062, 0.032, 0.185, 24, (0.0, CONV_Y, NOZ_Z - 0.095), mat=m["brass"], parent=grp_tank, bevel_caps=0.005)
-add_cyl("valve_nozzle_spout", 0.030, 0.026, 0.065, 20, (0.0, CONV_Y, NOZ_Z - 0.195), mat=m["steel"], parent=grp_tank, bevel_caps=0.003)
-
-# Animated milk fluid stream (%Q0.1 Filling_Solenoid)
-fx_fluid = add_cyl(
-    "fx_fluid_stream", 0.022, 0.022, 0.40, 16, (0.0, CONV_Y, BELT_TOP_Z + 0.54),
-    mat=m["led_blue"], parent=grp_tank,
-)
-tag_part_meta(
-    fx_fluid,
-    "nozzle_q01_filling_solenoid",
-    "Pneumatic Filling Nozzle & Stream (%Q0.1 Filling_Solenoid)",
-    "Nozel Pengisian Pneumatik & Aliran Susu (%Q0.1 Filling_Solenoid)",
-    "Sanitary pneumatic/solenoid dispensing valve (%Q0.1) over x = 0.0 bottle axis. Opens for 5 s TON volumetric dwell strictly when %Q0.0 Conveyor_Drive is OFF and %I0.1 NC E-Stop is healthy.",
-    "Katup dispenser pneumatik/solenoid sanitasi (%Q0.1) di sumbu botol x = 0,0. Terbuka selama jeda volumetrik TON 5 s ketat saat konveyor %Q0.0 mati dan E-Stop NC %I0.1 sehat.",
-    "[Python Fuzzer Simulation]",
-    pinout_ref="pinout_05",
-)
 
 merge_static_children(grp_tank, shell_name="grp_heater_tank_shell")
 ground_to_z(grp_tank, GROUND_Z)
@@ -833,8 +887,8 @@ tag_part_meta(
     "tank_thermal_level_loop",
     "Pasteurization Heater (%Q0.4), %IW64 PT100, %IW66 Level & %Q0.6 Refill",
     "Pemanas Pasteurisasi (%Q0.4), PT100 %IW64, Level %IW66 & Isi Ulang %Q0.6",
-    "Internal copper helical immersion heater (%Q0.4 < 63.0 °C), %IW64 Tank_Temp_Raw PT100 (0-27648 -> °C), %IW66 Tank_Level_Raw capacitive/float transducer (0-27648 -> 0-200 L), and %Q0.6 Refill_Valve (< 50.0 L, also triggers %Q0.5 System_Alarm).",
-    "Koil pemanas celup tembaga heliks internal (%Q0.4 < 63,0 °C), probe PT100 Tank_Temp_Raw %IW64 (0-27648 -> °C), transduser level Tank_Level_Raw %IW66 (0-27648 -> 0-200 L), dan katup isi ulang Refill_Valve %Q0.6 (< 50,0 L, memicu alarm %Q0.5).",
+    "Internal copper helical immersion heater (%Q0.4 < 63.0 °C), %IW64 Tank_Temp_Raw PT100 (0-27648 -> °C), %IW66 Tank_Level_Raw capacitive/float transducer (0-27648 -> 0-200 L), and %Q0.6 Refill_Valve (< 50.0 L -> triggers %Q0.6 refill & %Q0.5 System_Alarm).",
+    "Koil pemanas celup tembaga heliks internal (%Q0.4 < 63,0 °C), probe PT100 Tank_Temp_Raw %IW64 (0-27648 -> °C), transduser level Tank_Level_Raw %IW66 (0-27648 -> 0-200 L), dan katup isi ulang Refill_Valve %Q0.6 (< 50,0 L -> mengaktifkan isi ulang %Q0.6 & alarm %Q0.5).",
     "[Python Fuzzer Simulation]",
     pinout_ref="pinout_05",
 )
@@ -852,10 +906,93 @@ if "grp_heater_tank_shell" in bpy.data.objects:
 
 
 # ==================================================================
-# 4. Active Open Dairy Bottle on Conveyor (inst_bottle_1 + fx_fill_level)
+# 4. Dedicated Stainless Filling Gantry, %Q0.1 Pneumatic Solenoid
+#    Actuator, Anti-Drip Nozzle & fx_fluid_stream
+#    Strictly s_metal (1 merged mesh -> 1 prim, 1 dc) + fx_fluid_stream (1 dc).
+# ==================================================================
+grp_filling_gantry = make_group("grp_filling_gantry", loc=(0.0, 0.0, 0.0), parent=root, explode=(0.0, 0.42, 0.48))
+
+# Heavy stainless nozzle gantry mast, floor anchor pad, gusset & cantilever arm
+add_box("gantry_base_pad", (0.28, 0.28, 0.036), (0.0, 0.26, GROUND_Z + 0.018), mat=m["chassis"], parent=grp_filling_gantry, bevel=0.008, bevel_segments=2)
+for gx in (-0.10, 0.10):
+    for gy in (-0.10, 0.10):
+        add_hex_bolt(f"gantry_bolt_{gx}_{gy}", r=0.015, h=0.016, loc=(gx, 0.26 + gy, GROUND_Z + 0.044), mat=m["steel"], parent=grp_filling_gantry)
+add_box("nozzle_gantry_post", (0.088, 0.088, 1.62), (0.0, 0.26, GROUND_Z + 0.846), mat=m["steel_dark"], parent=grp_filling_gantry, bevel=0.010, bevel_segments=2)
+add_box("nozzle_gantry_cap", (0.112, 0.112, 0.022), (0.0, 0.26, NOZ_Z + 0.345), mat=m["steel"], parent=grp_filling_gantry, bevel=0.004, bevel_segments=1)
+add_box("nozzle_gantry_arm", (0.092, 0.80, 0.082), (0.0, -0.09, NOZ_Z + 0.30), mat=m["steel_dark"], parent=grp_filling_gantry, bevel=0.010, bevel_segments=2)
+add_box("nozzle_gantry_gusset", (0.048, 0.24, 0.24), (0.0, 0.12, NOZ_Z + 0.15), mat=m["steel"], parent=grp_filling_gantry, bevel=0.006, bevel_segments=1)
+add_box("nozzle_arm_clamp", (0.145, 0.145, 0.072), (0.0, CONV_Y, NOZ_Z + 0.28), mat=m["cast_iron"], parent=grp_filling_gantry, bevel=0.006, bevel_segments=1)
+
+# Sanitary inlet tri-clamp union above %Q0.1 valve body
+_add_triclamp_union("tc_gantry_in", (0.0, CONV_Y, NOZ_Z + 0.14), (0, 0, 0), grp_filling_gantry, m, r_pipe=0.042)
+
+# %Q0.1 Pneumatic Filling Solenoid Valve Actuator + Tie-Rods + Pilot Block + Anti-Drip Sanitary Nozzle
+add_cyl("q01_pneu_cyl", 0.082, 0.082, 0.22, 24, (0.0, CONV_Y, NOZ_Z + 0.44), mat=m["anodized_teal"], parent=grp_filling_gantry, bevel_caps=0.008)
+for ez in (NOZ_Z + 0.335, NOZ_Z + 0.545):
+    add_cyl(f"q01_endcap_{ez}", 0.092, 0.092, 0.028, 24, (0.0, CONV_Y, ez), mat=m["steel_dark"], parent=grp_filling_gantry, bevel_caps=0.004)
+for ti in range(4):
+    ta = (ti / 4.0) * math.pi * 2.0 + math.pi * 0.25
+    add_cyl(
+        f"q01_tierod_{ti}", 0.008, 0.008, 0.24, 10,
+        (math.cos(ta) * 0.084, CONV_Y + math.sin(ta) * 0.084, NOZ_Z + 0.44),
+        mat=m["steel"], parent=grp_filling_gantry,
+    )
+add_cyl("q01_pos_pin", 0.018, 0.018, 0.055, 16, (0.0, CONV_Y, NOZ_Z + 0.585), mat=m["brass"], parent=grp_filling_gantry, bevel_caps=0.004)
+add_box("q01_pilot_sol", (0.092, 0.088, 0.115), (-0.125, CONV_Y, NOZ_Z + 0.44), mat=m["powder_dark"], parent=grp_filling_gantry, bevel=0.008, bevel_segments=2)
+for pz in (NOZ_Z + 0.39, NOZ_Z + 0.49):
+    add_cyl(f"q01_air_fit_{pz}", 0.014, 0.014, 0.036, 14, (-0.185, CONV_Y, pz), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_filling_gantry)
+add_tube_path(
+    "q01_pneu_supply_line",
+    [
+        (-0.20, CONV_Y, NOZ_Z + 0.39),
+        (-0.20, 0.18, NOZ_Z + 0.36),
+        (-0.06, 0.26, NOZ_Z + 0.24),
+        (-0.06, 0.26, GROUND_Z + 0.06),
+    ],
+    radius=0.012, segs_rad=10, mat=m["steel_dark"], parent=grp_filling_gantry,
+)
+
+# Sanitary valve body & tapered brass anti-drip filling nozzle tip above inst_bottle_1
+add_cyl("q01_valve_body", 0.072, 0.068, 0.165, 24, (0.0, CONV_Y, NOZ_Z + 0.055), mat=m["brushed_alu"], parent=grp_filling_gantry, bevel_caps=0.006)
+add_cyl("valve_nozzle_tip", 0.062, 0.032, 0.185, 24, (0.0, CONV_Y, NOZ_Z - 0.095), mat=m["brass"], parent=grp_filling_gantry, bevel_caps=0.005)
+add_cyl("valve_nozzle_spout", 0.030, 0.026, 0.065, 20, (0.0, CONV_Y, NOZ_Z - 0.195), mat=m["steel"], parent=grp_filling_gantry, bevel_caps=0.003)
+
+# Animated milk fluid stream (%Q0.1 Filling_Solenoid)
+fx_fluid = add_cyl(
+    "fx_fluid_stream", 0.022, 0.022, 0.40, 16, (0.0, CONV_Y, BELT_TOP_Z + 0.54),
+    mat=m["led_blue"], parent=grp_filling_gantry,
+)
+tag_part_meta(
+    fx_fluid,
+    "nozzle_q01_filling_solenoid",
+    "Pneumatic Filling Nozzle & Stream (%Q0.1 Filling_Solenoid)",
+    "Nozel Pengisian Pneumatik & Aliran Susu (%Q0.1 Filling_Solenoid)",
+    "Sanitary pneumatic/solenoid dispensing valve (%Q0.1) over x = 0.0 bottle axis. Opens for 5.0 s TON volumetric dwell strictly when %Q0.0 Conveyor_Drive is OFF and %I0.1 NC E-Stop is healthy.",
+    "Katup dispenser pneumatik/solenoid sanitasi (%Q0.1) di sumbu botol x = 0,0. Terbuka selama jeda volumetrik TON 5,0 s ketat saat konveyor %Q0.0 mati dan E-Stop NC %I0.1 sehat.",
+    "[Python Fuzzer Simulation]",
+    pinout_ref="pinout_05",
+)
+
+merge_static_children(grp_filling_gantry)
+ground_to_z(grp_filling_gantry, GROUND_Z)
+
+tag_part_meta(
+    grp_filling_gantry,
+    "filling_gantry_q01_assembly",
+    "Stainless Filling Gantry & %Q0.1 Pneumatic Solenoid Actuator",
+    "Gantry Pengisian Baja Tahan Karat & Aktuator Solenoid Pneumatik %Q0.1",
+    "304 stainless cantilever gantry mast with sanitary tri-clamp union, %Q0.1 pneumatic filling solenoid actuator, pilot valve block, and tapered brass anti-drip nozzle aligned at x = 0.0 (5.0 s TON fill dwell mutually exclusive with %Q0.0 conveyor).",
+    "Tiang gantry kantilever baja tahan karat 304 dengan sambungan tri-clamp sanitasi, aktuator solenoid pengisian pneumatik %Q0.1, blok katup pilot, dan nozel antitetes kuningan tirus pada sumbu x = 0,0 (jeda isi TON 5,0 s saling kunci dengan konveyor %Q0.0).",
+    "[Python Fuzzer Simulation]",
+    pinout_ref="pinout_05",
+)
+
+
+# ==================================================================
+# 5. Active Open Dairy Bottle on Conveyor (inst_bottle_1 + fx_fill_level)
 #    Translates along x in [-1.65, +1.75] via pbr-viewer.js.
 # ==================================================================
-grp_bot = make_group("grp_bottles", loc=(0.0, CONV_Y, BELT_TOP_Z), parent=root)
+grp_bot = make_group("grp_bottles", loc=(0.0, CONV_Y, BELT_TOP_Z), parent=root, explode=(0.0, -0.45, 0.35))
 
 b1 = make_group("inst_bottle_1", loc=(-1.35, 0.0, 0.0), parent=grp_bot)
 add_cyl("b1_base", 0.130, 0.136, 0.045, 28, (0.0, 0.0, 0.0225), mat=m["glass_clear"], parent=b1, bevel_caps=0.008)
@@ -885,10 +1022,10 @@ tag_part_meta(
 tag_part_meta(
     fx_fill,
     "bottle_volumetric_fill",
-    "5 s Volumetric Milk Fill Column (%Q0.1 TON Dwell)",
-    "Kolom Isi Susu Volumetrik 5 s (Jeda TON %Q0.1)",
-    "Dynamic volumetric fill column driven by 5 s tonFillDwell (%Q0.1) using pasteurized milk regulated by %IW64/%Q0.4 (< 63.0 °C) and %IW66/%Q0.6 (< 50.0 L).",
-    "Kolom isi volumetrik dinamis oleh pewaktu tonFillDwell 5 s (%Q0.1) dengan susu pasteurisasi teratur melalui %IW64/%Q0.4 (< 63,0 °C) dan %IW66/%Q0.6 (< 50,0 L).",
+    "5.0 s Volumetric Milk Fill Column (%Q0.1 TON Dwell)",
+    "Kolom Isi Susu Volumetrik 5,0 s (Jeda TON %Q0.1)",
+    "Dynamic volumetric fill column driven by 5.0 s tonFillDwell (%Q0.1) using pasteurized milk regulated by %IW64/%Q0.4 (< 63.0 °C) and %IW66/%Q0.6 (< 50.0 L -> %Q0.6 refill & %Q0.5 alarm).",
+    "Kolom isi volumetrik dinamis oleh pewaktu tonFillDwell 5,0 s (%Q0.1) dengan susu pasteurisasi teratur melalui %IW64/%Q0.4 (< 63,0 °C) dan %IW66/%Q0.6 (< 50,0 L -> isi ulang %Q0.6 & alarm %Q0.5).",
     "[Python Fuzzer Simulation]",
     pinout_ref="pinout_05",
 )

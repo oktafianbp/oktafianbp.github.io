@@ -295,7 +295,133 @@
             "detail": "`firmware/sistemproteksimotor_pm2230.ino` (Float32 ABCD bawaan; toggle manual CDAB lewat NVS/HTTP/Serial)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-M1",
+          "part": "Motor Kompresor Udara Industri 3-Fasa (Basis Referensi IE3)",
+          "rating": "15 kW (20 HP), 380 VAC, 50 Hz, 29,14 A FLA (PF 0,85, eta 0,92)",
+          "rationale": "Firmware as-built memakai basis poros 25,64 A (PF 0,889, eta 1,00); arus IE3 29,14 A FLA (16,30 kW P_in) menjadi acuan pelat nama untuk penskalaan ulang Rev B.",
+          "tier": "IE3 Reference",
+          "focus_node": "motor_15kw_stator"
+        },
+        {
+          "ref": "-KM1",
+          "part": "Kontaktor Utama Fuji Electric SC-N2",
+          "rating": "40 A AC-3 (18,5 kW @ 380 VAC), Ith 60 A, koil 220 VAC",
+          "rationale": "Memberi margin sakelar IEC 60947-4-1 AC-3 di atas 25,64 A as-built dan 29,14 A IE3 FLA; lonjakan awal DOL 180 A divalidasi melalui Simulasi.",
+          "tier": "As-Built Bench",
+          "focus_node": "contactor_fuji_scn2"
+        },
+        {
+          "ref": "-P1",
+          "part": "Schneider EasyLogic PM2230 + 3x Trafo Arus METSECT5MA030",
+          "rating": "METSEPM2230 Kelas 0,5S; 3x CT 300/5 A IEC 61869-2 Kelas 0,5",
+          "rationale": "CT 300/5 A menjaga ruang ukur saat start DOL ~150-180 A (beroperasi di 8,5%-9,7% In pada beban tunak, sedikit di bawah batas akurasi 10% In); RS-485 Term 22/23/25.",
+          "tier": "As-Built Bench",
+          "focus_node": "scada_lv_bay"
+        },
+        {
+          "ref": "-BT1",
+          "part": "Sensor RTD Stator PT100 3-Kabel + Konverter SPI MAX31865",
+          "rating": "IEC 60751 +/-0,5 °C; Trip >= 100,0 °C (filter gangguan 3,0 s)",
+          "rationale": "Memantau suhu belitan stator kompresor melalui bus VSPI (GPIO 5/18/19/23) secara terpisah dari telemetri arus fasa.",
+          "tier": "As-Built Bench",
+          "focus_node": "pt100_rtd_probe"
+        },
+        {
+          "ref": "-K1",
+          "part": "Penghalang Relai Optokopler EL817 2-Kanal + Buzzer Alarm 5 V",
+          "rating": "Isolasi 5 kV (GPIO 26 koil, GPIO 32 lampu, GPIO 27 buzzer)",
+          "rationale": "Mengisolasi logika ESP32 3,3 V dari transien koil SC-N2 220 VAC; jalur kabel HV/Relai kiri dipisah fisik dari jalur LV kanan.",
+          "tier": "As-Built Bench",
+          "focus_node": "el817_5kv_barrier"
+        },
+        {
+          "ref": "-A1",
+          "part": "Kontroler Dual-Core ESP32 + LCD I2C 16x2 + MAX485 (Shifter Rev B)",
+          "rating": "Core 1 loop proteksi 500 ms; Core 0 Web HMI 10 ms; RX 5 V -> 3,3 V",
+          "rationale": "As-built memakai kait gangguan NVS + debounce kustom 7,0 s (>= 29,49 A); Rev B menambah level shifter MAX485 5 V -> 3,3 V pada RO -> GPIO 16 (atau MAX3485 3,3 V).",
+          "tier": "Rev B",
+          "focus_node": "esp32_core1_ot_led"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "UART2 RS-485 (GPIO 16 RX / GPIO 17 TX)",
+          "signal": "Diferensial RS-485 A+/B- -> PM2230 Term 22 (D1+) / 23 (D0-) / 25 (Com)",
+          "protocol": "Modbus RTU 9600 bps 8N1 (pilihan ABCD / CDAB)",
+          "scaling_limit": "Reg 3000-3004 I_R/S/T >= 29,49 A; 3020-3024 V < 342,0 atau > 399,0 VAC (7,0 s)",
+          "notes": "Core 1 membaca tiap 500 ms; Rev B menyisipkan level shifter 5 V -> 3,3 V antara RO MAX485 dan GPIO 16."
+        },
+        {
+          "channel": "VSPI (GPIO 5 CS, 18 SCK, 19 MISO, 23 MOSI)",
+          "signal": "Resistansi RTD PT100 3-kabel -> konversi digital MAX31865",
+          "protocol": "Bus perangkat keras VSPI",
+          "scaling_limit": "Trip >= 100,0 °C setelah penolakan gangguan 3,0 s (+/-0,5 °C)",
+          "notes": "Mendukung flag uji meja (ENABLE_PT100_SENSOR = false -> 28,5 °C) saat pengujian meter mandiri."
+        },
+        {
+          "channel": "DO Header Kiri P26 (GPIO 26)",
+          "signal": "Logika 3,3 V -> EL817 CH1 -> Koil A1 Fuji SC-N2",
+          "protocol": "Keluaran Digital Diskrit (Isolasi optik 5 kV)",
+          "scaling_limit": "Memutus koil 220 VAC dalam siklus baca 500 ms pasca-debounce",
+          "notes": "Status trip terkunci di NVS Flash ESP32 agar motor tidak menyala ulang otomatis setelah listrik padam-nyala."
+        },
+        {
+          "channel": "DO Header Kiri P32 & P27 (GPIO 32, GPIO 27)",
+          "signal": "EL817 CH2 -> Lampu pilot SPDT Hijau/Merah & Buzzer aktif 5 V",
+          "protocol": "Keluaran Digital Diskrit",
+          "scaling_limit": "Siklus buzzer 10 s (5 s NYALA / 5 s MATI) saat trip terkunci",
+          "notes": "Indikasi status fisik NO/NC aman-gagal; kabel koil HV dipisah di duct HV/Relai kiri."
+        },
+        {
+          "channel": "Bus I2C (GPIO 21 SDA / GPIO 22 SCL)",
+          "signal": "LCD panel 16x2 karakter melalui ekspander PCF8574",
+          "protocol": "I2C 100 kHz",
+          "scaling_limit": "8 halaman telemetri HMI lokal bergilir pada tick Core 0 (10 ms)",
+          "notes": "Menampilkan I_R/S/T, V_RS/ST/TR, P_total, suhu PT100, serta kode gangguan yang terkunci."
+        },
+        {
+          "channel": "Wi-Fi / HTTP & MQTT (Core 0)",
+          "signal": "HMI Web SCADA Lokal (Port 80) & ThingsBoard Cloud MQTT (Port 1883)",
+          "protocol": "HTTP REST / JSON + MQTT (mutex FreeRTOS)",
+          "scaling_limit": "Reg 3060 P_TOTAL >= 16,50 kW; Reg 3204 E_ACTIVE Int64 Wh",
+          "notes": "ENABLE_THINGSBOARD dapat disetel false pada uji meja luring agar ESP32 tidak tertahan timeout DNS."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "Fault",
+          "scenario": "Arus lebih fasa berkelanjutan (>= 29,49 A as-built) atau beban lebih (>= 16,50 kW)",
+          "expected_behavior": "Core 1 menjalankan debounce kustom 7,0 s (FAULT_VALIDATION_MS = 7000 ms); jika bertahan, memutus EL817 CH1 (GPIO 26), membuka SC-N2, membunyikan buzzer GPIO 27, dan menyimpan kait NVS.",
+          "recovery": "Bebaskan kemacetan mekanis kompresor, pastikan I_R/S/T < 29,49 A dan P_TOTAL < 16,50 kW, lalu lakukan reset NVS eksplisit oleh operator melalui Web SCADA."
+        },
+        {
+          "phase": "SAT",
+          "scenario": "Lonjakan start DOL 180 A vs batas akurasi CT beban tunak (Simulasi / Uji Meja)",
+          "expected_behavior": "Debounce tetap 7,0 s melewati lonjakan DOL singkat (< 7,0 s) dalam Simulasi tanpa trip palsu; CT 300/5 A berada di 8,5%-9,7% In pada arus 25,64-29,14 A.",
+          "recovery": "Pertahankan relai beban lebih termal IEC 60947-4-1 di hulu untuk kurva waktu terbalik; skalakan ulang OVERCURRENT_A ke 115% dari 29,14 A IE3 FLA pada Rev B."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Panas berlebih stator (PT100 >= 100,0 °C) atau gangguan tegangan (< 342,0 VAC atau > 399,0 VAC)",
+          "expected_behavior": "PT100 trip setelah filter gangguan 3,0 s; undervoltage/overvoltage trip setelah debounce 7,0 s kecuali BYPASS_UNDERVOLT_FOR_TEST = true pada uji meja kering.",
+          "recovery": "Pulihkan pendinginan kompresor dan kestabilan suplai 380 VAC; pastikan BYPASS_UNDERVOLT_FOR_TEST = false sebelum pengoperasian lapangan, lalu reset kait NVS."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Siklus daya saat kondisi trip atau ketidakcocokan register/urutan kata RS-485 saat ganti meter",
+          "expected_behavior": "NVS Flash menahan kontaktor SC-N2 tetap terbuka pasca-reboot (mencegah auto-restart berbahaya); CONFIG_MISMATCH muncul bila offset PDU atau urutan kata Float32 tidak cocok.",
+          "recovery": "Periksa poros dan rotor mekanis sebelum reset NVS; ubah toggle offset PDU -1 / 0 dan urutan kata ABCD / CDAB di Web SCADA tanpa memprogram ulang firmware."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "Pin RO TTL 5 V MAX485 terhubung langsung ke GPIO 16 ESP32 3,3 V (Audit As-Built)",
+          "expected_behavior": "Prototipe meja bekerja jangka pendek tetapi membebani GPIO 16 dengan tegangan lebih 5 V; transien sakelar koil dapat memicu METER_SENSOR_ERROR sesaat bila common mengambang.",
+          "recovery": "Pasang level shifter dua arah MAX485 5 V -> 3,3 V Rev B (atau pembagi resistor 1k/2k / MAX3485 3,3 V) dan ikat common EIA/TIA-485-A ke Terminal 25 PM2230."
+        }
+      ]
     },
     "pln-20kv-pdkb": {
       "badge": "DISTRIBUSI UTILITAS 20 kV · IEEE 1366",
@@ -531,7 +657,112 @@
             "detail": "`src/ieee1366_pdkb_analyzer.py` & `tests/test_power_and_solar_metrics.py` (`power-grid-pdkb-and-solar-pv-engineering`)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-F1",
+          "part": "Penyulang Distribusi Tegangan Menengah 20 kV (SUTM & SKTM)",
+          "rating": "Nominal 20 kV 3-fasa, jaringan wilayah Jawa Tengah",
+          "rationale": "Saluran trunk distribusi utama yang diinspeksi untuk jarak bebas konduktor, pencegahan flashover isolator, dan keandalan terminasi selama kerja praktik Okt-Nov 2024.",
+          "tier": "As-Built Field",
+          "focus_node": "wires_20kv_sutm"
+        },
+        {
+          "ref": "-Q1",
+          "part": "Pemutus Tenaga (PMT), Load Break Switch (LBS) & Disconnecting Switch (DS) 20 kV",
+          "rating": "Peralatan hubung & proteksi kelas 20 kV",
+          "rationale": "Memverifikasi kesiapan relai proteksi dan urutan manuver; mencatat 0 pemadaman di penyulang tugas selama siaga keandalan PEPARNAS XVII.",
+          "tier": "As-Built Field",
+          "focus_node": "pmt_lbs_ds_switchgear"
+        },
+        {
+          "ref": "-T1",
+          "part": "Transformator Distribusi 20 kV / 400 V (Tiang & Kios)",
+          "rating": "Primer 20 kV / sekunder 400 V, isolasi minyak",
+          "rationale": "Diagnostik lapangan meliputi ketinggian minyak dielektrik, keutuhan bushing porselen, kontinuitas pembumian, dan keseimbangan beban 3-fasa.",
+          "tier": "As-Built Field",
+          "focus_node": "trafo_20kv_400v"
+        },
+        {
+          "ref": "-W1",
+          "part": "Perangkat Bypass Bertegangan & Jumper Pekerjaan Dalam Keadaan Bertegangan (PDKB)",
+          "rating": "Pekerjaan bertegangan 20 kV (SOP K3 PDKB)",
+          "rationale": "Memungkinkan pemasangan jumper dan penggantian isolator tanpa memadamkan pelanggan hilir, mendorong penurunan Window A dengan 0 insiden HSE/K3.",
+          "tier": "As-Built Field",
+          "focus_node": "pdkb_bypass_jumper"
+        },
+        {
+          "ref": "-L1",
+          "part": "Buku Besar Keandalan IEEE 1366 Window A & Ruang Lingkup K3",
+          "rating": "5 bulan lengkap (Jan + Mar-Jun 2024): SAIDI -53,4%, SAIFI -68,4%",
+          "rationale": "Menyeragamkan SAIDI (98,75 -> 45,97) dan SAIFI (7,15 -> 2,26) pada 5 bulan berbaseline lengkap; mengecualikan Feb yang tidak lengkap dan menandai kWh kumulatif UNVERIFIED_PENDING_LEDGER.",
+          "tier": "As-Built Field",
+          "focus_node": "pdkb_boom_truck"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "Indeks SAIDI Window A (Jan + Mar-Jun 2024)",
+          "signal": "Durasi padam pelanggan per bulan (5 bulan berbaseline lengkap)",
+          "protocol": "Ledger CSV IEEE 1366 (pln_20kv_pdkb_2024.csv)",
+          "scaling_limit": "98,75 -> 45,97 menit/pelanggan (-53,4% agregat; -53,45% eksak)",
+          "notes": "Februari dikecualikan karena saidi_without_pdkb_min kosong dan saidi_with_pdkb_min bertanda '?'."
+        },
+        {
+          "channel": "Indeks SAIFI Window A (Jan + Mar-Jun 2024)",
+          "signal": "Frekuensi gangguan per pelanggan (5 bulan berbaseline lengkap)",
+          "protocol": "Ledger CSV IEEE 1366 (ieee1366_pdkb_analyzer.py)",
+          "scaling_limit": "7,15 -> 2,26 kali/pelanggan (-68,4% agregat; -68,39% eksak)",
+          "notes": "Dievaluasi pada jendela bulan Window A yang persis sama dengan SAIDI agar pembanding seragam."
+        },
+        {
+          "channel": "Penurunan Bulanan Puncak Window A (Jun 2024)",
+          "signal": "Penurunan SAIDI dan SAIFI satu bulan saat intervensi bertegangan",
+          "protocol": "Log Operasi Lapangan -> CSV Anonim",
+          "scaling_limit": "SAIDI 14,00 -> 5,36 menit/pelanggan; SAIFI 1,38 -> 0,38 kali/pelanggan",
+          "notes": "Kolom tarif komersial, pendapatan, dan jumlah pelanggan dihilangkan demi kerahasiaan utilitas."
+        },
+        {
+          "channel": "Siaga PEPARNAS XVII & Telemetri K3",
+          "signal": "Verifikasi kesiapan PMT/LBS/DS 20 kV dan kesehatan penyulang",
+          "protocol": "Daftar Periksa Dispatch & Izin Kerja K3",
+          "scaling_limit": "0 pemadaman penyulang; 0 insiden keselamatan HSE/K3",
+          "notes": "Pemeriksaan minyak, bushing, pembumian, dan keseimbangan beban diselesaikan sebelum masa siaga."
+        },
+        {
+          "channel": "Gerbang Integritas Energi & Jumlah Operasi",
+          "signal": "Rekonsiliasi kWh terselamatkan dan total titik intervensi",
+          "protocol": "Pemeriksaan Integritas CI Python (DISCREPANCY_STATUS)",
+          "scaling_limit": "UNVERIFIED_PENDING_LEDGER (ditahan dari klaim angka utama)",
+          "notes": "Ditahan sampai baris CSV bulanan dicocokkan halaman demi halaman dengan buku besar fisik bertanda tangan."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "Audit",
+          "scenario": "Baris Februari 2024 tidak memiliki baseline saidi_without_pdkb_min dan memuat angka 14,00?",
+          "expected_behavior": "ieee1366_pdkb_analyzer.py menyaring keluar baris Februari yang tidak lengkap agar SAIDI (-53,4%) dan SAIFI (-68,4%) memakai satu baseline Window A 5 bulan.",
+          "recovery": "Pertahankan pengecualian Februari dalam agregat Window A dan verifikasi lembar logbook fisik sebelum mengembalikan rekapitulasi 6 bulan."
+        },
+        {
+          "phase": "SAT",
+          "scenario": "Penyulang 20 kV memerlukan penggantian isolator atau jumper tanpa memadamkan beban hilir",
+          "expected_behavior": "Bypass bertegangan PDKB menjaga kontinuitas penyaluran listrik selama intervensi, menekan durasi padam terencana pada pekerjaan Window A.",
+          "recovery": "Pastikan APD berisolasi K3, jarak aman fasa, serta koordinasi proteksi PMT/LBS sebelum bypass; catat 0 insiden HSE/K3 setelah pekerjaan selesai."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Pemeriksaan kesiapan siaga PEPARNAS XVII pada trafo dan kubikel 20 kV",
+          "expected_behavior": "Ketinggian minyak trafo, kondisi bushing, kontinuitas pembumian, dan keseimbangan beban lolos inspeksi; PMT/LBS/DS bertahan dengan 0 pemadaman.",
+          "recovery": "Eskalasi temuan minyak rendah, retakan bushing, atau ketimpangan beban berlebih ke jadwal pemeliharaan di luar masa siaga."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "Total ringkasan lama berselisih dengan penjumlahan baris CSV bulanan",
+          "expected_behavior": "Penganalisis menandai cumulative_kwh_status dan operation_count_status sebagai UNVERIFIED_PENDING_LEDGER untuk menahan klaim publik yang belum cocok.",
+          "recovery": "Lakukan rekonsiliasi halaman demi halaman terhadap buku besar kerja praktik bertanda tangan sebelum menerbitkan angka kWh kumulatif."
+        }
+      ]
     },
     "kkn-rth-cingkrang-solar": {
       "badge": "KAJIAN PJU LED SURYA PENGABDIAN · DOI JUPAMU",
@@ -750,7 +981,7 @@
           },
           {
             "lead": "Lapangan vs Simulasi",
-            "detail": "6 tiang & ~11-12 jam/malam (~1 pekan) = Lapangan; kurva otonomi mendung `offgrid_pv_sizer.py` = Simulasi"
+            "detail": "6 tiang & ~11-12 jam/malam (~1 pekan) = Lapangan; kurva otonomi mendung `src/offgrid_pv_sizer.py` = Simulasi"
           },
           {
             "lead": "Disiplin Sumber Primer",
@@ -761,7 +992,112 @@
             "detail": "`src/offgrid_pv_sizer.py` (`power-grid-pdkb-and-solar-pv-engineering`) & DOI JUPAMU `10.66031/jupamu.v1i3.297`"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-PV1",
+          "part": "Modul Panel Surya Off-Grid (6x Titik Penerangan RTH Cingkrang)",
+          "rating": "Pemanenan energi surya DC mandiri (2 Panggung, 2 Taman, 2 Parkir)",
+          "rationale": "Mengisi baterai tiap tiang pada siang hari untuk enam titik penerangan ruang terbuka hijau di RTH Cingkrang, Gunung Kidul (JUPAMU 1(3), DOI 10.66031/jupamu.v1i3.297).",
+          "tier": "As-Built Field",
+          "focus_node": "lamps_all"
+        },
+        {
+          "ref": "-B1",
+          "part": "Sensor Senja LDR Otomatis (Dusk-to-Dawn) & Kontrol Pengisian",
+          "rating": "Sakelar otomatis nyala senja / mati fajar",
+          "rationale": "Mengotomasi penyalaan malam tanpa sakelar manual di zona Panggung, Taman, dan Parkir; pemantauan IoT murni sebatas usulan pengembangan ke depan.",
+          "tier": "As-Built Field",
+          "focus_node": "cones_all"
+        },
+        {
+          "ref": "-G1",
+          "part": "Paket Baterai Mandiri Tiang (Penyimpanan Per Titik)",
+          "rating": "Menopang nyala ~11-12 jam/malam saat cerah (uji lapangan ~1 pekan)",
+          "rationale": "Menjaga penerangan LED semalam penuh saat cuaca cerah; durasi nyala tercatat lebih singkat saat hari mendung akibat berkurangnya iradiasi.",
+          "tier": "As-Built Field",
+          "focus_node": "zone_panggung"
+        },
+        {
+          "ref": "-E1",
+          "part": "6x Luminer LED Tenaga Surya Luar Ruang (2 Panggung, 2 Taman, 2 Parkir)",
+          "rating": "6 titik penerangan umum LED surya independen",
+          "rationale": "Instalasi kajian pengabdian masyarakat (rekan penulis) yang diuji sekitar satu pekan dan menyala kira-kira 11-12 jam/malam saat cuaca cerah.",
+          "tier": "As-Built Field",
+          "focus_node": "led_lamps_all"
+        },
+        {
+          "ref": "-S1",
+          "part": "Model Penentuan Kapasitas PV/Baterai Eksploratif (offgrid_pv_sizer.py)",
+          "rating": "Simulasi LED 15 W, 11,5 h/malam, ef. 85%, otonomi 2 malam @ 80% DoD",
+          "rationale": "Model simulasi berparameter (202,94 Wh/malam/titik; baterai 507,35 Wh @ 80% DoD) terpisah dari data uji lapangan; telemetri IoT tetap hanya usulan masa depan.",
+          "tier": "Simulation",
+          "focus_node": "zone_parkir"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "Modul PV -> Pengontrol Pengisian",
+          "signal": "Daya pengisian DC siang hari pada 6 tiang mandiri",
+          "protocol": "Bus DC Off-Grid Otonom",
+          "scaling_limit": "Pengisian cuaca cerah menopang ~11-12 jam/malam; lebih singkat saat mendung",
+          "notes": "Diuji sekitar 1 pekan di lapangan pada 2 titik Panggung, 2 Taman, dan 2 Parkir."
+        },
+        {
+          "channel": "Sensor Senja LDR -> Driver LED",
+          "signal": "Ambang cahaya sekitar untuk kendali senja-hingga-fajar",
+          "protocol": "Fotoresistor Analog / Logika Sakelar",
+          "scaling_limit": "Otomatis NYALA saat senja, MATI saat fajar",
+          "notes": "Menghilangkan pengoperasian manual di seluruh 6 titik penerangan publik RTH Cingkrang."
+        },
+        {
+          "channel": "Paket Baterai -> Luminer LED",
+          "signal": "Pelepasan arus DC malam hari ke lampu LED luar ruang",
+          "protocol": "Keluaran Beban DC Langsung",
+          "scaling_limit": "Siklus kerja ~11-12 jam/malam saat cuaca cerah",
+          "notes": "Durasi menyala menyusut ketika hari mendung membatasi pengisian surya di siang hari."
+        },
+        {
+          "channel": "Model Ukuran Eksploratif (offgrid_pv_sizer.py)",
+          "signal": "Perhitungan kebutuhan Wh malam & otonomi 80% DoD berparameter",
+          "protocol": "Simulasi Deterministik Python",
+          "scaling_limit": "15 W x 11,5 h / 0,85 ef. = 202,94 Wh/titik (1217,64 Wh total)",
+          "notes": "Simulasi eksploratif semata (507,35 Wh/titik untuk otonomi 2 malam pada 80% DoD); bukan pengukuran lapangan."
+        },
+        {
+          "channel": "Telemetri IoT Jarak Jauh (Hanya Usulan Masa Depan)",
+          "signal": "Usulan pengiriman status SoC baterai dan lampu",
+          "protocol": "Belum Terpasang pada Studi Lapangan (Konsep Rev B)",
+          "scaling_limit": "0 tautan nirkabel aktif pada instalasi as-built RTH",
+          "notes": "Dicantumkan di JUPAMU 1(3) DOI 10.66031/jupamu.v1i3.297 murni sebagai usulan pengembangan ke depan."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "SAT",
+          "scenario": "Pengamatan lapangan ~1 pekan pada 6 titik (2 Panggung, 2 Taman, 2 Parkir)",
+          "expected_behavior": "Saat langit cerah, LDR otomatis menyalakan lampu ketika senja dan mempertahankan penerangan ~11-12 jam/malam hingga fajar.",
+          "recovery": "Catat keseragaman nyala senja/fajar di seluruh 6 tiang serta periksa bayangan pepohonan terhadap panel surya di siang hari."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Cuaca mendung berturut-turut menurunkan energi pengisian PV siang hari",
+          "expected_behavior": "Cadangan baterai habis lebih cepat sehingga durasi nyala malam lebih singkat dari baseline cuaca cerah ~11-12 jam/malam.",
+          "recovery": "Bersihkan debu pada permukaan kaca PV, periksa ambang cut-off kontroler, dan gunakan Simulasi eksploratif (otonomi 2 malam @ 80% DoD) untuk rencana peningkatan kapasitas."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Pemicuan siang palsu atau lampu tetap menyala karena sensor LDR kotor/terhalang",
+          "expected_behavior": "LDR yang tertutup kotoran membaca siang hari sebagai senja sehingga menguras kapasitas baterai sebelum malam tiba.",
+          "recovery": "Bersihkan jendela optik LDR, lindungi sensor dari pantulan langsung lampu LED, dan pastikan pemutusan otomatis saat fajar bekerja andal."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "Audit higienitas klaim terhadap klaim daya, penarikan kabel jaringan PLN, atau IoT aktif yang tak terbukti",
+          "expected_behavior": "Dokumentasi membatasi klaim lapangan hanya pada 6 titik LED surya, uji ~1 pekan, nyala cerah ~11-12 jam/malam, dan JUPAMU 1(3) DOI 10.66031/jupamu.v1i3.297.",
+          "recovery": "Pastikan pemantauan IoT selalu dilabeli usulan masa depan saja dan keluaran offgrid_pv_sizer.py selalu berstatus Simulasi."
+        }
+      ]
     },
     "enterprise-cost-governance": {
       "badge": "TATA KELOLA BIAYA ENTERPRISE · SHA-256 + SoD RBAC",
@@ -991,7 +1327,133 @@
       },
       "code_lang": "PHP 8.3 / Laravel (Pola Arsitektur Produksi Privat)",
       "code_badge": "Pola Referensi Laravel Teranonimisasi (Arsitektur Produksi Privat)",
-      "code_badge_i18n": "proj.code_badge_ref"
+      "code_badge_i18n": "proj.code_badge_ref",
+      "bom_matrix": [
+        {
+          "ref": "-A1",
+          "part": "src/DivisionAccessPolicy.php (Mesin RBAC SoD 6 Divisi)",
+          "rating": "6 divisi | Hanya DRAFT / REVISION_REQUESTED yang dapat diubah",
+          "rationale": "Menegakkan kepemilikan tulis per departemen (engineering, logistics, human_capital, finance, commercial, executive) serta mengunci EXECUTIVE_APPROVER ke mode baca-saja (HTTP 403 FORBIDDEN_SOD).",
+          "tier": "Anonymized NDA-Safe",
+          "focus_node": "sod_div_engineering"
+        },
+        {
+          "ref": "-A2",
+          "part": "CostConsolidationEngine.php (Agregator Integer Unit Minor)",
+          "rating": "Integer minor-unit 64-bit | EXW <= FOB <= CFR <= CIF <= DDP",
+          "rationale": "Menghilangkan galat pembulatan floating-point IEEE-754 pada penawaran industri multi-unit serta menjamin tangga biaya Incoterms 2020 monotonik dan sanitasi formula spreadsheet.",
+          "tier": "Anonymized NDA-Safe",
+          "focus_node": "acid_base_dais"
+        },
+        {
+          "ref": "-N1",
+          "part": "Gerbang Idempotency & Konkurensi OCC OpenAPI 3.1",
+          "rating": "HTTP 409 OCC | HTTP 422 Kunci Persetujuan | Idempotency-Key",
+          "rationale": "Menolak timestamp revisi usang dengan HTTP 409 CONCURRENT_MODIFICATION_CONFLICT dan memblokir suntingan hulu dengan HTTP 422 saat status UNDER_REVIEW atau APPROVED.",
+          "tier": "Anonymized NDA-Safe",
+          "focus_node": "http_304_etag_ring"
+        },
+        {
+          "ref": "-N2",
+          "part": "Cincin Cache Strong ETag HTTP 304 Kondisional",
+          "rating": "-85% transfer payload intranet | Validasi If-None-Match",
+          "rationale": "Menyajikan digest ETag deterministik pada pembacaan rantai audit dan konsolidasi penawaran sehingga klien polling intranet yang tidak berubah cukup menerima respons HTTP 304.",
+          "tier": "Anonymized NDA-Safe",
+          "focus_node": "http_304_etag_ring"
+        },
+        {
+          "ref": "-S1",
+          "part": "src/TamperEvidentAuditChain.php (Buku Besar Hash SHA-256)",
+          "rating": "SHA-256(seq|actor|action|request_id|payload_json|prev_hash)",
+          "rationale": "Menautkan tiap transisi persetujuan ke GENESIS_HASH 64 nol dan mendeteksi ubahan baris tunggal di uji CI; rantai tanpa kunci ini disertai catatan jujur risiko tulis ulang oleh DBA.",
+          "tier": "CI-Test",
+          "focus_node": "sha256_audit_vault"
+        },
+        {
+          "ref": "-S2",
+          "part": "Penanda Tangan HMAC-SHA256 KMS Rev B & Jangkar WORM",
+          "rating": "Kunci KMS/HSM eksternal + log WORM + jangkar Merkle root",
+          "rationale": "Menutup celah tulis ulang DBA istimewa pada SHA-256 tanpa kunci dengan menandatangani entri memakai rahasia KMS luar-jalur dan mereplikasi digest ke penyimpanan WORM.",
+          "tier": "Rev B",
+          "focus_node": "sha256_hash_core_revb"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "POST /api/v1/sample-bids/{bidId}/consolidate",
+          "signal": "Header Idempotency-Key + payload BOM integer unit minor",
+          "protocol": "HTTPS / OpenAPI 3.1 REST JSON",
+          "scaling_limit": "HTTP 200 tangga monotonik | HTTP 409 OCC | HTTP 422 terkunci",
+          "notes": "Wajib cocok versi revisi dan berada pada status sunting DRAFT atau REVISION_REQUESTED."
+        },
+        {
+          "channel": "GET /api/v1/sample-bids/{bidId}/audit-chain",
+          "signal": "Header Strong ETag If-None-Match -> vonis rantai SHA-256",
+          "protocol": "HTTPS REST JSON + RFC 9110 ETag",
+          "scaling_limit": "HTTP 304 (-85% pemangkasan payload intranet)",
+          "notes": "Menghitung ulang rantai dari GENESIS_HASH memakai perbandingan waktu-konstan hash_equals()."
+        },
+        {
+          "channel": "Gerbang Kebijakan RBAC (assertCanMutateModule)",
+          "signal": "actorDivision, actorRole, targetModule, projectState",
+          "protocol": "Panggilan kebijakan PHP 8.2 strict_types dalam-proses",
+          "scaling_limit": "6 divisi terisolasi | HTTP 403 lintas-divisi atau tulis approver",
+          "notes": "Menegakkan Segregation of Duties antara divisi pengisi biaya dan EXECUTIVE_APPROVER."
+        },
+        {
+          "channel": "Sanitasi Ekspor Spreadsheet (sanitizeSpreadsheetCell)",
+          "signal": "Pemeriksaan karakter awal (=, +, -, @, TAB, CR)",
+          "protocol": "Filter Keluaran Sel CSV / XLSX",
+          "scaling_limit": "Netralisasi awalan petik tunggal (') CWE-1236",
+          "notes": "Menetralkan injeksi formula spreadsheet sebelum mengekspor matriks penawaran terkonsolidasi."
+        },
+        {
+          "channel": "Rangkaian Uji Regresi Otomatis CI",
+          "signal": "394 tes (> 6.255 asersi) termasuk unsafeMutatePayloadForTest",
+          "protocol": "Runner tes deterministik PHPUnit / Pest",
+          "scaling_limit": "100% lulus pada fixture kontrak teranonimisasi",
+          "notes": "Memverifikasi OCC 409, kunci persetujuan 422, SoD 403, aritmetika unit minor, dan deteksi manipulasi."
+        },
+        {
+          "channel": "Sink Audit Luar-Jalur Rev B",
+          "signal": "Entri HMAC-SHA256 + jangkar Merkle root berkala",
+          "protocol": "API KMS + Penyimpanan WORM Append-Only",
+          "scaling_limit": "Batas kepercayaan eksternal di luar basis data SQL utama",
+          "notes": "Memitigasi keterbatasan SHA-256 tanpa kunci jika DBA istimewa menulis ulang baris historis."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "Interlock",
+          "scenario": "Klien usang mengirim pembaruan konsolidasi setelah divisi lain menyimpan revisi lebih baru.",
+          "expected_behavior": "DivisionAccessPolicy mendeteksi expectedVersion !== actualVersion dan menolak dengan HTTP 409 CONCURRENT_MODIFICATION_CONFLICT.",
+          "recovery": "Klien mengambil revisi terbaru lewat GET bervalidasi ETag, menyelaraskan selisih unit minor, lalu mengulang dengan Idempotency-Key baru."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Engineering atau Logistics mencoba mengubah input biaya saat penawaran berstatus UNDER_REVIEW atau APPROVED.",
+          "expected_behavior": "Kebijakan memblokir mutasi dengan HTTP 422 PROJECT_LOCKED_UNDER_APPROVAL; status basis data dan rantai audit tetap utuh.",
+          "recovery": "Peninjau berwenang mengembalikan status ke REVISION_REQUESTED disertai alasan tercatat sebelum suntingan hulu dilanjutkan."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "EXECUTIVE_APPROVER mencoba mutasi langsung modul biaya, atau suatu divisi menulis di luar batas divisinya.",
+          "expected_behavior": "Kebijakan langsung memicu HTTP 403 FORBIDDEN_SOD atau FORBIDDEN_DIVISION_BOUNDARY sebelum logika bisnis dieksekusi.",
+          "recovery": "Teruskan permintaan koreksi ke pengguna divisi pemilik fungsional dan catat komentar tinjauan persetujuan."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "TamperEvidentAuditChain::verifyIntegrity() mengembalikan false akibat ubahan payload_json atau tautan prev_hash putus.",
+          "expected_behavior": "Verifikasi berhenti pada ketidakcocokan hash_equals() pertama, menandai indeks seq bermasalah, dan memblokir ekspor/persetujuan.",
+          "recovery": "Bekukan alur penawaran, pulihkan snapshot terverifikasi dari cadangan audit append-only, dan eskalasi ke verifikasi HMAC KMS + WORM Rev B."
+        },
+        {
+          "phase": "FAT",
+          "scenario": "Rangkaian regresi teranonimisasi penuh menguji pembulatan unit minor, cache hit ETag 304, dan sanitasi injeksi formula.",
+          "expected_behavior": "Seluruh 394 tes (> 6.255 asersi) lulus dengan tangga EXW <= FOB <= CFR <= CIF <= DDP monotonik dan penurunan bandwidth ETag -85%.",
+          "recovery": "Setiap asersi gagal memblokir tag rilis hingga aritmetika integer deterministik atau penjaga kebijakan dipulihkan."
+        }
+      ]
     },
     "s7-1200-plc-suite": {
       "badge": "OTOMASI PLC INDUSTRI · IEC 61131-3",
@@ -1220,10 +1682,136 @@
           },
           {
             "lead": "Berkas Acuan",
-            "detail": "`src/FB_MilkFillingLine.scl`, `src/FC_AnalogScaling.scl` & `tests/test_plc_invariants.py`"
+            "detail": "`plc_scl/FB_MilkFillingLine.scl`, `plc_scl/FC_AnalogScaling.scl` & `tests/test_plc_interlocks.py`"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-K1",
+          "part": "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC",
+          "rating": "Catu 24 V DC | 14 DI / 10 DO / 2 AI | FB_MilkFillingLine",
+          "rationale": "Mengeksekusi logika scan SCL deterministik dengan FC_AnalogScaling (0-27648 hitungan) serta menjamin eksklusi mutual ketat antara konveyor dan pengisian botol.",
+          "tier": "Simulation",
+          "focus_node": "plc_s71200_rack"
+        },
+        {
+          "ref": "-S1",
+          "part": "Tombol Emergency Stop NC Berkabel Keras + Start NO",
+          "rating": "24 V DC | %I0.1 Stop_EStop_NC (NC=1 sehat) | %I0.0 Start_PB",
+          "rationale": "Memberi prioritas berhenti fail-safe di awal FB_MilkFillingLine sehingga putus kabel atau aktivasi E-Stop langsung memutus semua keluaran Q dan menyalakan alarm %Q0.5.",
+          "tier": "Simulation",
+          "focus_node": "estop_i01_iso13850"
+        },
+        {
+          "ref": "-B1",
+          "part": "Sensor Botol Fotoelektrik + Transmiter Analog Tangki",
+          "rating": "%I0.2 24 V DC PNP | %IW64 Suhu & %IW66 Level (0-27648)",
+          "rationale": "Deteksi sisi naik pada %I0.2 memicu jeda TON 5,0 s sementara %IW64 dan %IW66 memasok kendali loop tertutup suhu pasteurisasi dan inventori tangki 0-200 L.",
+          "tier": "Simulation",
+          "focus_node": "sensor_i02_photoelectric"
+        },
+        {
+          "ref": "-M1",
+          "part": "Relai Penggerak Konveyor Pengindeks Botol",
+          "rating": "%Q0.0 Bool | Aktif hanya bila statRunLatch AND NOT statDwellActive",
+          "rationale": "Menggerakkan botol antar-siklus pengisian dan langsung mati setiap kali jeda pengisian 5,0 s aktif atau kontak NC %I0.1 Stop_EStop_NC terbuka.",
+          "tier": "Simulation",
+          "focus_node": "conveyor_drive_q00"
+        },
+        {
+          "ref": "-Y1",
+          "part": "Katup Solenoid Pengisian Susu + Katup Isi Ulang Pasokan",
+          "rating": "%Q0.1 Katup Isi TON 5,0 s | %Q0.6 Isi Ulang (< 50,0 L)",
+          "rationale": "%Q0.1 hanya aktif saat statDwellActive bernilai TRUE dan %Q0.0 bernilai FALSE (0 tumpang tindih pada fuzzer 10.000 scan); %Q0.6 membuka di bawah 50,0 L.",
+          "tier": "Simulation",
+          "focus_node": "nozzle_q01_filling_solenoid"
+        },
+        {
+          "ref": "-E1",
+          "part": "Kontaktor Pemanas Tangki Pasteurisasi & Suar Alarm",
+          "rating": "%Q0.4 Pemanas (< 63,0 °C) | %Q0.5 Alarm (E-Stop atau < 50,0 L)",
+          "rationale": "Menjaga titik setel pasteurisasi di bawah 63,0 °C hanya saat statRunLatch aktif dan menyalakan suar operator %Q0.5 saat gangguan E-Stop atau level tangki rendah.",
+          "tier": "Simulation",
+          "focus_node": "tank_thermal_level_loop"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "%I0.0 (Start_PB) / %I0.1 (Stop_EStop_NC)",
+          "signal": "Masukan Digital 24 V DC (Start NO, Stop Fail-Safe NC)",
+          "protocol": "DI Bawaan S7-1200",
+          "scaling_limit": "Logika 1 = sehat pada %I0.1; 0 memicu RETURN seketika",
+          "notes": "%I0.1 dievaluasi paling awal di FB_MilkFillingLine untuk mereset statRunLatch dan statDwellActive."
+        },
+        {
+          "channel": "%I0.2 (Bottle_Sensor)",
+          "signal": "Sisi Naik Sensor Proksimitas Fotoelektrik 24 V DC",
+          "protocol": "DI Bawaan S7-1200 (detektor tepi statPrevBottle)",
+          "scaling_limit": "Memicu tonFillDwell PT = T#5S (5,0 s)",
+          "notes": "Mengabaikan sinyal tinggi tunak hingga botol berlalu untuk mencegah pengisian ganda satu botol."
+        },
+        {
+          "channel": "%IW64 (Tank_Temp_Raw)",
+          "signal": "0-27648 Int -> iTankTempC (Real °C)",
+          "protocol": "AI S7-1200 via FC_AnalogScaling (NORM_X / SCALE_X)",
+          "scaling_limit": "Dibatasi [0, 27648]; %Q0.4 aktif saat < 63,0 °C",
+          "notes": "Pemanas mati otomatis begitu suhu tangki mencapai >= 63,0 °C atau latch jalan lepas."
+        },
+        {
+          "channel": "%IW66 (Tank_Level_Raw)",
+          "signal": "0-27648 Int -> iTankLevelL (Real 0-200 L)",
+          "protocol": "AI S7-1200 via FC_AnalogScaling (0,0-200,0 L)",
+          "scaling_limit": "%Q0.6 isi ulang & %Q0.5 alarm aktif saat < 50,0 L",
+          "notes": "Mengisi ulang tangki pasokan di bawah 50,0 L sekaligus menyalakan suar operator %Q0.5."
+        },
+        {
+          "channel": "%Q0.0 (Conveyor_Drive) / %Q0.1 (Filling_Solenoid)",
+          "signal": "Keluaran Digital Terinterlock 24 V DC",
+          "protocol": "DO Bawaan S7-1200 (Penjaga Boolean Mutex)",
+          "scaling_limit": "Invarian: Q0.0 AND Q0.1 == FALSE di setiap scan",
+          "notes": "Diverifikasi pada fuzzer Python acak 10.000 scan (plc_scan_verifier.py) dengan 0 tumpang tindih."
+        },
+        {
+          "channel": "%Q0.4 (Tank_Heater) / %Q0.5 (System_Alarm) / %Q0.6 (Refill_Valve)",
+          "signal": "Keluaran Pengaman Proses 24 V DC",
+          "protocol": "DO Bawaan S7-1200",
+          "scaling_limit": "Semua mati kecuali %Q0.5=TRUE saat gangguan %I0.1=0",
+          "notes": "Aktuator termal dan level mensyaratkan statRunLatch=TRUE dan sirkuit NC %I0.1 sehat."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "Interlock",
+          "scenario": "E-Stop NC berkabel keras (%I0.1) terbuka atau kabel putus di tengah pengisian saat %Q0.1 dan %Q0.4 aktif.",
+          "expected_behavior": "FB_MilkFillingLine mereset statRunLatch dan statDwellActive, memutus %Q0.0, %Q0.1, %Q0.4, %Q0.6 ke FALSE dalam 1 scan, dan menyalakan alarm %Q0.5.",
+          "recovery": "Periksa kontinuitas loop E-Stop fisik (%I0.1 == TRUE), singkirkan botol tersangkut bila ada, lalu tekan %I0.0 Start_PB."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Sensor fotoelektrik %I0.2 mendeteksi botol tiba di atas konveyor yang sedang berjalan (%Q0.0 == TRUE).",
+          "expected_behavior": "%Q0.0 turun ke FALSE pada scan yang sama saat %Q0.1 aktif selama jeda TON 5,0 s; Q0.0 & Q0.1 == FALSE terjaga mutlak.",
+          "recovery": "Transisi otomatis setelah tonFillDwell.Q selesai pada 5,0 s; konveyor kembali berjalan hanya sesudah %Q0.1 menutup."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Level tangki %IW66 turun di bawah 50,0 L selama siklus produksi aktif.",
+          "expected_behavior": "PLC mengaktifkan %Q0.6 Refill_Valve dan menyalakan %Q0.5 System_Alarm sembari mempertahankan pengaman batch.",
+          "recovery": "Pastikan tekanan pasokan susu hulu memulihkan level >= 50,0 L agar %Q0.6 dan %Q0.5 padam otomatis."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Suhu tangki pasteurisasi %IW64 turun di bawah 63,0 °C saat latch jalan aktif.",
+          "expected_behavior": "%Q0.4 Tank_Heater aktif hingga iTankTempC mencapai >= 63,0 °C; langsung padam jika %I0.1 terbuka.",
+          "recovery": "Pantau kenaikan %IW64 menuju 63,0 °C; periksa kontaktor pemanas atau transmiter PT100 bila suhu gagal pulih."
+        },
+        {
+          "phase": "FAT",
+          "scenario": "Fuzzer input acak 10.000 scan di plc_scan_verifier.py menguji transisi cepat Start/E-Stop/Sensor/AI.",
+          "expected_behavior": "0 tumpang tindih eksklusi mutual antara %Q0.0 dan %Q0.1 di seluruh 10.000 scan serta durasi jeda pengisian tepat 5,0 s.",
+          "recovery": "Hitungan tumpang tindih > 0 atau penyimpangan waktu jeda menggagalkan gerbang simulasi CI sebelum deploy ke TIA Portal."
+        }
+      ]
     },
     "solar-paddy-telemetry": {
       "badge": "IIOT SURYA OFF-GRID · SKRIPSI DSPACE UII",
@@ -1464,31 +2052,150 @@
             "detail": "`firmware/paddy_field_monitor.ino`, `firmware/naive_bayes_weights.h` (`NB_NUM_CLASSES 2`) & Skripsi UII Bab 5"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-G1",
+          "part": "Panel Surya Off-Grid + PWM Solar Charge Controller + Aki SLA 12 V 7 Ah",
+          "rating": "17,36-21,41 V open-loop | 11,56-12,60 V berbeban | Tiang 2,2 m",
+          "rationale": "Menyuplai kotak telemetri sawah pasca-pivot secara mandiri (DSpace UII 58423, Tabel 5.3-5.4 & 5.8) di atas tiang penyangga galvanis 2,2 m.",
+          "tier": "As-Built Field",
+          "focus_node": "solar_pv_array"
+        },
+        {
+          "ref": "-U1",
+          "part": "Konverter Buck DC-DC XL4015 (Rel 5 V)",
+          "rating": "Input aki SLA 12 V -> keluaran 5 V teregulasi | Pivot dari LM2596",
+          "rationale": "Menggantikan LM2596 agar menyediakan cadangan arus kontinu lebih tinggi tanpa penurunan termal saat lonjakan transmisi 4G LTE/NB-IoT SIM7000E.",
+          "tier": "As-Built Field",
+          "focus_node": "uno_sim7000e_power_bay"
+        },
+        {
+          "ref": "-A1",
+          "part": "Arduino UNO (ATmega328P) + Sensor Warna TCS3200",
+          "rating": "Flash 32 KB / SRAM 2 KB | S0=D6, S1=D7, S2=A3, S3=A4, OUT=D2",
+          "rationale": "Menjalankan TinyGSM 0.12.0 + Blynk 1.3.2 terpangkas (makro BLYNK_NO_*) serta inferensi Gaussian Naive Bayes int32 Q10 fixed-point untuk 6 sampel tanah lapangan.",
+          "tier": "As-Built Field",
+          "focus_node": "sim7000e_rf_uplink"
+        },
+        {
+          "ref": "-B1",
+          "part": "Probe Sensor Kelembapan Tanah FC-28 (Analog A0)",
+          "rating": "Akurasi pembacaan 93,34% (n=50, galat rata-rata 6,66% vs Soil Meter)",
+          "rationale": "Mencuplik kelembapan volumetrik tanah sawah pada kanal analog A0; definisi tunggal akurasi diuji terhadap Soil Meter referensi di 50 titik pembacaan.",
+          "tier": "As-Built Field",
+          "focus_node": "fc28_tcs3200_soil_pod"
+        },
+        {
+          "ref": "-D1",
+          "part": "Modul Pencatat Data MicroSD SPI",
+          "rating": "CS=D10, MOSI=D11, MISO=D12, SCK=D13 | Pustaka SD 1.3.0",
+          "rationale": "Menyimpan catatan kelembapan dan klasifikasi kesuburan tanah secara lokal ke MicroSD setiap kali sinyal seluler 4G di area persawahan terputus.",
+          "tier": "As-Built Field",
+          "focus_node": "uno_sim7000e_power_bay"
+        },
+        {
+          "ref": "-N1",
+          "part": "Modem Seluler 4G LTE/NB-IoT SIM7000E",
+          "rating": "SoftSerial D3 RX / D4 TX | PWRKEY D5 | RESET A5 | Interval 30 s",
+          "rationale": "Mengirim muatan kelembapan dan kelas tanah ke pin virtual Blynk V0..V4 serta mengirim peringatan SMS ambang batas melalui pita 4G/NB-IoT pedesaan.",
+          "tier": "As-Built Field",
+          "focus_node": "sim7000e_rf_uplink"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "Panel Surya / PWM SCC / Aki SLA 12 V 7 Ah -> XL4015",
+          "signal": "Bus Daya DC (17,36-21,41 V PV terbuka -> 11,56-12,60 V aki -> 5 V)",
+          "protocol": "Kendali Pengisian PWM + Buck DC-DC",
+          "scaling_limit": "Rel 5 V teregulasi untuk UNO, SIM7000E, sensor, MicroSD",
+          "notes": "XL4015 menggantikan LM2596 pada perangkat keras pasca-pivot untuk menopang puncak arus TX seluler."
+        },
+        {
+          "channel": "A0 (Kelembapan Tanah FC-28)",
+          "signal": "Analog 0-5 V -> ADC 10-bit (0-1023)",
+          "protocol": "ADC Single-Ended ATmega328P",
+          "scaling_limit": "Akurasi 93,34%, n=50, galat rata-rata 6,66% vs Soil Meter",
+          "notes": "Dipetakan ke persentase kelembapan tanah dan dilaporkan setiap 30 s (30.000 ms) ke Blynk dan MicroSD."
+        },
+        {
+          "channel": "D6 (S0), D7 (S1), A3 (S2), A4 (S3), D2 (TCS_OUT)",
+          "signal": "Gelombang Kotak Frekuensi Fotodioda (multipleks filter R/G/B)",
+          "protocol": "Pilih Filter GPIO + Tangkap Frekuensi pulseIn",
+          "scaling_limit": "COLOR_SAMPLES = 100 | 6 sampel lapangan | Naive Bayes int32 Q10",
+          "notes": "NBModelInt fixed-point (MODEL_SUBUR / MODEL_KURANG) menghindari pembengkakan soft-float pada Flash 32 KB."
+        },
+        {
+          "channel": "D10 (CS), D11 (MOSI), D12 (MISO), D13 (SCK)",
+          "signal": "Bus SPI (Pencatat Cadangan Lokal MicroSD)",
+          "protocol": "SPI Perangkat Keras via Arduino SD 1.3.0",
+          "scaling_limit": "Laju log 30 s saat uplink 4G tidak tersedia",
+          "notes": "Mencegah kekosongan data telemetri saat SIM7000E menyambung ulang atau BTS pedesaan melemah."
+        },
+        {
+          "channel": "D3 (RX), D4 (TX), D5 (PWRKEY), A5 (RESET)",
+          "signal": "Perintah AT UART + Kendali Daya/Reset Modem",
+          "protocol": "SoftwareSerial + TinyGSM 0.12.0 + Blynk 1.3.2 (V0..V4)",
+          "scaling_limit": "TINY_GSM_RX_BUFFER=64 | BLYNK_MAX_SENDBYTES=64",
+          "notes": "Buffer dipangkas khusus agar muat bersama pustaka SD 1.3.0 di dalam SRAM 2 KB ATmega328P."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "SAT",
+          "scenario": "Koneksi uplink 4G LTE/NB-IoT pedesaan terputus di tengah siklus pemantauan sawah.",
+          "expected_behavior": "Firmware menjaga irama pencuplikan (30 s), menulis baris telemetri ke MicroSD SPI (D10-D13), dan mengulang registrasi SIM7000E lewat PWRKEY D5 / RESET A5.",
+          "recovery": "Periksa APN ('internet') serta kuota/sinyal kartu SIM; rekaman historis tetap tersimpan utuh di kartu MicroSD."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Risiko kehabisan SRAM ATmega328P saat mengompilasi TinyGSM + Blynk + SD secara bersamaan.",
+          "expected_behavior": "Pemangkasan makro (BLYNK_NO_BUILTIN, BLYNK_NO_FLOAT, buffer 64 byte) dan label PROGMEM menjaga RAM aman tanpa alokasi heap dinamis di NBModelInt.",
+          "recovery": "Pertahankan makro BLYNK_NO_* dan TINY_GSM_RX_BUFFER=64; jangan aktifkan kembali printf float pada build AVR."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "TCS3200 mengembalikan frekuensi di luar batas atau masuk wilayah ambigu antara tanah subur dan kurang subur.",
+          "expected_behavior": "Klasifier int32 fixed-point mengeluarkan SOIL_INVALID atau SOIL_AMBIGUOUS alih-alih memaksakan vonis subur yang keliru.",
+          "recovery": "Bersihkan lensa fotodioda dari lumpur sawah, lindungi dari silau matahari langsung, dan cuplik ulang 100 siklus warna."
+        },
+        {
+          "phase": "SAT",
+          "scenario": "Cuaca mendung berkepanjangan menurunkan tegangan aki SLA 12 V 7 Ah mendekati batas bawah berbeban (11,56 V).",
+          "expected_behavior": "PWM SCC memutus beban sebelum pengosongan berlebih merusak sel sementara XL4015 mempertahankan rel 5 V MCU hingga margin dropout.",
+          "recovery": "Periksa kemiringan/bayangan panel surya di tiang 2,2 m dan biarkan pengisian PWM memulihkan aki kembali ke 12,60 V berbeban."
+        },
+        {
+          "phase": "Audit",
+          "scenario": "Verifikasi akurasi lapangan probe kelembapan FC-28 terhadap Soil Meter referensi terkalibrasi.",
+          "expected_behavior": "Pada n=50 pengukuran lapangan (DSpace UII 58423 Tabel 5.1), galat rata-rata tercatat 6,66% (akurasi 93,34%).",
+          "recovery": "Kalibrasi ulang titik ujung ADC kering/basah bila salinitas tanah lempung berubah signifikan antar-musim tanam."
+        }
+      ]
     },
     "forest-fire-ews": {
       "badge": "PERANGKAT KESELAMATAN TERTANAM · ESP32",
-      "title": "Node Peringatan Dini Kebakaran Hutan 3 Sensor ESP32 Mandiri",
+      "title": "Node Peringatan Dini Kebakaran Hutan Multi-Sensor ESP32 Mandiri",
       "org": "Universitas Islam Indonesia · Proyek Tim 2 Orang · Des 2024",
-      "summary": "Merakit prototipe peringatan dini kebakaran hutan ESP32 pada papan perfboard bersama Muhammad Daffa Aqil dengan fusi tiga sensor: Api IR (< 2000 ADC), suhu DHT11 (>= 30,0 °C), dan gas MQ-135 (> 1800 ADC) dalam Stage 0 Aman ditambah eskalasi 3 tahap (`Tahap 1 Waspada -> Tahap 2 Bahaya -> Tahap 3 Sirine Terkonfirmasi`) berlayar OLED SSD1306. Simulasi ROC sintetis 50.000 frame (Lab 05) memodelkan sensitivitas 97,8% dan penurunan alarm palsu 89%.",
+      "summary": "Merakit prototipe peringatan dini kebakaran hutan ESP32 pada papan perfboard bersama Muhammad Daffa Aqil dengan fusi tiga sensor: Api IR (< 2000 ADC), suhu DHT11 (>= 30,0 °C), dan gas MQ-135 (> 1800 ADC) dalam mesin status eksklusif 3 tahap (`Tahap 0 Normal` 0/3 -> `Tahap 1 Waspada` 1/3 -> `Tahap 2 Bahaya` >= 2/3 + Buzzer Piezo GPIO 23) berlayar OLED SSD1306. Simulasi ROC sintetis 50.000 frame (Lab 05) memodelkan sensitivitas 97,8% dan penurunan alarm palsu 89%.",
       "metrics": [
-        "Hardware Fusi 3 Sensor",
+        "Hardware Fusi Multi-Sensor",
         "TPR 97,8% / FP -89% (Simulasi)",
-        "Eskalasi 3 Tahap OLED + Sirine"
+        "Eskalasi 3 Tahap OLED + Buzzer Piezo"
       ],
-      "cover_caption": "Prototipe hardware peringatan dini kebakaran hutan 3 sensor berbasis ESP32 (tim 2 orang)",
+      "cover_caption": "Prototipe hardware peringatan dini kebakaran hutan multi-sensor berbasis ESP32 (tim 2 orang)",
       "live_app_label": "Lab 05 ROC",
       "live_app_cta": "Periksa Simulasi ROC (Lab 05)",
       "cv_track": {
         "label": "Master CV Utuh (ID, PDF Langsung)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf"
       },
-      "context": "Sistem peringatan dini kebakaran luar ruang gagal ketika alarm hanya bertumpu pada ambang satu sensor. Pantulan cahaya matahari dapat memicu sensor api [[IR|Inframerah]] tunggal, sedangkan lonjakan kelembapan atau asap ringan mudah menjenuhkan sel gas MQ-135 meski tidak ada ancaman kebakaran nyata. Tim dua orang kami di UII menyolder node perfboard ESP32 mandiri yang memadukan tiga modalitas ortogonal ke mesin status empat tingkat (Stage 0 Aman hingga Tahap 3 Sirine Terkonfirmasi) berlayar [[OLED|Organic Light-Emitting Diode]] SSD1306. Karena uji bakar hutan terbuka tidak dilakukan di kampus, metrik [[ROC|Receiver Operating Characteristic]] 50.000 frame pada Lab 05 dilabeli eksplisit sebagai Simulasi.",
+      "context": "Sistem peringatan dini kebakaran luar ruang gagal ketika alarm hanya bertumpu pada ambang satu sensor. Pantulan cahaya matahari dapat memicu sensor api [[IR|Inframerah]] tunggal, sedangkan lonjakan kelembapan atau asap ringan mudah menjenuhkan sel gas MQ-135 meski tidak ada ancaman kebakaran nyata. Tim dua orang kami di UII menyolder node perfboard ESP32 mandiri yang memadukan tiga modalitas ortogonal ke mesin status eksklusif tiga tahap (`Tahap 0 Normal` 0/3, `Tahap 1 Waspada` 1/3, hingga `Tahap 2 Bahaya` >= 2/3 + Buzzer Piezo GPIO 23) berlayar [[OLED|Organic Light-Emitting Diode]] SSD1306. Karena uji bakar hutan terbuka tidak dilakukan di kampus, metrik [[ROC|Receiver Operating Characteristic]] 50.000 frame pada Lab 05 dilabeli eksplisit sebagai Simulasi.",
       "constraints": [
         {
           "title": "Eskalasi Voting Tiga Modalitas",
-          "target": "Stage 0 Aman -> Tahap 3 Sirine",
-          "detail": "Padukan api IR (`< 2000`), suhu DHT11 (`>= 30,0 °C`), dan gas MQ-135 (`> 1800`) menjadi empat status peringatan lokal tanpa cloud."
+          "target": "Tahap 0 Normal -> Tahap 2 Bahaya",
+          "detail": "Padukan api IR (`< 2000`), suhu DHT11 (`>= 30,0 °C`), dan gas MQ-135 (`> 1800`) menjadi tiga status peringatan lokal eksklusif tanpa cloud."
         },
         {
           "title": "Proteksi Pin ADC 3,3 V ESP32",
@@ -1498,14 +2205,14 @@
         {
           "title": "Eskalasi Lokal Non-Blocking",
           "target": "OLED Lokal + Timer Rev B",
-          "detail": "Pastikan layar OLED SSD1306 tetap memperbarui status saat alarm aktif dan ubah `delay(200)` sirene Tahap 3 menjadi timer `millis()` pada Rev B."
+          "detail": "Pastikan layar OLED SSD1306 tetap memperbarui status saat alarm aktif dan ubah `delay(200)` buzzer Tahap 2 Bahaya menjadi timer `millis()` pada Rev B."
         }
       ],
-      "decision": "Menerapkan voting multi-sensor lokal otonom (`abnormalCount = tempHigh + gasHigh + fireDetected`, `Stage 0 Aman` hingga `Tahap 3 Sirine Terkonfirmasi`) pada ESP32 berlayar OLED SSD1306 tanpa bergantung Wi-Fi hutan, disertai pembagi ADC Rev B `10 kOhm / 18 kOhm` dan simulasi ROC SciPy (Lab 05).",
+      "decision": "Menerapkan voting multi-sensor lokal otonom (`abnormalCount = tempHigh + gasHigh + fireDetected`, eksklusif `Tahap 0 Normal` 0/3, `Tahap 1 Waspada` 1/3, dan `Tahap 2 Bahaya` >= 2/3 + Buzzer Piezo GPIO 23) pada ESP32 berlayar OLED SSD1306 tanpa bergantung Wi-Fi hutan, disertai pembagi ADC Rev B `10 kOhm / 18 kOhm` dan simulasi ROC SciPy (Lab 05).",
       "tradeoffs": [
         {
-          "choice": "Stage 0 Aman + Eskalasi Multi-Sensor 3 Tahap dibanding Ambang Gas Tunggal",
-          "decision": "Menghitung gangguan aktif lintas api IR, panas DHT11, dan gas MQ-135 (`abnormalCount = Tahap 0/1/2`) untuk memisahkan status waspada (`Tahap 1`), bahaya (`Tahap 2`), dan sirine penuh (`Tahap 3`).",
+          "choice": "Mesin Status Eksklusif 3 Tahap (Tahap 0/1/2) dibanding Ambang Gas Tunggal",
+          "decision": "Menghitung gangguan aktif lintas api IR, panas DHT11, dan gas MQ-135 (`abnormalCount`) untuk memisahkan `Tahap 0 Normal` (0/3, GPIO 2, buzzer mati), `Tahap 1 Waspada` (1/3, GPIO 4 + bip 200 ms GPIO 23), dan `Tahap 2 Bahaya` (2/3 GPIO 15 + pulsa 500 ms; 3/3 strobo 5x seluruh LED + alarm 1 kHz Buzzer Piezo GPIO 23).",
           "rejected": "Memicu sirine evakuasi instan dari lonjakan gas MQ-135 tunggal akibat fluktuasi kelembapan, debu, atau asap masakan jauh.",
           "consequence": "Dimodelkan pada 50.000 frame sintetis (Simulasi Lab 05) menekan alarm palsu 89% dengan sensitivitas 97,8%, sambil menerima tambahan jumlah pin dan kalibrasi sensor.",
           "rationale": "Dimodelkan dalam simulasi Monte Carlo 50.000 frame (Lab 05) menurunkan alarm palsu 89% dengan sensitivitas simulasi 97,8%."
@@ -1535,9 +2242,9 @@
           "badge_code": "BENCH"
         },
         {
-          "metric": "Logika Stage 0 Aman + Eskalasi 3 Tahap",
-          "target": "Pemetaan deterministik `abnormalCount` Tahap 0/1/2",
-          "verified": "Stage 0 Aman / Tahap 1 Waspada / Tahap 2 Bahaya / Tahap 3 Sirine",
+          "metric": "Logika Eksklusif 3 Tahap (Tahap 0/1/2)",
+          "target": "Pemetaan deterministik `abnormalCount` (0/3, 1/3, >= 2/3)",
+          "verified": "Tahap 0 Normal (GPIO 2) / Tahap 1 Waspada (GPIO 4) / Tahap 2 Bahaya (GPIO 15 + Buzzer Piezo GPIO 23)",
           "method": "Uji Bangku Firmware (`EWS_Kebakaran_Hutan.ino`)",
           "tier": "Uji Bangku",
           "badge_code": "BENCH"
@@ -1569,7 +2276,7 @@
       ],
       "what_broke": "Skematik awal masih menampilkan blok Arduino Uno dari tahap eksperimen pertama sebelum beralih ke ESP32, dan koneksi MQ-135 awal belum mencantumkan pembagi tegangan 5 V ke 3,3 V. Keduanya telah diberi keterangan jujur beserta perbaikan Rev B.",
       "outcomes": [
-        "Merakit dan menguji prototipe perfboard ESP32 3 sensor peringatan dini kebakaran dengan tampilan OLED SSD1306 dan eskalasi 3 tahap.",
+        "Merakit dan menguji prototipe perfboard ESP32 multi-sensor peringatan dini kebakaran dengan tampilan OLED SSD1306 dan eskalasi 3 tahap.",
         "Memublikasikan simulasi ROC sintetis 50.000 frame (Lab 05, berlabel Simulasi) dengan sensitivitas 97,8% dan penurunan alarm palsu 89%.",
         "Mendokumentasikan proteksi pembagi tegangan 5 V ke 3,3 V Rev B pada antarmuka ADC MQ-135."
       ],
@@ -1589,8 +2296,8 @@
         },
         {
           "mode": "Pemicu Palsu Sensor Tunggal (Pantulan Matahari / Debu)",
-          "impact": "Sirine evakuasi palsu menurunkan kepercayaan petugas jaga hutan.",
-          "mitigation": "Voting 2-dari-3 (`Tahap 2`) dan 3-dari-3 (`Tahap 3`) memangkas alarm palsu sintetis -89% pada Simulasi Lab 05.",
+          "impact": "Alarm evakuasi palsu menurunkan kepercayaan petugas jaga hutan.",
+          "mitigation": "Voting mayoritas >= 2-dari-3 (`Tahap 2 Bahaya`) memangkas alarm palsu sintetis -89% pada Simulasi Lab 05; 1/3 hanya menyalakan LED kuning `Tahap 1 Waspada` dengan bip singkat 200 ms sebelum eskalasi alarm penuh `Tahap 2 Bahaya`.",
           "status": "Firmware + Sim Lab 05"
         },
         {
@@ -1600,25 +2307,25 @@
           "status": "Firmware As-Built"
         },
         {
-          "mode": "Loop Blocking `delay(200)` pada Sirine Tahap 3",
-          "impact": "Jeda blocking 2,0 s menahan penyegaran sensor selama 5 siklus bunyi sirine.",
-          "mitigation": "Dicatat jujur di Rev A; Rev B mengubah pulsa Tahap 3 menjadi timer non-blocking `millis()` agar OLED/sensor tetap responsif penuh.",
+          "mode": "Loop Blocking `delay(200)` pada Buzzer Tahap 2 Bahaya",
+          "impact": "Jeda blocking menahan penyegaran sensor selama siklus bunyi buzzer piezo.",
+          "mitigation": "Dicatat jujur di Rev A; Rev B mengubah pulsa buzzer Tahap 2 menjadi timer non-blocking `millis()` agar OLED/sensor tetap responsif penuh.",
           "status": "As-Built + Rev B"
         }
       ],
       "rev_delta": {
         "rev_a_label": "Prototipe Bangku As-Built (Rev A · Perfboard Tersolder)",
-        "rev_a": "ESP32 + Api IR (`GPIO 34 < 2000`) + DHT11 (`GPIO 13 >= 30,0 °C`) + MQ-135 (`GPIO 32 > 1800`, AO 5 V langsung) + OLED SSD1306 (`GPIO 21/22`) + 3 LED (`GPIO 2/4/15`) + Buzzer (`GPIO 23`); Stage 0 Aman + eskalasi Tahap 1/2/3 (`EWS_Kebakaran_Hutan.ino`).",
+        "rev_a": "ESP32 + Api IR (`GPIO 34 < 2000`) + DHT11 (`GPIO 13 >= 30,0 °C`) + MQ-135 (`GPIO 32 > 1800`, AO 5 V langsung) + OLED SSD1306 (`GPIO 21/22`) + 3 LED (`GPIO 2/4/15`) + Buzzer Piezo (`GPIO 23`); eksklusif `Tahap 0 Normal` / `Tahap 1 Waspada` / `Tahap 2 Bahaya` (`EWS_Kebakaran_Hutan.ino`).",
         "rev_b_label": "Node Lapangan Hardened (Rev B · Spesifikasi Listrik & Firmware)",
-        "rev_b": "Tambahkan pembagi resistif `10 kOhm / 18 kOhm` (`3,21 V <= 3,3 V`) + clamp Schottky 3,3 V pada MQ-135 `GPIO 32`, ganti `delay(200)` Tahap 3 ke timer non-blocking `millis()`, tingkatkan DHT11 ke SHT31/DHT22 terlindung IP, dan opsional uplink LoRaWAN."
+        "rev_b": "Tambahkan pembagi resistif `10 kOhm / 18 kOhm` (`3,21 V <= 3,3 V`) + clamp Schottky 3,3 V pada MQ-135 `GPIO 32`, ganti `delay(200)` Tahap 2 ke timer non-blocking `millis()`, tingkatkan DHT11 ke SHT31/DHT22 terlindung IP, dan opsional uplink LoRaWAN."
       },
-      "card_summary": "Sensor gas tunggal sering memicu alarm palsu kebakaran hutan akibat asap ringan atau panas sekitar. Tim dua orang kami di UII merakit prototipe ESP32 tiga sensor mandiri yang menggerakkan peringatan OLED dan sirene lokal tanpa bergantung pada jaringan cloud.",
+      "card_summary": "Sensor gas tunggal sering memicu alarm palsu kebakaran hutan akibat asap ringan atau panas sekitar. Tim dua orang kami di UII merakit prototipe ESP32 multi-sensor mandiri yang menggerakkan peringatan OLED dan buzzer piezo lokal tanpa bergantung pada jaringan cloud.",
       "code_lang": "C++ (Cuplikan Verbatim · firmware/EWS_Kebakaran_Hutan.ino)",
       "ownership": "Proyek tim 2 orang UII (Oktafian Bayu Prakosa & Muhammad Daffa Aqil): penyolderan perfboard, firmware voting ESP32 & simulasi ROC Lab 05",
-      "hero_summary": "Detektor gas atau api tunggal sering memicu alarm palsu di luar ruang akibat silau matahari, perubahan kelembapan, atau asap masakan. Bersama rekan tim Muhammad Daffa Aqil di UII, saya menyolder dan memprogram node peringatan dini kebakaran ESP32 tiga sensor secara mandiri. Perangkat keras memadukan api IR, suhu DHT11, dan gas MQ-135 ke eskalasi OLED serta sirene lokal, sementara Lab 05 mensimulasikan sensitivitas 97,8% dan penurunan alarm palsu 89%.",
+      "hero_summary": "Detektor gas atau api tunggal sering memicu alarm palsu di luar ruang akibat silau matahari, perubahan kelembapan, atau asap masakan. Bersama rekan tim Muhammad Daffa Aqil di UII, saya menyolder dan memprogram node peringatan dini kebakaran ESP32 multi-sensor secara mandiri. Perangkat keras memadukan api IR, suhu DHT11, dan gas MQ-135 ke eskalasi eksklusif 3 tahap (Tahap 0 Normal, Tahap 1 Waspada, Tahap 2 Bahaya + Buzzer Piezo GPIO 23), sementara Lab 05 mensimulasikan sensitivitas 97,8% dan penurunan alarm palsu 89%.",
       "context_paragraphs": [
         "Sistem peringatan dini kebakaran luar ruang gagal ketika alarm hanya bertumpu pada satu sensor. Pantulan matahari memicu sensor api [[IR|Inframerah]] tunggal, sedangkan kelembapan atau asap ringan menjenuhkan sel gas MQ-135 tanpa ancaman kebakaran.",
-        "Tim dua orang kami di UII menyolder node perfboard ESP32 mandiri berlayar [[OLED|Organic Light-Emitting Diode]] SSD1306. Tiga sensor ortogonal digabungkan ke mesin status empat tingkat (Stage 0 Aman hingga Tahap 3 Sirine Terkonfirmasi). Karena uji bakar terbuka tidak dilakukan di kampus, metrik [[ROC|Receiver Operating Characteristic]] 50.000 frame Lab 05 dilabeli eksplisit Simulasi."
+        "Tim dua orang kami di UII menyolder node perfboard ESP32 mandiri berlayar [[OLED|Organic Light-Emitting Diode]] SSD1306. Tiga sensor ortogonal digabungkan ke mesin status eksklusif tiga tahap (`Tahap 0 Normal` 0/3, `Tahap 1 Waspada` 1/3, hingga `Tahap 2 Bahaya` >= 2/3 + Buzzer Piezo GPIO 23). Karena uji bakar terbuka tidak dilakukan di kampus, metrik [[ROC|Receiver Operating Characteristic]] 50.000 frame Lab 05 dilabeli eksplisit Simulasi."
       ],
       "system_flow": [
         {
@@ -1631,7 +2338,7 @@
         },
         {
           "action": "Eskalasi",
-          "detail": "Nilai 0 hingga 3 menggerakkan Stage 0 Aman, Tahap 1 Waspada, Tahap 2 Bahaya, dan Tahap 3 Sirine pada LED (`GPIO 2/4/15`) serta buzzer (`GPIO 23`)."
+          "detail": "Voting 0/3, 1/3, atau >= 2/3 menggerakkan mesin status eksklusif 3 tahap (`Tahap 0 Normal` GPIO 2, `Tahap 1 Waspada` GPIO 4, `Tahap 2 Bahaya` GPIO 15 + Buzzer Piezo GPIO 23)."
         },
         {
           "action": "Tampilkan",
@@ -1645,12 +2352,12 @@
             "detail": "ESP32-WROOM-32 perfboard tersolder + layar OLED I2C SSD1306 (`GPIO 21/22`)"
           },
           {
-            "lead": "3 Sensor Ortogonal",
+            "lead": "Multi-Sensor Ortogonal",
             "detail": "Api IR (`GPIO 34`), suhu DHT11 (`GPIO 13`), gas MQ-135 (`GPIO 32`)"
           },
           {
             "lead": "Indikator Lokal",
-            "detail": "3 LED indikator tahap (`GPIO 2`, `GPIO 4`, `GPIO 15`) + buzzer sirene aktif (`GPIO 23`)"
+            "detail": "3 LED indikator tahap eksklusif (`GPIO 2`, `GPIO 4`, `GPIO 15`) + buzzer piezo aktif (`GPIO 23`)"
           },
           {
             "lead": "Simulasi Pendamping",
@@ -1672,7 +2379,7 @@
           },
           {
             "label": "Pemetaan Eskalasi",
-            "value": "0 Aman / 1 Waspada / 2 Bahaya / 3 Sirine"
+            "value": "0/3 Normal / 1/3 Waspada / >= 2/3 Bahaya + Piezo GPIO 23"
           },
           {
             "label": "ROC Lab 05 (Simulasi)",
@@ -1697,7 +2404,133 @@
             "detail": "`firmware/EWS_Kebakaran_Hutan.ino` & Lab 05 (`esp32-forest-fire-early-warning`)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-B1",
+          "part": "MCU DevKit ESP32-WROOM-32",
+          "rating": "Logika 3,3 V, suplai USB 5 V, ADC 12-bit (0-4095), siklus 500 ms",
+          "rationale": "Menjalankan voting multi-sensor lokal, guard NaN DHT11, pembaruan I2C SSD1306, dan kendali 3 tahap eksklusif tanpa ketergantungan cloud.",
+          "tier": "As-Built Bench",
+          "focus_node": "esp32_oled_revb_pcb"
+        },
+        {
+          "ref": "-B2",
+          "part": "Susunan Multi-Sensor: Api IR (GPIO 34) + MQ-135 (GPIO 32) + DHT11 (GPIO 13)",
+          "rating": "IR < 2000 ADC, MQ-135 > 1800 ADC, DHT11 >= 30,0 °C",
+          "rationale": "Memverifikasi silang api optik, gas/asap, dan suhu ambien pada 3 modalitas independen; benchmark ROC Lab 05 mencapai 97,8% TPR dan -89% FP (Simulation).",
+          "tier": "As-Built Bench",
+          "focus_node": "sensor_fusion_cluster"
+        },
+        {
+          "ref": "-B3",
+          "part": "Layar OLED I2C SSD1306 128x64",
+          "rating": "I2C 3,3 V (GPIO 21 SDA / GPIO 22 SCL), alamat 0x3C",
+          "rationale": "Menampilkan suhu (°C), kelembapan (%), ADC gas, ADC api, serta status HIGH/LOW atau YES/NO setiap 500 ms.",
+          "tier": "As-Built Bench",
+          "focus_node": "esp32_oled_revb_pcb"
+        },
+        {
+          "ref": "-B4",
+          "part": "Bank LED Status Eksklusif 3 Tahap (Hijau / Kuning / Merah)",
+          "rating": "GPIO 2 (Tahap 0 Normal), GPIO 4 (Tahap 1 Waspada), GPIO 15 (Tahap 2 Bahaya)",
+          "rationale": "Menegakkan eskalasi visual saling eksklusif untuk kondisi abnormal 0/3, 1/3, dan >= 2/3 kanal sensor.",
+          "tier": "As-Built Bench",
+          "focus_node": "led_stage2_bahaya"
+        },
+        {
+          "ref": "-B5",
+          "part": "Driver Buzzer Piezo Aktif",
+          "rating": "Keluaran PWM/tone GPIO 23, interlock Tahap 2 Bahaya",
+          "rationale": "Membunyikan alarm akustik lokal saat >= 2/3 kanal aktif (Tahap 2 Bahaya) dan mematikannya lewat noTone(23) ketika kembali ke 0/3.",
+          "tier": "Derived from Firmware",
+          "focus_node": "active_piezo_buzzer"
+        },
+        {
+          "ref": "-B6",
+          "part": "Pembagi Tegangan MQ-135 5 V-ke-3,3 V & Model Fusi ROC",
+          "rating": "Pembagi 10 kOhm / 18 kOhm (maks 3,21 V di GPIO 32); 97,8% TPR / -89% FP (Simulasi)",
+          "rationale": "Perangkat keras Rev B melindungi ADC1 ESP32 dari ayunan 5 V modul MQ-135; kalibrasi ROC Lab 05 memvalidasi reduksi alarm palsu multi-sensor pada Simulation.",
+          "tier": "Rev B",
+          "focus_node": "sensor_fusion_cluster"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "GPIO 34 (ADC1_CH6 / VP)",
+          "signal": "Keluaran Analog Sensor Api IR",
+          "protocol": "ADC 12-bit (hanya input)",
+          "scaling_limit": "Mentah 0-4095; fireDetected saat ADC < 2000",
+          "notes": "Nilai ADC lebih rendah menandakan radiasi api IR lebih kuat; dicuplik tiap 500 ms."
+        },
+        {
+          "channel": "GPIO 32 (ADC1_CH4)",
+          "signal": "Keluaran Analog Gas / Asap MQ-135",
+          "protocol": "ADC 12-bit (maks 3,3 V)",
+          "scaling_limit": "Mentah 0-4095; gasHigh saat ADC > 1800",
+          "notes": "Rev B memasang pembagi tegangan 10 kOhm / 18 kOhm untuk menjaga keluaran sensor 5 V di bawah 3,3 V."
+        },
+        {
+          "channel": "GPIO 13",
+          "signal": "Suhu & Kelembapan Ambien DHT11",
+          "protocol": "Digital 1-wire khusus",
+          "scaling_limit": "tempHigh saat >= 30,0 °C",
+          "notes": "Firmware memeriksa isnan(temperature) || isnan(humidity) dan melewati siklus jika pembacaan gagal."
+        },
+        {
+          "channel": "GPIO 21 (SDA) / GPIO 22 (SCL)",
+          "signal": "Bus Layar OLED SSD1306",
+          "protocol": "I2C (alamat 0x3C, 3,3 V)",
+          "scaling_limit": "Monokrom 128x64 px, segarkan tiap 500 ms",
+          "notes": "Berhenti aman di setup() jika alokasi buffer SSD1306_SWITCHCAPVCC gagal."
+        },
+        {
+          "channel": "GPIO 2 / GPIO 4 / GPIO 15",
+          "signal": "LED Tahap 0 / Tahap 1 / Tahap 2",
+          "protocol": "Keluaran Digital 3,3 V",
+          "scaling_limit": "0/3 -> GPIO 2; 1/3 -> GPIO 4; >= 2/3 -> GPIO 15",
+          "notes": "Mesin status eksklusif menjamin hanya satu LED tahap yang menyala HIGH pada setiap evaluasi."
+        },
+        {
+          "channel": "GPIO 23 + UART0",
+          "signal": "Buzzer Piezo + Debug Serial",
+          "protocol": "tone()/noTone() + UART 9.600 bps",
+          "scaling_limit": "Alarm aktif saat >= 2/3 kanal abnormal",
+          "notes": "Benchmark ROC Lab 05 menunjukkan 97,8% TPR dan -89% FP dibanding sensor tunggal (Simulation)."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "FAT",
+          "scenario": "Lonjakan sesaat 1 kanal (mis. hanya MQ-135 > 1800 ADC saat api >= 2000 dan suhu < 30,0 °C)",
+          "expected_behavior": "abnormalCount bernilai 1/3; mesin status masuk Tahap 1 Waspada (LED Kuning GPIO 4 HIGH, Hijau/Merah LOW, bip pendek peringatan), mencegah alarm evakuasi palsu Tahap 2.",
+          "recovery": "Hilangkan sumber asap/gas hingga MQ-135 <= 1800; pengendali otomatis kembali ke Tahap 0 Normal (LED Hijau GPIO 2 HIGH, noTone(23))."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Koroborasi multi-kanal (>= 2/3 abnormal: IR < 2000 dan MQ-135 > 1800, atau seluruh 3/3 kanal aktif)",
+          "expected_behavior": "Mesin status beralih ke Tahap 2 Bahaya: LED Merah GPIO 15 HIGH, GPIO 2/4 LOW, dan buzzer piezo aktif GPIO 23 berpulsa 500 ms 1 kHz (dan voting 3/3 memicu strobo 5x seluruh LED + alarm 1 kHz, sesuai profil Simulation ROC Lab 05 97,8% TPR / -89% FP).",
+          "recovery": "Padamkan api dan turunkan suhu sensor di bawah 30,0 °C serta ventilasikan gas di bawah 1800 ADC; sistem turun otomatis ke Tahap 1 lalu Tahap 0."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Kabel DHT11 terputus atau gagal checksum sehingga mengembalikan NaN di GPIO 13",
+          "expected_behavior": "Guard isnan() mencetak 'Failed to read from DHT sensor!' ke Serial 9.600 bps dan keluar lebih awal dari loop() tanpa merusak tampilan OLED atau memicu Tahap 2 palsu.",
+          "recovery": "Periksa kontinuitas jalur data GPIO 13 dan resistor pull-up; pembacaan valid pulih pada siklus 500 ms berikutnya."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "OLED SSD1306 terlepas atau bus I2C terkunci saat boot",
+          "expected_behavior": "display.begin(SSD1306_SWITCHCAPVCC, 0x3C) gagal, mencetak 'SSD1306 allocation failed' via Serial, dan berhenti aman di setup().",
+          "recovery": "Pastikan sambungan 3,3 V VCC, GND, GPIO 21 (SDA), dan GPIO 22 (SCL), lalu lakukan reset EN atau siklus daya."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "Keluaran analog 5 V MQ-135 masuk langsung ke GPIO 32 ESP32 3,3 V saat saturasi penuh",
+          "expected_behavior": "Tanpa atenuasi, tegangan > 3,3 V membebani dioda proteksi ADC1_CH4; pembagi Rev B 10 kOhm / 18 kOhm menurunkan 5,0 V menjadi 3,21 V dalam rentang linear ADC.",
+          "recovery": "Pasang pembagi Rev B 10 kOhm (seri) / 18 kOhm (ke GND) pada GPIO 32 dan verifikasi ulang kalibrasi GAS_THRESHOLD = 1800."
+        }
+      ]
     },
     "hydroponic-telemetry": {
       "badge": "TELEMETRI IIOT + PHP/MYSQL AMAN",
@@ -1937,10 +2770,136 @@
           },
           {
             "lead": "Berkas Acuan",
-            "detail": "`web/post_data.php`, `docs/schema.sql` & `firmware/esp32_hydroponic.ino` (`esp32-hydroponic-reservoir-telemetry`)"
+            "detail": "`post_data.php`, `docs/schema.sql` & `hydroponic-iot-monitor.ino` (`esp32-hydroponic-reservoir-telemetry`)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-B1",
+          "part": "Pengendali Telemetri Wi-Fi ESP32",
+          "rating": "Logika 3,3 V, Wi-Fi 802.11 b/g/n, Serial 115.200 bps, HTTP POST 2 s",
+          "rationale": "Mencuplik iklim mikro dan jarak permukaan air setiap 2 s, menggerakkan LED indikator lokal, dan mengirim payload terenkode ke post_data.php.",
+          "tier": "As-Built Monitoring",
+          "focus_node": "esp32_telemetry_controller"
+        },
+        {
+          "ref": "-B2",
+          "part": "Sensor Level Ultrasonik HC-SR04",
+          "rating": "Suplai 5 V, TRIG GPIO 23 (10 us), ECHO GPIO 22, ambang 20,0 cm",
+          "rationale": "Mengukur jarak permukaan air melalui duration * 0,034 / 2 untuk mengklasifikasikan status CUKUP (< 20,0 cm) atau KURANG (>= 20,0 cm).",
+          "tier": "As-Built Monitoring",
+          "focus_node": "hcsr04_sonar_cone"
+        },
+        {
+          "ref": "-B3",
+          "part": "Sensor Iklim Mikro Ambien DHT22",
+          "rating": "Data GPIO 15, suplai 3,3 V, -40,0 hingga 80,0 °C / 0-100% RH",
+          "rationale": "Merekam suhu udara dan kelembapan relatif rumah kaca bersama ketinggian air untuk disimpan via MySQLi ke sensor_data.data.",
+          "tier": "As-Built Monitoring",
+          "focus_node": "nft_rack_sensors"
+        },
+        {
+          "ref": "-B4",
+          "part": "LED Status Reservoir CUKUP (LED1)",
+          "rating": "GPIO 12 aktif HIGH saat jarak < 20,0 cm",
+          "rationale": "Memberikan konfirmasi visual langsung di bangku uji bahwa permukaan air reservoir berada pada ketinggian aman.",
+          "tier": "As-Built Monitoring",
+          "focus_node": "led1_water_ok"
+        },
+        {
+          "ref": "-B5",
+          "part": "LED Peringatan Air Rendah KURANG (LED2)",
+          "rating": "GPIO 14 aktif HIGH saat jarak >= 20,0 cm",
+          "rationale": "Menandai peringatan air rendah secara lokal dan mencerminkan kalkulasi ENUM('CUKUP', 'KURANG') sisi server di post_data.php.",
+          "tier": "As-Built Monitoring",
+          "focus_node": "led2_water_low"
+        },
+        {
+          "ref": "-B6",
+          "part": "Pembagi Tegangan ECHO 1 kOhm / 2 kOhm Rev B & Relai Cutoff Pompa Opsional",
+          "rating": "1 kOhm / 2 kOhm (5,0 V -> 3,33 V di GPIO 22); interlock pompa opsional >= 20,0 cm",
+          "rationale": "Memisahkan secara tegas proteksi perangkat keras Rev B (penurun ECHO 5 V ke ESP32) dan cutoff pompa dry-run opsional dari baseline As-Built Monitoring.",
+          "tier": "Rev B",
+          "focus_node": "revb_echo_divider_relay"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "GPIO 23 (TRIG) / GPIO 22 (ECHO)",
+          "signal": "Jarak Ultrasonik HC-SR04",
+          "protocol": "Pulsa pemicu 10 us + gema pulseIn()",
+          "scaling_limit": "distance = duration * 0,034 / 2 (cm); ambang 20,0 cm",
+          "notes": "As-Built Monitoring menghubungkan ECHO langsung; Rev B menambah pembagi 1 kOhm / 2 kOhm agar ECHO 5,0 V turun ke 3,33 V."
+        },
+        {
+          "channel": "GPIO 15",
+          "signal": "Suhu & Kelembapan Udara DHT22",
+          "protocol": "Digital 1-wire",
+          "scaling_limit": "DECIMAL(6,2) °C & % RH di sensor_data.data",
+          "notes": "Dibaca setiap 2 s sebelum pengukuran ultrasonik dan pengiriman HTTP POST."
+        },
+        {
+          "channel": "GPIO 12 (LED1)",
+          "signal": "Indikator Reservoir CUKUP",
+          "protocol": "Keluaran Digital 3,3 V",
+          "scaling_limit": "HIGH saat jarak < 20,0 cm (led1_status = 1)",
+          "notes": "Saling eksklusif dengan GPIO 14; As-Built Monitoring murni pemantauan (tanpa aktuator pompa)."
+        },
+        {
+          "channel": "GPIO 14 (LED2)",
+          "signal": "Indikator Peringatan Air Rendah KURANG",
+          "protocol": "Keluaran Digital 3,3 V",
+          "scaling_limit": "HIGH saat jarak >= 20,0 cm (led2_status = 1)",
+          "notes": "Rev B secara opsional mengaitkan kondisi air rendah ini ke relai cutoff pompa anti dry-run."
+        },
+        {
+          "channel": "Wi-Fi HTTP POST (2 s)",
+          "signal": "Uplink Telemetri ke post_data.php",
+          "protocol": "application/x-www-form-urlencoded via HTTP",
+          "scaling_limit": "temperature, humidity, distance (jeda 2000 ms)",
+          "notes": "post_data.php mewajibkan POST (405 bila selain POST) dan FILTER_VALIDATE_FLOAT (422 bila payload tidak valid/NaN)."
+        },
+        {
+          "channel": "Prepared Statement MySQLi",
+          "signal": "Persistensi Basis Data (sensor_data.data)",
+          "protocol": "MySQL 8.0 InnoDB bind_param('dddiis')",
+          "scaling_limit": "Server menghitung led1_status, led2_status, status_air ('CUKUP'|'KURANG')",
+          "notes": "login.php As-Built memakai SHA-256 CHAR(64); Rev B bermigrasi ke password_hash() Argon2id/bcrypt VARCHAR(255)."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "FAT",
+          "scenario": "Permukaan air turun sehingga jarak HC-SR04 mencapai >= 20,0 cm",
+          "expected_behavior": "LED1 GPIO 12 menjadi LOW, LED2 GPIO 14 menjadi HIGH, dan post_data.php menyimpan led1_status=0, led2_status=1, status_air='KURANG' ke sensor_data.data.",
+          "recovery": "Isi ulang reservoir hingga jarak terukur < 20,0 cm; LED1 GPIO 12 kembali HIGH dalam 1 siklus 2 s."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "DHT22 gagal merespons (NaN) atau angka desimal rusak terkirim ke post_data.php",
+          "expected_behavior": "FILTER_VALIDATE_FLOAT di post_data.php menolak input non-numerik/NaN dengan HTTP 422 ('Invalid sensor payload.') sebelum menyentuh MySQLi.",
+          "recovery": "Periksa kabel GPIO 15 DHT22 dan tambahkan guard isnan() di firmware sebelum memanggil http.POST()."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Koneksi Wi-Fi terputus di tengah siklus telemetri 2 s",
+          "expected_behavior": "WiFi.status() != WL_CONNECTED melewati HTTPClient POST, mencatat 'WiFi Disconnected' di Serial 115.200 bps, dan tetap mempertahankan indikator lokal GPIO 12/14.",
+          "recovery": "Pastikan AP dan IP server aktif; tambahkan watchdog WiFi.reconnect() jika gangguan berulang."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "Pulsa ECHO 5 V HC-SR04 masuk ke GPIO 22 ESP32 3,3 V pada operasi kontinu",
+          "expected_behavior": "Pembagi resistor Rev B 1 kOhm (seri) / 2 kOhm (ke GND) menurunkan ECHO 5,0 V menjadi 3,33 V sambil menjaga ambang logika HIGH.",
+          "recovery": "Pasang pembagi 1 kOhm / 2 kOhm antara pin ECHO HC-SR04 dan GPIO 22 lalu verifikasi ketepatan pulsa pulseIn()."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "Proteksi dry-run pompa saat reservoir bertahan dalam status KURANG (>= 20,0 cm)",
+          "expected_behavior": "Relai cutoff pompa opsional Rev B terbuka saat jarak >= 20,0 cm untuk mencegah kerusakan impeller pompa celup (tidak ada di As-Built Monitoring).",
+          "recovery": "Isi tangki hingga jarak < 20,0 cm dan reset pengunci relai opsional untuk melanjutkan sirkulasi."
+        }
+      ]
     },
     "smart-parking-telemetry": {
       "badge": "PERANGKAT TERTANAM DUAL-MCU",
@@ -1995,7 +2954,7 @@
         },
         {
           "choice": "Kalibrasi Cahaya Sekitar TCRT5000 (`<= 850`) & Logika Gangguan Buzzer `D12`",
-          "decision": "Mengkalibrasi okupansi IR reflektif TCRT5000 terhadap baseline bangku (`1000` kosong vs `550` terisi, ambang `<= 850`, teruji `100,00%` Monte Carlo Lab 09) serta mengaitkan `Buzzer Alarm D12` pada pemicu DHT22 `>= 32,0 °C` dan getaran SW-420.",
+          "decision": "Mengkalibrasi okupansi IR reflektif TCRT5000 terhadap baseline bangku (`1000` kosong vs `550` terisi, ambang `<= 850`, teruji `100,00%` Monte Carlo Lab 09) serta memetakan DHT22 `>= 32,0 °C` ke LED termal `D8` serta pemicu getaran SW-420 ke LED `D11` + `Buzzer Alarm D12` (`1.000 ms`).",
           "rejected": "Mengandalkan keluaran komparator digital (`pinIRd`) tanpa kalibrasi yang rentan gangguan cahaya sekitar dan berbenturan pin dengan `DHTPIN` di `D6`.",
           "consequence": "Memberikan pemisahan okupansi analog bersih dengan margin debounce di Rev B dan peringatan suara lokal `D12`, sekaligus memisahkan `pinIRd` dari `D6`.",
           "rationale": "Kalibrasi analog TCRT5000 (<= 850) menghindari drift komparator digital dan membebaskan D6 khusus untuk DHT22."
@@ -2078,7 +3037,7 @@
         {
           "mode": "Putus Koneksi Wi-Fi / Cloud Blynk",
           "impact": "Dasbor ponsel berhenti menyegar saat jaringan Wi-Fi garasi padam.",
-          "mitigation": "Arsitektur Dual-MCU menjaga loop sensor Uno, LED slot `D8-D11`, serta `Buzzer Alarm D12` (`>= 32,0 °C` / benturan SW-420) tetap beroperasi otonom luring.",
+          "mitigation": "Arsitektur Dual-MCU menjaga loop sensor Uno, LED status `D8-D11` (`D8` termal `>= 32,0 °C`, `D9` LDR, `D10` slot, `D11` getaran), serta `Buzzer Alarm D12` getaran SW-420 tetap beroperasi otonom luring.",
           "status": "Terverifikasi As-Built"
         }
       ],
@@ -2103,7 +3062,7 @@
         },
         {
           "action": "Peringatkan",
-          "detail": "Logika lokal Uno langsung menyalakan LED status slot (`D8-D11`) dan membunyikan buzzer alarm `D12` saat suhu `>= 32,0 °C` atau terjadi getaran."
+          "detail": "Logika lokal Uno langsung menyalakan LED status (`D8` panas `>= 32,0 °C`, `D9` lampu LDR, `D10` slot, `D11` getaran) dan membunyikan buzzer alarm `D12` saat sensor SW-420 mendeteksi getaran."
         },
         {
           "action": "Enkode",
@@ -2148,7 +3107,7 @@
           },
           {
             "label": "Alarm Panas / Api",
-            "value": "DHT22 >= 32,0 °C memicu Buzzer `D12`"
+            "value": "DHT22 >= 32,0 °C -> LED `D8`; SW-420 -> `D11`+`D12`"
           },
           {
             "label": "Pembagi UART Rev B",
@@ -2170,10 +3129,136 @@
           },
           {
             "lead": "Berkas Acuan",
-            "detail": "`firmware/smart-parking-arduino-uno.ino` & `tests/test_parking_telemetry.py` (`iot-smart-parking-safety-telemetry`)"
+            "detail": "`smart-parking-arduino-uno.ino` & `tests/test_parking_telemetry.py` (`iot-smart-parking-safety-telemetry`)"
           }
         ]
-      }
+      },
+      "bom_matrix": [
+        {
+          "ref": "-B1",
+          "part": "Inti Dual-MCU: Arduino UNO 5 V + ESP8266 NodeMCU 3,3 V",
+          "rating": "UNO ATmega328P 5 V (9.600 bps) + ESP8266 Wi-Fi 3,3 V (debug 115.200 bps)",
+          "rationale": "Memisahkan akuisisi sensor lapangan 5 V dan indikator lokal deterministik di Arduino UNO dari telemetri Wi-Fi Blynk Cloud non-blocking di ESP8266.",
+          "tier": "As-Built Bench",
+          "focus_node": "dual_mcu_enclosure"
+        },
+        {
+          "ref": "-B2",
+          "part": "Sensor Slot IR TCRT5000 (A1) & Palang Situs Statis Non-Aktuasi",
+          "rating": "Analog A1 > 850 kosong / <= 850 terisi -> LED D10; palang statis (TANPA servo palang)",
+          "rationale": "Mendeteksi okupansi slot di A1 (uji bangku terisi 550, kosong > 850) sekaligus menegaskan bahwa palang fisik situs bersifat statis tanpa aktuator servo.",
+          "tier": "As-Built Bench",
+          "focus_node": "smart_parking_deck"
+        },
+        {
+          "ref": "-B3",
+          "part": "Sensor Multi-Bahaya Slot: LDR (A0 -> D9), DHT22 (D6 -> D8), SW-420 (D7 -> D11/D12)",
+          "rating": "LDR >= 600 gelap (uji 863); DHT22 >= 32,0 °C api; SW-420 == 1 -> buzzer 1 s",
+          "rationale": "Menggerakkan lampu slot otomatis (D9), indikator kebakaran termal (D8), dan alarm getaran intrusi (LED D11 + buzzer D12 dengan tahan 1 s).",
+          "tier": "As-Built Bench",
+          "focus_node": "dual_mcu_enclosure"
+        },
+        {
+          "ref": "-B4",
+          "part": "Jembatan Telemetri UART SoftwareSerial (9.600 bps 8N1)",
+          "rating": "UNO D2 TX / D3 RX -> ESP8266 GPIO 14 RX / GPIO 12 TX; burst 25,0 ms",
+          "rationale": "Mengirim 4 frame integer termultipleks offset (+1000 LDR, +200 Suhu, +300 Getar, +2000 IR) ke Blynk V0-V3 tanpa konflik UART perangkat keras.",
+          "tier": "Derived from Firmware",
+          "focus_node": "revb_uart_level_shifter"
+        },
+        {
+          "ref": "-B5",
+          "part": "Pembagi Level UART Rev B 1 kOhm / 2 kOhm & Dekopling pinIRd=6 di D6",
+          "rating": "TX UNO 5,0 V -> RX ESP8266 GPIO 14 3,33 V; pisahkan pinIRd=6 dari DHTPIN=6",
+          "rationale": "Melindungi GPIO 14 ESP8266 3,3 V dari ayunan 5 V UNO D2 dan menuntaskan konflik pin firmware ketika pinIRd=6 bertabrakan dengan DHT22 D6.",
+          "tier": "Rev B",
+          "focus_node": "revb_uart_level_shifter"
+        },
+        {
+          "ref": "-B6",
+          "part": "Suite Uji Okupansi TCRT5000 & Protokol Offset UART",
+          "rating": "Akurasi Simulation 100,00%; Blynk V0 dibatasi <= 999",
+          "rationale": "Memverifikasi deteksi TCRT5000 <= 850 dan paket round-trip offset (test_parking_telemetry.py) pada Simulation, membatasi V0 <= 999 agar LDR + 1000 tidak masuk pita IR >= 2000.",
+          "tier": "Simulation",
+          "focus_node": "ldr_streetlight_d9"
+        }
+      ],
+      "io_interface_matrix": [
+        {
+          "channel": "UNO A0 -> D9 (Blynk V0)",
+          "signal": "Sensor Gelap LDR & Lampu Slot",
+          "protocol": "ADC 10-bit -> Keluaran Digital + offset UART +1000",
+          "scaling_limit": "Gelap saat >= 600 (uji 863); V0 dibatasi <= 999 (frame 1000-1999)",
+          "notes": "Pembatasan LDR 10-bit <= 999 mencegah frame >= 2000 bertabrakan dengan kanal IR TCRT5000."
+        },
+        {
+          "channel": "UNO A1 -> D10 (Blynk V1)",
+          "signal": "Okupansi Slot IR TCRT5000",
+          "protocol": "ADC 10-bit -> Keluaran Digital + offset UART +2000",
+          "scaling_limit": "> 850 kosong / <= 850 terisi (uji 550); 100,00% Simulation",
+          "notes": "Palang situs statis non-aktuasi (TANPA servo palang); okupansi menyalakan LED D10 dan memperbarui V1."
+        },
+        {
+          "channel": "UNO D6 -> D8 (Blynk V2)",
+          "signal": "Peringatan Kebakaran Termal DHT22",
+          "protocol": "Digital 1-wire -> Keluaran Digital + offset UART +200",
+          "scaling_limit": "LED3 D8 HIGH saat >= 32,0 °C (frame 200-299)",
+          "notes": "Rev B memisahkan pinIRd=6 dari D6 agar pinMode(pinIRd, INPUT) tidak mengganggu pewaktuan bus DHT22."
+        },
+        {
+          "channel": "UNO D7 -> D11/D12 (Blynk V3)",
+          "signal": "Alarm Getar / Benturan SW-420",
+          "protocol": "Input Digital -> LED D11 + Buzzer D12 + UART +300",
+          "scaling_limit": "getaran == 1 memicu tahan 1.000 ms (1 s) (frame 300-399)",
+          "notes": "Buzzer D12 dimatikan saat getaran reda dan slot IR kembali > 850."
+        },
+        {
+          "channel": "UNO D2/D3 -> ESP8266 GPIO 14/12",
+          "signal": "Tautan Telemetri UART Antar-MCU",
+          "protocol": "SoftwareSerial 9.600 bps 8N1, burst 25,0 ms",
+          "scaling_limit": "4 integer ASCII berakhiran newline per siklus loop",
+          "notes": "Rev B menyisipkan pembagi 1 kOhm / 2 kOhm pada TX UNO D2 -> RX ESP8266 GPIO 14 (5,0 V -> 3,33 V)."
+        },
+        {
+          "channel": "Wi-Fi ESP8266 -> Blynk Cloud",
+          "signal": "Telemetri Pin Virtual V0-V3",
+          "protocol": "Blynk via TCP port 80 (timer 1.000 ms + loop)",
+          "scaling_limit": "V0 (0-999), V1 (>= 0), V2 (0-99 °C), V3 (0/1)",
+          "notes": "NodeMCU.parseInt() + '\\n' mendemultipleks paket masuk dan mengirim pembaruan ke Blynk."
+        }
+      ],
+      "fault_runbook": [
+        {
+          "phase": "FAT",
+          "scenario": "Kendaraan menempati slot parkir (TCRT5000 A1 turun <= 850, mis. uji 550) dengan palang statis non-aktuasi",
+          "expected_behavior": "UNO menyalakan LED D10 HIGH dan mengirim 2550 (550 + 2000) via UART 9.600 bps; ESP8266 mendekode frame >= 2000 dan memperbarui Blynk V1 = 550 (paritas Simulation 100,00%).",
+          "recovery": "Kendaraan meninggalkan slot hingga A1 > 850; D10 kembali LOW dan V1 melaporkan nilai kosong."
+        },
+        {
+          "phase": "Interlock",
+          "scenario": "Suhu ambien slot naik >= 32,0 °C atau SW-420 D7 mendeteksi benturan",
+          "expected_behavior": "DHT22 >= 32,0 °C menyalakan LED peringatan termal D8 HIGH (Blynk V2); SW-420 == 1 mengaktifkan LED D11 dan buzzer D12 selama 1 s (Blynk V3 = 1).",
+          "recovery": "Turunkan suhu ambien di bawah 32,0 °C dan biarkan getaran SW-420 kembali ke 0; D8/D11/D12 pulih otomatis."
+        },
+        {
+          "phase": "Fault",
+          "scenario": "Pembacaan mentah ADC 10-bit LDR mencapai 1000-1023 saat sensor terbuka atau gelap penuh",
+          "expected_behavior": "Tanpa pembatasan, kegelapan + 1000 menghasilkan 2000-2023 sehingga paket LDR salah masuk ke cabang TCRT5000 V1 (>= 2000) di ESP8266.",
+          "recovery": "Batasi nilai LDR <= 999 (min(kegelapan, 999)) sebelum menambah +1000 agar Blynk V0 tetap terisolasi pada 1000-1999."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "Konflik pin bersama pin 6 antara DHTPIN=6 dan const int pinIRd=6 di Arduino UNO",
+          "expected_behavior": "Pada kode As-Built, pinMode(pinIRd, INPUT) berbagi D6 dengan DHT22; Rev B memindahkan pinIRd ke pin digital terpisah atau menghapus deklarasi tak terpakai.",
+          "recovery": "Pisahkan pinIRd dari D6 di firmware, kompilasi ulang, lalu verifikasi kestabilan ambang DHT22 >= 32,0 °C."
+        },
+        {
+          "phase": "Rev B",
+          "scenario": "TX UART 5 V Arduino UNO D2 terhubung langsung ke RX 3,3 V ESP8266 GPIO 14",
+          "expected_behavior": "Pembagi tegangan Rev B 1 kOhm / 2 kOhm menurunkan pulsa TX 5,0 V menjadi 3,33 V di GPIO 14 sambil menjaga framing 9.600 bps 8N1 tetap bersih.",
+          "recovery": "Pasang resistor 1 kOhm (seri dari D2) dan 2 kOhm (GPIO 14 ke GND bersama) lalu pastikan framing paket newline di Serial Monitor ESP8266."
+        }
+      ]
     }
   },
   "star_stories_id": [

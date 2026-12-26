@@ -111,7 +111,7 @@ export async function onRequestGet(context) {
     wasm_labs_count: 2,
     apps_count: 5,
     edge_endpoints_count: 13,
-    models_3d: { count: 10, total_kb: 1125.8, budget_kb: 1200.0, codec: "EXT_meshopt_compression", clearcoat: true },
+    models_3d: { count: 10, total_kb: 1157.8, budget_kb: 1200.0, codec: "EXT_meshopt_compression", clearcoat: true },
     geo_framing: buildGeoFraming(cf.country || "XX"),
     repos,
   };

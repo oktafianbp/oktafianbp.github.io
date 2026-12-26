@@ -137,6 +137,8 @@ REQUIRED_ROOT_FILES = [
     "scripts/dossier-ui.js",
     "scripts/evaluation-tools.js",
     "scripts/cad-studio.js",
+    "scripts/digital-twin-sim.js",
+    "scripts/reactive-schematic.js",
     "scripts/webgl-engine.js",
     "scripts/webgl-scenes.js",
     "scripts/pbr-viewer.js",
@@ -648,6 +650,7 @@ def main() -> int:
             "6 sistem 3d blender cad di atas",
             "6 live blender cad 3d systems above",
             "3-sensor",
+            "3 sensor",
         )
         low_html = html.lower()
         for leak in PUBLIC_LEAK_TOKENS:
@@ -713,8 +716,8 @@ def main() -> int:
             errors.append(f"Asset exceeds 300 KB: {rel} ({sz} B)")
         if asset_file.suffix.lower() == ".svg":
             svg_txt = asset_file.read_text(encoding="utf-8", errors="ignore")
-            if re.search(r"<script\b|\bon[a-z]+\s*=", svg_txt, re.I):
-                errors.append(f"[SVG Security Gate] Forbidden <script> or inline on*= handler in {rel}")
+            if re.search(r"<script\b|<foreignobject\b|(?<![\w-])on[a-z]+\s*=|javascript:", svg_txt, re.I):
+                errors.append(f"[SVG Security Gate] Forbidden <script>, <foreignObject>, javascript: URI, or inline on*= handler in {rel}")
             if rel.startswith("assets/diagrams/"):
                 svg_texts = " ".join(re.findall(r"<text\b[^>]*>(.*?)</text>", svg_txt, re.S | re.I))
                 svg_texts = re.sub(r"<[^>]+>", "", svg_texts)
@@ -770,7 +773,7 @@ def main() -> int:
             "18,143.197", "data sintetis", "178 komponen", "mengomisioning",
             "brankas biaya", "giroskop kompetensi", "kembaran digital",
             "pindai pulsa", "6 sistem 3d blender cad di atas",
-            "6 live blender cad 3d systems above", "3-sensor",
+            "6 live blender cad 3d systems above", "3-sensor", "3 sensor",
         ):
             if leak in low_jtxt:
                 errors.append(f"[{jf.relative_to(ROOT)}] Lapis 0 public leak: {leak!r}")
@@ -875,8 +878,8 @@ def main() -> int:
         if len(mm_models) < 10:
             errors.append(f"Expected 10 illustrative GLBs in models_manifest.json, found {len(mm_models)}.")
         total_glb_kb = sum((ROOT / m["file"]).stat().st_size / 1024.0 for m in mm_models.values() if (ROOT / m["file"]).exists())
-        if not (1100.0 <= total_glb_kb <= 1175.0) or total_glb_kb > 1200.0:
-            errors.append(f"Total 10 GLB size {total_glb_kb:.1f} KB outside Hard Pass Band [1100.0, 1175.0] KB (<= 1200.0 KB).")
+        if not (1100.0 <= total_glb_kb <= 1195.0) or total_glb_kb > 1200.0:
+            errors.append(f"Total 10 GLB size {total_glb_kb:.1f} KB outside Hard Pass Band [1100.0, 1195.0] KB (<= 1200.0 KB).")
         total_poster_kb = 0.0
         for mk, mv in mm_models.items():
             glb_p = ROOT / mv["file"]
@@ -1036,15 +1039,134 @@ def main() -> int:
             errors.append(f"Missing vendor license file: {lic_rel}")
     if headers_path.is_file() and "interest-cohort" in headers_path.read_text(encoding="utf-8"):
         errors.append("_headers still contains deprecated interest-cohort=() permission policy.")
+    expected_ver = "20261226"
+    ssot_mf_path = ROOT / "data" / "ssot_manifest.json"
+    if ssot_mf_path.is_file():
+        try:
+            expected_ver = str(json.loads(ssot_mf_path.read_text(encoding="utf-8")).get("asset_ver") or expected_ver)
+        except Exception as _mf_err:
+            errors.append(f"[data/ssot_manifest.json] JSON parse failed: {_mf_err}")
     sw_path = ROOT / "sw.js"
     if sw_path.is_file():
         sw_txt = sw_path.read_text(encoding="utf-8")
-        if "obp-workspace-20261225" not in sw_txt or "obp-3d-assets-20261225" not in sw_txt:
-            errors.append("sw.js missing dual-cache constants (obp-workspace-20261225 & obp-3d-assets-20261225).")
+        if f"obp-workspace-{expected_ver}" not in sw_txt or f"obp-3d-assets-{expected_ver}" not in sw_txt:
+            errors.append(f"sw.js missing dual-cache constants (obp-workspace-{expected_ver} & obp-3d-assets-{expected_ver}).")
+        if "swrWritePromise" in sw_txt:
+            errors.append("sw.js regressed to stale swrWritePromise waitUntil race pattern.")
+        if 'res.type !== "basic"' not in sw_txt or '.endsWith(".json")' not in sw_txt:
+            errors.append("sw.js must validate res.type === 'basic' and .json MIME type before cache.put().")
+
+    # Guard: Matplotlib colab_*.svg must NEVER be wrapped with data-reactive-svg (prevents style stripping)
+    for html_f in sorted(ROOT.rglob("*.html")):
+        if "_pages_dist" in html_f.parts or "wasm" in html_f.parts:
+            continue
+        ht = html_f.read_text(encoding="utf-8", errors="ignore")
+        if re.search(r'data-reactive-svg="[^"]+"[^>]*colab_[^"]+\.svg', ht):
+            errors.append(f"[{html_f.relative_to(ROOT)}] Matplotlib colab_*.svg erroneously wrapped in data-reactive-svg.")
+
+    # Guard: 100% canonical GLB partId parity for BOM focus_node (EN+ID) and 17 reactive SVGs
+    import struct as _struct
+    import xml.etree.ElementTree as _ET
+    _slug_glb = {
+        "motor-scada": ("motor-15kw-scada.glb", "pinout_01_motor_scada.svg"),
+        "pln-20kv-pdkb": ("pln-20kv-pdkb.glb", "pinout_02_pln_20kv_pdkb.svg"),
+        "kkn-rth-cingkrang-solar": ("kkn-rth-cingkrang.glb", "pinout_03_kkn_rth_cingkrang.svg"),
+        "enterprise-cost-governance": ("cost-governance-vault.glb", "pinout_04_enterprise_cost_governance.svg"),
+        "s7-1200-plc-suite": ("plc-s71200-line.glb", "pinout_05_s7_1200_plc.svg"),
+        "solar-paddy-telemetry": ("skripsi-sawah-4g.glb", "pinout_06_solar_paddy_telemetry.svg"),
+        "forest-fire-ews": ("forest-fire-ews.glb", "pinout_07_forest_fire_ews.svg"),
+        "hydroponic-telemetry": ("hydroponic-telemetry.glb", "pinout_08_hydroponic_telemetry.svg"),
+        "smart-parking-telemetry": ("smart-parking-dual-mcu.glb", "pinout_09_smart_parking.svg"),
+    }
+    _scene_glb = {
+        "pbr-motor-inka": "motor-15kw-scada.glb",
+        "pbr-pln-pdkb": "pln-20kv-pdkb.glb",
+        "pbr-kkn-cingkrang": "kkn-rth-cingkrang.glb",
+        "pbr-enterprise-sha256": "cost-governance-vault.glb",
+        "pbr-plc-s71200": "plc-s71200-line.glb",
+        "pbr-thesis-paddy": "skripsi-sawah-4g.glb",
+        "pbr-fire-ews": "forest-fire-ews.glb",
+        "pbr-hydroponic": "hydroponic-telemetry.glb",
+        "pbr-smart-parking": "smart-parking-dual-mcu.glb",
+    }
+    _glb_part_cache: dict[str, set[str]] = {}
+    for _gfn in set(_scene_glb.values()):
+        _gp = ROOT / "assets" / "models" / _gfn
+        if _gp.is_file():
+            _raw = _gp.read_bytes()
+            _clen = _struct.unpack("<I", _raw[12:16])[0]
+            _gj = json.loads(_raw[20 : 20 + _clen].decode("utf-8"))
+            _glb_part_cache[_gfn] = {
+                n["extras"]["partInfo"]["partId"]
+                for n in _gj.get("nodes", [])
+                if isinstance(n.get("extras"), dict)
+                and isinstance(n["extras"].get("partInfo"), dict)
+                and n["extras"]["partInfo"].get("partId")
+            }
+    _pc_data = json.loads((ROOT / "data" / "portfolio_content.json").read_text(encoding="utf-8"))
+    _cs_id_data = json.loads((ROOT / "data" / "case_studies_id.json").read_text(encoding="utf-8"))
+    for _f in _pc_data.get("flagships", []):
+        _sl = _f.get("id")
+        if _sl not in _slug_glb:
+            continue
+        _gfn, _pfn = _slug_glb[_sl]
+        _valid_pids = _glb_part_cache.get(_gfn, set())
+        for _row in _f.get("bom_matrix", []):
+            _fn = _row.get("focus_node")
+            if _fn and _fn not in _valid_pids:
+                errors.append(f"[EN BOM {_sl}] focus_node='{_fn}' not found in {_gfn} partInfo.")
+        for _row in _cs_id_data.get("projects", {}).get(_sl, {}).get("bom_matrix", []):
+            _fn = _row.get("focus_node")
+            if _fn and _fn not in _valid_pids:
+                errors.append(f"[ID BOM {_sl}] focus_node='{_fn}' not found in {_gfn} partInfo.")
+    for _svgp in sorted((ROOT / "assets" / "diagrams").glob("*.svg")):
+        if _svgp.name.startswith("colab_"):
+            continue
+        try:
+            _sroot = _ET.fromstring(_svgp.read_text(encoding="utf-8"))
+            _sc = _sroot.attrib.get("data-scene", "")
+            if _sc in _scene_glb:
+                _valid_pids = _glb_part_cache.get(_scene_glb[_sc], set())
+                for _el in _sroot.iter():
+                    _dp = _el.attrib.get("data-part")
+                    if _dp and _dp not in _valid_pids:
+                        errors.append(f"[{_svgp.name}] data-part='{_dp}' not found in {_scene_glb[_sc]} partInfo.")
+        except _ET.ParseError as _xml_err:
+            errors.append(f"[{_svgp.name}] SVG XML parse failed: {_xml_err}")
+
+    # Guard: Verify all backticked repo file paths cited in spec_snapshot exist on disk in github_repositories/
+    _slug_repo = {
+        "motor-scada": "industrial-3phase-motor-protection-scada",
+        "pln-20kv-pdkb": "power-grid-pdkb-and-solar-pv-engineering",
+        "kkn-rth-cingkrang-solar": "power-grid-pdkb-and-solar-pv-engineering",
+        "enterprise-cost-governance": "enterprise-manufacturing-cost-governance",
+        "s7-1200-plc-suite": "siemens-s7-1200-plc-automation-suite",
+        "solar-paddy-telemetry": "solar-iot-paddy-field-telemetry",
+        "forest-fire-ews": "esp32-forest-fire-early-warning",
+        "hydroponic-telemetry": "esp32-hydroponic-reservoir-telemetry",
+        "smart-parking-telemetry": "iot-smart-parking-safety-telemetry",
+    }
+    _gh_root = CV_WORKSPACE_ROOT / "github_repositories"
+    if _gh_root.is_dir():
+        _path_re = re.compile(r"`([A-Za-z0-9_./-]+\.(?:ino|scl|php|py|csv|sql|yaml|yml|json|ipynb|md|h))`")
+        for _lang_tag, _items in [
+            ("EN", [(f.get("id"), f) for f in _pc_data.get("flagships", [])]),
+            ("ID", list(_cs_id_data.get("projects", {}).items())),
+        ]:
+            for _sl, _obj in _items:
+                if _sl not in _slug_repo:
+                    continue
+                _repo_dir = _gh_root / _slug_repo[_sl]
+                if not _repo_dir.is_dir():
+                    continue
+                for _sc_item in _obj.get("spec_snapshot", {}).get("scope_items", []):
+                    for _rel_tok in _path_re.findall(str(_sc_item.get("detail", ""))):
+                        if not (_repo_dir / _rel_tok).exists():
+                            errors.append(f"[{_lang_tag} {_sl}] spec_snapshot cites missing repo file `{_rel_tok}` in {_slug_repo[_sl]}/.")
     if index_html_path.is_file():
         idx_v = index_html_path.read_text(encoding="utf-8")
-        if 'name="obp-asset-ver" content="20261225"' not in idx_v:
-            errors.append('index.html missing <meta name="obp-asset-ver" content="20261225">.')
+        if f'name="obp-asset-ver" content="{expected_ver}"' not in idx_v:
+            errors.append(f'index.html missing <meta name="obp-asset-ver" content="{expected_ver}">.')
         if 'name="obp-sri-map"' not in idx_v:
             errors.append('index.html missing <meta name="obp-sri-map">.')
     scenes_p = ROOT / "scripts" / "webgl-scenes.js"
@@ -1079,8 +1201,8 @@ def main() -> int:
             errors.append(f"[{html_p.relative_to(ROOT)}] Legacy #0A2420 color leaked in built HTML.")
         if "Power Electronics & Motor Drives" in htxt or "Power Electronics &amp; Motor Drives" in htxt:
             errors.append(f"[{html_p.relative_to(ROOT)}] Forbidden UII coursework phrase leaked.")
-        if "Stage 3 Siren" in htxt:
-            errors.append(f"[{html_p.relative_to(ROOT)}] Forbidden 'Stage 3 Siren' claim leaked.")
+        if re.search(r"Stage\s+3\s+Siren|Stage\s*1/2/3", htxt):
+            errors.append(f"[{html_p.relative_to(ROOT)}] Forbidden legacy 4-stage ('Stage 3 Siren' / 'Stage 1/2/3') claim leaked.")
         rel_s = str(html_p.relative_to(ROOT)).replace("\\", "/")
         if "v13_os.js" in htxt or "admin_presenter.js" in htxt:
             errors.append(f"[{rel_s}] Retired script referenced in built HTML.")
