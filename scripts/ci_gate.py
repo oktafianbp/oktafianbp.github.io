@@ -1039,12 +1039,12 @@ def main() -> int:
             errors.append(f"Missing vendor license file: {lic_rel}")
     if headers_path.is_file() and "interest-cohort" in headers_path.read_text(encoding="utf-8"):
         errors.append("_headers still contains deprecated interest-cohort=() permission policy.")
-    expected_ver = "20261226"
+    expected_ver = "20261226b"
     ssot_mf_path = ROOT / "data" / "ssot_manifest.json"
     if ssot_mf_path.is_file():
         try:
             expected_ver = str(json.loads(ssot_mf_path.read_text(encoding="utf-8")).get("asset_ver") or expected_ver)
-        except Exception as _mf_err:
+        except (json.JSONDecodeError, OSError) as _mf_err:
             errors.append(f"[data/ssot_manifest.json] JSON parse failed: {_mf_err}")
     sw_path = ROOT / "sw.js"
     if sw_path.is_file():
@@ -1131,7 +1131,7 @@ def main() -> int:
                     _dp = _el.attrib.get("data-part")
                     if _dp and _dp not in _valid_pids:
                         errors.append(f"[{_svgp.name}] data-part='{_dp}' not found in {_scene_glb[_sc]} partInfo.")
-        except _ET.ParseError as _xml_err:
+        except (_ET.ParseError, OSError) as _xml_err:
             errors.append(f"[{_svgp.name}] SVG XML parse failed: {_xml_err}")
 
     # Guard: Verify all backticked repo file paths cited in spec_snapshot exist on disk in github_repositories/
@@ -1172,6 +1172,15 @@ def main() -> int:
     scenes_p = ROOT / "scripts" / "webgl-scenes.js"
     if scenes_p.is_file() and "setInterval" in scenes_p.read_text(encoding="utf-8"):
         errors.append("webgl-scenes.js still contains setInterval polling (must use CustomEvents).")
+    _zero_unsafe_re = re.compile(r"\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b|\beval\s*\(|\bnew\s+Function\s*\(|\bsetInterval\s*\(")
+    for _mod_rel in ("scripts/digital-twin-sim.js", "scripts/reactive-schematic.js", "scripts/pbr-viewer.js"):
+        _mod_p = ROOT / _mod_rel
+        if _mod_p.is_file():
+            _mod_src = _mod_p.read_text(encoding="utf-8")
+            _mod_nocomment = re.sub(r"/\*[\s\S]*?\*/|//[^\n]*", "", _mod_src)
+            _u_hit = _zero_unsafe_re.search(_mod_nocomment)
+            if _u_hit:
+                errors.append(f"[{_mod_rel}] Forbidden unsafe DOM/timer API detected: {_u_hit.group(0)!r}.")
     og_16 = [
         "assets/og-card.png",
         "assets/og/og-motor.png", "assets/og/og-pln.png", "assets/og/og-solar.png",

@@ -2701,7 +2701,7 @@
         {
           "title": "Three-Modality Voting Escalation",
           "target": "Stage 0 Safe -> Stage 2 Danger",
-          "detail": "Fuse IR flame (`< 2000`), DHT11 heat (`>= 30.0 °C`), and MQ-135 gas (`> 1800`) into four repeatable local alert stages without cloud reliance."
+          "detail": "Fuse IR flame (`< 2000`), DHT11 heat (`>= 30.0 °C`), and MQ-135 gas (`> 1800`) into an exclusive 3-stage local alert machine (Stage 0 Normal, Stage 1 Waspada, Stage 2 Bahaya with 3/3 5x all-LED strobe) without cloud reliance."
         },
         {
           "title": "3.3 V ESP32 ADC Pin Protection",
@@ -2980,16 +2980,16 @@
         {
           "ref": "-B4",
           "part": "3-Stage Exclusive Status LED Bank (Green / Yellow / Red)",
-          "rating": "GPIO 2 (Stage 0 Normal), GPIO 4 (Stage 1 Waspada), GPIO 15 (Stage 2 Bahaya)",
-          "rationale": "Enforces mutually exclusive visual escalation for 0/3, 1/3, and >= 2/3 abnormal sensor votes.",
+          "rating": "GPIO 2 (Stage 0 Normal), GPIO 4 (Stage 1 Waspada), GPIO 15 (Stage 2 Bahaya), 3/3 5x all-LED strobe",
+          "rationale": "Enforces mutually exclusive visual escalation for 0/3 (Green), 1/3 (Yellow), and 2/3 (Red) sensor votes, plus a 5x all-LED strobe when all 3/3 channels trip simultaneously.",
           "tier": "As-Built Bench",
           "focus_node": "led_stage2_bahaya"
         },
         {
           "ref": "-B5",
           "part": "Active Piezo Buzzer Driver",
-          "rating": "GPIO 23 PWM/tone output, Stage 2 Bahaya interlock",
-          "rationale": "Sounds local acoustic alarm when >= 2/3 channels trigger (Stage 2 Bahaya) and clears via noTone(23) when abnormal count returns to 0/3.",
+          "rating": "GPIO 23 PWM/tone: 200 ms advisory beep (Stage 1), 500 ms pulse (Stage 2 2/3), 5x 1 kHz strobe alarm (3/3)",
+          "rationale": "Emits a 200 ms advisory beep at Stage 1 Waspada (1/3), escalates to 500 ms 1 kHz pulses at 2/3 and 5x all-LED 1 kHz strobe alarm at 3/3 (Stage 2 Bahaya), and clears via noTone(23) at 0/3.",
           "tier": "Derived from Firmware",
           "focus_node": "active_piezo_buzzer"
         },
@@ -3035,22 +3035,22 @@
           "channel": "GPIO 2 / GPIO 4 / GPIO 15",
           "signal": "Stage 0 / Stage 1 / Stage 2 LEDs",
           "protocol": "3.3 V Digital Output",
-          "scaling_limit": "0/3 -> GPIO 2; 1/3 -> GPIO 4; >= 2/3 -> GPIO 15",
-          "notes": "Exclusive state machine guarantees only one stage LED is HIGH at any evaluation step."
+          "scaling_limit": "0/3 -> GPIO 2; 1/3 -> GPIO 4; 2/3 -> GPIO 15; 3/3 -> 5x all-LED strobe",
+          "notes": "Exclusive 3-stage state machine lights one stage LED for 0/3, 1/3, and 2/3, and flashes all three LEDs 5x together at 3/3."
         },
         {
           "channel": "GPIO 23 + UART0",
           "signal": "Piezo Buzzer + Serial Debug",
           "protocol": "tone()/noTone() + UART 9,600 bps",
-          "scaling_limit": "Alarm active on >= 2/3 abnormal channels",
-          "notes": "Lab 05 ROC benchmark shows 97.8% TPR and -89% FP vs single-sensor baseline (Simulation)."
+          "scaling_limit": "0/3 OFF; 1/3 200 ms advisory beep; 2/3 500 ms pulse; 3/3 5x 1 kHz strobe",
+          "notes": "GPIO 23 drives staged 1 kHz acoustic alerts (`EWS_Kebakaran_Hutan.ino`); Lab 05 ROC benchmark shows 97.8% TPR and -89% FP vs single-sensor baseline (Simulation)."
         }
       ],
       "fault_runbook": [
         {
           "phase": "FAT",
           "scenario": "Single-channel transient spike (e.g., MQ-135 > 1800 ADC only while flame >= 2000 and temp < 30.0 °C)",
-          "expected_behavior": "abnormalCount equals 1/3; state machine enters Stage 1 Waspada (GPIO 4 Yellow LED HIGH, Green/Red LOW, advisory short beep), suppressing Stage 2 false evacuation.",
+          "expected_behavior": "abnormalCount equals 1/3; state machine enters Stage 1 Waspada (GPIO 4 Yellow LED HIGH, Green/Red LOW, 200 ms advisory beep on GPIO 23), suppressing Stage 2 false evacuation.",
           "recovery": "Clear smoke/gas source until MQ-135 <= 1800; controller auto-resets to Stage 0 Normal (GPIO 2 Green HIGH, noTone(23))."
         },
         {

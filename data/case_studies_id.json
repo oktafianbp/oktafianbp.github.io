@@ -2418,7 +2418,7 @@
           "ref": "-B2",
           "part": "Susunan Multi-Sensor: Api IR (GPIO 34) + MQ-135 (GPIO 32) + DHT11 (GPIO 13)",
           "rating": "IR < 2000 ADC, MQ-135 > 1800 ADC, DHT11 >= 30,0 °C",
-          "rationale": "Memverifikasi silang api optik, gas/asap, dan suhu ambien pada 3 modalitas independen; benchmark ROC Lab 05 mencapai 97,8% TPR dan -89% FP (Simulation).",
+          "rationale": "Memverifikasi silang api optik, gas/asap, dan suhu ambien pada 3 modalitas independen; benchmark ROC Lab 05 mencapai 97,8% TPR dan -89% FP (Simulasi).",
           "tier": "As-Built Bench",
           "focus_node": "sensor_fusion_cluster"
         },
@@ -2433,16 +2433,16 @@
         {
           "ref": "-B4",
           "part": "Bank LED Status Eksklusif 3 Tahap (Hijau / Kuning / Merah)",
-          "rating": "GPIO 2 (Tahap 0 Normal), GPIO 4 (Tahap 1 Waspada), GPIO 15 (Tahap 2 Bahaya)",
-          "rationale": "Menegakkan eskalasi visual saling eksklusif untuk kondisi abnormal 0/3, 1/3, dan >= 2/3 kanal sensor.",
+          "rating": "GPIO 2 (Tahap 0 Normal), GPIO 4 (Tahap 1 Waspada), GPIO 15 (Tahap 2 Bahaya), strobo 5x seluruh LED pada 3/3",
+          "rationale": "Menegakkan eskalasi visual saling eksklusif untuk kondisi abnormal 0/3 (Hijau), 1/3 (Kuning), dan 2/3 (Merah), serta strobo 5x seluruh LED saat ketiga kanal 3/3 aktif bersamaan.",
           "tier": "As-Built Bench",
           "focus_node": "led_stage2_bahaya"
         },
         {
           "ref": "-B5",
           "part": "Driver Buzzer Piezo Aktif",
-          "rating": "Keluaran PWM/tone GPIO 23, interlock Tahap 2 Bahaya",
-          "rationale": "Membunyikan alarm akustik lokal saat >= 2/3 kanal aktif (Tahap 2 Bahaya) dan mematikannya lewat noTone(23) ketika kembali ke 0/3.",
+          "rating": "Keluaran PWM/tone GPIO 23: bip peringatan 200 ms (Tahap 1), pulsa 500 ms (Tahap 2 2/3), alarm strobo 5x 1 kHz (3/3)",
+          "rationale": "Membunyikan bip peringatan 200 ms pada Tahap 1 Waspada (1/3), eskalasi pulsa 500 ms 1 kHz pada 2/3 dan alarm strobo 5x seluruh LED 1 kHz pada 3/3 (Tahap 2 Bahaya), lalu mati via noTone(23) di 0/3.",
           "tier": "Derived from Firmware",
           "focus_node": "active_piezo_buzzer"
         },
@@ -2450,7 +2450,7 @@
           "ref": "-B6",
           "part": "Pembagi Tegangan MQ-135 5 V-ke-3,3 V & Model Fusi ROC",
           "rating": "Pembagi 10 kOhm / 18 kOhm (maks 3,21 V di GPIO 32); 97,8% TPR / -89% FP (Simulasi)",
-          "rationale": "Perangkat keras Rev B melindungi ADC1 ESP32 dari ayunan 5 V modul MQ-135; kalibrasi ROC Lab 05 memvalidasi reduksi alarm palsu multi-sensor pada Simulation.",
+          "rationale": "Perangkat keras Rev B melindungi ADC1 ESP32 dari ayunan 5 V modul MQ-135; kalibrasi ROC Lab 05 memvalidasi reduksi alarm palsu multi-sensor pada Simulasi.",
           "tier": "Rev B",
           "focus_node": "sensor_fusion_cluster"
         }
@@ -2488,28 +2488,28 @@
           "channel": "GPIO 2 / GPIO 4 / GPIO 15",
           "signal": "LED Tahap 0 / Tahap 1 / Tahap 2",
           "protocol": "Keluaran Digital 3,3 V",
-          "scaling_limit": "0/3 -> GPIO 2; 1/3 -> GPIO 4; >= 2/3 -> GPIO 15",
-          "notes": "Mesin status eksklusif menjamin hanya satu LED tahap yang menyala HIGH pada setiap evaluasi."
+          "scaling_limit": "0/3 -> GPIO 2; 1/3 -> GPIO 4; 2/3 -> GPIO 15; 3/3 -> strobo 5x seluruh LED",
+          "notes": "Mesin status eksklusif 3 tahap menyalakan satu LED tahap pada 0/3, 1/3, dan 2/3, lalu menyalakan strobo 5x seluruh LED bersamaan saat 3/3."
         },
         {
           "channel": "GPIO 23 + UART0",
           "signal": "Buzzer Piezo + Debug Serial",
           "protocol": "tone()/noTone() + UART 9.600 bps",
-          "scaling_limit": "Alarm aktif saat >= 2/3 kanal abnormal",
-          "notes": "Benchmark ROC Lab 05 menunjukkan 97,8% TPR dan -89% FP dibanding sensor tunggal (Simulation)."
+          "scaling_limit": "0/3 mati; 1/3 bip peringatan 200 ms; 2/3 pulsa 500 ms; 3/3 strobo 5x 1 kHz",
+          "notes": "GPIO 23 menggerakkan peringatan akustik bertahap 1 kHz (`EWS_Kebakaran_Hutan.ino`); benchmark ROC Lab 05 menunjukkan 97,8% TPR dan -89% FP dibanding sensor tunggal (Simulasi)."
         }
       ],
       "fault_runbook": [
         {
           "phase": "FAT",
           "scenario": "Lonjakan sesaat 1 kanal (mis. hanya MQ-135 > 1800 ADC saat api >= 2000 dan suhu < 30,0 °C)",
-          "expected_behavior": "abnormalCount bernilai 1/3; mesin status masuk Tahap 1 Waspada (LED Kuning GPIO 4 HIGH, Hijau/Merah LOW, bip pendek peringatan), mencegah alarm evakuasi palsu Tahap 2.",
+          "expected_behavior": "abnormalCount bernilai 1/3; mesin status masuk Tahap 1 Waspada (LED Kuning GPIO 4 HIGH, Hijau/Merah LOW, bip peringatan 200 ms di GPIO 23), mencegah alarm evakuasi palsu Tahap 2.",
           "recovery": "Hilangkan sumber asap/gas hingga MQ-135 <= 1800; pengendali otomatis kembali ke Tahap 0 Normal (LED Hijau GPIO 2 HIGH, noTone(23))."
         },
         {
           "phase": "Interlock",
           "scenario": "Koroborasi multi-kanal (>= 2/3 abnormal: IR < 2000 dan MQ-135 > 1800, atau seluruh 3/3 kanal aktif)",
-          "expected_behavior": "Mesin status beralih ke Tahap 2 Bahaya: LED Merah GPIO 15 HIGH, GPIO 2/4 LOW, dan buzzer piezo aktif GPIO 23 berpulsa 500 ms 1 kHz (dan voting 3/3 memicu strobo 5x seluruh LED + alarm 1 kHz, sesuai profil Simulation ROC Lab 05 97,8% TPR / -89% FP).",
+          "expected_behavior": "Mesin status beralih ke Tahap 2 Bahaya: LED Merah GPIO 15 HIGH, GPIO 2/4 LOW, dan buzzer piezo aktif GPIO 23 berpulsa 500 ms 1 kHz (dan voting 3/3 memicu strobo 5x seluruh LED + alarm 1 kHz, sesuai profil Simulasi ROC Lab 05 97,8% TPR / -89% FP).",
           "recovery": "Padamkan api dan turunkan suhu sensor di bawah 30,0 °C serta ventilasikan gas di bawah 1800 ADC; sistem turun otomatis ke Tahap 1 lalu Tahap 0."
         },
         {
@@ -3177,8 +3177,8 @@
         {
           "ref": "-B6",
           "part": "Suite Uji Okupansi TCRT5000 & Protokol Offset UART",
-          "rating": "Akurasi Simulation 100,00%; Blynk V0 dibatasi <= 999",
-          "rationale": "Memverifikasi deteksi TCRT5000 <= 850 dan paket round-trip offset (test_parking_telemetry.py) pada Simulation, membatasi V0 <= 999 agar LDR + 1000 tidak masuk pita IR >= 2000.",
+          "rating": "Akurasi Simulasi 100,00%; Blynk V0 dibatasi <= 999",
+          "rationale": "Memverifikasi deteksi TCRT5000 <= 850 dan paket round-trip offset (test_parking_telemetry.py) pada Simulasi, membatasi V0 <= 999 agar LDR + 1000 tidak masuk pita IR >= 2000.",
           "tier": "Simulation",
           "focus_node": "ldr_streetlight_d9"
         }
@@ -3195,7 +3195,7 @@
           "channel": "UNO A1 -> D10 (Blynk V1)",
           "signal": "Okupansi Slot IR TCRT5000",
           "protocol": "ADC 10-bit -> Keluaran Digital + offset UART +2000",
-          "scaling_limit": "> 850 kosong / <= 850 terisi (uji 550); 100,00% Simulation",
+          "scaling_limit": "> 850 kosong / <= 850 terisi (uji 550); 100,00% Simulasi",
           "notes": "Palang situs statis non-aktuasi (TANPA servo palang); okupansi menyalakan LED D10 dan memperbarui V1."
         },
         {
@@ -3231,7 +3231,7 @@
         {
           "phase": "FAT",
           "scenario": "Kendaraan menempati slot parkir (TCRT5000 A1 turun <= 850, mis. uji 550) dengan palang statis non-aktuasi",
-          "expected_behavior": "UNO menyalakan LED D10 HIGH dan mengirim 2550 (550 + 2000) via UART 9.600 bps; ESP8266 mendekode frame >= 2000 dan memperbarui Blynk V1 = 550 (paritas Simulation 100,00%).",
+          "expected_behavior": "UNO menyalakan LED D10 HIGH dan mengirim 2550 (550 + 2000) via UART 9.600 bps; ESP8266 mendekode frame >= 2000 dan memperbarui Blynk V1 = 550 (paritas Simulasi 100,00%).",
           "recovery": "Kendaraan meninggalkan slot hingga A1 > 850; D10 kembali LOW dan V1 melaporkan nilai kosong."
         },
         {

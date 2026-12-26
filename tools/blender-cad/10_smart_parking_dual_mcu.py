@@ -268,7 +268,7 @@ add_box("vib_curb_lid", (0.46, 0.014, 0.125), (-0.48, 0.902, CURB_TOP_Z + 0.104)
 add_box("curb_hood_post", (0.48, 0.016, 0.250), (-0.48, 1.095, CURB_TOP_Z + 0.315), mat=m["galvanized_steel"], parent=grp_deck, bevel=0.0)
 add_box("curb_hood_cap", (0.52, 0.19, 0.014), (-0.48, 1.015, CURB_TOP_Z + 0.440), rot=(-0.10, 0, 0), mat=m["galvanized_steel"], parent=grp_deck, bevel=0.0)
 
-# SW-420 Vibration Sensor Breakout (D7 -> D12 Buzzer)
+# SW-420 Vibration Sensor Breakout (D7 -> D11 LED + D12 Buzzer)
 SW_TOP_Z = CURB_TOP_Z + 0.192
 add_box("sw420_pcb", (0.21, 0.11, 0.018), (-0.61, 0.99, SW_TOP_Z + 0.016), mat=m["pcb_blue"], parent=grp_deck, bevel=0.0)
 for sbx in (-0.085, 0.085):

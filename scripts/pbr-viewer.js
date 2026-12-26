@@ -734,7 +734,16 @@
             b.setAttribute("aria-pressed", "false");
           });
         }
-        var backBtn = chips && prevPartId ? chips.querySelector('[data-part-id="' + prevPartId + '"]') : null;
+        var backBtn = null;
+        if (chips && prevPartId) {
+          var allChips = chips.querySelectorAll("[data-part-id]");
+          for (var ci = 0; ci < allChips.length; ci += 1) {
+            if (allChips[ci].getAttribute("data-part-id") === prevPartId) {
+              backBtn = allChips[ci];
+              break;
+            }
+          }
+        }
         if (!backBtn && chips) backBtn = chips.querySelector("button");
         if (backBtn && typeof backBtn.focus === "function") backBtn.focus();
       });
@@ -1173,15 +1182,15 @@
       var isBahaya = tel ? (tel.stage === 2) : (fm === "stage2_bahaya" || fm === "siren");
       var isWaspada = tel ? (tel.stage === 1) : (fm === "stage1_waspada" || fm === "stage2");
       var isSafe = tel ? (tel.stage === 0) : (fm === "stage0_normal" || fm === "safe");
-      var isStrobe3 = fVotes >= 3 && Math.sin(tSec * 15.7) > 0;
+      var isStrobe3 = fVotes >= 3 && (isReduced() || Math.sin(tSec * 15.7) > 0);
       // Firmware EWS_Kebakaran_Hutan.ino: 0/3 Green (buzzer OFF), 1/3 Yellow + 200ms beep, 2/3 Red + 500ms pulse, 3/3 5x all-LED strobe + 1kHz
       setMatTint(n.led_stage1_green, (isSafe || isStrobe3) ? 0x5eead4 : 0x334155, (isSafe || isStrobe3) ? 0x14b8a6 : 0x000000, (isSafe || isStrobe3) ? 1.5 : 0.1);
       setMatTint(n.led_stage2_yellow, (isWaspada || isStrobe3) ? 0xfde68a : 0x334155, (isWaspada || isStrobe3) ? 0xd97706 : 0x000000, (isWaspada || isStrobe3) ? 1.55 : 0.1);
       setMatTint(n.led_stage3_red, ((isBahaya && fVotes < 3) || isStrobe3) ? 0xfda4af : 0x334155, ((isBahaya && fVotes < 3) || isStrobe3) ? 0xe11d48 : 0x000000, ((isBahaya && fVotes < 3) || isStrobe3) ? 1.65 : 0.1);
       if (n.fx_buzzer_ring && n.fx_buzzer_ring.userData.baseScale) {
-        var beep1 = isWaspada && ((tSec % 1.2) < 0.25);
+        var beep1 = isWaspada && (isReduced() || ((tSec % 1.2) < 0.25));
         n.fx_buzzer_ring.visible = isBahaya || beep1;
-        var bp = 0.75 + ((tSec * (isBahaya ? 2.2 : 1.4)) % 1) * (isBahaya ? 0.95 : 0.55);
+        var bp = isReduced() ? 1.0 : (0.75 + ((tSec * (isBahaya ? 2.2 : 1.4)) % 1) * (isBahaya ? 0.95 : 0.55));
         n.fx_buzzer_ring.scale.copy(n.fx_buzzer_ring.userData.baseScale).multiplyScalar(bp);
       }
     } else if (kind === "pbr-hydroponic") {

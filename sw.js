@@ -1,6 +1,6 @@
 /* Service worker: dual-cache (workspace + 3D assets), network-first shell, MIME validation. */
-const CACHE_NAME = "obp-workspace-20261226";
-const ASSETS_3D_CACHE = "obp-3d-assets-20261226";
+const CACHE_NAME = "obp-workspace-20261226b";
+const ASSETS_3D_CACHE = "obp-3d-assets-20261226b";
 const ALLOWED_CACHES = [CACHE_NAME, ASSETS_3D_CACHE];
 const CORE_ASSETS = [
   "./",
@@ -10,14 +10,14 @@ const CORE_ASSETS = [
   "./404.html",
   "./manifest.webmanifest",
   "./resume.json",
-  "./styles/tokens.css?v=20261226",
-  "./styles/core.min.css?v=20261226",
-  "./styles/deferred.min.css?v=20261226",
-  "./scripts/theme-boot.js?v=20261226",
-  "./scripts/notfound.js?v=20261226",
-  "./scripts/main.js?v=20261226",
-  "./scripts/digital-twin-sim.js?v=20261226",
-  "./scripts/reactive-schematic.js?v=20261226",
+  "./styles/tokens.css?v=20261226b",
+  "./styles/core.min.css?v=20261226b",
+  "./styles/deferred.min.css?v=20261226b",
+  "./scripts/theme-boot.js?v=20261226b",
+  "./scripts/notfound.js?v=20261226b",
+  "./scripts/main.js?v=20261226b",
+  "./scripts/digital-twin-sim.js?v=20261226b",
+  "./scripts/reactive-schematic.js?v=20261226b",
   "./data/i18n_id.json",
   "./data/i18n_phrases_id.json",
   "./data/repos_snapshot.json",

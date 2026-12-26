@@ -926,7 +926,7 @@
       li.appendChild(spL);
       li.appendChild(spR);
       li.addEventListener("click", function () {
-        closeCmd();
+        closeCmd(true);
         c.run();
       });
       cmdList.appendChild(li);
@@ -946,9 +946,41 @@
     }
   }
 
+  var cmdFocusRestored = true;
+  var suppressCmdFocusRestore = false;
+
+  function isFocusableVisible(el) {
+    if (!el || !el.isConnected || el === document.body || el === document.documentElement) return false;
+    if (typeof el.focus !== "function" || el.hidden || el.disabled) return false;
+    if (typeof el.closest === "function" && el.closest("[hidden]")) return false;
+    if (typeof el.getClientRects === "function" && el.getClientRects().length === 0) return false;
+    return true;
+  }
+
+  function restoreCmdFocus() {
+    if (cmdFocusRestored) return;
+    cmdFocusRestored = true;
+    var skip = suppressCmdFocusRestore;
+    suppressCmdFocusRestore = false;
+    if (skip) {
+      lastCmdFocus = null;
+      return;
+    }
+    var menuFallback = mobileBtn || byId("mobile-menu-btn");
+    var target = isFocusableVisible(lastCmdFocus)
+      ? lastCmdFocus
+      : (isFocusableVisible(menuFallback)
+        ? menuFallback
+        : (isFocusableVisible(cmdTrigger) ? cmdTrigger : null));
+    lastCmdFocus = null;
+    if (target && typeof target.focus === "function") target.focus();
+  }
+
   function openCmd() {
     if (!cmdDialog) return;
     lastCmdFocus = document.activeElement;
+    cmdFocusRestored = false;
+    suppressCmdFocusRestore = false;
     if (cmdInput) cmdInput.value = "";
     cmdIdx = 0;
     hydrateCmdCatalog();
@@ -956,37 +988,42 @@
     renderCmdList();
     if (cmdInput) cmdInput.focus();
   }
-  function closeCmd() {
+  function closeCmd(skipFocusRestore) {
     if (!cmdDialog) return;
     if (cmdInput) {
       cmdInput.setAttribute("aria-expanded", "false");
       cmdInput.removeAttribute("aria-activedescendant");
     }
-    if (typeof cmdDialog.close === "function" && cmdDialog.open) cmdDialog.close();
-    if (lastCmdFocus && typeof lastCmdFocus.focus === "function") lastCmdFocus.focus();
+    if (skipFocusRestore) suppressCmdFocusRestore = true;
+    if (typeof cmdDialog.close === "function" && cmdDialog.open) {
+      cmdDialog.close();
+    } else {
+      restoreCmdFocus();
+    }
   }
 
   if (cmdTrigger) cmdTrigger.addEventListener("click", openCmd);
   if (mobileCmdTrigger) mobileCmdTrigger.addEventListener("click", function () { setMobileDrawer(false); openCmd(); });
-  if (cmdClose) cmdClose.addEventListener("click", closeCmd);
+  if (cmdClose) cmdClose.addEventListener("click", function () { closeCmd(false); });
   if (cmdDialog) {
-    cmdDialog.addEventListener("click", function (e) { if (e.target === cmdDialog) closeCmd(); });
-    cmdDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeCmd(); });
+    cmdDialog.addEventListener("click", function (e) { if (e.target === cmdDialog) closeCmd(false); });
+    cmdDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeCmd(false); });
     cmdDialog.addEventListener("close", function () {
       if (cmdInput) {
         cmdInput.setAttribute("aria-expanded", "false");
         cmdInput.removeAttribute("aria-activedescendant");
       }
+      restoreCmdFocus();
     });
   }
   if (cmdInput) {
     cmdInput.addEventListener("input", function () { cmdIdx = 0; renderCmdList(); });
     cmdInput.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { e.preventDefault(); closeCmd(); return; }
+      if (e.key === "Escape") { e.preventDefault(); closeCmd(false); return; }
       if (!filteredCmds.length) return;
       if (e.key === "ArrowDown") { e.preventDefault(); cmdIdx = (cmdIdx + 1) % filteredCmds.length; renderCmdList(); }
       else if (e.key === "ArrowUp") { e.preventDefault(); cmdIdx = (cmdIdx - 1 + filteredCmds.length) % filteredCmds.length; renderCmdList(); }
-      else if (e.key === "Enter") { e.preventDefault(); var pick = filteredCmds[cmdIdx]; closeCmd(); if (pick) pick.run(); }
+      else if (e.key === "Enter") { e.preventDefault(); var pick = filteredCmds[cmdIdx]; closeCmd(true); if (pick) pick.run(); }
     });
   }
 
