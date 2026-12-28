@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-25T14:30:02Z",
+  "generated_at": "2026-12-28T07:39:08Z",
   "owner": "oktafianbp",
   "source": "github_actions_snapshot",
   "summary": {
@@ -17,8 +17,8 @@
       "language": "HTML",
       "stars": 0,
       "forks": 0,
-      "size_kb": 14383,
-      "pushed_at": "2026-12-25T14:23:52Z",
+      "size_kb": 25544,
+      "pushed_at": "2026-12-26T16:42:00Z",
       "html_url": "https://github.com/oktafianbp/oktafianbp.github.io",
       "topics": [
         "cloudflare-pages",
@@ -33,8 +33,33 @@
         "name": "Deploy Public Portfolio to GitHub Pages",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-25T14:24:25Z",
-        "url": "https://github.com/oktafianbp/oktafianbp.github.io/actions/runs/51799188594"
+        "updated_at": "2026-12-26T16:42:36Z",
+        "url": "https://github.com/oktafianbp/oktafianbp.github.io/actions/runs/51977038127"
+      }
+    },
+    {
+      "name": "iot-smart-parking-safety-telemetry",
+      "description": "Dual-Controller Arduino Uno + ESP8266 9,600 bps UART Smart Parking Occupancy & Thermal Safety Monitor (>= 32.0 deg C Alert)",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 65,
+      "pushed_at": "2026-12-26T15:58:43Z",
+      "html_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry",
+      "topics": [
+        "arduino",
+        "embedded-systems",
+        "esp8266",
+        "iot",
+        "smart-parking",
+        "uart"
+      ],
+      "ci": {
+        "name": "Mirror to GitLab Dual-Forge",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-26T15:58:56Z",
+        "url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry/actions/runs/51971774757"
       }
     },
     {
@@ -43,8 +68,8 @@
       "language": "PHP",
       "stars": 0,
       "forks": 0,
-      "size_kb": 68,
-      "pushed_at": "2026-12-25T14:10:03Z",
+      "size_kb": 74,
+      "pushed_at": "2026-12-26T15:58:37Z",
       "html_url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry",
       "topics": [
         "esp32",
@@ -55,11 +80,62 @@
         "ultrasonic"
       ],
       "ci": {
+        "name": "Hydroponic PHP Security & Firmware CI",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-26T16:00:47Z",
+        "url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry/actions/runs/51971765208"
+      }
+    },
+    {
+      "name": "esp32-forest-fire-early-warning",
+      "description": "Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node (IR Flame + MQ-135 + DHT11, 50k-Frame ROC Calibration, 97.8% Sensitivity)",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 11932,
+      "pushed_at": "2026-12-26T15:58:32Z",
+      "html_url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning",
+      "topics": [
+        "early-warning",
+        "embedded-systems",
+        "esp32",
+        "iot",
+        "roc-analysis",
+        "sensor-fusion"
+      ],
+      "ci": {
         "name": "Mirror to GitLab Dual-Forge",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-25T14:10:15Z",
-        "url": "https://github.com/oktafianbp/esp32-hydroponic-reservoir-telemetry/actions/runs/51797467516"
+        "updated_at": "2026-12-26T15:58:47Z",
+        "url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/runs/51971755315"
+      }
+    },
+    {
+      "name": "solar-iot-paddy-field-telemetry",
+      "description": "Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry & On-Device Soil Classifier (93.34% Field Accuracy, n = 50, UII DSpace Thesis)",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 797,
+      "pushed_at": "2026-12-26T15:58:23Z",
+      "html_url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry",
+      "topics": [
+        "4g-lte",
+        "arduino",
+        "esp32",
+        "iiot",
+        "precision-agriculture",
+        "solar-pv",
+        "tinyml"
+      ],
+      "ci": {
+        "name": "Mirror to GitLab Dual-Forge",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-26T15:58:35Z",
+        "url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry/actions/runs/51971739544"
       }
     },
     {
@@ -68,8 +144,8 @@
       "language": "PHP",
       "stars": 0,
       "forks": 0,
-      "size_kb": 380,
-      "pushed_at": "2026-12-25T14:09:20Z",
+      "size_kb": 397,
+      "pushed_at": "2026-12-26T15:58:15Z",
       "html_url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance",
       "topics": [
         "cost-governance",
@@ -81,11 +157,36 @@
         "sha256"
       ],
       "ci": {
-        "name": "Reference Architecture Verification",
+        "name": "Mirror to GitLab Dual-Forge",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-25T14:09:35Z",
-        "url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/runs/51797377363"
+        "updated_at": "2026-12-26T15:58:27Z",
+        "url": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/runs/51971723982"
+      }
+    },
+    {
+      "name": "siemens-s7-1200-plc-automation-suite",
+      "description": "Siemens S7-1200 (TIA Portal) & Beckhoff TwinCAT 3 IEC 61131-3 PLC Suite (10 Modules, 10,000-Scan Safety Interlock Fuzzer)",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 2346,
+      "pushed_at": "2026-12-26T15:58:09Z",
+      "html_url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite",
+      "topics": [
+        "iec-61131-3",
+        "industrial-automation",
+        "plc",
+        "siemens-s7-1200",
+        "tia-portal",
+        "twincat3"
+      ],
+      "ci": {
+        "name": "Mirror to GitLab Dual-Forge",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-26T15:58:21Z",
+        "url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite/actions/runs/51971712700"
       }
     },
     {
@@ -94,8 +195,8 @@
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "size_kb": 627,
-      "pushed_at": "2026-12-25T14:09:12Z",
+      "size_kb": 636,
+      "pushed_at": "2026-12-26T15:58:01Z",
       "html_url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering",
       "topics": [
         "20kv-distribution",
@@ -110,8 +211,34 @@
         "name": "Mirror to GitLab Dual-Forge",
         "status": "completed",
         "conclusion": "success",
-        "updated_at": "2026-12-25T14:09:25Z",
-        "url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/runs/51797360961"
+        "updated_at": "2026-12-26T15:58:16Z",
+        "url": "https://github.com/oktafianbp/power-grid-pdkb-and-solar-pv-engineering/actions/runs/51971697147"
+      }
+    },
+    {
+      "name": "industrial-3phase-motor-protection-scada",
+      "description": "15 kW 3-Phase Induction Motor Protection & Dual-Core ESP32 Web SCADA (IEC 60947-4-1, Schneider PM2230 RS-485, 300/5 A CT, Fuji SC-N2 40 A AC-3)",
+      "language": "C++",
+      "stars": 0,
+      "forks": 0,
+      "size_kb": 824,
+      "pushed_at": "2026-12-26T15:57:54Z",
+      "html_url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada",
+      "topics": [
+        "esp32",
+        "freertos",
+        "iec-60947",
+        "industrial-automation",
+        "modbus-rtu",
+        "motor-protection",
+        "scada"
+      ],
+      "ci": {
+        "name": "Mirror to GitLab Dual-Forge",
+        "status": "completed",
+        "conclusion": "success",
+        "updated_at": "2026-12-26T15:58:06Z",
+        "url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/runs/51971684707"
       }
     },
     {
@@ -120,7 +247,7 @@
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "size_kb": 88,
+      "size_kb": 87,
       "pushed_at": "2026-12-25T14:08:59Z",
       "html_url": "https://github.com/oktafianbp/oktafianbp",
       "topics": [
@@ -138,133 +265,6 @@
         "conclusion": "success",
         "updated_at": "2026-12-25T14:09:16Z",
         "url": "https://github.com/oktafianbp/oktafianbp/actions/runs/51797336231"
-      }
-    },
-    {
-      "name": "iot-smart-parking-safety-telemetry",
-      "description": "Dual-Controller Arduino Uno + ESP8266 9,600 bps UART Smart Parking Occupancy & Thermal Safety Monitor (>= 32.0 deg C Alert)",
-      "language": "C++",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 58,
-      "pushed_at": "2026-12-24T08:11:58Z",
-      "html_url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry",
-      "topics": [
-        "arduino",
-        "embedded-systems",
-        "esp8266",
-        "iot",
-        "smart-parking",
-        "uart"
-      ],
-      "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-24T08:12:13Z",
-        "url": "https://github.com/oktafianbp/iot-smart-parking-safety-telemetry/actions/runs/51543002041"
-      }
-    },
-    {
-      "name": "esp32-forest-fire-early-warning",
-      "description": "Autonomous ESP32 Multi-Sensor Forest Fire Early Warning Node (IR Flame + MQ-135 + DHT11, 50k-Frame ROC Calibration, 97.8% Sensitivity)",
-      "language": "C++",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 11918,
-      "pushed_at": "2026-12-24T08:11:47Z",
-      "html_url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning",
-      "topics": [
-        "early-warning",
-        "embedded-systems",
-        "esp32",
-        "iot",
-        "roc-analysis",
-        "sensor-fusion"
-      ],
-      "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-24T08:11:59Z",
-        "url": "https://github.com/oktafianbp/esp32-forest-fire-early-warning/actions/runs/51542970908"
-      }
-    },
-    {
-      "name": "solar-iot-paddy-field-telemetry",
-      "description": "Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry & On-Device Soil Classifier (93.34% Field Accuracy, n = 50, UII DSpace Thesis)",
-      "language": "C++",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 792,
-      "pushed_at": "2026-12-24T08:11:39Z",
-      "html_url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry",
-      "topics": [
-        "4g-lte",
-        "arduino",
-        "esp32",
-        "iiot",
-        "precision-agriculture",
-        "solar-pv",
-        "tinyml"
-      ],
-      "ci": {
-        "name": "Solar IoT Thesis & Naive Bayes CI",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-24T08:12:27Z",
-        "url": "https://github.com/oktafianbp/solar-iot-paddy-field-telemetry/actions/runs/51542950277"
-      }
-    },
-    {
-      "name": "siemens-s7-1200-plc-automation-suite",
-      "description": "Siemens S7-1200 (TIA Portal) & Beckhoff TwinCAT 3 IEC 61131-3 PLC Suite (10 Modules, 10,000-Scan Safety Interlock Fuzzer)",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 2339,
-      "pushed_at": "2026-12-24T08:11:33Z",
-      "html_url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite",
-      "topics": [
-        "iec-61131-3",
-        "industrial-automation",
-        "plc",
-        "siemens-s7-1200",
-        "tia-portal",
-        "twincat3"
-      ],
-      "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-24T08:11:56Z",
-        "url": "https://github.com/oktafianbp/siemens-s7-1200-plc-automation-suite/actions/runs/51542933494"
-      }
-    },
-    {
-      "name": "industrial-3phase-motor-protection-scada",
-      "description": "15 kW 3-Phase Induction Motor Protection & Dual-Core ESP32 Web SCADA (IEC 60947-4-1, Schneider PM2230 RS-485, 300/5 A CT, Fuji SC-N2 40 A AC-3)",
-      "language": "C++",
-      "stars": 0,
-      "forks": 0,
-      "size_kb": 815,
-      "pushed_at": "2026-12-24T08:11:14Z",
-      "html_url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada",
-      "topics": [
-        "esp32",
-        "freertos",
-        "iec-60947",
-        "industrial-automation",
-        "modbus-rtu",
-        "motor-protection",
-        "scada"
-      ],
-      "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
-        "status": "completed",
-        "conclusion": "success",
-        "updated_at": "2026-12-24T08:11:29Z",
-        "url": "https://github.com/oktafianbp/industrial-3phase-motor-protection-scada/actions/runs/51542886263"
       }
     }
   ]
