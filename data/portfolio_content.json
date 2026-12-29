@@ -612,7 +612,7 @@
       "lab_slug": "01-pln-20kv-pdkb-solar-lcoe",
       "sim_id": "sim-power-pdkb",
       "pbr_scene": "pbr-pln-pdkb",
-      "pbr_default_mode": "pdkb",
+      "pbr_default_mode": "pdkb_live",
       "pinout": {
         "src": "assets/diagrams/pinout_02_pln_20kv_pdkb.svg",
         "w": 960,
@@ -1002,7 +1002,7 @@
       "lab_slug": "01-pln-20kv-pdkb-solar-lcoe",
       "sim_id": "sim-power-pdkb",
       "pbr_scene": "pbr-kkn-cingkrang",
-      "pbr_default_mode": "night",
+      "pbr_default_mode": "night_ldr",
       "pinout": {
         "src": "assets/diagrams/pinout_03_kkn_rth_cingkrang.svg",
         "w": 960,
@@ -1403,7 +1403,7 @@
       "lab_slug": "04-cost-governance-var-sha256",
       "sim_id": "sim-cost-governance",
       "pbr_scene": "pbr-enterprise-sha256",
-      "pbr_default_mode": "approve",
+      "pbr_default_mode": "sod_flow",
       "pinout": {
         "src": "assets/diagrams/pinout_04_enterprise_cost_governance.svg",
         "w": 960,
@@ -1833,7 +1833,7 @@
       "lab_slug": "06-plc-s7-1200-scan-interlock",
       "sim_id": "sim-plc-s7",
       "pbr_scene": "pbr-plc-s71200",
-      "pbr_default_mode": "run",
+      "pbr_default_mode": "auto_cycle",
       "pinout": {
         "src": "assets/diagrams/pinout_05_s7_1200_plc.svg",
         "w": 960,
@@ -2248,7 +2248,7 @@
       "lab_slug": "03-edge-tinyml-emlearn-quantization",
       "sim_id": "sim-naive-bayes",
       "pbr_scene": "pbr-thesis-paddy",
-      "pbr_default_mode": "uplink",
+      "pbr_default_mode": "lte_uplink",
       "pinout": {
         "src": "assets/diagrams/pinout_06_solar_paddy_telemetry.svg",
         "w": 960,
@@ -2683,7 +2683,7 @@
       "lab_slug": "05-fire-multisensor-roc-calibration",
       "sim_id": "sim-naive-bayes",
       "pbr_scene": "pbr-fire-ews",
-      "pbr_default_mode": "stage2",
+      "pbr_default_mode": "stage1_waspada",
       "pinout": {
         "src": "assets/diagrams/pinout_07_forest_fire_ews.svg",
         "w": 960,
@@ -3117,7 +3117,7 @@
       "lab_slug": "08-hydroponic-reservoir-telemetry",
       "sim_id": "sim-cost-governance",
       "pbr_scene": "pbr-hydroponic",
-      "pbr_default_mode": "ok",
+      "pbr_default_mode": "water_ok",
       "pinout": {
         "src": "assets/diagrams/pinout_08_hydroponic_telemetry.svg",
         "w": 960,
@@ -3543,7 +3543,7 @@
       "lab_slug": "09-smart-parking-safety-telemetry",
       "sim_id": "sim-naive-bayes",
       "pbr_scene": "pbr-smart-parking",
-      "pbr_default_mode": "occupied",
+      "pbr_default_mode": "bay_occupied",
       "pinout": {
         "src": "assets/diagrams/pinout_09_smart_parking.svg",
         "w": 960,

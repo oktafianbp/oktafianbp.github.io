@@ -90,9 +90,20 @@ def mark_housing(obj):
     return obj
 
 
-def tag_part_meta(obj, part_id, label_en, label_id, spec_en, spec_id, honesty_tag, pinout_ref=""):
+def tag_part_meta(
+    obj,
+    part_id,
+    label_en,
+    label_id,
+    spec_en,
+    spec_id,
+    honesty_tag,
+    pinout_ref="",
+    iec_tag="",
+    ip_rating="",
+):
     """Attaches bilingual Raycast Component Picking metadata as glTF extras.partInfo."""
-    obj["partInfo"] = {
+    info = {
         "partId": str(part_id),
         "label_en": str(label_en),
         "label_id": str(label_id),
@@ -101,7 +112,167 @@ def tag_part_meta(obj, part_id, label_en, label_id, spec_en, spec_id, honesty_ta
         "honesty_tag": str(honesty_tag),
         "pinout_ref": str(pinout_ref),
     }
+    if iec_tag:
+        info["iec_tag"] = str(iec_tag)
+    if ip_rating:
+        info["ip_rating"] = str(ip_rating)
+    obj["partInfo"] = info
     return obj
+
+
+def add_screen_marker(name, width, height, kind, loc=(0, 0, 0), rot=(math.pi * 0.5, 0, 0), parent=None, fps_cap=8):
+    """Creates an Empty leaf marker (lcd_*) carrying extras.screenSpec for zero-GLB-texture ISA-101 CanvasTexture."""
+    obj = bpy.data.objects.new(name, None)
+    obj.empty_display_type = "PLAIN_AXES"
+    obj.empty_display_size = 0.08
+    obj.location = loc
+    obj.rotation_euler = rot
+    bpy.context.collection.objects.link(obj)
+    if parent is not None:
+        obj.parent = parent
+    obj["screenSpec"] = {
+        "w": float(width),
+        "h": float(height),
+        "kind": str(kind),
+        "fps_cap": int(fps_cap),
+    }
+    return obj
+
+
+def set_hide_render_recursive(obj, hide=True):
+    """Recursively sets hide_render on obj and all descendant objects for clean Cycles hero renders."""
+    if obj is None:
+        return obj
+    obj.hide_render = bool(hide)
+    for ch in obj.children:
+        set_hide_render_recursive(ch, hide=hide)
+    return obj
+
+
+def add_iso7010_w012_plate(
+    prefix,
+    loc=(0, 0, 0),
+    rot=(math.pi * 0.5, 0, 0),
+    scale=1.0,
+    parent=None,
+    pal=None,
+    use_metal=False,
+    housing=False,
+):
+    """Procedural vertex-colored ISO 7010 W012 high-voltage warning triangle (+0 extra primitives when merged)."""
+    s = float(scale)
+    mat_y = pal["w012_yellow_metal"] if use_metal else pal["w012_yellow"]
+    mat_k = pal["w012_black_metal"] if use_metal else pal["ic_black"]
+    # Build upright equilateral triangle in local XY (+Z front normal), then transform by rot/loc
+    w_half = 0.055 * s
+    h_tot = 0.092 * s
+    depth = 0.008 * s
+    bm_bg = bmesh.new()
+    v0 = bm_bg.verts.new((-w_half, -h_tot * 0.35, 0.0))
+    v1 = bm_bg.verts.new((w_half, -h_tot * 0.35, 0.0))
+    v2 = bm_bg.verts.new((0.0, h_tot * 0.65, 0.0))
+    v3 = bm_bg.verts.new((-w_half, -h_tot * 0.35, depth))
+    v4 = bm_bg.verts.new((w_half, -h_tot * 0.35, depth))
+    v5 = bm_bg.verts.new((0.0, h_tot * 0.65, depth))
+    bm_bg.faces.new((v0, v2, v1))
+    bm_bg.faces.new((v3, v4, v5))
+    bm_bg.faces.new((v0, v1, v4, v3))
+    bm_bg.faces.new((v1, v2, v5, v4))
+    bm_bg.faces.new((v2, v0, v3, v5))
+    tri_bg = _finalize_mesh(f"{prefix}_w012_bg", bm_bg, mat_k, loc=loc, rot=rot, parent=parent, smooth=False, housing=housing)
+
+    bm_in = bmesh.new()
+    wi = w_half * 0.78
+    hi = h_tot * 0.78
+    z0, z1 = depth, depth + 0.003 * s
+    u0 = bm_in.verts.new((-wi, -hi * 0.32, z0))
+    u1 = bm_in.verts.new((wi, -hi * 0.32, z0))
+    u2 = bm_in.verts.new((0.0, hi * 0.64, z0))
+    u3 = bm_in.verts.new((-wi, -hi * 0.32, z1))
+    u4 = bm_in.verts.new((wi, -hi * 0.32, z1))
+    u5 = bm_in.verts.new((0.0, hi * 0.64, z1))
+    bm_in.faces.new((u0, u2, u1))
+    bm_in.faces.new((u3, u4, u5))
+    bm_in.faces.new((u0, u1, u4, u3))
+    bm_in.faces.new((u1, u2, u5, u4))
+    bm_in.faces.new((u2, u0, u3, u5))
+    tri_in = _finalize_mesh(f"{prefix}_w012_in", bm_in, mat_y, loc=loc, rot=rot, parent=parent, smooth=False, housing=housing)
+
+    # Stylized central lightning zig-zag bars in local XY on face z1..z1+0.003*s
+    bm_blt = bmesh.new()
+    zb0, zb1 = z1, z1 + 0.003 * s
+    bolt_pts = [
+        ((-0.005 * s, 0.032 * s), (0.011 * s, 0.032 * s), (0.000 * s, 0.004 * s), (-0.013 * s, 0.004 * s)),
+        ((-0.004 * s, 0.008 * s), (0.013 * s, 0.008 * s), (-0.002 * s, -0.022 * s), (-0.012 * s, -0.018 * s)),
+    ]
+    for quad in bolt_pts:
+        q_b = [bm_blt.verts.new((x, y, zb0)) for x, y in quad]
+        q_t = [bm_blt.verts.new((x, y, zb1)) for x, y in quad]
+        bm_blt.faces.new((q_b[0], q_b[3], q_b[2], q_b[1]))
+        bm_blt.faces.new((q_t[0], q_t[1], q_t[2], q_t[3]))
+        for k in range(4):
+            kn = (k + 1) % 4
+            bm_blt.faces.new((q_b[k], q_b[kn], q_t[kn], q_t[k]))
+    tri_blt = _finalize_mesh(f"{prefix}_w012_bolt", bm_blt, mat_k, loc=loc, rot=rot, parent=parent, smooth=False, housing=housing)
+    return (tri_bg, tri_in, tri_blt)
+
+
+def add_iec60417_pe_symbol(
+    prefix,
+    loc=(0, 0, 0),
+    rot=(math.pi * 0.5, 0, 0),
+    scale=1.0,
+    parent=None,
+    pal=None,
+    use_metal=False,
+    housing=False,
+):
+    """Procedural vertex-colored IEC 60417-5019 Protective Earth symbol (+0 extra primitives when merged)."""
+    s = float(scale)
+    mat_bg = pal["pe_green_metal"] if use_metal else pal["wire_pe_green"]
+    mat_fg = pal["w012_yellow_metal"] if use_metal else pal["wire_pe_yellow"]
+    disc = add_cyl(
+        f"{prefix}_pe_disc",
+        0.026 * s,
+        0.026 * s,
+        0.006 * s,
+        10,
+        loc=loc,
+        rot=rot,
+        mat=mat_bg,
+        parent=parent,
+        smooth=False,
+        housing=housing,
+    )
+    bm = bmesh.new()
+    z0, z1 = 0.003 * s, 0.006 * s
+    bars = [
+        # vertical stem + 3 descending earth bars
+        (-0.0025 * s, 0.0025 * s, -0.001 * s, 0.016 * s),
+        (-0.015 * s, 0.015 * s, -0.004 * s, 0.001 * s),
+        (-0.010 * s, 0.010 * s, -0.010 * s, -0.006 * s),
+        (-0.005 * s, 0.005 * s, -0.016 * s, -0.012 * s),
+    ]
+    for x0, x1, y0, y1 in bars:
+        qb = [
+            bm.verts.new((x0, y0, z0)),
+            bm.verts.new((x1, y0, z0)),
+            bm.verts.new((x1, y1, z0)),
+            bm.verts.new((x0, y1, z0)),
+        ]
+        qt = [
+            bm.verts.new((x0, y0, z1)),
+            bm.verts.new((x1, y0, z1)),
+            bm.verts.new((x1, y1, z1)),
+            bm.verts.new((x0, y1, z1)),
+        ]
+        bm.faces.new((qb[0], qb[3], qb[2], qb[1]))
+        bm.faces.new((qt[0], qt[1], qt[2], qt[3]))
+        for k in range(4):
+            kn = (k + 1) % 4
+            bm.faces.new((qb[k], qb[kn], qt[kn], qt[k]))
+    sym = _finalize_mesh(f"{prefix}_pe_bars", bm, mat_fg, loc=loc, rot=rot, parent=parent, smooth=False, housing=housing)
+    return (disc, sym)
 
 
 def add_pe_striped_cable(
@@ -514,7 +685,7 @@ def _join_mesh_list(mesh_objs, target_name, mark_as_housing=False):
     return merged
 
 
-def merge_static_children(group_empty, keep_prefixes=("led_", "fx_", "grp_", "inst_"), shell_name=None):
+def merge_static_children(group_empty, keep_prefixes=("led_", "fx_", "grp_", "inst_", "act_", "lcd_"), shell_name=None):
     """Merges direct static mesh children of group_empty into minimal draw calls.
     Any child tagged with obj.get('housing') == True is merged separately into
     `<shell_name>` (default `<group>_shell`) with extras.housing = True so X-Ray Housing
@@ -575,7 +746,7 @@ def audit_and_clean_scene():
         # Apply non-unit scale on static meshes (preserving animated pivot objects)
         sx, sy, sz = obj.scale
         if any(abs(v - 1.0) > 1e-4 for v in (sx, sy, sz)):
-            if not obj.name.startswith(("led_", "fx_", "inst_", "grp_")):
+            if not obj.name.startswith(("led_", "fx_", "inst_", "grp_", "act_", "lcd_")):
                 bpy.ops.object.select_all(action="DESELECT")
                 bpy.context.view_layer.objects.active = obj
                 obj.select_set(True)

@@ -736,7 +736,7 @@ add_volcano_peak("peak_semeru", 2.43, -0.30, Z3_TOP, 0.145, 0.42, 7, MAT_ALPINE_
 # ------------------------------------------------------------------
 # 4. 5 Elevated City Pedestal Sockets & Crisp Copper Career Route Spline Conduits
 # ------------------------------------------------------------------
-# Chronological order: 1 Malang -> 2 UII -> 3 KKN -> 4 PT PLN Sukoharjo -> 5 PT INKA Madiun
+# Chronological order: 1 Malang (2018) -> 2 UII (2021) -> 3 PT PLN Sukoharjo (Oct-Nov 2024) -> 4 KKN RTH Cingkrang (Jan-Feb 2025) -> 5 PT INKA Madiun (Aug 2026)
 # Exact JAVA_PINS XY coordinates preserved (Blender Y = -Three.js Z).
 BEACONS = [
     {
@@ -776,34 +776,14 @@ BEACONS = [
         ),
     },
     {
-        "key": "kkn",
-        "xy": (-0.55, -0.75),
-        "pz": Z_KARST_TOP,
-        "stem_h": 0.56,
-        "led_mat": "led_teal",
-        "part_id": "beacon_kkn",
-        "label_en": "3. Gunung Kidul: KKN RTH Cingkrang (Jan-Feb 2025)",
-        "label_id": "3. Gunung Kidul: KKN RTH Cingkrang (Jan-Feb 2025)",
-        "spec_en": (
-            "Field Technical Team Leader for 6 standalone dusk-to-dawn solar LED poles "
-            "(~11-12 h/night clear, shorter when overcast, ~1-week test); co-authored in "
-            "JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297)."
-        ),
-        "spec_id": (
-            "Ketua Tim Teknis Lapangan untuk 6 tiang lampu LED surya mandiri (~11-12 jam/malam "
-            "cerah, lebih singkat saat mendung, uji ~1 pekan); rekan penulis di JUPAMU 1(3) "
-            "(DOI 10.66031/jupamu.v1i3.297)."
-        ),
-    },
-    {
         "key": "pln",
         "xy": (-0.15, 0.42),
         "pz": Z2_TOP,
         "stem_h": 0.55,
         "led_mat": "led_amber",
         "part_id": "beacon_pln",
-        "label_en": "4. Sukoharjo: PT PLN (Persero) - Sukoharjo, Central Java (Oct-Nov 2024)",
-        "label_id": "4. Sukoharjo: PT PLN (Persero) - Sukoharjo, Jawa Tengah (Okt-Nov 2024)",
+        "label_en": "3. Sukoharjo: PT PLN (Persero) - Sukoharjo, Central Java (Oct-Nov 2024)",
+        "label_id": "3. Sukoharjo: PT PLN (Persero) - Sukoharjo, Jawa Tengah (Okt-Nov 2024)",
         "spec_en": (
             "20 kV Distribution Engineering Intern (Kerja Praktik): HSE/K3-supervised 20 kV "
             "switchgear standby during PEPARNAS XVII (0 outages, 0 HSE/K3 incidents) & Python "
@@ -813,6 +793,26 @@ BEACONS = [
             "Kerja Praktik Rekayasa Distribusi 20 kV: inspeksi switchgear 20 kV berstandar "
             "HSE/K3 saat siaga PEPARNAS XVII (0 padam, 0 insiden K3) & audit Python IEEE 1366 "
             "Window A (-53,4% SAIDI, -68,4% SAIFI)."
+        ),
+    },
+    {
+        "key": "kkn",
+        "xy": (-0.55, -0.75),
+        "pz": Z_KARST_TOP,
+        "stem_h": 0.56,
+        "led_mat": "led_teal",
+        "part_id": "beacon_kkn",
+        "label_en": "4. Gunung Kidul: KKN RTH Cingkrang (Jan-Feb 2025)",
+        "label_id": "4. Gunung Kidul: KKN RTH Cingkrang (Jan-Feb 2025)",
+        "spec_en": (
+            "Field Technical Team Leader for 6 standalone dusk-to-dawn solar LED poles "
+            "(~11-12 h/night clear, shorter when overcast, ~1-week test); co-authored in "
+            "JUPAMU 1(3) (DOI 10.66031/jupamu.v1i3.297)."
+        ),
+        "spec_id": (
+            "Ketua Tim Teknis Lapangan untuk 6 tiang lampu LED surya mandiri (~11-12 jam/malam "
+            "cerah, lebih singkat saat mendung, uji ~1 pekan); rekan penulis di JUPAMU 1(3) "
+            "(DOI 10.66031/jupamu.v1i3.297)."
         ),
     },
     {
@@ -871,14 +871,66 @@ for b in BEACONS:
 
     arc_anchors[key] = (px, py, hub_z)
 
-# Smooth chronological career route spline conduits: Malang -> UII -> KKN -> PLN -> INKA
-add_career_route_conduit("traj_01_malang_uii", arc_anchors["malang"], arc_anchors["uii"], apex_h=0.68, lateral_bow=-0.16, steps=10, radius=0.017, parent=grp_rel, long_span=True)
-add_career_route_conduit("traj_02_uii_kkn", arc_anchors["uii"], arc_anchors["kkn"], apex_h=0.34, lateral_bow=-0.06, steps=6, radius=0.017, parent=grp_rel, long_span=False)
-add_career_route_conduit("traj_03_kkn_pln", arc_anchors["kkn"], arc_anchors["pln"], apex_h=0.40, lateral_bow=0.06, steps=6, radius=0.017, parent=grp_rel, long_span=False)
-add_career_route_conduit("traj_04_pln_inka", arc_anchors["pln"], arc_anchors["inka"], apex_h=0.52, lateral_bow=0.08, steps=8, radius=0.017, parent=grp_rel, long_span=True)
+# Verified chronological career route spline conduits: Malang (2018) -> UII (2021) -> PLN (Oct-Nov 2024) -> KKN (Jan-Feb 2025) -> INKA (Aug 2026)
+ROUTE_LEGS = [
+    ("traj_01_malang_uii", arc_anchors["malang"], arc_anchors["uii"], 0.68, -0.16, 10, True),
+    ("traj_02_uii_pln", arc_anchors["uii"], arc_anchors["pln"], 0.36, 0.08, 6, False),
+    ("traj_03_pln_kkn", arc_anchors["pln"], arc_anchors["kkn"], 0.40, -0.06, 6, False),
+    ("traj_04_kkn_inka", arc_anchors["kkn"], arc_anchors["inka"], 0.56, 0.10, 8, True),
+]
+for leg_name, p_a, p_b, ah, lb, stp, ls in ROUTE_LEGS:
+    add_career_route_conduit(leg_name, p_a, p_b, apex_h=ah, lateral_bow=lb, steps=stp, radius=0.017, parent=grp_rel, long_span=ls)
 
 merge_static_children(grp_rel)
 dz_ground = ground_to_z(grp_rel, GROUND_Z)
+
+# Animated azimuth compass needle pivoted atop the 3D compass rose (points to active milestone city)
+act_compass = make_group("act_compass_needle", loc=(CR_X, CR_Y, BLADE_Z + 0.036 + dz_ground), parent=root)
+add_compass_blade("compass_needle_n", math.radians(90), 0.185, 0.034, 0.018, (0.0, 0.0, 0.0), m["estop_red_ral3001"], act_compass)
+add_compass_blade("compass_needle_s", math.radians(270), 0.135, 0.026, 0.014, (0.0, 0.0, 0.0), m["enamel_cream"], act_compass)
+merge_static_children(act_compass)
+tag_part_meta(
+    act_compass,
+    part_id="compass_rose_azimuth",
+    label_en="Active Azimuth Compass Needle (True North)",
+    label_id="Jarum Kompas Azimut Aktif (Utara Sejati)",
+    spec_en="Animated 3D azimuth pointer slewing toward the currently inspected engineering milestone across Central Java, DIY, and East Java.",
+    spec_id="Penunjuk azimut 3D beranimasi yang mengarah ke kota tonggak rekayasa terpilih lintas Jawa Tengah, DIY, dan Jawa Timur.",
+    honesty_tag="[Career Milestone]",
+    pinout_ref="",
+)
+
+# 4 animated glowing career route pulses riding along the 4 chronological copper spline conduits
+for ri, (_leg_name, p_a, p_b, ah, lb, _stp, _ls) in enumerate(ROUTE_LEGS, start=1):
+    v1, v2 = Vector(p_a), Vector(p_b)
+    chord = Vector((v2.x - v1.x, v2.y - v1.y, 0.0))
+    lat = Vector((-chord.y, chord.x, 0.0))
+    if lat.length > 1e-6:
+        lat.normalize()
+    mid = v1.lerp(v2, 0.5)
+    mid.z += ah + dz_ground
+    mid += lat * lb
+    rp = add_cyl(
+        f"fx_route_pulse_{ri}",
+        0.038,
+        0.038,
+        0.082,
+        10,
+        (mid.x, mid.y, mid.z),
+        mat=m["led_teal"],
+        parent=root,
+    )
+    if ri == 1:
+        tag_part_meta(
+            rp,
+            part_id="route_conduit_network",
+            label_en="Chronological Career Route Conduits (2018 -> 2026)",
+            label_id="Jaringan Konduit Rute Karier Kronologis (2018 -> 2026)",
+            spec_en="Verified chronological trajectory: 2018 SMK Telkom Malang -> 2021 UII Yogyakarta -> Oct-Nov 2024 PT PLN Sukoharjo -> Jan-Feb 2025 KKN RTH Cingkrang -> Aug 2026 PT INKA Madiun.",
+            spec_id="Lintasan kronologis terverifikasi: 2018 SMK Telkom Malang -> 2021 UII Yogyakarta -> Okt-Nov 2024 PT PLN Sukoharjo -> Jan-Feb 2025 KKN RTH Cingkrang -> Agu 2026 PT INKA Madiun.",
+            honesty_tag="[Career Milestone]",
+            pinout_ref="",
+        )
 
 # ------------------------------------------------------------------
 # 5. 5 Animated Milestone Beacon Crystals & Ground Pulse Rings

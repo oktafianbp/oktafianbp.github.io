@@ -101,7 +101,16 @@
     }
     try {
       window.dispatchEvent(new CustomEvent("obp:plc-state", {
-        detail: { q00: q00, q01: q01, m01: m01, estopOk: iEstop, tonElapsed: tonElapsed, scanCount: scanCount },
+        detail: {
+          q00: q00,
+          q01: q01,
+          m01: m01,
+          estopOk: iEstop,
+          tonElapsed: tonElapsed,
+          scanCount: scanCount,
+          iBottle: iBottle,
+          iRms: iRms,
+        },
       }));
     } catch (_e) {}
   }

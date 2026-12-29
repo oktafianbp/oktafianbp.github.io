@@ -17,7 +17,6 @@
 
   var TILT_SELECTOR = [
     ".ios-app-tile",
-    ".studio-3d-card",
     ".all-proj-card",
     ".diag-card",
     ".lab-card",
@@ -220,15 +219,19 @@
     });
   }
 
-  /* Cursor inspection blueprint lens and gauge needle micro-motion */
+  /* Cursor inspection blueprint lens (skip live 3D PBR canvas frames to prevent reticle collision) */
   function mountSpecLenses() {
     var mediaFrames = document.querySelectorAll(".studio-3d-media");
     mediaFrames.forEach(function (frame) {
+      if (frame.querySelector(".showcase-3d-canvas")) return;
       if (!frame.querySelector(".spec-lens-overlay")) {
         var ov = document.createElement("div");
         ov.className = "spec-lens-overlay";
         ov.setAttribute("aria-hidden", "true");
-        ov.innerHTML = '<span class="spec-lens-badge">' + (lang() === "id" ? "LENSA SPESIFIKASI" : "SPEC LENS") + "</span>";
+        var badge = document.createElement("span");
+        badge.className = "spec-lens-badge";
+        badge.textContent = lang() === "id" ? "LENSA SPESIFIKASI" : "SPEC LENS";
+        ov.appendChild(badge);
         frame.appendChild(ov);
       }
       lensCount += 1;

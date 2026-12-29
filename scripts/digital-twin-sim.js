@@ -1,8 +1,9 @@
 /* Deterministic 10-Model Real-Machine Digital Twin Engine, Control Deck & Live Telemetry HUD.
  * - Zero innerHTML on dynamic data (100% createElement / textContent, strict CSP-safe).
- * - Zero setInterval (single delta-time dt rAF loop paused offscreen via IntersectionObserver + visibilitychange).
+ * - Zero setInterval (single delta-time dt rAF loop paused offscreen via card-level IntersectionObserver + visibilitychange).
+ * - ANSI/ISA-101 shape+color telemetry chips, ISO 23247 4-domain signal-chain trace strip, and Rev A vs Rev B layer honesty.
  * - Full BIPM SI boundary sanity (min / nominal / max / 0) & bilingual EN/ID decimal formatting.
- * - Emits CustomEvents: obp:3d-sim-state, obp:3d-focus-node; syncs 2-way with pbr-viewer.js & reactive-schematic.js.
+ * - Emits CustomEvents: obp:3d-sim-state, obp:3d-focus-node; syncs 2-way with pbr-viewer.js, simulators.js & reactive-schematic.js.
  */
 (function () {
   "use strict";
@@ -11,6 +12,13 @@
   var instanceList = [];
   var rafId = null;
   var lastTickMs = 0;
+
+  var TONE_SYM = {
+    ok: "\u25CF",
+    warn: "\u25B2",
+    err: "\u25A0",
+    muted: "\u25CB"
+  };
 
   function isIdLang() {
     var l = typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : (document.documentElement.lang || "en");
@@ -45,14 +53,20 @@
         { id: "normal", en: "Normal 25.64 A", idLbl: "Normal 25,64 A" },
         { id: "dol_inrush", en: "6x DOL Inrush (Sim)", idLbl: "Inrush DOL 6x (Sim)" },
         { id: "overcurrent", en: "Overcurrent >= 29.49 A", idLbl: "Arus Lebih >= 29,49 A" },
+        { id: "overload_16kw", en: "Overload >= 16.50 kW", idLbl: "Beban >= 16,50 kW" },
         { id: "thermal", en: "PT100 >= 100.0 \u00b0C", idLbl: "PT100 >= 100,0 \u00b0C" },
-        { id: "voltage_fault", en: "Undervoltage < 342 VAC", idLbl: "Tegangan < 342 VAC" }
+        { id: "voltage_fault", en: "Undervolt < 342 VAC", idLbl: "Tegangan < 342 VAC" },
+        { id: "overvoltage", en: "Overvolt > 399 VAC", idLbl: "Tegangan > 399 VAC" },
+        { id: "stale_sensor", en: "Stale > 2,500 ms", idLbl: "Sensor Macet > 2.500 ms" }
       ],
       sliders: [
-        { key: "current", min: 0, max: 180, step: 0.5, def: 25.64, dec: 2, unit: "A", en: "Phase Current (CT 300/5 A)", idLbl: "Arus Fasa (CT 300/5 A)" },
-        { key: "temp", min: 25, max: 115, step: 0.5, def: 68.4, dec: 1, unit: "\u00b0C", en: "Stator Temp (PT100)", idLbl: "Suhu Stator (PT100)" }
+        { key: "current", min: 0, max: 180, step: 0.02, def: 25.64, dec: 2, unit: "A", en: "Phase Current (CT 300/5 A)", idLbl: "Arus Fasa (CT 300/5 A)" },
+        { key: "temp", min: 25, max: 115, step: 0.1, def: 68.4, dec: 1, unit: "\u00b0C", en: "Stator Temp (PT100)", idLbl: "Suhu Stator (PT100)" },
+        { key: "voltage", min: 300, max: 430, step: 0.5, def: 380.0, dec: 1, unit: "VAC", en: "Line Voltage (PM2230)", idLbl: "Tegangan Fasa (PM2230)" }
       ],
-      toggles: [],
+      toggles: [
+        { key: "rev_b", def: false, en: "[Rev B Proposed] IE3 + MCB/E-Stop/24 VDC", idLbl: "[Rev B Usulan] IE3 + MCB/E-Stop/24 VDC" }
+      ],
       actions: [{ id: "reset_nvs_latch", en: "Reset NVS Latch", idLbl: "Reset Pengunci NVS" }]
     },
     "pbr-pln-pdkb": {
@@ -78,7 +92,11 @@
         { key: "hour", min: 0, max: 23, step: 1, def: 21, dec: 0, unit: ":00 WIB", en: "Local Time (WIB)", idLbl: "Jam Lokal (WIB)" }
       ],
       toggles: [{ key: "overcast", def: false, en: "Overcast Weather", idLbl: "Cuaca Mendung" }],
-      actions: []
+      actions: [
+        { id: "focus_panggung", en: "Focus Stage", idLbl: "Fokus Panggung" },
+        { id: "focus_taman", en: "Focus Garden", idLbl: "Fokus Taman" },
+        { id: "focus_parkir", en: "Focus Parking", idLbl: "Fokus Parkir" }
+      ]
     },
     "pbr-plc-s71200": {
       defaultMode: "auto_cycle",
@@ -86,32 +104,39 @@
         { id: "auto_cycle", en: "Auto Cycle", idLbl: "Siklus Otomatis" },
         { id: "thermal_hold", en: "Thermal < 63.0 \u00b0C", idLbl: "Pemanas < 63,0 \u00b0C" },
         { id: "low_level", en: "Low Level < 50 L", idLbl: "Level Rendah < 50 L" },
+        { id: "wire_break", en: "4-20 mA Break (< 3.6 mA)", idLbl: "Putus 4-20 mA (< 3,6 mA)" },
         { id: "estop", en: "NC E-Stop %I0.1", idLbl: "E-Stop NC %I0.1" }
       ],
       sliders: [
         { key: "tank_temp", min: 20, max: 75, step: 0.5, def: 64.5, dec: 1, unit: "\u00b0C", en: "Tank Temp (%IW64)", idLbl: "Suhu Tangki (%IW64)" },
         { key: "tank_level", min: 0, max: 100, step: 1, def: 82, dec: 0, unit: "L", en: "Tank Level (%IW66)", idLbl: "Level Tangki (%IW66)" }
       ],
-      toggles: [],
+      toggles: [
+        { key: "i00_start", def: true, en: "%I0.0 Start PB Latch", idLbl: "%I0.0 Tombol Start" },
+        { key: "rev_b_plc", def: false, en: "[Rev B Proposed] Deadband + Dry-Run + Cat.3 PLd", idLbl: "[Rev B Usulan] Histeresis + Dry-Run + Cat.3 PLd" }
+      ],
       actions: []
     },
     "pbr-enterprise-sha256": {
       defaultMode: "sod_flow",
       modes: [
         { id: "sod_flow", en: "6-Div SoD Flow", idLbl: "Alur SoD 6 Divisi" },
+        { id: "sod_403", en: "HTTP 403 SoD Breach", idLbl: "HTTP 403 Tolak SoD" },
         { id: "occ_409", en: "HTTP 409 OCC", idLbl: "Konflik HTTP 409 OCC" },
         { id: "lock_422", en: "HTTP 422 + SHA-256", idLbl: "Kunci HTTP 422 + SHA-256" },
         { id: "etag_304", en: "HTTP 304 ETag (-85%)", idLbl: "ETag HTTP 304 (-85%)" }
       ],
       sliders: [],
-      toggles: [],
+      toggles: [
+        { key: "rev_b_kms", def: false, en: "[Rev B Proposed] KMS HMAC + WORM Anchor", idLbl: "[Rev B Usulan] KMS HMAC + Jangkar WORM" }
+      ],
       actions: []
     },
     "pbr-thesis-paddy": {
       defaultMode: "lte_uplink",
       modes: [
         { id: "lte_uplink", en: "4G SIM7000E Uplink", idLbl: "Uplink 4G SIM7000E" },
-        { id: "soil_nb_field", en: "Field Soil NB (UNO)", idLbl: "NB Tanah Lapangan" },
+        { id: "soil_nb_field", en: "Field Soil NB (UNO Q10)", idLbl: "NB Tanah UNO Q10" },
         { id: "sd_offline", en: "Offline MicroSD SPI", idLbl: "Offline MicroSD SPI" },
         { id: "solar_charge", en: "Solar SLA Charge", idLbl: "Pengisian SLA Surya" }
       ],
@@ -119,17 +144,20 @@
         { key: "moisture", min: 0, max: 100, step: 1, def: 68, dec: 0, unit: "%", en: "Soil Moisture (FC-28)", idLbl: "Kelembapan Tanah (FC-28)" },
         { key: "pv_irrad", min: 0, max: 100, step: 5, def: 80, dec: 0, unit: "%", en: "PV Irradiance", idLbl: "Intensitas PV" }
       ],
-      toggles: [{ key: "lte_online", def: true, en: "4G SIM7000E Online", idLbl: "4G SIM7000E Online" }],
+      toggles: [
+        { key: "lte_online", def: true, en: "4G SIM7000E Online", idLbl: "4G SIM7000E Online" },
+        { key: "rev_b_cap", def: false, en: "[Rev B Proposed] Capacitive Probe + MOSFET Sleep", idLbl: "[Rev B Usulan] Probe Kapasitif + Tidur MOSFET" }
+      ],
       actions: []
     },
     "pbr-java-career-map": {
       defaultMode: "inka",
       modes: [
-        { id: "malang", en: "Malang (SMK Telkom)", idLbl: "Malang (SMK Telkom)" },
-        { id: "uii", en: "Yogyakarta (UII)", idLbl: "Yogyakarta (UII)" },
-        { id: "kkn", en: "Gunung Kidul (KKN)", idLbl: "Gunung Kidul (KKN)" },
-        { id: "pln", en: "Sukoharjo (PT PLN)", idLbl: "Sukoharjo (PT PLN)" },
-        { id: "inka", en: "Madiun (PT INKA)", idLbl: "Madiun (PT INKA)" }
+        { id: "malang", en: "2018 Malang (SMK Telkom)", idLbl: "2018 Malang (SMK Telkom)" },
+        { id: "uii", en: "2021 Yogyakarta (UII)", idLbl: "2021 Yogyakarta (UII)" },
+        { id: "pln", en: "2024 Sukoharjo (PT PLN)", idLbl: "2024 Sukoharjo (PT PLN)" },
+        { id: "kkn", en: "2025 Gunung Kidul (KKN)", idLbl: "2025 Gunung Kidul (KKN)" },
+        { id: "inka", en: "2026 Madiun (PT INKA)", idLbl: "2026 Madiun (PT INKA)" }
       ],
       sliders: [],
       toggles: [],
@@ -140,14 +168,16 @@
       modes: [
         { id: "stage0_normal", en: "Stage 0 Normal (0/3)", idLbl: "Tahap 0 Normal (0/3)" },
         { id: "stage1_waspada", en: "Stage 1 Waspada (1/3)", idLbl: "Tahap 1 Waspada (1/3)" },
-        { id: "stage2_bahaya", en: "Stage 2 Bahaya (>=2/3)", idLbl: "Tahap 2 Bahaya (>=2/3)" }
+        { id: "stage2_bahaya", en: "Stage 2 Bahaya (2/3)", idLbl: "Tahap 2 Bahaya (2/3)" },
+        { id: "stage2_strobe3", en: "Stage 2 Strobe (3/3)", idLbl: "Tahap 2 Strobe (3/3)" }
       ],
       sliders: [
         { key: "dht_temp", min: 22, max: 55, step: 0.5, def: 28.5, dec: 1, unit: "\u00b0C", en: "DHT11 Temp (>= 30.0 \u00b0C)", idLbl: "Suhu DHT11 (>= 30,0 \u00b0C)" }
       ],
       toggles: [
-        { key: "ir_flame", def: false, en: "IR Flame (< 2000)", idLbl: "Api IR (< 2000)" },
-        { key: "mq135_gas", def: true, en: "MQ-135 Gas (> 1800)", idLbl: "Gas MQ-135 (> 1800)" }
+        { key: "ir_flame", def: false, en: "IR Flame (< 2000 ADC)", idLbl: "Api IR (< 2000 ADC)" },
+        { key: "mq135_gas", def: true, en: "MQ-135 Gas (> 1800 ADC)", idLbl: "Gas MQ-135 (> 1800 ADC)" },
+        { key: "rev_b_adc", def: false, en: "[Rev B Proposed] 10k/18k Divider (3.21 V <= 3.3 V)", idLbl: "[Rev B Usulan] Pembagi 10k/18k (3,21 V <= 3,3 V)" }
       ],
       actions: []
     },
@@ -163,7 +193,7 @@
         { key: "air_temp", min: 18, max: 40, step: 0.5, def: 26.5, dec: 1, unit: "\u00b0C", en: "DHT22 Air Temp", idLbl: "Suhu Udara DHT22" }
       ],
       toggles: [
-        { key: "rev_b_cutoff", def: false, en: "Rev B 1k/2k + Optional Pump Cutoff", idLbl: "Rev B 1k/2k + Cutoff Pompa Opsional" }
+        { key: "rev_b_cutoff", def: false, en: "[Rev B Proposed] 1k/2k + Hysteresis + Pump Cutoff", idLbl: "[Rev B Usulan] 1k/2k + Histeresis + Cutoff Pompa" }
       ],
       actions: []
     },
@@ -181,7 +211,8 @@
         { key: "car_present", def: true, en: "Car In Bay (TCRT5000 A1)", idLbl: "Mobil di Slot (TCRT5000 A1)" },
         { key: "temp_high", def: false, en: "DHT22 >= 32.0 \u00b0C (D8)", idLbl: "DHT22 >= 32,0 \u00b0C (D8)" },
         { key: "ldr_dark", def: false, en: "Dark LDR (A0 -> D9)", idLbl: "Gelap LDR (A0 -> D9)" },
-        { key: "shock_trig", def: false, en: "SW-420 Shock (D7 -> D11/D12)", idLbl: "Getar SW-420 (D7 -> D11/D12)" }
+        { key: "shock_trig", def: false, en: "SW-420 Shock (D7 -> D11/D12)", idLbl: "Getar SW-420 (D7 -> D11/D12)" },
+        { key: "rev_b_uart", def: false, en: "[Rev B Proposed] V0 <= 999 Clamp + 1k/2k UART", idLbl: "[Rev B Usulan] Clamp V0 <= 999 + UART 1k/2k" }
       ],
       actions: []
     }
@@ -200,73 +231,113 @@
     var s = inst.scene;
     inst.mode = mode;
     if (s === "pbr-motor-inka") {
+      var revB = Boolean(inst.params.rev_b);
+      var nomA = revB ? 29.14 : 25.64;
+      var ocA = revB ? 35.50 : 31.50;
       inst.sim.inrushClock = 0;
+      inst.sim.staleMs = 0;
       if (mode === "normal") {
-        inst.params.current = 25.64;
+        inst.params.current = nomA;
         inst.params.temp = 68.4;
+        inst.params.voltage = 380.0;
         inst.sim.nvsLatched = false;
         inst.sim.debounceSec = 0;
         inst.sim.tripReason = "";
       } else if (mode === "dol_inrush") {
         inst.params.current = 180.0;
         inst.params.temp = 71.5;
+        inst.params.voltage = 380.0;
         inst.sim.nvsLatched = false;
         inst.sim.debounceSec = 0;
         inst.sim.tripReason = "";
       } else if (mode === "overcurrent") {
-        inst.params.current = 31.5;
+        inst.params.current = ocA;
         inst.params.temp = 76.0;
+        inst.params.voltage = 380.0;
+        inst.sim.nvsLatched = false;
+        inst.sim.debounceSec = 0;
+        inst.sim.tripReason = "";
+      } else if (mode === "overload_16kw") {
+        inst.params.current = revB ? 32.80 : 28.90;
+        inst.params.temp = 82.0;
+        inst.params.voltage = 388.0;
         inst.sim.nvsLatched = false;
         inst.sim.debounceSec = 0;
         inst.sim.tripReason = "";
       } else if (mode === "thermal") {
-        inst.params.current = 25.64;
+        inst.params.current = nomA;
         inst.params.temp = 104.0;
+        inst.params.voltage = 380.0;
+        inst.sim.debounceSec = 0;
         inst.sim.nvsLatched = true;
         inst.sim.tripReason = "PT100";
       } else if (mode === "voltage_fault") {
-        inst.params.current = 25.64;
+        inst.params.current = nomA;
         inst.params.temp = 68.4;
+        inst.params.voltage = 330.0;
+        inst.sim.debounceSec = 0;
         inst.sim.nvsLatched = true;
         inst.sim.tripReason = "UNDERVOLT";
+      } else if (mode === "overvoltage") {
+        inst.params.current = nomA;
+        inst.params.temp = 68.4;
+        inst.params.voltage = 408.0;
+        inst.sim.debounceSec = 0;
+        inst.sim.nvsLatched = true;
+        inst.sim.tripReason = "OVERVOLT";
+      } else if (mode === "stale_sensor") {
+        inst.params.current = nomA;
+        inst.params.temp = 68.4;
+        inst.params.voltage = 380.0;
+        inst.sim.debounceSec = 0;
+        inst.sim.staleMs = 2600;
+        inst.sim.nvsLatched = true;
+        inst.sim.tripReason = "STALE_SENSOR";
       } else if (mode === "trip" || mode === "simtrip" || mode === "estop") {
         inst.mode = "overcurrent";
-        inst.params.current = 31.5;
+        inst.params.current = ocA;
+        inst.params.voltage = 380.0;
         inst.sim.nvsLatched = true;
         inst.sim.debounceSec = 7.0;
         inst.sim.tripReason = "OVERCURRENT";
       }
     } else if (s === "pbr-pln-pdkb") {
-      inst.params.lbs_closed = mode !== "outage";
+      inst.params.lbs_closed = mode !== "outage" && mode !== "lbs_switch";
+      if (mode === "pdkb_live" || mode === "k3_trafo") inst.params.lbs_closed = true;
     } else if (s === "pbr-kkn-cingkrang") {
-      if (mode === "night_ldr") { inst.params.hour = 21; inst.params.overcast = false; }
-      else if (mode === "day_charge") { inst.params.hour = 12; inst.params.overcast = false; }
+      if (mode === "night_ldr" || mode === "night") { inst.mode = "night_ldr"; inst.params.hour = 21; inst.params.overcast = false; }
+      else if (mode === "day_charge" || mode === "day") { inst.mode = "day_charge"; inst.params.hour = 12; inst.params.overcast = false; }
       else if (mode === "overcast") { inst.params.hour = 15; inst.params.overcast = true; }
     } else if (s === "pbr-plc-s71200") {
-      if (mode === "auto_cycle") { inst.params.tank_temp = 64.5; inst.params.tank_level = 82; }
-      else if (mode === "thermal_hold") { inst.params.tank_temp = 58.0; inst.params.tank_level = 80; }
-      else if (mode === "low_level") { inst.params.tank_temp = 64.0; inst.params.tank_level = 38; }
+      if (mode === "auto_cycle" || mode === "run") { inst.mode = "auto_cycle"; inst.params.tank_temp = 64.5; inst.params.tank_level = 82; inst.params.i00_start = true; }
+      else if (mode === "thermal_hold") { inst.params.tank_temp = 58.0; inst.params.tank_level = 80; inst.params.i00_start = true; }
+      else if (mode === "low_level") { inst.params.tank_temp = 64.0; inst.params.tank_level = 38; inst.params.i00_start = true; }
+      else if (mode === "wire_break") { inst.params.rev_b_plc = true; inst.params.i00_start = true; }
       else if (mode === "estop") { inst.sim.tonSec = 0; }
+    } else if (s === "pbr-enterprise-sha256") {
+      if (mode === "approve") inst.mode = "sod_flow";
+      else if (mode === "etag") inst.mode = "etag_304";
     } else if (s === "pbr-thesis-paddy") {
-      if (mode === "lte_uplink") { inst.params.lte_online = true; inst.params.pv_irrad = 80; }
-      else if (mode === "soil_nb_field") { inst.params.lte_online = true; inst.params.moisture = 62; }
+      if (mode === "lte_uplink" || mode === "uplink") { inst.mode = "lte_uplink"; inst.params.lte_online = true; inst.params.pv_irrad = 80; }
+      else if (mode === "soil_nb_field" || mode === "scan") { inst.mode = "soil_nb_field"; inst.params.lte_online = true; inst.params.moisture = 62; }
       else if (mode === "sd_offline") { inst.params.lte_online = false; }
       else if (mode === "solar_charge") { inst.params.lte_online = true; inst.params.pv_irrad = 100; }
     } else if (s === "pbr-java-career-map") {
       inst.sim.activePin = mode;
       inst.sim.routePlaying = false;
     } else if (s === "pbr-fire-ews") {
-      if (mode === "stage0_normal") { inst.params.ir_flame = false; inst.params.mq135_gas = false; inst.params.dht_temp = 26.5; }
-      else if (mode === "stage1_waspada") { inst.params.ir_flame = false; inst.params.mq135_gas = true; inst.params.dht_temp = 28.5; }
-      else if (mode === "stage2_bahaya") { inst.params.ir_flame = true; inst.params.mq135_gas = true; inst.params.dht_temp = 38.0; }
+      if (mode === "stage0_normal" || mode === "safe") { inst.mode = "stage0_normal"; inst.params.ir_flame = false; inst.params.mq135_gas = false; inst.params.dht_temp = 26.5; }
+      else if (mode === "stage1_waspada" || mode === "stage2") { inst.mode = "stage1_waspada"; inst.params.ir_flame = false; inst.params.mq135_gas = true; inst.params.dht_temp = 28.5; }
+      else if (mode === "stage2_bahaya" || mode === "siren") { inst.mode = "stage2_bahaya"; inst.params.ir_flame = true; inst.params.mq135_gas = true; inst.params.dht_temp = 28.5; }
+      else if (mode === "stage2_strobe3") { inst.params.ir_flame = true; inst.params.mq135_gas = true; inst.params.dht_temp = 38.0; }
     } else if (s === "pbr-hydroponic") {
-      if (mode === "water_ok") { inst.params.distance_cm = 14.0; }
-      else if (mode === "water_low") { inst.params.distance_cm = 24.5; }
+      if (mode === "water_ok" || mode === "ok") { inst.mode = "water_ok"; inst.params.distance_cm = 14.0; }
+      else if (mode === "water_low" || mode === "low") { inst.mode = "water_low"; inst.params.distance_cm = 24.5; }
       else if (mode === "http_mysql") { inst.params.distance_cm = 15.5; }
     } else if (s === "pbr-smart-parking") {
-      if (mode === "bay_clear") { inst.params.car_present = false; inst.params.temp_high = false; inst.params.ldr_dark = false; inst.params.shock_trig = false; }
-      else if (mode === "bay_occupied") { inst.params.car_present = true; inst.params.temp_high = false; inst.params.ldr_dark = false; inst.params.shock_trig = false; }
-      else if (mode === "thermal_alert") { inst.params.car_present = true; inst.params.temp_high = true; inst.params.ldr_dark = false; inst.params.shock_trig = false; }
+      if (mode === "bay_clear" || mode === "free") { inst.mode = "bay_clear"; inst.params.car_present = false; inst.params.temp_high = false; inst.params.ldr_dark = false; inst.params.shock_trig = false; }
+      else if (mode === "bay_occupied" || mode === "occupied") { inst.mode = "bay_occupied"; inst.params.car_present = true; inst.params.temp_high = false; inst.params.ldr_dark = false; inst.params.shock_trig = false; }
+      else if (mode === "thermal_alert" || mode === "thermal") { inst.mode = "thermal_alert"; inst.params.car_present = true; inst.params.temp_high = true; inst.params.ldr_dark = false; inst.params.shock_trig = false; }
       else if (mode === "night_lamp") { inst.params.car_present = true; inst.params.temp_high = false; inst.params.ldr_dark = true; inst.params.shock_trig = false; }
       else if (mode === "shock_alarm") { inst.params.car_present = true; inst.params.temp_high = false; inst.params.ldr_dark = false; inst.params.shock_trig = true; }
     }
@@ -280,78 +351,150 @@
     sim.elapsed += dt;
 
     if (s === "pbr-motor-inka") {
+      var revB = Boolean(p.rev_b);
+      var ratedA = revB ? 29.14 : 25.64;
+      var ocTripA = revB ? 33.51 : 29.49;
+      var olTripKw = revB ? 18.75 : 16.50;
       var cur = clamp(p.current, 0, 180);
       var temp = clamp(p.temp, 25, 115);
-      var volt = inst.mode === "voltage_fault" ? 330.0 : 380.0;
+      var volt = clamp(p.voltage != null ? p.voltage : (inst.mode === "voltage_fault" ? 330.0 : (inst.mode === "overvoltage" ? 408.0 : 380.0)), 300, 430);
+
       if (inst.mode === "dol_inrush" && !sim.manualCurrent && !sim.nvsLatched) {
         sim.inrushClock += dt;
-        // Simulated 6x DOL starting transient decays below 29.49 A at ~2.6 s (clears well inside 7.0 s debounce)
         cur = sim.inrushClock < 3.4
-          ? 25.64 + (180.0 - 25.64) * Math.exp(-sim.inrushClock * 1.15)
-          : 25.64;
-        p.current = Math.round(cur * 2) / 2;
+          ? ratedA + (180.0 - ratedA) * Math.exp(-sim.inrushClock * 1.15)
+          : ratedA;
+        p.current = Math.round(cur * 50) / 50;
       }
-      if (temp >= 100.0) {
+
+      var powerKw = (1.73205 * volt * cur * 0.89) / 1000.0;
+      var isStale = inst.mode === "stale_sensor" || (sim.staleMs > 2500);
+      var isUnderV = volt < 342.0;
+      var isOverV = volt > 399.0;
+      var isOverload = powerKw >= olTripKw && inst.mode !== "dol_inrush";
+      var isOc = cur >= ocTripA;
+
+      if (isStale) {
+        sim.nvsLatched = true;
+        sim.tripReason = "STALE_SENSOR";
+      } else if (temp >= 100.0) {
         sim.nvsLatched = true;
         sim.tripReason = "PT100";
-      } else if (volt < 342.0) {
+      } else if (isUnderV) {
         sim.nvsLatched = true;
         sim.tripReason = "UNDERVOLT";
-      } else if (cur >= 29.49 && !sim.nvsLatched) {
+      } else if (isOverV) {
+        sim.nvsLatched = true;
+        sim.tripReason = "OVERVOLT";
+      } else if ((isOc || isOverload) && !sim.nvsLatched) {
         sim.debounceSec = Math.min(7.0, sim.debounceSec + dt);
         if (sim.debounceSec >= 7.0) {
           sim.nvsLatched = true;
-          sim.tripReason = "OVERCURRENT";
+          sim.tripReason = isOc ? "OVERCURRENT" : "OVERLOAD";
         }
       } else if (!sim.nvsLatched) {
         sim.debounceSec = Math.max(0, sim.debounceSec - dt * 2.5);
       }
+
       var standby = !sim.nvsLatched && cur <= 0.1;
       var k1Closed = !sim.nvsLatched && !standby;
-      var rpm = k1Closed ? Math.round(clamp(1465 * (cur / 25.64), 400, 1485)) : 0;
-      var statusCode = sim.nvsLatched ? "TRIP" : (cur >= 29.49 ? "DEBOUNCE" : (standby ? "STANDBY" : "RUN"));
+      var rpm = 0;
+      if (k1Closed) {
+        if (cur <= ratedA) {
+          rpm = Math.round(clamp(1465 - Math.max(0, (ratedA - cur) * 0.8), 1400, 1465));
+        } else {
+          rpm = Math.round(clamp(1465 - (cur - ratedA) * 3.2, 1280, 1465));
+        }
+      }
+      var buzzerOn = sim.nvsLatched && ((sim.elapsed % 10.0) < 5.0);
+      var lcdPage = sim.nvsLatched ? 2 : (Math.floor(sim.elapsed / 2.5) % 2);
+      var statusCode = sim.nvsLatched ? "TRIP" : ((isOc || isOverload) ? "DEBOUNCE" : (standby ? "STANDBY" : "RUN"));
+      var sigTone = sim.nvsLatched ? "err" : ((isOc || isOverload) ? "warn" : "ok");
+      var activePartsM = sim.nvsLatched
+        ? ["contactor_fuji_scn2", "el817_5kv_barrier", "esp32_core1_ot_led", "active_buzzer_5v", "pilot_lamps_220v"]
+        : ["motor_15kw_stator", "ct_metsect5ma030_bank", "scada_lv_bay", "contactor_fuji_scn2", "lcd_16x2_display"];
+      if (revB) activePartsM.push("revb_hardened_hardware");
+
       inst.telemetry = {
         statusCode: statusCode,
+        revLayer: revB ? "rev_b" : "rev_a",
+        revB: revB,
         currentA: cur,
+        ratedA: ratedA,
+        ocTripA: ocTripA,
+        powerKw: powerKw,
+        olTripKw: olTripKw,
         tempC: temp,
         voltageV: volt,
         debounceSec: sim.debounceSec,
+        staleMs: isStale ? 2600 : 0,
         nvsLatched: sim.nvsLatched,
         tripReason: sim.tripReason,
         k1Closed: k1Closed,
         rpm: rpm,
-        activeLayers: sim.nvsLatched ? ["safety", "control"] : (cur >= 29.49 ? ["power", "safety", "signal"] : ["power", "control", "signal"]),
-        activeParts: sim.nvsLatched ? ["contactor_scn2", "el817_barrier", "esp32_core1"] : ["motor_15kw", "ct_300_5", "pm2230", "contactor_scn2"],
+        buzzerOn: buzzerOn,
+        lcdPage: lcdPage,
+        activeLayers: sim.nvsLatched ? ["safety", "control"] : ((isOc || isOverload) ? ["power", "safety", "signal"] : ["power", "control", "signal"]),
+        activeParts: activePartsM,
+        signalChain: {
+          tone: sigTone,
+          steps: [
+            { lbl: "CT/PM2230/PT100", state: isStale || temp >= 100.0 ? "err" : (isOc || isOverload ? "warn" : "ok") },
+            { lbl: "ESP32 Core 1 (500 ms)", state: sim.nvsLatched ? "err" : (sim.debounceSec > 0 ? "warn" : "ok") },
+            { lbl: "EL817 -> K1 SC-N2", state: sim.nvsLatched ? "err" : (k1Closed ? "ok" : "muted") },
+            { lbl: "3D + LCD + SVG", state: sigTone }
+          ]
+        },
         chips: [
           { lbl: "K1 SC-N2", val: k1Closed ? txt("CLOSED", "TERTUTUP") : txt("OPEN", "TERBUKA"), tone: sim.nvsLatched ? "err" : (k1Closed ? "ok" : "muted") },
-          { lbl: txt("Current", "Arus"), val: fmtNum(cur, 2) + " A" + (cur > 35 ? " (Sim)" : ""), tone: cur >= 29.49 ? "warn" : "ok" },
+          { lbl: txt("Current", "Arus"), val: fmtNum(cur, 2) + " A" + (cur > 35 ? " (Sim)" : ""), tone: isOc ? "warn" : "ok" },
+          { lbl: txt("Power / V", "Daya / V"), val: fmtNum(powerKw, 2) + " kW · " + fmtNum(volt, 0) + " V", tone: (isUnderV || isOverV) ? "err" : (isOverload ? "warn" : "ok") },
           { lbl: "PT100", val: fmtNum(temp, 1) + " \u00b0C", tone: temp >= 100.0 ? "err" : "ok" },
           { lbl: "Debounce", val: fmtNum(sim.debounceSec, 1) + " / " + fmtNum(7.0, 1) + " s", tone: sim.debounceSec > 0 ? "warn" : "muted" },
-          { lbl: "NVS Latch", val: sim.nvsLatched ? ("LOCKED (" + (sim.tripReason || "TRIP") + ")") : txt("CLEAR", "AMAN"), tone: sim.nvsLatched ? "err" : "ok" },
-          { lbl: "RPM", val: String(rpm), tone: rpm > 0 ? "ok" : "muted" }
+          { lbl: "NVS / RPM", val: sim.nvsLatched ? ("LOCK (" + (sim.tripReason || "TRIP") + ")") : (rpm + " RPM"), tone: sim.nvsLatched ? "err" : "ok" }
         ]
       };
       return;
     }
 
     if (s === "pbr-pln-pdkb") {
-      var closed = Boolean(p.lbs_closed) && inst.mode !== "outage";
-      var energized = closed || inst.mode === "pdkb_live" || inst.mode === "lbs_switch" || inst.mode === "k3_trafo";
-      if (!p.lbs_closed && inst.mode === "pdkb_live") energized = false;
-      var statusPln = !energized ? "OUTAGE" : (inst.mode === "lbs_switch" ? "TRANSFER" : (inst.mode === "k3_trafo" ? "K3_INSPECT" : "PDKB_LIVE"));
+      var m2 = inst.mode || "pdkb_live";
+      var closed = Boolean(p.lbs_closed) && m2 !== "outage";
+      var isLbsTransfer = m2 === "lbs_switch" || (!closed && m2 !== "outage");
+      var energized = m2 !== "outage";
+      var isK3 = m2 === "k3_trafo";
+      var statusPln = !energized ? "OUTAGE" : (isLbsTransfer ? "TRANSFER" : (isK3 ? "K3_INSPECT" : "PDKB_LIVE"));
+      var loadMw = energized ? (isLbsTransfer ? 3.8 : 4.2) : 0.0;
+      var plnTone = !energized ? "err" : (isLbsTransfer ? "warn" : "ok");
       inst.telemetry = {
         statusCode: statusPln,
+        revLayer: "field_topology",
         lbsClosed: closed,
         energized: energized,
+        fcoOpen: !energized,
         voltageKv: energized ? 20.0 : 0.0,
-        activeLayers: !energized ? ["safety"] : (inst.mode === "lbs_switch" ? ["power", "control"] : ["power", "safety"]),
-        activeParts: !energized ? ["pmt_lbs"] : ["feeder_20kv", "pdkb_bypass", "pmt_lbs"],
+        loadMw: loadMw,
+        splnBand: "18.0-21.0 kV",
+        activeLayers: !energized ? ["safety"] : (isLbsTransfer ? ["power", "control"] : ["power", "safety"]),
+        activeParts: !energized
+          ? ["pmt_lbs_ds_switchgear", "fco_expulsion_cutout", "ocr_gfr_relay_panel"]
+          : (isK3 ? ["trafo_20kv_400v", "la_surge_arrester", "fco_expulsion_cutout", "pdkb_bucket_hotstick"]
+            : ["wires_20kv_sutm", "pdkb_bypass_jumper", "pmt_lbs_ds_switchgear", "ocr_gfr_relay_panel"]),
+        signalChain: {
+          tone: plnTone,
+          steps: [
+            { lbl: "20 kV SUTM Feeder", state: energized ? "ok" : "err" },
+            { lbl: "OCR/GFR Relay", state: !energized ? "err" : (isLbsTransfer ? "warn" : "ok") },
+            { lbl: isLbsTransfer ? "LBS/PMT Transfer" : "PDKB Bypass", state: plnTone },
+            { lbl: "3D + Relay + SVG", state: plnTone }
+          ]
+        },
         chips: [
-          { lbl: txt("Feeder", "Penyulang"), val: fmtNum(energized ? 20.0 : 0.0, 1) + " kV", tone: energized ? "ok" : "err" },
-          { lbl: "LBS / PMT", val: closed ? txt("CLOSED", "TERTUTUP") : txt("OPEN", "TERBUKA"), tone: closed ? "ok" : "warn" },
+          { lbl: txt("Feeder", "Penyulang"), val: fmtNum(energized ? 20.0 : 0.0, 1) + " kV (" + fmtNum(loadMw, 1) + " MW Sim)", tone: energized ? "ok" : "err" },
+          { lbl: "LBS / PMT", val: !energized ? txt("OUTAGE IMPACT", "DAMPAK PADAM") : (isLbsTransfer ? txt("LBS/PMT TRANSFER", "TRANSFER LBS/PMT") : txt("CLOSED (PDKB)", "TERTUTUP (PDKB)")), tone: plnTone },
           { lbl: "SAIDI (Win A)", val: txt("-53.4% (98.75 -> 45.97)", "-53,4% (98,75 -> 45,97)"), tone: "ok" },
           { lbl: "SAIFI (Win A)", val: txt("-68.4% (7.15 -> 2.26)", "-68,4% (7,15 -> 2,26)"), tone: "ok" },
-          { lbl: "HSE / K3", val: txt("0 Incidents", "0 Insiden"), tone: "ok" }
+          { lbl: "SPLN / K3", val: txt("18-21 kV · 0 Incidents", "18-21 kV · 0 Insiden"), tone: "ok" }
         ]
       };
       return;
@@ -361,24 +504,38 @@
       var hr = Math.round(clamp(p.hour, 0, 23));
       var ov = Boolean(p.overcast);
       var isNight = hr < 6 || hr >= 18;
+      // BUG-19 fix: sync hour slider & overcast toggle back to inst.mode so active mode button always matches
+      inst.mode = isNight ? "night_ldr" : (ov ? "overcast" : "day_charge");
       var sunCurve = isNight ? 0 : Math.sin(((hr - 6) / 12) * Math.PI);
       var pvPct = Math.round(sunCurve * (ov ? 35 : 100));
       var lampsOn = isNight;
       var runtimeLbl = ov ? txt("Shorter (overcast)", "Lebih singkat (mendung)") : txt("~11-12 h/night (~1 wk)", "~11-12 jam/malam (~1 pkn)");
+      var kknTone = lampsOn ? "warn" : (ov ? "warn" : "ok");
       inst.telemetry = {
         statusCode: lampsOn ? "NIGHT_ON" : (ov ? "OVERCAST_CHG" : "DAY_CHG"),
+        revLayer: "field_layout",
         hour: hr,
         overcast: ov,
         isNight: isNight,
         lampsOn: lampsOn,
         pvPct: pvPct,
+        energyWhPt: 202.94,
         activeLayers: lampsOn ? ["power", "control"] : ["power", "signal"],
-        activeParts: lampsOn ? ["led_luminaires", "ldr_sensor", "battery_pack"] : ["pv_module", "battery_pack"],
+        activeParts: lampsOn ? ["led_lamps_all", "ldr_twilight_sensors", "ip65_battery_controllers"] : ["lamps_all", "ip65_battery_controllers", "site_base"],
+        signalChain: {
+          tone: kknTone,
+          steps: [
+            { lbl: "Solar PV + LDR", state: lampsOn ? "warn" : "ok" },
+            { lbl: "Analog Controller", state: "ok" },
+            { lbl: "6x IP65 LED Points", state: lampsOn ? "warn" : "muted" },
+            { lbl: "3D + Site Layout", state: kknTone }
+          ]
+        },
         chips: [
           { lbl: txt("Time", "Waktu"), val: String(hr).padStart(2, "0") + ":00 WIB", tone: "ok" },
-          { lbl: txt("Weather", "Cuaca"), val: ov ? txt("Overcast", "Mendung") : txt("Clear", "Cerah"), tone: ov ? "warn" : "ok" },
-          { lbl: "PV Input", val: pvPct + "%", tone: pvPct > 30 ? "ok" : "muted" },
+          { lbl: "PV / Yield", val: pvPct + "% · " + fmtNum(202.94, 2) + " Wh/pt (Sim)", tone: pvPct > 30 ? "ok" : "muted" },
           { lbl: "6 LED (LDR)", val: lampsOn ? txt("ON (6/6)", "NYALA (6/6)") : txt("OFF (Charge)", "MATI (Isi)"), tone: lampsOn ? "warn" : "ok" },
+          { lbl: txt("Control", "Kontrol"), val: txt("0 Wireless / Analog LDR · IP65", "0 Nirkabel / LDR Analog · IP65"), tone: "muted" },
           { lbl: txt("Runtime", "Durasi"), val: runtimeLbl, tone: ov ? "warn" : "ok" }
         ]
       };
@@ -389,11 +546,35 @@
       var tC = clamp(p.tank_temp, 20, 75);
       var lvl = clamp(p.tank_level, 0, 100);
       var iStopNC = inst.mode !== "estop";
-      var lowLvl = lvl < 50.0;
-      var qHeater = iStopNC && tC < 63.0;
-      var qRefill = iStopNC && lowLvl;
-      var qAlarm = (!iStopNC) || lowLvl;
-      var canRun = iStopNC && !lowLvl;
+      var iStartPB = p.i00_start !== false;
+      var revBPlc = Boolean(p.rev_b_plc);
+      var wireBreak = revBPlc && inst.mode === "wire_break";
+      var statRunLatch = iStopNC && iStartPB && !wireBreak;
+
+      var lowLvl;
+      var qHeater;
+      var qRefill;
+      if (!revBPlc) {
+        // Exact as-built FB_MilkFillingLine.scl:59-65 parity
+        lowLvl = lvl < 50.0;
+        qHeater = statRunLatch && tC < 63.0;
+        qRefill = statRunLatch && lowLvl;
+      } else {
+        // Rev B Proposed: 63.0/65.0 C thermal deadband + 50.0/55.0 L level deadband + dry-run cutoff (<15 L)
+        if (lvl < 50.0) sim.plcRefillLatch = true;
+        else if (lvl >= 55.0) sim.plcRefillLatch = false;
+        lowLvl = lvl < 50.0 || Boolean(sim.plcRefillLatch && lvl < 55.0);
+
+        if (tC < 63.0) sim.plcHeatLatch = true;
+        else if (tC >= 65.0) sim.plcHeatLatch = false;
+        qHeater = statRunLatch && Boolean(sim.plcHeatLatch) && lvl >= 15.0;
+        qRefill = statRunLatch && lowLvl;
+      }
+
+      var pasteurizeHold = revBPlc && statRunLatch && tC < 63.0;
+      var qAlarm = (!iStopNC) || lowLvl || wireBreak;
+      // As-built does NOT inhibit conveyor/fill on low level; Rev B DOES inhibit on low level / pasteurize hold / wire-break
+      var canRun = revBPlc ? (statRunLatch && !lowLvl && !pasteurizeHold) : statRunLatch;
 
       if (!canRun) {
         sim.filling = false;
@@ -425,9 +606,17 @@
       var qConveyor = Boolean(canRun && !qFillValve);
       var mutexSafe = !(qConveyor && qFillValve);
       var fillFrac = sim.bottleFilled ? 1.0 : (qFillValve ? (0.12 + (sim.tonSec / 5.0) * 0.88) : 0.12);
+      var iw64Raw = wireBreak ? 0 : Math.round(clamp((tC / 100.0) * 27648, 0, 27648));
+      var iw66Raw = wireBreak ? 0 : Math.round(clamp((lvl / 100.0) * 27648, 0, 27648));
+      var statusPlc = !iStopNC ? "ESTOP" : (wireBreak ? "WIRE_BREAK" : (lowLvl ? "LOW_LEVEL" : (pasteurizeHold ? "PASTEURIZE_HOLD" : (qFillValve ? "FILLING" : (canRun ? "CONVEYING" : "STOPPED")))));
+      var plcTone = (!iStopNC || wireBreak) ? "err" : ((lowLvl || pasteurizeHold) ? "warn" : "ok");
 
       inst.telemetry = {
-        statusCode: !iStopNC ? "ESTOP" : (lowLvl ? "LOW_LEVEL" : (qFillValve ? "FILLING" : "CONVEYING")),
+        statusCode: statusPlc,
+        revLayer: revBPlc ? "rev_b" : "as_built",
+        revB: revBPlc,
+        wireBreak: wireBreak,
+        iStartPB: iStartPB,
         iStopNC: iStopNC,
         i02Sensor: i02Sensor,
         qConveyor: qConveyor,
@@ -435,21 +624,34 @@
         qHeater: qHeater,
         qAlarm: qAlarm,
         qRefill: qRefill,
+        pasteurizeHold: pasteurizeHold,
         mutexSafe: mutexSafe,
         tonSec: sim.tonSec,
         bottleX: sim.bottleX,
         fillFrac: fillFrac,
         tankTempC: tC,
         tankLevelL: lvl,
-        activeLayers: !iStopNC ? ["safety"] : (qFillValve ? ["control", "signal"] : ["power", "control", "signal"]),
-        activeParts: !iStopNC ? ["estop_i01", "plc_cpu1214c"] : (qFillValve ? ["solenoid_q01", "sensor_i02", "plc_cpu1214c"] : ["conveyor_q00", "heater_q04", "plc_cpu1214c"]),
+        iw64Raw: iw64Raw,
+        iw66Raw: iw66Raw,
+        activeLayers: !iStopNC || wireBreak ? ["safety"] : (qFillValve ? ["control", "signal"] : ["power", "control", "signal"]),
+        activeParts: !iStopNC ? ["estop_i01_iso13850", "plc_s71200_rack", "stack_light_q05"]
+          : ((lowLvl || pasteurizeHold || wireBreak) ? ["tank_thermal_level_loop", "copper_heater_coil_q04", "refill_solenoid_q06", "ktp400_basic_hmi"]
+            : (qFillValve ? ["nozzle_q01_filling_solenoid", "sensor_i02_photoelectric", "plc_s71200_rack", "ktp400_basic_hmi"]
+              : ["conveyor_drive_q00", "plc_s71200_rack", "ktp400_basic_hmi"])),
+        signalChain: {
+          tone: plcTone,
+          steps: [
+            { lbl: "%I0.1/%I0.2/%IW64-66", state: (!iStopNC || wireBreak) ? "err" : (lowLvl ? "warn" : "ok") },
+            { lbl: "CPU 1214C OB1", state: !iStopNC ? "err" : "ok" },
+            { lbl: qFillValve ? "%Q0.1 Fill Valve" : "%Q0.0/%Q0.4/%Q0.6", state: plcTone },
+            { lbl: "3D + KTP400 + SVG", state: plcTone }
+          ]
+        },
         chips: [
-          { lbl: "%I0.1 NC", val: iStopNC ? "1 (OK)" : "0 (STOP)", tone: iStopNC ? "ok" : "err" },
-          { lbl: "%I0.2", val: i02Sensor ? "1" : "0", tone: i02Sensor ? "warn" : "muted" },
-          { lbl: "%Q0.0 Conv", val: qConveyor ? "1" : "0", tone: qConveyor ? "ok" : "muted" },
-          { lbl: "%Q0.1 Fill", val: qFillValve ? ("1 (" + fmtNum(sim.tonSec, 1) + "/5" + (isIdLang() ? ",0" : ".0") + " s)") : "0", tone: qFillValve ? "warn" : "muted" },
-          { lbl: "%Q0.4 Heat", val: qHeater ? ("1 (" + fmtNum(tC, 1) + " \u00b0C)") : "0", tone: qHeater ? "warn" : "ok" },
-          { lbl: "%Q0.5/%Q0.6", val: (qAlarm ? "ALM" : "OK") + "/" + (qRefill ? "REF" : "0"), tone: qAlarm ? "err" : "ok" },
+          { lbl: "%I0.1 NC", val: iStopNC ? (revBPlc ? "1 (Cat.3 PLd)" : "1 (OK)") : "0 (STOP)", tone: iStopNC ? "ok" : "err" },
+          { lbl: "%Q0.0 / %Q0.1", val: (qConveyor ? "CONV=1" : "CONV=0") + " · " + (qFillValve ? ("FILL " + fmtNum(sim.tonSec, 1) + " s") : "FILL=0"), tone: qFillValve ? "warn" : (qConveyor ? "ok" : "muted") },
+          { lbl: "%IW64 / %Q0.4", val: wireBreak ? "< 3.6 mA FAULT" : (iw64Raw + " (" + fmtNum(tC, 1) + " \u00b0C · H=" + (qHeater ? "1" : "0") + ")"), tone: wireBreak ? "err" : (qHeater ? "warn" : "ok") },
+          { lbl: "%IW66 / %Q0.6", val: iw66Raw + " (" + fmtNum(lvl, 0) + " L · R=" + (qRefill ? "1" : "0") + ")", tone: lowLvl ? "err" : "ok" },
           { lbl: "Mutex", val: mutexSafe ? "Q0.0&Q0.1=0" : "ERR", tone: mutexSafe ? "ok" : "err" }
         ]
       };
@@ -459,19 +661,41 @@
     if (s === "pbr-enterprise-sha256") {
       var activeDiv = (Math.floor(sim.elapsed * 1.2) % 6) + 1;
       var m5 = inst.mode || "sod_flow";
-      var httpCode = m5 === "occ_409" ? "HTTP 409 OCC" : (m5 === "lock_422" ? "HTTP 422 LOCK" : (m5 === "etag_304" ? "HTTP 304 ETag" : "HTTP 200 SoD"));
-      var note5 = m5 === "occ_409" ? txt("Stale write blocked", "Tulis usang ditolak")
-        : (m5 === "lock_422" ? txt("SHA-256 sealed (Rev B: KMS/WORM)", "Segel SHA-256 (Rev B: KMS/WORM)")
-        : (m5 === "etag_304" ? txt("-85% payload", "-85% payload") : ("Div " + activeDiv + "/6 RBAC")));
+      var revBKms = Boolean(p.rev_b_kms);
+      var httpCode = m5 === "sod_403" ? "HTTP 403 SoD"
+        : (m5 === "occ_409" ? "HTTP 409 OCC"
+        : (m5 === "lock_422" ? "HTTP 422 LOCK"
+        : (m5 === "etag_304" ? "HTTP 304 ETag" : "HTTP 200 SoD")));
+      var incoterms = ["EXW", "FCA", "FOB", "CIF", "DAP", "DDP"][(activeDiv - 1) % 6];
+      var note5 = m5 === "sod_403" ? txt("Cross-division SoD blocked", "Pelanggaran SoD diblokir")
+        : (m5 === "occ_409" ? txt("Stale write blocked", "Tulis usang ditolak")
+        : (m5 === "lock_422" ? (revBKms ? txt("KMS HMAC + WORM anchored", "KMS HMAC + Jangkar WORM") : txt("SHA-256 6-field sealed", "Segel 6-field SHA-256"))
+        : (m5 === "etag_304" ? txt("-85% payload", "-85% payload") : ("Div " + activeDiv + "/6 · " + incoterms))));
+      var vTone = (m5 === "lock_422" || m5 === "sod_403") ? "err" : (m5 === "occ_409" ? "warn" : "ok");
       inst.telemetry = {
         statusCode: m5.toUpperCase(),
+        revLayer: revBKms ? "rev_b" : "as_built",
+        revB: revBKms,
         activeDiv: activeDiv,
+        incoterms: incoterms,
         httpCode: httpCode,
-        activeLayers: m5 === "lock_422" || m5 === "occ_409" ? ["safety", "control"] : ["control", "signal"],
-        activeParts: ["sha256_vault", "rbac_divisions", "etag_ring"],
+        activeLayers: (m5 === "lock_422" || m5 === "occ_409" || m5 === "sod_403") ? ["safety", "control"] : ["control", "signal"],
+        activeParts: m5 === "occ_409" ? ["occ_409_guard_gate", "sha256_audit_vault"]
+          : (m5 === "lock_422" ? ["approved_422_lock_clamp", "sha256_hash_core_revb", "sha256_audit_vault"]
+            : (m5 === "etag_304" ? ["http_304_etag_ring", "sha256_audit_vault"] : ["sha256_audit_vault", "sod_div_engineering", "sod_div_procurement", "sod_div_finance"])),
+        signalChain: {
+          tone: vTone,
+          steps: [
+            { lbl: "6-Div RBAC Req", state: m5 === "sod_403" ? "err" : "ok" },
+            { lbl: "OCC/SoD Policy", state: (m5 === "occ_409" || m5 === "sod_403") ? "warn" : "ok" },
+            { lbl: revBKms ? "KMS HMAC + WORM" : "SHA-256 Ledger", state: m5 === "lock_422" ? "err" : "ok" },
+            { lbl: "3D + Ledger + SVG", state: vTone }
+          ]
+        },
         chips: [
-          { lbl: "HTTP", val: httpCode, tone: m5 === "occ_409" ? "warn" : (m5 === "lock_422" ? "err" : "ok") },
-          { lbl: txt("State", "Status"), val: note5, tone: "ok" },
+          { lbl: "HTTP", val: httpCode, tone: vTone },
+          { lbl: txt("State", "Status"), val: note5, tone: vTone === "err" ? "err" : "ok" },
+          { lbl: "Incoterms", val: incoterms + " · 6-Field Hash", tone: "ok" },
           { lbl: "Tests", val: txt("394 (> 6,255 asserts)", "394 (> 6.255 asersi)"), tone: "ok" },
           { lbl: "Scope", val: txt("Anonymized NDA-Safe", "Anonim Aman NDA"), tone: "muted" }
         ]
@@ -483,21 +707,40 @@
       var moist = clamp(p.moisture, 0, 100);
       var pv = clamp(p.pv_irrad, 0, 100);
       var lte = Boolean(p.lte_online);
-      var nbClass = moist < 40 ? txt("Dry", "Kering") : (moist <= 75 ? txt("Optimal", "Optimal") : txt("Wet", "Basah"));
+      var revBCap = Boolean(p.rev_b_cap);
+      // Deployed Arduino UNO Q10 Naive Bayes uses NB_NUM_CLASSES=2 (56 B RAM): Sangat Subur vs Kurang Subur
+      var nbFertile = moist >= 45 && moist <= 80;
+      var nbClass = nbFertile ? "Tanah Sangat Subur (Q10)" : "Tanah Kurang Subur (Q10)";
+      var pvV = 17.36 + (pv / 100) * (21.41 - 17.36);
       var slaV = 11.56 + (pv / 100) * (12.60 - 11.56);
+      var pTone = !lte ? "warn" : (pv < 25 ? "warn" : "ok");
       inst.telemetry = {
         statusCode: lte ? "LTE_ONLINE" : "SD_OFFLINE",
+        revLayer: revBCap ? "rev_b" : "as_built",
+        revB: revBCap,
         moisture: moist,
         pvIrrad: pv,
+        pvV: pvV,
         lteOnline: lte,
         slaV: slaV,
         nbClass: nbClass,
+        nbFertile: nbFertile,
         activeLayers: lte ? ["power", "signal"] : ["power", "control"],
-        activeParts: lte ? ["sim7000e_4g", "fc28_probe", "sla_power"] : ["microsd_spi", "fc28_probe", "sla_power"],
+        activeParts: lte ? ["sim7000e_rf_uplink", "fc28_tcs3200_soil_pod", "pwm_scc_xl4015_rail"]
+          : ["microsd_spi_logger", "fc28_tcs3200_soil_pod", "pwm_scc_xl4015_rail"],
+        signalChain: {
+          tone: pTone,
+          steps: [
+            { lbl: revBCap ? "Capacitive+TCS3200" : "FC-28+TCS3200", state: "ok" },
+            { lbl: "UNO Q10 NB (56 B)", state: nbFertile ? "ok" : "warn" },
+            { lbl: lte ? "SIM7000E 4G LTE" : "MicroSD SPI (30 s)", state: lte ? "ok" : "warn" },
+            { lbl: "3D + Dual-Rail + SVG", state: pTone }
+          ]
+        },
         chips: [
-          { lbl: "FC-28", val: fmtNum(moist, 0) + "% (" + nbClass + ")", tone: "ok" },
-          { lbl: "SLA / XL4015", val: fmtNum(slaV, 2) + " V -> 5" + (isIdLang() ? ",0" : ".0") + " V", tone: pv >= 25 ? "ok" : "warn" },
-          { lbl: txt("Link", "Tautan"), val: lte ? "SIM7000E 4G" : "MicroSD SPI (D10-D13)", tone: lte ? "ok" : "warn" },
+          { lbl: "UNO Q10 (2-Cls)", val: fmtNum(moist, 0) + "% · " + nbClass, tone: nbFertile ? "ok" : "warn" },
+          { lbl: "PV -> SLA -> 5 V", val: fmtNum(pvV, 2) + " V -> " + fmtNum(slaV, 2) + " V -> 5" + (isIdLang() ? ",0" : ".0") + " V", tone: pv >= 25 ? "ok" : "warn" },
+          { lbl: txt("Link", "Tautan"), val: lte ? "SIM7000E 4G LTE" : "MicroSD SPI (30 s Failover)", tone: lte ? "ok" : "warn" },
           { lbl: "Field Acc", val: txt("93.34% (n=50)", "93,34% (n=50)"), tone: "ok" }
         ]
       };
@@ -505,7 +748,8 @@
     }
 
     if (s === "pbr-java-career-map") {
-      var order = ["malang", "uii", "kkn", "pln", "inka"];
+      // Verified chronological order: 2018 Malang -> 2021 UII -> Oct-Nov 2024 PLN -> Jan-Feb 2025 KKN -> Aug 2026 INKA
+      var order = ["malang", "uii", "pln", "kkn", "inka"];
       if (sim.routePlaying) {
         sim.routeClock += dt;
         if (sim.routeClock >= 2.6) {
@@ -517,18 +761,29 @@
       }
       var pin = sim.activePin || inst.mode || "inka";
       var stopMeta = {
-        malang: { en: "SMK Telkom Malang (2018-2021 · UKK SRK/479)", id: "SMK Telkom Malang (2018-2021 · UKK SRK/479)" },
-        uii: { en: "UII Yogyakarta (B.Eng. IABEE · GPA 3.20 · TOEFL 590)", id: "UII Yogyakarta (S.T. IABEE · IPK 3,20 · TOEFL 590)" },
-        kkn: { en: "KKN RTH Cingkrang (6 Solar LED · JUPAMU DOI)", id: "KKN RTH Cingkrang (6 PJU LED Surya · DOI JUPAMU)" },
-        pln: { en: "PT PLN Sukoharjo (20 kV PDKB · SAIDI -53.4% · 0 K3)", id: "PT PLN Sukoharjo (PDKB 20 kV · SAIDI -53,4% · 0 K3)" },
-        inka: { en: "PT INKA Madiun (15 kW SCADA + 394-Test Cost API)", id: "PT INKA Madiun (SCADA 15 kW + API Biaya 394 Tes)" }
-      }[pin] || { en: "PT INKA Madiun", id: "PT INKA Madiun" };
+        malang: { en: "SMK Telkom Malang (2018-2021 · UKK SRK/479)", id: "SMK Telkom Malang (2018-2021 · UKK SRK/479)", az: 112 },
+        uii: { en: "UII Yogyakarta (2021-2025 · B.Eng. IABEE · GPA 3.20 · TOEFL 590)", id: "UII Yogyakarta (2021-2025 · S.T. IABEE · IPK 3,20 · TOEFL 590)", az: 245 },
+        pln: { en: "PT PLN Sukoharjo (Oct-Nov 2024 · 20 kV PDKB · SAIDI -53.4% · 0 K3)", id: "PT PLN Sukoharjo (Okt-Nov 2024 · PDKB 20 kV · SAIDI -53,4% · 0 K3)", az: 28 },
+        kkn: { en: "KKN RTH Cingkrang (Jan-Feb 2025 · 6 Solar LED · JUPAMU DOI)", id: "KKN RTH Cingkrang (Jan-Feb 2025 · 6 PJU LED Surya · DOI JUPAMU)", az: 168 },
+        inka: { en: "PT INKA Madiun (Aug 2026 - Present · 15 kW SCADA + 394-Test API)", id: "PT INKA Madiun (Agu 2026 - Kini · SCADA 15 kW + API 394 Tes)", az: 78 }
+      }[pin] || { en: "PT INKA Madiun", id: "PT INKA Madiun", az: 78 };
       inst.telemetry = {
         statusCode: pin.toUpperCase(),
+        revLayer: "career_milestone",
         activePin: pin,
+        azimuthDeg: stopMeta.az,
         routePlaying: Boolean(sim.routePlaying),
         activeLayers: ["signal"],
-        activeParts: ["pin_" + pin],
+        activeParts: ["beacon_" + pin, "route_conduit_network", "compass_rose_azimuth"],
+        signalChain: {
+          tone: "ok",
+          steps: [
+            { lbl: "2018 Malang", state: pin === "malang" ? "warn" : "ok" },
+            { lbl: "2021 UII -> 2024 PLN", state: (pin === "uii" || pin === "pln") ? "warn" : "ok" },
+            { lbl: "2025 KKN -> 2026 INKA", state: (pin === "kkn" || pin === "inka") ? "warn" : "ok" },
+            { lbl: "3D Relief + Azimuth", state: "ok" }
+          ]
+        },
         chips: [
           { lbl: txt("Site", "Lokasi"), val: pin.toUpperCase(), tone: "ok" },
           { lbl: txt("Record", "Rekam Jejak"), val: txt(stopMeta.en, stopMeta.id), tone: "ok" },
@@ -542,32 +797,54 @@
       var fIr = Boolean(p.ir_flame);
       var fGas = Boolean(p.mq135_gas);
       var fTemp = clamp(p.dht_temp, 22, 55);
+      var revBAdc = Boolean(p.rev_b_adc);
       var fHot = fTemp >= 30.0;
       var votes = (fIr ? 1 : 0) + (fGas ? 1 : 0) + (fHot ? 1 : 0);
       var stage = votes >= 2 ? 2 : (votes === 1 ? 1 : 0);
-      var derivedMode = stage === 2 ? "stage2_bahaya" : (stage === 1 ? "stage1_waspada" : "stage0_normal");
+      var derivedMode = votes === 3 ? "stage2_strobe3" : (stage === 2 ? "stage2_bahaya" : (stage === 1 ? "stage1_waspada" : "stage0_normal"));
       inst.mode = derivedMode;
+      var irAdc = fIr ? 840 : 3820;
+      var mqAdc = fGas ? 2640 : 620;
+      var mqPinV = revBAdc ? 3.21 : 4.55;
       var stageTxt = votes === 3
         ? "STAGE 2 BAHAYA (3/3 STROBE)"
         : (stage === 2 ? "STAGE 2 BAHAYA" : (stage === 1 ? "STAGE 1 WASPADA" : "STAGE 0 NORMAL"));
       var bzTxt = votes === 3
         ? txt("1 kHz STROBE (G23)", "1 kHz STROBE (G23)")
         : (stage === 2 ? txt("500 ms PULSE (G23)", "PULSA 500 ms (G23)") : (stage === 1 ? txt("200 ms BEEP (G23)", "BIP 200 ms (G23)") : "OFF"));
-      var oledLine = "OLED SSD1306 | " + stageTxt + " | V:" + votes + "/3 T:" + fmtNum(fTemp, 1) + " \u00b0C | BZ:" + bzTxt;
+      var oledLine = "SSD1306 | " + stageTxt + " | V:" + votes + "/3 T:" + fmtNum(fTemp, 1) + " \u00b0C | BZ:" + bzTxt;
+      var fTone = stage === 2 ? "err" : (stage === 1 ? "warn" : "ok");
       inst.telemetry = {
         statusCode: derivedMode.toUpperCase(),
+        revLayer: revBAdc ? "rev_b" : "as_built",
+        revB: revBAdc,
         votes: votes,
         stage: stage,
+        irFlame: fIr,
+        mqGas: fGas,
+        irAdc: irAdc,
+        mqAdc: mqAdc,
+        mqPinV: mqPinV,
         buzzerOn: stage >= 1,
         dhtTemp: fTemp,
         oledText: oledLine,
         activeLayers: stage === 2 ? ["safety", "signal"] : (stage === 1 ? ["signal", "control"] : ["signal"]),
-        activeParts: stage === 2 ? ["active_piezo_buzzer", "led_stage2_bahaya", "esp32_oled_revb_pcb"] : (stage === 1 ? ["led_stage1_waspada", "esp32_oled_revb_pcb"] : ["led_stage0_normal", "sensor_fusion_cluster"]),
+        activeParts: stage === 2 ? ["active_piezo_buzzer", "led_stage2_bahaya", "esp32_oled_revb_pcb", "ir_flame_sensor_g34"]
+          : (stage === 1 ? ["led_stage1_waspada", "mq135_gas_sensor_g32", "esp32_oled_revb_pcb"] : ["led_stage0_normal", "sensor_fusion_cluster"]),
+        signalChain: {
+          tone: fTone,
+          steps: [
+            { lbl: "IR/MQ-135/DHT11", state: fTone },
+            { lbl: revBAdc ? "10k/18k <= 3.3 V" : "ESP32 12-bit ADC", state: revBAdc ? "ok" : (fGas ? "warn" : "ok") },
+            { lbl: "2-of-3 Voting + G23", state: fTone },
+            { lbl: "3D + SSD1306 + SVG", state: fTone }
+          ]
+        },
         chips: [
-          { lbl: "Voting", val: votes + "/3", tone: stage === 2 ? "err" : (stage === 1 ? "warn" : "ok") },
-          { lbl: txt("Stage", "Tahap"), val: stageTxt, tone: stage === 2 ? "err" : (stage === 1 ? "warn" : "ok") },
+          { lbl: "Voting", val: votes + "/3 (" + stageTxt + ")", tone: fTone },
+          { lbl: "12-bit ADC", val: "IR:" + irAdc + " · MQ:" + mqAdc, tone: fTone },
           { lbl: "GPIO 23", val: bzTxt, tone: stage === 2 ? "err" : (stage === 1 ? "warn" : "muted") },
-          { lbl: "OLED", val: oledLine, tone: stage === 2 ? "err" : "ok" }
+          { lbl: "MQ Pin V", val: fmtNum(mqPinV, 2) + " V (" + (revBAdc ? "Rev B <= 3.3 V" : "As-Built") + ")", tone: revBAdc ? "ok" : "warn" }
         ]
       };
       return;
@@ -577,25 +854,53 @@
       var dist = clamp(p.distance_cm, 5, 35);
       var airT = clamp(p.air_temp, 18, 40);
       var revB = Boolean(p.rev_b_cutoff);
-      var isLow = dist >= 20.0;
+      var cSound = 331.3 + 0.606 * airT;
+      var driftCm = ((cSound / 343.0) - 1.0) * dist;
+      var isLow;
+      if (revB) {
+        // Rev B hysteresis 20.0 / 18.0 cm + 5-sample median
+        if (dist >= 20.0) sim.hydroLowLatch = true;
+        else if (dist <= 18.0) sim.hydroLowLatch = false;
+        isLow = Boolean(sim.hydroLowLatch) || dist >= 20.0;
+      } else {
+        sim.hydroLowLatch = false;
+        isLow = dist >= 20.0;
+      }
+      var pumpRunning = !(revB && isLow);
       var fillRatio = clamp((35.0 - dist) / 30.0, 0.12, 1.0);
       if (inst.mode !== "http_mysql") {
         inst.mode = isLow ? "water_low" : "water_ok";
       }
+      var hTone = isLow ? "err" : "ok";
       inst.telemetry = {
         statusCode: isLow ? "WATER_LOW" : (inst.mode === "http_mysql" ? "HTTP_MYSQL" : "WATER_OK"),
+        revLayer: revB ? "rev_b" : "as_built",
+        revB: revB,
         distanceCm: dist,
         airTempC: airT,
+        cSoundMs: cSound,
+        driftCm: driftCm,
         isLow: isLow,
         revBCutoff: revB,
+        pumpRunning: pumpRunning,
         fillRatio: fillRatio,
         activeLayers: isLow ? ["safety", "signal"] : ["signal", "control"],
-        activeParts: isLow ? ["hcsr04_sonar_cone", "led2_water_low", "revb_echo_divider_relay"] : ["hcsr04_sonar_cone", "led1_water_ok", "esp32_telemetry_controller"],
+        activeParts: isLow ? ["hcsr04_sonar_cone", "led2_water_low", "revb_echo_divider_relay", "submersible_pump_riser"]
+          : ["hcsr04_sonar_cone", "led1_water_ok", "esp32_telemetry_controller", "nft_6cup_channels"],
+        signalChain: {
+          tone: hTone,
+          steps: [
+            { lbl: "HC-SR04 + DHT22", state: isLow ? "err" : "ok" },
+            { lbl: revB ? "1k/2k + Median-5" : "ESP32 Prepared-SQL", state: "ok" },
+            { lbl: pumpRunning ? "NFT Pump ON" : "Rev B Cutoff OFF", state: pumpRunning ? "ok" : "warn" },
+            { lbl: "3D + MySQL + SVG", state: hTone }
+          ]
+        },
         chips: [
-          { lbl: "HC-SR04", val: fmtNum(dist, 1) + " cm", tone: isLow ? "err" : "ok" },
+          { lbl: "HC-SR04", val: fmtNum(dist, 1) + " cm (drift " + fmtNum(driftCm, 2) + " cm)", tone: isLow ? "err" : "ok" },
           { lbl: "LED (G12/G14)", val: isLow ? "LED2 KURANG (G14)" : "LED1 CUKUP (G12)", tone: isLow ? "err" : "ok" },
-          { lbl: "DHT22", val: fmtNum(airT, 1) + " \u00b0C", tone: "ok" },
-          { lbl: txt("Revision", "Revisi"), val: revB ? (isLow ? txt("Rev B Cutoff: PUMP OFF", "Rev B Cutoff: POMPA MATI") : txt("Rev B 1k/2k Armed", "Rev B 1k/2k Siaga")) : txt("As-Built Monitoring Only", "Monitoring As-Built Saja"), tone: revB && isLow ? "warn" : "muted" }
+          { lbl: "DHT22 / c", val: fmtNum(airT, 1) + " \u00b0C · " + fmtNum(cSound, 1) + " m/s", tone: "ok" },
+          { lbl: txt("Revision", "Revisi"), val: revB ? (pumpRunning ? txt("Rev B 1k/2k Armed", "Rev B 1k/2k Siaga") : txt("Rev B Cutoff: PUMP OFF", "Rev B Cutoff: POMPA MATI")) : txt("As-Built Monitoring Only", "Monitoring As-Built Saja"), tone: revB && !pumpRunning ? "warn" : "muted" }
         ]
       };
       return;
@@ -606,20 +911,44 @@
       var hot = Boolean(p.temp_high);
       var dark = Boolean(p.ldr_dark);
       var shock = Boolean(p.shock_trig);
+      var revBUart = Boolean(p.rev_b_uart);
       var tcrtAdc = occ ? 420 : 940;
+      var ldrRaw = dark ? (revBUart ? 999 : 1023) : 280;
+      // Firmware smart-parking-arduino-uno.ino:60,78,92,106 exact offsets (+1000, +2000, +200, +300)
+      var v0Frame = 1000 + ldrRaw;
+      var v1Frame = 2000 + tcrtAdc;
+      var v2Frame = 200 + (hot ? 35 : 27);
+      var v3Frame = 300 + (shock ? 1 : 0);
+      var ldrCollision = !revBUart && v0Frame >= 2000;
+
       inst.mode = shock ? "shock_alarm" : (hot ? "thermal_alert" : (dark ? "night_lamp" : (occ ? "bay_occupied" : "bay_clear")));
+      var spTone = shock ? "err" : ((hot || ldrCollision) ? "warn" : "ok");
       inst.telemetry = {
         statusCode: inst.mode.toUpperCase(),
+        revLayer: revBUart ? "rev_b" : "as_built",
+        revB: revBUart,
         carPresent: occ,
         tempHigh: hot,
         ldrDark: dark,
         shockTrig: shock,
         tcrtAdc: tcrtAdc,
+        uartFrames: { v0: v0Frame, v1: v1Frame, v2: v2Frame, v3: v3Frame, collision: ldrCollision },
         activeLayers: shock || hot ? ["safety", "signal"] : ["control", "signal"],
-        activeParts: ["smart_parking_deck", "revb_uart_level_shifter", "dual_mcu_enclosure"],
+        activeParts: shock ? ["sw420_vibration_d7", "led_shock_warn_d11", "d12_piezo_buzzer", "revb_uart_level_shifter"]
+          : (hot ? ["dht22_thermal_d6", "led_thermal_warn_d8", "dual_mcu_enclosure"]
+            : (dark ? ["ldr_streetlight_d9", "dual_mcu_enclosure"] : ["tcrt5000_floor_pod_a1", "led_bay_occupied_d10", "revb_uart_level_shifter", "dual_mcu_enclosure"])),
+        signalChain: {
+          tone: spTone,
+          steps: [
+            { lbl: "TCRT/LDR/DHT/SW-420", state: spTone },
+            { lbl: "UNO 4-Ch Offset", state: ldrCollision ? "warn" : "ok" },
+            { lbl: revBUart ? "1k/2k UART 9,600" : "UART 9,600 bps", state: ldrCollision ? "warn" : "ok" },
+            { lbl: "4 LEDs + D12 Buzzer", state: spTone }
+          ]
+        },
         chips: [
           { lbl: "TCRT5000 A1->D10", val: occ ? (tcrtAdc + " <= 850 (" + txt("OCC", "TERISI") + ")") : (tcrtAdc + " > 850 (" + txt("CLEAR", "KOSONG") + ")"), tone: occ ? "warn" : "ok" },
-          { lbl: "UART", val: txt("9,600 bps (25.0 ms)", "9.600 bps (25,0 ms)"), tone: "ok" },
+          { lbl: "UART V0..V3", val: "V0:" + v0Frame + (ldrCollision ? " (V1 COLLIDE!)" : "") + " · V1:" + v1Frame + " · V2:" + v2Frame + " · V3:" + v3Frame, tone: ldrCollision ? "warn" : "ok" },
           { lbl: "LDR D9 / DHT D8", val: (dark ? "LAMP ON" : "LAMP OFF") + " · " + (hot ? ">= 32 \u00b0C" : "OK"), tone: hot ? "warn" : "ok" },
           { lbl: "SW-420 D11/D12", val: shock ? txt("LED+BUZZER ALARM", "ALARM LED+BUZZER") : "QUIET", tone: shock ? "err" : "muted" },
           { lbl: txt("Barrier", "Palang"), val: txt("Static (Non-Actuated)", "Statis (Non-Aktuator)"), tone: "muted" }
@@ -628,7 +957,7 @@
     }
   }
 
-  function emitState(inst) {
+  function emitState(inst, userInitiated) {
     try {
       window.dispatchEvent(new CustomEvent("obp:3d-sim-state", {
         detail: {
@@ -636,8 +965,11 @@
           scene: inst.scene,
           rawScene: inst.rawScene,
           mode: inst.mode,
+          userInitiated: Boolean(userInitiated),
+          revLayer: (inst.telemetry && inst.telemetry.revLayer) || "as_built",
           params: Object.assign({}, inst.params),
-          telemetry: inst.telemetry
+          telemetry: inst.telemetry,
+          signalChain: (inst.telemetry && inst.telemetry.signalChain) || null
         }
       }));
     } catch (_e) {}
@@ -652,14 +984,20 @@
     if (existing.length !== list.length) {
       while (hud.firstChild) hud.removeChild(hud.firstChild);
       list.forEach(function (ch) {
+        var tone = ch.tone || "muted";
         var pill = document.createElement("span");
-        pill.className = "sim-hud-chip is-" + (ch.tone || "muted");
+        pill.className = "sim-hud-chip is-" + tone;
+        var sym = document.createElement("span");
+        sym.className = "sim-hud-sym";
+        sym.setAttribute("aria-hidden", "true");
+        sym.textContent = TONE_SYM[tone] || TONE_SYM.muted;
         var k = document.createElement("span");
         k.className = "sim-hud-k";
         k.textContent = ch.lbl;
         var v = document.createElement("strong");
         v.className = "sim-hud-v mono";
         v.textContent = ch.val;
+        pill.appendChild(sym);
         pill.appendChild(k);
         pill.appendChild(v);
         hud.appendChild(pill);
@@ -667,15 +1005,43 @@
     } else {
       for (var i = 0; i < list.length; i += 1) {
         var ch2 = list[i];
+        var tone2 = ch2.tone || "muted";
         var pill2 = existing[i];
-        var wantCls = "sim-hud-chip is-" + (ch2.tone || "muted");
+        var wantCls = "sim-hud-chip is-" + tone2;
         if (pill2.className !== wantCls) pill2.className = wantCls;
-        var kEl = pill2.firstChild;
-        var vEl = pill2.lastChild;
+        var symEl = pill2.children[0];
+        var kEl = pill2.children[1];
+        var vEl = pill2.children[2];
+        var wantSym = TONE_SYM[tone2] || TONE_SYM.muted;
+        if (symEl && symEl.textContent !== wantSym) symEl.textContent = wantSym;
         if (kEl && kEl.textContent !== ch2.lbl) kEl.textContent = ch2.lbl;
         if (vEl && vEl.textContent !== ch2.val) vEl.textContent = ch2.val;
       }
     }
+
+    // Update ISO 23247 4-domain Signal-Chain Trace strip
+    var chainEl = inst.chainEl;
+    var sc = inst.telemetry && inst.telemetry.signalChain;
+    if (chainEl && sc && Array.isArray(sc.steps)) {
+      if (chainEl.children.length !== sc.steps.length) {
+        while (chainEl.firstChild) chainEl.removeChild(chainEl.firstChild);
+        sc.steps.forEach(function (st) {
+          var stepNode = document.createElement("span");
+          stepNode.className = "sim-chain-step is-" + (st.state || "muted");
+          stepNode.textContent = st.lbl;
+          chainEl.appendChild(stepNode);
+        });
+      } else {
+        for (var j = 0; j < sc.steps.length; j += 1) {
+          var st2 = sc.steps[j];
+          var sn = chainEl.children[j];
+          var wantS = "sim-chain-step is-" + (st2.state || "muted");
+          if (sn.className !== wantS) sn.className = wantS;
+          if (sn.textContent !== st2.lbl) sn.textContent = st2.lbl;
+        }
+      }
+    }
+
     var statusNow = String(inst.telemetry.statusCode || "");
     if (inst.announceEl && statusNow && statusNow !== inst.lastAnnouncedStatus) {
       inst.lastAnnouncedStatus = statusNow;
@@ -718,7 +1084,6 @@
     if (!deck || !spec) return;
     while (deck.firstChild) deck.removeChild(deck.firstChild);
 
-    // Compact mode for hero quick deck: single-row quick modes + 4-chip HUD (fits <= 768px ATF)
     var isCompact = deck.getAttribute("data-sim-compact") === "1";
 
     if (!isCompact) {
@@ -764,6 +1129,7 @@
           normal: txt("Normal", "Normal"),
           dol_inrush: txt("Inrush DOL", "Inrush DOL"),
           overcurrent: txt("Overcurrent", "Arus Lebih"),
+          overload_16kw: txt("Overload", "Beban"),
           thermal: txt("Thermal 100 \u00b0C", "Termal 100 \u00b0C")
         };
         btn.textContent = isCompact ? (compactMap[m.id] || lbl.split(" ")[0]) : lbl;
@@ -773,7 +1139,7 @@
           applyModePreset(inst, m.id);
           stepPhysics(inst, 0);
           syncDeckUi(inst);
-          emitState(inst);
+          emitState(inst, true);
           if (window.OBP3D_PBR && typeof window.OBP3D_PBR.loadSlotById === "function" && !isCompact) {
             window.OBP3D_PBR.loadSlotById(inst.slotId);
           }
@@ -820,7 +1186,7 @@
           }
           stepPhysics(inst, 0);
           syncDeckUi(inst);
-          emitState(inst);
+          emitState(inst, true);
           kickClock();
         });
         row.appendChild(lblRow);
@@ -843,14 +1209,17 @@
           cb.addEventListener("change", function () {
             inst.params[tg.key] = Boolean(cb.checked);
             if (inst.scene === "pbr-pln-pdkb" && tg.key === "lbs_closed") {
-              inst.mode = cb.checked ? "pdkb_live" : "outage";
+              inst.mode = cb.checked ? "pdkb_live" : "lbs_switch";
             }
             if (inst.scene === "pbr-thesis-paddy" && tg.key === "lte_online") {
               inst.mode = cb.checked ? "lte_uplink" : "sd_offline";
             }
+            if (inst.scene === "pbr-motor-inka" && tg.key === "rev_b" && inst.mode === "normal") {
+              inst.params.current = cb.checked ? 29.14 : 25.64;
+            }
             stepPhysics(inst, 0);
             syncDeckUi(inst);
-            emitState(inst);
+            emitState(inst, true);
             kickClock();
           });
           var span = document.createElement("span");
@@ -875,20 +1244,27 @@
             if (ac.id === "reset_nvs_latch") {
               inst.sim.nvsLatched = false;
               inst.sim.debounceSec = 0;
+              inst.sim.staleMs = 0;
               inst.sim.tripReason = "";
               inst.sim.manualCurrent = false;
-              if (inst.params.current >= 29.49 || inst.params.temp >= 100.0 || inst.mode === "voltage_fault") {
-                applyModePreset(inst, "normal");
-              }
+              applyModePreset(inst, "normal");
             } else if (ac.id === "play_career_route") {
               inst.sim.routePlaying = !inst.sim.routePlaying;
               inst.sim.routeClock = 0;
               btn.classList.toggle("is-active", inst.sim.routePlaying);
               btn.setAttribute("aria-pressed", inst.sim.routePlaying ? "true" : "false");
+            } else if (ac.id === "focus_panggung" || ac.id === "focus_taman" || ac.id === "focus_parkir") {
+              var zonePart = ac.id === "focus_panggung" ? "zone_panggung" : (ac.id === "focus_taman" ? "zone_taman" : "zone_parkir");
+              try {
+                window.dispatchEvent(new CustomEvent("obp:3d-focus-node", {
+                  detail: { slotId: inst.slotId, partId: zonePart, source: "kkn_zone_action" }
+                }));
+              } catch (_eZone) {}
+              return;
             }
             stepPhysics(inst, 0);
             syncDeckUi(inst);
-            emitState(inst);
+            emitState(inst, true);
             kickClock();
           });
           actWrap.appendChild(btn);
@@ -899,11 +1275,31 @@
       deck.appendChild(paramsWrap);
     }
 
+    if (!isCompact) {
+      var chain = document.createElement("div");
+      chain.className = "sim-signal-chain mono";
+      chain.setAttribute("data-pbr-signal-chain", inst.slotId);
+      chain.setAttribute("aria-label", txt("ISO 23247 signal chain", "Rantai sinyal ISO 23247"));
+      inst.chainEl = chain;
+      deck.appendChild(chain);
+    } else {
+      inst.chainEl = null;
+    }
+
     var hud = document.createElement("div");
     hud.className = "sim-hud-strip";
     hud.setAttribute("data-pbr-sim-hud", inst.slotId);
     inst.hudEl = hud;
-    deck.appendChild(hud);
+
+    // Option W1 (BUG-2): mount telemetry into always-visible external mount under viewport when present,
+    // clearing previous children first so obp:langchange never stacks duplicate HUD strips.
+    var extHud = document.querySelector('[data-pbr-sim-hud-mount="' + inst.slotId + '"]');
+    if (extHud) {
+      while (extHud.firstChild) extHud.removeChild(extHud.firstChild);
+      extHud.appendChild(hud);
+    } else {
+      deck.appendChild(hud);
+    }
 
     var announce = document.createElement("span");
     announce.className = "sr-only sim-live-announce";
@@ -938,7 +1334,7 @@
       if (!inst.inView || inst.paused) continue;
       var needsTime =
         inst.scene === "pbr-plc-s71200" ||
-        (inst.scene === "pbr-motor-inka" && (inst.params.current >= 29.49 || inst.mode === "dol_inrush") && !inst.sim.nvsLatched) ||
+        inst.scene === "pbr-motor-inka" ||
         inst.scene === "pbr-enterprise-sha256" ||
         (inst.scene === "pbr-java-career-map" && inst.sim.routePlaying);
       if (needsTime) {
@@ -984,6 +1380,7 @@
         elapsed: 0,
         debounceSec: 0,
         inrushClock: 0,
+        staleMs: 0,
         nvsLatched: false,
         tripReason: "",
         manualCurrent: false,
@@ -991,6 +1388,9 @@
         bottleX: -1.35,
         filling: false,
         bottleFilled: false,
+        plcHeatLatch: false,
+        plcRefillLatch: false,
+        hydroLowLatch: false,
         activePin: "inka",
         routePlaying: false,
         routeClock: 0
@@ -998,6 +1398,7 @@
       telemetry: null,
       deckEl: deckEl,
       hudEl: null,
+      chainEl: null,
       announceEl: null,
       lastAnnouncedStatus: "",
       paused: false,
@@ -1013,13 +1414,15 @@
     instanceList.push(inst);
 
     if (typeof IntersectionObserver === "function") {
+      // BUG-17 fix: observe card/stage container so hidden Simulate tabpanel never halts live physics
+      var ioTarget = deckEl.closest(".studio-3d-card, .webgl-stage-shell, .case-sim-card") || deckEl;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (ent) {
           inst.inView = ent.isIntersecting;
           if (inst.inView) kickClock();
         });
       }, { rootMargin: "80px 0px" });
-      io.observe(deckEl);
+      io.observe(ioTarget);
     }
     emitState(inst);
   }
@@ -1033,7 +1436,6 @@
       var nodeKey = btn.getAttribute("data-focus-node") || "";
       var slotId = btn.getAttribute("data-focus-slot") || "project-pbr-canvas";
       if (!nodeKey) return;
-      // Switch to 3D tab if currently on Pinout or Photo tab
       var tab3d = document.getElementById("tab-view-3d");
       if (tab3d && tab3d.getAttribute("aria-selected") !== "true") {
         tab3d.click();
@@ -1071,6 +1473,26 @@
     });
   });
 
+  // Sync Homepage Case Simulator (simulators.js -> obp:case-sim-state) into matching 3D twin slots
+  window.addEventListener("obp:case-sim-state", function (ev) {
+    var det = ev && ev.detail;
+    if (!det || !det.scene) return;
+    var norm = normalizeScene(det.scene);
+    instanceList.forEach(function (inst) {
+      if (inst.scene !== norm) return;
+      if (det.mode) applyModePreset(inst, det.mode);
+      if (det.params && typeof det.params === "object") {
+        Object.keys(det.params).forEach(function (k) {
+          if (k in inst.params) inst.params[k] = det.params[k];
+        });
+      }
+      stepPhysics(inst, 0);
+      syncDeckUi(inst);
+      emitState(inst, true);
+      kickClock();
+    });
+  });
+
   // Sync legacy Hero bus buttons ([data-bus-mode]) into hero-3d-canvas simulator
   document.addEventListener("click", function (ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest("[data-bus-mode]") : null;
@@ -1082,7 +1504,7 @@
     applyModePreset(heroInst, mapped);
     stepPhysics(heroInst, 0);
     syncDeckUi(heroInst);
-    emitState(heroInst);
+    emitState(heroInst, true);
     kickClock();
   });
 
@@ -1097,7 +1519,7 @@
     applyModePreset(inst, md);
     stepPhysics(inst, 0);
     syncDeckUi(inst);
-    emitState(inst);
+    emitState(inst, true);
     kickClock();
   });
 
@@ -1117,6 +1539,7 @@
         slotId: inst.slotId,
         scene: inst.scene,
         mode: inst.mode,
+        revLayer: (inst.telemetry && inst.telemetry.revLayer) || "as_built",
         params: Object.assign({}, inst.params),
         telemetry: inst.telemetry
       };
@@ -1128,7 +1551,7 @@
       applyModePreset(inst, mode);
       stepPhysics(inst, 0);
       syncDeckUi(inst);
-      emitState(inst);
+      emitState(inst, true);
       kickClock();
       return this.getState(slotId);
     },
@@ -1141,7 +1564,7 @@
       if (inst.scene === "pbr-motor-inka" && key === "current") inst.sim.manualCurrent = true;
       stepPhysics(inst, 0);
       syncDeckUi(inst);
-      emitState(inst);
+      emitState(inst, true);
       kickClock();
       return this.getState(slotId);
     },
@@ -1164,6 +1587,7 @@
       if (actionId === "reset_nvs_latch") {
         inst.sim.nvsLatched = false;
         inst.sim.debounceSec = 0;
+        inst.sim.staleMs = 0;
         inst.sim.tripReason = "";
         inst.sim.manualCurrent = false;
         applyModePreset(inst, "normal");
@@ -1173,7 +1597,7 @@
       }
       stepPhysics(inst, 0);
       syncDeckUi(inst);
-      emitState(inst);
+      emitState(inst, true);
       kickClock();
       return this.getState(slotId);
     },

@@ -146,6 +146,8 @@ def setup_studio_stage(scene, cam_cfg):
     min_z = 999.0
     for obj in bpy.data.objects:
         if obj.type == "MESH":
+            if obj.hide_render:
+                continue
             for corner in obj.bound_box:
                 wc = obj.matrix_world @ Vector(corner)
                 if wc.z < min_z:
@@ -206,6 +208,27 @@ def setup_studio_stage(scene, cam_cfg):
     scene.camera = cam_obj
 
 
+CLEAN_HERO_HIDE_RENDER = {
+    "fx_stator_thermal",
+    "fx_buzzer_wave",
+    "fx_occ_409_shield",
+    "fx_flame_ir_cone",
+    "fx_mq135_smoke_plume",
+    "fx_dht11_heat_glow",
+    "fx_buzzer_d12_ring",
+    "fx_sw420_shock_ring",
+    "fx_dht22_heat_glow",
+    "grp_revb_hardware",
+    "act_mcb_handle",
+}
+
+
+def _hide_render_tree(obj):
+    obj.hide_render = True
+    for ch in obj.children:
+        _hide_render_tree(ch)
+
+
 device_summary = None
 for script_name, slug, cam_cfg in MODELS:
     script_path = CAD_DIR / script_name
@@ -215,6 +238,10 @@ for script_name, slug, cam_cfg in MODELS:
         runpy.run_path(str(script_path), run_name="__main__")
     finally:
         sys.argv = orig_argv
+
+    for obj in list(bpy.data.objects):
+        if obj.name in CLEAN_HERO_HIDE_RENDER:
+            _hide_render_tree(obj)
 
     scene = bpy.context.scene
     dev = configure_cycles(scene, SAMPLES)
@@ -238,7 +265,7 @@ def _encode_dual_format_posters(png_dir: pathlib.Path, out_posters_dir: pathlib.
     if not has_avif:
         raise RuntimeError("Pillow AVIF codec is required for dual-format <picture> posters.")
 
-    webp_q_1200 = [82, 76, 70, 64, 58, 52, 46, 40, 34]
+    webp_q_1200 = [82, 76, 70, 64, 58, 52, 46, 40, 34, 30, 26]
     webp_q_600 = [78, 72, 66, 60, 52, 44]
     avif_q_1200 = [62, 56, 50, 44, 38, 32]
     avif_q_600 = [58, 52, 46, 40, 34]

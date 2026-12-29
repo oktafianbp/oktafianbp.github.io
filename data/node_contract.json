@@ -19,10 +19,31 @@
         "led_contactor_plunger",
         "led_core1",
         "led_pt100",
-        "fx_opto_wall"
+        "fx_opto_wall",
+        "act_mcb_handle",
+        "act_cooling_fan",
+        "fx_phase_bus_glow",
+        "fx_stator_thermal",
+        "fx_buzzer_wave",
+        "led_pilot_green_no",
+        "led_pilot_red_nc",
+        "grp_revb_hardware"
+      ],
+      "screen_nodes": [
+        "lcd_16x2_i2c",
+        "lcd_pm2230_oled"
+      ],
+      "rev_b_nodes": [
+        "grp_revb_hardware",
+        "act_mcb_handle"
       ],
       "required_nodes": [
+        "act_cooling_fan",
+        "act_mcb_handle",
+        "fx_buzzer_wave",
         "fx_opto_wall",
+        "fx_phase_bus_glow",
+        "fx_stator_thermal",
         "grp_chassis",
         "grp_contactor_scn2",
         "grp_ct_busbar",
@@ -30,9 +51,14 @@
         "grp_esp32_pm2230",
         "grp_motor_15kw",
         "grp_plunger",
+        "grp_revb_hardware",
         "grp_rotor_shaft",
+        "lcd_16x2_i2c",
+        "lcd_pm2230_oled",
         "led_contactor_plunger",
         "led_core1",
+        "led_pilot_green_no",
+        "led_pilot_red_nc",
         "led_pt100"
       ],
       "housing_nodes": [
@@ -54,15 +80,31 @@
         "grp_pdkb_bucket",
         "led_pmt_status",
         "fx_wires_20kv",
-        "fx_jumper_bypass"
+        "fx_jumper_bypass",
+        "act_boom_arm",
+        "act_lbs_blades",
+        "act_fco_tube",
+        "fx_live_pulse_main",
+        "fx_live_pulse_bypass",
+        "led_ocr_trip"
+      ],
+      "screen_nodes": [
+        "lcd_ocr_relay"
       ],
       "required_nodes": [
+        "act_boom_arm",
+        "act_fco_tube",
+        "act_lbs_blades",
         "fx_jumper_bypass",
+        "fx_live_pulse_bypass",
+        "fx_live_pulse_main",
         "fx_wires_20kv",
         "grp_crossarm",
         "grp_pdkb_bucket",
         "grp_pdkb_truck",
         "grp_pmt_lbs",
+        "lcd_ocr_relay",
+        "led_ocr_trip",
         "led_pmt_status"
       ],
       "housing_nodes": [
@@ -82,16 +124,24 @@
       ],
       "trace_nodes": [
         "led_lamps_all",
-        "fx_cones_all"
+        "fx_cones_all",
+        "fx_pv_charge_bar",
+        "fx_sun_arc_indicator",
+        "led_ldr_sensor_all",
+        "led_soc_pack_all"
       ],
       "required_nodes": [
         "fx_cones_all",
+        "fx_pv_charge_bar",
+        "fx_sun_arc_indicator",
         "grp_cones_all",
         "grp_lamps_all",
         "grp_zone_panggung",
         "grp_zone_parkir",
         "grp_zone_taman",
-        "led_lamps_all"
+        "led_lamps_all",
+        "led_ldr_sensor_all",
+        "led_soc_pack_all"
       ],
       "housing_nodes": [],
       "has_xray": false,
@@ -116,12 +166,28 @@
         "led_i02_sensor",
         "led_q00_conv",
         "led_q01_fill",
-        "led_q04_heat"
+        "led_q04_heat",
+        "act_estop_mushroom",
+        "act_conveyor_rollers",
+        "fx_tank_liquid",
+        "fx_heater_coil_glow",
+        "act_refill_valve_glow",
+        "led_stack_green",
+        "led_stack_amber",
+        "led_stack_red"
+      ],
+      "screen_nodes": [
+        "lcd_ktp400_hmi"
       ],
       "required_nodes": [
+        "act_conveyor_rollers",
+        "act_estop_mushroom",
+        "act_refill_valve_glow",
         "fx_fill_level",
         "fx_fluid_stream",
+        "fx_heater_coil_glow",
         "fx_laser_i02",
+        "fx_tank_liquid",
         "grp_bottles",
         "grp_conveyor",
         "grp_filling_gantry",
@@ -129,11 +195,15 @@
         "grp_i01_estop_iso13850",
         "grp_plc_rack",
         "inst_bottle_1",
+        "lcd_ktp400_hmi",
         "led_i01_estop",
         "led_i02_sensor",
         "led_q00_conv",
         "led_q01_fill",
-        "led_q04_heat"
+        "led_q04_heat",
+        "led_stack_amber",
+        "led_stack_green",
+        "led_stack_red"
       ],
       "housing_nodes": [
         "grp_heater_tank_shell"
@@ -163,10 +233,21 @@
         "led_div_5",
         "led_div_6",
         "led_sha256_core",
-        "fx_etag_torus"
+        "fx_etag_torus",
+        "fx_sod_packet",
+        "fx_occ_409_shield",
+        "act_lock_422_clamp",
+        "fx_sha256_links"
+      ],
+      "screen_nodes": [
+        "lcd_vault_ledger"
       ],
       "required_nodes": [
+        "act_lock_422_clamp",
         "fx_etag_torus",
+        "fx_occ_409_shield",
+        "fx_sha256_links",
+        "fx_sod_packet",
         "grp_etag_ring",
         "grp_sha256_vault",
         "inst_div_1",
@@ -175,6 +256,7 @@
         "inst_div_4",
         "inst_div_5",
         "inst_div_6",
+        "lcd_vault_ledger",
         "led_div_1",
         "led_div_2",
         "led_div_3",
@@ -199,14 +281,26 @@
       ],
       "trace_nodes": [
         "fx_rf_ring",
-        "led_soil_scan"
+        "led_soil_scan",
+        "act_ip_door_hinge",
+        "fx_soil_moisture_zone",
+        "fx_tcs3200_beam",
+        "fx_pv_sun_charge",
+        "led_microsd_spi",
+        "led_sla_soc"
       ],
       "required_nodes": [
+        "act_ip_door_hinge",
+        "fx_pv_sun_charge",
         "fx_rf_ring",
+        "fx_soil_moisture_zone",
+        "fx_tcs3200_beam",
         "grp_ip_box_door",
         "grp_ip_internals",
         "grp_soil_probes",
         "grp_solar_panel",
+        "led_microsd_spi",
+        "led_sla_soc",
         "led_soil_scan"
       ],
       "housing_nodes": [
@@ -229,14 +323,24 @@
         "fx_ring_uii",
         "fx_ring_pln",
         "fx_ring_kkn",
-        "fx_ring_inka"
+        "fx_ring_inka",
+        "fx_route_pulse_1",
+        "fx_route_pulse_2",
+        "fx_route_pulse_3",
+        "fx_route_pulse_4",
+        "act_compass_needle"
       ],
       "required_nodes": [
+        "act_compass_needle",
         "fx_ring_inka",
         "fx_ring_kkn",
         "fx_ring_malang",
         "fx_ring_pln",
         "fx_ring_uii",
+        "fx_route_pulse_1",
+        "fx_route_pulse_2",
+        "fx_route_pulse_3",
+        "fx_route_pulse_4",
         "led_pin_inka",
         "led_pin_kkn",
         "led_pin_malang",
@@ -258,13 +362,27 @@
         "led_stage1_green",
         "led_stage2_yellow",
         "led_stage3_red",
-        "fx_buzzer_ring"
+        "fx_buzzer_ring",
+        "act_front_lid_hinge",
+        "fx_flame_ir_cone",
+        "fx_mq135_smoke_plume",
+        "fx_dht11_heat_glow",
+        "led_revb_adc_guard"
+      ],
+      "screen_nodes": [
+        "lcd_ssd1306_oled"
       ],
       "required_nodes": [
+        "act_front_lid_hinge",
         "fx_buzzer_ring",
+        "fx_dht11_heat_glow",
+        "fx_flame_ir_cone",
+        "fx_mq135_smoke_plume",
         "grp_esp32_pcb",
         "grp_front_lid",
         "grp_sensors",
+        "lcd_ssd1306_oled",
+        "led_revb_adc_guard",
         "led_stage1_green",
         "led_stage2_yellow",
         "led_stage3_red"
@@ -286,13 +404,23 @@
         "fx_water_level",
         "fx_sonar_cone",
         "led_water_ok",
-        "led_water_low"
+        "led_water_low",
+        "act_pump_impeller",
+        "fx_nft_flow_stream",
+        "fx_dht22_thermal_aura",
+        "fx_wifi_mysql_pulse",
+        "led_revb_relay_cutoff"
       ],
       "required_nodes": [
+        "act_pump_impeller",
+        "fx_dht22_thermal_aura",
+        "fx_nft_flow_stream",
         "fx_sonar_cone",
         "fx_water_level",
+        "fx_wifi_mysql_pulse",
         "grp_esp32_box",
         "grp_nft_rack",
+        "led_revb_relay_cutoff",
         "led_water_low",
         "led_water_ok"
       ],
@@ -315,9 +443,19 @@
         "led_bay_occupied",
         "led_bay_free",
         "led_thermal_warn",
-        "led_park_lamp"
+        "led_park_lamp",
+        "fx_tcrt5000_ir_beam",
+        "fx_park_lamp_cone",
+        "fx_buzzer_d12_ring",
+        "fx_sw420_shock_ring",
+        "fx_dht22_heat_glow"
       ],
       "required_nodes": [
+        "fx_buzzer_d12_ring",
+        "fx_dht22_heat_glow",
+        "fx_park_lamp_cone",
+        "fx_sw420_shock_ring",
+        "fx_tcrt5000_ir_beam",
         "fx_uart_bus",
         "grp_car_bay1",
         "grp_dual_mcu_box",

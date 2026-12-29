@@ -41,6 +41,7 @@ from common.utils import (
     add_cyl,
     add_hex_bolt,
     add_tube_path,
+    add_iec60417_pe_symbol,
     ground_to_z,
     merge_static_children,
     _finalize_mesh,
@@ -348,6 +349,9 @@ def add_solar_pole_parts(
     parent_static,
     parent_lamps,
     parent_cones,
+    parent_pv_fx=None,
+    parent_ldr_led=None,
+    parent_soc_led=None,
 ):
     """Builds 1 v26.2 OEM standalone Solar LED street-light pole:
     - Stepped concrete anchor pedestal + bolted galvanized baseplate + 4 triangular weld gussets
@@ -413,6 +417,15 @@ def add_solar_pole_parts(
         mat=pal["brass"],
         parent=parent_static,
         bevel=0.0,
+    )
+    add_iec60417_pe_symbol(
+        f"{prefix}_pe_sym",
+        loc=_rot_z(px, py, base_z, -0.098, 0.0, 0.056, cz, sz),
+        rot=(math.pi * 0.5, 0.0, facing_rot_z - math.pi * 0.5),
+        scale=0.65,
+        parent=parent_static,
+        pal=pal,
+        use_metal=True,
     )
 
     # --- 2. Tapered Galvanized Steel Pole + Access Handhole Cover ---
@@ -527,6 +540,17 @@ def add_solar_pole_parts(
         parent=parent_static,
         bevel=0.0,
     )
+    if parent_soc_led is not None:
+        soc_p = _rot_z(px, py, base_z, -0.164, 0.012, enc_cz + 0.005, cz, sz)
+        add_box(
+            f"{prefix}_soc_led",
+            (0.010, 0.064, 0.024),
+            soc_p,
+            rot=(0.0, 0.0, facing_rot_z),
+            mat=pal["led_teal"],
+            parent=parent_soc_led,
+            bevel=0.0,
+        )
     # Brass IP68 cable gland + rigid weatherproof conduit stub entering mast above enclosure
     gland_p = _rot_z(px, py, base_z, -0.072, 0.032, enc_cz + 0.122, cz, sz)
     add_cyl(
@@ -679,6 +703,18 @@ def add_solar_pole_parts(
         mat=MAT_LDR_DOME,
         parent=parent_static,
     )
+    if parent_ldr_led is not None:
+        ldr_ind_p = _rot_z(px, py, base_z, ldr_lx, 0.0, hood_lz + 0.062, cz, sz)
+        add_cyl(
+            f"{prefix}_ldr_led",
+            0.014,
+            0.014,
+            0.016,
+            8,
+            ldr_ind_p,
+            mat=pal["led_blue"],
+            parent=parent_ldr_led,
+        )
 
     # Clearcoat optical LED lens assembly (under parent_lamps -> single emissive shader)
     lens_main_p = _rot_z(px, py, base_z, hood_lx + 0.024, 0.0, hood_lz - 0.033, cz, sz)
@@ -805,6 +841,17 @@ def add_solar_pole_parts(
         parent=parent_static,
         bevel=0.0,
     )
+    if parent_pv_fx is not None:
+        pv_fx_p = _pv_world(px, py, pv_z, 0.0, 0.0, 0.024, ct, st)
+        add_box(
+            f"{prefix}_pv_fx",
+            (0.46, 0.036, 0.012),
+            pv_fx_p,
+            rot=(PV_TILT_RAD, 0.0, 0.0),
+            mat=pal["led_teal"],
+            parent=parent_pv_fx,
+            bevel=0.0,
+        )
     for gx in (-0.088, 0.088):
         bar_p = _pv_world(px, py, pv_z, gx, 0.0, 0.0145, ct, st)
         add_box(
@@ -853,9 +900,12 @@ def add_solar_pole_parts(
     )
 
 
-# Explodable overlay groups (preserved 100% per node_contract.json)
+# Explodable overlay groups (preserved 100% per node_contract.json) + v3.0 solar/LDR/SoC FX
 grp_lamps = make_group("grp_lamps_all", loc=(0.0, 0.0, 0.0), parent=root, explode=(0.0, 0.58, 0.0))
 grp_cones = make_group("grp_cones_all", loc=(0.0, 0.0, 0.0), parent=root, explode=(0.0, 0.28, 0.0))
+grp_pv_fx_tmp = make_group("grp_pv_fx_tmp", loc=(0.0, 0.0, 0.0), parent=root)
+grp_ldr_tmp = make_group("grp_ldr_tmp", loc=(0.0, 0.0, 0.0), parent=root)
+grp_soc_tmp = make_group("grp_soc_tmp", loc=(0.0, 0.0, 0.0), parent=root)
 
 # ------------------------------------------------------------------
 # 2. Zone 1: Panggung (Stage Plinth, Canopy Roof, Stairs & Poles P1-P2)
@@ -1031,8 +1081,8 @@ add_box(
 )
 
 # Poles P1 & P2 flanking Panggung plaza (zero roof/deck collision)
-add_solar_pole_parts("p1", -2.38, 0.16, GROUND_Z, 0.45, grp_stage, grp_lamps, grp_cones)
-add_solar_pole_parts("p2", -0.46, 0.20, GROUND_Z, 2.45, grp_stage, grp_lamps, grp_cones)
+add_solar_pole_parts("p1", -2.38, 0.16, GROUND_Z, 0.45, grp_stage, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
+add_solar_pole_parts("p2", -0.46, 0.20, GROUND_Z, 2.45, grp_stage, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
 merge_static_children(grp_stage)
 ground_to_z(grp_stage, GROUND_Z)
 tag_part_meta(
@@ -1241,8 +1291,8 @@ add_park_bench(0, 0.72, 0.34, math.pi, grp_garden)
 add_park_bench(1, 1.72, 1.24, 0.0, grp_garden)
 
 # Poles P3 & P4 mounted on Taman corners (anchor plinth seated on curb slab at GROUND_Z + 0.10)
-add_solar_pole_parts("p3", 0.42, 1.38, GROUND_Z + 0.10, -0.68, grp_garden, grp_lamps, grp_cones)
-add_solar_pole_parts("p4", 2.06, 0.24, GROUND_Z + 0.10, 2.46, grp_garden, grp_lamps, grp_cones)
+add_solar_pole_parts("p3", 0.42, 1.38, GROUND_Z + 0.10, -0.68, grp_garden, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
+add_solar_pole_parts("p4", 2.06, 0.24, GROUND_Z + 0.10, 2.46, grp_garden, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
 merge_static_children(grp_garden)
 ground_to_z(grp_garden, GROUND_Z)
 tag_part_meta(
@@ -1348,8 +1398,8 @@ for bi, (bx, by) in enumerate(((-1.76, -1.36), (-1.94, -1.36), (1.76, -1.36), (1
     )
 
 # Poles P5 & P6 flanking the 4 parking bays
-add_solar_pole_parts("p5", -1.92, -1.66, GROUND_Z + 0.06, 0.55, grp_park, grp_lamps, grp_cones)
-add_solar_pole_parts("p6", 1.92, -1.66, GROUND_Z + 0.06, 2.59, grp_park, grp_lamps, grp_cones)
+add_solar_pole_parts("p5", -1.92, -1.66, GROUND_Z + 0.06, 0.55, grp_park, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
+add_solar_pole_parts("p6", 1.92, -1.66, GROUND_Z + 0.06, 2.59, grp_park, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
 merge_static_children(grp_park)
 ground_to_z(grp_park, GROUND_Z)
 tag_part_meta(
@@ -1368,6 +1418,49 @@ lm = merge_static_children(grp_lamps, keep_prefixes=())
 lm.name = "led_lamps_all"
 cm = merge_static_children(grp_cones, keep_prefixes=())
 cm.name = "fx_cones_all"
+pv_fx = merge_static_children(grp_pv_fx_tmp, keep_prefixes=())
+pv_fx.name = "fx_pv_charge_bar"
+ldr_led = merge_static_children(grp_ldr_tmp, keep_prefixes=())
+ldr_led.name = "led_ldr_sensor_all"
+soc_led = merge_static_children(grp_soc_tmp, keep_prefixes=())
+soc_led.name = "led_soc_pack_all"
+
+# Elevated sun arc orb indicator (animated east -> zenith -> west by WIB solar hour slider)
+fx_sun_arc = add_cyl(
+    "fx_sun_arc_indicator",
+    0.115,
+    0.115,
+    0.055,
+    12,
+    (0.0, 0.40, GROUND_Z + 2.45),
+    mat=pal["led_amber"],
+    parent=root,
+)
+
+tag_part_meta(
+    ldr_led,
+    "ldr_twilight_sensors",
+    "[-B1] Analog Dusk-to-Dawn LDR Photocells (0 Wireless / IP65)",
+    "[-B1] Fotosel LDR Senja-Fajar Analog (0 Nirkabel / IP65)",
+    "6 standalone analog LDR twilight photocell domes switching P1-P6 LED luminaires automatically at dusk (18:00-05:00 WIB). Zero wireless/IoT radio installed.",
+    "6 kubah fotosel LDR analog mandiri menyalakan luminer LED P1-P6 otomatis saat senja (18:00-05:00 WIB). Tanpa modul nirkabel/IoT.",
+    "[As-Built]",
+    "pinout_03",
+    iec_tag="-B1",
+    ip_rating="IP65",
+)
+tag_part_meta(
+    soc_led,
+    "ip65_battery_controllers",
+    "[-G1] Pole-Mounted IP65 Battery & Charge Controller Enclosures",
+    "[-G1] Boks Baterai & Kontroler Pengisian IP65 pada Tiang",
+    "6 weatherproof IP65 enclosures housing off-grid batteries and charge controllers (exploratory sizer ref: 202.94 Wh/point, 80% max DoD [Simulation]; ~11-12 h/night field observation).",
+    "6 boks tahan cuaca IP65 berisi baterai dan kontroler pengisian off-grid (referensi simulasi: 202,94 Wh/titik, DoD maks 80% [Simulation]; uji lapangan ~11-12 jam/malam).",
+    "[As-Built]",
+    "pinout_03",
+    iec_tag="-G1",
+    ip_rating="IP65",
+)
 
 tag_part_meta(
     grp_lamps,

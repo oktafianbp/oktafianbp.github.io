@@ -285,27 +285,95 @@ dialog:modal {
 }
 
 .studio-3d-fs-dialog {
-  width: min(94vw, 1180px);
-  max-width: 1180px;
+  width: min(96vw, 1380px);
+  max-width: 1380px;
+  max-height: min(92dvh, 860px);
   background: #0E1114;
   color: #F3F5F7;
   border: 1px solid #2A3744;
   border-radius: 12px;
-  padding: 16px;
+  padding: 14px 16px;
+  overflow: hidden;
+}
+
+.studio-3d-fs-dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .studio-3d-fs-dialog::backdrop {
-  background: rgba(6, 10, 14, 0.82);
+  background: rgba(6, 10, 14, 0.84);
+}
+
+.studio-3d-fs-body {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+@media (min-width: 960px) {
+  .studio-3d-fs-body {
+    grid-template-columns: minmax(0, 65fr) minmax(300px, 35fr);
+    overflow: hidden;
+  }
 }
 
 .studio-3d-fs-stage {
-  margin-top: 12px;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
 }
 
 .studio-3d-fs-stage .studio-3d-media {
   aspect-ratio: 16 / 9;
-  max-height: 76dvh;
+  max-height: 66dvh;
+}
+
+.studio-3d-fs-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.studio-3d-fs-dialog .pbr-part-hud,
+.studio-3d-card .pbr-part-hud {
+  border-color: #2A4356;
+  background: #0B121A;
+}
+
+.pbr-glb-error-pill,
+.pbr-ctx-status {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(11, 15, 22, 0.92);
+  border: 1px solid #FDE68A;
+  color: #FDE68A;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.studio-3d-media.is-glb-error .studio-3d-poster {
+  opacity: 1;
 }
 
 .webgl-ctrl-btn,
@@ -421,7 +489,9 @@ a.pbr-view-btn {
 
 @media (max-width: 768px), (pointer: coarse) {
   .webgl-ctrl-btn,
-  .pbr-view-btn {
+  .pbr-view-btn,
+  .wb-tab,
+  .studio-jump-pill {
     min-height: 44px;
     min-width: 44px;
     padding: 8px 11px;

@@ -20,6 +20,8 @@ from common.utils import (
     add_torus,
     add_octa,
     add_hex_bolt,
+    add_screen_marker,
+    set_hide_render_recursive,
     ground_to_z,
     merge_static_children,
     tag_part_meta,
@@ -420,6 +422,22 @@ for i in range(6):
         parent=grp_base,
     )
 
+# Front-facing ISA-101 Ledger Console Podium on dais apron (merges into grp_base -> +0 prims)
+POD_Y = -1.24
+POD_Z = DAIS_TOP_Z + 0.24
+add_box("ledger_podium_stand", (0.28, 0.14, 0.22), (0.0, POD_Y + 0.06, DAIS_TOP_Z + 0.11), mat=m["chassis"], parent=grp_base, bevel=0.006, bevel_segments=1)
+add_box("ledger_podium_bezel", (0.58, 0.048, 0.32), (0.0, POD_Y, POD_Z), rot=(-0.32, 0.0, 0.0), mat=m["steel_dark"], parent=grp_base, bevel=0.008, bevel_segments=1)
+add_box("ledger_podium_back", (0.52, 0.020, 0.26), (0.0, POD_Y - 0.018, POD_Z + 0.006), rot=(-0.32, 0.0, 0.0), mat=m["powder_dark"], parent=grp_base, bevel=0.0)
+lcd_vault_ledger = add_screen_marker(
+    "lcd_vault_ledger",
+    0.52,
+    0.26,
+    "vault_sha256",
+    loc=(0.0, POD_Y - 0.032, POD_Z + 0.010),
+    rot=(math.pi * 0.5 - 0.32, 0.0, 0.0),
+    parent=grp_base,
+)
+
 merge_static_children(grp_base)
 ground_to_z(grp_base, GROUND_Z)
 
@@ -715,6 +733,80 @@ gimbal_mesh.data.transform(Matrix.Rotation(0.42, 4, "X") @ Matrix.Rotation(0.28,
 gimbal_mesh.data.update()
 
 merge_static_children(grp_vault, shell_name="grp_sha256_vault_shell")
+
+# Animated internal SHA-256 hash-chain glow bars visible in X-Ray / Section Cut (1 prim)
+hash_link_parts = [
+    add_cyl(
+        f"fx_hash_bar_{si}",
+        0.015,
+        0.015,
+        0.64,
+        8,
+        (math.cos((si / 6.0) * math.pi * 2.0 + math.pi / 6.0) * 0.33, math.sin((si / 6.0) * math.pi * 2.0 + math.pi / 6.0) * 0.33, 0.0),
+        mat=m["led_teal"],
+        parent=grp_vault,
+    )
+    for si in range(6)
+]
+fx_sha256_links = _join_objects(hash_link_parts, "fx_sha256_links", parent=grp_vault)
+
+# Fault-only HTTP 409 OCC guard shield ring around vault (hidden in Cycles & boot)
+fx_occ_409 = add_cyl("fx_occ_409_shield", 0.565, 0.565, 0.54, 8, (0.0, 0.0, 0.0), rot=(0.0, 0.0, math.pi / 8.0), mat=m["led_amber"], parent=grp_vault)
+set_hide_render_recursive(fx_occ_409, True)
+tag_part_meta(
+    fx_occ_409,
+    part_id="occ_409_guard_gate",
+    label_en="[-K1] HTTP 409 Optimistic Concurrency (OCC) Guard Gate",
+    label_id="[-K1] Gerbang Penolak HTTP 409 Optimistic Concurrency (OCC)",
+    spec_en=(
+        "Rejects stale concurrent edits via expected_version check inside InnoDB lockForUpdate() "
+        "with HTTP 409 Conflict before any ledger mutation can commit."
+    ),
+    spec_id=(
+        "Menolak suntingan paralel usang lewat cek expected_version di dalam InnoDB lockForUpdate() "
+        "dengan HTTP 409 Conflict sebelum mutasi ledger dikomit."
+    ),
+    honesty_tag="[Reference Architecture]",
+    pinout_ref="pinout_04",
+    iec_tag="-K1",
+)
+
+# Animated 4-sided HTTP 422 Approved Lock clamp jaws atop vault (slides down on lock_422)
+clamp_parts = []
+for ci in range(4):
+    ca = (ci / 4.0) * math.pi * 2.0 + math.pi * 0.25
+    clamp_parts.append(
+        add_box(
+            f"lock_jaw_{ci}",
+            (0.11, 0.085, 0.14),
+            (math.cos(ca) * 0.44, math.sin(ca) * 0.44, 0.54),
+            rot=(0.0, 0.0, ca),
+            mat=m["steel"],
+            bevel=0.006,
+            bevel_segments=1,
+        )
+    )
+act_lock_422 = _join_objects(clamp_parts, "act_lock_422_clamp", parent=grp_vault)
+tag_part_meta(
+    act_lock_422,
+    part_id="approved_422_lock_clamp",
+    label_en="[-Y1] HTTP 422 Approved Immutability Lock Clamp",
+    label_id="[-Y1] Penjepit Kunci Imutabilitas HTTP 422 Approved Lock",
+    spec_en=(
+        "4-jaw mechanical lock metaphor engaging when quotation transitions to APPROVED: blocks "
+        "all subsequent price/BoQ mutations with HTTP 422 Unprocessable Entity."
+    ),
+    spec_id=(
+        "Metafora penjepit 4 sisi yang mengunci saat kuotasi masuk status APPROVED: memblokir "
+        "semua mutasi harga/BoQ berikutnya dengan HTTP 422 Unprocessable Entity."
+    ),
+    honesty_tag="[Reference Architecture]",
+    pinout_ref="pinout_04",
+    iec_tag="-Y1",
+)
+
+# Animated RBAC/SoD data packet traveling along radial division conduit -> central vault (1 prim)
+fx_sod_packet = add_box("fx_sod_packet", (0.14, 0.11, 0.075), (1.02, 0.0, DAIS_TOP_Z + 0.11), mat=m["led_teal"], parent=root, bevel=0.012, bevel_segments=1)
 
 # Glowing cryptographic hash core (faceted octahedron + twin orthogonal merkle rings)
 core_parts = [

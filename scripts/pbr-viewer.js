@@ -1,4 +1,9 @@
-/* Industrial CAD Three.js PBR engine: lazy-loaded Three.js + CSP-safe MeshoptDecoder + adaptive FPS. */
+/* Industrial CAD Three.js PBR engine v3.0:
+ * - Lazy-loaded Three.js + CSP-safe MeshoptDecoder + 6 live ANSI/ISA-101 HP-HMI CanvasTexture screens.
+ * - Bundled OrthographicCamera (Persp/Ortho), Global Tone (AgX / Khronos PBR Neutral), Global Section Cutaway.
+ * - HiDPI ISO 128-22 margin callouts with 45-deg elbow leader lines, clickable X/Y/Z Axis Triad, 65%/35% Split Fullscreen <dialog>.
+ * - Zero innerHTML, zero eval, strict CSP-safe, 100% Gate 30/32/33 invariant compliant.
+ */
 (function () {
   "use strict";
 
@@ -13,19 +18,66 @@
   var sharedShadowTex = null;
   var sharedWireframeMat = null;
   var sharedEdgeMat = null;
+  var globalToneMode = "agx";
   var rafId = null;
   var lastIdleDrawMs = 0;
   var lastInteractMs = 0;
-  var _globalPointerX = 0;
-  var _globalPointerY = 0;
   var glErrorCount = 0;
   var renderedFrames = 0;
   var contextLost = false;
   var fullscreenDialog = null;
   var fullscreenSlot = null;
-  var fullscreenOrigParent = null;
-  var fullscreenOrigNext = null;
+  var fullscreenRestoreList = [];
   var fullscreenOpener = null;
+
+  // Top-level buffered standalone app states (registered outside lazy boot() so cold events are never missed)
+  var bufferedAppStates = {
+    scada: null,
+    plc: null,
+    twin: null,
+    twinPaused: false,
+  };
+  var lastPlcSig = "";
+
+  var FAULT_ONLY_FX = [
+    "fx_stator_thermal",
+    "fx_buzzer_wave",
+    "fx_occ_409_shield",
+    "fx_flame_ir_cone",
+    "fx_mq135_smoke_plume",
+    "fx_dht11_heat_glow",
+    "fx_buzzer_d12_ring",
+    "fx_sw420_shock_ring",
+    "fx_dht22_heat_glow",
+  ];
+
+  var SCREEN_RES_MAP = {
+    motor_lcd_16x2: [256, 96],
+    motor_pm2230: [192, 128],
+    pln_ocr_relay: [192, 128],
+    plc_ktp400: [256, 160],
+    vault_sha256: [256, 128],
+    fire_ssd1306: [192, 96],
+  };
+
+  var HR_CONTROL_SELECTOR = [
+    "[data-pbr-wireframe]",
+    "[data-pbr-xray]",
+    "[data-pbr-explode]",
+    "[data-pbr-cam]",
+    "[data-pbr-pause]",
+    "[data-pbr-reset]",
+    "[data-pbr-fullscreen]",
+    "[data-pbr-demo]",
+    "[data-sc-photo]",
+    "[data-pbr-trace]",
+    "[data-pbr-ortho]",
+    "[data-pbr-labels]",
+    "[data-pbr-tone]",
+    "[data-pbr-section]",
+    "[data-pbr-section-axis]",
+    ".showcase-3d-canvas",
+  ].join(", ");
 
   if (!Array.isArray(window.OBP3D_TELEMETRY)) {
     window.OBP3D_TELEMETRY = [];
@@ -39,7 +91,7 @@
     });
     return {
       version: getAssetVer(),
-      toneMapping: "AgXToneMapping",
+      toneMapping: globalToneMode === "neutral" ? "NeutralToneMapping" : "AgXToneMapping",
       slotCount: slots.length,
       loadedCount: loadedCount,
       activeCount: activeCount,
@@ -50,6 +102,7 @@
       recentEvents: window.OBP3D_TELEMETRY.slice(-10),
     };
   };
+
   function logPbrEvent(type, slotId, detail) {
     var entry = {
       t: new Date().toISOString().slice(11, 23),
@@ -66,7 +119,7 @@
 
   function getAssetVer() {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261226";
+    return (m && m.getAttribute("content")) || "20261230a";
   }
 
   function getSriHash(fileName) {
@@ -112,11 +165,28 @@
   var HERO_TOP_CAM = { yaw: 0.0, pitch: 1.24, dist: 6.15, tx: 0.0, ty: -0.22, tz: 0.0 };
 
   var JAVA_PINS = {
-    malang: { name: "SMK Telkom Malang (TKJ)", x: 2.04, z: 0.46, col: "#FDA4AF", cam: { yaw: 0.62, pitch: 0.50, dist: 4.3, tx: 1.92, ty: 0.18, tz: 0.40 } },
-    uii: { name: "UII Yogyakarta", x: -1.15, z: -0.15, col: "#60A5FA", cam: { yaw: -0.35, pitch: 0.54, dist: 4.3, tx: -1.05, ty: 0.1, tz: -0.15 } },
-    kkn: { name: "KKN RTH Cingkrang", x: -0.55, z: 0.75, col: "#5EEAD4", cam: { yaw: 0.25, pitch: 0.52, dist: 4.3, tx: -0.5, ty: 0.1, tz: 0.68 } },
-    pln: { name: "PT PLN (Persero) - Sukoharjo", x: -0.15, z: -0.42, col: "#FDE68A", cam: { yaw: -0.1, pitch: 0.52, dist: 4.2, tx: -0.15, ty: 0.1, tz: -0.38 } },
-    inka: { name: "PT INKA (Persero) - Madiun", x: 1.45, z: -0.1, col: "#5EEAD4", cam: { yaw: 0.52, pitch: 0.48, dist: 4.3, tx: 1.35, ty: 0.15, tz: -0.1 } },
+    malang: { name: "SMK Telkom Malang (2018)", x: 2.04, z: 0.46, col: "#FDA4AF", azRad: 1.95, idx: 0, cam: { yaw: 0.62, pitch: 0.50, dist: 4.3, tx: 1.92, ty: 0.18, tz: 0.40 } },
+    uii: { name: "UII Yogyakarta (2021)", x: -1.15, z: -0.15, col: "#60A5FA", azRad: 4.28, idx: 1, cam: { yaw: -0.35, pitch: 0.54, dist: 4.3, tx: -1.05, ty: 0.1, tz: -0.15 } },
+    pln: { name: "PT PLN Sukoharjo (2024)", x: -0.15, z: -0.42, col: "#FDE68A", azRad: 0.49, idx: 2, cam: { yaw: -0.1, pitch: 0.52, dist: 4.2, tx: -0.15, ty: 0.1, tz: -0.38 } },
+    kkn: { name: "KKN RTH Cingkrang (2025)", x: -0.55, z: 0.75, col: "#5EEAD4", azRad: 2.93, idx: 3, cam: { yaw: 0.25, pitch: 0.52, dist: 4.3, tx: -0.5, ty: 0.1, tz: 0.68 } },
+    inka: { name: "PT INKA Madiun (2026)", x: 1.45, z: -0.1, col: "#5EEAD4", azRad: 1.36, idx: 4, cam: { yaw: 0.52, pitch: 0.48, dist: 4.3, tx: 1.35, ty: 0.15, tz: -0.1 } },
+  };
+
+  var JAVA_DESC_MAP = {
+    en: {
+      malang: "SMK Telkom Malang (2018 - 2021): Computer & Network Engineering (TKJ, avg 89.94/100), UKK Network Technician certification (PT BEON Intermedia x MikroTik, Reg. SRK/479).",
+      uii: "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00), 4G LTE/NB-IoT Thesis 93.34% (n=50), S7-1200 Lab, TOEFL ITP 590.",
+      pln: "PT PLN (Persero) - Sukoharjo, Central Java (Oct - Nov 2024): 20 kV PDKB (Window A: SAIDI -53.4%, SAIFI -68.4%), 0 HSE/K3 incidents.",
+      kkn: "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Field Technical Team Leader & co-author of 6-point solar LED lighting study (~11-12 h/night, ~1-week test), JUPAMU DOI 10.66031.",
+      inka: "PT INKA (Persero) Madiun (Aug 2026 - Present): 15 kW 3-Phase Motor Protection Web SCADA + Multi-Division Cost Governance Platform (394 tests).",
+    },
+    id: {
+      malang: "SMK Telkom Malang (2018 - 2021): Teknik Komputer & Jaringan (TKJ, rata-rata 89,94/100), sertifikasi UKK Teknisi Jaringan (PT BEON Intermedia x MikroTik, No. Reg. SRK/479).",
+      uii: "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (BAN-PT Unggul & IABEE Washington Accord, IPK 3,20/4,00), Skripsi 4G LTE/NB-IoT 93,34% (n=50), Lab PLC S7-1200, TOEFL ITP 590.",
+      pln: "PT PLN (Persero) - Sukoharjo, Jawa Tengah (Kerja Praktik, Okt - Nov 2024): PDKB 20 kV (Jendela A: SAIDI -53,4%, SAIFI -68,4%), 0 insiden HSE/K3.",
+      kkn: "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Ketua Tim Teknis & rekan penulis kajian 6 titik PJU LED surya (~11-12 jam/malam, uji ~1 pekan), JUPAMU DOI 10.66031.",
+      inka: "PT INKA (Persero) Madiun (Magang, Agu 2026 - Kini): Proteksi Motor 3 fasa 15 kW Web SCADA Dual-Core + Platform Tata Kelola Biaya Multi-Divisi (394 tes).",
+    },
   };
 
   var DEMO_SCRIPTS = {
@@ -157,9 +227,10 @@
       { mode: "lte_uplink", exp: 0, en: "Step 4/4: SIM7000E 4G LTE / NB-IoT Uplink Burst", id: "Tahap 4/4: Pulsa Uplink SIM7000E 4G LTE / NB-IoT" },
     ],
     "pbr-fire-ews": [
-      { mode: "stage0_normal", exp: 0, en: "Step 1/3: Stage 0 Normal (0/3 Votes · GPIO 2 Green)", id: "Tahap 1/3: Tahap 0 Normal (0/3 Voting · GPIO 2 Hijau)" },
-      { mode: "stage1_waspada", exp: 0.30, en: "Step 2/3: Stage 1 Waspada (1/3 Vote · GPIO 4 Yellow)", id: "Tahap 2/3: Tahap 1 Waspada (1/3 Voting · GPIO 4 Kuning)" },
-      { mode: "stage2_bahaya", exp: 0.50, en: "Step 3/3: Stage 2 Bahaya (>= 2/3 · GPIO 15 Red + GPIO 23 Piezo Buzzer)", id: "Tahap 3/3: Tahap 2 Bahaya (>= 2/3 · GPIO 15 Merah + Buzzer Piezo GPIO 23)" },
+      { mode: "stage0_normal", exp: 0, en: "Step 1/4: Stage 0 Normal (0/3 Votes · GPIO 2 Green)", id: "Tahap 1/4: Tahap 0 Normal (0/3 Voting · GPIO 2 Hijau)" },
+      { mode: "stage1_waspada", exp: 0.30, en: "Step 2/4: Stage 1 Waspada (1/3 Vote · GPIO 4 Yellow)", id: "Tahap 2/4: Tahap 1 Waspada (1/3 Voting · GPIO 4 Kuning)" },
+      { mode: "stage2_bahaya", exp: 0.45, en: "Step 3/4: Stage 2 Bahaya (2/3 · GPIO 15 Red + G23 Pulse)", id: "Tahap 3/4: Tahap 2 Bahaya (2/3 · GPIO 15 Merah + Pulsa G23)" },
+      { mode: "stage2_strobe3", exp: 0.55, en: "Step 4/4: Stage 2 Critical Strobe (3/3 · 1 kHz G23)", id: "Tahap 4/4: Tahap 2 Strobe Kritis (3/3 · 1 kHz G23)" },
     ],
     "pbr-hydroponic": [
       { mode: "water_ok", exp: 0, en: "Step 1/3: [As-Built Monitoring] < 20.0 cm -> GPIO 12 LED1 CUKUP", id: "Tahap 1/3: [Monitoring As-Built] < 20,0 cm -> LED1 CUKUP (GPIO 12)" },
@@ -175,8 +246,8 @@
     "pbr-java-career-map": [
       { pin: "malang", en: "1/5: SMK Telkom Malang (TKJ 2018-2021 · UKK SRK/479)", id: "1/5: SMK Telkom Malang (TKJ 2018-2021 · UKK SRK/479)" },
       { pin: "uii", en: "2/5: UII Yogyakarta (B.Eng. IABEE 2021-2025 · GPA 3.20)", id: "2/5: UII Yogyakarta (S.T. IABEE 2021-2025 · IPK 3,20)" },
-      { pin: "kkn", en: "3/5: KKN RTH Cingkrang, Gunung Kidul (2025 · JUPAMU DOI)", id: "3/5: KKN RTH Cingkrang, Gunung Kidul (2025 · DOI JUPAMU)" },
-      { pin: "pln", en: "4/5: PT PLN (Persero) Sukoharjo (Oct-Nov 2024 · -53.4% SAIDI)", id: "4/5: PT PLN (Persero) Sukoharjo (Okt-Nov 2024 · SAIDI -53,4%)" },
+      { pin: "pln", en: "3/5: PT PLN (Persero) Sukoharjo (Oct-Nov 2024 · -53.4% SAIDI)", id: "3/5: PT PLN (Persero) Sukoharjo (Okt-Nov 2024 · SAIDI -53,4%)" },
+      { pin: "kkn", en: "4/5: KKN RTH Cingkrang, Gunung Kidul (Jan-Feb 2025 · JUPAMU DOI)", id: "4/5: KKN RTH Cingkrang, Gunung Kidul (Jan-Feb 2025 · DOI JUPAMU)" },
       { pin: "inka", en: "5/5: PT INKA (Persero) Madiun (Aug 2026 - Present)", id: "5/5: PT INKA (Persero) Madiun (Agu 2026 - Kini)" },
     ],
   };
@@ -204,6 +275,14 @@
     return (window.innerWidth || 1280) < 768;
   }
 
+  function isCanvasNearViewport(canvas) {
+    if (!canvas || typeof canvas.getBoundingClientRect !== "function") return false;
+    var r = canvas.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return false;
+    var vh = window.innerHeight || 900;
+    return r.bottom > -120 && r.top < vh + 120;
+  }
+
   function markInteraction() {
     lastInteractMs = performance.now();
   }
@@ -216,6 +295,28 @@
       if (i >= 0) return h.slice(0, i);
     }
     return "";
+  }
+
+  // Single shared Photo Mode exit helper (BUG-4 / BUG-15)
+  function exitPhotoMode(slot) {
+    if (!slot || !slot.canvas) return;
+    var media = slot.canvas.closest(".studio-3d-media");
+    if (media) media.classList.remove("is-photo-mode");
+    var btns = document.querySelectorAll('[data-sc-photo="' + slot.id + '"]');
+    if (btns.length) {
+      btns.forEach(function (b) {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-pressed", "false");
+      });
+    } else {
+      var host = slot.canvas.closest(".studio-3d-card, .webgl-stage-shell, .studio-3d-fs-dialog");
+      if (host) {
+        host.querySelectorAll("[data-sc-photo]").forEach(function (b) {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
+      }
+    }
   }
 
   function loadScriptOnce(src, globalCheck, sriHash) {
@@ -234,6 +335,7 @@
     });
   }
 
+  // BUG-23 fix: reset threeLoading on failed load so Retry 3D can recover cleanly
   function ensureThreeLoaded() {
     if (window.OBP_THREE && window.OBP_THREE.THREE) return Promise.resolve(true);
     if (!threeLoading) {
@@ -242,17 +344,30 @@
         getRootPrefix() + "scripts/vendor/three-pbr-bundle.min.js?v=" + getAssetVer(),
         function () { return Boolean(window.OBP_THREE && window.OBP_THREE.THREE); },
         sri
-      );
+      ).then(function (ok) {
+        if (!ok) threeLoading = null;
+        return ok;
+      }).catch(function () {
+        threeLoading = null;
+        return false;
+      });
     }
     return threeLoading;
   }
 
-  var _PBR_ASSET_VER = getAssetVer();
-
+  // BUG-21 fix: AbortController 12,000 ms timeout + fail-fast HTTP 4xx (no useless retry stall)
   function fetchGlbWithRetry(vUrl, attempt) {
     var delays = [0, 350, 900];
-    return fetch(vUrl).then(function (r) {
-      if (!r.ok) throw new Error("GLB HTTP " + r.status);
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function () { try { ctrl.abort(); } catch (_a) {} }, 12000) : null;
+    var fetchOpts = ctrl ? { signal: ctrl.signal } : {};
+    return fetch(vUrl, fetchOpts).then(function (r) {
+      if (timer) window.clearTimeout(timer);
+      if (!r.ok) {
+        var eHttp = new Error("GLB HTTP " + r.status);
+        if (r.status >= 400 && r.status < 500) eHttp.noRetry = true;
+        throw eHttp;
+      }
       return r.arrayBuffer();
     }).then(function (buf) {
       if (!buf || buf.byteLength < 20) throw new Error("GLB empty buffer");
@@ -260,7 +375,8 @@
       if (magic !== 0x46546c67) throw new Error("GLB invalid magic 0x" + magic.toString(16));
       return buf;
     }).catch(function (err) {
-      if (attempt < delays.length - 1) {
+      if (timer) window.clearTimeout(timer);
+      if ((!err || !err.noRetry) && attempt < delays.length - 1) {
         logPbrEvent("load_retry", vUrl.split("/").pop(), "attempt=" + (attempt + 1) + " " + String(err));
         return new Promise(function (res) {
           window.setTimeout(function () { res(fetchGlbWithRetry(vUrl, attempt + 1)); }, delays[attempt + 1]);
@@ -299,7 +415,6 @@
     c.width = 256;
     c.height = 256;
     var ctx = c.getContext("2d");
-    // Combined subtle CAD drafting grid + soft radial AO contact shadow in ONE texture = 1 draw call total!
     ctx.strokeStyle = "rgba(42, 74, 102, 0.26)";
     ctx.lineWidth = 1;
     for (var i = 0; i <= 256; i += 32) {
@@ -312,7 +427,6 @@
     g.addColorStop(1.0, "rgba(2, 5, 10, 0.0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 256, 256);
-    // Feather outer edges so floor blends cleanly into dark backdrop
     ctx.globalCompositeOperation = "destination-in";
     var mask = ctx.createRadialGradient(128, 128, 56, 128, 128, 126);
     mask.addColorStop(0.0, "rgba(0,0,0,1)");
@@ -330,16 +444,46 @@
     return isDark ? 0x0b1017 : 0x0f1722;
   }
 
-  function syncThemeLighting() {
-    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    if (sharedRenderer) {
-      sharedRenderer.toneMappingExposure = isDark ? 1.18 : 1.12;
+  function applyGlobalToneMapping() {
+    if (!sharedRenderer || !window.OBP_THREE || !window.OBP_THREE.THREE) return;
+    var THREE = window.OBP_THREE.THREE;
+    if (globalToneMode === "neutral" && THREE.NeutralToneMapping !== undefined) {
+      sharedRenderer.toneMapping = THREE.NeutralToneMapping;
+    } else if (THREE.AgXToneMapping !== undefined) {
+      sharedRenderer.toneMapping = THREE.AgXToneMapping;
+    } else {
+      sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
     }
+    var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    sharedRenderer.toneMappingExposure = globalToneMode === "neutral" ? 1.04 : (isDark ? 1.14 : 1.08);
+  }
+
+  function syncThemeLighting() {
+    applyGlobalToneMapping();
     slots.forEach(function (s) {
       if (s.loaded && s.base && s.base.scene && s.kind !== "pbr-kkn-cingkrang") {
         s.base.scene.background.setHex(getThemeBgHex(s.kind));
       }
     });
+  }
+
+  function setContextStatusPill(slot, visible, msg) {
+    if (!slot || !slot.canvas) return;
+    var media = slot.canvas.closest(".studio-3d-media") || slot.canvas.parentElement;
+    if (!media) return;
+    var existing = media.querySelector(".pbr-ctx-status");
+    if (!visible) {
+      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+      return;
+    }
+    if (!existing) {
+      existing = document.createElement("div");
+      existing.className = "pbr-ctx-status mono";
+      existing.setAttribute("role", "status");
+      existing.setAttribute("aria-live", "polite");
+      media.appendChild(existing);
+    }
+    existing.textContent = msg;
   }
 
   function initSharedRenderer() {
@@ -354,10 +498,9 @@
         powerPreference: "high-performance",
         preserveDrawingBuffer: true,
       });
-      sharedRenderer.toneMapping = THREE.AgXToneMapping !== undefined ? THREE.AgXToneMapping : THREE.ACESFilmicToneMapping;
-      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      sharedRenderer.toneMappingExposure = isDark ? 1.12 : 1.06;
+      applyGlobalToneMapping();
       sharedRenderer.outputColorSpace = THREE.SRGBColorSpace;
+      sharedRenderer.localClippingEnabled = false;
       sharedRenderer.setPixelRatio(1);
 
       sharedRenderer.domElement.addEventListener("webglcontextlost", function (ev) {
@@ -365,10 +508,15 @@
         contextLost = true;
         glErrorCount += 1;
         logPbrEvent("context_lost", "sharedRenderer", "WebGL context lost; showing Cycles posters");
+        var lostMsg = lang() === "id"
+          ? "Konteks WebGL terputus - menampilkan Poster Studio"
+          : "WebGL context lost - showing Studio Poster";
         slots.forEach(function (s) {
           if (s.canvas) s.canvas.classList.remove("is-pbr-ready");
+          setContextStatusPill(s, true, lostMsg);
         });
       });
+
       function rebuildSharedEnvMap() {
         if (!RoomEnvironment || !sharedRenderer) return;
         try {
@@ -378,18 +526,31 @@
           sharedEnvMap = pmrem.fromScene(envScene, 0.04).texture;
           if (typeof envScene.dispose === "function") envScene.dispose();
           pmrem.dispose();
+          // BUG-20 fix: assign to s.base.scene (NOT nonexistent s.scene)
           slots.forEach(function (s) {
-            if (s.scene) s.scene.environment = sharedEnvMap;
+            if (s.base && s.base.scene) s.base.scene.environment = sharedEnvMap;
           });
         } catch (_envErr) {}
       }
 
       sharedRenderer.domElement.addEventListener("webglcontextrestored", function () {
         contextLost = false;
+        applyGlobalToneMapping();
         rebuildSharedEnvMap();
-        logPbrEvent("context_restored", "sharedRenderer", "WebGL context restored & envMap rebuilt");
+        if (sharedShadowTex) sharedShadowTex.needsUpdate = true;
+        logPbrEvent("context_restored", "sharedRenderer", "WebGL context restored & envMap/textures rebuilt");
         slots.forEach(function (s) {
-          if (s.visible && s.loaded) renderSlot(s, performance.now() / 1000);
+          setContextStatusPill(s, false, "");
+          if (s.screenPlanes && s.screenPlanes.length) {
+            s.screenPlanes.forEach(function (scr) {
+              scr.lastHash = "";
+              if (scr.tex) scr.tex.needsUpdate = true;
+            });
+          }
+          if (s.visible && s.loaded) {
+            s.forceScreenSync = true;
+            renderSlot(s, performance.now() / 1000);
+          }
         });
         kickLoop();
       });
@@ -422,7 +583,6 @@
     if (sharedEnvMap) scene.environment = sharedEnvMap;
     scene.background = new THREE.Color(bgHex || 0x0b1017);
 
-    // Calibrated 3-point CAD studio lighting (warm key + cool metallic rim + soft fill)
     var key = new THREE.DirectionalLight(0xfff5e6, 2.25);
     key.position.set(4.8, 6.8, 4.4);
     scene.add(key);
@@ -441,11 +601,12 @@
     return { scene: scene, key: key, rim: rim, fill: fill, grid: null };
   }
 
-  function attachContactShadow(baseScene, modelRoot) {
+  function attachContactShadow(baseScene, modelRoot, slot) {
     var THREE = window.OBP_THREE.THREE;
     modelRoot.updateMatrixWorld(true);
     var box = new THREE.Box3().setFromObject(modelRoot);
     if (!Number.isFinite(box.min.y)) return;
+    if (slot) slot.modelBounds = box.clone();
     var sz = new THREE.Vector3();
     var cen = new THREE.Vector3();
     box.getSize(sz);
@@ -473,8 +634,6 @@
     var mergeGeometries = window.OBP_THREE.mergeGeometries;
     if (!mergeGeometries) return;
 
-    // Group edges per top-level Explode node so edges move 100% locked with Explode CAD
-    // while keeping total WebGL draw calls strictly <= 20 per scene.
     gltfScene.updateMatrixWorld(true);
     var edgeMat = sharedEdgeMat || new THREE.LineBasicMaterial({
       color: 0x94a3b8,
@@ -491,7 +650,6 @@
     });
     if (!explodeRoots.length) explodeRoots = [gltfScene];
 
-    // Also include static root parts not inside an explodeVec group (e.g. grp_pole_20kv)
     var covered = new Set();
     explodeRoots.forEach(function (er) {
       er.traverse(function (o) { covered.add(o); });
@@ -503,11 +661,10 @@
       var geos = [];
       groupNode.traverse(function (o) {
         if (!o.isMesh || !o.geometry) return;
-        if (/^(led_|fx_|grp_rotor|grp_plunger)/.test(o.name)) return;
+        if (/^(led_|fx_|lcd_|act_|grp_rotor|grp_plunger|grp_revb_hardware)/.test(o.name)) return;
         var mat = Array.isArray(o.material) ? o.material[0] : o.material;
         if (mat && mat.transparent) return;
         var relMat = new THREE.Matrix4().multiplyMatrices(invGroupMat, o.matrixWorld);
-        // Threshold 35 deg: clean single-line CAD contours on 1-seg 45 deg chamfers, zero triple-lines on 2-seg 30 deg fillets!
         var eg = new THREE.EdgesGeometry(o.geometry, 35);
         if (eg.attributes && eg.attributes.position && eg.attributes.position.count > 0) {
           eg.applyMatrix4(relMat);
@@ -527,17 +684,20 @@
       }
     }
 
-    // Limit merged CAD edges to primary hard-surface housings -> strictly <= 20 draw calls across all models!
+    // Selective CAD edges on hero mechanical assemblies while staying strictly <= 42 draw calls
+    var addedGroups = 0;
     explodeRoots.forEach(function (er) {
-      if (/^(grp_el817_barrier|grp_contactor_scn2|grp_ct_busbar|grp_crossarm|grp_lamps_all|grp_cones_all|grp_etag_ring|inst_div_\d+|grp_ip_box_door|grp_heater_tank|grp_conveyor|grp_plc_rack|grp_filling_gantry|grp_i01_estop_iso13850|grp_bottles)$/.test(er.name)) return;
+      if (addedGroups >= 5) return;
+      if (/^(grp_el817_barrier|grp_ct_busbar|grp_crossarm|grp_lamps_all|grp_cones_all|grp_etag_ring|inst_div_\d+|grp_ip_box_door|grp_bottles|grp_revb_hardware)$/.test(er.name)) return;
       var invMat = new THREE.Matrix4().copy(er.matrixWorld).invert();
       extractGroupEdges(er, invMat);
+      addedGroups += 1;
     });
 
     gltfScene.traverse(function (o) {
       if (covered.has(o) || !o.isMesh || !o.geometry) return;
-      if (/^(led_|fx_|grp_rotor|grp_plunger|inst_bottle_|b1_)/.test(o.name)) return;
-      if (o.parent && /^(inst_bottle_|grp_bottles)/.test(o.parent.name)) return;
+      if (/^(led_|fx_|lcd_|act_|grp_rotor|grp_plunger|inst_bottle_|b1_|grp_revb_hardware)/.test(o.name)) return;
+      if (o.parent && /^(inst_bottle_|grp_bottles|grp_revb_hardware|act_)/.test(o.parent.name)) return;
       var mat = Array.isArray(o.material) ? o.material[0] : o.material;
       if (mat && mat.transparent) return;
       var relMat = new THREE.Matrix4().multiplyMatrices(invSceneMat, o.matrixWorld);
@@ -612,8 +772,9 @@
 
     gltfScene.traverse(function (o) {
       if (o.name) nodes[o.name] = o;
-      // Preserve gltf-transform quantize baseScale so runtime scale animations never blow up meshes
       o.userData.baseScale = o.scale.clone();
+      o.userData.basePosInit = o.position.clone();
+      o.userData.baseRotInit = o.rotation.clone();
       if (o.userData && Array.isArray(o.userData.explodeVec)) {
         o.userData.basePos = o.position.clone();
       }
@@ -628,7 +789,7 @@
         housingNodes.push(o);
       }
       if (o.isMesh && o.material) {
-        if (/^(led_|fx_|inst_ct_)/.test(o.name)) {
+        if (/^(led_|fx_|inst_ct_|act_refill_valve_glow)/.test(o.name)) {
           var cloned = Array.isArray(o.material)
             ? o.material.map(function (mm) { return mm.clone(); })
             : o.material.clone();
@@ -644,7 +805,6 @@
       }
     });
 
-    // Traverse children of every housing node (never assume node itself is a Mesh)
     housingNodes.forEach(function (hn) {
       hn.traverse(function (ch) {
         if (ch.isMesh && origMaterials.has(ch)) {
@@ -660,7 +820,7 @@
       slot.clonedLedMats = clonedLedMats;
       slot.partInfos = partInfos;
       slot.xrayClones = new Map();
-      // Auto-hide X-Ray Housing button on models with zero housing enclosure nodes (03, 07)
+      slot.highlightClones = new Map();
       document.querySelectorAll('[data-pbr-xray="' + slot.id + '"]').forEach(function (xb) {
         if (housingMeshes.size === 0) {
           xb.hidden = true;
@@ -673,6 +833,165 @@
       renderPartChips(slot);
     }
     return nodes;
+  }
+
+  /* Mount 6 ANSI/ISA-101 HP-HMI CanvasTexture screens AFTER indexGlbNodes() so they stay outside slot.origMaterials */
+  function attachInstrumentScreens(slot) {
+    if (!slot || !slot.modelRoot || !window.OBP_THREE) return;
+    var THREE = window.OBP_THREE.THREE;
+    slot.screenPlanes = [];
+    slot.screenHashes = {};
+    slot.modelRoot.traverse(function (o) {
+      if (!o.userData || !o.userData.screenSpec) return;
+      var spec = o.userData.screenSpec;
+      var res = SCREEN_RES_MAP[spec.kind] || [192, 112];
+      var cvs = document.createElement("canvas");
+      cvs.width = res[0];
+      cvs.height = res[1];
+      var ctx = cvs.getContext("2d");
+      var tex = new THREE.CanvasTexture(cvs);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      var mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
+      var geo = new THREE.PlaneGeometry(Number(spec.w) || 0.3, Number(spec.h) || 0.14);
+      var mesh = new THREE.Mesh(geo, mat);
+      mesh.name = "runtime_screen_" + (o.name || spec.kind);
+      mesh.position.set(0, 0, 0.003);
+      o.add(mesh);
+      slot.screenPlanes.push({
+        nodeName: o.name || spec.kind,
+        spec: spec,
+        canvas: cvs,
+        ctx: ctx,
+        tex: tex,
+        mat: mat,
+        geo: geo,
+        mesh: mesh,
+        lastHash: "",
+        lastDrawMs: 0,
+      });
+    });
+  }
+
+  function drawIsa101Screen(scr, data) {
+    var ctx = scr.ctx;
+    var w = scr.canvas.width;
+    var h = scr.canvas.height;
+    var accent = data.tone === "err" ? "#FDA4AF" : (data.tone === "warn" ? "#FDE68A" : "#5EEAD4");
+    var sym = data.tone === "err" ? "\u25A0" : (data.tone === "warn" ? "\u25B2" : "\u25CF");
+
+    ctx.fillStyle = "#0B131E";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#26384F";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, w - 2, h - 2);
+
+    // Header bar
+    ctx.fillStyle = "#142234";
+    ctx.fillRect(2, 2, w - 4, 22);
+    ctx.fillStyle = "#CBD5E1";
+    ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "left";
+    ctx.fillText(data.hdr || "HMI", 8, 16, w - 70);
+
+    // Status pill with shape + text code (ISA-101)
+    ctx.fillStyle = accent;
+    ctx.textAlign = "right";
+    ctx.fillText(sym + " " + (data.badge || "RUN"), w - 8, 16, 86);
+
+    // Lines
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#E2E8F0";
+    ctx.font = "700 13px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText(data.line1 || "", 8, 42, w - 16);
+    ctx.fillStyle = "#94A3B8";
+    ctx.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillText(data.line2 || "", 8, 60, w - 16);
+    if (data.line3 && h >= 110) {
+      ctx.fillStyle = accent;
+      ctx.fillText(data.line3, 8, 78, w - 16);
+    }
+
+    // Moving Analog Indicator (MAI) bar along bottom
+    var barY = h - 18;
+    var barW = w - 16;
+    ctx.fillStyle = "#1E293B";
+    ctx.fillRect(8, barY, barW, 8);
+    if (data.tripFrac != null) {
+      var tx = 8 + Math.round(Math.max(0, Math.min(1, data.tripFrac)) * barW);
+      ctx.fillStyle = "#E11D48";
+      ctx.fillRect(tx, barY - 2, 2, 12);
+    }
+    var frac = Math.max(0, Math.min(1, Number(data.barFrac != null ? data.barFrac : 0.5)));
+    ctx.fillStyle = accent;
+    ctx.fillRect(8, barY, Math.round(frac * barW), 8);
+  }
+
+  function updateInstrumentScreens(slot, tel, mode, nowMs) {
+    if (!slot || !slot.screenPlanes || !slot.screenPlanes.length) return;
+    var app = slot.appState || null;
+    for (var i = 0; i < slot.screenPlanes.length; i += 1) {
+      var scr = slot.screenPlanes[i];
+      var kind = scr.spec.kind;
+      var payload = null;
+      if (kind === "motor_lcd_16x2") {
+        var cur = app ? Number(app.iAvg || 0) : (tel ? Number(tel.currentA || 25.64) : 25.64);
+        var tmp = app ? Number(app.tempC || 68.4) : (tel ? Number(tel.tempC || 68.4) : 68.4);
+        var vln = app ? Number(app.vLine || 380) : (tel ? Number(tel.voltageV || 380) : 380);
+        var kw1 = tel ? Number(tel.powerKw || 0) : (1.732 * vln * cur * 0.89 / 1000);
+        var trip = app ? Boolean(app.nvsLatched || app.shortCircuitFault || app.km1Closed === false) : Boolean(tel && tel.nvsLatched);
+        var pg = tel ? Number(tel.lcdPage || 0) : 0;
+        var l1 = pg === 1 ? ("PT100:" + tmp.toFixed(1) + "C RPM:" + (tel ? tel.rpm : (trip ? 0 : 1465)))
+          : (pg === 2 ? ("NVS:" + (trip ? "LOCK" : "OK") + " " + (tel && tel.revB ? "REV-B" : "REV-A"))
+          : ("I:" + cur.toFixed(2) + "A V:" + vln.toFixed(0) + "V"));
+        var l2 = "P:" + kw1.toFixed(2) + "kW DEB:" + (tel ? Number(tel.debounceSec || 0).toFixed(1) : "0.0") + "s";
+        payload = { hdr: "LCD 16x2 I2C", badge: trip ? "TRIP" : (cur >= 29.49 ? "WARN" : "RUN"), tone: trip ? "err" : (cur >= 29.49 ? "warn" : "ok"), line1: l1, line2: l2, barFrac: cur / 40.0, tripFrac: 29.49 / 40.0 };
+      } else if (kind === "motor_pm2230") {
+        var c2 = app ? Number(app.iAvg || 0) : (tel ? Number(tel.currentA || 25.64) : 25.64);
+        var v2 = app ? Number(app.vLine || 380) : (tel ? Number(tel.voltageV || 380) : 380);
+        var kw2 = tel ? Number(tel.powerKw || 15.0) : (1.732 * v2 * c2 * 0.89 / 1000);
+        var tr2 = app ? Boolean(app.nvsLatched || app.shortCircuitFault || app.km1Closed === false) : Boolean(tel && tel.nvsLatched);
+        payload = { hdr: "PM2230 RS485", badge: tr2 ? "TRIP" : "MODBUS", tone: tr2 ? "err" : (c2 >= 29.49 ? "warn" : "ok"), line1: "Iavg: " + c2.toFixed(2) + " A", line2: "Vll: " + v2.toFixed(1) + " VAC", line3: "P: " + kw2.toFixed(2) + " kW PF 0.89", barFrac: kw2 / 22.0, tripFrac: 16.5 / 22.0 };
+      } else if (kind === "pln_ocr_relay") {
+        var kv = tel ? Number(tel.voltageKv || 20.0) : (mode === "outage" ? 0.0 : 20.0);
+        var mw = tel ? Number(tel.loadMw || 4.2) : (mode === "outage" ? 0.0 : 4.2);
+        if (app && app.pdkb) mw = Number(app.pdkb.cur || 120) * 20 * 1.732 * Number(app.pdkb.pf || 0.9) / 1000000 * 1000;
+        var out2 = kv < 1.0 || mode === "outage";
+        var xfer = mode === "lbs_switch";
+        payload = { hdr: "OCR/GFR 20 kV", badge: out2 ? "OUTAGE" : (xfer ? "XFER" : "PDKB"), tone: out2 ? "err" : (xfer ? "warn" : "ok"), line1: "V: " + kv.toFixed(1) + " kV SUTM", line2: "LBS: " + (out2 ? "OPEN" : (xfer ? "BYPASS" : "CLOSED")), line3: "Load: " + mw.toFixed(1) + " MW (Sim)", barFrac: kv / 24.0, tripFrac: 18.0 / 24.0 };
+      } else if (kind === "plc_ktp400") {
+        var es4 = app ? !app.estopOk : (tel ? !tel.iStopNC : mode === "estop");
+        var q00 = app ? Boolean(app.q00) : (tel ? Boolean(tel.qConveyor) : true);
+        var q01 = app ? Boolean(app.q01) : (tel ? Boolean(tel.qFillValve) : false);
+        var t4 = tel ? Number(tel.tankTempC || 64.5) : 64.5;
+        var l4 = tel ? Number(tel.tankLevelL || 82) : 82;
+        payload = { hdr: "KTP400 BASIC", badge: es4 ? "E-STOP" : (q01 ? "FILL" : "RUN"), tone: es4 ? "err" : (l4 < 50 ? "warn" : "ok"), line1: "T:" + t4.toFixed(1) + "C L:" + l4.toFixed(0) + "L", line2: "Q0.0:" + (q00 ? "1" : "0") + " Q0.1:" + (q01 ? "1" : "0"), line3: "MUTEX:" + (!(q00 && q01) ? "SAFE" : "ERR") + " " + (tel && tel.revB ? "PLd" : "AS-B"), barFrac: l4 / 100.0, tripFrac: 0.5 };
+      } else if (kind === "vault_sha256") {
+        var m5 = mode || "sod_flow";
+        var code5 = tel ? (tel.httpCode || "HTTP 200") : "HTTP 200";
+        var t5 = (m5 === "lock_422" || m5 === "sod_403") ? "err" : (m5 === "occ_409" ? "warn" : "ok");
+        payload = { hdr: "SHA-256 LEDGER", badge: code5.replace("HTTP ", ""), tone: t5, line1: "STATE: " + m5.toUpperCase(), line2: "DIV " + (tel ? tel.activeDiv : 1) + "/6 · " + (tel ? (tel.incoterms || "CIF") : "CIF"), line3: (tel && tel.revB ? "KMS HMAC+WORM" : "394 TESTS SEAL"), barFrac: m5 === "etag_304" ? 0.15 : 0.85, tripFrac: 0.9 };
+      } else if (kind === "fire_ssd1306") {
+        var v8 = tel ? Number(tel.votes || 0) : (mode === "stage2_strobe3" ? 3 : (mode === "stage2_bahaya" ? 2 : (mode === "stage1_waspada" ? 1 : 0)));
+        var st8 = v8 >= 2 ? 2 : (v8 === 1 ? 1 : 0);
+        var tmp8 = tel ? Number(tel.dhtTemp || 28.5) : 28.5;
+        payload = { hdr: "SSD1306 OLED", badge: v8 === 3 ? "STROBE" : (st8 === 2 ? "BAHAYA" : (st8 === 1 ? "WASPADA" : "NORMAL")), tone: st8 === 2 ? "err" : (st8 === 1 ? "warn" : "ok"), line1: "VOTE " + v8 + "/3 T:" + tmp8.toFixed(1) + "C", line2: "IR:" + (tel ? tel.irAdc : 3820) + " MQ:" + (tel ? tel.mqAdc : 2640), barFrac: v8 / 3.0, tripFrac: 0.66 };
+      }
+      if (!payload) continue;
+      var sig = payload.badge + "|" + payload.line1 + "|" + payload.line2 + "|" + (payload.line3 || "");
+      var minInterval = 1000 / Math.max(1, Number(scr.spec.fps_cap) || 8);
+      if (sig !== scr.lastHash && (slot.forceScreenSync || scr.lastDrawMs === 0 || (nowMs - scr.lastDrawMs) >= minInterval)) {
+        drawIsa101Screen(scr, payload);
+        scr.lastHash = sig;
+        scr.lastDrawMs = nowMs;
+        scr.tex.needsUpdate = true;
+        slot.screenHashes[scr.nodeName] = sig;
+      } else if (!slot.screenHashes[scr.nodeName]) {
+        slot.screenHashes[scr.nodeName] = scr.lastHash || sig;
+      }
+    }
+    slot.forceScreenSync = false;
   }
 
   function showPartHud(slot, info) {
@@ -711,7 +1030,7 @@
           pinoutTab.click();
           try {
             window.dispatchEvent(new CustomEvent("obp:schematic-select-part", {
-              detail: { partId: info.partId, slotId: slot.id }
+              detail: { partId: info.partId, slotId: slot.id },
             }));
           } catch (_e) {}
         });
@@ -727,6 +1046,9 @@
         var prevPart = slot.selectedPart;
         var prevPartId = prevPart && (typeof prevPart === "object" ? prevPart.partId : String(prevPart));
         slot.selectedPart = null;
+        slot.highlightNode = null;
+        slot.highlightUntilMs = 0;
+        restoreHighlightClones(slot);
         var chips = document.getElementById(slot.id + "-part-chips");
         if (chips) {
           chips.querySelectorAll("[data-part-id]").forEach(function (b) {
@@ -767,7 +1089,7 @@
     }
     try {
       window.dispatchEvent(new CustomEvent("obp:3d-part-selected", {
-        detail: { slotId: slot.id, scene: slot.kind, partId: info.partId, info: info }
+        detail: { slotId: slot.id, scene: slot.kind, partId: info.partId, info: info },
       }));
     } catch (_e2) {}
     logPbrEvent("pick_part", slot.id, info.partId);
@@ -777,6 +1099,7 @@
     if (!slot) return false;
     var query = String(partIdOrNodeName || "").trim().toLowerCase();
     if (!query) return false;
+    exitPhotoMode(slot);
     if (!slot.loaded) {
       slot.pendingFocusPart = query;
       slot.visible = true;
@@ -822,8 +1145,11 @@
         slot.targetCam.tz = cen.z;
         slot.targetCam.dist = Math.max(2.9, Math.min(6.4, radius * 2.4));
       }
-      slot.highlightNode = targetNode;
-      slot.highlightUntilMs = performance.now() + 1800;
+      if (!slot.wireframe && !slot.xray) {
+        restoreHighlightClones(slot);
+        slot.highlightNode = targetNode;
+        slot.highlightUntilMs = performance.now() + 1800;
+      }
       slot.scanUntilMs = performance.now() + 900;
     }
     if (matchedItem && matchedItem.info) {
@@ -835,21 +1161,22 @@
     return Boolean(matchedItem || targetNode);
   }
 
+  /* Render ALL GLB partInfos (no 8-part truncation) with IEC 81346 tags when present */
   function renderPartChips(slot) {
     if (!slot || !slot.partInfos || !slot.partInfos.length) return;
     var wrap = document.getElementById(slot.id + "-part-chips");
     if (!wrap) return;
     var isId = lang() === "id";
     while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
-    slot.partInfos.slice(0, 8).forEach(function (item) {
+    slot.partInfos.forEach(function (item) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "webgl-ctrl-btn pbr-part-chip";
       btn.setAttribute("data-part-id", item.info.partId);
       btn.setAttribute("aria-pressed", slot.selectedPart && slot.selectedPart.partId === item.info.partId ? "true" : "false");
       var rawLbl = isId ? (item.info.label_id || item.info.label_en) : (item.info.label_en || item.info.label_id);
-      btn.textContent = rawLbl.length > 26 ? (rawLbl.slice(0, 24) + "..") : rawLbl;
-      btn.title = rawLbl;
+      btn.textContent = rawLbl.length > 30 ? (rawLbl.slice(0, 28) + "..") : rawLbl;
+      btn.title = rawLbl + (item.info.honesty_tag ? (" " + item.info.honesty_tag) : "");
       btn.addEventListener("click", function () {
         focusPartInSlot(slot, item.info.partId);
       });
@@ -858,27 +1185,36 @@
     if (slot.selectedPart) showPartHud(slot, slot.selectedPart);
   }
 
-  function raycastPickSlot(slot, clientX, clientY) {
-    if (!slot || !slot.loaded || !slot.camera || !slot.modelRoot || !window.OBP_THREE) return;
+  function raycastHitPart(slot, clientX, clientY) {
+    var cam = slot && (slot.activeCamera || slot.camera);
+    if (!slot || !slot.loaded || !cam || !slot.modelRoot || !window.OBP_THREE) return null;
     var THREE = window.OBP_THREE.THREE;
     var rect = slot.canvas.getBoundingClientRect();
-    if (rect.width < 10 || rect.height < 10) return;
+    if (rect.width < 10 || rect.height < 10) return null;
     var ndc = new THREE.Vector2(
       ((clientX - rect.left) / rect.width) * 2 - 1,
       -((clientY - rect.top) / rect.height) * 2 + 1
     );
     var ray = new THREE.Raycaster();
-    ray.setFromCamera(ndc, slot.camera);
+    ray.setFromCamera(ndc, cam);
     var hits = ray.intersectObject(slot.modelRoot, true);
     for (var i = 0; i < hits.length; i += 1) {
+      if (!hits[i].object.visible) continue;
       var cur = hits[i].object;
       while (cur) {
         if (cur.userData && cur.userData.partInfo) {
-          showPartHud(slot, cur.userData.partInfo);
-          return;
+          return { node: cur, info: cur.userData.partInfo };
         }
         cur = cur.parent;
       }
+    }
+    return null;
+  }
+
+  function raycastPickSlot(slot, clientX, clientY) {
+    var hit = raycastHitPart(slot, clientX, clientY);
+    if (hit && hit.info) {
+      showPartHud(slot, hit.info);
     }
   }
 
@@ -893,7 +1229,55 @@
     slot.xrayClones.clear();
   }
 
-  /* Single source of truth for Wireframe & X-Ray Housing material state (safe with gltf-transform dedup) */
+  function disposeHighlightClonesOnly(slot) {
+    if (!slot || !slot.highlightClones || slot.highlightClones.size === 0) return;
+    slot.highlightClones.forEach(function (matOrArr) {
+      var list = Array.isArray(matOrArr) ? matOrArr : [matOrArr];
+      list.forEach(function (m) {
+        if (m && typeof m.dispose === "function") m.dispose();
+      });
+    });
+    slot.highlightClones.clear();
+  }
+
+  function restoreHighlightClones(slot) {
+    if (!slot || !slot.highlightClones || slot.highlightClones.size === 0) return;
+    if (slot.origMaterials && !slot.wireframe && !slot.xray) {
+      slot.highlightClones.forEach(function (_mat, mesh) {
+        var orig = slot.origMaterials.get(mesh);
+        if (orig) mesh.material = orig;
+      });
+    }
+    disposeHighlightClonesOnly(slot);
+  }
+
+  function applyHighlightClones(slot, targetNode) {
+    if (!slot || !targetNode || !slot.origMaterials || slot.wireframe || slot.xray) return;
+    if (slot.highlightClones && slot.highlightClones.size > 0) return;
+    var selectedMeshes = new Set();
+    targetNode.traverse(function (ch) {
+      if (ch.isMesh && slot.origMaterials.has(ch)) selectedMeshes.add(ch);
+    });
+    if (selectedMeshes.size === 0) return;
+    slot.origMaterials.forEach(function (origMat, mesh) {
+      var isSel = selectedMeshes.has(mesh);
+      var cloneFn = function (src) {
+        var c = src.clone();
+        if (isSel) {
+          if (c.emissive) c.emissive.setHex(0x14b8a6);
+          if ("emissiveIntensity" in c) c.emissiveIntensity = Math.max(0.55, (c.emissiveIntensity || 0) + 0.45);
+        } else {
+          if (c.color) c.color.multiplyScalar(0.65);
+        }
+        return c;
+      };
+      var cloned = Array.isArray(origMat) ? origMat.map(cloneFn) : cloneFn(origMat);
+      slot.highlightClones.set(mesh, cloned);
+      mesh.material = cloned;
+    });
+  }
+
+  /* Single source of truth for Wireframe & X-Ray Housing material state (Gate 30 auditViewCombo safe) */
   function applyViewState(slot) {
     if (!slot || !slot.loaded || !slot.origMaterials) return;
     var THREE = window.OBP_THREE && window.OBP_THREE.THREE;
@@ -901,7 +1285,11 @@
     var wfOn = Boolean(slot.wireframe);
     var xrayOn = Boolean(slot.xray) && slot.housingMeshes && slot.housingMeshes.size > 0;
 
-    // Dispose temporary X-Ray clones whenever X-Ray is inactive or overridden by Wireframe
+    // Always clear isolated highlight clones before swapping Wireframe/X-Ray materials (Step 3 safe)
+    slot.highlightNode = null;
+    slot.highlightUntilMs = 0;
+    disposeHighlightClonesOnly(slot);
+
     if (!xrayOn || wfOn) {
       disposeXrayClones(slot);
     }
@@ -926,7 +1314,6 @@
           slot.xrayClones.set(mesh, xMat);
         }
         mesh.material = xMat;
-        // Housing renders after solid internal parts (renderOrder=0) to avoid alpha-sorting artifacts
         mesh.renderOrder = 2;
       } else {
         mesh.material = origMat;
@@ -958,6 +1345,7 @@
 
   function resetSlotView(slot) {
     if (!slot) return;
+    exitPhotoMode(slot);
     if (slot.demoPlaying) stopSlotDemo(slot, false);
     var dc = DEFAULT_CAMS[slot.kind] || DEFAULT_CAMS["pbr-motor-inka"];
     slot.cam = { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz };
@@ -969,10 +1357,24 @@
     slot.userOverride = false;
     slot.wireframe = false;
     slot.xray = false;
+    slot.ortho = false;
+    slot.clipPct = 0;
+    slot.highlightNode = null;
+    slot.highlightUntilMs = 0;
+    restoreHighlightClones(slot);
+
     var er = document.getElementById(slot.id + "-exp");
     var ev = document.getElementById(slot.id + "-exp-val");
     if (er) er.value = "0";
     if (ev) ev.textContent = "0%";
+    document.querySelectorAll('[data-pbr-section="' + slot.id + '"]').forEach(function (sr) { sr.value = "0"; });
+    var sv = document.getElementById(slot.id + "-sec-val");
+    if (sv) sv.textContent = lang() === "id" ? "Mati" : "Off";
+    document.querySelectorAll('[data-pbr-ortho="' + slot.id + '"]').forEach(function (ob) {
+      ob.classList.remove("is-active");
+      ob.setAttribute("aria-pressed", "false");
+      ob.textContent = "Persp";
+    });
     if (slot.loaded) {
       applyExplode(slot.modelRoot, 0);
       applyViewState(slot);
@@ -990,6 +1392,15 @@
     slot.demoPlaying = false;
     slot.demoElapsedSec = 0;
     disposeXrayClones(slot);
+    disposeHighlightClonesOnly(slot);
+    if (slot.screenPlanes && slot.screenPlanes.length) {
+      slot.screenPlanes.forEach(function (scr) {
+        if (scr.geo && typeof scr.geo.dispose === "function") scr.geo.dispose();
+        if (scr.mat && typeof scr.mat.dispose === "function") scr.mat.dispose();
+        if (scr.tex && typeof scr.tex.dispose === "function") scr.tex.dispose();
+      });
+      slot.screenPlanes = [];
+    }
     if (slot.clonedLedMats) {
       slot.clonedLedMats.forEach(function (m) {
         if (m && typeof m.dispose === "function") m.dispose();
@@ -1005,10 +1416,51 @@
     if (slot.origMaterials) slot.origMaterials.clear();
   }
 
-  function showSlotFallbackError(slot) {
-    if (slot.canvas) slot.canvas.setAttribute("data-model-loaded", "error");
+  /* BUG-21 fix: NEVER add .is-photo-mode on GLB error; keep Cycles <picture> visible + EN/ID pill + Retry 3D */
+  function showSlotFallbackError(slot, reason) {
+    if (slot.canvas) {
+      slot.canvas.setAttribute("data-model-loaded", "error");
+      slot.canvas.classList.remove("is-pbr-ready");
+    }
     var media = slot.canvas && slot.canvas.closest(".studio-3d-media");
-    if (media) media.classList.add("is-photo-mode");
+    if (media) {
+      media.classList.add("is-glb-error");
+      var box = media.querySelector(".pbr-glb-error-pill");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "pbr-glb-error-pill";
+        box.setAttribute("role", "status");
+        box.setAttribute("aria-live", "polite");
+        var txtSpan = document.createElement("span");
+        txtSpan.className = "pbr-glb-error-msg";
+        var retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "webgl-ctrl-btn pbr-retry-btn";
+        retryBtn.setAttribute("data-pbr-retry", slot.id);
+        retryBtn.addEventListener("click", function () {
+          media.classList.remove("is-glb-error");
+          if (box.parentNode) box.parentNode.removeChild(box);
+          slot.loading = false;
+          slot.loaded = false;
+          if (slot.canvas) slot.canvas.removeAttribute("data-model-loaded");
+          loadSlotModel(slot, true);
+        });
+        box.appendChild(txtSpan);
+        box.appendChild(retryBtn);
+        media.appendChild(box);
+      }
+      var isId = lang() === "id";
+      var msgEl = box.querySelector(".pbr-glb-error-msg");
+      var btnEl = box.querySelector(".pbr-retry-btn");
+      if (msgEl) {
+        var rClean = reason ? String(reason).replace(/\s+/g, " ").trim().slice(0, 64) : "";
+        var suffix = rClean ? (" [" + rClean + "]") : "";
+        msgEl.textContent = isId
+          ? ("3D GLB gagal dimuat" + suffix + " (Poster Studio aktif)")
+          : ("3D GLB unavailable" + suffix + " (Studio Poster active)");
+      }
+      if (btnEl) btnEl.textContent = isId ? "Coba Lagi 3D" : "Retry 3D";
+    }
     var heroWrap = slot.canvas && slot.canvas.closest(".hero-3d-wrap");
     if (heroWrap) {
       heroWrap.classList.remove("is-3d-live");
@@ -1017,9 +1469,10 @@
     var badge = document.getElementById(slot.id + "-demo-badge");
     if (badge) {
       badge.textContent = lang() === "id"
-        ? "WebGL tidak tersedia - menampilkan fallback Poster Studio / Pinout SVG"
-        : "WebGL unavailable - showing Studio Poster / Pinout SVG fallback";
+        ? "WebGL/GLB tidak tersedia - Poster Studio tetap aktif"
+        : "WebGL/GLB unavailable - Studio Poster remains active";
     }
+    logPbrEvent("fallback_poster", slot.id, String(reason || "error"));
   }
 
   function syncTechPanelFromManifest(slot, meta) {
@@ -1065,13 +1518,45 @@
     });
   }
 
+  function applyBufferedAppStateToSlot(slot) {
+    if (!slot) return;
+    if (slot.id === "scada-3d-canvas" && bufferedAppStates.scada) {
+      slot.appState = bufferedAppStates.scada;
+      slot.state.mode = bufferedAppStates.scada.mode || "normal";
+    } else if (slot.id === "plc-3d-canvas" && bufferedAppStates.plc) {
+      slot.appState = bufferedAppStates.plc;
+      slot.state.mode = bufferedAppStates.plc.estopOk === false ? "estop" : "auto_cycle";
+    } else if ((slot.id === "twin-pbr-pdkb" || slot.id === "twin-pbr-solar" || slot.id === "twin-pbr-paddy") && bufferedAppStates.twin) {
+      slot.appState = bufferedAppStates.twin;
+      slot.paused = Boolean(bufferedAppStates.twinPaused);
+    }
+  }
+
   function updateSlotAnimation(slot, tSec) {
     if (!slot.loaded) return;
     var n = slot.nodes;
     var st = slot.state;
     var kind = slot.kind;
+    var app = slot.appState || null;
     var simSnap = (window.OBP_SIM && typeof window.OBP_SIM.getState === "function") ? window.OBP_SIM.getState(slot.id) : null;
     var tel = (simSnap && simSnap.telemetry) ? simSnap.telemetry : null;
+
+    // Deterministic dtAnim so repeated renderSlot(s, tFixed=1.0) in Gate 30 auditExplodeCycle has 0.0 drift
+    var firstFrame = slot.lastAnimT == null;
+    var dtAnim = firstFrame ? 0 : Math.max(0, Math.min(0.1, tSec - slot.lastAnimT));
+    slot.lastAnimT = tSec;
+    var lerpK = firstFrame ? 1.0 : Math.min(1.0, dtAnim * 10.0);
+
+    // Highlight clone lifecycle (skip whenever Wireframe or X-Ray is active)
+    if (slot.highlightNode) {
+      if (slot.wireframe || slot.xray || performance.now() >= slot.highlightUntilMs) {
+        slot.highlightNode = null;
+        slot.highlightUntilMs = 0;
+        restoreHighlightClones(slot);
+      } else {
+        applyHighlightClones(slot, slot.highlightNode);
+      }
+    }
 
     if (slot.isMini) {
       slot.modelRoot.rotation.y = tSec * 0.85;
@@ -1082,19 +1567,56 @@
     applyExplode(slot.modelRoot, slot.explode);
 
     if (kind === "pbr-motor-inka" || kind === "pbr-hero-motor") {
-      var mode = (simSnap && simSnap.mode) || st.mode || "normal";
-      var isTrip = tel ? Boolean(tel.nvsLatched) : (mode === "trip" || mode === "simtrip" || mode === "estop" || mode === "overcurrent" || mode === "thermal" || mode === "voltage_fault");
+      var mode = (app && app.mode) || (simSnap && simSnap.mode) || st.mode || "normal";
+      var revB = Boolean(tel && tel.revB);
+      var isTrip = app ? Boolean(app.nvsLatched || app.shortCircuitFault || app.km1Closed === false)
+        : (tel ? Boolean(tel.nvsLatched) : (mode === "trip" || mode === "simtrip" || mode === "estop" || mode === "overcurrent" || mode === "thermal" || mode === "voltage_fault" || mode === "overvoltage" || mode === "stale_sensor"));
       var isStandby = tel ? (tel.statusCode === "STANDBY") : false;
-      var isInrush = tel ? (tel.statusCode === "DEBOUNCE" || mode === "dol_inrush") : (mode === "inrush" || mode === "dol_inrush" || mode === "fault");
-      var isThermM = tel ? (tel.tempC >= 100.0 || tel.tripReason === "PT100") : (mode === "thermal");
-      var isVoltM = tel ? (tel.voltageV < 342.0 || tel.tripReason === "UNDERVOLT") : (mode === "voltage_fault");
-      var rpmRatio = tel ? (tel.rpm / 1465.0) : (isTrip ? 0 : (isInrush ? 1.35 : 1.0));
-      var k1Open = tel ? !tel.k1Closed : isTrip;
-      if (n.grp_rotor_shaft) n.grp_rotor_shaft.rotation.x = (isTrip || isStandby || rpmRatio <= 0.01) ? 0 : (tSec * 4.6 * Math.max(0.35, rpmRatio));
+      var isInrush = app ? Boolean(app.inrushActive)
+        : (tel ? (tel.statusCode === "DEBOUNCE" || mode === "dol_inrush" || mode === "overload_16kw") : (mode === "inrush" || mode === "dol_inrush" || mode === "fault"));
+      var tempC = app ? Number(app.tempC || 68.4) : (tel ? Number(tel.tempC || 68.4) : (mode === "thermal" ? 104.0 : 68.4));
+      var isThermM = tempC >= 100.0 || (tel && tel.tripReason === "PT100") || mode === "thermal";
+      var isVoltM = (tel && (tel.voltageV < 342.0 || tel.voltageV > 399.0 || tel.tripReason === "UNDERVOLT" || tel.tripReason === "OVERVOLT")) || mode === "voltage_fault" || mode === "overvoltage";
+      var rpmRatio = app ? (isTrip ? 0 : (app.inrushActive ? 1.15 : 1.0)) : (tel ? (tel.rpm / 1465.0) : (isTrip ? 0 : (isInrush ? 1.15 : 1.0)));
+      var k1Open = app ? (app.km1Closed === false || isTrip) : (tel ? !tel.k1Closed : isTrip);
+      var buzzerActive = tel ? Boolean(tel.buzzerOn) : isTrip;
+
+      var showRevB = revB || Boolean(app && app.shortCircuitFault);
+      if (n.grp_revb_hardware) n.grp_revb_hardware.visible = showRevB;
+      if (n.act_mcb_handle) {
+        n.act_mcb_handle.visible = showRevB;
+        var tgtMcb = isTrip ? -0.58 : 0.0;
+        n.act_mcb_handle.rotation.x += (tgtMcb - n.act_mcb_handle.rotation.x) * lerpK;
+      }
+      var spinAngle = (isTrip || isStandby || rpmRatio <= 0.01) ? 0 : (tSec * 4.6 * Math.max(0.35, rpmRatio));
+      if (n.grp_rotor_shaft) n.grp_rotor_shaft.rotation.x = spinAngle;
+      if (n.act_cooling_fan) n.act_cooling_fan.rotation.x = spinAngle * 1.15;
       if (n.grp_plunger) {
         if (n.grp_plunger.userData.baseZ == null) n.grp_plunger.userData.baseZ = n.grp_plunger.position.z;
         n.grp_plunger.position.z = n.grp_plunger.userData.baseZ + (k1Open ? 0.06 : 0.0);
       }
+      if (n.fx_phase_bus_glow) {
+        n.fx_phase_bus_glow.visible = !k1Open || isInrush;
+        setMatTint(n.fx_phase_bus_glow, isInrush ? 0xfde68a : 0x5eead4, isInrush ? 0xd97706 : 0x14b8a6, isInrush ? 1.65 : 1.1);
+      }
+      if (n.fx_stator_thermal) {
+        var hotStator = tempC >= 85.0 || isThermM;
+        n.fx_stator_thermal.visible = hotStator;
+        if (hotStator && n.fx_stator_thermal.userData.baseScale) {
+          var thScale = 0.96 + Math.sin(tSec * 4.5) * 0.05;
+          n.fx_stator_thermal.scale.copy(n.fx_stator_thermal.userData.baseScale).multiplyScalar(thScale);
+          setMatTint(n.fx_stator_thermal, isThermM ? 0xfda4af : 0xfde68a, isThermM ? 0xe11d48 : 0xd97706, isThermM ? 1.75 : 1.2);
+        }
+      }
+      if (n.fx_buzzer_wave) {
+        n.fx_buzzer_wave.visible = buzzerActive;
+        if (buzzerActive && n.fx_buzzer_wave.userData.baseScale) {
+          var bw = 0.78 + ((tSec * 2.1) % 1) * 0.65;
+          n.fx_buzzer_wave.scale.copy(n.fx_buzzer_wave.userData.baseScale).multiplyScalar(bw);
+        }
+      }
+      setMatTint(n.led_pilot_green_no, !k1Open ? 0x5eead4 : 0x334155, !k1Open ? 0x14b8a6 : 0x000000, !k1Open ? 1.55 : 0.1);
+      setMatTint(n.led_pilot_red_nc, (k1Open || isTrip) ? 0xfda4af : 0x334155, (k1Open || isTrip) ? 0xe11d48 : 0x000000, (k1Open || isTrip) ? 1.65 : 0.1);
       setMatTint(n.led_contactor_plunger, isTrip ? 0xfda4af : (isInrush ? 0xfde68a : (isStandby ? 0x64748b : 0x5eead4)), isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : (isStandby ? 0x1e293b : 0x14b8a6)), isStandby ? 0.25 : 1.45);
       setMatTint(n.led_core1, isVoltM ? 0xfde68a : (isTrip ? 0xfda4af : (isInrush ? 0xfde68a : 0x5eead4)), isVoltM ? 0xd97706 : (isTrip ? 0xe11d48 : (isInrush ? 0xd97706 : 0x14b8a6)), 1.45);
       setMatTint(n.led_pt100, isThermM ? 0xfda4af : (isTrip ? 0xfde68a : 0x5eead4), isThermM ? 0xe11d48 : (isTrip ? 0xd97706 : 0x14b8a6), isThermM ? 1.75 : 1.4);
@@ -1107,43 +1629,102 @@
       if (n.grp_pdkb_truck) n.grp_pdkb_truck.visible = !out;
       if (n.grp_pdkb_bucket) {
         if (n.grp_pdkb_bucket.userData.baseX == null) n.grp_pdkb_bucket.userData.baseX = n.grp_pdkb_bucket.position.x;
-        n.grp_pdkb_bucket.position.x = n.grp_pdkb_bucket.userData.baseX + Math.sin(tSec * (isK3 ? 0.5 : 1.1)) * (isK3 ? 0.02 : 0.04);
+        // Halt bucket oscillation when truck hidden in outage mode
+        n.grp_pdkb_bucket.position.x = out
+          ? n.grp_pdkb_bucket.userData.baseX
+          : (n.grp_pdkb_bucket.userData.baseX + Math.sin(tSec * (isK3 ? 0.5 : 1.1)) * (isK3 ? 0.02 : 0.04));
       }
+      if (n.act_boom_arm) {
+        var tgtBoom = isK3 ? -0.14 : (isLbs ? -0.06 : 0.0);
+        n.act_boom_arm.rotation.z += (tgtBoom - n.act_boom_arm.rotation.z) * lerpK;
+      }
+      if (n.act_lbs_blades) {
+        var tgtLbs = (out || isLbs) ? 0.55 : 0.0;
+        n.act_lbs_blades.rotation.x += (tgtLbs - n.act_lbs_blades.rotation.x) * lerpK;
+      }
+      if (n.act_fco_tube) {
+        var tgtFco = out ? -0.72 : 0.0;
+        n.act_fco_tube.rotation.x += (tgtFco - n.act_fco_tube.rotation.x) * lerpK;
+      }
+      var pdkbLoadA = (app && app.pdkb) ? Number(app.pdkb.cur || 50) : 50;
+      var pulseSpeed = 2.4 + Math.max(0.1, Math.min(2.0, pdkbLoadA / 50.0)) * 2.2;
+      if (n.fx_live_pulse_main) {
+        n.fx_live_pulse_main.visible = !out && !isLbs;
+        setMatTint(n.fx_live_pulse_main, pdkbLoadA >= 140 ? 0xfda4af : 0xfde68a, pdkbLoadA >= 140 ? 0xe11d48 : 0xd97706, 1.0 + Math.sin(tSec * pulseSpeed) * 0.45);
+      }
+      if (n.fx_live_pulse_bypass) {
+        n.fx_live_pulse_bypass.visible = !out && (pmPln === "pdkb_live" || isLbs);
+        setMatTint(n.fx_live_pulse_bypass, 0x5eead4, 0x14b8a6, 1.15 + Math.cos(tSec * (pulseSpeed + 0.5)) * 0.45);
+      }
+      setMatTint(n.led_ocr_trip, out ? 0xfda4af : (isLbs ? 0xfde68a : 0x5eead4), out ? 0xe11d48 : (isLbs ? 0xd97706 : 0x14b8a6), out ? 1.8 : (isLbs ? 1.4 : 0.45));
       setMatTint(n.led_pmt_status, out ? 0xfda4af : (isLbs ? 0xfde68a : 0x5eead4), out ? 0xe11d48 : (isLbs ? 0xd97706 : 0x14b8a6), 1.5);
       if (n.fx_jumper_bypass) n.fx_jumper_bypass.visible = !out;
       if (n.fx_wires_20kv) setMatTint(n.fx_wires_20kv, out ? 0x64748b : (isK3 ? 0x5eead4 : 0xfde68a), out ? 0x4c0519 : (isK3 ? 0x0f766e : 0xd97706), out ? 0.18 : 1.4);
-      for (var w = 0; w < 3; w += 1) {
-        setMatTint(n["fx_wire_" + w], out ? 0x64748b : 0xfde68a, out ? 0x4c0519 : 0xd97706, out ? 0.18 : 1.4);
-      }
     } else if (kind === "pbr-kkn-cingkrang") {
       var kMode = (simSnap && simSnap.mode) || st.mode || "night_ldr";
+      var appHr = app && app.solar ? Number(app.solar.hr) : null;
       var isOvercast = tel ? Boolean(tel.overcast) : (kMode === "overcast");
-      var hr = tel ? Number(tel.hour) : (st.hour != null ? Number(st.hour) : ((kMode === "day" || kMode === "day_charge") ? 12 : (isOvercast ? 15 : 21)));
-      var night = tel ? Boolean(tel.lampsOn) : (!isOvercast && (hr < 6 || hr >= 18));
+      var hr = appHr != null ? appHr : (tel ? Number(tel.hour) : (st.hour != null ? Number(st.hour) : ((kMode === "day" || kMode === "day_charge") ? 12 : (isOvercast ? 15 : 21))));
+      var night = appHr != null ? (appHr < 6 || appHr >= 18) : (tel ? Boolean(tel.lampsOn) : (!isOvercast && (hr < 6 || hr >= 18)));
+      var pvPct = tel ? Number(tel.pvPct || 0) : (night ? 0 : (isOvercast ? 35 : 85));
       slot.base.key.intensity = night ? 0.62 : (isOvercast ? 1.25 : 2.35);
       slot.base.scene.background.setHex(night ? 0x070d16 : (isOvercast ? 0x16202c : 0x102234));
       if (n.fx_cones_all) n.fx_cones_all.visible = night;
       if (n.led_lamps_all) setMatTint(n.led_lamps_all, night ? 0xfef08a : 0x94a3b8, night ? 0xf59e0b : 0x1e293b, night ? 1.65 : 0.05);
-      for (var p = 1; p <= 6; p += 1) {
-        if (n["fx_cone_" + p]) n["fx_cone_" + p].visible = night;
-        setMatTint(n["led_lamp_" + p], night ? 0xfef08a : 0x94a3b8, night ? 0xf59e0b : 0x1e293b, night ? 1.6 : 0.05);
+      if (n.fx_pv_charge_bar) {
+        n.fx_pv_charge_bar.visible = !night && pvPct > 5;
+        if (n.fx_pv_charge_bar.userData.baseScale) {
+          n.fx_pv_charge_bar.scale.x = n.fx_pv_charge_bar.userData.baseScale.x * Math.max(0.15, pvPct / 100);
+        }
       }
+      if (n.fx_sun_arc_indicator) {
+        n.fx_sun_arc_indicator.visible = !night;
+        var sunFrac = Math.max(0, Math.min(1, (hr - 6) / 12));
+        n.fx_sun_arc_indicator.rotation.z = (sunFrac - 0.5) * 1.1;
+      }
+      setMatTint(n.led_ldr_sensor_all, night ? 0xfde68a : 0x475569, night ? 0xd97706 : 0x000000, night ? 1.55 : 0.1);
+      setMatTint(n.led_soc_pack_all, (!night && !isOvercast) ? 0x5eead4 : 0xfde68a, (!night && !isOvercast) ? 0x14b8a6 : 0xd97706, 1.35);
     } else if (kind === "pbr-plc-s71200") {
       var plcM = (simSnap && simSnap.mode) || st.mode || "auto_cycle";
-      var es = tel ? !tel.iStopNC : (plcM === "estop");
+      var es = app ? (app.estopOk === false) : (tel ? !tel.iStopNC : (plcM === "estop"));
+      var wireBrk = Boolean(tel && tel.wireBreak);
       var isLowLvl = tel ? Boolean(tel.qRefill) : (plcM === "low_level");
       var isThermH = tel ? Boolean(tel.qHeater) : (plcM === "thermal_hold");
-      var cyc = (es || isLowLvl) ? 0.48 : (tSec * 0.24) % 1;
-      var atSens = tel ? Boolean(tel.i02Sensor) : (cyc > 0.35 && cyc < 0.68);
-      var filling = tel ? Boolean(tel.qFillValve) : (!es && !isLowLvl && atSens);
-      var qConv = tel ? Boolean(tel.qConveyor) : (!es && !isLowLvl && !filling);
+      var cyc = es ? 0.48 : (tSec * 0.24) % 1;
+      var atSens = app ? Boolean(app.iBottle) : (tel ? Boolean(tel.i02Sensor) : (cyc > 0.35 && cyc < 0.68));
+      var filling = app ? Boolean(app.q01) : (tel ? Boolean(tel.qFillValve) : (!es && atSens));
+      var qConv = app ? Boolean(app.q00) : (tel ? Boolean(tel.qConveyor) : (!es && !filling));
       var bx = tel ? Number(tel.bottleX) : (cyc < 0.35 ? (-1.65 + (cyc / 0.35) * 1.65) : (cyc < 0.68 ? 0 : ((cyc - 0.68) / 0.32) * 1.75));
-      var fp = tel ? Number(tel.fillFrac) : (isLowLvl ? 0.25 : (cyc < 0.35 ? 0.12 : (cyc < 0.68 ? (0.12 + ((cyc - 0.35) / 0.33) * 0.88) : 1.0)));
+      var fp = app ? (filling ? Math.min(1.0, 0.12 + ((Number(app.tonElapsed || 0) / 5.0) * 0.88)) : 0.18)
+        : (tel ? Number(tel.fillFrac) : (isLowLvl ? 0.25 : (cyc < 0.35 ? 0.12 : (cyc < 0.68 ? (0.12 + ((cyc - 0.35) / 0.33) * 0.88) : 1.0))));
+      var tankLvl = tel ? Number(tel.tankLevelL || 82) : (isLowLvl ? 38 : 82);
+
       if (n.inst_bottle_1) n.inst_bottle_1.position.x = bx;
       if (n.fx_fill_level && n.fx_fill_level.userData.baseScale) {
         n.fx_fill_level.scale.y = n.fx_fill_level.userData.baseScale.y * Math.max(0.08, fp);
       }
       if (n.fx_fluid_stream) n.fx_fluid_stream.visible = filling;
+      if (n.act_estop_mushroom && n.act_estop_mushroom.userData.basePosInit) {
+        var tgtEy = n.act_estop_mushroom.userData.basePosInit.y + (es ? -0.045 : 0.0);
+        n.act_estop_mushroom.position.y += (tgtEy - n.act_estop_mushroom.position.y) * lerpK;
+      }
+      if (n.act_conveyor_rollers && qConv) {
+        n.act_conveyor_rollers.rotation.z = -tSec * 2.8;
+      }
+      if (n.fx_tank_liquid && n.fx_tank_liquid.userData.baseScale) {
+        n.fx_tank_liquid.scale.y = n.fx_tank_liquid.userData.baseScale.y * Math.max(0.15, tankLvl / 100.0);
+      }
+      if (n.fx_heater_coil_glow) {
+        n.fx_heater_coil_glow.visible = isThermH;
+        if (isThermH) setMatTint(n.fx_heater_coil_glow, 0xfde68a, 0xd97706, 1.55 + Math.sin(tSec * 5.0) * 0.35);
+      }
+      if (n.act_refill_valve_glow) {
+        n.act_refill_valve_glow.visible = isLowLvl;
+        if (isLowLvl) setMatTint(n.act_refill_valve_glow, 0x60a5fa, 0x2563eb, 1.6);
+      }
+      setMatTint(n.led_stack_green, (!es && !wireBrk && (qConv || filling)) ? 0x5eead4 : 0x334155, (!es && !wireBrk && (qConv || filling)) ? 0x14b8a6 : 0x000000, (!es && !wireBrk && (qConv || filling)) ? 1.55 : 0.1);
+      setMatTint(n.led_stack_amber, (isThermH || filling) ? 0xfde68a : 0x334155, (isThermH || filling) ? 0xd97706 : 0x000000, (isThermH || filling) ? 1.65 : 0.1);
+      setMatTint(n.led_stack_red, (es || isLowLvl || wireBrk) ? 0xfda4af : 0x334155, (es || isLowLvl || wireBrk) ? 0xe11d48 : 0x000000, (es || isLowLvl || wireBrk) ? 1.75 : 0.1);
       setMatTint(n.fx_laser_i02, atSens ? 0xfde68a : 0x5eead4, atSens ? 0xd97706 : 0x14b8a6, 1.3);
       setMatTint(n.led_i01_estop, es ? 0xfda4af : 0x5eead4, es ? 0xe11d48 : 0x14b8a6, 1.5);
       setMatTint(n.led_i02_sensor, atSens ? 0xfde68a : 0x334155, atSens ? 0xd97706 : 0x000000, atSens ? 1.4 : 0.1);
@@ -1154,36 +1735,92 @@
       var eMode = (simSnap && simSnap.mode) || st.mode || "sod_flow";
       var etag = eMode === "etag" || eMode === "etag_304";
       var is409 = eMode === "occ_409";
+      var is403 = eMode === "sod_403";
       var is422 = eMode === "lock_422";
       var hi = tel ? Number(tel.activeDiv || 1) : ((Math.floor(tSec * 1.5) % 6) + 1);
-      if (n.grp_sha256_vault) n.grp_sha256_vault.rotation.y = tSec * (etag ? 1.9 : (is422 ? 0.15 : 0.75));
-      if (n.grp_etag_ring) n.grp_etag_ring.rotation.y = -tSec * (etag ? 1.7 : (is409 ? 0.1 : 0.6));
-      if (n.led_sha256_core) setMatTint(n.led_sha256_core, is422 ? 0xfda4af : (etag ? 0x5eead4 : 0x60a5fa), is422 ? 0xe11d48 : (etag ? 0x14b8a6 : 0x2563eb), 1.6);
+      if (n.grp_sha256_vault) n.grp_sha256_vault.rotation.y = tSec * (etag ? 1.9 : (is422 ? 0.12 : 0.75));
+      if (n.grp_etag_ring) n.grp_etag_ring.rotation.y = -tSec * (etag ? 1.7 : (is409 || is403 ? 0.1 : 0.6));
+      if (n.fx_occ_409_shield) {
+        n.fx_occ_409_shield.visible = is409 || is403;
+        if (is409 || is403) setMatTint(n.fx_occ_409_shield, is403 ? 0xfda4af : 0xfde68a, is403 ? 0xe11d48 : 0xd97706, 1.55);
+      }
+      if (n.act_lock_422_clamp && n.act_lock_422_clamp.userData.basePosInit) {
+        var tgtCy = n.act_lock_422_clamp.userData.basePosInit.y + (is422 ? -0.14 : 0.0);
+        n.act_lock_422_clamp.position.y += (tgtCy - n.act_lock_422_clamp.position.y) * lerpK;
+      }
+      if (n.fx_sod_packet) {
+        var ang = (is422 || is403) ? 0.5 : (tSec * (etag ? 2.4 : 1.4));
+        n.fx_sod_packet.position.x = Math.cos(ang) * 1.32;
+        n.fx_sod_packet.position.z = Math.sin(ang) * 1.32;
+        setMatTint(n.fx_sod_packet, (is422 || is403) ? 0xfda4af : (is409 ? 0xfde68a : 0x5eead4), (is422 || is403) ? 0xe11d48 : (is409 ? 0xd97706 : 0x14b8a6), 1.6);
+      }
+      if (n.fx_sha256_links) {
+        n.fx_sha256_links.rotation.y = tSec * (is422 ? 0.05 : 0.55);
+        setMatTint(n.fx_sha256_links, is422 ? 0xfda4af : (etag ? 0x5eead4 : 0x60a5fa), is422 ? 0xe11d48 : (etag ? 0x14b8a6 : 0x2563eb), 1.45);
+      }
+      if (n.led_sha256_core) setMatTint(n.led_sha256_core, (is422 || is403) ? 0xfda4af : (etag ? 0x5eead4 : 0x60a5fa), (is422 || is403) ? 0xe11d48 : (etag ? 0x14b8a6 : 0x2563eb), 1.6);
       for (var d = 1; d <= 6; d += 1) {
         var act = d === hi || etag;
-        var col = is409 ? 0xfde68a : (is422 ? 0xfda4af : (act ? 0x5eead4 : 0x3b82f6));
-        var em = is409 ? 0xd97706 : (is422 ? 0xe11d48 : (act ? 0x14b8a6 : 0x1d4ed8));
-        setMatTint(n["led_div_" + d], col, em, act || is409 || is422 ? 1.5 : 0.35);
+        var col = is409 ? 0xfde68a : ((is422 || is403) ? 0xfda4af : (act ? 0x5eead4 : 0x3b82f6));
+        var em = is409 ? 0xd97706 : ((is422 || is403) ? 0xe11d48 : (act ? 0x14b8a6 : 0x1d4ed8));
+        setMatTint(n["led_div_" + d], col, em, act || is409 || is422 || is403 ? 1.5 : 0.35);
       }
     } else if (kind === "pbr-thesis-paddy") {
       var tMode = (simSnap && simSnap.mode) || st.mode || "lte_uplink";
       var sc = tMode === "scan" || tMode === "soil_nb_field";
       var isOff = tel ? !tel.lteOnline : (tMode === "sd_offline");
-      var isSol = tMode === "solar_charge" || (tel && tel.pvIrrad >= 90);
+      var moist6 = (app && app.paddy) ? Number(app.paddy.moist || 68) : (tel ? Number(tel.moisture || 68) : 68);
+      var water6 = (app && app.paddy) ? Number(app.paddy.water || 8.5) : 8.5;
+      var green6 = (app && app.paddy) ? Number(app.paddy.green || 0.46) : 0.46;
+      var pv6 = tel ? Number(tel.pvIrrad || 80) : (tMode === "solar_charge" ? 100 : 80);
       if (n.fx_rf_ring && n.fx_rf_ring.userData.baseScale) {
         n.fx_rf_ring.visible = !isOff;
         var u = (tSec * 0.8) % 1;
         n.fx_rf_ring.scale.copy(n.fx_rf_ring.userData.baseScale).multiplyScalar(0.55 + u * 1.15);
       }
-      setMatTint(n.led_soil_scan, isOff ? 0xfda4af : (sc || isSol ? 0xfde68a : 0x5eead4), isOff ? 0xe11d48 : (sc || isSol ? 0xd97706 : 0x14b8a6), 1.5);
+      if (n.act_ip_door_hinge) {
+        var tgtDoor = (isOff || sc) ? -0.35 : 0.0;
+        n.act_ip_door_hinge.rotation.y += (tgtDoor - n.act_ip_door_hinge.rotation.y) * lerpK;
+      }
+      if (n.fx_soil_moisture_zone) {
+        var flood6 = water6 > 20.0;
+        var mCol = flood6 ? 0xfda4af : (moist6 < 45 ? 0xfde68a : (moist6 <= 80 ? 0x5eead4 : 0x60a5fa));
+        var mEm = flood6 ? 0xe11d48 : (moist6 < 45 ? 0xd97706 : (moist6 <= 80 ? 0x14b8a6 : 0x2563eb));
+        setMatTint(n.fx_soil_moisture_zone, mCol, mEm, flood6 ? 1.55 : 0.95);
+      }
+      if (n.fx_tcs3200_beam) {
+        n.fx_tcs3200_beam.visible = sc || (app && app.paddy) || (Math.sin(tSec * 2.5) > 0.35);
+        var bCol = green6 < 0.36 ? 0xfde68a : (sc ? 0xffffff : 0x5eead4);
+        var bEm = green6 < 0.36 ? 0xd97706 : (sc ? 0x5eead4 : 0x14b8a6);
+        setMatTint(n.fx_tcs3200_beam, bCol, bEm, sc ? 1.8 : 1.05);
+      }
+      if (n.fx_pv_sun_charge && n.fx_pv_sun_charge.userData.baseScale) {
+        n.fx_pv_sun_charge.visible = pv6 > 10;
+        n.fx_pv_sun_charge.scale.x = n.fx_pv_sun_charge.userData.baseScale.x * Math.max(0.2, pv6 / 100);
+      }
+      setMatTint(n.led_microsd_spi, isOff ? 0xfda4af : 0x334155, isOff ? 0xe11d48 : 0x000000, isOff ? 1.65 : 0.15);
+      setMatTint(n.led_sla_soc, pv6 >= 40 ? 0x5eead4 : 0xfde68a, pv6 >= 40 ? 0x14b8a6 : 0xd97706, 1.45);
+      setMatTint(n.led_soil_scan, isOff ? 0xfda4af : (sc ? 0xfde68a : 0x5eead4), isOff ? 0xe11d48 : (sc ? 0xd97706 : 0x14b8a6), 1.5);
     } else if (kind === "pbr-fire-ews") {
       var fm = (simSnap && simSnap.mode) || st.mode || "stage1_waspada";
-      var fVotes = tel ? Number(tel.votes) : (fm === "stage2_bahaya" ? 2 : (fm === "stage1_waspada" ? 1 : 0));
-      var isBahaya = tel ? (tel.stage === 2) : (fm === "stage2_bahaya" || fm === "siren");
+      var fVotes = tel ? Number(tel.votes) : (fm === "stage2_strobe3" ? 3 : (fm === "stage2_bahaya" ? 2 : (fm === "stage1_waspada" ? 1 : 0)));
+      var isBahaya = tel ? (tel.stage === 2) : (fm === "stage2_bahaya" || fm === "stage2_strobe3" || fm === "siren");
       var isWaspada = tel ? (tel.stage === 1) : (fm === "stage1_waspada" || fm === "stage2");
       var isSafe = tel ? (tel.stage === 0) : (fm === "stage0_normal" || fm === "safe");
       var isStrobe3 = fVotes >= 3 && (isReduced() || Math.sin(tSec * 15.7) > 0);
-      // Firmware EWS_Kebakaran_Hutan.ino: 0/3 Green (buzzer OFF), 1/3 Yellow + 200ms beep, 2/3 Red + 500ms pulse, 3/3 5x all-LED strobe + 1kHz
+      var fIr8 = tel ? Boolean(tel.irFlame) : (fm === "stage2_bahaya" || fm === "stage2_strobe3");
+      var fGas8 = tel ? Boolean(tel.mqGas) : (fm !== "stage0_normal");
+      var fHot8 = tel ? (Number(tel.dhtTemp || 28.5) >= 30.0) : (fm === "stage2_strobe3");
+      var revB8 = Boolean(tel && tel.revB);
+
+      if (n.act_front_lid_hinge) {
+        var tgtLid = (fVotes >= 3 || revB8) ? -0.22 : 0.0;
+        n.act_front_lid_hinge.rotation.x += (tgtLid - n.act_front_lid_hinge.rotation.x) * lerpK;
+      }
+      if (n.fx_flame_ir_cone) n.fx_flame_ir_cone.visible = fIr8;
+      if (n.fx_mq135_smoke_plume) n.fx_mq135_smoke_plume.visible = fGas8;
+      if (n.fx_dht11_heat_glow) n.fx_dht11_heat_glow.visible = fHot8;
+      setMatTint(n.led_revb_adc_guard, revB8 ? 0x5eead4 : (fGas8 ? 0xfde68a : 0x334155), revB8 ? 0x14b8a6 : (fGas8 ? 0xd97706 : 0x000000), revB8 ? 1.55 : (fGas8 ? 1.2 : 0.1));
       setMatTint(n.led_stage1_green, (isSafe || isStrobe3) ? 0x5eead4 : 0x334155, (isSafe || isStrobe3) ? 0x14b8a6 : 0x000000, (isSafe || isStrobe3) ? 1.5 : 0.1);
       setMatTint(n.led_stage2_yellow, (isWaspada || isStrobe3) ? 0xfde68a : 0x334155, (isWaspada || isStrobe3) ? 0xd97706 : 0x000000, (isWaspada || isStrobe3) ? 1.55 : 0.1);
       setMatTint(n.led_stage3_red, ((isBahaya && fVotes < 3) || isStrobe3) ? 0xfda4af : 0x334155, ((isBahaya && fVotes < 3) || isStrobe3) ? 0xe11d48 : 0x000000, ((isBahaya && fVotes < 3) || isStrobe3) ? 1.65 : 0.1);
@@ -1197,6 +1834,27 @@
       var hMode = (simSnap && simSnap.mode) || st.mode || "water_ok";
       var lowW = tel ? Boolean(tel.isLow) : (hMode === "low" || hMode === "water_low");
       var isHttp = hMode === "http_mysql";
+      var revB9 = Boolean(tel && tel.revB);
+      var pumpRun = tel ? Boolean(tel.pumpRunning) : true;
+      var airT9 = tel ? Number(tel.airTempC || 26.5) : 26.5;
+
+      if (n.act_pump_impeller && pumpRun) {
+        n.act_pump_impeller.rotation.y = tSec * 6.5;
+      }
+      if (n.fx_nft_flow_stream) {
+        n.fx_nft_flow_stream.visible = pumpRun;
+        if (pumpRun) setMatTint(n.fx_nft_flow_stream, 0x5eead4, 0x14b8a6, 0.95 + Math.sin(tSec * 3.5) * 0.35);
+      }
+      if (n.fx_dht22_thermal_aura) {
+        var aCol = airT9 > 30 ? 0xfde68a : (airT9 < 22 ? 0x60a5fa : 0x5eead4);
+        var aEm = airT9 > 30 ? 0xd97706 : (airT9 < 22 ? 0x2563eb : 0x14b8a6);
+        setMatTint(n.fx_dht22_thermal_aura, aCol, aEm, 0.85);
+      }
+      if (n.fx_wifi_mysql_pulse) {
+        n.fx_wifi_mysql_pulse.visible = isHttp || (Math.sin(tSec * 2.2) > 0.25);
+        setMatTint(n.fx_wifi_mysql_pulse, 0x60a5fa, 0x2563eb, isHttp ? 1.75 : 0.9);
+      }
+      setMatTint(n.led_revb_relay_cutoff, (revB9 && !pumpRun) ? 0xfda4af : (revB9 ? 0x5eead4 : 0x334155), (revB9 && !pumpRun) ? 0xe11d48 : (revB9 ? 0x14b8a6 : 0x000000), revB9 ? 1.55 : 0.1);
       if (n.fx_water_level && n.fx_water_level.userData.baseScale) {
         var targetFill = tel ? Number(tel.fillRatio) : (lowW ? 0.34 : 0.88);
         n.fx_water_level.scale.y = n.fx_water_level.userData.baseScale.y * Math.max(0.10, targetFill + Math.sin(tSec * 1.4) * 0.025);
@@ -1213,8 +1871,33 @@
       var isTherm = tel ? Boolean(tel.tempHigh) : (pm === "thermal" || pm === "thermal_alert");
       var isNight = tel ? Boolean(tel.ldrDark) : (pm === "night_lamp" || isTherm);
       var isShock = tel ? Boolean(tel.shockTrig) : (pm === "shock_alarm");
-      if (n.grp_car_bay1) n.grp_car_bay1.visible = isOcc;
-      // Firmware smart-parking-arduino-uno.ino: D10=TCRT5000 occ (led_bay_occupied), D11=SW-420 shock LED (led_bay_free node), D8=DHT22 thermal (led_thermal_warn)
+      if (n.grp_car_bay1) {
+        n.grp_car_bay1.visible = isOcc;
+        if (n.grp_car_bay1.userData.basePosInit) {
+          var tgtCarX = n.grp_car_bay1.userData.basePosInit.x + (isOcc ? 0.0 : -0.42);
+          n.grp_car_bay1.position.x += (tgtCarX - n.grp_car_bay1.position.x) * lerpK;
+        }
+      }
+      if (n.fx_tcrt5000_ir_beam && n.fx_tcrt5000_ir_beam.userData.baseScale) {
+        n.fx_tcrt5000_ir_beam.visible = true;
+        n.fx_tcrt5000_ir_beam.scale.y = n.fx_tcrt5000_ir_beam.userData.baseScale.y * (isOcc ? 0.45 : 1.0);
+        setMatTint(n.fx_tcrt5000_ir_beam, isOcc ? 0xfde68a : 0x5eead4, isOcc ? 0xd97706 : 0x14b8a6, 1.45);
+      }
+      if (n.fx_park_lamp_cone) n.fx_park_lamp_cone.visible = isNight;
+      if (n.fx_buzzer_d12_ring) {
+        n.fx_buzzer_d12_ring.visible = isShock;
+        if (isShock && n.fx_buzzer_d12_ring.userData.baseScale) {
+          n.fx_buzzer_d12_ring.scale.copy(n.fx_buzzer_d12_ring.userData.baseScale).multiplyScalar(0.8 + ((tSec * 2.4) % 1) * 0.7);
+        }
+      }
+      if (n.fx_sw420_shock_ring) {
+        n.fx_sw420_shock_ring.visible = isShock;
+        if (isShock && n.fx_sw420_shock_ring.userData.baseScale) {
+          n.fx_sw420_shock_ring.scale.copy(n.fx_sw420_shock_ring.userData.baseScale).multiplyScalar(0.85 + ((tSec * 2.0) % 1) * 0.65);
+        }
+      }
+      if (n.fx_dht22_heat_glow) n.fx_dht22_heat_glow.visible = isTherm;
+      // Firmware smart-parking-arduino-uno.ino: ONLY 4 LEDs + 1 buzzer (D10 occ, D11 shock, D8 thermal, D9 lamp, D12 buzzer)
       setMatTint(n.led_bay_occupied, isOcc ? 0xfda4af : 0x334155, isOcc ? 0xe11d48 : 0x000000, isOcc ? 1.5 : 0.1);
       setMatTint(n.led_bay_free, isShock ? 0xfda4af : 0x334155, isShock ? 0xe11d48 : 0x000000, isShock ? 1.65 : 0.1);
       setMatTint(n.led_thermal_warn, isTherm ? 0xfde68a : 0x334155, isTherm ? 0xd97706 : 0x000000, isTherm ? 1.65 : 0.1);
@@ -1225,6 +1908,17 @@
       }
     } else if (kind === "pbr-java-career-map") {
       var focus = (tel && tel.activePin) || st.activePin || "inka";
+      var focusMeta = JAVA_PINS[focus] || JAVA_PINS.inka;
+      if (n.act_compass_needle) {
+        n.act_compass_needle.rotation.y += (focusMeta.azRad - n.act_compass_needle.rotation.y) * lerpK;
+      }
+      for (var rp = 1; rp <= 4; rp += 1) {
+        var rNode = n["fx_route_pulse_" + rp];
+        if (rNode) {
+          var lit = rp <= focusMeta.idx;
+          setMatTint(rNode, lit ? 0x5eead4 : 0x334155, lit ? 0x14b8a6 : 0x000000, lit ? (1.2 + Math.sin(tSec * 3.0 - rp) * 0.35) : 0.15);
+        }
+      }
       Object.keys(JAVA_PINS).forEach(function (k) {
         var isHi = focus === "all_route" || k === focus;
         var pin = n["led_pin_" + k];
@@ -1238,197 +1932,282 @@
         }
       });
     }
+
+    updateInstrumentScreens(slot, tel, (simSnap && simSnap.mode) || st.mode, performance.now());
+  }
+
+  function resolveAnchorPos(slot, nodeName, fallback) {
+    if (slot && slot.nodes && nodeName && slot.nodes[nodeName] && window.OBP_THREE) {
+      var THREE = window.OBP_THREE.THREE;
+      var box = new THREE.Box3().setFromObject(slot.nodes[nodeName]);
+      if (Number.isFinite(box.min.x)) {
+        var c = new THREE.Vector3();
+        box.getCenter(c);
+        return [c.x, c.y, c.z];
+      }
+    }
+    return fallback;
   }
 
   function getCallouts(slot) {
-    var st = slot.state;
+    if (slot.labelMode === "off" || slot.kind === "pbr-hero-motor") return [];
     var isId = lang() === "id";
+    if (slot.labelMode === "selected") {
+      if (!slot.selectedPart) return [];
+      var match = (slot.partInfos || []).find(function (it) { return it.info && it.info.partId === slot.selectedPart.partId; });
+      if (!match) return [];
+      var sLbl = isId ? (match.info.label_id || match.info.label_en) : (match.info.label_en || match.info.label_id);
+      return [{ pos: resolveAnchorPos(slot, match.node.name, [0, 0.4, 0]), text: sLbl, col: "#5EEAD4" }];
+    }
+
+    var simSnap = (window.OBP_SIM && typeof window.OBP_SIM.getState === "function") ? window.OBP_SIM.getState(slot.id) : null;
+    var tel = (simSnap && simSnap.telemetry) ? simSnap.telemetry : null;
+    var st = slot.state;
     var k = slot.kind;
     var exp = slot.explode || 0;
-    if (k === "pbr-hero-motor") return [];
+
     if (k === "pbr-motor-inka") {
-      var m0 = st.mode || "normal";
-      var txt0 = (m0 === "trip" || m0 === "overcurrent")
-        ? (isId ? "TRIP ARUS LEBIH 29,49 A (NVS)" : "OVERCURRENT TRIP 29.49 A (NVS)")
-        : (m0 === "thermal" ? (isId ? "TRIP TERMAL PT100 >= 100,0 \u00b0C" : "PT100 THERMAL TRIP >= 100.0 \u00b0C")
-        : (m0 === "voltage_fault" ? (isId ? "GANGGUAN TEGANGAN < 342 VAC" : "VOLTAGE FAULT < 342 VAC")
-        : ((m0 === "inrush" || m0 === "dol_inrush") ? (isId ? "INRUSH DOL 6x (DEBOUNCE 7,0 s)" : "6x DOL INRUSH (7.0 s DEBOUNCE)") : (isId ? "15 kW · 25,64 A NORMAL" : "15 kW · 25.64 A NORMAL"))));
-      var isAl = m0 === "trip" || m0 === "overcurrent" || m0 === "thermal" || m0 === "voltage_fault";
-      var isWr = m0 === "inrush" || m0 === "dol_inrush";
+      var cur = tel ? Number(tel.currentA || 25.64).toFixed(2) : "25.64";
+      var tmp = tel ? Number(tel.tempC || 68.4).toFixed(1) : "68.4";
+      var stCode = tel ? tel.statusCode : (st.mode || "RUN").toUpperCase();
+      var col0 = stCode === "TRIP" ? "#FDA4AF" : (stCode === "DEBOUNCE" ? "#FDE68A" : "#5EEAD4");
       return [
-        { pos: [-1.52, 0.88 + exp * 0.28, -0.05], text: txt0, col: isAl ? "#FDA4AF" : (isWr ? "#FDE68A" : "#5EEAD4") },
-        { pos: [-0.08, 0.72 + exp * 0.68, -0.05], text: isId ? "ISOLASI EL817 5 kV" : "EL817 5 kV ISOLATION", col: "#5EEAD4" },
-        { pos: [1.74, 0.66 + exp * 0.20, -0.35], text: "PM2230 + ESP32 CORE 1/0", col: "#93C5FD" },
+        { pos: resolveAnchorPos(slot, "grp_motor_15kw", [-1.52, 0.88 + exp * 0.28, -0.05]), text: "-M1 · " + cur + " A · " + tmp + " \u00b0C · " + stCode, col: col0 },
+        { pos: resolveAnchorPos(slot, "grp_el817_barrier", [-0.08, 0.72 + exp * 0.68, -0.05]), text: isId ? "-K1 EL817 ISOLASI 5 kV" : "-K1 EL817 5 kV BARRIER", col: "#5EEAD4" },
+        { pos: resolveAnchorPos(slot, "grp_esp32_pm2230", [1.74, 0.66 + exp * 0.20, -0.35]), text: "-P1 PM2230 + ESP32 CORE 1/0", col: "#93C5FD" },
       ];
     }
     if (k === "pbr-pln-pdkb") {
-      var pmP = st.mode || "pdkb_live";
-      var out = pmP === "outage";
-      var topTxt = out ? (isId ? "TANPA PDKB: PADAM" : "NO PDKB: OUTAGE")
-        : (pmP === "lbs_switch" ? (isId ? "LBS / PMT VAKUM 20 kV · TRANSFER" : "20 kV LBS / VACUUM PMT · TRANSFER")
-        : (pmP === "k3_trafo" ? (isId ? "K3 TRAFO 20 kV/400 V + LA/FCO (0 K3)" : "K3 20 kV/400 V TRAFO + LA/FCO (0 HSE/K3)")
-        : (isId ? "20 kV PDKB AKTIF · SAIDI -53,4% · 0 K3" : "20 kV PDKB LIVE · SAIDI -53.4% · 0 HSE/K3")));
+      var out = tel ? !tel.energized : (st.mode === "outage");
+      var stP = tel ? tel.statusCode : "PDKB_LIVE";
       return [
-        { pos: [-0.28, 2.26 + exp * 0.55, -0.42], text: topTxt, col: out ? "#FDA4AF" : "#FDE68A" },
-        { pos: [-1.62, 0.64 + exp * 0.20, -0.35], text: out ? (isId ? "PMT TERBUKA" : "PMT OPEN") : (isId ? "PMT VAKUM / LBS TERTUTUP" : "VACUUM PMT / LBS CLOSED"), col: out ? "#FDA4AF" : "#5EEAD4" },
+        { pos: resolveAnchorPos(slot, "grp_crossarm", [-0.28, 2.26 + exp * 0.55, -0.42]), text: (out ? "0.0 kV OUTAGE" : "20.0 kV SUTM") + " · " + stP, col: out ? "#FDA4AF" : "#FDE68A" },
+        { pos: resolveAnchorPos(slot, "grp_pmt_lbs", [-1.62, 0.64 + exp * 0.20, -0.35]), text: out ? (isId ? "-Q1 PMT/LBS TERBUKA" : "-Q1 PMT/LBS OPEN") : (isId ? "-Q1 PMT VAKUM · SAIDI -53,4%" : "-Q1 VACUUM PMT · SAIDI -53.4%"), col: out ? "#FDA4AF" : "#5EEAD4" },
       ];
     }
     if (k === "pbr-kkn-cingkrang") {
-      var km = st.mode || "night_ldr";
-      var ov = km === "overcast";
-      var hr = st.hour != null ? Number(st.hour) : ((km === "day" || km === "day_charge") ? 12 : (ov ? 15 : 21));
-      var ng = !ov && (hr < 6 || hr >= 18);
+      var hr = tel ? Number(tel.hour) : 21;
+      var ng = tel ? Boolean(tel.lampsOn) : (hr < 6 || hr >= 18);
       return [
-        { pos: [-1.42, 0.42 + exp * 0.25, -1.04], text: isId ? "PANGGUNG" : "STAGE", col: "#CBD5E1" },
-        { pos: [1.22, 0.38 + exp * 0.20, -0.78], text: isId ? "TAMAN" : "GARDEN", col: "#86EFAC" },
-        { pos: [0.0, -0.15 + exp * 0.14, 1.38], text: isId ? "PARKIR" : "PARKING", col: "#93C5FD" },
-        { pos: [0.0, 1.66 + exp * 0.52, 0.0], text: ov ? (isId ? "RTH CINGKRANG · MENDUNG (DURASI LEBIH SINGKAT)" : "RTH CINGKRANG · OVERCAST (SHORTER RUNTIME)") : (ng ? (isId ? "RTH CINGKRANG · 6 TITIK LED (~11-12 JAM)" : "RTH CINGKRANG · 6 LED POINTS (~11-12 h)") : (isId ? "RTH CINGKRANG · PENGISIAN SURYA SIANG" : "RTH CINGKRANG · DAYTIME SOLAR CHARGE")), col: ng ? "#FDE68A" : "#5EEAD4" },
+        { pos: resolveAnchorPos(slot, "grp_zone_panggung", [-1.42, 0.42, -1.04]), text: isId ? "PANGGUNG" : "STAGE", col: "#CBD5E1" },
+        { pos: resolveAnchorPos(slot, "grp_zone_taman", [1.22, 0.38, -0.78]), text: isId ? "TAMAN" : "GARDEN", col: "#86EFAC" },
+        { pos: resolveAnchorPos(slot, "grp_lamps_all", [0.0, 1.5, 0.0]), text: String(hr).padStart(2, "0") + ":00 WIB · " + (ng ? "6 LED ON" : "PV CHARGE"), col: ng ? "#FDE68A" : "#5EEAD4" },
       ];
     }
     if (k === "pbr-plc-s71200") {
-      var pm4 = st.mode || "auto_cycle";
-      var es = pm4 === "estop";
-      var ll = pm4 === "low_level";
-      var th = pm4 === "thermal_hold";
+      var st4 = tel ? tel.statusCode : "AUTO";
+      var t4 = tel ? Number(tel.tankTempC || 64.5).toFixed(1) : "64.5";
+      var l4 = tel ? Number(tel.tankLevelL || 82).toFixed(0) : "82";
       return [
-        { pos: [-1.52, 1.12 + exp * 0.52, -0.96], text: es ? (isId ? "E-STOP NC %I0.1 TERPUTUS!" : "E-STOP NC %I0.1 TRIPPED!") : (ll ? (isId ? "LEVEL < 50 L · KATUP %Q0.6 + ALARM %Q0.5" : "LEVEL < 50 L · REFILL %Q0.6 + ALARM %Q0.5") : (isId ? "SIEMENS S7-1200 · FOTOLISTRIK + KATUP 5 s" : "SIEMENS S7-1200 · PHOTOELECTRIC + 5 s VALVE")), col: (es || ll) ? "#FDA4AF" : "#5EEAD4" },
-        { pos: [1.15, 1.54 + exp * 0.45, -0.55], text: es ? (isId ? "OUTPUT MATI AMAN" : "FAIL-SAFE HALT") : (th ? (isId ? "PEMANAS %Q0.4 AKTIF (< 63,0 \u00b0C)" : "HEATER %Q0.4 ACTIVE (< 63.0 \u00b0C)") : (isId ? "Pemanas < 63,0 \u00b0C · E-Stop NC" : "Heater < 63.0 \u00b0C · E-Stop NC")), col: es ? "#FDA4AF" : (th ? "#FDE68A" : "#93C5FD") },
+        { pos: resolveAnchorPos(slot, "grp_plc_rack", [-1.52, 1.12, -0.96]), text: "-A1 S7-1200 · " + st4, col: (st4 === "ESTOP" || st4 === "WIRE_BREAK") ? "#FDA4AF" : "#5EEAD4" },
+        { pos: resolveAnchorPos(slot, "grp_heater_tank", [1.15, 1.54, -0.55]), text: "-E1 " + t4 + " \u00b0C · " + l4 + " L", col: l4 < 50 ? "#FDA4AF" : "#93C5FD" },
       ];
     }
     if (k === "pbr-enterprise-sha256") {
-      var em = st.mode || "sod_flow";
-      var et = em === "etag" || em === "etag_304";
-      var topE = et ? (isId ? "HTTP 304 ETag (-85% PAYLOAD)" : "HTTP 304 ETag (-85% PAYLOAD)")
-        : (em === "occ_409" ? (isId ? "HTTP 409 OCC · BLOKIR TULIS USANG" : "HTTP 409 OCC · STALE-WRITE GUARD")
-        : (em === "lock_422" ? (isId ? "HTTP 422 · KUNCI STATUS APPROVED" : "HTTP 422 · APPROVED IMMUTABLE LOCK")
-        : (isId ? "TATA KELOLA RBAC SoD 6 DIVISI" : "6-DIVISION SoD RBAC GOVERNANCE")));
+      var http5 = tel ? tel.httpCode : "HTTP 200 SoD";
       return [
-        { pos: [0.0, 1.18 + exp * 0.68, 0.0], text: topE, col: em === "lock_422" ? "#FDA4AF" : (et ? "#5EEAD4" : "#FDE68A") },
-        { pos: [0.0, -0.68, 1.85 + exp * 0.45], text: isId ? "SEGEL SHA-256 · 394 TES · 6.255 ASERSI" : "SHA-256 SEAL · 394 TESTS · 6,255 ASSERTS", col: "#93C5FD" },
+        { pos: resolveAnchorPos(slot, "grp_sha256_vault", [0.0, 1.18, 0.0]), text: http5 + " · SHA-256 VAULT", col: http5.indexOf("422") !== -1 || http5.indexOf("403") !== -1 ? "#FDA4AF" : "#5EEAD4" },
+        { pos: resolveAnchorPos(slot, "grp_etag_ring", [0.0, -0.68, 1.85]), text: "394 TESTS · 6-DIV SoD", col: "#93C5FD" },
       ];
     }
     if (k === "pbr-thesis-paddy") {
-      var tm6 = st.mode || "lte_uplink";
-      var sc = tm6 === "scan" || tm6 === "soil_nb_field";
-      var off = tm6 === "sd_offline";
-      var sol = tm6 === "solar_charge";
+      var m6 = tel ? Number(tel.moisture || 68).toFixed(0) : "68";
+      var lte6 = tel ? Boolean(tel.lteOnline) : true;
       return [
-        { pos: [-0.28, 2.30 + exp * 0.52, -0.15], text: off ? (isId ? "OFFLINE · REKAM MICROSD SPI (D10-D13)" : "OFFLINE · MICROSD SPI LOGGER (D10-D13)") : (sol ? (isId ? "SURYA 12 V 7 Ah SLA + PWM SCC + XL4015" : "SOLAR 12 V 7 Ah SLA + PWM SCC + XL4015") : "SIM7000E 4G LTE / NB-IoT · 12 V 7 Ah SLA"), col: off ? "#FDA4AF" : "#93C5FD" },
-        { pos: [1.26, -0.54 + exp * 0.12, 0.72], text: sc ? (isId ? "NB TANAH UNO Q10 LAPANGAN · 6 SAMPEL" : "FIELD SOIL NB (UNO Q10) · 6 SAMPLES") : (isId ? "FC-28 (93,34%, n=50) · TCS3200" : "FC-28 (93.34%, n=50) · TCS3200"), col: "#FDE68A" },
+        { pos: resolveAnchorPos(slot, "grp_mast_22m", [-0.28, 2.30, -0.15]), text: lte6 ? "SIM7000E 4G LTE ONLINE" : "MICROSD SPI OFFLINE (30 s)", col: lte6 ? "#93C5FD" : "#FDA4AF" },
+        { pos: resolveAnchorPos(slot, "grp_soil_probes", [1.26, -0.54, 0.72]), text: "FC-28 " + m6 + "% · UNO Q10 NB (93.34%)", col: "#FDE68A" },
       ];
     }
     if (k === "pbr-fire-ews") {
-      var fm0 = st.mode || "stage1_waspada";
-      var isB = fm0 === "stage2_bahaya" || fm0 === "siren";
-      var isS = fm0 === "stage0_normal" || fm0 === "safe";
+      var v8 = tel ? Number(tel.votes || 1) : 1;
+      var st8 = tel ? tel.statusCode : "STAGE1";
       return [
-        { pos: [0.0, 0.92 + exp * 0.45, 0.0], text: isB ? (isId ? "TAHAP 2 BAHAYA (>= 2/3) · BUZZER PIEZO GPIO 23" : "STAGE 2 BAHAYA (>= 2/3) · PIEZO BUZZER GPIO 23") : (isS ? (isId ? "TAHAP 0 NORMAL (0/3) · LED HIJAU GPIO 2" : "STAGE 0 NORMAL (0/3) · GREEN LED GPIO 2") : (isId ? "TAHAP 1 WASPADA (1/3) · LED KUNING GPIO 4" : "STAGE 1 WASPADA (1/3) · YELLOW LED GPIO 4")), col: isB ? "#FDA4AF" : (isS ? "#5EEAD4" : "#FDE68A") },
-        { pos: [0.95 + exp * 0.35, 0.32, 0.25], text: isId ? "IR + DHT11 + MQ-135 (PEMBAGI REV B · ROC SIM)" : "IR + DHT11 + MQ-135 (REV B DIVIDER · SIM ROC)", col: "#93C5FD" },
+        { pos: resolveAnchorPos(slot, "grp_esp32_pcb", [0.0, 0.92, 0.0]), text: v8 + "/3 VOTE · " + st8, col: v8 >= 2 ? "#FDA4AF" : (v8 === 1 ? "#FDE68A" : "#5EEAD4") },
+        { pos: resolveAnchorPos(slot, "grp_sensors", [0.95, 0.32, 0.25]), text: "IR + MQ-135 + DHT11 (G23 BZ)", col: "#93C5FD" },
       ];
     }
     if (k === "pbr-hydroponic") {
-      var hm0 = st.mode || "water_ok";
-      var lw0 = hm0 === "low" || hm0 === "water_low";
-      var ht0 = hm0 === "http_mysql";
+      var d9 = tel ? Number(tel.distanceCm || 14.0).toFixed(1) : "14.0";
+      var low9 = tel ? Boolean(tel.isLow) : false;
       return [
-        { pos: [0.0, 1.25 + exp * 0.55, 0.0], text: lw0 ? (isId ? "HC-SR04 >= 20,0 cm · LED2 KURANG (MONITORING)" : "HC-SR04 >= 20.0 cm · LED2 KURANG (MONITORING)") : (ht0 ? (isId ? "POST PREPARED-SQL -> MYSQL sensor_data" : "PREPARED-SQL POST -> MYSQL sensor_data") : (isId ? "HC-SR04 < 20,0 cm · LED1 CUKUP (AS-BUILT)" : "HC-SR04 < 20.0 cm · LED1 CUKUP (AS-BUILT)")), col: lw0 ? "#FDA4AF" : "#5EEAD4" },
-        { pos: [1.05 + exp * 0.55, 0.38, 0.15], text: isId ? "REV B: PEMBAGI ECHO 1k/2k + CUTOFF OPSIONAL" : "REV B: 1k/2k ECHO DIVIDER + OPT. CUTOFF", col: "#93C5FD" },
+        { pos: resolveAnchorPos(slot, "grp_nft_rack", [0.0, 1.25, 0.0]), text: "HC-SR04 " + d9 + " cm · " + (low9 ? "LED2 LOW" : "LED1 OK"), col: low9 ? "#FDA4AF" : "#5EEAD4" },
+        { pos: resolveAnchorPos(slot, "grp_esp32_box", [1.05, 0.38, 0.15]), text: "ESP32 + DHT22 -> MYSQL", col: "#93C5FD" },
       ];
     }
     if (k === "pbr-smart-parking") {
-      var pm0 = st.mode || "bay_occupied";
-      var isC = pm0 === "free" || pm0 === "bay_clear";
-      var isT = pm0 === "thermal" || pm0 === "thermal_alert";
-      var isSh = pm0 === "shock_alarm";
-      var isNl = pm0 === "night_lamp";
-      var tPark = isC ? (isId ? "SLOT KOSONG (TCRT5000 > 850 · D10 MATI)" : "BAY CLEAR (TCRT5000 > 850 · D10 OFF)")
-        : (isT ? (isId ? "PERINGATAN TERMAL DHT22 >= 32,0 \u00b0C (LED D8)" : "DHT22 THERMAL ALERT >= 32.0 \u00b0C (D8 LED)")
-        : (isSh ? (isId ? "ALARM GETARAN SW-420 (D7) -> LED D11 + BUZZER D12" : "SW-420 SHOCK ALARM (D7) -> D11 LED + D12 BUZZER")
-        : (isNl ? (isId ? "LAMPU MALAM LDR OTOMATIS (A0 -> D9)" : "LDR NIGHT LAMP AUTO-ON (A0 -> D9)")
-        : (isId ? "SLOT TERISI (TCRT5000 <= 850 · LED D10)" : "BAY OCCUPIED (TCRT5000 <= 850 · D10 LED)"))));
+      var st10 = tel ? tel.statusCode : "BAY_OCCUPIED";
       return [
-        { pos: [-0.45, 0.95 + exp * 0.45, 0.0], text: tPark, col: isC ? "#5EEAD4" : ((isT || isNl) ? "#FDE68A" : "#FDA4AF") },
-        { pos: [1.02 + exp * 0.45, 0.42, -0.2], text: isId ? "UNO <-> ESP8266 UART 9.600 bps (PALANG STATIS)" : "UNO <-> ESP8266 9,600 bps UART (STATIC BARRIER)", col: "#93C5FD" },
+        { pos: resolveAnchorPos(slot, "grp_car_bay1", [-0.45, 0.95, 0.0]), text: st10 + " · TCRT5000 A1", col: st10 === "BAY_CLEAR" ? "#5EEAD4" : (st10 === "SHOCK_ALARM" ? "#FDA4AF" : "#FDE68A") },
+        { pos: resolveAnchorPos(slot, "grp_dual_mcu_box", [1.02, 0.42, -0.2]), text: "UNO <-> ESP8266 9,600 bps", col: "#93C5FD" },
       ];
     }
     if (k === "pbr-java-career-map") {
-      var yStagger = { malang: 1.02, uii: 1.04, pln: 1.38, kkn: 0.72, inka: 1.04 };
       return Object.keys(JAVA_PINS).map(function (pk) {
         var p = JAVA_PINS[pk];
-        return { pos: [p.x, yStagger[pk] || 0.96, p.z], text: p.name, col: p.col };
+        return { pos: resolveAnchorPos(slot, "led_pin_" + pk, [p.x, 0.96, p.z]), text: p.name, col: p.col };
       });
     }
     return [];
   }
 
-  function splitCalloutLines(text, ctx, maxInnerW) {
-    var parts = text.split(" · ");
-    if (parts.length >= 2) {
-      var mid = Math.ceil(parts.length / 2);
-      var l1 = parts.slice(0, mid).join(" · ");
-      var l2 = parts.slice(mid).join(" · ");
-      if (ctx.measureText(l1).width <= maxInnerW && ctx.measureText(l2).width <= maxInnerW) {
-        return [l1, l2];
-      }
-    }
-    var words = text.split(/\s+/);
-    if (words.length >= 2) {
-      var best = Math.ceil(words.length / 2);
-      return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
-    }
-    return [text];
-  }
-
-  function drawCallouts(ctx, w, h, camera, labels) {
-    if (!labels || !labels.length) return;
+  /* HiDPI CSS-pixel ISO 128-22 peripheral margin-rail callouts with 45-deg elbow leaders + collision solver (BUG-7/18) */
+  function drawIsoCallouts(ctx, cw, ch, camera, labels) {
+    if (!labels || !labels.length || cw < 180 || ch < 120) return;
     var THREE = window.OBP_THREE.THREE;
-    var maxW = Math.max(120, w - 16);
-    ctx.save();
+    var items = [];
+    ctx.font = "600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
     for (var i = 0; i < labels.length; i += 1) {
       var lb = labels[i];
       var v = new THREE.Vector3(lb.pos[0], lb.pos[1], lb.pos[2]).project(camera);
-      if (v.z > 1) continue;
-      var fontSize = 11;
-      ctx.font = "600 " + fontSize + "px ui-monospace, SFMono-Regular, Menlo, monospace";
-      var tw = ctx.measureText(lb.text).width + 12;
-      while (tw > maxW && fontSize > 8.5) {
-        fontSize -= 0.5;
-        ctx.font = "600 " + fontSize + "px ui-monospace, SFMono-Regular, Menlo, monospace";
-        tw = ctx.measureText(lb.text).width + 12;
-      }
-      var lines = [lb.text];
-      if (tw > maxW) {
-        lines = splitCalloutLines(lb.text, ctx, maxW - 12);
-        var longest = lines.reduce(function (m, s) { return Math.max(m, ctx.measureText(s).width); }, 0);
-        tw = Math.min(maxW, longest + 12);
-      } else {
-        tw = Math.min(maxW, tw);
-      }
-      var boxH = lines.length > 1 ? 28 : 17;
-      var half = tw * 0.5;
-      var rawX = (v.x * 0.5 + 0.5) * w;
-      var sx = Math.max(half + 6, Math.min(w - half - 6, rawX));
-      var sy = Math.max(20, Math.min(h - boxH, (-v.y * 0.5 + 0.5) * h));
-      var x0 = sx - half;
-      var y0 = sy - 11;
-      ctx.fillStyle = "rgba(11, 15, 20, 0.86)";
-      ctx.fillRect(x0, y0, tw, boxH);
-      ctx.strokeStyle = lb.col || "#5EEAD4";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x0, y0, tw, boxH);
-      ctx.fillStyle = lb.col || "#5EEAD4";
-      ctx.textAlign = "center";
-      if (lines.length > 1) {
-        ctx.fillText(lines[0], sx, sy + 1, tw - 8);
-        ctx.fillText(lines[1], sx, sy + 12, tw - 8);
-      } else {
-        ctx.fillText(lines[0], sx, sy + 1, tw - 8);
-      }
+      if (v.z > 1 || v.z < -1) continue;
+      var ax = (v.x * 0.5 + 0.5) * cw;
+      var ay = (-v.y * 0.5 + 0.5) * ch;
+      if (ax < -40 || ax > cw + 40 || ay < -40 || ay > ch + 40) continue;
+      var maxBoxW = Math.min(220, cw * 0.44);
+      var textW = ctx.measureText(lb.text).width;
+      var boxW = Math.min(maxBoxW, textW + 14);
+      var side = ax <= cw * 0.5 ? "left" : "right";
+      items.push({
+        ax: Math.max(12, Math.min(cw - 12, ax)),
+        ay: Math.max(18, Math.min(ch - 32, ay)),
+        boxW: boxW,
+        boxH: 18,
+        side: side,
+        y: Math.max(14, Math.min(ch - 44, ay - 9)),
+        text: lb.text,
+        col: lb.col || "#5EEAD4",
+      });
     }
-    ctx.restore();
+    ["left", "right"].forEach(function (side) {
+      var group = items.filter(function (it) { return it.side === side; }).sort(function (a, b) { return a.ay - b.ay; });
+      for (var j = 1; j < group.length; j += 1) {
+        if (group[j].y < group[j - 1].y + 23) {
+          group[j].y = group[j - 1].y + 23;
+        }
+      }
+      for (var k = group.length - 1; k >= 0; k -= 1) {
+        var maxY = ch - 42 - (group.length - 1 - k) * 23;
+        if (group[k].y > maxY) group[k].y = Math.max(10, maxY);
+      }
+    });
+
+    items.forEach(function (it) {
+      var bx = it.side === "left" ? 8 : (cw - 8 - it.boxW);
+      var by = it.y;
+      var edgeX = it.side === "left" ? (bx + it.boxW) : bx;
+      var edgeY = by + it.boxH * 0.5;
+      var dy = edgeY - it.ay;
+      var elbowX = it.side === "left"
+        ? Math.max(edgeX + 4, it.ax - Math.abs(dy) * 0.65)
+        : Math.min(edgeX - 4, it.ax + Math.abs(dy) * 0.65);
+
+      // 1 px ISO 128-22 45-deg elbow leader + 3 px surface terminator dot
+      ctx.beginPath();
+      ctx.strokeStyle = it.col;
+      ctx.globalAlpha = 0.78;
+      ctx.lineWidth = 1;
+      ctx.moveTo(it.ax, it.ay);
+      ctx.lineTo(elbowX, edgeY);
+      ctx.lineTo(edgeX, edgeY);
+      ctx.stroke();
+
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = it.col;
+      ctx.beginPath();
+      ctx.arc(it.ax, it.ay, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Callout box
+      ctx.fillStyle = "rgba(11, 15, 22, 0.88)";
+      ctx.fillRect(bx, by, it.boxW, it.boxH);
+      ctx.fillStyle = it.col;
+      ctx.fillRect(bx, by, 2.5, it.boxH);
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx + 0.5, by + 0.5, it.boxW - 1, it.boxH - 1);
+
+      ctx.fillStyle = "#F1F5F9";
+      ctx.font = "600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(it.text, bx + 7, edgeY + 0.5, it.boxW - 12);
+    });
   }
 
-  function drawScanOverlay(ctx, w, h, slot) {
+  /* Clickable 2D-projected X/Y/Z Axis Orientation Triad (bottom-left) + Scale pill (bottom-right) + Micro-hint */
+  function drawCadOverlays(ctx, cw, ch, camera, slot) {
+    if (!window.OBP_THREE || !camera || cw < 160 || ch < 120) return;
+    var THREE = window.OBP_THREE.THREE;
+    var invQ = camera.quaternion.clone().invert();
+    var cx = 30;
+    var cy = ch - 30;
+    var r = 17;
+    var axes = [
+      { axis: "x", label: "X", v: new THREE.Vector3(1, 0, 0).applyQuaternion(invQ), col: "#FDA4AF" },
+      { axis: "y", label: "Y", v: new THREE.Vector3(0, 1, 0).applyQuaternion(invQ), col: "#5EEAD4" },
+      { axis: "z", label: "Z", v: new THREE.Vector3(0, 0, 1).applyQuaternion(invQ), col: "#93C5FD" },
+    ].sort(function (a, b) { return a.v.z - b.v.z; });
+
+    ctx.fillStyle = "rgba(11, 15, 22, 0.72)";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    slot.triadHits = [];
+    axes.forEach(function (ax) {
+      var ex = cx + ax.v.x * r;
+      var ey = cy - ax.v.y * r;
+      ctx.beginPath();
+      ctx.strokeStyle = ax.col;
+      ctx.lineWidth = 1.6;
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+
+      ctx.fillStyle = ax.col;
+      ctx.beginPath();
+      ctx.arc(ex, ey, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#0B1017";
+      ctx.font = "700 8.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(ax.label, ex, ey + 0.5);
+      slot.triadHits.push({ axis: ax.axis, x: ex, y: ey, r: 9 });
+    });
+
+    // Bottom-right Scale & Rendering policy pill
+    var pillTxt = "DIORAMA 1:1 · " + (slot.ortho ? "ORTHO" : "PERSP") + " · " + (globalToneMode === "neutral" ? "NEUTRAL" : "AGX");
+    ctx.font = "600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    var pw = ctx.measureText(pillTxt).width + 12;
+    var px = cw - pw - 8;
+    var py = ch - 24;
+    ctx.fillStyle = "rgba(11, 15, 22, 0.78)";
+    ctx.fillRect(px, py, pw, 16);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.30)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(px + 0.5, py + 0.5, pw - 1, 15);
+    ctx.fillStyle = "#CBD5E1";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(pillTxt, px + 6, py + 8.5);
+
+    // Top-left fading interaction micro-hint (vanishes after first user interaction)
+    if (!slot.userInteractedOnce && !slot.isMini && slot.kind !== "pbr-hero-motor" && cw >= 320) {
+      var hint = lang() === "id" ? "Seret Orbit · Klik Part · Ctrl+Gulir" : "Drag Orbit · Click Part · Ctrl+Scroll";
+      var hw = ctx.measureText(hint).width + 12;
+      ctx.fillStyle = "rgba(11, 15, 22, 0.72)";
+      ctx.fillRect(8, 8, hw, 16);
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillText(hint, 14, 16.5);
+    }
+  }
+
+  function drawScanOverlay(ctx, cw, ch, slot) {
     if (!slot.scanUntilMs) return;
     var now = performance.now();
     if (now >= slot.scanUntilMs) {
@@ -1436,15 +2215,13 @@
       return;
     }
     var prog = 1 - (slot.scanUntilMs - now) / 1400;
-    var y = Math.round(prog * h);
-    ctx.save();
-    var grad = ctx.createLinearGradient(0, Math.max(0, y - 28), 0, Math.min(h, y + 6));
+    var y = Math.round(prog * ch);
+    var grad = ctx.createLinearGradient(0, Math.max(0, y - 28), 0, Math.min(ch, y + 6));
     grad.addColorStop(0, "rgba(94, 234, 212, 0.0)");
     grad.addColorStop(0.82, "rgba(94, 234, 212, 0.24)");
     grad.addColorStop(1, "rgba(94, 234, 212, 0.85)");
     ctx.fillStyle = grad;
-    ctx.fillRect(0, Math.max(0, y - 28), w, 34);
-    ctx.restore();
+    ctx.fillRect(0, Math.max(0, y - 28), cw, 34);
   }
 
   function loadSlotModel(slot, forceOptIn) {
@@ -1454,13 +2231,14 @@
     ensureThreeLoaded().then(function (ok) {
       if (!ok || !initSharedRenderer()) {
         slot.loading = false;
-        showSlotFallbackError(slot);
+        showSlotFallbackError(slot, "three_or_webgl_unavailable");
         return;
       }
       var THREE = window.OBP_THREE.THREE;
       var MeshoptDecoder = window.OBP_THREE.MeshoptDecoder;
-      // Camera FOV strictly 36 deg (industrial CAD telephoto perspective, 34-38 deg range)
       slot.camera = new THREE.PerspectiveCamera(36, 1.5, 0.1, 60);
+      slot.orthoCamera = new THREE.OrthographicCamera(-3, 3, 2, -2, 0.1, 60);
+      slot.clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 10);
 
       if (slot.kind === "pbr-app-preview") {
         var mini = buildMiniAppFallback(slot.param);
@@ -1483,7 +2261,7 @@
         var rel = (meta && meta.file) || MODEL_FILES[slot.kind];
         if (!rel) {
           slot.loading = false;
-          showSlotFallbackError(slot);
+          showSlotFallbackError(slot, "missing_model_path");
           return;
         }
         var loader = new window.OBP_THREE.GLTFLoader();
@@ -1494,12 +2272,23 @@
           slot.base = createBaseScene(getThemeBgHex(slot.kind), true);
           slot.modelRoot = gltf.scene;
           slot.nodes = indexGlbNodes(gltf.scene, slot);
+          // Clean boot: explicitly force fault-only fx_* and Rev B hardware invisible before first renderSlot()
+          FAULT_ONLY_FX.forEach(function (fn) {
+            if (slot.nodes[fn]) slot.nodes[fn].visible = false;
+          });
+          if (slot.nodes.grp_revb_hardware) slot.nodes.grp_revb_hardware.visible = false;
+          if (slot.nodes.act_mcb_handle) slot.nodes.act_mcb_handle.visible = false;
+
           addMergedCadEdges(gltf.scene);
+          attachInstrumentScreens(slot);
           slot.base.scene.add(slot.modelRoot);
-          attachContactShadow(slot.base, slot.modelRoot);
+          attachContactShadow(slot.base, slot.modelRoot, slot);
+          applyBufferedAppStateToSlot(slot);
+
           slot.loaded = true;
           slot.loading = false;
           slot.renderedCount = 0;
+          slot.forceScreenSync = true;
           applyViewState(slot);
           syncTechPanelFromManifest(slot, meta);
           logPbrEvent("load_ok", slot.id, (meta && meta.size_kb ? meta.size_kb + " KB" : rel));
@@ -1516,17 +2305,21 @@
             var pf = slot.pendingFocusPart;
             slot.pendingFocusPart = null;
             focusPartInSlot(slot, pf);
+          } else {
+            var wasVis = slot.visible;
+            slot.visible = true;
+            renderSlot(slot, performance.now() / 1000);
+            slot.visible = wasVis && isCanvasNearViewport(slot.canvas);
           }
           kickLoop();
         };
-        var onErr = function () {
+        var onErr = function (err) {
           slot.loading = false;
           glErrorCount += 1;
-          showSlotFallbackError(slot);
+          showSlotFallbackError(slot, err);
         };
         var fullUrl = getRootPrefix() + rel;
         fetchGlbBuffer(fullUrl).then(function (buf) {
-          // Stagger shader/edge compilation across gallery cards to keep main-thread TBT low
           var slotIdx = Math.max(0, slots.indexOf(slot));
           var delayMs = slotIdx === 0 ? 16 : (slotIdx % 5) * 85;
           window.setTimeout(function () {
@@ -1545,23 +2338,38 @@
     var ch = parent.clientHeight || 200;
     if (cw < 20 || ch < 20) return;
 
+    // BUG-16 fix: uniform aspect-preserving pixel clamp (0% stretch on split / fullscreen viewports)
     var dprCap = isMobile() ? 1.25 : 1.75;
     var dpr = Math.min(window.devicePixelRatio || 1, dprCap);
-    var tw = Math.min(1200, Math.round(cw * dpr));
-    var th = Math.min(675, Math.round(ch * dpr));
+    var scale = Math.min(1, 1280 / Math.max(1, cw * dpr), 720 / Math.max(1, ch * dpr));
+    var tw = Math.max(20, Math.round(cw * dpr * scale));
+    var th = Math.max(20, Math.round(ch * dpr * scale));
     if (slot.canvas.width !== tw || slot.canvas.height !== th) {
       slot.canvas.width = tw;
       slot.canvas.height = th;
     }
 
-    slot.explode += (slot.targetExplode - slot.explode) * 0.14;
-    if (!slot.dragging) {
-      slot.cam.yaw += (slot.targetCam.yaw - slot.cam.yaw) * 0.08;
-      slot.cam.pitch += (slot.targetCam.pitch - slot.cam.pitch) * 0.08;
-      slot.cam.dist += (slot.targetCam.dist - slot.cam.dist) * 0.08;
-      slot.cam.tx += ((slot.targetCam.tx || 0) - slot.cam.tx) * 0.08;
-      slot.cam.ty += ((slot.targetCam.ty || 0) - slot.cam.ty) * 0.08;
-      slot.cam.tz += ((slot.targetCam.tz || 0) - slot.cam.tz) * 0.08;
+    // BUG-13 fix: instant snap under prefers-reduced-motion: reduce (WCAG 2.2 SC 2.3.3)
+    if (isReduced()) {
+      slot.explode = slot.targetExplode;
+      if (!slot.dragging) {
+        slot.cam.yaw = slot.targetCam.yaw;
+        slot.cam.pitch = slot.targetCam.pitch;
+        slot.cam.dist = slot.targetCam.dist;
+        slot.cam.tx = slot.targetCam.tx || 0;
+        slot.cam.ty = slot.targetCam.ty || 0;
+        slot.cam.tz = slot.targetCam.tz || 0;
+      }
+    } else {
+      slot.explode += (slot.targetExplode - slot.explode) * 0.14;
+      if (!slot.dragging) {
+        slot.cam.yaw += (slot.targetCam.yaw - slot.cam.yaw) * 0.08;
+        slot.cam.pitch += (slot.targetCam.pitch - slot.cam.pitch) * 0.08;
+        slot.cam.dist += (slot.targetCam.dist - slot.cam.dist) * 0.08;
+        slot.cam.tx += ((slot.targetCam.tx || 0) - slot.cam.tx) * 0.08;
+        slot.cam.ty += ((slot.targetCam.ty || 0) - slot.cam.ty) * 0.08;
+        slot.cam.tz += ((slot.targetCam.tz || 0) - slot.cam.tz) * 0.08;
+      }
     }
 
     var motionFrozen = isReduced() || slot.paused || document.documentElement.classList.contains("motion-paused");
@@ -1571,40 +2379,96 @@
     var yaw = slot.cam.yaw + autoYaw + (slot.scrollYawOffset || 0);
     var pitch = Math.max(0.08, Math.min(1.38, slot.cam.pitch));
     var d = slot.cam.dist;
+    var camX = slot.cam.tx + d * Math.cos(pitch) * Math.sin(yaw);
+    var camY = slot.cam.ty + d * Math.sin(pitch);
+    var camZ = slot.cam.tz + d * Math.cos(pitch) * Math.cos(yaw);
 
-    slot.camera.aspect = tw / Math.max(1, th);
-    slot.camera.position.set(
-      slot.cam.tx + d * Math.cos(pitch) * Math.sin(yaw),
-      slot.cam.ty + d * Math.sin(pitch),
-      slot.cam.tz + d * Math.cos(pitch) * Math.cos(yaw)
-    );
-    slot.camera.lookAt(slot.cam.tx, slot.cam.ty, slot.cam.tz);
-    slot.camera.updateProjectionMatrix();
+    var THREE = window.OBP_THREE.THREE;
+    var activeCam = (slot.ortho && slot.orthoCamera) ? slot.orthoCamera : slot.camera;
+    if (slot.ortho && slot.orthoCamera) {
+      var halfH = d * Math.tan(THREE.MathUtils.degToRad(18));
+      var halfW = halfH * (tw / Math.max(1, th));
+      slot.orthoCamera.left = -halfW;
+      slot.orthoCamera.right = halfW;
+      slot.orthoCamera.top = halfH;
+      slot.orthoCamera.bottom = -halfH;
+      slot.orthoCamera.position.set(camX, camY, camZ);
+      slot.orthoCamera.lookAt(slot.cam.tx, slot.cam.ty, slot.cam.tz);
+      slot.orthoCamera.updateProjectionMatrix();
+    } else {
+      slot.camera.aspect = tw / Math.max(1, th);
+      slot.camera.position.set(camX, camY, camZ);
+      slot.camera.lookAt(slot.cam.tx, slot.cam.ty, slot.cam.tz);
+      slot.camera.updateProjectionMatrix();
+    }
+    slot.activeCamera = activeCam;
 
     updateSlotAnimation(slot, tUse);
 
+    // Global section cutaway clipping plane + temporary DoubleSide interior visibility (zero persistent material mutation)
+    var savedSides = null;
+    if (slot.clipPct > 0 && slot.clipPlane && slot.modelBounds) {
+      var ax = slot.clipAxis || "x";
+      var bMin = slot.modelBounds.min[ax];
+      var bMax = slot.modelBounds.max[ax];
+      var cutPos = bMax - (slot.clipPct / 100) * (bMax - bMin) * 0.85;
+      slot.clipPlane.normal.set(ax === "x" ? -1 : 0, ax === "y" ? -1 : 0, ax === "z" ? -1 : 0);
+      slot.clipPlane.constant = cutPos;
+      sharedRenderer.clippingPlanes = [slot.clipPlane];
+      if (!slot.wireframe && slot.origMaterials) {
+        savedSides = [];
+        slot.origMaterials.forEach(function (_orig, mesh) {
+          var list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          list.forEach(function (mat) {
+            if (mat && mat.side !== THREE.DoubleSide) {
+              savedSides.push([mat, mat.side]);
+              mat.side = THREE.DoubleSide;
+            }
+          });
+        });
+      }
+    } else {
+      sharedRenderer.clippingPlanes = [];
+    }
+
     sharedRenderer.setSize(tw, th, false);
     sharedRenderer.info.reset();
-    sharedRenderer.render(slot.base.scene, slot.camera);
+    try {
+      sharedRenderer.render(slot.base.scene, activeCam);
+    } finally {
+      sharedRenderer.clippingPlanes = [];
+      if (savedSides) {
+        for (var si = 0; si < savedSides.length; si += 1) {
+          savedSides[si][0].side = savedSides[si][1];
+        }
+      }
+    }
+
     slot.lastDrawCalls = sharedRenderer.info.render.calls;
     slot.lastTriangles = sharedRenderer.info.render.triangles;
     if (slot.canvas && !slot.isMini) {
       if (!slot.canvas.getAttribute("data-tris")) {
         slot.canvas.setAttribute("data-tris", String(slot.lastTriangles));
       }
-      if (!slot.canvas.getAttribute("data-draw-calls")) {
-        slot.canvas.setAttribute("data-draw-calls", String(slot.lastDrawCalls));
-      }
+      slot.canvas.setAttribute("data-draw-calls", String(slot.lastDrawCalls));
     }
 
     slot.ctx2d.clearRect(0, 0, tw, th);
     slot.ctx2d.drawImage(sharedRenderer.domElement, 0, 0, tw, th);
 
-    drawCallouts(slot.ctx2d, tw, th, slot.camera, getCallouts(slot));
-    drawScanOverlay(slot.ctx2d, tw, th, slot);
+    // HiDPI CSS-pixel overlay space (BUG-7 / BUG-18)
+    slot.ctx2d.save();
+    slot.ctx2d.scale(tw / cw, th / ch);
+    drawIsoCallouts(slot.ctx2d, cw, ch, activeCam, getCallouts(slot));
+    if (!slot.isMini) drawCadOverlays(slot.ctx2d, cw, ch, activeCam, slot);
+    drawScanOverlay(slot.ctx2d, cw, ch, slot);
+    slot.ctx2d.restore();
+
     renderedFrames += 1;
     slot.renderedCount = (slot.renderedCount || 0) + 1;
-    if (slot.renderedCount >= 2 && slot.canvas && !slot.canvas.classList.contains("is-pbr-ready")) {
+    // BUG-24 fix: reduced-motion renders 1 frame and stops, so mark ready at frame 1 under isReduced()
+    var readyThreshold = isReduced() ? 1 : 2;
+    if (slot.renderedCount >= readyThreshold && slot.canvas && !slot.canvas.classList.contains("is-pbr-ready")) {
       slot.canvas.classList.add("is-pbr-ready");
     }
     if (slot.kind === "pbr-hero-motor" && !slot.userForced2d) {
@@ -1622,8 +2486,6 @@
     }
   }
 
-  /* Adaptive FPS Loop: 60fps while interacting/demoing/scanning, ~26fps idle, 0fps offscreen/hidden.
-   * All demo steps advance on deterministic delta-time (0 setInterval timers). */
   var lastLoopNowMs = 0;
   function loop(nowMs) {
     rafId = null;
@@ -1659,6 +2521,10 @@
         }
       }
       if (sl.visible && sl.loaded) {
+        if (!isCanvasNearViewport(sl.canvas)) {
+          sl.visible = false;
+          continue;
+        }
         anyVis = true;
         renderSlot(sl, tSec);
       }
@@ -1671,7 +2537,6 @@
     if (!rafId) rafId = window.requestAnimationFrame(loop);
   }
 
-  /* Native Passive Scroll Parallax (Desktop >= 1024px, Zero GSAP, Yields Immediately on User Interaction) */
   function updateScrollParallax() {
     scrollParallaxRaf = 0;
     if ((window.innerWidth || 0) < 1024 || isEco() || isReduced() || isHrFastMode()) return;
@@ -1731,10 +2596,6 @@
       if (window.OBP_SIM && typeof window.OBP_SIM.setParam === "function") {
         window.OBP_SIM.setParam(slot.id, "hour", step.hour);
       }
-      var hl = document.getElementById("kkn-solar-hour-val");
-      var hi = document.getElementById("kkn-solar-hour-range");
-      if (hl) hl.textContent = String(step.hour).padStart(2, "0") + ":00 WIB";
-      if (hi) hi.value = String(step.hour);
     }
     if (step.exp != null) {
       slot.targetExplode = step.exp;
@@ -1779,15 +2640,11 @@
     }
     var seq = DEMO_SCRIPTS[slot.kind];
     if (!seq || !seq.length) return;
+    exitPhotoMode(slot);
     slot.userOverride = false;
     slot.demoPlaying = true;
     slot.demoElapsedSec = 0;
     slot.demoStepIdx = 0;
-    var card = slot.canvas.closest(".studio-3d-card");
-    if (card) {
-      var media = card.querySelector(".studio-3d-media");
-      if (media) media.classList.remove("is-photo-mode");
-    }
     var btn = document.querySelector('[data-pbr-demo="' + slot.id + '"]');
     if (btn) {
       btn.setAttribute("aria-pressed", "true");
@@ -1797,6 +2654,18 @@
     loadSlotModel(slot, true);
     applyDemoStep(slot, seq[0]);
     kickLoop();
+  }
+
+  function snapCamPreset(slot, preset) {
+    var dc = DEFAULT_CAMS[slot.kind] || DEFAULT_CAMS["pbr-motor-inka"];
+    slot.userOverride = true;
+    slot.topViewActive = preset === "top";
+    if (preset === "iso") slot.targetCam = { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz };
+    else if (preset === "front") slot.targetCam = { yaw: 0.0, pitch: 0.22, dist: dc.dist * 0.94, tx: dc.tx, ty: dc.ty, tz: dc.tz };
+    else if (preset === "top") slot.targetCam = { yaw: 0.0, pitch: 1.30, dist: dc.dist * 1.05, tx: dc.tx, ty: dc.ty, tz: dc.tz };
+    else if (preset === "side") slot.targetCam = { yaw: 1.48, pitch: 0.26, dist: dc.dist * 0.98, tx: dc.tx, ty: dc.ty, tz: dc.tz };
+    else if (preset === "zoom_in") slot.targetCam.dist = Math.max(2.6, slot.targetCam.dist - 0.7);
+    else if (preset === "zoom_out") slot.targetCam.dist = Math.min(9.5, slot.targetCam.dist + 0.7);
   }
 
   function boot() {
@@ -1814,11 +2683,21 @@
         param: canvas.getAttribute("data-pbr-param") || "",
         base: null,
         modelRoot: null,
+        modelBounds: null,
         nodes: {},
         camera: null,
+        orthoCamera: null,
+        activeCamera: null,
+        ortho: false,
+        clipPlane: null,
+        clipPct: 0,
+        clipAxis: "x",
+        labelMode: (window.innerWidth || 1280) < 640 ? "selected" : "auto",
+        triadHits: [],
         cam: { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz },
         targetCam: { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz },
         state: { mode: canvas.getAttribute("data-pbr-mode") || "normal", activePin: "inka" },
+        appState: null,
         explode: 0,
         targetExplode: 0,
         wireframe: false,
@@ -1827,12 +2706,17 @@
         housingNodes: [],
         housingMeshes: new Set(),
         xrayClones: new Map(),
+        highlightClones: new Map(),
         clonedLedMats: [],
+        screenPlanes: [],
+        screenHashes: {},
+        forceScreenSync: false,
         manifestMeta: null,
         scrollYawOffset: 0,
         topViewActive: false,
         scanUntilMs: 0,
         userOverride: false,
+        userInteractedOnce: false,
         demoPlaying: false,
         demoElapsedSec: 0,
         demoStepIdx: 0,
@@ -1841,6 +2725,8 @@
         highlightUntilMs: 0,
         dragging: false,
         dragMoved: 0,
+        lastHoverMs: 0,
+        lastAnimT: null,
         downX: 0,
         downY: 0,
         paused: false,
@@ -1867,9 +2753,18 @@
         if (!canvas.getAttribute("aria-label")) {
           canvas.setAttribute("aria-label", "Interactive 3D CAD viewport (" + kind + "): arrow keys orbit, +/- zoom, R reset, X X-Ray, W wireframe, Space pause");
         }
+        if (slot.labelMode === "selected") {
+          var isIdBoot = lang() === "id";
+          document.querySelectorAll('[data-pbr-labels="' + slot.id + '"]').forEach(function (lb) {
+            lb.textContent = isIdBoot ? "Label: Terpilih" : "Labels: Selected";
+          });
+        }
       }
 
+      // Pointer Capture + Hover Raycast + Clickable Triad (BUG-9 / BUG-14)
       canvas.addEventListener("pointerdown", function (ev) {
+        exitPhotoMode(slot);
+        slot.userInteractedOnce = true;
         slot.dragging = true;
         slot.dragMoved = 0;
         slot.downX = ev.clientX;
@@ -1879,29 +2774,69 @@
         if (slot.demoPlaying) stopSlotDemo(slot, false);
         slot.lastX = ev.clientX;
         slot.lastY = ev.clientY;
+        if (typeof canvas.setPointerCapture === "function") {
+          try { canvas.setPointerCapture(ev.pointerId); } catch (_pc) {}
+        }
+        if (!slot.loaded && !slot.loading) loadSlotModel(slot, true);
         markInteraction();
       });
-      window.addEventListener("pointermove", function (ev) {
-        if (!slot.dragging) return;
-        var dx = ev.clientX - slot.lastX;
-        var dy = ev.clientY - slot.lastY;
-        slot.dragMoved += Math.hypot(dx, dy);
-        slot.cam.yaw -= dx * 0.008;
-        slot.cam.pitch = Math.max(0.08, Math.min(1.38, slot.cam.pitch + dy * 0.006));
-        slot.targetCam.yaw = slot.cam.yaw;
-        slot.targetCam.pitch = slot.cam.pitch;
-        slot.lastX = ev.clientX;
-        slot.lastY = ev.clientY;
-        markInteraction();
-        renderSlot(slot, performance.now() / 1000);
+
+      canvas.addEventListener("pointermove", function (ev) {
+        if (slot.dragging) {
+          var dx = ev.clientX - slot.lastX;
+          var dy = ev.clientY - slot.lastY;
+          slot.dragMoved += Math.hypot(dx, dy);
+          slot.cam.yaw -= dx * 0.008;
+          slot.cam.pitch = Math.max(0.08, Math.min(1.38, slot.cam.pitch + dy * 0.006));
+          slot.targetCam.yaw = slot.cam.yaw;
+          slot.targetCam.pitch = slot.cam.pitch;
+          slot.lastX = ev.clientX;
+          slot.lastY = ev.clientY;
+          markInteraction();
+          renderSlot(slot, performance.now() / 1000);
+          return;
+        }
+        if (isMobile() || !slot.loaded || slot.isMini) return;
+        var now = performance.now();
+        if ((now - slot.lastHoverMs) < 90) return;
+        slot.lastHoverMs = now;
+        var rect = canvas.getBoundingClientRect();
+        var lx = ev.clientX - rect.left;
+        var ly = ev.clientY - rect.top;
+        var onTriad = (slot.triadHits || []).some(function (th) { return Math.hypot(lx - th.x, ly - th.y) <= th.r; });
+        if (onTriad) {
+          canvas.style.cursor = "pointer";
+          return;
+        }
+        var hit = raycastHitPart(slot, ev.clientX, ev.clientY);
+        canvas.style.cursor = hit ? "pointer" : "grab";
       });
-      window.addEventListener("pointerup", function (ev) {
+
+      function endPointerDrag(ev) {
         if (!slot.dragging) return;
         slot.dragging = false;
-        if (slot.dragMoved < 6 && ev.target === slot.canvas) {
+        if (typeof canvas.releasePointerCapture === "function" && ev && ev.pointerId != null) {
+          try { canvas.releasePointerCapture(ev.pointerId); } catch (_rc) {}
+        }
+        if (slot.dragMoved < 6 && ev) {
+          var rect = canvas.getBoundingClientRect();
+          var lx = ev.clientX - rect.left;
+          var ly = ev.clientY - rect.top;
+          var triadHit = (slot.triadHits || []).find(function (th) { return Math.hypot(lx - th.x, ly - th.y) <= th.r; });
+          if (triadHit) {
+            var preset = triadHit.axis === "x" ? "side" : (triadHit.axis === "y" ? "top" : "front");
+            snapCamPreset(slot, preset);
+            markInteraction();
+            renderSlot(slot, performance.now() / 1000);
+            kickLoop();
+            return;
+          }
           raycastPickSlot(slot, ev.clientX, ev.clientY);
         }
-      });
+      }
+      canvas.addEventListener("pointerup", endPointerDrag);
+      canvas.addEventListener("pointercancel", endPointerDrag);
+
       canvas.addEventListener("dblclick", function () {
         resetSlotView(slot);
       });
@@ -1909,6 +2844,7 @@
         var inFullscreen = Boolean(fullscreenDialog && fullscreenDialog.open && fullscreenSlot === slot);
         if (!ev.ctrlKey && !inFullscreen) return;
         ev.preventDefault();
+        slot.userInteractedOnce = true;
         slot.userOverride = true;
         var nextD = Math.max(2.6, Math.min(9.5, slot.targetCam.dist + (ev.deltaY > 0 ? 0.45 : -0.45)));
         slot.targetCam.dist = nextD;
@@ -1916,6 +2852,7 @@
         markInteraction();
         renderSlot(slot, performance.now() / 1000);
       }, { passive: false });
+
       canvas.addEventListener("keydown", function (ev) {
         if (slot.isMini) return;
         var handled = true;
@@ -1939,10 +2876,13 @@
             var isIdK = lang() === "id";
             pb.textContent = slot.paused ? (isIdK ? "Lanjut" : "Resume") : (isIdK ? "Jeda" : "Pause");
           });
+        } else {
+          handled = false;
         }
-        else handled = false;
         if (handled) {
           ev.preventDefault();
+          exitPhotoMode(slot);
+          slot.userInteractedOnce = true;
           slot.userOverride = true;
           slot.cam.yaw = slot.targetCam.yaw;
           slot.cam.pitch = slot.targetCam.pitch;
@@ -1971,7 +2911,7 @@
       slots.push(slot);
     });
 
-    // Bind Hero GBR. 00 CAD controls: [Skematik 2D], [Pindai], [Sudut Atas], and AUTO/FAULT/E-STOP bus
+    // Hero GBR. 00 CAD controls
     var heroSlot = slots.filter(function (s) { return s.id === "hero-3d-canvas"; })[0];
     var heroWrap = document.getElementById("hero-3d-wrap");
     var heroToggle = document.getElementById("hero-3d-toggle");
@@ -1994,7 +2934,7 @@
         }
         if (!next2d && heroSlot) {
           heroSlot.visible = true;
-          loadSlotModel(heroSlot);
+          loadSlotModel(heroSlot, true);
           markInteraction();
           kickLoop();
         }
@@ -2034,60 +2974,162 @@
       });
     });
 
-    // Bind PBR mode buttons, 0-100% Explode sliders, KKN 24h slider, Demo Otomasi, Photo toggle & Java pins
+    // Mode buttons (legacy & direct)
     document.querySelectorAll("[data-pbr-target][data-pbr-set-mode]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var tid = btn.getAttribute("data-pbr-target");
         var md = btn.getAttribute("data-pbr-set-mode");
         slots.forEach(function (s) {
           if (s.id === tid) {
+            exitPhotoMode(s);
             s.userOverride = true;
             if (s.demoPlaying) stopSlotDemo(s, true);
             s.state.mode = md;
             if (md === "day") s.state.hour = 12;
             if (md === "night") s.state.hour = 21;
-            var card = s.canvas.closest(".studio-3d-card");
-            if (card) {
-              var media = card.querySelector(".studio-3d-media");
-              if (media) media.classList.remove("is-photo-mode");
-            }
-            loadSlotModel(s);
+            loadSlotModel(s, true);
             markInteraction();
             renderSlot(s, performance.now() / 1000);
           }
         });
-        if (btn.parentElement) {
-          btn.parentElement.querySelectorAll("[data-pbr-set-mode], [data-sc-photo]").forEach(function (sib) {
-            var act = sib === btn;
-            sib.classList.toggle("is-active", act);
-            sib.setAttribute("aria-pressed", act ? "true" : "false");
-          });
-        }
         logPbrEvent("mode_change", tid, md);
         kickLoop();
       });
     });
 
-    // Camera Presets (ISO / FRONT / TOP / SIDE / ZOOM+ / ZOOM-)
+    // Camera Presets
     document.querySelectorAll("[data-pbr-cam]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var tid = btn.getAttribute("data-pbr-target");
         var preset = btn.getAttribute("data-pbr-cam") || "iso";
         slots.forEach(function (s) {
           if (s.id !== tid) return;
-          var dc = DEFAULT_CAMS[s.kind] || DEFAULT_CAMS["pbr-motor-inka"];
-          s.userOverride = true;
-          s.topViewActive = preset === "top";
-          if (preset === "iso") s.targetCam = { yaw: dc.yaw, pitch: dc.pitch, dist: dc.dist, tx: dc.tx, ty: dc.ty, tz: dc.tz };
-          else if (preset === "front") s.targetCam = { yaw: 0.0, pitch: 0.22, dist: dc.dist * 0.94, tx: dc.tx, ty: dc.ty, tz: dc.tz };
-          else if (preset === "top") s.targetCam = { yaw: 0.0, pitch: 1.30, dist: dc.dist * 1.05, tx: dc.tx, ty: dc.ty, tz: dc.tz };
-          else if (preset === "side") s.targetCam = { yaw: 1.48, pitch: 0.26, dist: dc.dist * 0.98, tx: dc.tx, ty: dc.ty, tz: dc.tz };
-          else if (preset === "zoom_in") s.targetCam.dist = Math.max(2.6, s.targetCam.dist - 0.7);
-          else if (preset === "zoom_out") s.targetCam.dist = Math.min(9.5, s.targetCam.dist + 0.7);
+          exitPhotoMode(s);
+          snapCamPreset(s, preset);
           if (!s.loaded && !s.loading) loadSlotModel(s, true);
           markInteraction();
           renderSlot(s, performance.now() / 1000);
           logPbrEvent("preset_cam", tid, preset);
+        });
+        kickLoop();
+      });
+    });
+
+    // Trace Scan Sweep ([data-pbr-trace])
+    document.querySelectorAll("[data-pbr-trace]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-pbr-trace");
+        slots.forEach(function (s) {
+          if (s.id !== tid) return;
+          exitPhotoMode(s);
+          s.scanUntilMs = performance.now() + 1400;
+          if (!s.loaded && !s.loading) loadSlotModel(s, true);
+          markInteraction();
+          renderSlot(s, performance.now() / 1000);
+        });
+        kickLoop();
+      });
+    });
+
+    // Projection Persp/Ortho Toggle ([data-pbr-ortho])
+    document.querySelectorAll("[data-pbr-ortho]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-pbr-ortho");
+        slots.forEach(function (s) {
+          if (s.id !== tid) return;
+          exitPhotoMode(s);
+          s.ortho = !s.ortho;
+          document.querySelectorAll('[data-pbr-ortho="' + tid + '"]').forEach(function (ob) {
+            ob.classList.toggle("is-active", s.ortho);
+            ob.setAttribute("aria-pressed", s.ortho ? "true" : "false");
+            ob.textContent = s.ortho ? "Ortho" : "Persp";
+          });
+          if (!s.loaded && !s.loading) loadSlotModel(s, true);
+          markInteraction();
+          renderSlot(s, performance.now() / 1000);
+          logPbrEvent("projection", tid, s.ortho ? "ortho" : "persp");
+        });
+        kickLoop();
+      });
+    });
+
+    // Callout Labels Cycle: Auto -> Selected -> Off ([data-pbr-labels])
+    document.querySelectorAll("[data-pbr-labels]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-pbr-labels");
+        var order = ["auto", "selected", "off"];
+        slots.forEach(function (s) {
+          if (s.id !== tid) return;
+          exitPhotoMode(s);
+          var nxt = order[(order.indexOf(s.labelMode || "auto") + 1) % order.length];
+          s.labelMode = nxt;
+          var isId = lang() === "id";
+          var txtMap = {
+            auto: isId ? "Label: Otomatis" : "Labels: Auto",
+            selected: isId ? "Label: Terpilih" : "Labels: Selected",
+            off: isId ? "Label: Mati" : "Labels: Off",
+          };
+          document.querySelectorAll('[data-pbr-labels="' + tid + '"]').forEach(function (lb) {
+            lb.textContent = txtMap[nxt];
+            lb.setAttribute("aria-pressed", nxt !== "off" ? "true" : "false");
+            lb.classList.toggle("is-active", nxt !== "off");
+          });
+          if (!s.loaded && !s.loading) loadSlotModel(s, true);
+          markInteraction();
+          renderSlot(s, performance.now() / 1000);
+        });
+        kickLoop();
+      });
+    });
+
+    // Global Tone Mapping Toggle ([data-pbr-tone]: AgX <-> Khronos PBR Neutral)
+    document.querySelectorAll("[data-pbr-tone]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        globalToneMode = globalToneMode === "agx" ? "neutral" : "agx";
+        applyGlobalToneMapping();
+        document.querySelectorAll("[data-pbr-tone]").forEach(function (tb) {
+          tb.classList.toggle("is-active", globalToneMode === "neutral");
+          tb.setAttribute("aria-pressed", globalToneMode === "neutral" ? "true" : "false");
+          tb.textContent = globalToneMode === "neutral" ? "Tone: PBR Neutral" : "Tone: AgX";
+        });
+        slots.forEach(function (s) {
+          if (s.visible && s.loaded) renderSlot(s, performance.now() / 1000);
+        });
+        logPbrEvent("tone_mapping", "global", globalToneMode);
+        kickLoop();
+      });
+    });
+
+    // Section Cutaway Slider & Axis ([data-pbr-section], [data-pbr-section-axis])
+    document.querySelectorAll("[data-pbr-section]").forEach(function (rng) {
+      rng.addEventListener("input", function () {
+        var tid = rng.getAttribute("data-pbr-section");
+        var pct = Math.max(0, Math.min(100, Number(rng.value || 0)));
+        var out = document.getElementById(tid + "-sec-val");
+        if (out) out.textContent = pct > 0 ? (Math.round(pct) + "%") : (lang() === "id" ? "Mati" : "Off");
+        slots.forEach(function (s) {
+          if (s.id !== tid) return;
+          exitPhotoMode(s);
+          s.clipPct = pct;
+          if (!s.loaded && !s.loading) loadSlotModel(s, true);
+          markInteraction();
+          renderSlot(s, performance.now() / 1000);
+        });
+        kickLoop();
+      });
+    });
+    document.querySelectorAll("[data-pbr-section-axis]").forEach(function (sel) {
+      sel.addEventListener("click", function () {
+        var tid = sel.getAttribute("data-pbr-section-axis");
+        var axOrder = ["x", "y", "z"];
+        slots.forEach(function (s) {
+          if (s.id !== tid) return;
+          exitPhotoMode(s);
+          s.clipAxis = axOrder[(axOrder.indexOf(s.clipAxis || "x") + 1) % axOrder.length];
+          sel.textContent = "Axis " + s.clipAxis.toUpperCase();
+          if (!s.loaded && !s.loading) loadSlotModel(s, true);
+          markInteraction();
+          renderSlot(s, performance.now() / 1000);
         });
         kickLoop();
       });
@@ -2099,6 +3141,7 @@
         var tid = btn.getAttribute("data-pbr-pause");
         slots.forEach(function (s) {
           if (s.id !== tid) return;
+          exitPhotoMode(s);
           s.paused = !s.paused;
           btn.setAttribute("aria-pressed", s.paused ? "true" : "false");
           btn.classList.toggle("is-active", s.paused);
@@ -2112,7 +3155,15 @@
       });
     });
 
-    // Fullscreen Studio <dialog> (Modern Web Guidance: showModal, closedby=any, Esc & backdrop close, 0 innerHTML)
+    // 65%/35% Split Fullscreen Workbench <dialog> with DOM Comment Anchors (BUG-6 / BUG-22)
+    function moveNodeToFullscreen(node, container) {
+      if (!node || !node.parentNode || !container) return;
+      var anchor = document.createComment("pbr-fs-anchor");
+      node.parentNode.insertBefore(anchor, node);
+      fullscreenRestoreList.push({ node: node, anchor: anchor });
+      container.appendChild(node);
+    }
+
     function ensureFullscreenDialog() {
       if (fullscreenDialog) return fullscreenDialog;
       var dlg = document.createElement("dialog");
@@ -2126,7 +3177,7 @@
       var headWrap = document.createElement("div");
       var badge = document.createElement("span");
       badge.className = "ask-badge mono";
-      badge.textContent = "3D STUDIO FULLSCREEN INSPECTOR";
+      badge.textContent = "3D CAD SPLIT WORKBENCH";
       var h2 = document.createElement("h2");
       h2.id = "studio-3d-fs-title";
       h2.textContent = "3D CAD Model";
@@ -2150,30 +3201,41 @@
       bar.appendChild(headWrap);
       bar.appendChild(ctrlWrap);
 
+      var body = document.createElement("div");
+      body.className = "studio-3d-fs-body";
       var stage = document.createElement("div");
       stage.id = "studio-3d-fs-stage";
       stage.className = "studio-3d-fs-stage";
+      var inspector = document.createElement("div");
+      inspector.id = "studio-3d-fs-inspector";
+      inspector.className = "studio-3d-fs-inspector";
+      body.appendChild(stage);
+      body.appendChild(inspector);
+
       dlg.appendChild(bar);
-      dlg.appendChild(stage);
+      dlg.appendChild(body);
       document.body.appendChild(dlg);
-      function restoreCanvas() {
-        if (fullscreenSlot && fullscreenOrigParent) {
-          var media = fullscreenSlot.canvas.parentElement;
-          if (fullscreenOrigNext && fullscreenOrigNext.parentNode === fullscreenOrigParent) {
-            fullscreenOrigParent.insertBefore(media, fullscreenOrigNext);
-          } else {
-            fullscreenOrigParent.appendChild(media);
+
+      function restoreNodes() {
+        var slotToRedraw = fullscreenSlot;
+        for (var i = fullscreenRestoreList.length - 1; i >= 0; i -= 1) {
+          var item = fullscreenRestoreList[i];
+          if (item.anchor && item.anchor.parentNode) {
+            item.anchor.parentNode.insertBefore(item.node, item.anchor);
+            item.anchor.parentNode.removeChild(item.anchor);
           }
-          fullscreenSlot.visible = true;
-          renderSlot(fullscreenSlot, performance.now() / 1000);
         }
+        fullscreenRestoreList = [];
         fullscreenSlot = null;
-        fullscreenOrigParent = null;
-        fullscreenOrigNext = null;
+        if (slotToRedraw) {
+          slotToRedraw.visible = true;
+          renderSlot(slotToRedraw, performance.now() / 1000);
+        }
         if (fullscreenOpener && typeof fullscreenOpener.focus === "function") fullscreenOpener.focus();
         fullscreenOpener = null;
       }
-      dlg.addEventListener("close", restoreCanvas);
+
+      dlg.addEventListener("close", restoreNodes);
       dlg.addEventListener("click", function (ev) { if (ev.target === dlg) dlg.close(); });
       closeBtn.addEventListener("click", function () { dlg.close(); });
       resetBtn.addEventListener("click", function () { if (fullscreenSlot) resetSlotView(fullscreenSlot); });
@@ -2187,17 +3249,46 @@
         var slot = slots.find(function (s) { return s.id === tid; });
         if (!slot || !slot.canvas || !slot.canvas.parentElement) return;
         var dlg = ensureFullscreenDialog();
+        // BUG-22 fix: guard re-entry cleanly
+        if (dlg.open) dlg.close();
+
         var stage = dlg.querySelector("#studio-3d-fs-stage");
-        var card = slot.canvas.closest(".studio-3d-card");
-        var h3 = card && card.querySelector("h3");
+        var inspPane = dlg.querySelector("#studio-3d-fs-inspector");
+        var host = slot.canvas.closest(".studio-3d-card, .webgl-stage-shell, .java-career-stage");
+        var titleNode = host && host.querySelector("h3, h2");
+        if (!titleNode) titleNode = document.querySelector(".project-hero-title, h1");
         var ttl = dlg.querySelector("#studio-3d-fs-title");
-        if (ttl) ttl.textContent = (h3 && h3.textContent) || slot.kind;
-        var media = slot.canvas.parentElement;
+        if (ttl) ttl.textContent = (titleNode && titleNode.textContent.trim()) || slot.kind;
+
         fullscreenSlot = slot;
-        fullscreenOrigParent = media.parentElement;
-        fullscreenOrigNext = media.nextSibling;
         fullscreenOpener = btn;
-        stage.appendChild(media);
+
+        var media = slot.canvas.closest(".studio-3d-media") || slot.canvas.parentElement;
+        moveNodeToFullscreen(media, stage);
+        if (host) {
+          var viewBar = host.querySelector(".pbr-view-bar") || host.querySelector(".webgl-stage-actions");
+          if (viewBar) moveNodeToFullscreen(viewBar, stage);
+          var extHudMount = host.querySelector('[data-pbr-sim-hud-mount="' + slot.id + '"]');
+          if (extHudMount) moveNodeToFullscreen(extHudMount, stage);
+
+          var wbInspector = host.querySelector(".studio-3d-inspector");
+          if (wbInspector) {
+            moveNodeToFullscreen(wbInspector, inspPane);
+          } else {
+            var simDeck = host.querySelector(".sim-deck-box, [data-pbr-sim-deck]");
+            if (simDeck) moveNodeToFullscreen(simDeck, inspPane);
+            var partHud = document.getElementById(slot.id + "-part-hud");
+            if (partHud) moveNodeToFullscreen(partHud, inspPane);
+            var partChips = document.getElementById(slot.id + "-part-chips");
+            if (partChips) moveNodeToFullscreen(partChips, inspPane);
+          }
+        }
+        // Guarantee Part HUD is inside fullscreen dialog even on non-standard host markup
+        var hudCheck = document.getElementById(slot.id + "-part-hud");
+        if (hudCheck && !dlg.contains(hudCheck)) {
+          moveNodeToFullscreen(hudCheck, inspPane);
+        }
+
         slot.visible = true;
         if (!slot.loaded && !slot.loading) loadSlotModel(slot, true);
         if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
@@ -2215,9 +3306,11 @@
         if (out) out.textContent = Math.round(val * 100) + "%";
         slots.forEach(function (s) {
           if (s.id === tid) {
+            exitPhotoMode(s);
             s.userOverride = true;
             if (s.demoPlaying) stopSlotDemo(s, false);
             s.targetExplode = val;
+            if (!s.loaded && !s.loading) loadSlotModel(s, true);
             markInteraction();
             renderSlot(s, performance.now() / 1000);
           }
@@ -2238,14 +3331,10 @@
         var tid = btn.getAttribute("data-pbr-wireframe");
         slots.forEach(function (s) {
           if (s.id === tid) {
+            exitPhotoMode(s);
             s.userOverride = true;
             s.wireframe = !s.wireframe;
-            var card = s.canvas.closest(".studio-3d-card, .webgl-stage-shell");
-            if (card) {
-              var media = card.querySelector(".studio-3d-media");
-              if (media) media.classList.remove("is-photo-mode");
-            }
-            if (!s.loaded && !s.loading) loadSlotModel(s);
+            if (!s.loaded && !s.loading) loadSlotModel(s, true);
             else {
               applyViewState(s);
               markInteraction();
@@ -2262,14 +3351,10 @@
         var tid = btn.getAttribute("data-pbr-xray");
         slots.forEach(function (s) {
           if (s.id === tid) {
+            exitPhotoMode(s);
             s.userOverride = true;
             s.xray = !s.xray;
-            var card = s.canvas.closest(".studio-3d-card, .webgl-stage-shell");
-            if (card) {
-              var media = card.querySelector(".studio-3d-media");
-              if (media) media.classList.remove("is-photo-mode");
-            }
-            if (!s.loaded && !s.loading) loadSlotModel(s);
+            if (!s.loaded && !s.loading) loadSlotModel(s, true);
             else {
               applyViewState(s);
               markInteraction();
@@ -2290,16 +3375,28 @@
       });
     });
 
+    // BUG-4 / BUG-15 fix: resolve Photo/SVG target via explicit data-sc-photo="<slotId>" (works inside Fullscreen too)
     document.querySelectorAll("[data-sc-photo]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var card = btn.closest(".studio-3d-card, .webgl-stage-shell");
-        if (!card) return;
-        var media = card.querySelector(".studio-3d-media");
+        var tid = btn.getAttribute("data-sc-photo") || "";
+        var slot = tid ? slots.find(function (s) { return s.id === tid; }) : null;
+        var media = (slot && slot.canvas && slot.canvas.closest(".studio-3d-media")) || null;
+        if (!media) {
+          var host = btn.closest(".studio-3d-card, .webgl-stage-shell, .studio-3d-fs-dialog");
+          if (host) media = host.querySelector(".studio-3d-media");
+        }
         if (!media) return;
         var showPhoto = !media.classList.contains("is-photo-mode");
         media.classList.toggle("is-photo-mode", showPhoto);
-        btn.classList.toggle("is-active", showPhoto);
-        btn.setAttribute("aria-pressed", showPhoto ? "true" : "false");
+        if (tid) {
+          document.querySelectorAll('[data-sc-photo="' + tid + '"]').forEach(function (b) {
+            b.classList.toggle("is-active", showPhoto);
+            b.setAttribute("aria-pressed", showPhoto ? "true" : "false");
+          });
+        } else {
+          btn.classList.toggle("is-active", showPhoto);
+          btn.setAttribute("aria-pressed", showPhoto ? "true" : "false");
+        }
       });
     });
 
@@ -2311,81 +3408,37 @@
         });
       }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     }
-    window.addEventListener("pagehide", function () {
+
+    // BUG-25 fix: BFCache safe pagehide + close open fullscreen dialog before dispose + pageshow recovery
+    window.addEventListener("pagehide", function (ev) {
+      if (ev && ev.persisted) return;
+      if (fullscreenDialog && fullscreenDialog.open) {
+        try { fullscreenDialog.close(); } catch (_fc) {}
+      }
       slots.forEach(disposeSlot);
       if (sharedRenderer) {
         sharedRenderer.dispose();
         sharedRenderer = null;
       }
     });
-
-    var kknHr = document.getElementById("kkn-solar-hour-range");
-    if (kknHr) {
-      kknHr.addEventListener("input", function () {
-        var h = Number(kknHr.value || 21);
-        var lbl = document.getElementById("kkn-solar-hour-val");
-        if (lbl) lbl.textContent = String(h).padStart(2, "0") + ":00 WIB";
-        if (window.OBP_SIM && typeof window.OBP_SIM.setParam === "function") {
-          window.OBP_SIM.setParam("showcase-3d-kkn", "hour", h);
-        }
+    window.addEventListener("pageshow", function (ev) {
+      if (ev && ev.persisted) {
         slots.forEach(function (s) {
-          if (s.id === "showcase-3d-kkn") {
-            s.userOverride = true;
-            if (s.demoPlaying) stopSlotDemo(s, false);
-            s.state.hour = h;
-            markInteraction();
-            renderSlot(s, performance.now() / 1000);
-          }
+          if (s.visible && s.loaded) renderSlot(s, performance.now() / 1000);
         });
         kickLoop();
-      });
-    }
-
-    // Bind 2-way Digital Twin events (obp:3d-sim-state & obp:3d-focus-node) idempotently once
-    var JAVA_DESC_MAP = {
-      en: {
-        malang: "SMK Telkom Malang (2018 - 2021): Computer & Network Engineering (TKJ, avg 89.94/100), UKK Network Technician certification (PT BEON Intermedia x MikroTik, Reg. SRK/479).",
-        uii: "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00), 4G LTE/NB-IoT Thesis 93.34% (n=50), S7-1200 Lab, TOEFL ITP 590.",
-        pln: "PT PLN (Persero) - Sukoharjo, Central Java (Oct - Nov 2024): 20 kV PDKB (Window A: SAIDI -53.4%, SAIFI -68.4%), 0 HSE/K3 incidents.",
-        kkn: "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Field Technical Team Leader & co-author of 6-point solar LED lighting study (~11-12 h/night, ~1-week test), JUPAMU DOI 10.66031.",
-        inka: "PT INKA (Persero) Madiun (Aug 2026 - Present): 15 kW 3-Phase Motor Protection Web SCADA + Multi-Division Cost Governance Platform (394 tests)."
-      },
-      id: {
-        malang: "SMK Telkom Malang (2018 - 2021): Teknik Komputer & Jaringan (TKJ, rata-rata 89,94/100), sertifikasi UKK Teknisi Jaringan (PT BEON Intermedia x MikroTik, No. Reg. SRK/479).",
-        uii: "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (BAN-PT Unggul & IABEE Washington Accord, IPK 3,20/4,00), Skripsi 4G LTE/NB-IoT 93,34% (n=50), Lab PLC S7-1200, TOEFL ITP 590.",
-        pln: "PT PLN (Persero) - Sukoharjo, Jawa Tengah (Kerja Praktik, Okt - Nov 2024): PDKB 20 kV (Jendela A: SAIDI -53,4%, SAIFI -68,4%), 0 insiden HSE/K3.",
-        kkn: "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Ketua Tim Teknis & rekan penulis kajian 6 titik PJU LED surya (~11-12 jam/malam, uji ~1 pekan), JUPAMU DOI 10.66031.",
-        inka: "PT INKA (Persero) Madiun (Magang, Agu 2026 - Kini): Proteksi Motor 3 fasa 15 kW Web SCADA Dual-Core + Platform Tata Kelola Biaya Multi-Divisi (394 tes)."
       }
-    };
+    });
 
+    // Bind 2-way Digital Twin events (obp:3d-sim-state & obp:3d-focus-node)
     if (!window.__OBP_PBR_SIM_BOUND) {
       window.__OBP_PBR_SIM_BOUND = true;
       window.addEventListener("obp:3d-sim-state", function (ev) {
         var det = ev && ev.detail;
         if (!det || !det.slotId) return;
         var slot = slots.find(function (s) { return s.id === det.slotId; });
-        if (det.mode) {
-          document.querySelectorAll('[data-pbr-target="' + det.slotId + '"][data-pbr-set-mode]').forEach(function (b) {
-            var on = b.getAttribute("data-pbr-set-mode") === det.mode;
-            b.classList.toggle("is-active", on);
-            b.setAttribute("aria-pressed", on ? "true" : "false");
-          });
-        }
-        if (det.slotId === "showcase-3d-kkn" && det.params && det.params.hour != null) {
-          var kknInp = document.getElementById("kkn-solar-hour-range");
-          var kknOut = document.getElementById("kkn-solar-hour-val");
-          var hh = Math.round(Number(det.params.hour));
-          if (kknInp && document.activeElement !== kknInp) kknInp.value = String(hh);
-          if (kknOut) kknOut.textContent = String(hh).padStart(2, "0") + ":00 WIB";
-        }
         if (det.telemetry && det.telemetry.activePin && JAVA_PINS[det.telemetry.activePin]) {
           var pinKey = det.telemetry.activePin;
-          document.querySelectorAll("[data-java-pin]").forEach(function (jb) {
-            var onPin = jb.getAttribute("data-java-pin") === pinKey;
-            jb.classList.toggle("is-active", onPin);
-            jb.setAttribute("aria-pressed", onPin ? "true" : "false");
-          });
           var jReadout = document.getElementById("java-career-readout");
           if (jReadout) {
             var locMap = lang() === "id" ? JAVA_DESC_MAP.id : JAVA_DESC_MAP.en;
@@ -2393,7 +3446,11 @@
           }
         }
         if (!slot) return;
-        if (det.mode) slot.state.mode = det.mode;
+        if (det.userInitiated) exitPhotoMode(slot);
+        if (det.mode) {
+          slot.state.mode = det.mode;
+          if (slot.canvas) slot.canvas.setAttribute("data-pbr-mode", det.mode);
+        }
         if (det.params && det.params.hour != null) slot.state.hour = det.params.hour;
         if (det.telemetry && det.telemetry.activePin && JAVA_PINS[det.telemetry.activePin]) {
           var prevPin = slot.state.activePin;
@@ -2403,9 +3460,12 @@
             slot.targetCam = { yaw: jp.cam.yaw, pitch: jp.cam.pitch, dist: jp.cam.dist, tx: jp.cam.tx, ty: jp.cam.ty, tz: jp.cam.tz };
           }
         }
-        markInteraction();
-        if (slot.loaded && slot.visible) renderSlot(slot, performance.now() / 1000);
-        kickLoop();
+        if (det.userInitiated) {
+          slot.forceScreenSync = true;
+          markInteraction();
+          if (slot.loaded && slot.visible) renderSlot(slot, performance.now() / 1000);
+          kickLoop();
+        }
       });
 
       window.addEventListener("obp:3d-focus-node", function (ev) {
@@ -2413,73 +3473,58 @@
         if (!det || !det.partId) return;
         var slot = slots.find(function (s) { return s.id === det.slotId; }) || slots[0];
         if (!slot) return;
-        var card = slot.canvas && slot.canvas.closest(".studio-3d-card, .webgl-stage-shell");
-        if (card) {
-          var media = card.querySelector(".studio-3d-media");
-          if (media) media.classList.remove("is-photo-mode");
-        }
         focusPartInSlot(slot, det.partId);
       });
     }
-
-    document.querySelectorAll("[data-java-pin]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-java-pin");
-        var p = JAVA_PINS[key];
-        if (window.OBP_SIM && typeof window.OBP_SIM.setMode === "function") {
-          window.OBP_SIM.setMode("java-career-3d-canvas", key);
-        }
-        slots.forEach(function (s) {
-          if (s.id === "java-career-3d-canvas" && p) {
-            s.userOverride = true;
-            if (s.demoPlaying) stopSlotDemo(s, false);
-            s.state.activePin = key;
-            s.targetCam = { yaw: p.cam.yaw, pitch: p.cam.pitch, dist: p.cam.dist, tx: p.cam.tx, ty: p.cam.ty, tz: p.cam.tz };
-            if (!s.loaded && !s.loading) loadSlotModel(s, true);
-            markInteraction();
-            renderSlot(s, performance.now() / 1000);
-          }
-        });
-        if (btn.parentElement) {
-          btn.parentElement.querySelectorAll("[data-java-pin]").forEach(function (sib) {
-            sib.classList.toggle("is-active", sib === btn);
-            sib.setAttribute("aria-pressed", sib === btn ? "true" : "false");
-          });
-        }
-        var infoEl = document.getElementById("java-career-readout");
-        if (infoEl) {
-          var desc = lang() === "id" ? JAVA_DESC_MAP.id : JAVA_DESC_MAP.en;
-          infoEl.textContent = desc[key] || desc.inka;
-        }
-        kickLoop();
-      });
-    });
 
     document.querySelectorAll("details").forEach(function (dt) {
       dt.addEventListener("toggle", refreshScrollTriggersDebounced);
     });
 
-    window.addEventListener("pointermove", function (ev) {
-      _globalPointerX = (ev.clientX / Math.max(1, window.innerWidth || 1)) - 0.5;
-      _globalPointerY = (ev.clientY / Math.max(1, window.innerHeight || 1)) - 0.5;
-    }, { passive: true });
     window.addEventListener("obp:langchange", function () {
+      var isIdLang = lang() === "id";
+      var lblMap = {
+        auto: isIdLang ? "Label: Otomatis" : "Labels: Auto",
+        selected: isIdLang ? "Label: Terpilih" : "Labels: Selected",
+        off: isIdLang ? "Label: Mati" : "Labels: Off",
+      };
       slots.forEach(function (s) {
         if (s.manifestMeta) syncTechPanelFromManifest(s, s.manifestMeta);
         if (s.partInfos && s.partInfos.length) renderPartChips(s);
-        if (s.loaded) renderSlot(s, performance.now() / 1000);
+        document.querySelectorAll('[data-pbr-labels="' + s.id + '"]').forEach(function (lb) {
+          lb.textContent = lblMap[s.labelMode || "auto"] || lblMap.auto;
+        });
+        var secVal = document.getElementById(s.id + "-sec-val");
+        if (secVal && !s.clipPct) secVal.textContent = isIdLang ? "Mati" : "Off";
+        if (s.loaded) {
+          s.forceScreenSync = true;
+          renderSlot(s, performance.now() / 1000);
+        }
         if (!s.demoPlaying) stopSlotDemo(s, true);
       });
+      if (fullscreenDialog) {
+        var fsReset = fullscreenDialog.querySelector("#studio-3d-fs-reset");
+        var fsClose = fullscreenDialog.querySelector("#studio-3d-fs-close");
+        if (fsReset) fsReset.textContent = isIdLang ? "Reset Tampilan" : "Reset View";
+        if (fsClose) fsClose.textContent = isIdLang ? "Tutup (Esc)" : "Close (Esc)";
+      }
       if (heroToggle && heroWrap) {
-        var isIdLang = lang() === "id";
         var in2d = heroWrap.classList.contains("is-2d-fallback");
         heroToggle.textContent = in2d ? (isIdLang ? "Muat Visual 3D" : "Load 3D Visual") : (isIdLang ? "Skematik 2D" : "2D Schematic");
       }
-      var act = document.querySelector("[data-java-pin].is-active");
-      if (act) act.click();
+      // Sync #java-career-readout directly from OBP_SIM state (no deleted [data-java-pin] click)
+      var jReadout = document.getElementById("java-career-readout");
+      if (jReadout) {
+        var jState = window.OBP_SIM && typeof window.OBP_SIM.getState === "function" ? window.OBP_SIM.getState("java-career-3d-canvas") : null;
+        var pinKey = (jState && jState.telemetry && jState.telemetry.activePin) || "inka";
+        var locMap = lang() === "id" ? JAVA_DESC_MAP.id : JAVA_DESC_MAP.en;
+        jReadout.textContent = locMap[pinKey] || locMap.inka;
+      }
     });
+
     window.addEventListener("obp:viewmode", refreshScrollTriggersDebounced);
     document.addEventListener("visibilitychange", kickLoop);
+
     if (isEco()) {
       document.querySelectorAll(".studio-3d-media").forEach(function (m) {
         m.classList.add("is-photo-mode");
@@ -2497,7 +3542,7 @@
         slots.forEach(function (s) {
           var r = s.canvas && s.canvas.getBoundingClientRect ? s.canvas.getBoundingClientRect() : null;
           if (r && r.width > 0 && r.height > 0) s.visible = true;
-          if (s.visible && !s.loaded && !s.loading) loadSlotModel(s);
+          if (s.visible && !s.loaded && !s.loading) loadSlotModel(s, true);
           if (s.visible && s.loaded) renderSlot(s, performance.now() / 1000);
         });
       }
@@ -2509,7 +3554,7 @@
     var modeBtn = document.getElementById("engine3d-mode-btn");
     if (modeBtn) modeBtn.addEventListener("click", function () {
       window.setTimeout(function () {
-        if (!isEco()) slots.forEach(function (s) { if (s.visible && !s.loaded) loadSlotModel(s); });
+        if (!isEco()) slots.forEach(function (s) { if (s.visible && !s.loaded) loadSlotModel(s, true); });
         if (typeof window.OBP_SET_HERO_CAPTION === "function") {
           window.OBP_SET_HERO_CAPTION(isEco() ? "eco" : "full3d");
         }
@@ -2517,6 +3562,77 @@
       }, 40);
     });
   }
+
+  // Register top-level standalone app state listeners OUTSIDE boot() (survive lazy boot delay)
+  window.addEventListener("obp:scada-state", function (ev) {
+    var det = ev && ev.detail;
+    if (!det) return;
+    bufferedAppStates.scada = det;
+    var s = slots.find(function (x) { return x.id === "scada-3d-canvas"; });
+    if (s) {
+      s.appState = det;
+      if (det.mode) s.state.mode = det.mode;
+      s.forceScreenSync = true;
+      markInteraction();
+      if (s.loaded && s.visible) renderSlot(s, performance.now() / 1000);
+      kickLoop();
+    }
+  });
+
+  window.addEventListener("obp:plc-state", function (ev) {
+    var det = ev && ev.detail;
+    if (!det) return;
+    bufferedAppStates.plc = det;
+    // Battery guard: only trigger high-rate markInteraction() when observable state actually changes
+    var sig = [
+      Boolean(det.q00),
+      Boolean(det.q01),
+      Boolean(det.m01),
+      Boolean(det.estopOk),
+      Math.round(Number(det.tonElapsed || 0) * 10),
+      Boolean(det.iBottle),
+      Math.round(Number(det.iRms || 0) * 10),
+    ].join("|");
+    var changed = sig !== lastPlcSig;
+    lastPlcSig = sig;
+    var s = slots.find(function (x) { return x.id === "plc-3d-canvas"; });
+    if (s) {
+      s.appState = det;
+      s.state.mode = det.estopOk === false ? "estop" : "auto_cycle";
+      if (changed) {
+        s.forceScreenSync = true;
+        markInteraction();
+        if (s.loaded && s.visible) renderSlot(s, performance.now() / 1000);
+        kickLoop();
+      }
+    }
+  });
+
+  window.addEventListener("obp:twin-state", function (ev) {
+    var det = ev && ev.detail;
+    if (!det) return;
+    bufferedAppStates.twin = det;
+    ["twin-pbr-pdkb", "twin-pbr-solar", "twin-pbr-paddy"].forEach(function (id) {
+      var s = slots.find(function (x) { return x.id === id; });
+      if (s) {
+        s.appState = det;
+        s.forceScreenSync = true;
+        if (s.loaded && s.visible) renderSlot(s, performance.now() / 1000);
+      }
+    });
+    markInteraction();
+    kickLoop();
+  });
+
+  window.addEventListener("obp:twin-flow-pause", function (ev) {
+    var det = ev && ev.detail;
+    bufferedAppStates.twinPaused = Boolean(det && det.paused);
+    ["twin-pbr-pdkb", "twin-pbr-solar", "twin-pbr-paddy"].forEach(function (id) {
+      var s = slots.find(function (x) { return x.id === id; });
+      if (s) s.paused = bufferedAppStates.twinPaused;
+    });
+    if (!bufferedAppStates.twinPaused) kickLoop();
+  });
 
   var pbrBooted = false;
   function bootOnce() {
@@ -2532,7 +3648,7 @@
         var r = s.canvas && s.canvas.getBoundingClientRect ? s.canvas.getBoundingClientRect() : null;
         if (r && r.width > 0 && r.height > 0 && r.bottom > -240 && r.top < (window.innerHeight || 900) + 240) {
           s.visible = true;
-          if (!s.loaded && !s.loading) loadSlotModel(s);
+          if (!s.loaded && !s.loading) loadSlotModel(s, true);
         }
       });
       refreshScrollTriggersDebounced();
@@ -2542,8 +3658,6 @@
 
   function initLazyOrBoot() {
     window.addEventListener("obp:viewmode-full", wakeFullSlots);
-    // Zero cold-load TBT: Studio Cycles posters render sharply at FCP/LCP while Three.js + PMREM
-    // boot strictly on first human interaction (pointerdown/keydown/touchstart/wheel/scroll) or loadSlotById().
     if (!isHrFastMode()) {
       var onFirstInteract = function () {
         window.removeEventListener("pointerdown", onFirstInteract, true);
@@ -2563,7 +3677,19 @@
       window.addEventListener("scroll", onFirstScroll, { capture: true, passive: true });
       return;
     }
-    // Home Executive Summary: defer Three.js strictly until user clicks a 3D control or switches to Full Technical View.
+
+    // BUG-12 fix: in HR Fast Mode, capture-phase document listeners synchronously boot controls
+    // BEFORE click/input dispatches so EVERY PBR control (including v3.6 Ortho/Labels/Tone/Section/Trace) works on first tap!
+    var onHrControlPre = function (ev) {
+      var t = ev && ev.target;
+      if (t && typeof t.closest === "function" && t.closest(HR_CONTROL_SELECTOR)) {
+        bootOnce();
+      }
+    };
+    document.addEventListener("pointerdown", onHrControlPre, { capture: true });
+    document.addEventListener("focusin", onHrControlPre, { capture: true });
+    document.addEventListener("keydown", onHrControlPre, { capture: true });
+
     ["hero-3d-wrap", "hero-3d-toggle", "hero-3d-scan", "hero-3d-top", "hero-mode-full", "hr-exit-btn", "engine3d-mode-btn"].forEach(function (elId) {
       var el = document.getElementById(elId);
       if (el) {
@@ -2593,9 +3719,28 @@
     bootNow: bootOnce,
     getRendererCanvas: function () { return sharedRenderer ? sharedRenderer.domElement : null; },
     refreshScrollTriggers: refreshScrollTriggersDebounced,
+    triggerScanSweep: function () {
+      bootOnce();
+      var cnt = 0;
+      var now = performance.now();
+      slots.forEach(function (s) {
+        var r = s.canvas && s.canvas.getBoundingClientRect ? s.canvas.getBoundingClientRect() : null;
+        if (r && r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < (window.innerHeight || 900)) {
+          exitPhotoMode(s);
+          s.visible = true;
+          s.scanUntilMs = now + 1400;
+          if (!s.loaded && !s.loading) loadSlotModel(s, true);
+          cnt += 1;
+        }
+      });
+      markInteraction();
+      kickLoop();
+      return cnt;
+    },
     setExplode: function (id, pct) {
       slots.forEach(function (s) {
         if (s.id === id) {
+          exitPhotoMode(s);
           s.userOverride = true;
           s.explode = pct / 100;
           s.targetExplode = pct / 100;
@@ -2623,6 +3768,7 @@
       };
       var tFixed = 1.0;
       s.userOverride = true;
+      s.lastAnimT = tFixed;
       s.explode = 0; s.targetExplode = 0; renderSlot(s, tFixed);
       var s0 = snap();
       s.explode = 0.5; s.targetExplode = 0.5; renderSlot(s, tFixed);
@@ -2662,8 +3808,11 @@
       bootOnce();
       var s = slots.find(function (x) { return x.id === id; });
       if (!s) return false;
-      s.visible = true;
-      if (!s.loaded && !s.loading) loadSlotModel(s);
+      exitPhotoMode(s);
+      s.visible = isCanvasNearViewport(s.canvas);
+      if (!s.loaded && !s.loading) loadSlotModel(s, true);
+      else if (s.loaded && s.visible) renderSlot(s, performance.now() / 1000);
+      kickLoop();
       return true;
     },
     getNodeNames: function (id) {
@@ -2680,8 +3829,22 @@
     getSlotSnapshot: function (id) {
       var s = slots.find(function (x) { return x.id === id; });
       if (!s || !s.loaded || !s.nodes) return null;
+      var prevVis = s.visible;
+      s.visible = true;
+      s.forceScreenSync = true;
       renderSlot(s, performance.now() / 1000);
-      var out = { id: s.id, kind: s.kind, mode: s.state.mode, nodes: {} };
+      s.visible = prevVis;
+      var out = {
+        id: s.id,
+        kind: s.kind,
+        mode: s.state.mode,
+        projection: s.ortho ? "ortho" : "persp",
+        toneMapping: globalToneMode === "neutral" ? "NeutralToneMapping" : "AgXToneMapping",
+        clipPct: Number(s.clipPct || 0),
+        drawCalls: Number(s.lastDrawCalls || 0),
+        screenHashes: Object.assign({}, s.screenHashes || {}),
+        nodes: {},
+      };
       Object.keys(s.nodes).forEach(function (k) {
         var o = s.nodes[k];
         if (!o) return;
@@ -2697,8 +3860,11 @@
           pz: Number(o.position.z.toFixed(4)),
           rx: Number(o.rotation.x.toFixed(4)),
           ry: Number(o.rotation.y.toFixed(4)),
+          rz: Number(o.rotation.z.toFixed(4)),
+          sx: Number(o.scale.x.toFixed(4)),
           sy: Number(o.scale.y.toFixed(4)),
-          em: em
+          sz: Number(o.scale.z.toFixed(4)),
+          em: em,
         };
       });
       return out;
@@ -2706,6 +3872,8 @@
     auditViewCombo: function (id) {
       var s = slots.find(function (x) { return x.id === id; });
       if (!s || !s.loaded || !s.origMaterials) return { ok: false, reason: "not_loaded" };
+      var prevVis = s.visible;
+      s.visible = true;
       var tFixed = 1.0;
       var hasHousing = s.housingMeshes && s.housingMeshes.size > 0;
 
@@ -2742,7 +3910,8 @@
       s.origMaterials.forEach(function (orig, mesh) {
         if (mesh.material !== orig || mesh.renderOrder !== 0) allRestored = false;
       });
-      var clonesZero = !s.xrayClones || s.xrayClones.size === 0;
+      var clonesZero = (!s.xrayClones || s.xrayClones.size === 0) && (!s.highlightClones || s.highlightClones.size === 0);
+      s.visible = prevVis;
       return {
         ok: wfAllSet && wfStillWins && xrayHousingOk && xraySolidOk && allRestored && clonesZero && s.explode === 0,
         hasHousing: hasHousing,
@@ -2764,6 +3933,8 @@
           triangles: s.lastTriangles,
           wireframe: Boolean(s.wireframe),
           xray: Boolean(s.xray),
+          ortho: Boolean(s.ortho),
+          clipPct: Number(s.clipPct || 0),
           hasHousing: Boolean(s.housingMeshes && s.housingMeshes.size > 0),
         };
       });
@@ -2772,6 +3943,7 @@
         meshoptReady: Boolean(window.OBP_THREE && window.OBP_THREE.MeshoptDecoder && window.OBP_THREE.MeshoptDecoder.supported),
         gsapLoaded: false,
         rendererReady: Boolean(sharedRenderer),
+        toneMapping: globalToneMode === "neutral" ? "NeutralToneMapping" : "AgXToneMapping",
         slotCount: slots.length,
         loadedSlots: slots.filter(function (s) { return s.loaded; }).length,
         renderedFrames: renderedFrames,

@@ -1,10 +1,11 @@
 """Master Blender 4.2 LTS CAD Build, Khronos Validation & gltf-transform Compression Pipeline.
 - Cross-platform Windows & Linux (zero hardcoded drive paths; uses pathlib + env overrides)
 - Builds into empty staging folder (_staging_build/), validates pre-compression GLB via Khronos
-  glTF-Validator (`gltf-transform validate`, 0 errors), checks node_contract.json after
-  Three.js GLTFLoader.sanitizeNodeName rules, enforces <= 14 primitives, images == 0,
-  TEXCOORD_0 == 0, COLOR_0 present, EXT_meshopt_compression (never KHR_meshopt_compression),
-  per-model ceilings (sum <= 1,195.0 KB), and total ceiling <= 1,200.0 KB.
+  glTF-Validator (`gltf-transform validate`, 0 errors/0 warnings), checks node_contract.json after
+  Three.js GLTFLoader.sanitizeNodeName rules, enforces <= 24 primitives, <= 28 draw calls,
+  images == 0, TEXCOORD_0 == 0, COLOR_0 present, EXT_meshopt_compression (never KHR_meshopt_compression),
+  preserved empty leaf lcd_* screenSpec markers (`prune --keep-leaves`), per-model ceilings,
+  and total ceiling <= 1,850.0 KB.
 - Promotes atomically from staging to production assets/models/ only after all assertions pass.
 """
 import argparse
@@ -18,20 +19,21 @@ import subprocess
 import sys
 
 TOOLS_DIR = pathlib.Path(__file__).resolve().parent
-TOTAL_BUDGET_KB = 1200.0
-MAX_PRIMITIVES = 14
+TOTAL_BUDGET_KB = 1850.0
+MAX_PRIMITIVES = 24
+MAX_DRAW_CALLS = 28
 
 SPECS = [
-    ("01", "01_motor_15kw_scada.py", "motor-15kw-scada.glb", 202.0, "pbr-motor-inka", True),
-    ("02", "02_pln_20kv_pdkb.py", "pln-20kv-pdkb.glb", 166.0, "pbr-pln-pdkb", True),
-    ("03", "03_kkn_rth_cingkrang.py", "kkn-rth-cingkrang.glb", 109.0, "pbr-kkn-cingkrang", False),
-    ("04", "04_plc_s71200_line.py", "plc-s71200-line.glb", 160.0, "pbr-plc-s71200", True),
-    ("05", "05_cost_governance_vault.py", "cost-governance-vault.glb", 72.0, "pbr-enterprise-sha256", True),
-    ("06", "06_skripsi_sawah_4g.py", "skripsi-sawah-4g.glb", 135.0, "pbr-thesis-paddy", True),
-    ("07", "07_peta_jawa_3d.py", "peta-jawa-3d.glb", 58.0, "pbr-java-career-map", False),
-    ("08", "08_forest_fire_ews.py", "forest-fire-ews.glb", 105.0, "pbr-fire-ews", True),
-    ("09", "09_hydroponic_telemetry.py", "hydroponic-telemetry.glb", 100.0, "pbr-hydroponic", True),
-    ("10", "10_smart_parking_dual_mcu.py", "smart-parking-dual-mcu.glb", 88.0, "pbr-smart-parking", True),
+    ("01", "01_motor_15kw_scada.py", "motor-15kw-scada.glb", 265.0, "pbr-motor-inka", True),
+    ("02", "02_pln_20kv_pdkb.py", "pln-20kv-pdkb.glb", 245.0, "pbr-pln-pdkb", True),
+    ("03", "03_kkn_rth_cingkrang.py", "kkn-rth-cingkrang.glb", 175.0, "pbr-kkn-cingkrang", False),
+    ("04", "04_plc_s71200_line.py", "plc-s71200-line.glb", 245.0, "pbr-plc-s71200", True),
+    ("05", "05_cost_governance_vault.py", "cost-governance-vault.glb", 135.0, "pbr-enterprise-sha256", True),
+    ("06", "06_skripsi_sawah_4g.py", "skripsi-sawah-4g.glb", 215.0, "pbr-thesis-paddy", True),
+    ("07", "07_peta_jawa_3d.py", "peta-jawa-3d.glb", 110.0, "pbr-java-career-map", False),
+    ("08", "08_forest_fire_ews.py", "forest-fire-ews.glb", 170.0, "pbr-fire-ews", True),
+    ("09", "09_hydroponic_telemetry.py", "hydroponic-telemetry.glb", 165.0, "pbr-hydroponic", True),
+    ("10", "10_smart_parking_dual_mcu.py", "smart-parking-dual-mcu.glb", 150.0, "pbr-smart-parking", True),
 ]
 
 
@@ -192,6 +194,7 @@ def inspect_glb(path: pathlib.Path) -> dict:
     housing_nodes = []
     explode_nodes = []
     part_info_nodes = []
+    screen_spec_nodes = []
     for n in nodes:
         nm = n.get("name", "")
         if not nm:
@@ -210,6 +213,8 @@ def inspect_glb(path: pathlib.Path) -> dict:
             explode_nodes.append(sn)
         if "partInfo" in extras:
             part_info_nodes.append(sn)
+        if "screenSpec" in extras:
+            screen_spec_nodes.append(sn)
 
     unique_prims = sum(len(m.get("primitives", [])) for m in meshes)
     bbox_size = [round(bmax[i] - bmin[i], 3) for i in range(3)] if bmin[0] != float("inf") else [0.0, 0.0, 0.0]
@@ -232,6 +237,7 @@ def inspect_glb(path: pathlib.Path) -> dict:
         "housing_nodes": sorted(housing_nodes),
         "explode_nodes": sorted(explode_nodes),
         "part_info_nodes": sorted(part_info_nodes),
+        "screen_spec_nodes": sorted(screen_spec_nodes),
         "bbox_size": bbox_size,
     }
 
@@ -255,7 +261,7 @@ def optimize_glb(gt_cmd: list[str], raw_glb: pathlib.Path, out_glb: pathlib.Path
     tm = work / ("tm_" + raw_glb.name)
 
     subprocess.run(gt_cmd + ["dedup", str(raw_glb), str(t1)], check=True, capture_output=True, text=True)
-    subprocess.run(gt_cmd + ["prune", str(t1), str(t2)], check=True, capture_output=True, text=True)
+    subprocess.run(gt_cmd + ["prune", str(t1), str(t2), "--keep-leaves", "true"], check=True, capture_output=True, text=True)
     subprocess.run(gt_cmd + ["weld", str(t2), str(t3)], check=True, capture_output=True, text=True)
     subprocess.run(
         gt_cmd
@@ -317,6 +323,9 @@ def main() -> int:
     gt_cmd = resolve_gltf_transform()
     b_ver_res = subprocess.run([blender_bin, "--version"], capture_output=True, text=True, check=True)
     blender_ver = b_ver_res.stdout.splitlines()[0].strip() if b_ver_res.stdout else "Blender"
+    m_bver = re.search(r"(\d+)\.(\d+)", blender_ver)
+    if not m_bver or (int(m_bver.group(1)), int(m_bver.group(2))) < (4, 2):
+        raise RuntimeError(f"Blender 4.2+ LTS required (rejected runtime: {blender_ver!r})")
     gt_ver_res = subprocess.run(gt_cmd + ["--version"], capture_output=True, text=True, check=True)
     gt_ver = gt_ver_res.stdout.strip().splitlines()[-1] if gt_ver_res.stdout else "4.5.1"
     print(f"PIPELINE_ENV blender={blender_ver!r} gltf_transform={gt_ver!r} staging={staging_dir}")
@@ -397,9 +406,8 @@ def main() -> int:
         assert fin_info["primitives"] <= MAX_PRIMITIVES, (
             f"{glb_name}: primitives={fin_info['primitives']} exceeded limit <= {MAX_PRIMITIVES}"
         )
-        max_dc = 18 if scene_key in ("pbr-enterprise-sha256", "pbr-plc-s71200") else MAX_PRIMITIVES
-        assert fin_info["draw_calls"] <= max_dc, (
-            f"{glb_name}: draw_calls={fin_info['draw_calls']} exceeded limit <= {max_dc}"
+        assert fin_info["draw_calls"] <= MAX_DRAW_CALLS, (
+            f"{glb_name}: draw_calls={fin_info['draw_calls']} exceeded limit <= {MAX_DRAW_CALLS}"
         )
         assert "EXT_meshopt_compression" in fin_info["extensions_used"], (
             f"{glb_name}: missing EXT_meshopt_compression ({fin_info['extensions_used']})"
@@ -407,11 +415,14 @@ def main() -> int:
         assert "KHR_meshopt_compression" not in fin_info["extensions_used"], (
             f"{glb_name}: forbidden KHR_meshopt_compression detected"
         )
-        # Verify zero node loss between raw Blender export and compressed GLB
+        # Verify zero node loss and preserved screenSpec markers between raw and compressed GLB
         raw_set = set(raw_info["sanitized_nodes"])
         fin_set = set(fin_info["sanitized_nodes"])
         dropped = sorted(raw_set - fin_set)
         assert not dropped, f"{glb_name}: gltf-transform dropped node(s): {dropped}"
+        assert set(raw_info["screen_spec_nodes"]) == set(fin_info["screen_spec_nodes"]), (
+            f"{glb_name}: screenSpec lost after prune --keep-leaves: raw={raw_info['screen_spec_nodes']} fin={fin_info['screen_spec_nodes']}"
+        )
 
         # Verify frozen node_contract.json compliance
         if scene_key in contract:
@@ -421,6 +432,9 @@ def main() -> int:
             req_housing = contract[scene_key].get("housing_nodes", [])
             missing_h = [hn for hn in req_housing if hn not in fin_info["housing_nodes"]]
             assert not missing_h, f"{glb_name}: missing housing node(s) with extras.housing=true: {missing_h}"
+            req_screens = contract[scene_key].get("screen_nodes", [])
+            missing_s = [sn for sn in req_screens if sn not in fin_info["screen_spec_nodes"]]
+            assert not missing_s, f"{glb_name}: missing screenSpec node(s): {missing_s}"
 
         assert fin_info["kb"] <= budget_kb, (
             f"{glb_name}: size {fin_info['kb']:.1f} KB exceeded per-model ceiling {budget_kb:.1f} KB"
@@ -449,6 +463,7 @@ def main() -> int:
             "draw_calls": fin_info["draw_calls"],
             "part_info_count": len(fin_info["part_info_nodes"]),
             "explode_count": len(fin_info["explode_nodes"]),
+            "screen_spec_count": len(fin_info["screen_spec_nodes"]),
             "clearcoat": "KHR_materials_clearcoat" in fin_info["extensions_used"],
             "bbox_size": fin_info["bbox_size"],
             "has_xray": has_xray,
@@ -476,6 +491,7 @@ def main() -> int:
             "bbox_size": fin_info["bbox_size"],
             "sanitized_nodes": fin_info["sanitized_nodes"],
             "housing_nodes": fin_info["housing_nodes"],
+            "screen_spec_nodes": fin_info["screen_spec_nodes"],
         })
 
     total_kb = round(sum(m["size_kb"] for m in staged_results.values()), 1)

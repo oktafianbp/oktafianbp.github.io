@@ -3,6 +3,7 @@ import functools
 import http.server
 import json
 import pathlib
+import re
 import socketserver
 import sys
 import threading
@@ -45,6 +46,13 @@ class ThreadingHTTPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     daemon_threads = True
     allow_reuse_address = True
     request_queue_size = 64
+
+    def handle_error(self, request, client_address):
+        # Silence benign client-aborted socket disconnects during rapid headless browser teardown
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -1219,8 +1227,8 @@ def main() -> int:
             p_r.wait_for_timeout(180)
             plc_chk = p_r.evaluate("""() => {
                 const has3dCss = Boolean(document.querySelector('link[href*="webgl-stage.css"]'));
-                const has3dJs = Boolean(document.querySelector('script[src*="webgl-engine.js"]'));
-                const canvas = document.querySelector('canvas[data-3d-scene]');
+                const has3dJs = Boolean(document.querySelector('script[src*="pbr-viewer.js"]'));
+                const canvas = document.querySelector('canvas[data-pbr-scene]');
                 const cw = canvas ? canvas.getBoundingClientRect().width : 0;
                 const txt = document.body.innerText || '';
                 return {
@@ -1377,21 +1385,22 @@ def main() -> int:
                 p_f4.goto(f"{base_url}/3d-showcase/index.html", wait_until="networkidle")
                 p_f4.wait_for_timeout(160)
                 showcase_cnt = p_f4.evaluate("() => document.querySelectorAll('#studio-3d-gallery-panel .studio-3d-card').length")
-                if showcase_cnt != 9:
-                    failures.append(f"Fase 4 /3d-showcase/ expected 9 illustrative 3D project cards, got {showcase_cnt}")
+                if showcase_cnt != 10:
+                    failures.append(f"Fase 4 /3d-showcase/ expected 10 illustrative 3D project cards, got {showcase_cnt}")
 
                 # 30. Blender CAD Gate: 10/10 GLB Decode, Explode 0->100->0%, Wireframe+X-Ray+Reset, Trace Targets & Mobile 320/375px
                 contract_models = json.loads((ROOT / "data" / "node_contract.json").read_text(encoding="utf-8")).get("models", {})
                 sc_ids = [
-                    ("showcase-3d-motor", "pbr-motor-inka", True),
-                    ("showcase-3d-pln", "pbr-pln-pdkb", True),
-                    ("showcase-3d-kkn", "pbr-kkn-cingkrang", False),
-                    ("showcase-3d-enterprise", "pbr-enterprise-sha256", True),
-                    ("showcase-3d-plc", "pbr-plc-s71200", True),
-                    ("showcase-3d-thesis", "pbr-thesis-paddy", True),
-                    ("showcase-3d-fire", "pbr-fire-ews", True),
-                    ("showcase-3d-hydroponic", "pbr-hydroponic", True),
-                    ("showcase-3d-parking", "pbr-smart-parking", True),
+                    ("showcase-3d-motor", "pbr-motor-inka", True, True),
+                    ("showcase-3d-pln", "pbr-pln-pdkb", True, True),
+                    ("showcase-3d-kkn", "pbr-kkn-cingkrang", False, True),
+                    ("showcase-3d-enterprise", "pbr-enterprise-sha256", True, True),
+                    ("showcase-3d-plc", "pbr-plc-s71200", True, True),
+                    ("showcase-3d-thesis", "pbr-thesis-paddy", True, True),
+                    ("showcase-3d-fire", "pbr-fire-ews", True, True),
+                    ("showcase-3d-hydroponic", "pbr-hydroponic", True, True),
+                    ("showcase-3d-parking", "pbr-smart-parking", True, True),
+                    ("showcase-3d-java", "pbr-java-career-map", False, False),
                 ]
                 p_f4.evaluate("""(ids) => {
                     ids.forEach(id => window.OBP3D_PBR && window.OBP3D_PBR.loadSlotById(id));
@@ -1399,23 +1408,23 @@ def main() -> int:
                 p_f4.wait_for_function(
                     """(ids) => ids.every(id => document.getElementById(id)?.getAttribute('data-model-loaded') === 'true')""",
                     arg=[x[0] for x in sc_ids],
-                    timeout=40000,
+                    timeout=50000,
                 )
-                for cid, skey, expect_xray in sc_ids:
-                    chk = p_f4.evaluate("""([cid, traceNodes]) => {
+                for cid, skey, expect_xray, has_explode in sc_ids:
+                    chk = p_f4.evaluate("""([cid, traceNodes, hasExplode]) => {
                         const el = document.getElementById(cid);
                         const tris = Number(el?.getAttribute('data-tris') || 0);
                         const dc = Number(el?.getAttribute('data-draw-calls') || 0);
-                        const exp = window.OBP3D_PBR.auditExplodeCycle(cid);
+                        const exp = hasExplode ? window.OBP3D_PBR.auditExplodeCycle(cid) : { ok: true, skipped: true };
                         const combo = window.OBP3D_PBR.auditViewCombo(cid);
                         const names = new Set(window.OBP3D_PBR.getNodeNames(cid));
                         const missTrace = traceNodes.filter(tn => !names.has(tn));
                         const xrayBtn = document.querySelector('[data-pbr-xray=\"' + cid + '\"]');
                         const xrayVisible = Boolean(xrayBtn && !xrayBtn.hidden);
                         return { tris, dc, exp, combo, missTrace, xrayVisible };
-                    }""", [cid, contract_models.get(skey, {}).get("trace_nodes", [])])
-                    if chk["tris"] <= 0 or chk["dc"] <= 0:
-                        failures.append(f"Blender CAD {cid} missing data-tris/data-draw-calls: {chk}")
+                    }""", [cid, contract_models.get(skey, {}).get("trace_nodes", []), has_explode])
+                    if chk["tris"] <= 0 or chk["dc"] <= 0 or chk["dc"] > 42:
+                        failures.append(f"Blender CAD {cid} invalid data-tris/data-draw-calls (<=42): {chk}")
                     if not chk["exp"].get("ok"):
                         failures.append(f"Blender CAD {cid} Explode 0->100->0% failed: {chk['exp']}")
                     if not chk["combo"].get("ok"):
@@ -1460,7 +1469,7 @@ def main() -> int:
                         p_f4.wait_for_timeout(120)
                         mob_chk = p_f4.evaluate("""(mustId) => {
                             const ov = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-                            const btns = Array.from(document.querySelectorAll('.pbr-view-btn')).filter(b => !b.hidden && b.offsetParent !== null);
+                            const btns = Array.from(document.querySelectorAll('.pbr-view-btn, .wb-tab')).filter(b => !b.hidden && b.offsetParent !== null);
                             const smallBtns = btns.filter(b => b.getBoundingClientRect().height < 43.5).length;
                             const bodyTxt = document.body.innerText || '';
                             const idOk = !mustId || (bodyTxt.includes('Rangka Kawat') && bodyTxt.includes('X-Ray Casing') && bodyTxt.includes('Reset Tampilan'));
@@ -1523,13 +1532,13 @@ def main() -> int:
                     const pauseBtns = document.querySelectorAll('#studio-3d-gallery-panel [data-pbr-pause]').length;
                     const fsBtns = document.querySelectorAll('#studio-3d-gallery-panel [data-pbr-fullscreen]').length;
                     const pics = document.querySelectorAll('#studio-3d-gallery-panel picture source[type="image/avif"]').length;
-                    const modeBtns = document.querySelectorAll('#studio-3d-gallery-panel [data-pbr-set-mode][aria-pressed]').length;
+                    const modeBtns = document.querySelectorAll('#studio-3d-gallery-panel [data-sim-mode][aria-pressed]').length;
                     const bodyTxt = document.body.innerText || '';
                     const noBad = !bodyTxt.includes('Stage 3 Siren') && !/\\b(?:UP3|ULTG)\\b/.test(bodyTxt);
                     const noV13 = !document.querySelector('script[src*="v13_os.js"]');
                     return { hasRep: Boolean(rep && typeof rep.loadedCount === 'number'), chips, cams, pauseBtns, fsBtns, pics, modeBtns, noBad, noV13 };
                 }""")
-                if not (v26_3d["hasRep"] and v26_3d["chips"] >= 6 and v26_3d["cams"] >= 20 and v26_3d["pauseBtns"] >= 9 and v26_3d["fsBtns"] >= 9 and v26_3d["pics"] >= 9 and v26_3d["modeBtns"] >= 30 and v26_3d["noBad"] and v26_3d["noV13"]):
+                if not (v26_3d["hasRep"] and v26_3d["chips"] >= 10 and v26_3d["cams"] >= 20 and v26_3d["pauseBtns"] >= 10 and v26_3d["fsBtns"] >= 10 and v26_3d["pics"] >= 10 and v26_3d["modeBtns"] >= 35 and v26_3d["noBad"] and v26_3d["noV13"]):
                     failures.append(f"CAD /3d-showcase/ runtime gate failed: {v26_3d}")
 
                 # Verify WebGL context loss/restore resilience on shared WebGL renderer canvas
@@ -1545,15 +1554,184 @@ def main() -> int:
                 if not wgl_ok:
                     failures.append("CAD WebGL webglcontextlost handler did not call preventDefault().")
 
+                # 33. v3.6.1 CAD Workbench, 10-Model Simulation Visual Delta, Live HMI Screens & Resilience Lock
+                sim_delta_pairs = [
+                    ("showcase-3d-motor", "normal", "thermal", True),
+                    ("showcase-3d-pln", "pdkb_live", "outage", True),
+                    ("showcase-3d-kkn", "night_ldr", "day_charge", False),
+                    ("showcase-3d-enterprise", "sod_flow", "lock_422", True),
+                    ("showcase-3d-plc", "auto_cycle", "estop", True),
+                    ("showcase-3d-thesis", "lte_uplink", "sd_offline", False),
+                    ("showcase-3d-fire", "stage0_normal", "stage2_strobe3", True),
+                    ("showcase-3d-hydroponic", "water_ok", "water_low", False),
+                    ("showcase-3d-parking", "bay_clear", "shock_alarm", False),
+                    ("showcase-3d-java", "malang", "inka", False),
+                ]
+                p_f4.evaluate("""(ids) => ids.forEach(id => window.OBP3D_PBR && window.OBP3D_PBR.loadSlotById(id))""", [x[0] for x in sim_delta_pairs])
+                p_f4.wait_for_function(
+                    """(ids) => ids.every(id => document.getElementById(id)?.getAttribute('data-model-loaded') === 'true')""",
+                    arg=[x[0] for x in sim_delta_pairs],
+                    timeout=50000,
+                )
+                g33_sim = p_f4.evaluate("""(pairs) => {
+                    const out = [];
+                    for (const [cid, mA, mB, hasScreen] of pairs) {
+                        window.OBP_SIM.setMode(cid, mA);
+                        const sA = window.OBP3D_PBR.getSlotSnapshot(cid);
+                        window.OBP_SIM.setMode(cid, mB);
+                        const sB = window.OBP3D_PBR.getSlotSnapshot(cid);
+                        let deltaCount = 0;
+                        if (sA && sB) {
+                            for (const k of Object.keys(sA.nodes)) {
+                                const a = sA.nodes[k], b = sB.nodes[k];
+                                if (!b) continue;
+                                if (a.vis !== b.vis || a.px !== b.px || a.py !== b.py || a.pz !== b.pz || a.rx !== b.rx || a.ry !== b.ry || a.rz !== b.rz || a.sx !== b.sx || a.sy !== b.sy || a.sz !== b.sz || a.em !== b.em) {
+                                    deltaCount += 1;
+                                }
+                            }
+                        }
+                        const scrA = sA ? JSON.stringify(sA.screenHashes || {}) : '{}';
+                        const scrB = sB ? JSON.stringify(sB.screenHashes || {}) : '{}';
+                        const scrOk = !hasScreen || (Object.keys((sA && sA.screenHashes) || {}).length > 0 && scrA !== scrB);
+                        out.push({ cid, deltaCount, dc: sB ? sB.drawCalls : 999, scrOk });
+                    }
+                    return out;
+                }""", sim_delta_pairs)
+                bad_sim33 = [r for r in g33_sim if r["deltaCount"] < 1 or r["dc"] > 42 or not r["scrOk"]]
+                if bad_sim33:
+                    failures.append(f"Gate 33.1 10-model sim visual delta / screens / drawCalls<=42 failed: {bad_sim33}")
+
+                # 33.2 Option W1 Desktop Split Workbench invariants (1280x800) + Photo auto-exit + Fullscreen Split + Tab 2 Survey
+                p_f4.set_viewport_size({"width": 1280, "height": 800})
+                p_f4.wait_for_timeout(80)
+                w1_chk = p_f4.evaluate("""() => {
+                    const card = document.getElementById('motor-3d');
+                    const vp = card.querySelector('.studio-3d-viewport-col');
+                    const body = card.querySelector('.studio-3d-body');
+                    const bodyOvY = getComputedStyle(body).overflowY;
+                    const orthoCnt = card.querySelectorAll('[data-pbr-ortho]').length;
+                    const lblCnt = card.querySelectorAll('[data-pbr-labels]').length;
+                    const lbBtn = card.querySelector('[data-open-lightbox]');
+                    const lbVis = Boolean(lbBtn && lbBtn.getBoundingClientRect().height > 20);
+                    const splitCols = vp.getBoundingClientRect().right <= body.getBoundingClientRect().left + 4;
+                    return { splitCols, bodyNotScroll: bodyOvY === 'visible', orthoCnt, lblCnt, lbVis };
+                }""")
+                if not (w1_chk["splitCols"] and w1_chk["bodyNotScroll"] and w1_chk["orthoCnt"] == 1 and w1_chk["lblCnt"] == 1 and w1_chk["lbVis"]):
+                    failures.append(f"Gate 33.2 Option W1 desktop workbench layout failed: {w1_chk}")
+
+                # 33.3 Photo Mode auto-exit on 3D interaction
+                p_f4.click('[data-sc-photo="showcase-3d-motor"]')
+                p_f4.wait_for_timeout(40)
+                ph_on = p_f4.evaluate("() => document.querySelector('#motor-3d .studio-3d-media').classList.contains('is-photo-mode')")
+                p_f4.click('[data-pbr-wireframe="showcase-3d-motor"]')
+                p_f4.wait_for_timeout(40)
+                ph_off = p_f4.evaluate("() => !document.querySelector('#motor-3d .studio-3d-media').classList.contains('is-photo-mode')")
+                p_f4.click('[data-pbr-reset="showcase-3d-motor"]')
+                if not (ph_on and ph_off):
+                    failures.append(f"Gate 33.3 Photo Mode auto-exit failed: ph_on={ph_on}, ph_off={ph_off}")
+
+                # 33.4 Split Fullscreen <dialog> + Visible Part HUD on Tab 1 + Comment Anchor Escape restore
+                p_f4.click('[data-pbr-fullscreen="showcase-3d-motor"]')
+                p_f4.wait_for_timeout(80)
+                fs_open_chk = p_f4.evaluate("""() => {
+                    const dlg = document.getElementById('studio-3d-fullscreen-dialog');
+                    window.OBP3D_PBR.focusNode('showcase-3d-motor', 'contactor_fuji_scn2');
+                    const hud = document.getElementById('showcase-3d-motor-part-hud');
+                    return {
+                        open: Boolean(dlg && dlg.open),
+                        hasCanvas: Boolean(dlg && dlg.querySelector('#showcase-3d-motor')),
+                        hasPartHud: Boolean(dlg && hud && dlg.contains(hud)),
+                        hudVisible: Boolean(hud && !hud.hidden && hud.offsetParent !== null && hud.getBoundingClientRect().height > 20)
+                    };
+                }""")
+                p_f4.keyboard.press("Escape")
+                p_f4.wait_for_timeout(60)
+                fs_close_chk = p_f4.evaluate("""() => ({
+                    closed: !document.getElementById('studio-3d-fullscreen-dialog')?.open,
+                    restoredInCard: Boolean(document.querySelector('#motor-3d #showcase-3d-motor'))
+                })""")
+                if not (fs_open_chk["open"] and fs_open_chk["hasCanvas"] and fs_open_chk["hasPartHud"] and fs_open_chk["hudVisible"] and fs_close_chk["closed"] and fs_close_chk["restoredInCard"]):
+                    failures.append(f"Gate 33.4 Split Fullscreen <dialog> / Visible Part HUD / Esc restore failed: open={fs_open_chk}, close={fs_close_chk}")
+
+                # 33.5 Tab 2 Purdue Stack (0 dead #iso3d-webgl-canvas + #iso3d-scan-btn survey)
+                p_f4.click("#studio-mode-stack")
+                p_f4.wait_for_timeout(50)
+                p_f4.click("#iso3d-scan-btn")
+                p_f4.wait_for_timeout(60)
+                tab2_chk = p_f4.evaluate("""() => ({
+                    noDeadCanvas: !document.getElementById('iso3d-webgl-canvas'),
+                    surveyActive: document.querySelectorAll('#iso3d-stack .iso3d-layer.is-survey-active').length >= 1
+                })""")
+                if not (tab2_chk["noDeadCanvas"] and tab2_chk["surveyActive"]):
+                    failures.append(f"Gate 33.5 Tab 2 Purdue stack survey failed: {tab2_chk}")
+                p_f4.click("#studio-mode-gallery")
+
+                # 33.6 Mobile 320x568 sticky media-only <= 205 px & non-sticky Jump Rail
+                p_f4.set_viewport_size({"width": 320, "height": 568})
+                p_f4.wait_for_timeout(80)
+                mob320 = p_f4.evaluate("""() => {
+                    const m = document.querySelector('#motor-3d .studio-3d-media');
+                    const rail = document.querySelector('.studio-jump-rail');
+                    return {
+                        mediaPos: getComputedStyle(m).position,
+                        mediaH: Math.round(m.getBoundingClientRect().height),
+                        railPos: getComputedStyle(rail).position
+                    };
+                }""")
+                if not (mob320["mediaPos"] == "sticky" and mob320["mediaH"] <= 205 and mob320["railPos"] != "sticky"):
+                    failures.append(f"Gate 33.6 Mobile 320x568 sticky media-only failed: {mob320}")
+
+                # 33.7 Reduced-Motion frame-1 .is-pbr-ready & instant Explode snap + HR Fast Mode opt-in + GLB 404 fallback
+                ctx_rm = browser.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
+                p_rm = ctx_rm.new_page()
+                try:
+                    p_rm.goto(f"{base_url}/3d-showcase/index.html?mode=hr", wait_until="networkidle")
+                    p_rm.click("#showcase-3d-motor-tab-cad")
+                    p_rm.click('[data-pbr-ortho="showcase-3d-motor"]')
+                    p_rm.wait_for_function("() => document.getElementById('showcase-3d-motor')?.getAttribute('data-model-loaded') === 'true'", timeout=35000)
+                    rm_chk = p_rm.evaluate("""() => {
+                        const c = document.getElementById('showcase-3d-motor');
+                        const snap = window.OBP3D_PBR.getSlotSnapshot('showcase-3d-motor');
+                        return { ready: c.classList.contains('is-pbr-ready'), proj: snap ? snap.projection : '' };
+                    }""")
+                    if not (rm_chk["ready"] and rm_chk["proj"] == "ortho"):
+                        failures.append(f"Gate 33.7 Reduced-motion / HR Fast Mode opt-in failed: {rm_chk}")
+                finally:
+                    ctx_rm.close()
+
+                ctx_404 = browser.new_context(viewport={"width": 1280, "height": 800}, service_workers="block")
+                p_404 = ctx_404.new_page()
+                try:
+                    p_404.route(re.compile(r"motor-15kw-scada\.glb"), lambda route: route.fulfill(status=404, body="Not Found"))
+                    p_404.goto(f"{base_url}/3d-showcase/index.html", wait_until="networkidle")
+                    p_404.evaluate("() => window.OBP3D_PBR && window.OBP3D_PBR.loadSlotById('showcase-3d-motor')")
+                    p_404.wait_for_function("() => document.getElementById('showcase-3d-motor')?.getAttribute('data-model-loaded') === 'error'", timeout=15000)
+                    err404_chk = p_404.evaluate("""() => {
+                        const media = document.querySelector('#motor-3d .studio-3d-media');
+                        const retry = media ? media.querySelector('[data-pbr-retry="showcase-3d-motor"]') : null;
+                        return {
+                            hasGlbError: Boolean(media && media.classList.contains('is-glb-error')),
+                            notPhotoMode: Boolean(media && !media.classList.contains('is-photo-mode')),
+                            hasRetry: Boolean(retry)
+                        };
+                    }""")
+                    if not (err404_chk["hasGlbError"] and err404_chk["notPhotoMode"] and err404_chk["hasRetry"]):
+                        failures.append(f"Gate 33.8 GLB 404 fallback recovery failed: {err404_chk}")
+                finally:
+                    ctx_404.close()
+
+                p_f4.set_viewport_size({"width": 1440, "height": 900})
+
                 # Verify Component I Standalone Apps (/plc-studio/, /api-docs/, /twin/)
                 p_f4.goto(f"{base_url}/plc-studio/index.html", wait_until="networkidle")
                 plc_v26 = p_f4.evaluate("""() => ({
                     hasOb1: Boolean(document.querySelector('[id*="ob1"], [data-ob1-phase], .ob1-phase-strip')),
                     hasIo: Boolean(document.querySelector('[id*="io-force"], [id*="io-table"], .plc-io-table')),
-                    noV17: !document.querySelector('script[src*="pbr-viewer.js"]'),
+                    hasPbr: Boolean(document.querySelector('script[src*="pbr-viewer.js"]')),
+                    noWebgl1: !document.querySelector('script[src*="webgl-scenes.js"]'),
                     noV13: !document.querySelector('script[src*="v13_os.js"]')
                 })""")
-                if not (plc_v26["hasOb1"] and plc_v26["noV17"] and plc_v26["noV13"]):
+                if not (plc_v26["hasOb1"] and plc_v26["hasPbr"] and plc_v26["noWebgl1"] and plc_v26["noV13"]):
                     failures.append(f"/plc-studio/ gate failed: {plc_v26}")
 
                 p_f4.goto(f"{base_url}/api-docs/index.html", wait_until="networkidle")
@@ -1568,11 +1746,41 @@ def main() -> int:
                 p_f4.click("#twin-tab-paddy")
                 p_f4.wait_for_timeout(120)
                 twin_v26 = p_f4.evaluate("""() => ({
-                    paddyScene: document.getElementById('twin-3d-canvas')?.getAttribute('data-3d-scene') || '',
+                    paddyScene: document.getElementById('twin-pbr-paddy')?.getAttribute('data-pbr-scene') || '',
+                    paddyH: Math.round(document.getElementById('twin-pbr-paddy')?.getBoundingClientRect().height || 0),
                     slidersWithValuetext: document.querySelectorAll('input[type="range"][aria-valuetext]').length
                 })""")
-                if not (twin_v26["paddyScene"] == "twin-paddy-solar-3d" and twin_v26["slidersWithValuetext"] >= 5):
+                if not (twin_v26["paddyScene"] == "pbr-thesis-paddy" and twin_v26["paddyH"] >= 280 and twin_v26["slidersWithValuetext"] >= 5):
                     failures.append(f"CAD /twin/ gate failed: {twin_v26}")
+
+                # 33.9 Project Case Study Split 3D+Schematic exit on tab switch + 5/5 Panel Dissection pins + Project Fullscreen Photo button
+                p_f4.goto(f"{base_url}/projects/motor-scada/index.html", wait_until="networkidle")
+                p_f4.evaluate("() => window.OBP3D_PBR && window.OBP3D_PBR.loadSlotById('project-pbr-canvas')")
+                p_f4.wait_for_function("() => document.getElementById('project-pbr-canvas')?.getAttribute('data-model-loaded') === 'true'", timeout=35000)
+                p_f4.click("#trimodal-split-btn")
+                p_f4.wait_for_timeout(150)
+                p_f4.click("#tab-view-photo")
+                p_f4.wait_for_timeout(60)
+                split_exit_ok = p_f4.evaluate("""() => {
+                    const st = document.querySelector('[data-trimodal-stage]');
+                    const b = document.getElementById('trimodal-split-btn');
+                    return !st.classList.contains('is-split-3d-schematic') && b.getAttribute('aria-pressed') === 'false' && document.getElementById('panel-view-3d').hidden;
+                }""")
+                p_f4.click("#tab-view-3d")
+                p_f4.wait_for_timeout(40)
+                pin_hits = 0
+                for pk in ("pm2230", "ct300", "contactor", "esp32", "opto"):
+                    p_f4.evaluate("() => { const h = document.getElementById('project-pbr-canvas-part-hud'); if (h) { h.hidden = true; h.textContent = ''; } }")
+                    p_f4.click(f'#panel-dissection-case [data-panel-pin="{pk}"]')
+                    p_f4.wait_for_timeout(40)
+                    if p_f4.evaluate("() => { const h = document.getElementById('project-pbr-canvas-part-hud'); return Boolean(h && !h.hidden && h.textContent.trim().length > 0); }"):
+                        pin_hits += 1
+                p_f4.click('[data-pbr-fullscreen="project-pbr-canvas"]')
+                p_f4.wait_for_timeout(60)
+                proj_fs_photo = p_f4.evaluate("() => Boolean(document.querySelector('#studio-3d-fullscreen-dialog [data-sc-photo=\"project-pbr-canvas\"]'))")
+                p_f4.keyboard.press("Escape")
+                if not (split_exit_ok and pin_hits == 5 and proj_fs_photo):
+                    failures.append(f"Gate 33.9 Project split/pins/fullscreen failed: split_exit_ok={split_exit_ok}, pin_hits={pin_hits}/5, proj_fs_photo={proj_fs_photo}")
             finally:
                 ctx_f4.close()
 
@@ -1590,13 +1798,13 @@ def main() -> int:
             print("  -", f)
         return 1
     print(
-        "PLAYWRIGHT_BREAK_UI_V26_0: 32/32 GATES 100% PASS "
+        "PLAYWRIGHT_BREAK_UI_V36_1: 33/33 GATES 100% PASS "
         "(11 viewports x 2 themes 0px overflow, 1366x768 ATF, >=44px mobile drawer, "
         "Hero OT-IT bus SIM TRIP, Drawflow Purdue, All-Skills HR Scan Table + Purdue L0-L4 Strip, "
         "Contact/.ics modal, G/S keys, Lab 02 sweep + Labs 08/09, Fuse.js, uPlot/Panzoom, axe-core 0 critical/serious, "
         "Tri-Modal ?view=pinout|photo + A4 @media print + 10/10 GLB Decode/Explode/Wireframe/X-Ray/Reset/Trace + "
-        "Mobile 320/375px + Fase 4C Lock Gate + CAD 10-Gate Runtime Lock (AgX, Picking, Presets, Fullscreen, Pause, "
-        "WebGL context-loss, Guard #4 zero-waste, /plc-studio/ OB1, /api-docs/ testers, /twin/ paddy 3D), 0 runtime errors)"
+        "Mobile 320/375px + Fase 4C Lock Gate + CAD 10-Gate Runtime Lock + Gate 33 Option W1 Workbench, "
+        "10-Model Sim Visual Delta, 6 ISA-101 HMI Screens, Fullscreen Split, Reduced-Motion, HR Opt-In & GLB 404 Recovery, 0 runtime errors)"
     )
     return 0
 

@@ -40,6 +40,7 @@ from common.utils import (
     add_tube_path,
     add_pe_striped_cable,
     add_estop_iso13850,
+    add_screen_marker,
     ground_to_z,
     merge_static_children,
 )
@@ -47,7 +48,7 @@ from common.exporter import export_glb
 
 OUT = sys.argv[-1]
 reset_scene()
-set_cad_lod(bevel_min=0.24, bevel2_min=0.60, cyl_caps=(5, 6, 9, 11), bevel_cap_min=0.28, torus_u=10, torus_v=4, tube_thin=5, tube_thick=6, pe_stripes=6)
+set_cad_lod(bevel_min=0.095, bevel2_min=0.38, cyl_caps=(6, 8, 12, 16), bevel_cap_min=0.14, torus_u=14, torus_v=5, tube_thin=6, tube_thick=8, pe_stripes=8)
 m = palette()
 
 GROUND_Z = -0.94
@@ -416,8 +417,7 @@ for sx in (-0.14, 0.14):
         add_hex_bolt(f"estop_scr_{sx}_{sz}", r=0.013, h=0.014, loc=(OP_X + sx, -0.115, ESTOP_Z + sz), rot=(math.pi * 0.5, 0, 0), mat=m["ic_black"], parent=grp_plc)
 
 # ISO 13850 E-Stop via common/utils.py helper (RAL 3001 red mushroom on RAL 1003 yellow collar)
-# Rename child meshes off the "grp_" keep_prefix so stem merges cleanly into grp_plc_rack_merged
-# (s_matte) and collar/base/head merge strictly into 1 s_gloss draw call on grp_i01_estop_iso13850.
+# Separate red mushroom head into animated child act_estop_mushroom so E-Stop physically depresses -0.035 m!
 estop_pal = dict(m)
 estop_pal["powder_dark"] = m["panel_dark"]
 grp_estop = add_estop_iso13850(
@@ -429,14 +429,21 @@ grp_estop = add_estop_iso13850(
     scale=1.78,
 )
 bpy.context.view_layer.update()
+act_estop_mushroom = make_group("act_estop_mushroom", loc=(0.0, 0.0, 0.0), parent=grp_estop)
 for ch in list(grp_estop.children):
+    if ch == act_estop_mushroom:
+        continue
     if ch.name.endswith("_es_stem"):
         rel_mat = grp_plc.matrix_world.inverted() @ ch.matrix_world
         ch.parent = grp_plc
         ch.matrix_local = rel_mat
         ch.name = "i01_estop_stem"
+    elif ch.name.endswith("_es_head"):
+        ch.parent = act_estop_mushroom
+        ch.name = "i01_estop_head"
     else:
         ch.name = ch.name.replace("grp_i01_", "i01_", 1)
+merge_static_children(act_estop_mushroom)
 merge_static_children(grp_estop)
 
 # --- 1F. 3-Tier Status Stack Light & Acoustic Horn (%Q0.5 System_Alarm) Atop PLC Rack ---
@@ -447,15 +454,23 @@ for fx in (-0.065, 0.065):
         add_hex_bolt(f"stk_bolt_{fx}_{fy}", r=0.012, h=0.014, loc=(STK_X + fx, STK_Y + fy, STK_BASE_Z + 0.032), mat=m["din_grey"], parent=grp_plc)
 add_cyl("stack_pole", 0.024, 0.024, 0.22, 20, (STK_X, STK_Y, STK_BASE_Z + 0.135), mat=m["concrete"], parent=grp_plc)
 add_cyl("stack_sounder_base", 0.086, 0.082, 0.082, 24, (STK_X, STK_Y, STK_BASE_Z + 0.285), mat=m["panel_dark"], parent=grp_plc, bevel_caps=0.006)
-# 3 tiers: Green (Run), Amber (Warn/Thermal/Level), Red (E-Stop/Alarm) with O-ring separators
-tier_specs = [
-    ("green", m["safety_green"], 0.375),
-    ("amber", m["safety_amber"], 0.475),
-    ("red", m["safety_red"], 0.575),
-]
-for tname, tmat, tz_off in tier_specs:
-    add_cyl(f"stack_tier_{tname}", 0.078, 0.078, 0.082, 24, (STK_X, STK_Y, STK_BASE_Z + tz_off), mat=tmat, parent=grp_plc, bevel_caps=0.005)
-    add_torus(f"stack_oring_{tname}", major_r=0.078, minor_r=0.009, seg_u=22, seg_v=10, loc=(STK_X, STK_Y, STK_BASE_Z + tz_off + 0.046), mat=m["ic_black"], parent=grp_plc)
+# 3 live emissive tiers: led_stack_green (Run), led_stack_amber (Warn/Thermal/Level), led_stack_red (E-Stop/Alarm)
+led_stack_green = add_cyl("led_stack_green", 0.078, 0.078, 0.082, 18, (STK_X, STK_Y, STK_BASE_Z + 0.375), mat=m["led_teal"], parent=grp_plc, bevel_caps=0.005)
+led_stack_amber = add_cyl("led_stack_amber", 0.078, 0.078, 0.082, 18, (STK_X, STK_Y, STK_BASE_Z + 0.475), mat=m["led_amber"], parent=grp_plc, bevel_caps=0.005)
+led_stack_red = add_cyl("led_stack_red", 0.078, 0.078, 0.082, 18, (STK_X, STK_Y, STK_BASE_Z + 0.575), mat=m["led_rose"], parent=grp_plc, bevel_caps=0.005)
+tag_part_meta(
+    led_stack_red,
+    "stack_light_q05",
+    "[-H1] 3-Tier Status Stack Light & Horn (%Q0.5 System_Alarm)",
+    "[-H1] Menara Lampu Status 3-Tingkat & Klakson (%Q0.5 System_Alarm)",
+    "3-tier IEC 60073 tower light (Green RUN, Amber WARN, Red TRIP/E-Stop) + acoustic horn driven by %Q0.5 System_Alarm (< 50.0 L low level or E-Stop %I0.1).",
+    "Menara lampu 3 tingkat IEC 60073 (Hijau RUN, Amber WARN, Merah TRIP/E-Stop) + klakson akustik digerakkan %Q0.5 System_Alarm (level < 50,0 L atau E-Stop %I0.1).",
+    "[Python Fuzzer Simulation]",
+    pinout_ref="pinout_05",
+    iec_tag="-H1",
+)
+for tz_off in (0.375, 0.475, 0.575):
+    add_torus(f"stack_oring_{tz_off:.3f}", major_r=0.078, minor_r=0.009, seg_u=16, seg_v=6, loc=(STK_X, STK_Y, STK_BASE_Z + tz_off + 0.046), mat=m["ic_black"], parent=grp_plc)
 add_cyl("stack_top_cap", 0.080, 0.062, 0.044, 24, (STK_X, STK_Y, STK_BASE_Z + 0.642), mat=m["panel_dark"], parent=grp_plc, bevel_caps=0.010)
 
 # Acoustic Warning Horn next to stack light
@@ -484,6 +499,18 @@ add_box("hmi_ktp400_nameplate", (0.34, 0.010, 0.026), (HMI_X - 0.17, HMI_Y - 0.0
 # Recessed 4.3-inch 16:9 TFT screen + SCADA process overview graphics (pure s_matte vertex colors)
 add_box("hmi_ktp400_scr_frame", (0.68, 0.016, 0.32), (HMI_X, HMI_Y - 0.042, HMI_Z + 0.022), mat=m["ic_black"], parent=grp_plc, bevel=0.004, bevel_segments=1)
 add_box("hmi_ktp400_screen", (0.63, 0.012, 0.275), (HMI_X, HMI_Y - 0.048, HMI_Z + 0.022), mat=m["lcd_matte"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+lcd_ktp400_hmi = add_screen_marker("lcd_ktp400_hmi", 0.63, 0.275, "plc_ktp400", loc=(HMI_X, HMI_Y - 0.062, HMI_Z + 0.022), rot=(math.pi * 0.5, 0.0, 0.0), parent=grp_plc)
+tag_part_meta(
+    lcd_ktp400_hmi,
+    "ktp400_basic_hmi",
+    "[-P1] Siemens SIMATIC KTP400 Basic HMI (Live ISA-101)",
+    "[-P1] HMI Siemens SIMATIC KTP400 Basic (Live ISA-101)",
+    "4.3-inch PROFINET HMI panel displaying live FC_AnalogScaling raw 0-27,648 Int values alongside °C / L, MAI operating bars, and MUTEX: NOT(%Q0.0 & %Q0.1).",
+    "Panel HMI PROFINET 4,3 inci menampilkan nilai mentah FC_AnalogScaling 0-27.648 Int bersama °C / L, batang MAI, dan MUTEX: NOT(%Q0.0 & %Q0.1).",
+    "[Python Fuzzer Simulation]",
+    pinout_ref="pinout_05",
+    iec_tag="-P1",
+)
 add_box("hmi_ui_header", (0.60, 0.008, 0.042), (HMI_X, HMI_Y - 0.053, HMI_Z + 0.130), mat=m["panel_dark"], parent=grp_plc, bevel=0.002, bevel_segments=1)
 add_box("hmi_ui_auto_pill", (0.14, 0.008, 0.028), (HMI_X + 0.21, HMI_Y - 0.056, HMI_Z + 0.130), mat=m["safety_green"], parent=grp_plc, bevel=0.002, bevel_segments=1)
 add_box("hmi_ui_tank_lvl", (0.11, 0.008, 0.155), (HMI_X - 0.21, HMI_Y - 0.054, HMI_Z + 0.015), mat=m["ctrl_dc_blue"], parent=grp_plc, bevel=0.002, bevel_segments=1)
@@ -621,15 +648,27 @@ for ci in range(-5, 6):
 for ux in (-1.60, -0.80, 0.0, 0.80, 1.60):
     add_box(f"conv_under_tie_{ux}", (0.055, 0.82, 0.048), (ux, 0.0, BELT_TOP_Z - 0.175), mat=m["steel_dark"], parent=grp_conv, bevel=0.004, bevel_segments=1)
 
-# 9 Precision stainless rollers with axle stubs, pillow-block bearings & brass grease nipples
-for ri in range(9):
+# 9 Precision stainless rollers (roller 8 separated as animated drive roller act_conveyor_rollers)
+for ri in range(8):
     rx = -2.04 + ri * 0.51
-    r_rad = 0.082 if ri in (0, 8) else 0.074
+    r_rad = 0.082 if ri == 0 else 0.074
     add_cyl(f"conv_roller_{ri}", r_rad, r_rad, 0.80, 24, (rx, 0.0, BELT_TOP_Z - 0.085), (math.pi * 0.5, 0, 0), mat=m["brushed_alu"], parent=grp_conv, bevel_caps=0.006)
     add_cyl(f"conv_shaft_{ri}", 0.022, 0.022, 0.98, 14, (rx, 0.0, BELT_TOP_Z - 0.085), (math.pi * 0.5, 0, 0), mat=m["steel_dark"], parent=grp_conv)
     for by_sign in (-1.0, 1.0):
         add_box(f"conv_brg_{ri}_{by_sign}", (0.086, 0.052, 0.092), (rx, by_sign * 0.485, BELT_TOP_Z - 0.085), mat=m["cast_iron"], parent=grp_conv, bevel=0.006, bevel_segments=1)
         add_cyl(f"conv_zrk_{ri}_{by_sign}", 0.009, 0.009, 0.022, 10, (rx, by_sign * 0.485, BELT_TOP_Z - 0.032), mat=m["brass"], parent=grp_conv)
+# Roller 8 animated drive roller pivoted at (2.04, 0, BELT_TOP_Z - 0.085) with 4 visible machined keyway ribs
+rx8 = 2.04
+for by_sign in (-1.0, 1.0):
+    add_box(f"conv_brg_8_{by_sign}", (0.086, 0.052, 0.092), (rx8, by_sign * 0.485, BELT_TOP_Z - 0.085), mat=m["cast_iron"], parent=grp_conv, bevel=0.006, bevel_segments=1)
+    add_cyl(f"conv_zrk_8_{by_sign}", 0.009, 0.009, 0.022, 10, (rx8, by_sign * 0.485, BELT_TOP_Z - 0.032), mat=m["brass"], parent=grp_conv)
+act_rollers = make_group("act_conveyor_rollers", loc=(rx8, 0.0, BELT_TOP_Z - 0.085), parent=grp_conv)
+add_cyl("conv_roller_8", 0.082, 0.082, 0.80, 16, (0.0, 0.0, 0.0), (math.pi * 0.5, 0, 0), mat=m["brushed_alu"], parent=act_rollers, bevel_caps=0.006)
+add_cyl("conv_shaft_8", 0.022, 0.022, 0.98, 10, (0.0, 0.0, 0.0), (math.pi * 0.5, 0, 0), mat=m["steel_dark"], parent=act_rollers)
+for ki in range(4):
+    ka = (ki / 4.0) * math.pi * 2.0
+    add_box(f"conv_r8_rib_{ki}", (0.016, 0.78, 0.016), (math.cos(ka) * 0.082, 0.0, math.sin(ka) * 0.082), rot=(0.0, ka, 0.0), mat=m["anodized_teal"], parent=act_rollers, bevel=0.0)
+merge_static_children(act_rollers)
 
 # Heavy end belt tensioner slide blocks & threaded brass take-up screws
 for tx_sign in (-1.0, 1.0):
@@ -799,13 +838,39 @@ for gx in (-0.036, 0.036):
 for gz in (TANK_BOT_Z + 0.31, TANK_BOT_Z + 0.93):
     add_box(f"sight_blk_{gz}", (0.10, 0.095, 0.055), (TANK_X, SG_Y + 0.02, gz), mat=m["steel"], parent=grp_tank, bevel=0.005, bevel_segments=1, housing=True)
 
-# --- 3C. Solid Internal %Q0.4 Tank_Heater (< 63.0 C) Helical Copper Coil & Outer Thermal Jacket ---
+# --- 3C. Solid Internal %Q0.4 Tank_Heater (< 63.0 C) Helical Copper Coil & Dynamic Milk Volume ---
 _add_helix_coil(
     "tank_q04_copper_helix", TANK_X, TANK_Y,
     z_bot=TANK_BOT_Z + 0.15, z_top=TANK_BOT_Z + 0.65,
     coil_r=0.295, turns=5, tube_r=0.023,
     parent=grp_tank, mat=m["copper"], pts_per_turn=16, segs_rad=12,
 )
+# Animated emissive heater thermal glow ring + dynamic translucent milk volume inside tank
+fx_heater_glow = add_torus(
+    "fx_heater_coil_glow",
+    major_r=0.295,
+    minor_r=0.034,
+    seg_u=14,
+    seg_v=6,
+    loc=(TANK_X, TANK_Y, TANK_BOT_Z + 0.38),
+    mat=m["led_amber"],
+    parent=grp_tank,
+)
+tag_part_meta(
+    fx_heater_glow,
+    "copper_heater_coil_q04",
+    "[-E1] Copper Immersion Heater Thermal Glow (%Q0.4)",
+    "[-E1] Pendaran Koil Pemanas Celup Tembaga (%Q0.4)",
+    "Internal helical copper immersion heater driven by %Q0.4 whenever %IW64 temperature < 63.0 °C (Rev B adds 63.0/65.0 °C hysteresis + dry-run cutoff).",
+    "Koil pemanas celup tembaga internal digerakkan %Q0.4 saat suhu %IW64 < 63,0 °C (Rev B menambah histeresis 63,0/65,0 °C + pemutus dry-run).",
+    "[Python Fuzzer Simulation]",
+    pinout_ref="pinout_05",
+    iec_tag="-E1",
+)
+# Dynamic milk volume inside X-Ray pasteurization tank (bottom-pivoted for clean vertical scale)
+fx_tank_liquid = make_group("fx_tank_liquid", loc=(TANK_X, TANK_Y, TANK_BOT_Z + 0.12), parent=grp_tank)
+add_cyl("tank_milk_col", 0.425, 0.425, 0.72, 16, (0.0, 0.0, 0.36), mat=m["water_clear"], parent=fx_tank_liquid)
+merge_static_children(fx_tank_liquid)
 for bi in range(3):
     ba = (bi / 3.0) * math.pi * 2.0 + 0.35
     add_box(
@@ -862,6 +927,18 @@ add_tube_path("refill_inlet_pipe", refill_pts, radius=0.034, segs_rad=14, mat=m[
 RV_X, RV_Y = TANK_X + 0.45, TANK_Y + 0.18
 add_cyl("refill_body_q06", 0.056, 0.056, 0.155, 22, (RV_X, RV_Y, RF_TOP_Z), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_tank, bevel_caps=0.006)
 add_box("refill_coil_q06", (0.125, 0.115, 0.135), (RV_X, RV_Y, RF_TOP_Z + 0.095), mat=m["anodized_teal"], parent=grp_tank, bevel=0.010, bevel_segments=2)
+act_refill_glow = add_box("act_refill_valve_glow", (0.140, 0.036, 0.055), (RV_X, RV_Y - 0.064, RF_TOP_Z + 0.095), mat=m["led_blue"], parent=grp_tank, bevel=0.004, bevel_segments=1)
+tag_part_meta(
+    act_refill_glow,
+    "refill_solenoid_q06",
+    "[-Y2] Sanitary Refill Solenoid Actuator (%Q0.6 < 50.0 L)",
+    "[-Y2] Aktuator Solenoid Isi Ulang Sanitasi (%Q0.6 < 50,0 L)",
+    "Inline %Q0.6 Refill_Valve solenoid opening automatically when %IW66 tank level drops below 50.0 L (As-Built: refill + %Q0.5 alarm only; Rev B adds 50.0/55.0 L deadband & line inhibit).",
+    "Solenoid Refill_Valve %Q0.6 terbuka otomatis saat level tangki %IW66 turun di bawah 50,0 L (As-Built: isi ulang + alarm %Q0.5 saja; Rev B menambah deadband 50,0/55,0 L & inhibit jalur).",
+    "[Python Fuzzer Simulation]",
+    pinout_ref="pinout_05",
+    iec_tag="-Y2",
+)
 add_box("refill_din_plug", (0.065, 0.065, 0.062), (RV_X, RV_Y - 0.085, RF_TOP_Z + 0.105), mat=m["powder_dark"], parent=grp_tank, bevel=0.006, bevel_segments=1)
 _add_triclamp_union("refill_tc_in", (TANK_X + 0.24, TANK_Y + 0.14, TANK_BOT_Z + TANK_H + 0.14), (0, 0, 0), grp_tank, m, r_pipe=0.034)
 # Pipe support tie bracket connecting riser to tank body

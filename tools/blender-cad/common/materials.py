@@ -2,7 +2,7 @@
 - Strictly scalar Principled BSDF parameters (Base Color, Roughness, Metallic, Specular IOR Level,
   optional Coat Weight, Emissive, Alpha). Zero bitmap textures, zero non-glTF procedural shaders.
 - Uses 3 shared vertex-color shaders (cad_metal, cad_matte, cad_gloss) so detailed assemblies
-  merge cleanly into <= 14 glTF primitives per model.
+  merge cleanly into <= 24 glTF primitives per model.
 - Blender 4.2 EEVEE Next compatible (surface_render_method='BLENDED' with < 4.2 blend_method fallback).
 """
 import bpy
@@ -125,6 +125,10 @@ def palette():
         "safety_amber": (s_matte, (0.92, 0.66, 0.12)),
         "safety_red": (s_matte, (0.82, 0.14, 0.18)),
         "safety_green": (s_matte, (0.14, 0.66, 0.38)),
+        "w012_yellow": (s_matte, (0.93, 0.77, 0.12)),
+        "w012_yellow_metal": (s_metal, (0.92, 0.76, 0.14)),
+        "w012_black_metal": (s_metal, (0.14, 0.15, 0.18)),
+        "pe_green_metal": (s_metal, (0.16, 0.62, 0.26)),
         "park_green": (s_matte, (0.14, 0.40, 0.22)),
         "relief_slate": (s_matte, (0.18, 0.26, 0.35)),
         "lcd_matte": (s_matte, (0.13, 0.46, 0.56)),

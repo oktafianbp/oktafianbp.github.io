@@ -20,7 +20,7 @@ Parity verified strictly against pinout_07_forest_fire_ews.svg & EWS_Kebakaran_H
   core + Rev B divider strip), and DHT11 slotted blue grille housing (GPIO 13, recessed 5x4
   front louver matrix exposing internal capacitive sensor element).
 Coordinate invariant: Blender +Z-up -> glTF +Y-up (bx=tx, by=-tz, bz=ty); explodeVec in Three.js +Y-up.
-Budget lock: strictly 14/14 primitives (0 headroom), 14/14 draw calls, GLB <= 103.0 KB (hard cap 105.0 KB).
+Budget lock: primitives <= 24, draw calls <= 28, GLB <= 170.0 KB.
 """
 import math
 import os
@@ -41,6 +41,8 @@ from common.utils import (
     add_torus,
     add_tube_path,
     add_pe_striped_cable,
+    add_screen_marker,
+    set_hide_render_recursive,
     ground_to_z,
     merge_static_children,
     _finalize_mesh,
@@ -554,6 +556,17 @@ for sx in (-BOX_W * 0.5 + 0.095, BOX_W * 0.5 - 0.095):
         add_hex_bolt(f"lid_scr_hex_{sx:.2f}_{sz:.2f}", 0.030, 0.030, (sx, -0.064, sz), (math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_lid)
 
 merge_static_children(grp_lid)
+# Wrap merged lid geometry in pivoted hinge group aligned to left stainless barrel hinge axis
+_lid_meshes = list(grp_lid.children)
+act_lid_hinge = make_group(
+    "act_front_lid_hinge",
+    loc=(-FRAME_W * 0.5 - 0.022, 0.024, 0.0),
+    parent=grp_lid,
+    housing=True,
+)
+for _lm in _lid_meshes:
+    _lm.parent = act_lid_hinge
+    _lm.location = (FRAME_W * 0.5 + 0.022, -0.024, 0.0)
 tag_part_meta(
     grp_lid,
     part_id="front_polycarb_lid",
@@ -563,6 +576,8 @@ tag_part_meta(
     spec_id="[As-Built] Tutup polikarbonat clearcoat berengsel dengan bingkai viewport CNC (ESP32, OLED SSD1306, LED 3 tahap, proteksi Rev B, kerah akustik buzzer piezo), seal EPDM, engsel barel, kait kompresi, dan 4 sekrup sudut.",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_07",
+    iec_tag="-E1",
+    ip_rating="IP65",
 )
 
 # ------------------------------------------------------------------
@@ -773,6 +788,44 @@ led_g = add_dome_led("led_stage1_green", radius=0.028, flange_r=0.034, body_len=
 led_y = add_dome_led("led_stage2_yellow", radius=0.028, flange_r=0.034, body_len=0.036, segs=10, dome_rings=3, loc=(LED_XS[1], -0.048, LED_Z), rot=(math.pi * 0.5, 0.0, 0.0), mat=m["led_amber"], parent=grp_pcb)
 led_r = add_dome_led("led_stage3_red", radius=0.028, flange_r=0.034, body_len=0.036, segs=10, dome_rings=3, loc=(LED_XS[2], -0.048, LED_Z), rot=(math.pi * 0.5, 0.0, 0.0), mat=m["led_rose"], parent=grp_pcb)
 fx_buz = add_dual_wave_ring("fx_buzzer_ring", r_inner=0.138, r_outer=0.190, seg_u=14, seg_v=5, loc=(BUZ_X, -0.124, BUZ_Z), rot=(math.pi * 0.5, 0.0, 0.0), mat=m["led_rose"], parent=grp_pcb)
+
+# ISA-101 HP-HMI dynamic CanvasTexture mount on SSD1306 128x64 I2C OLED (zero GLB textures)
+add_screen_marker(
+    "lcd_ssd1306_oled",
+    0.405,
+    0.222,
+    "fire_ssd1306",
+    loc=(OLED_X, -0.093, OLED_BZ_Z),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    parent=grp_pcb,
+    fps_cap=8,
+)
+
+# Rev B ADC Guard active clamp status indicator on 10 kOhm / 18 kOhm divider daughterboard
+led_revb = add_dome_led(
+    "led_revb_adc_guard",
+    radius=0.022,
+    flange_r=0.028,
+    body_len=0.028,
+    segs=8,
+    dome_rings=3,
+    loc=(DIV_X + 0.195, -0.064, DIV_Z - 0.056),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=m["led_teal"],
+    parent=grp_pcb,
+)
+tag_part_meta(
+    led_revb,
+    part_id="revb_adc_divider_10k18k",
+    label_en="Rev B 10 kOhm / 18 kOhm ADC Divider & 3.3 V Clamp",
+    label_id="Pembagi ADC 10 kOhm / 18 kOhm & Clamp 3,3 V Rev B",
+    spec_en="[Rev B Proposed] Precision 10 kOhm / 18 kOhm resistive voltage divider (5.0 V * 18/28 = 3.21 V <= 3.3 V) plus 3.3 V Schottky clamp diode protecting ESP32 GPIO 32 ADC from 5 V MQ-135 AO overvoltage.",
+    spec_id="[Rev B Proposed] Pembagi tegangan resistif presisi 10 kOhm / 18 kOhm (5,0 V * 18/28 = 3,21 V <= 3,3 V) beserta dioda clamp Schottky 3,3 V melindungi ADC ESP32 GPIO 32 dari tegangan lebih AO 5 V MQ-135.",
+    honesty_tag="[Rev B Proposed]",
+    pinout_ref="pinout_07",
+    iec_tag="-F1",
+    ip_rating="IP65",
+)
 
 tag_part_meta(
     led_g,
@@ -995,6 +1048,75 @@ tag_part_meta(
     spec_id="[As-Built] Fotodioda IR Flame dengan barel & tudung optik (GPIO 34, ADC < 2000), sensor gas sangkar kasa baja tahan karat MQ-135 (GPIO 32, ADC > 1800), sensor kisi biru berlubang DHT11 (GPIO 13, >= 30,0 °C). [Rev B Protection] Pembagi 10 kOhm / 18 kOhm + clamp Schottky 3,3 V pada AO 5 V MQ-135. [Lab 05 Simulation] ROC sintetis 50.000 frame: 97,8% TPR / -89% FP.",
     honesty_tag="[Lab 05 Simulation]",
     pinout_ref="pinout_07",
+)
+
+# Fault-only hazard indicators (hide_render=True for clean Cycles hero renders; driven live in Three.js)
+fx_flame = add_cyl(
+    "fx_flame_ir_cone",
+    0.046,
+    0.135,
+    0.26,
+    12,
+    (FL_X, FL_Y - 0.34, FL_OPT_Z),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=m["led_amber"],
+    parent=grp_sns,
+)
+set_hide_render_recursive(fx_flame, True)
+tag_part_meta(
+    fx_flame,
+    part_id="ir_flame_sensor_g34",
+    label_en="IR Flame Photodiode Channel (GPIO 34)",
+    label_id="Kanal Fotodioda IR Flame (GPIO 34)",
+    spec_en="[As-Built] 760-1,100 nm IR flame photodiode with optical glare-rejection hood wired to ESP32 GPIO 34 (active-low ADC < 2000 / 4095 triggers channel 1 of 3-sensor majority vote).",
+    spec_id="[As-Built] Fotodioda api IR 760-1.100 nm dengan tudung anti-silau terhubung ke ESP32 GPIO 34 (active-low ADC < 2000 / 4095 memicu kanal 1 dari voting mayoritas 3 sensor).",
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_07",
+    iec_tag="-B1",
+)
+
+fx_smoke = add_cyl(
+    "fx_mq135_smoke_plume",
+    0.088,
+    0.142,
+    0.22,
+    12,
+    (MQ_CX, MQ_Y, 0.51),
+    mat=m["led_rose"],
+    parent=grp_sns,
+)
+set_hide_render_recursive(fx_smoke, True)
+tag_part_meta(
+    fx_smoke,
+    part_id="mq135_gas_sensor_g32",
+    label_en="MQ-135 Smoke & Gas Sensor Channel (GPIO 32)",
+    label_id="Kanal Sensor Asap & Gas MQ-135 (GPIO 32)",
+    spec_en="[As-Built] SnO2 stainless wire-mesh MQ-135 gas sensor on ESP32 GPIO 32 (ADC > 1800 / 4095 triggers smoke channel). [Rev B Proposed] 10 kOhm / 18 kOhm divider + 3.3 V clamp protects GPIO 32.",
+    spec_id="[As-Built] Sensor gas SnO2 kasa baja MQ-135 pada ESP32 GPIO 32 (ADC > 1800 / 4095 memicu kanal asap). [Rev B Proposed] Pembagi 10 kOhm / 18 kOhm + clamp 3,3 V melindungi GPIO 32.",
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_07",
+    iec_tag="-B2",
+)
+
+fx_dht = add_box(
+    "fx_dht11_heat_glow",
+    (0.24, 0.022, 0.23),
+    (DHT_X, DHT_Y - 0.095, 0.238),
+    mat=m["led_amber"],
+    parent=grp_sns,
+    bevel=0.0,
+)
+set_hide_render_recursive(fx_dht, True)
+tag_part_meta(
+    fx_dht,
+    part_id="dht11_temp_sensor_g13",
+    label_en="DHT11 Ambient Thermal Channel (GPIO 13)",
+    label_id="Kanal Suhu Ambien DHT11 (GPIO 13)",
+    spec_en="[As-Built] Digital 1-wire DHT11 temperature & humidity sensor on ESP32 GPIO 13 (thermal trip >= 30.0 °C contributes channel 3 of majority vote).",
+    spec_id="[As-Built] Sensor suhu & kelembapan digital 1-wire DHT11 pada ESP32 GPIO 13 (trip termal >= 30,0 °C berkontribusi sebagai kanal 3 voting mayoritas).",
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_07",
+    iec_tag="-BT1",
 )
 
 export_glb(OUT)

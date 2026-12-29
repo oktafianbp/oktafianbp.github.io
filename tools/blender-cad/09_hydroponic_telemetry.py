@@ -52,7 +52,7 @@ OUT = sys.argv[-1]
 reset_scene()
 # Calibrated tessellation: cyl_caps[2]=10 keeps 36 deg < 38 deg smooth shading on net-cups,
 # HC-SR04 barrels & DHT22 shields (fewer split verts than 8-sided sharp while rounder).
-set_cad_lod(bevel_min=0.40, bevel2_min=0.80, cyl_caps=(5, 6, 10, 10), bevel_cap_min=0.40, torus_u=10, torus_v=4, tube_thin=4, tube_thick=5, pe_stripes=6)
+set_cad_lod(bevel_min=0.11, bevel2_min=0.40, cyl_caps=(6, 8, 12, 16), bevel_cap_min=0.16, torus_u=14, torus_v=5, tube_thin=6, tube_thick=8, pe_stripes=8)
 m = palette()
 
 GROUND_Z = -0.90
@@ -273,9 +273,26 @@ for fi in range(4):
 add_box("pump_strainer", (0.20, 0.055, 0.15), (PUMP_X, PUMP_Y - 0.135, PUMP_Z + 0.095), mat=m["din_grey"], parent=grp_res, bevel=0.008)
 for si in range(4):
     add_box(f"pump_slot_{si}", (0.16, 0.014, 0.014), (PUMP_X, PUMP_Y - 0.162, PUMP_Z + 0.048 + si * 0.030), mat=m["ic_black"], parent=grp_res, bevel=0.002)
-# Brass discharge boss + hex compression nut
+# Brass discharge boss + hex compression nut + animated internal impeller rotor (act_pump_impeller)
 add_cyl("sub_pump_boss", 0.044, 0.044, 0.045, 14, (PUMP_X, PUMP_Y, PUMP_Z + 0.230), mat=m["brass"], parent=grp_res, bevel_caps=0.004)
 add_hex_bolt("sub_pump_nut", 0.052, 0.024, (PUMP_X, PUMP_Y, PUMP_Z + 0.265), mat=m["brass"], parent=grp_res)
+act_impeller = make_group("act_pump_impeller", loc=(PUMP_X, PUMP_Y - 0.145, PUMP_Z + 0.095), parent=grp_res)
+add_cyl("imp_hub", 0.026, 0.026, 0.022, 10, (0.0, 0.0, 0.0), (math.pi * 0.5, 0.0, 0.0), mat=m["anodized_teal"], parent=act_impeller)
+for bi in range(4):
+    ba = (bi / 4.0) * math.pi * 2.0
+    add_box(f"imp_blade_{bi}", (0.012, 0.018, 0.055), (math.cos(ba) * 0.036, -0.004, math.sin(ba) * 0.036), rot=(0.0, ba, 0.0), mat=m["anodized_teal"], parent=act_impeller, bevel=0.0)
+merge_static_children(act_impeller)
+tag_part_meta(
+    act_impeller,
+    part_id="submersible_pump_riser",
+    label_en="[-M1] Submersible Circulation Pump Impeller & PVC Riser",
+    label_id="[-M1] Impeler Pompa Sirkulasi Celup & Riser PVC",
+    spec_en="Continuously circulates nutrient solution up PVC riser into 3.15 deg sloped NFT gullies; halts when Rev B dry-run pump cutoff activates at >= 20.0 cm KURANG.",
+    spec_id="Mensirkulasikan larutan nutrisi naik melalui riser PVC ke kanal NFT miring 3,15 derajat; berhenti saat relai cutoff pompa kering Rev B aktif di >= 20,0 cm KURANG.",
+    honesty_tag="[Derived from Firmware]",
+    pinout_ref=PINOUT_REF,
+    iec_tag="-M1",
+)
 # Submersible AC pump cord routed out rear-left toward stand
 add_tube_path(
     "pump_power_cord",
@@ -687,6 +704,37 @@ add_tube_path(
 
 merge_static_children(grp_nft)
 
+# Animated NFT nutrient flow stream along twin sloped gullies (1 merged prim)
+grp_flow_tmp = make_group("grp_nft_flow_tmp", loc=(0.0, 0.0, 0.0), parent=grp_nft)
+for gy in GULLY_YS:
+    add_box(f"nft_flow_{gy:+.2f}", (GULLY_L - 0.14, 0.065, 0.018), (0.0, gy, GULLY_Z + GULLY_H * 0.5 + 0.014), rot=(0.0, SLOPE_ANG, 0.0), mat=m["led_teal"], parent=grp_flow_tmp, bevel=0.0)
+fx_nft_flow = merge_static_children(grp_flow_tmp, keep_prefixes=())
+fx_nft_flow.name = "fx_nft_flow_stream"
+tag_part_meta(
+    fx_nft_flow,
+    part_id="nft_6cup_channels",
+    label_en="6-Cup Twin PVC NFT Nutrient Film Channels (3.15 deg Slope)",
+    label_id="Kanal Film Nutrisi PVC NFT Ganda 6-Netpot (Kemiringan 3,15 deg)",
+    spec_en="Gravity-fed twin nutrient film gullies feeding 6 hydroton net-cups; flow stream pauses in Rev B dry-run cutoff mode when reservoir clearance >= 20.0 cm.",
+    spec_id="Dua kanal aliran nutrisi gravitasi menyuplai 6 net-cup hidroton; aliran berhenti pada mode cutoff kering Rev B ketika jarak tandon >= 20,0 cm.",
+    honesty_tag="[Derived from Firmware]",
+    pinout_ref=PINOUT_REF,
+)
+
+# Animated DHT22 thermal drift aura ring (coupled to c = 331.3 + 0.606 * T acoustic drift, max 0.475 cm/24h [Simulation])
+fx_dht_aura = add_cyl("fx_dht22_thermal_aura", 0.135, 0.135, 0.042, 12, (0.0, 0.0, DHT_Z + 0.02), mat=m["led_amber"], parent=grp_nft)
+tag_part_meta(
+    fx_dht_aura,
+    part_id="dht22_radiation_hood",
+    label_en="[-BT1] DHT22 Climate Probe & 3-Tier Radiation Shield (GPIO 15)",
+    label_id="[-BT1] Probe Iklim DHT22 & Pelindung Radiasi 3-Tingkat (GPIO 15)",
+    spec_en="Samples ambient temperature & RH on GPIO 15; couples speed-of-sound thermal drift model (c = 331.3 + 0.606 * T, max 0.475 cm/24 h [Simulation] verified in lab_08.json).",
+    spec_id="Membaca suhu & RH lingkungan pada GPIO 15; terkopel model drift kecepatan suara termal (c = 331,3 + 0,606 * T, maks 0,475 cm/24 jam [Simulation] terverifikasi di lab_08.json).",
+    honesty_tag="[Derived from Firmware]",
+    pinout_ref=PINOUT_REF,
+    iec_tag="-BT1",
+)
+
 # Top-pivoted 40 kHz Ultrasonic Acoustic Sonar Cone beneath HC-SR04 transducers
 fx_sonar = _add_sonar_cone(
     "fx_sonar_cone",
@@ -843,8 +891,12 @@ add_box("revb_term_blk", (0.165, 0.064, 0.050), (0.0, -0.042, -0.194), mat=m["sa
 for sx in (-0.048, 0.0, 0.048):
     add_cyl(f"revb_tscr_{sx:+.2f}", 0.011, 0.011, 0.018, 8, (sx, -0.076, -0.194), (math.pi * 0.5, 0.0, 0.0), mat=m["din_grey"], parent=grp_revb)
 merge_static_children(grp_revb)
+led_revb_cutoff = add_box("led_revb_relay_cutoff", (0.048, 0.022, 0.024), (0.0, -0.134, -0.095), mat=m["led_amber"], parent=grp_revb, bevel=0.0)
 
 merge_static_children(grp_box, shell_name="grp_esp32_box_shell")
+
+# Animated Wi-Fi HTTP POST -> PHP/MySQL telemetry pulse ring above ESP32 antenna
+fx_wifi_pulse = add_cyl("fx_wifi_mysql_pulse", 0.095, 0.095, 0.020, 12, (ESP_X, ESP_Y - 0.032, ESP_Z + 0.255), (math.pi * 0.5, 0.0, 0.0), mat=m["led_blue"], parent=grp_box)
 
 # Two As-Built Local Status LEDs (GPIO 12 CUKUP & GPIO 14 KURANG)
 led_ok = add_cyl(

@@ -45,6 +45,10 @@ from common.utils import (
     add_pe_striped_cable,
     add_estop_iso13850,
     add_din_rail,
+    add_screen_marker,
+    set_hide_render_recursive,
+    add_iso7010_w012_plate,
+    add_iec60417_pe_symbol,
     ground_to_z,
     merge_static_children,
 )
@@ -269,38 +273,13 @@ for lx in (0.48, 2.16):
 for gi, gx in enumerate((0.48, 0.72, 0.96, 1.54, 1.80, 2.06)):
     add_brass_gland(f"cab_gland_{gi}", (gx, BACK_Y - 0.06, BASE_TOP_Z - 0.112), (math.pi, 0, 0), m["brass"], m["powder_dark"], grp_ch, scale=0.86)
 
-# Upper 35 mm Hat-Section DIN Rail (3P MCB + Fuji SC-N2 Contactor + PM2230 + LCD/Lamp bay) + End Clamps
+# Upper 35 mm Hat-Section DIN Rail (Fuji SC-N2 Contactor + PM2230 + LCD/Lamp bay; Rev B adds 3P MCB) + End Clamps
 add_din_rail("din_rail_upper", length=1.94, loc=(1.32, BACK_Y + 0.065, BASE_TOP_Z + 0.58), rot=(-math.pi * 0.5, 0.0, 0.0), mat=m["steel"], parent=grp_ch)
 add_din_end_clamp("din_clamp_ul", (0.34, BACK_Y + 0.035, BASE_TOP_Z + 0.58), grp_ch)
 add_din_end_clamp("din_clamp_um", (0.618, BACK_Y + 0.035, BASE_TOP_Z + 0.58), grp_ch)
 add_din_end_clamp("din_clamp_ur", (2.23, BACK_Y + 0.035, BASE_TOP_Z + 0.58), grp_ch)
 for dx in (0.48, 1.32, 2.12):
     add_hex_bolt(f"din_bolt_{dx}", 0.026, 0.020, (dx, BACK_Y + 0.050, BASE_TOP_Z + 0.58), rot=(math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_ch)
-
-# 3-Pole DIN-Rail Main Feeder MCB Breaker (IEC 60898-1 / 60947-2 upstream of Fuji SC-N2, s_metal only)
-MCB_X, MCB_Y, MCB_Z = 0.482, BACK_Y - 0.085, BASE_TOP_Z + 0.58
-add_box("mcb_rear_body", (0.244, 0.16, 0.45), (MCB_X, MCB_Y + 0.04, MCB_Z), mat=m["steel_dark"], parent=grp_ch, bevel=0.010, bevel_segments=1)
-add_box("mcb_din_clip", (0.064, 0.032, 0.088), (MCB_X, MCB_Y + 0.115, MCB_Z - 0.252), mat=m["galvanized_steel"], parent=grp_ch, bevel=0.004, bevel_segments=1)
-add_box("mcb_din_clip_tab", (0.044, 0.042, 0.028), (MCB_X, MCB_Y + 0.098, MCB_Z - 0.296), mat=m["steel"], parent=grp_ch, bevel=0.003, bevel_segments=1)
-for pi, px in enumerate((-0.078, 0.0, 0.078)):
-    # 3 distinct modular pole housings with vertical inter-pole shadow grooves
-    add_box(f"mcb_pole_{pi}", (0.073, 0.23, 0.42), (MCB_X + px, MCB_Y - 0.03, MCB_Z), mat=m["brushed_alu"], parent=grp_ch, bevel=0.008, bevel_segments=1)
-    add_box(f"mcb_front_step_{pi}", (0.070, 0.088, 0.22), (MCB_X + px, MCB_Y - 0.175, MCB_Z), mat=m["brushed_alu"], parent=grp_ch, bevel=0.006, bevel_segments=1)
-    # Recessed toggle slot & mechanical ON contact flag (copper red-orange window)
-    add_box(f"mcb_slot_{pi}", (0.034, 0.026, 0.112), (MCB_X + px, MCB_Y - 0.214, MCB_Z - 0.01), mat=m["powder_dark"], parent=grp_ch, bevel=0.0)
-    add_box(f"mcb_flag_{pi}", (0.028, 0.014, 0.028), (MCB_X + px, MCB_Y - 0.222, MCB_Z + 0.072), mat=m["copper"], parent=grp_ch, bevel=0.0)
-    # Pole toggle lever tilted upward (CLOSED / ON)
-    add_box(f"mcb_lever_{pi}", (0.026, 0.095, 0.036), (MCB_X + px, MCB_Y - 0.252, MCB_Z + 0.018), rot=(-0.46, 0.0, 0.0), mat=m["powder_dark"], parent=grp_ch, bevel=0.004, bevel_segments=1)
-    # Incoming top (1/3/5) & outgoing bottom (2/4/6) box-clamp cage terminals + brass screws + copper bus stubs
-    for z_sign in (-1.0, 1.0):
-        tz = MCB_Z + z_sign * 0.178
-        add_box(f"mcb_cage_{pi}_{z_sign:.0f}", (0.056, 0.095, 0.068), (MCB_X + px, MCB_Y - 0.095, tz), mat=m["copper"], parent=grp_ch, bevel=0.003, bevel_segments=1)
-        add_hex_bolt(f"mcb_scr_{pi}_{z_sign:.0f}", 0.016, 0.020, (MCB_X + px, MCB_Y - 0.150, tz), rot=(math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_ch)
-    add_cyl(f"mcb_feed_stub_{pi}", 0.014, 0.014, 0.16, 8, (MCB_X + px, MCB_Y - 0.095, MCB_Z - 0.285), mat=m["copper"], parent=grp_ch)
-# Linked 3-pole actuator tie-bar handle + steel coupling pin across all 3 levers
-add_box("mcb_toggle_bar", (0.214, 0.044, 0.046), (MCB_X, MCB_Y - 0.292, MCB_Z + 0.036), rot=(-0.46, 0.0, 0.0), mat=m["anodized_teal"], parent=grp_ch, bevel=0.006, bevel_segments=1)
-add_cyl("mcb_toggle_pin", 0.009, 0.009, 0.228, 8, (MCB_X, MCB_Y - 0.292, MCB_Z + 0.036), (0, math.pi * 0.5, 0), mat=m["steel"], parent=grp_ch)
-add_box("mcb_rating_strip", (0.212, 0.012, 0.032), (MCB_X, MCB_Y - 0.222, MCB_Z - 0.088), mat=m["steel_dark"], parent=grp_ch, bevel=0.0)
 
 # Lower 35 mm Horizontal DIN Rail for X1/X2 TB1-TB12 Terminal Block Bank on floor deck (Y=0.30)
 add_din_rail("din_rail_tb", length=1.02, loc=(1.70, 0.30, BASE_TOP_Z + 0.032), rot=(0.0, 0.0, 0.0), mat=m["steel"], parent=grp_ch)
@@ -316,22 +295,14 @@ add_slotted_wire_duct("duct_lv_bot", 0.90, (1.78, BACK_Y + 0.045, BASE_TOP_Z + 0
 add_slotted_wire_duct("duct_vert_r", 0.88, (2.25, BACK_Y + 0.045, BASE_TOP_Z + 0.60), m["steel_dark"], m["chassis"], grp_ch, finger_count=7, vertical=True)
 add_box("duct_emc_divider", (0.044, 0.135, 1.08), (1.23, BACK_Y + 0.035, BASE_TOP_Z + 0.60), mat=m["brass"], parent=grp_ch, bevel=0.008, bevel_segments=1)
 
-# Cabinet Copper PE Grounding Busbar + 6 Brass Earth Terminal Screws
-add_box("pe_busbar_cu", (0.64, 0.042, 0.048), (0.82, 0.36, BASE_TOP_Z + 0.056), mat=m["copper"], parent=grp_ch, bevel=0.005, bevel_segments=1)
-for ex in (0.56, 1.08):
-    add_box(f"pe_bus_ins_{ex}", (0.048, 0.058, 0.040), (ex, 0.36, BASE_TOP_Z + 0.036), mat=m["powder_dark"], parent=grp_ch, bevel=0.004, bevel_segments=1)
-for ei in range(6):
-    add_hex_bolt(f"pe_bus_scr_{ei}", 0.015, 0.018, (0.62 + ei * 0.080, 0.36, BASE_TOP_Z + 0.086), mat=m["brass"], parent=grp_ch)
-
 # Fixed Slotted Guide Frame for the Removable 5 kV EL817 Optical Isolation Barrier (at X=0.26, Y=0.05)
 add_box("opto_guide_bot", (0.098, 1.92, 0.062), (0.26, 0.05, BASE_TOP_Z + 0.054), mat=m["steel_dark"], parent=grp_ch, bevel=0.008, bevel_segments=1)
 add_box("opto_guide_top", (0.098, 1.92, 0.056), (0.26, 0.05, BASE_TOP_Z + 1.18), mat=m["steel_dark"], parent=grp_ch, bevel=0.008, bevel_segments=1)
 add_box("opto_guide_pf", (0.084, 0.072, 1.14), (0.26, -0.88, BASE_TOP_Z + 0.61), mat=m["steel_dark"], parent=grp_ch, bevel=0.006, bevel_segments=1)
 add_box("opto_guide_pb", (0.084, 0.072, 1.14), (0.26, 0.98, BASE_TOP_Z + 0.61), mat=m["steel_dark"], parent=grp_ch, bevel=0.006, bevel_segments=1)
-# Engraved 5 kV HV/LV segregation warning plaque + slotted clamp cheeks & brass knurled thumbscrews
+# Engraved 5 kV HV/LV segregation warning plaque + procedural ISO 7010 W012 380 V warning triangle (+0 extra prims)
 add_box("opto_hv_plaque", (0.096, 0.016, 0.24), (0.26, -0.922, BASE_TOP_Z + 0.64), mat=m["brushed_alu"], parent=grp_ch, bevel=0.003, bevel_segments=1)
-add_box("opto_hv_stripe_t", (0.082, 0.010, 0.036), (0.26, -0.932, BASE_TOP_Z + 0.72), mat=m["copper"], parent=grp_ch, bevel=0.0)
-add_box("opto_hv_stripe_b", (0.082, 0.010, 0.036), (0.26, -0.932, BASE_TOP_Z + 0.56), mat=m["copper"], parent=grp_ch, bevel=0.0)
+add_iso7010_w012_plate("hv_380v", loc=(0.26, -0.932, BASE_TOP_Z + 0.64), rot=(math.pi * 0.5, 0.0, 0.0), scale=0.82, parent=grp_ch, pal=m, use_metal=True)
 for cy in (-0.42, 0.05, 0.52):
     add_box(f"opto_clamp_bot_{cy:.2f}", (0.118, 0.068, 0.036), (0.26, cy, BASE_TOP_Z + 0.096), mat=m["galvanized_steel"], parent=grp_ch, bevel=0.004, bevel_segments=1)
     add_box(f"opto_clamp_top_{cy:.2f}", (0.118, 0.068, 0.034), (0.26, cy, BASE_TOP_Z + 1.138), mat=m["galvanized_steel"], parent=grp_ch, bevel=0.004, bevel_segments=1)
@@ -431,19 +402,21 @@ for rx in (-0.172, 0.172):
 add_cyl("fan_cowl_skirt", 0.486, 0.482, 0.072, 24, (-0.596, 0.0, MOTOR_Z), (0, math.pi * 0.5, 0), mat=m["steel_dark"], parent=grp_mot, bevel_caps=0.008)
 add_cyl("fan_cowl_shell", 0.482, 0.422, 0.275, 24, (-0.758, 0.0, MOTOR_Z), (0, math.pi * 0.5, 0), mat=m["chassis"], parent=grp_mot, bevel_caps=0.016)
 add_cyl("fan_cowl_rim", 0.428, 0.412, 0.030, 24, (-0.896, 0.0, MOTOR_Z), (0, math.pi * 0.5, 0), mat=m["steel"], parent=grp_mot, bevel_caps=0.006)
-# Recessed internal TEFC cooling impeller hub + 8 pitched blades visible behind the safety mesh
-add_cyl("fan_impeller_hub", 0.140, 0.125, 0.042, 14, (-0.848, 0.0, MOTOR_Z), (0, math.pi * 0.5, 0), mat=m["brushed_alu"], parent=grp_mot)
+# Recessed internal TEFC cooling impeller hub + 8 pitched blades as animated child act_cooling_fan
+act_fan = make_group("act_cooling_fan", loc=(-0.850, 0.0, MOTOR_Z), parent=grp_mot)
+add_cyl("fan_impeller_hub", 0.140, 0.125, 0.042, 14, (0.002, 0.0, 0.0), (0, math.pi * 0.5, 0), mat=m["brushed_alu"], parent=act_fan)
 for bi in range(8):
     ba = (bi / 8.0) * math.pi * 2.0
     add_box(
         f"fan_blade_{bi}",
         (0.036, 0.016, 0.225),
-        (-0.852, math.sin(ba) * 0.245, MOTOR_Z + math.cos(ba) * 0.245),
+        (-0.002, math.sin(ba) * 0.245, math.cos(ba) * 0.245),
         rot=(ba, 0.0, 0.28),
         mat=m["brushed_alu"],
-        parent=grp_mot,
+        parent=act_fan,
         bevel=0.0,
     )
+merge_static_children(act_fan)
 add_cyl("fan_intake_hub", 0.122, 0.114, 0.038, 16, (-0.904, 0.0, MOTOR_Z), (0, math.pi * 0.5, 0), mat=m["steel_dark"], parent=grp_mot, bevel_caps=0.005)
 for ring_r in (0.185, 0.255, 0.325, 0.388):
     add_torus(f"fan_grille_{ring_r:.2f}", ring_r, 0.011, 20, 6, (-0.906, 0.0, MOTOR_Z), (0, math.pi * 0.5, 0), mat=m["steel_dark"], parent=grp_mot)
@@ -470,6 +443,7 @@ for sy in (-0.36, 0.36):
         add_hex_bolt(f"foot_bolt_{sy}_{bx}", 0.039, 0.036, (bx, sy, BASE_TOP_Z + 0.128), mat=m["steel"], parent=grp_mot)
 add_cyl("motor_earth_boss", 0.030, 0.034, 0.028, 12, (0.45, -0.36, BASE_TOP_Z + 0.118), mat=m["copper"], parent=grp_mot)
 add_hex_bolt("motor_earth_nut", 0.022, 0.024, (0.45, -0.36, BASE_TOP_Z + 0.144), mat=m["brass"], parent=grp_mot)
+add_iec60417_pe_symbol("motor_pe", loc=(0.45, -0.468, BASE_TOP_Z + 0.068), rot=(math.pi * 0.5, 0.0, 0.0), scale=1.0, parent=grp_mot, pal=m, use_metal=True)
 
 # Open-Inspection 6-Stud Terminal Box (U1/V1/W1, W2/U2/V2) with Brass Studs, Copper Links & Hinged Lid
 TB_X = 0.06
@@ -524,6 +498,9 @@ add_tube_path(
 
 # PT100 Stator Thermal Probe Indicator Ring (unmerged animated LED tint, required contract node)
 led_pt100 = add_cyl("led_pt100", 0.048, 0.048, 0.062, 14, (0.32, -0.395, MOTOR_Z + 0.312), PT_ROT, mat=m["led_teal"], parent=grp_mot, bevel_caps=0.005)
+# Fault-only stator thermal halo overlay (hidden in Cycles hero renders & forced visible=false on boot)
+fx_stator_thermal = add_cyl("fx_stator_thermal", 0.532, 0.532, 0.96, 18, (0.0, 0.0, MOTOR_Z), (0, math.pi * 0.5, 0), mat=m["led_amber"], parent=grp_mot)
+set_hide_render_recursive(fx_stator_thermal, True)
 
 # Rotating Drive Shaft + Bolted Flanged Coupling + Keyway (required trace node)
 grp_shaft = make_group("grp_rotor_shaft", loc=(0.75, 0.0, MOTOR_Z), parent=grp_mot)
@@ -566,12 +543,7 @@ for idx, ox in enumerate((-0.34, -0.02, 0.30)):
     add_box(f"ct_term_fin_{idx}", (0.018, 0.110, 0.072), (ox, 0.0, CT_CENTER_Z + 0.220), mat=m["steel_dark"], parent=grp_ct, bevel=0.0)
     add_hex_bolt(f"ct_s1_{idx}", 0.020, 0.022, (ox - 0.044, 0.0, CT_CENTER_Z + 0.238), mat=m["brass"], parent=grp_ct)
     add_hex_bolt(f"ct_s2_{idx}", 0.020, 0.022, (ox + 0.044, 0.0, CT_CENTER_Z + 0.238), mat=m["brass"], parent=grp_ct)
-    # Rigid laminated copper busbar through CT window + phase-colored heat-shrink busbar sleeves + centering clamp screws
-    add_box(f"phase_busbar_{idx}", (0.052, 0.54, 0.030), (ox, 0.0, CT_CENTER_Z), mat=m["copper"], parent=grp_ct, bevel=0.003, bevel_segments=1)
-    for sy_sl in (-0.175, 0.175):
-        add_box(f"phase_sleeve_{idx}_{sy_sl:.2f}", (0.062, 0.125, 0.040), (ox, sy_sl, CT_CENTER_Z), mat=phase_mats[idx], parent=grp_ct, bevel=0.004, bevel_segments=1)
-    add_hex_bolt(f"ct_bus_clamp_{idx}", 0.014, 0.026, (ox, 0.0, CT_CENTER_Z + 0.088), mat=m["brass"], parent=grp_ct)
-    # Insulated phase cables & crimped flat-palm copper lugs bolted onto busbar ends
+    # Insulated phase cables passing directly through CT window (As-Built Bench: zero rigid copper busbars)
     pts = [
         (ox, -0.44, CT_CENTER_Z - 0.095),
         (ox, -0.28, CT_CENTER_Z),
@@ -628,6 +600,13 @@ add_pe_striped_cable(
     stripes=16,
 )
 add_cyl("pe_lug_motor_end", 0.030, 0.028, 0.032, 12, (-0.64, -0.22, CT_BASE_Z + 0.085), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_ct)
+
+# Animated 3-phase current flux glow sleeves inside CT windows (1 merged prim)
+bus_glow_parts = [
+    add_cyl(f"fx_pbg_{idx}", 0.046, 0.046, 0.42, 10, (ox, 0.0, CT_CENTER_Z), (math.pi * 0.5, 0, 0), mat=m["led_teal"], parent=grp_ct)
+    for idx, ox in enumerate((-0.34, -0.02, 0.30))
+]
+fx_phase_bus_glow = join_as_single_mesh(bus_glow_parts, "fx_phase_bus_glow")
 
 merge_static_children(grp_ct)
 ground_to_z(grp_ct, BASE_TOP_Z + 0.026)
@@ -741,11 +720,15 @@ add_box("pm2230_ct_term", (0.44, 0.11, 0.068), (PM_X, PM_Y + 0.02, PM_Z + 0.308)
 for vx in (-0.16, -0.096, -0.032, 0.032, 0.096, 0.16):
     add_hex_bolt(f"pm_ct_scr_{vx:.3f}", 0.015, 0.016, (PM_X + vx, PM_Y - 0.038, PM_Z + 0.308), rot=(math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_lv)
 
+# Live ISA-101 HP-HMI screen marker for PM2230 OLED/LCD (0 extra GLB textures/prims)
+lcd_pm2230_oled = add_screen_marker("lcd_pm2230_oled", 0.415, 0.258, "motor_pm2230", loc=(PM_X, PM_Y - 0.205, PM_Z + 0.072), rot=(math.pi * 0.5, 0.0, 0.0), parent=grp_lv)
+
 # B. 16x2 Character LCD (PCF8574 I2C, GPIO 21/22) + 220 VAC Pilot Lamps (EL817 CH2 GPIO 32 -> Green NO / Red NC)
 LCD_X, LCD_Y, LCD_Z = 0.52, BACK_Y - 0.08, BASE_TOP_Z + 0.82
 add_box("lcd16x2_pcb", (0.43, 0.030, 0.25), (LCD_X, LCD_Y, LCD_Z), mat=m["pcb"], parent=grp_lv, bevel=0.005, bevel_segments=1)
 add_box("lcd16x2_bezel", (0.38, 0.038, 0.18), (LCD_X, LCD_Y - 0.028, LCD_Z), mat=m["ic_black"], parent=grp_lv, bevel=0.007, bevel_segments=1)
 add_box("lcd16x2_screen", (0.33, 0.016, 0.13), (LCD_X, LCD_Y - 0.045, LCD_Z), mat=m["lcd_matte"], parent=grp_lv, bevel=0.003, bevel_segments=1)
+lcd_16x2_i2c = add_screen_marker("lcd_16x2_i2c", 0.33, 0.13, "motor_lcd_16x2", loc=(LCD_X, LCD_Y - 0.058, LCD_Z), rot=(math.pi * 0.5, 0.0, 0.0), parent=grp_lv)
 add_box("pcf8574_backpack", (0.19, 0.034, 0.10), (LCD_X - 0.08, LCD_Y + 0.028, LCD_Z), mat=m["ic_black"], parent=grp_lv, bevel=0.004, bevel_segments=1)
 add_box("pcf8574_pot", (0.048, 0.032, 0.048), (LCD_X + 0.05, LCD_Y + 0.030, LCD_Z + 0.015), mat=m["pcb_blue"], parent=grp_lv, bevel=0.003, bevel_segments=1)
 for lx in (LCD_X - 0.185, LCD_X + 0.185):
@@ -758,10 +741,11 @@ add_box("pilot_lamp_plate", (0.42, 0.044, 0.21), (LCD_X, LAMP_Y + 0.02, LAMP_Z),
 for px in (LCD_X - 0.18, LCD_X + 0.18):
     for pz in (LAMP_Z - 0.075, LAMP_Z + 0.075):
         add_hex_bolt(f"lamp_pl_scr_{px:.2f}_{pz:.2f}", 0.012, 0.016, (px, LAMP_Y - 0.006, pz), (math.pi * 0.5, 0, 0), mat=m["steel"], parent=grp_lv)
-for lx, lmat, lname in ((LCD_X - 0.10, m["safety_green"], "pilot_run_green"), (LCD_X + 0.10, m["safety_red"], "pilot_trip_red")):
+for lx, lname in ((LCD_X - 0.10, "pilot_run_green"), (LCD_X + 0.10, "pilot_trip_red")):
     add_cyl(f"{lname}_collar", 0.058, 0.062, 0.048, 20, (lx, LAMP_Y - 0.022, LAMP_Z), (math.pi * 0.5, 0, 0), mat=m["steel"], parent=grp_lv, bevel_caps=0.006)
     add_cyl(f"{lname}_bezel", 0.050, 0.048, 0.016, 20, (lx, LAMP_Y - 0.048, LAMP_Z), (math.pi * 0.5, 0, 0), mat=m["powder_dark"], parent=grp_lv)
-    add_cyl(f"{lname}_dome", 0.046, 0.034, 0.056, 20, (lx, LAMP_Y - 0.072, LAMP_Z), (math.pi * 0.5, 0, 0), mat=lmat, parent=grp_lv, bevel_caps=0.012)
+led_pilot_green_no = add_cyl("led_pilot_green_no", 0.046, 0.034, 0.056, 16, (LCD_X - 0.10, LAMP_Y - 0.072, LAMP_Z), (math.pi * 0.5, 0, 0), mat=m["led_teal"], parent=grp_lv, bevel_caps=0.010)
+led_pilot_red_nc = add_cyl("led_pilot_red_nc", 0.046, 0.034, 0.056, 16, (LCD_X + 0.10, LAMP_Y - 0.072, LAMP_Z), (math.pi * 0.5, 0, 0), mat=m["led_rose"], parent=grp_lv, bevel_caps=0.010)
 
 # C. Numbered X1 (AC Power/Control TB1-TB6) & X2 (LV/RS-485/RTD/PE TB7-TB12) Modular DIN Terminal Blocks
 TB_Y = 0.30
@@ -838,18 +822,12 @@ for hy in (PCB_Y - 0.12, PCB_Y + 0.24):
     for pi in range(8):
         add_cyl(f"pin_{hy:.2f}_{pi}", 0.010, 0.010, 0.042, 6, (-0.10 + pi * 0.068, hy, PCB_Z + 0.116), mat=m["brass"], parent=grp_lv)
 
-# MAX485 RS-485 Transceiver + [Rev B] 5 V -> 3.3 V Level-Shifter Sub-Board (UART2 GPIO 16/17)
+# MAX485 RS-485 Transceiver (UART2 GPIO 16/17; Rev B 5V->3.3V divider lives in grp_revb_hardware)
 add_box("max485_pcb", (0.21, 0.14, 0.032), (0.50, PCB_Y - 0.23, PCB_Z + 0.044), mat=m["pcb_blue"], parent=grp_lv, bevel=0.004, bevel_segments=1)
 add_box("max485_ic", (0.092, 0.072, 0.038), (0.47, PCB_Y - 0.23, PCB_Z + 0.072), mat=m["ic_black"], parent=grp_lv, bevel=0.003, bevel_segments=1)
 add_box("max485_term", (0.056, 0.108, 0.058), (0.57, PCB_Y - 0.23, PCB_Z + 0.076), mat=m["pcb"], parent=grp_lv, bevel=0.004, bevel_segments=1)
 for my in (PCB_Y - 0.26, PCB_Y - 0.20):
     add_hex_bolt(f"max485_scr_{my:.2f}", 0.012, 0.014, (0.57, my, PCB_Z + 0.110), mat=m["brass"], parent=grp_lv)
-
-# [Rev B] 5 V -> 3.3 V Level-Shifter Sub-Board bridging MAX485 RO -> ESP32 GPIO 16
-add_box("revb_ls_pcb", (0.155, 0.120, 0.032), (0.29, PCB_Y - 0.24, PCB_Z + 0.044), mat=m["safety_amber"], parent=grp_lv, bevel=0.004, bevel_segments=1)
-for li, lx in enumerate((0.25, 0.29, 0.33)):
-    add_box(f"revb_ls_fet_{li}", (0.026, 0.036, 0.020), (lx, PCB_Y - 0.24, PCB_Z + 0.068), mat=m["ic_black"], parent=grp_lv, bevel=0.002, bevel_segments=1)
-    add_box(f"revb_ls_res_{li}", (0.020, 0.024, 0.014), (lx, PCB_Y - 0.28, PCB_Z + 0.064), mat=m["steel"], parent=grp_lv, bevel=0.0)
 
 # RS-485 Shielded Conduit + Helical Twisted-Pair D1+(A)/D0-(B) Harness Stubs (PM2230 Term 22/23 -> X2 TB7/8 -> MAX485)
 add_tube_path(
@@ -903,10 +881,16 @@ add_box("max31865_term", (0.18, 0.068, 0.068), (-0.12, PCB_Y + 0.35, PCB_Z + 0.0
 for tx in (-0.18, -0.14, -0.10, -0.06):
     add_hex_bolt(f"rtd_scr_{tx:.2f}", 0.012, 0.014, (tx, PCB_Y + 0.35, PCB_Z + 0.118), mat=m["brass"], parent=grp_lv)
 
-# 5 V Active Alarm Buzzer (GPIO 27, 5 s ON / 5 s OFF)
+# 5 V Active Alarm Buzzer (GPIO 27, 5.0 s ON / 5.0 s OFF) + Fault-Only Acoustic Wave Rings
 add_cyl("alarm_buzzer_5v", 0.086, 0.086, 0.102, 20, (0.48, PCB_Y + 0.26, PCB_Z + 0.080), mat=m["ic_black"], parent=grp_lv, bevel_caps=0.010)
 add_cyl("alarm_buzzer_rim", 0.072, 0.072, 0.012, 16, (0.48, PCB_Y + 0.26, PCB_Z + 0.134), mat=m["steel_dark"], parent=grp_lv)
 add_cyl("alarm_buzzer_port", 0.024, 0.024, 0.016, 12, (0.48, PCB_Y + 0.26, PCB_Z + 0.142), mat=m["brass"], parent=grp_lv)
+buzz_rings = [
+    add_torus("fx_buzz_r1", 0.115, 0.012, 14, 5, (0.48, PCB_Y + 0.26, PCB_Z + 0.185), mat=m["led_rose"], parent=grp_lv),
+    add_torus("fx_buzz_r2", 0.175, 0.010, 14, 5, (0.48, PCB_Y + 0.26, PCB_Z + 0.235), mat=m["led_rose"], parent=grp_lv),
+]
+fx_buzzer_wave = join_as_single_mesh(buzz_rings, "fx_buzzer_wave")
+set_hide_render_recursive(fx_buzzer_wave, True)
 
 # Milled 5 kV Air-Gap Creepage Slot + Raised Dielectric Barrier Wall + Dual DIP-4 EL817 Optocouplers (CH1 GPIO 26 / CH2 GPIO 32)
 add_box("iso_milled_slot", (0.036, 0.74, 0.010), (-0.40, PCB_Y, PCB_Z + 0.030), mat=m["ic_black"], parent=grp_lv, bevel=0.0)
@@ -930,31 +914,7 @@ add_box("spdt_relay_term", (0.062, 0.165, 0.064), (-0.69, PCB_Y + 0.10, PCB_Z + 
 for ry in (PCB_Y + 0.04, PCB_Y + 0.10, PCB_Y + 0.16):
     add_hex_bolt(f"spdt_scr_{ry:.2f}", 0.013, 0.014, (-0.69, ry, PCB_Z + 0.098), mat=m["brass"], parent=grp_lv)
 
-# E. [Rev B] ISO 13850 Emergency Stop Operator Console (Front-Right of Bench)
-ESTOP_X, ESTOP_Y = 0.46, -0.88
-ESTOP_BOX_H = 0.185
-add_box("estop_console_box", (0.24, 0.24, ESTOP_BOX_H), (ESTOP_X, ESTOP_Y, BASE_TOP_Z + 0.026 + ESTOP_BOX_H * 0.5), mat=m["steel_dark"], parent=grp_lv, bevel=0.014, bevel_segments=2)
-add_box("estop_console_bezel", (0.22, 0.22, 0.018), (ESTOP_X, ESTOP_Y, BASE_TOP_Z + 0.026 + ESTOP_BOX_H + 0.008), mat=m["chassis"], parent=grp_lv, bevel=0.005, bevel_segments=1)
-for ex in (ESTOP_X - 0.092, ESTOP_X + 0.092):
-    for ey in (ESTOP_Y - 0.092, ESTOP_Y + 0.092):
-        add_hex_bolt(f"estop_box_scr_{ex:.2f}_{ey:.2f}", 0.012, 0.014, (ex, ey, BASE_TOP_Z + 0.026 + ESTOP_BOX_H + 0.020), mat=m["steel"], parent=grp_lv)
-# Build ISO 13850 E-Stop via official helper (emits KHR_materials_clearcoat) & bake into grp_lv
-estop_grp = add_estop_iso13850(
-    "panel",
-    loc=(ESTOP_X, ESTOP_Y, BASE_TOP_Z + 0.026 + ESTOP_BOX_H + 0.016),
-    rot=(0.0, 0.0, 0.0),
-    parent=grp_lv,
-    pal=m,
-    scale=1.32,
-)
-bpy.context.view_layer.update()
-for ch in list(estop_grp.children):
-    local_mat = estop_grp.matrix_local @ ch.matrix_local
-    ch.parent = grp_lv
-    ch.matrix_basis = local_mat
-bpy.data.objects.remove(estop_grp, do_unlink=True)
-
-# F. IEC 60204-1 s13.2.4 Internal Control Panel Wiring (Red AC, Blue 24 VDC, Orange Live Interlock)
+# E. IEC 60204-1 s13.2.4 Internal Control Panel Wiring (Red AC, Blue 24 VDC; Rev B E-Stop/Interlock live in grp_revb_hardware)
 # Red AC Control (220 VAC): EL817 CH2 SPDT Relay -> 220 VAC Green NO / Red NC Pilot Lamps + CH1 -> Contactor Coil
 add_tube_path(
     "ctrl_ac_red_lamps",
@@ -983,7 +943,7 @@ add_tube_path(
     mat=m["ctrl_ac_red"],
     parent=grp_lv,
 )
-# Blue 24 VDC / LV Control: TB11 LV rail -> ESP32 / 16x2 I2C LCD / 5 V Buzzer
+# Blue LV Control: TB11 LV rail -> ESP32 / 16x2 I2C LCD / 5 V Buzzer
 add_tube_path(
     "ctrl_dc_blue_lcd",
     [
@@ -1009,21 +969,6 @@ add_tube_path(
     mat=m["ctrl_dc_blue"],
     parent=grp_lv,
 )
-# Orange Live Interlock: [Rev B] ISO 13850 E-Stop NC -> TB9/TB10 Interlock -> EL817 CH1 hardware cutout
-add_tube_path(
-    "ctrl_interlock_orange_estop",
-    [
-        (ESTOP_X - 0.11, ESTOP_Y + 0.06, BASE_TOP_Z + 0.12),
-        (0.28, -0.74, BASE_TOP_Z + 0.12),
-        (0.28, TB_Y - 0.06, TB_Z + 0.08),
-        (-0.28, 0.22, PCB_Z + 0.10),
-        (-0.40, PCB_Y - 0.16, PCB_Z + 0.10),
-    ],
-    radius=0.013,
-    segs_rad=10,
-    mat=m["ctrl_interlock_orange"],
-    parent=grp_lv,
-)
 
 # Unmerged animated Core 1 status LED (required contract node) + Core 0 HMI indicator
 led_core1 = add_box("led_core1", (0.16, 0.12, 0.054), (-0.12, PCB_Y - 0.26, PCB_Z + 0.056), mat=m["led_teal"], parent=grp_lv, bevel=0.008, bevel_segments=2)
@@ -1032,28 +977,126 @@ add_box("pm_core0_ind", (0.16, 0.12, 0.054), (0.10, PCB_Y - 0.26, PCB_Z + 0.056)
 merge_static_children(grp_lv)
 
 # ------------------------------------------------------------------
+# 6B. Consolidated [Rev B Proposed] Hardware Layer (Hidden on Default Rev A & Cycles Posters!)
+#     Consolidates: 3P DIN MCB (static body + animated child act_mcb_handle), ISO 13850 E-Stop
+#     console + orange interlock, laminated copper busbars + PE copper busbar, 24 VDC DIN PSU,
+#     and MAX485 5 V -> 3.3 V level shifter sub-board into ONE parent group grp_revb_hardware.
+# ------------------------------------------------------------------
+grp_revb = make_group("grp_revb_hardware", loc=(0.0, 0.0, 0.0), parent=root, explode=(0.45, 0.35, -0.35))
+
+# 6B-1. 3-Pole DIN-Rail Main Feeder MCB Breaker [Rev B Proposed / Upstream Feeder Context]
+MCB_X, MCB_Y, MCB_Z = 0.482, BACK_Y - 0.085, BASE_TOP_Z + 0.58
+add_box("mcb_rear_body", (0.244, 0.16, 0.45), (MCB_X, MCB_Y + 0.04, MCB_Z), mat=m["steel_dark"], parent=grp_revb, bevel=0.010, bevel_segments=1)
+add_box("mcb_din_clip", (0.064, 0.032, 0.088), (MCB_X, MCB_Y + 0.115, MCB_Z - 0.252), mat=m["galvanized_steel"], parent=grp_revb, bevel=0.004, bevel_segments=1)
+add_box("mcb_din_clip_tab", (0.044, 0.042, 0.028), (MCB_X, MCB_Y + 0.098, MCB_Z - 0.296), mat=m["steel"], parent=grp_revb, bevel=0.003, bevel_segments=1)
+for pi, px in enumerate((-0.078, 0.0, 0.078)):
+    add_box(f"mcb_pole_{pi}", (0.073, 0.23, 0.42), (MCB_X + px, MCB_Y - 0.03, MCB_Z), mat=m["brushed_alu"], parent=grp_revb, bevel=0.008, bevel_segments=1)
+    add_box(f"mcb_front_step_{pi}", (0.070, 0.088, 0.22), (MCB_X + px, MCB_Y - 0.175, MCB_Z), mat=m["brushed_alu"], parent=grp_revb, bevel=0.006, bevel_segments=1)
+    add_box(f"mcb_slot_{pi}", (0.034, 0.026, 0.112), (MCB_X + px, MCB_Y - 0.214, MCB_Z - 0.01), mat=m["powder_dark"], parent=grp_revb, bevel=0.0)
+    add_box(f"mcb_flag_{pi}", (0.028, 0.014, 0.028), (MCB_X + px, MCB_Y - 0.222, MCB_Z + 0.072), mat=m["copper"], parent=grp_revb, bevel=0.0)
+    for z_sign in (-1.0, 1.0):
+        tz = MCB_Z + z_sign * 0.178
+        add_box(f"mcb_cage_{pi}_{z_sign:.0f}", (0.056, 0.095, 0.068), (MCB_X + px, MCB_Y - 0.095, tz), mat=m["copper"], parent=grp_revb, bevel=0.003, bevel_segments=1)
+        add_hex_bolt(f"mcb_scr_{pi}_{z_sign:.0f}", 0.016, 0.020, (MCB_X + px, MCB_Y - 0.150, tz), rot=(math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_revb)
+    add_cyl(f"mcb_feed_stub_{pi}", 0.014, 0.014, 0.16, 8, (MCB_X + px, MCB_Y - 0.095, MCB_Z - 0.285), mat=m["copper"], parent=grp_revb)
+add_box("mcb_rating_strip", (0.212, 0.012, 0.032), (MCB_X, MCB_Y - 0.222, MCB_Z - 0.088), mat=m["steel_dark"], parent=grp_revb, bevel=0.0)
+
+# Animated child act_mcb_handle pivoted at MCB toggle axis (flips cleanly on 20.21 kA fault)
+act_mcb_handle = make_group("act_mcb_handle", loc=(MCB_X, MCB_Y - 0.214, MCB_Z - 0.01), parent=grp_revb)
+for pi, px in enumerate((-0.078, 0.0, 0.078)):
+    add_box(f"mcb_lever_{pi}", (0.026, 0.095, 0.036), (px, -0.038, 0.028), rot=(-0.46, 0.0, 0.0), mat=m["powder_dark"], parent=act_mcb_handle, bevel=0.004, bevel_segments=1)
+add_box("mcb_toggle_bar", (0.214, 0.044, 0.046), (0.0, -0.078, 0.046), rot=(-0.46, 0.0, 0.0), mat=m["anodized_teal"], parent=act_mcb_handle, bevel=0.006, bevel_segments=1)
+add_cyl("mcb_toggle_pin", 0.009, 0.009, 0.228, 8, (0.0, -0.078, 0.046), (0, math.pi * 0.5, 0), mat=m["steel"], parent=act_mcb_handle)
+merge_static_children(act_mcb_handle)
+
+# 6B-2. Laminated Copper Power Busbars + Cabinet PE Copper Busbar [Rev B Proposed]
+for idx, ox in enumerate((-0.34, -0.02, 0.30)):
+    bx = -0.34 + ox
+    by = -0.44
+    add_box(f"phase_busbar_{idx}", (0.052, 0.54, 0.030), (bx, by, CT_CENTER_Z), mat=m["copper"], parent=grp_revb, bevel=0.003, bevel_segments=1)
+    for sy_sl in (-0.175, 0.175):
+        add_box(f"phase_sleeve_{idx}_{sy_sl:.2f}", (0.062, 0.125, 0.040), (bx, by + sy_sl, CT_CENTER_Z), mat=phase_mats[idx], parent=grp_revb, bevel=0.004, bevel_segments=1)
+    add_hex_bolt(f"ct_bus_clamp_{idx}", 0.014, 0.026, (bx, by, CT_CENTER_Z + 0.088), mat=m["brass"], parent=grp_revb)
+add_box("pe_busbar_cu", (0.64, 0.042, 0.048), (0.82, 0.36, BASE_TOP_Z + 0.056), mat=m["copper"], parent=grp_revb, bevel=0.005, bevel_segments=1)
+for ex in (0.56, 1.08):
+    add_box(f"pe_bus_ins_{ex}", (0.048, 0.058, 0.040), (ex, 0.36, BASE_TOP_Z + 0.036), mat=m["powder_dark"], parent=grp_revb, bevel=0.004, bevel_segments=1)
+for ei in range(6):
+    add_hex_bolt(f"pe_bus_scr_{ei}", 0.015, 0.018, (0.62 + ei * 0.080, 0.36, BASE_TOP_Z + 0.086), mat=m["brass"], parent=grp_revb)
+
+# 6B-3. 24 VDC DIN-Rail PSU + MAX485 5 V -> 3.3 V Level-Shifter Sub-Board [Rev B Proposed]
+add_box("revb_psu24_body", (0.19, 0.18, 0.28), (0.52, 0.14, BASE_TOP_Z + 0.17), mat=m["steel_dark"], parent=grp_revb, bevel=0.008, bevel_segments=1)
+add_box("revb_psu24_face", (0.16, 0.018, 0.24), (0.52, 0.045, BASE_TOP_Z + 0.17), mat=m["brushed_alu"], parent=grp_revb, bevel=0.003, bevel_segments=1)
+add_box("revb_psu24_tb", (0.15, 0.036, 0.045), (0.52, 0.038, BASE_TOP_Z + 0.075), mat=m["ctrl_dc_blue"], parent=grp_revb, bevel=0.003, bevel_segments=1)
+add_box("revb_ls_pcb", (0.155, 0.120, 0.032), (1.58 + 0.29, PCB_Y - 0.24, PCB_Z + 0.044), mat=m["safety_amber"], parent=grp_revb, bevel=0.004, bevel_segments=1)
+for li, lx in enumerate((0.25, 0.29, 0.33)):
+    add_box(f"revb_ls_fet_{li}", (0.026, 0.036, 0.020), (1.58 + lx, PCB_Y - 0.24, PCB_Z + 0.068), mat=m["ic_black"], parent=grp_revb, bevel=0.002, bevel_segments=1)
+    add_box(f"revb_ls_res_{li}", (0.020, 0.024, 0.014), (1.58 + lx, PCB_Y - 0.28, PCB_Z + 0.064), mat=m["steel"], parent=grp_revb, bevel=0.0)
+
+# 6B-4. ISO 13850 Emergency Stop Operator Console + Orange Live Interlock [Rev B Proposed]
+ESTOP_X, ESTOP_Y = 1.58 + 0.46, -0.88
+ESTOP_BOX_H = 0.185
+add_box("estop_console_box", (0.24, 0.24, ESTOP_BOX_H), (ESTOP_X, ESTOP_Y, BASE_TOP_Z + 0.026 + ESTOP_BOX_H * 0.5), mat=m["steel_dark"], parent=grp_revb, bevel=0.014, bevel_segments=2)
+add_box("estop_console_bezel", (0.22, 0.22, 0.018), (ESTOP_X, ESTOP_Y, BASE_TOP_Z + 0.026 + ESTOP_BOX_H + 0.008), mat=m["chassis"], parent=grp_revb, bevel=0.005, bevel_segments=1)
+for ex in (ESTOP_X - 0.092, ESTOP_X + 0.092):
+    for ey in (ESTOP_Y - 0.092, ESTOP_Y + 0.092):
+        add_hex_bolt(f"estop_box_scr_{ex:.2f}_{ey:.2f}", 0.012, 0.014, (ex, ey, BASE_TOP_Z + 0.026 + ESTOP_BOX_H + 0.020), mat=m["steel"], parent=grp_revb)
+estop_grp = add_estop_iso13850(
+    "panel",
+    loc=(ESTOP_X, ESTOP_Y, BASE_TOP_Z + 0.026 + ESTOP_BOX_H + 0.016),
+    rot=(0.0, 0.0, 0.0),
+    parent=grp_revb,
+    pal=m,
+    scale=1.32,
+)
+bpy.context.view_layer.update()
+for ch in list(estop_grp.children):
+    local_mat = estop_grp.matrix_local @ ch.matrix_local
+    ch.parent = grp_revb
+    ch.matrix_basis = local_mat
+bpy.data.objects.remove(estop_grp, do_unlink=True)
+add_tube_path(
+    "ctrl_interlock_orange_estop",
+    [
+        (ESTOP_X - 0.11, ESTOP_Y + 0.06, BASE_TOP_Z + 0.12),
+        (1.58 + 0.28, -0.74, BASE_TOP_Z + 0.12),
+        (1.58 + 0.28, TB_Y - 0.06, TB_Z + 0.08),
+        (1.58 - 0.28, 0.22, PCB_Z + 0.10),
+        (1.58 - 0.40, PCB_Y - 0.16, PCB_Z + 0.10),
+    ],
+    radius=0.013,
+    segs_rad=10,
+    mat=m["ctrl_interlock_orange"],
+    parent=grp_revb,
+)
+merge_static_children(grp_revb)
+set_hide_render_recursive(grp_revb, True)
+
+# ------------------------------------------------------------------
 # 7. Bilingual Raycast Component Picking Metadata (glTF extras.partInfo)
 #    Clear separation: [As-Built Bench] vs [IE3 Reference] vs [Rev B], pinout_ref='pinout_01'.
 # ------------------------------------------------------------------
 tag_part_meta(
     grp_mot,
     part_id="motor_15kw_stator",
-    label_en="15 kW 3-Phase Induction Motor (IE3 Frame)",
-    label_id="Motor Induksi 3-Fasa 15 kW (Rangka IE3)",
+    label_en="[-M1] 15 kW 3-Phase Induction Motor (IE3 Frame)",
+    label_id="[-M1] Motor Induksi 3-Fasa 15 kW (Rangka IE3)",
     spec_en=(
         "380 VAC 50 Hz 15 kW shaft output; 28 crisp cooling fins with cast tie-bands, ribbed "
-        "endbells, 6-stud U/V/W terminal box, TEFC rear fan shroud with internal 8-blade impeller "
-        "& eyebolt. [As-Built Bench] firmware nominal 25.64 A / >= 29.49 A trip (7.0 s fixed "
-        "debounce) vs [IE3 Reference] 29.14 A / 16.30 kW input (PF 0.85, eff 0.92)."
+        "endbells, 6-stud U/V/W terminal box, TEFC rear fan shroud with rotating 8-blade impeller "
+        "(act_cooling_fan) & eyebolt. [As-Built Bench] firmware nominal 25.64 A / >= 29.49 A trip "
+        "(7.0 s fixed debounce), >= 16.50 kW overload, 342.0-399.0 VAC vs [Rev B Proposed] IE3 "
+        "29.14 A / 33.51 A OC / > 18.75 kW."
     ),
     spec_id=(
         "380 VAC 50 Hz keluaran poros 15 kW; 28 sirip pendingin tajam dengan sabuk cor, endbell "
-        "berusuk, kotak terminal 6-stud U/V/W, tudung kipas TEFC berimpeler 8-bilah & eyebolt. "
-        "[As-Built Bench] nominal firmware 25,64 A / trip >= 29,49 A (tunda tetap 7,0 s) vs "
-        "[IE3 Reference] 29,14 A / daya masuk 16,30 kW (PF 0,85, efisiensi 0,92)."
+        "berusuk, kotak terminal 6-stud U/V/W, tudung kipas TEFC berimpeler 8-bilah berputar "
+        "(act_cooling_fan) & eyebolt. [As-Built Bench] nominal firmware 25,64 A / trip >= 29,49 A "
+        "(tunda tetap 7,0 s), beban lebih >= 16,50 kW, 342,0-399,0 VAC vs [Rev B Proposed] IE3 "
+        "29,14 A / 33,51 A OC / > 18,75 kW."
     ),
-    honesty_tag="[IE3 Reference]",
+    honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-M1",
 )
 tag_part_meta(
     grp_shaft,
@@ -1236,38 +1279,127 @@ tag_part_meta(
 tag_part_meta(
     grp_ch,
     part_id="enclosure_backplane_din",
-    label_en="Baseplate, 3P MCB Breaker, Dual DIN Rails & EMC Ducts",
-    label_id="Pelat Dasar, MCB 3-Kutub, Rel DIN Ganda & Saluran EMC",
+    label_en="Baseplate, Dual DIN Rails & Slotted EMC Ducts (IP54)",
+    label_id="Pelat Dasar, Rel DIN Ganda & Saluran EMC (IP54)",
     spec_en=(
-        "Heavy-duty steel test bench, 3P DIN-rail MCB breaker with linked toggle handle & DIN clip, "
-        "dual 35 mm hat-section DIN rails with end clamps, slotted HV/LV wire ducts, brass EMC "
-        "divider, 5 kV barrier guide frame, copper PE earth busbar & M25 brass glands."
+        "Heavy-duty indoor IP54 steel test bench, dual 35 mm hat-section DIN rails with end clamps, "
+        "slotted HV/LV wire ducts, brass EMC divider, ISO 7010 W012 380 V warning plaque, 5 kV "
+        "barrier guide frame & M25 brass cable glands."
     ),
     spec_id=(
-        "Meja uji baja kokoh, MCB 3-kutub rel DIN dengan tuas terkopel & klip DIN, rel DIN 35 mm "
-        "ganda dengan klem ujung, saluran kabel bersirip HV/LV, sekat EMC kuningan, rel panduan "
-        "penghalang 5 kV, busbar PE tembaga & gland kuningan M25."
+        "Meja uji baja indoor IP54 kokoh, rel DIN 35 mm ganda dengan klem ujung, saluran kabel "
+        "bersirip HV/LV, sekat EMC kuningan, pelat bahaya 380 V ISO 7010 W012, rel panduan "
+        "penghalang 5 kV & gland kuningan M25."
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    ip_rating="IP54",
+)
+tag_part_meta(
+    led_pilot_green_no,
+    part_id="pilot_lamps_220v",
+    label_en="[-H2] 220 VAC Door Pilot Lamps (Green NO / Red NC)",
+    label_id="[-H2] Lampu Pilot Pintu 220 VAC (Hijau NO / Merah NC)",
+    spec_en=(
+        "220 VAC door pilot indicators driven via EL817 5 kV CH2 (GPIO 32) SPDT relay: Green NO "
+        "lit during healthy AC-3 run; Red NC lit immediately on latched protection trip."
+    ),
+    spec_id=(
+        "Indikator pilot pintu 220 VAC digerakkan relai SPDT EL817 5 kV CH2 (GPIO 32): Hijau NO "
+        "menyala saat operasi AC-3 normal; Merah NC menyala seketika saat trip proteksi terkunci."
+    ),
+    honesty_tag="[As-Built Bench]",
+    pinout_ref="pinout_01",
+    iec_tag="-H2",
+)
+tag_part_meta(
+    lcd_16x2_i2c,
+    part_id="lcd_16x2_display",
+    label_en="[-P2] 16x2 I2C LCD Panel (PCF8574, 2,500 ms Page Flip)",
+    label_id="[-P2] Panel LCD 16x2 I2C (PCF8574, Rotasi 2.500 ms)",
+    spec_en=(
+        "16x2 character LCD on I2C bus (GPIO 21 SDA / GPIO 22 SCL) alternating Page 0 (I_avg / "
+        "V_line / state) and Page 1 (PT100 / kW / debounce) every 2,500 ms (LCD_PAGE_MS=2500UL)."
+    ),
+    spec_id=(
+        "LCD karakter 16x2 pada bus I2C (GPIO 21 SDA / GPIO 22 SCL) berganti Halaman 0 (I_avg / "
+        "V_line / status) dan Halaman 1 (PT100 / kW / tunda) tiap 2.500 ms (LCD_PAGE_MS=2500UL)."
+    ),
+    honesty_tag="[As-Built Bench]",
+    pinout_ref="pinout_01",
+    iec_tag="-P2",
+)
+tag_part_meta(
+    fx_buzzer_wave,
+    part_id="active_buzzer_5v",
+    label_en="[-H1] 5 V Active Alarm Buzzer (GPIO 27, 5.0 s ON / OFF)",
+    label_id="[-H1] Buzzer Alarm Aktif 5 V (GPIO 27, 5,0 s ON / OFF)",
+    spec_en=(
+        "5 V active audible alarm driven by ESP32 GPIO 27 pulsing strictly at 5.0 s ON / 5.0 s OFF "
+        "cadence upon any latched NVS trip fault."
+    ),
+    spec_id=(
+        "Alarm suara aktif 5 V pada GPIO 27 ESP32 berdenyut tepat 5,0 s ON / 5,0 s OFF setiap kali "
+        "terjadi gangguan trip yang terkunci di NVS."
+    ),
+    honesty_tag="[As-Built Bench]",
+    pinout_ref="pinout_01",
+    iec_tag="-H1",
+)
+tag_part_meta(
+    grp_revb,
+    part_id="revb_hardened_hardware",
+    label_en="[Rev B] Hardened Panel Upgrades (E-Stop, Busbars, 24 VDC PSU, Divider)",
+    label_id="[Rev B] Peningkatan Panel (E-Stop, Busbar, PSU 24 VDC, Divider)",
+    spec_en=(
+        "[Rev B Proposed] Adds ISO 13850 E-Stop NC console, laminated copper power + PE busbars, "
+        "24 VDC DIN-rail PSU, MAX485 5 V -> 3.3 V GPIO 16 divider, and upstream 3P MCB. Excluded "
+        "on default Rev A [As-Built Bench] view."
+    ),
+    spec_id=(
+        "[Rev B Proposed] Menambahkan konsol E-Stop NC ISO 13850, busbar daya tembaga & PE, PSU "
+        "rel DIN 24 VDC, pembagi level MAX485 5 V -> 3,3 V GPIO 16, serta MCB 3P hulu. Disembunyikan "
+        "pada tampilan default Rev A [As-Built Bench]."
+    ),
+    honesty_tag="[Rev B Proposed]",
+    pinout_ref="pinout_01",
+    iec_tag="-S1",
+)
+tag_part_meta(
+    act_mcb_handle,
+    part_id="mcb_3p_breaker",
+    label_en="[-Q1] 3P DIN-Rail Feeder MCB Breaker (Animated Toggle)",
+    label_id="[-Q1] MCB Feeder 3-Kutub Rel DIN (Tuas Animasi)",
+    spec_en=(
+        "[Rev B Proposed / Upstream Feeder Context] 3-pole thermal-magnetic DIN breaker upstream of "
+        "Fuji SC-N2; trips open visually during 20.21 kA bolted short-circuit / fault simulations."
+    ),
+    spec_id=(
+        "[Rev B Proposed / Upstream Feeder Context] Pemutus termal-magnetik 3-kutub di hulu Fuji "
+        "SC-N2; tuas jatuh terbuka secara visual saat simulasi hubung singkat 20,21 kA."
+    ),
+    honesty_tag="[Rev B Proposed / Upstream Feeder Context]",
+    pinout_ref="pinout_01",
+    iec_tag="-Q1",
 )
 chassis_shell = bpy.data.objects.get("grp_chassis_shell")
 if chassis_shell is not None:
     tag_part_meta(
         chassis_shell,
         part_id="cabinet_xray_enclosure",
-        label_en="Cutaway Control Cabinet Shell (X-Ray)",
-        label_id="Cangkang Kabinet Kontrol Potong-Sisi (X-Ray)",
+        label_en="Cutaway Control Cabinet Shell (IP54, X-Ray)",
+        label_id="Cangkang Kabinet Kontrol Potong-Sisi (IP54, X-Ray)",
         spec_en=(
-            "Powder-coated cutaway enclosure shell with top drip brow, lifting eyebolts, barrel "
-            "hinges, cooling louvers & cam latch. Tagged extras.housing=true for X-Ray reveal."
+            "Powder-coated indoor IP54 cutaway enclosure shell with top drip brow, lifting eyebolts, "
+            "barrel hinges, cooling louvers & cam latch. Tagged extras.housing=true for X-Ray reveal."
         ),
         spec_id=(
-            "Cangkang kabinet lapis bubuk dengan lis atap, eyebolt angkat, engsel barel, kisi "
-            "pendingin & kunci cam. Bertanda extras.housing=true untuk inspeksi internal X-Ray."
+            "Cangkang kabinet indoor IP54 lapis bubuk dengan lis atap, eyebolt angkat, engsel barel, "
+            "kisi pendingin & kunci cam. Bertanda extras.housing=true untuk inspeksi internal X-Ray."
         ),
         honesty_tag="[As-Built Bench]",
         pinout_ref="pinout_01",
+        ip_rating="IP54",
     )
 
 export_glb(OUT)

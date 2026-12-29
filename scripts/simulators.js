@@ -406,6 +406,27 @@
     byId("motor-modbus-req").textContent = (motorCommLost ? "[NO ACK] " : "") + reqHex;
     byId("motor-modbus-words").textContent = (motorCommLost ? "[STALE] " : "") + "0x" + hex4(words[0]) + " 0x" + hex4(words[1]);
     renderMotorWaveformSvg(motorCommLost, cdab, mode);
+
+    try {
+      var mappedMode = motorCommLost ? "stale_sensor"
+        : (displayCurrentOverride ? "dol_inrush"
+        : (motorLatchedFault ? (temp >= 100.0 ? "thermal" : (v < 342.0 || v > 399.0 ? "voltage_fault" : "overcurrent"))
+        : (cur >= 29.49 ? "overcurrent" : (temp >= 100.0 ? "thermal" : (v < 342.0 || v > 399.0 ? "voltage_fault" : "normal")))));
+      window.dispatchEvent(new CustomEvent("obp:case-sim-state", {
+        detail: {
+          scene: "pbr-motor-inka",
+          mode: mappedMode,
+          params: {
+            current: displayCurrentOverride ? 180.0 : cur,
+            temp: temp,
+            voltage: v,
+            powerKw: kw,
+            latched: Boolean(motorLatchedFault),
+            commLost: Boolean(motorCommLost),
+          },
+        },
+      }));
+    } catch (_eCase) {}
   }
 
   function clearMotorTimer() {

@@ -19,10 +19,36 @@
     b.textContent = paused ? (isId ? "Lanjutkan Aliran" : "Resume Flow") : (isId ? "Jeda Aliran" : "Pause Flow");
   }
 
+  var twinSlotByScene = {
+    pdkb: "twin-pbr-pdkb",
+    solar: "twin-pbr-solar",
+    paddy: "twin-pbr-paddy",
+  };
+  var twinState = {
+    pdkb: { cur: 50, pf: 0.85, hr: 2.0, kwh: 2944.5 },
+    solar: { hr: 12, pvW: 100, ledW: 0, soc: 93 },
+    paddy: { moist: 72, water: 8.5, green: 0.46, cls: "LCC-4 Optimal Growth" },
+  };
+  function emitTwinState() {
+    try {
+      window.dispatchEvent(new CustomEvent("obp:twin-state", {
+        detail: {
+          activeScene: activeTwinScene,
+          pdkb: Object.assign({}, twinState.pdkb),
+          solar: Object.assign({}, twinState.solar),
+          paddy: Object.assign({}, twinState.paddy),
+        },
+      }));
+    } catch (_e) {}
+  }
+
   if (byId("twin-flow-btn")) {
     byId("twin-flow-btn").addEventListener("click", function () {
-      document.documentElement.classList.toggle("motion-paused");
+      var paused = document.documentElement.classList.toggle("motion-paused");
       syncFlowBtnLabel();
+      try {
+        window.dispatchEvent(new CustomEvent("obp:twin-flow-pause", { detail: { paused: paused } }));
+      } catch (_e) {}
     });
   }
 
@@ -49,6 +75,11 @@
     document.querySelectorAll("[data-twin-panel]").forEach(function (p) {
       p.hidden = p.id !== "twin-scene-" + target;
     });
+    var slotId = twinSlotByScene[target];
+    if (slotId && window.OBP3D_PBR && typeof window.OBP3D_PBR.loadSlotById === "function") {
+      window.OBP3D_PBR.loadSlotById(slotId);
+    }
+    emitTwinState();
     if (moveFocus) btn.focus();
   }
   twinTabs.forEach(function (btn, idx) {
@@ -93,6 +124,8 @@
     if (byId("twin-pdkb-svg-txt")) {
       byId("twin-pdkb-svg-txt").textContent = (isId ? "[SIMULASI] 20 kV · " : "[SIMULATION] 20 kV · ") + cur.toFixed(1) + " A · PF " + pf.toFixed(2) + " · " + hr.toFixed(1) + (isId ? " jam = " : " h = ") + eKwh.toLocaleString(loc, { maximumFractionDigits: 1 }) + " kWh";
     }
+    twinState.pdkb = { cur: cur, pf: pf, hr: hr, kwh: Number(eKwh.toFixed(1)) };
+    emitTwinState();
   }
   ["tw-pdkb-i", "tw-pdkb-pf", "tw-pdkb-hr"].forEach(function (id) {
     if (byId(id)) byId(id).addEventListener("input", updatePdkb);
@@ -117,6 +150,8 @@
     if (byId("twin-solar-svg-txt")) {
       byId("twin-solar-svg-txt").textContent = (isId ? "[SIMULASI] " : "[SIMULATION] ") + ("00" + hr).slice(-2) + ":00 WIB · PV " + pvW + " W · LED " + (isDay ? (isId ? "MATI (0 W Siang)" : "OFF (0 W Day)") : (isId ? "MENYALA (" + ledW + " W Malam)" : "ON (" + ledW + " W Night)"));
     }
+    twinState.solar = { hr: hr, pvW: pvW, ledW: ledW, soc: soc };
+    emitTwinState();
   }
   if (byId("tw-solar-hr")) byId("tw-solar-hr").addEventListener("input", updateSolar);
 
@@ -161,6 +196,8 @@
     if (water > 20.0) {
       if (byId("tw-pad-class")) byId("tw-pad-class").textContent = isId ? "PERINGATAN TINGGI AIR > 20 cm (Sim)" : "DEPTH > 20 cm ALERT (Sim)";
       if (byId("twin-paddy-svg-txt")) byId("twin-paddy-svg-txt").textContent = (isId ? "[SIM] TINGGI AIR > 20 cm (" : "[SIM] WATER LEVEL > 20 cm ALERT (") + water.toFixed(1) + " cm)";
+      twinState.paddy = { moist: moist, water: water, green: green, cls: "DEPTH > 20 cm ALERT" };
+      emitTwinState();
       return;
     }
     var logs = classes.map(function (c) {
@@ -174,6 +211,8 @@
     var probPct = Math.round((exps[bestIdx] / sum) * 100);
     if (byId("tw-pad-class")) byId("tw-pad-class").textContent = classes[bestIdx].name + " (" + probPct + "% Sim)";
     if (byId("twin-paddy-svg-txt")) byId("twin-paddy-svg-txt").textContent = "[SIM] GAUSSIAN NB: " + classes[bestIdx].name.toUpperCase() + " · " + probPct + "%";
+    twinState.paddy = { moist: moist, water: water, green: green, cls: classes[bestIdx].name };
+    emitTwinState();
   }
   ["tw-pad-moist", "tw-pad-water", "tw-pad-green"].forEach(function (id) {
     if (byId(id)) byId(id).addEventListener("input", updatePaddy);

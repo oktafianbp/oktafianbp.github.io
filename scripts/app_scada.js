@@ -308,10 +308,14 @@
           pmtClosed: Boolean(state.pmtClosed),
           lbsClosed: Boolean(state.lbsClosed),
           km1Closed: Boolean(state.km1Closed),
-          mode: (state.nvsLatched || state.shortCircuitFault) ? "fault" : "auto",
+          mode: (state.nvsLatched || state.shortCircuitFault) ? "fault" : (state.inrushActive ? "dol_inrush" : "auto"),
           iAvg: state.iAvg,
           vLine: state.vLine,
           tempC: state.tempC,
+          nvsLatched: Boolean(state.nvsLatched),
+          inrushActive: Boolean(state.inrushActive),
+          shortCircuitFault: Boolean(state.shortCircuitFault),
+          ndeath: Boolean(state.ndeath),
         },
       }));
     } catch (_e) {}

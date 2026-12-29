@@ -1789,29 +1789,11 @@ dialog[open] {
   pointer-events: none;
 }
 
-/* Showcase ATF Grid & Poster Stability (0 CLS) */
+/* Showcase ATF Grid & Poster Stability (0 CLS - Option W1 Split Workbench Default) */
 .studio-3d-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-}
-
-@media (min-width: 780px) {
-  .studio-3d-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .studio-3d-card.is-hero-plate {
-    grid-column: span 2;
-  }
-}
-
-@media (min-width: 1120px) {
-  .studio-3d-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .studio-3d-card.is-hero-plate {
-    grid-column: span 2;
-  }
+  gap: 20px;
 }
 
 .studio-3d-media {
@@ -1821,32 +1803,14 @@ dialog[open] {
   background: #090D11;
 }
 
-.studio-3d-card.is-hero-plate .studio-3d-media {
-  aspect-ratio: 16 / 9;
-}
-
 .studio-3d-poster {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   z-index: 1;
-}
-
-.showcase-10th-callout {
-  margin-top: 20px;
-  padding: 16px 18px;
-  border-radius: 12px;
-  border: 1px solid #2A3744;
-  background: #141B23;
-  color: #F3F5F7;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
 }
 
 [data-theme="dark"] .hero-plate-v10 {

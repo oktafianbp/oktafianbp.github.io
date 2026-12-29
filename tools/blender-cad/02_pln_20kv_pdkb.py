@@ -40,6 +40,9 @@ from common.utils import (
     add_catenary_cable,
     add_tube_path,
     add_pe_striped_cable,
+    add_screen_marker,
+    add_iso7010_w012_plate,
+    add_iec60417_pe_symbol,
     ground_to_z,
     merge_static_children,
 )
@@ -47,7 +50,7 @@ from common.exporter import export_glb
 
 OUT = sys.argv[-1]
 reset_scene()
-set_cad_lod(bevel_min=0.24, bevel2_min=0.60, cyl_caps=(5, 6, 8, 10), bevel_cap_min=0.30, torus_u=8, torus_v=4, tube_thin=4, tube_thick=5, cat_steps=6, pe_stripes=6)
+set_cad_lod(bevel_min=0.095, bevel2_min=0.38, cyl_caps=(6, 8, 12, 16), bevel_cap_min=0.14, torus_u=14, torus_v=5, tube_thin=6, tube_thick=8, cat_steps=10, pe_stripes=8)
 m = palette()
 
 GROUND_Z = -0.94
@@ -171,11 +174,13 @@ add_box("pe_test_link_box", (0.068, 0.072, 0.115), (POLE_X - 0.196, POLE_Y - 0.1
 add_box("pe_test_link_bar", (0.026, 0.036, 0.088), (POLE_X - 0.224, POLE_Y - 0.105, GROUND_Z + 0.42), mat=m["ctrl_interlock_orange"], parent=grp_pole, bevel=0.002, bevel_segments=1)
 for tb_i, tb_z in enumerate((GROUND_Z + 0.39, GROUND_Z + 0.45)):
     add_hex_bolt(f"pe_test_bolt_{tb_i}", 0.010, 0.022, (POLE_X - 0.236, POLE_Y - 0.105, tb_z), (0, math.pi * 0.5, 0), mat=m["din_grey"], parent=grp_pole)
-# High-visibility IEC 60445 green-yellow PE identification collar bands on pole shaft & conduit entry
+# High-visibility IEC 60445 green-yellow PE identification collar bands + procedural ISO 7010 W012 & IEC 60417-5019 PE (+0 extra prims)
 pr_pe_lo = _pole_radius_at(GROUND_Z + 0.44) + 0.006
 pr_pe_hi = _pole_radius_at(GROUND_Z + 0.48) + 0.006
 add_cyl("pole_iec_pe_band_g", pr_pe_lo, pr_pe_hi, 0.036, 12, (POLE_X, POLE_Y, GROUND_Z + 0.445), mat=m["wire_pe_green"], parent=grp_pole)
 add_cyl("pole_iec_pe_band_y", pr_pe_lo - 0.001, pr_pe_hi - 0.001, 0.036, 12, (POLE_X, POLE_Y, GROUND_Z + 0.481), mat=m["wire_pe_yellow"], parent=grp_pole)
+add_iso7010_w012_plate("pole_20kv_hv", loc=(POLE_X, POLE_Y - _pole_radius_at(GROUND_Z + 0.80) - 0.006, GROUND_Z + 0.80), rot=(math.pi * 0.5, 0.0, 0.0), scale=1.05, parent=grp_pole, pal=m, use_metal=False)
+add_iec60417_pe_symbol("pole_pe_sym", loc=(POLE_X - 0.196, POLE_Y - 0.145, GROUND_Z + 0.42), rot=(math.pi * 0.5, 0.0, 0.0), scale=1.0, parent=grp_pole, pal=m, use_metal=False)
 # Insulated standoff cable cleats clamping PE down-lead to concrete pole
 for cl_i, cl_z in enumerate((GROUND_Z + 0.88, GROUND_Z + 1.28, GROUND_Z + 1.66)):
     pr = _pole_radius_at(cl_z)
@@ -438,6 +443,46 @@ add_tube_path(
 )
 
 PROT_XS = (-0.42, 0.0, 0.42)
+# Animated FCO expulsion fuse barrel group pivoted at lower trunnion hinge (drops +68 deg on fault)
+FCO_HINGE_Y = SUB_Y - 0.160
+FCO_HINGE_Z = SUB_Z - 0.145
+act_fco = make_group("act_fco_tube", loc=(0.0, FCO_HINGE_Y, FCO_HINGE_Z), parent=grp_arm)
+tag_part_meta(
+    act_fco,
+    part_id="fco_expulsion_cutout",
+    label_en="[-F1] 20 kV Fuse Cut-Out (FCO) Expulsion Barrels",
+    label_id="[-F1] Tabung Fuse Cut-Out (FCO) 20 kV",
+    spec_en=(
+        "3-phase 20 kV expulsion Fuse Cut-Out barrels hinged on lower trunnions; drop open +68 deg "
+        "on downstream fault/outage for visible air-gap isolation."
+    ),
+    spec_id=(
+        "3 tabung Fuse Cut-Out ekspulsi 20 kV berengsel trunnion bawah; jatuh terbuka +68 deg saat "
+        "gangguan/padam sebagai isolasi celah udara visual."
+    ),
+    honesty_tag="[Field Topology]",
+    pinout_ref="pinout_02",
+    iec_tag="-F1",
+)
+# Dedicated Lightning Arrester stack group for direct raycast picking & BOM focus
+grp_la = make_group("grp_la_stack", loc=(0.0, 0.0, 0.0), parent=grp_arm)
+tag_part_meta(
+    grp_la,
+    part_id="la_surge_arrester",
+    label_en="[-F2] 20 kV Lightning Arrester (LA) Surge Stack",
+    label_id="[-F2] Lightning Arrester (LA) Surja Petir 20 kV",
+    spec_en=(
+        "3-phase ZnO porcelain Lightning Arrester stack with thermal ground-lead disconnectors tied "
+        "to copper collector bus and pole PE earthing rod."
+    ),
+    spec_id=(
+        "Tumpukan Lightning Arrester porselen ZnO 3-fasa dengan pemutus termal terhubung ke bus "
+        "pembumian tembaga dan batang grounding tiang PE."
+    ),
+    honesty_tag="[Field Topology]",
+    pinout_ref="pinout_02",
+    iec_tag="-F2",
+)
 for pi, px in enumerate(PROT_XS):
     # Lightning Arrester (LA): 6-shed alternating-skirt porcelain surge stack + grading ring + thermal disconnector
     la_x = px - 0.085
@@ -445,7 +490,7 @@ for pi, px in enumerate(PROT_XS):
     add_box(f"la_brkt_{pi}", (0.052, 0.075, 0.024), (la_x, la_y, SUB_Z + 0.038), mat=m["steel"], parent=grp_arm, bevel=0.003, bevel_segments=1)
     add_cyl(f"la_base_{pi}", 0.028, 0.030, 0.032, 16, (la_x, la_y, SUB_Z + 0.062), mat=m["steel_dark"], parent=grp_arm)
     # Thermal ground-lead disconnector cartridge + copper earth-drop tying LA base directly to la_earth_bus
-    add_cyl(f"la_disc_{pi}", 0.021, 0.019, 0.044, 10, (la_x, la_y, SUB_Z + 0.004), mat=m["enamel_cream"], parent=grp_arm)
+    add_cyl(f"la_disc_{pi}", 0.021, 0.019, 0.044, 10, (la_x, la_y, SUB_Z + 0.004), mat=m["enamel_cream"], parent=grp_la)
     add_tube_path(
         f"la_earth_drop_{pi}",
         [(la_x, la_y, SUB_Z - 0.018), (la_x, SUB_Y + 0.03, SUB_Z - 0.04)],
@@ -454,20 +499,19 @@ for pi, px in enumerate(PROT_XS):
         mat=m["copper"],
         parent=grp_arm,
     )
-    add_cyl(f"la_core_{pi}", 0.022, 0.020, 0.21, 16, (la_x, la_y, SUB_Z + 0.175), mat=m["ceramic"], parent=grp_arm)
+    add_cyl(f"la_core_{pi}", 0.022, 0.020, 0.21, 16, (la_x, la_y, SUB_Z + 0.175), mat=m["ceramic"], parent=grp_la)
     for si in range(5):
         rb = (0.048 if si % 2 == 0 else 0.038) - si * 0.0012
-        add_cyl(f"la_shed_{pi}_{si}", rb, rb * 0.62, 0.024, 20, (la_x, la_y, SUB_Z + 0.092 + si * 0.041), mat=m["ceramic"], parent=grp_arm, bevel_caps=0.002)
+        add_cyl(f"la_shed_{pi}_{si}", rb, rb * 0.62, 0.024, 20, (la_x, la_y, SUB_Z + 0.092 + si * 0.041), mat=m["ceramic"], parent=grp_la, bevel_caps=0.002)
     add_cyl(f"la_top_cap_{pi}", 0.028, 0.022, 0.034, 16, (la_x, la_y, SUB_Z + 0.288), mat=m["brushed_alu"], parent=grp_arm, bevel_caps=0.003)
     add_box(f"la_pg_clamp_{pi}", (0.028, 0.024, 0.022), (la_x, la_y, SUB_Z + 0.312), mat=m["copper"], parent=grp_arm, bevel=0.002, bevel_segments=1)
 
-    # Fuse Cut-Out (FCO): connected C-frame porcelain insulator spine + expulsion fuse barrel + latch hood + pull-ring
+    # Fuse Cut-Out (FCO): connected C-frame porcelain insulator spine + animated expulsion fuse barrel
     fco_x = px + 0.085
     fco_y = SUB_Y - 0.048
     add_box(f"fco_brkt_{pi}", (0.042, 0.085, 0.042), (fco_x, SUB_Y - 0.04, SUB_Z - 0.015), mat=m["steel"], parent=grp_arm, bevel=0.003, bevel_segments=1)
     for si in range(4):
         add_cyl(f"fco_ins_{pi}_{si}", 0.038 - (si % 2) * 0.005, 0.026, 0.026, 18, (fco_x, fco_y - 0.040 - si * 0.024, SUB_Z - 0.025), (math.pi * 0.5, 0, 0), mat=m["ceramic"], parent=grp_arm, bevel_caps=0.002)
-    # Connected galvanized C-spine linking porcelain insulator to upper contact hood and lower trunnion hinge
     add_tube_path(
         f"fco_c_spine_{pi}",
         [
@@ -480,15 +524,15 @@ for pi, px in enumerate(PROT_XS):
         mat=m["galvanized_steel"],
         parent=grp_arm,
     )
-    # Upper contact hood + spring latch hooks + lower trunnion hinge + expulsion fuse-link barrel
     add_box(f"fco_hood_{pi}", (0.048, 0.068, 0.046), (fco_x, fco_y - 0.148, SUB_Z + 0.072), mat=m["copper"], parent=grp_arm, bevel=0.004, bevel_segments=1)
     add_box(f"fco_hinge_{pi}", (0.044, 0.056, 0.040), (fco_x, fco_y - 0.112, SUB_Z - 0.145), mat=m["brass"], parent=grp_arm, bevel=0.004, bevel_segments=1)
-    add_cyl(f"fco_fuse_tube_{pi}", 0.016, 0.016, 0.248, 18, (fco_x, fco_y - 0.132, SUB_Z - 0.035), (0.20, 0, 0), mat=m["enamel_cream"], parent=grp_arm, bevel_caps=0.002)
-    add_cyl(f"fco_fuse_band_{pi}", 0.0185, 0.0185, 0.028, 10, (fco_x, fco_y - 0.138, SUB_Z - 0.005), (0.20, 0, 0), mat=m["estop_red_ral3001"], parent=grp_arm)
-    add_cyl(f"fco_ferrule_u_{pi}", 0.021, 0.021, 0.032, 14, (fco_x, fco_y - 0.154, SUB_Z + 0.064), (0.20, 0, 0), mat=m["brass"], parent=grp_arm)
-    add_cyl(f"fco_ferrule_l_{pi}", 0.021, 0.021, 0.032, 14, (fco_x, fco_y - 0.110, SUB_Z - 0.130), (0.20, 0, 0), mat=m["brass"], parent=grp_arm)
-    add_box(f"fco_flipper_{pi}", (0.014, 0.048, 0.016), (fco_x, fco_y - 0.128, SUB_Z - 0.162), mat=m["copper"], parent=grp_arm, bevel=0.002, bevel_segments=1)
-    add_torus(f"fco_pull_ring_{pi}", major_r=0.018, minor_r=0.005, seg_u=14, seg_v=8, loc=(fco_x, fco_y - 0.174, SUB_Z + 0.032), rot=(0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_arm)
+    # Expulsion barrels parented to act_fco (offsets relative to (0, FCO_HINGE_Y, FCO_HINGE_Z))
+    add_cyl(f"fco_fuse_tube_{pi}", 0.016, 0.016, 0.248, 18, (fco_x, fco_y - 0.132 - FCO_HINGE_Y, SUB_Z - 0.035 - FCO_HINGE_Z), (0.20, 0, 0), mat=m["enamel_cream"], parent=act_fco, bevel_caps=0.002)
+    add_cyl(f"fco_fuse_band_{pi}", 0.0185, 0.0185, 0.028, 10, (fco_x, fco_y - 0.138 - FCO_HINGE_Y, SUB_Z - 0.005 - FCO_HINGE_Z), (0.20, 0, 0), mat=m["estop_red_ral3001"], parent=act_fco)
+    add_cyl(f"fco_ferrule_u_{pi}", 0.021, 0.021, 0.032, 14, (fco_x, fco_y - 0.154 - FCO_HINGE_Y, SUB_Z + 0.064 - FCO_HINGE_Z), (0.20, 0, 0), mat=m["brass"], parent=act_fco)
+    add_cyl(f"fco_ferrule_l_{pi}", 0.021, 0.021, 0.032, 14, (fco_x, fco_y - 0.110 - FCO_HINGE_Y, SUB_Z - 0.130 - FCO_HINGE_Z), (0.20, 0, 0), mat=m["brass"], parent=act_fco)
+    add_box(f"fco_flipper_{pi}", (0.014, 0.048, 0.016), (fco_x, fco_y - 0.128 - FCO_HINGE_Y, SUB_Z - 0.162 - FCO_HINGE_Z), mat=m["copper"], parent=act_fco, bevel=0.002, bevel_segments=1)
+    add_torus(f"fco_pull_ring_{pi}", major_r=0.018, minor_r=0.005, seg_u=14, seg_v=8, loc=(fco_x, fco_y - 0.174 - FCO_HINGE_Y, SUB_Z + 0.032 - FCO_HINGE_Z), rot=(0, math.pi * 0.5, 0), mat=m["brass"], parent=act_fco)
 
     # Copper tap jumper from overhead phase conductor -> LA + FCO hood, and FCO drop to HV bushing
     phase_x_target = (-0.94, 0.0, 0.94)[pi]
@@ -517,6 +561,8 @@ for pi, px in enumerate(PROT_XS):
         mat=m["copper"],
         parent=grp_arm,
     )
+merge_static_children(act_fco)
+merge_static_children(grp_la)
 
 # 2x 3-disc 20 kV clearcoat porcelain suspension/strain insulator strings at outer travers shackles
 for sus_i, sx_pos in enumerate((-1.12, 1.12)):
@@ -569,6 +615,13 @@ for bi, by in enumerate((-0.44, 0.18)):
 
 w_merged = merge_static_children(grp_wires, keep_prefixes=())
 w_merged.name = "fx_wires_20kv"
+
+# Animated live-line 20 kV energy flow pulse beads along L1/L2/L3 conductors (1 prim)
+grp_pulse_m = make_group("grp_pulse_main_tmp", loc=(0.0, 0.0, 0.0), parent=grp_arm)
+for p_i, px in enumerate(PHASE_XS):
+    add_cyl(f"pm_bead_{p_i}", 0.044, 0.044, 0.22, 10, (px, -0.95, 0.33), (math.pi * 0.5, 0, 0), mat=m["led_amber"], parent=grp_pulse_m)
+pm_merged = merge_static_children(grp_pulse_m, keep_prefixes=())
+pm_merged.name = "fx_live_pulse_main"
 tag_part_meta(
     w_merged,
     part_id="wires_20kv_sutm",
@@ -654,10 +707,34 @@ for bi, bx in enumerate((-0.21, 0.0, 0.21)):
         add_cyl(f"pmt_bush_shed_{bi}_{si}", rb, rb * 0.66, 0.026, 20, (bx, 0.06, PLINTH_Z + 1.09 + si * 0.038), mat=m["ceramic"], parent=grp_cub, bevel_caps=0.003)
     add_cyl(f"pmt_bush_lug_{bi}", 0.016, 0.014, 0.044, 14, (bx, 0.06, PLINTH_Z + 1.245), mat=m["copper"], parent=grp_cub)
 
-# OCR/GFR Protection Relay Module inside upper PMT front compartment
+# OCR/GFR Protection Relay Module inside upper PMT front compartment + Live ISA-101 Screen + Trip Flag LED
 add_box("pmt_ocr_chassis", (0.48, 0.18, 0.21), (0.0, -0.09, PLINTH_Z + 0.89), mat=m["brushed_alu"], parent=grp_cub, bevel=0.008, bevel_segments=1)
 add_box("pmt_ocr_faceplate", (0.44, 0.024, 0.17), (0.0, -0.182, PLINTH_Z + 0.89), mat=m["steel_dark"], parent=grp_cub, bevel=0.004, bevel_segments=1)
 add_box("pmt_ocr_display", (0.20, 0.016, 0.095), (-0.08, -0.194, PLINTH_Z + 0.90), mat=m["solar"], parent=grp_cub, bevel=0.003, bevel_segments=1)
+lcd_ocr_relay = add_screen_marker("lcd_ocr_relay", 0.22, 0.11, "pln_ocr_relay", loc=(-0.08, -0.302, PLINTH_Z + 0.72), rot=(math.pi * 0.5, 0.0, 0.0), parent=grp_cub)
+led_ocr_trip = add_box("led_ocr_trip", (0.056, 0.026, 0.036), (0.145, -0.302, PLINTH_Z + 0.755), mat=m["led_rose"], parent=grp_cub, bevel=0.003, bevel_segments=1)
+tag_part_meta(
+    led_ocr_trip,
+    part_id="ocr_gfr_relay_panel",
+    label_en="[-A1] 20 kV OCR/GFR Protection Relay & SPLN Voltage Monitor",
+    label_id="[-A1] Relai Proteksi OCR/GFR 20 kV & Monitor Tegangan SPLN",
+    spec_en=(
+        "Overcurrent/Ground-Fault Relay (50/51, 50N/51N) with live ISA-101 MAI SPLN +5%/-10% "
+        "(18.0-21.0 kV) bar and red mechanical trip target flag."
+    ),
+    spec_id=(
+        "Relai Arus Lebih / Gangguan Tanah (50/51, 50N/51N) dengan batang MAI ISA-101 batas "
+        "tegangan SPLN +5%/-10% (18,0-21,0 kV) dan bendera indikator trip merah."
+    ),
+    honesty_tag="[Field Topology]",
+    pinout_ref="pinout_02",
+    iec_tag="-A1",
+)
+# IEC 62271-200 4-compartment internal metal-clad segregation baffles (busbar / vacuum PMT / cable / LV relay, +0 extra prims)
+add_box("iec62271_baffle_lv", (0.74, 0.58, 0.016), (0.0, 0.06, PLINTH_Z + 0.77), mat=m["galvanized_steel"], parent=grp_cub, bevel=0.0)
+add_box("iec62271_baffle_bus", (0.74, 0.016, 0.44), (0.0, 0.19, PLINTH_Z + 0.54), mat=m["galvanized_steel"], parent=grp_cub, bevel=0.0)
+add_box("iec62271_baffle_cable", (0.74, 0.56, 0.016), (0.0, 0.06, PLINTH_Z + 0.25), mat=m["galvanized_steel"], parent=grp_cub, bevel=0.0)
+add_box("iec62271_baffle_vert", (0.016, 0.56, 0.50), (0.0, 0.06, PLINTH_Z + 0.51), mat=m["steel_dark"], parent=grp_cub, bevel=0.0)
 # Relay indicator lamps and manual Trip/Close pushbuttons (gloss clearcoat)
 for pi in range(4):
     add_cyl(
@@ -676,27 +753,31 @@ add_cyl("pmt_trip_btn", 0.017, 0.019, 0.022, 16, (0.10, -0.206, PLINTH_Z + 0.855
 add_cyl("pmt_close_btn", 0.017, 0.017, 0.018, 16, (0.165, -0.198, PLINTH_Z + 0.855), (math.pi * 0.5, 0, 0), mat=m["enamel_cream"], parent=grp_cub, bevel_caps=0.003)
 add_box("pmt_ct_term_strip", (0.38, 0.036, 0.044), (0.0, 0.005, PLINTH_Z + 0.89), mat=m["brass"], parent=grp_cub, bevel=0.004, bevel_segments=1)
 
-# Solid Internal LBS 20 kV Load Break Switch blades, porcelain standoffs, arc chutes & articulated lever
+# Solid Internal LBS 20 kV Load Break Switch standoffs + animated act_lbs_blades (pivots -58 deg on open)
 add_cyl("lbs_op_shaft", 0.016, 0.016, 0.72, 14, (0.05, -0.60, PLINTH_Z + 0.24), (0, math.pi * 0.5, 0), mat=m["steel"], parent=grp_cub)
+LBS_PIVOT_Y, LBS_PIVOT_Z = -0.60, PLINTH_Z + 0.36
+act_lbs = make_group("act_lbs_blades", loc=(0.0, LBS_PIVOT_Y, LBS_PIVOT_Z), parent=grp_cub)
 for bi, bx in enumerate((-0.19, 0.0, 0.19)):
     add_cyl(f"lbs_standoff_{bi}", 0.032, 0.026, 0.14, 16, (bx, -0.60, PLINTH_Z + 0.30), mat=m["ceramic"], parent=grp_cub, bevel_caps=0.003)
-    add_box(f"lbs_crank_{bi}", (0.020, 0.068, 0.024), (bx, -0.60, PLINTH_Z + 0.36), mat=m["brass"], parent=grp_cub, bevel=0.002, bevel_segments=1)
-    add_box(f"lbs_blade_{bi}", (0.028, 0.24, 0.26), (bx, -0.60, PLINTH_Z + 0.49), rot=(0.24, 0, 0), mat=m["copper"], parent=grp_cub, bevel=0.004, bevel_segments=1)
+    add_box(f"lbs_crank_{bi}", (0.020, 0.068, 0.024), (bx, 0.0, 0.0), mat=m["brass"], parent=act_lbs, bevel=0.002, bevel_segments=1)
+    add_box(f"lbs_blade_{bi}", (0.028, 0.24, 0.26), (bx, 0.0, 0.13), rot=(0.24, 0, 0), mat=m["copper"], parent=act_lbs, bevel=0.004, bevel_segments=1)
     add_box(f"lbs_arc_chute_{bi}", (0.068, 0.11, 0.14), (bx, -0.50, PLINTH_Z + 0.65), mat=m["enamel_cream"], parent=grp_cub, bevel=0.005, bevel_segments=1)
 
-# External articulated LBS operating lever assembly (quadrant + stop lugs + knuckle + red grip)
+# External articulated LBS operating lever assembly (quadrant + stop lugs + animated handle in act_lbs, pure s_metal)
 add_box("lbs_quadrant_plate", (0.018, 0.17, 0.16), (0.372, -0.62, PLINTH_Z + 0.50), mat=m["steel_dark"], parent=grp_cub, bevel=0.003, bevel_segments=1)
 for sl_i, (sy, sz) in enumerate(((-0.55, PLINTH_Z + 0.56), (-0.69, PLINTH_Z + 0.42))):
     add_box(f"lbs_stop_lug_{sl_i}", (0.032, 0.024, 0.024), (0.388, sy, sz), mat=m["brass"], parent=grp_cub, bevel=0.002, bevel_segments=1)
-add_tube_path("lbs_lever_arm", [(0.398, -0.60, PLINTH_Z + 0.46), (0.412, -0.75, PLINTH_Z + 0.62)], radius=0.012, segs_rad=6, mat=m["steel"], parent=grp_cub)
-add_cyl("lbs_lever_knuckle", 0.019, 0.019, 0.036, 8, (0.412, -0.75, PLINTH_Z + 0.62), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_cub)
-add_tube_path("lbs_lever_grip", [(0.412, -0.75, PLINTH_Z + 0.62), (0.418, -0.83, PLINTH_Z + 0.68)], radius=0.016, segs_rad=6, mat=m["estop_red_ral3001"], parent=grp_cub)
+add_tube_path("lbs_lever_arm", [(0.398, 0.0, 0.10), (0.412, -0.15, 0.26)], radius=0.012, segs_rad=6, mat=m["steel"], parent=act_lbs)
+add_cyl("lbs_lever_knuckle", 0.019, 0.019, 0.036, 8, (0.412, -0.15, 0.26), (0, math.pi * 0.5, 0), mat=m["brass"], parent=act_lbs)
+add_tube_path("lbs_lever_grip", [(0.412, -0.15, 0.26), (0.418, -0.23, 0.32)], radius=0.016, segs_rad=6, mat=m["copper"], parent=act_lbs)
+merge_static_children(act_lbs)
 
 # Outer PMT & LBS Steel Enclosures tagged housing=True -> merges into grp_pmt_lbs_shell (1 prim: metal)
 add_box("pmt_cabinet", (0.80, 0.64, 1.04), (0.0, 0.06, PLINTH_Z + 0.56), mat=m["cast_iron"], parent=grp_cub, bevel=0.018, bevel_segments=2, housing=True)
 add_box("pmt_rain_hood", (0.86, 0.70, 0.042), (0.0, 0.05, PLINTH_Z + 1.095), mat=m["steel_dark"], parent=grp_cub, bevel=0.008, bevel_segments=1, housing=True)
 add_box("pmt_relief_flap", (0.54, 0.16, 0.024), (0.0, 0.25, PLINTH_Z + 1.132), rot=(-0.20, 0.0, 0.0), mat=m["steel"], parent=grp_cub, bevel=0.003, bevel_segments=1, housing=True)
 add_box("pmt_door", (0.68, 0.042, 0.90), (0.0, -0.265, PLINTH_Z + 0.555), mat=m["powder_dark"], parent=grp_cub, bevel=0.008, bevel_segments=1, housing=True)
+add_iso7010_w012_plate("pmt_20kv_hv", loc=(-0.22, -0.290, PLINTH_Z + 0.56), rot=(math.pi * 0.5, 0.0, 0.0), scale=1.1, parent=grp_cub, pal=m, use_metal=True, housing=True)
 add_box("pmt_relay_bezel", (0.48, 0.024, 0.19), (0.0, -0.288, PLINTH_Z + 0.72), mat=m["steel"], parent=grp_cub, bevel=0.005, bevel_segments=1, housing=True)
 for hi, hz in enumerate((PLINTH_Z + 0.22, PLINTH_Z + 0.55, PLINTH_Z + 0.88)):
     add_cyl(f"pmt_hinge_{hi}", 0.014, 0.014, 0.052, 12, (-0.345, -0.275, hz), mat=m["steel"], parent=grp_cub, housing=True)
@@ -887,35 +968,35 @@ add_tube_path("boom_lower_steel", [p_base, p_elbow], radius=0.068, segs_rad=14, 
 add_cyl("boom_base_pin", 0.056, 0.056, 0.21, 18, p_base, (math.pi * 0.5, 0, 0), mat=m["steel"], parent=grp_pdkb, bevel_caps=0.005)
 add_cyl("boom_elbow_knuckle", 0.115, 0.115, 0.20, 22, p_elbow, (math.pi * 0.5, 0, 0), mat=m["chassis"], parent=grp_pdkb, bevel_caps=0.010)
 add_cyl("boom_elbow_pin", 0.052, 0.052, 0.23, 18, p_elbow, (math.pi * 0.5, 0, 0), mat=m["brushed_alu"], parent=grp_pdkb, bevel_caps=0.004)
-add_tube_path("boom_upper_fiberglass", [p_elbow, p_tip], radius=0.055, segs_rad=14, mat=m["safety_amber"], parent=grp_pdkb)
+
+# Articulated upper fiberglass boom group pivoted at p_elbow (carries grp_pdkb_bucket as child)
+act_boom = make_group("act_boom_arm", loc=p_elbow, parent=grp_pdkb)
+tip_rel = (p_tip[0] - p_elbow[0], p_tip[1] - p_elbow[1], p_tip[2] - p_elbow[2])
+add_tube_path("boom_upper_fiberglass", [(0.0, 0.0, 0.0), tip_rel], radius=0.055, segs_rad=14, mat=m["safety_amber"], parent=act_boom)
 
 # Dielectric fiberglass insulation test gap band flanked by red HV certification rings (s_matte)
 def _lerp_up(t):
-    return (
-        p_elbow[0] * (1.0 - t) + p_tip[0] * t,
-        p_elbow[1] * (1.0 - t) + p_tip[1] * t,
-        p_elbow[2] * (1.0 - t) + p_tip[2] * t,
-    )
+    return (tip_rel[0] * t, tip_rel[1] * t, tip_rel[2] * t)
 
-add_tube_path("boom_dielectric_band", [_lerp_up(0.36), _lerp_up(0.64)], radius=0.061, segs_rad=10, mat=m["white_paint"], parent=grp_pdkb)
-add_tube_path("boom_dielectric_ring_a", [_lerp_up(0.32), _lerp_up(0.36)], radius=0.064, segs_rad=10, mat=m["safety_red"], parent=grp_pdkb)
-add_tube_path("boom_dielectric_ring_b", [_lerp_up(0.64), _lerp_up(0.68)], radius=0.064, segs_rad=10, mat=m["safety_red"], parent=grp_pdkb)
+add_tube_path("boom_dielectric_band", [_lerp_up(0.36), _lerp_up(0.64)], radius=0.061, segs_rad=10, mat=m["white_paint"], parent=act_boom)
+add_tube_path("boom_dielectric_ring_a", [_lerp_up(0.32), _lerp_up(0.36)], radius=0.064, segs_rad=10, mat=m["safety_red"], parent=act_boom)
+add_tube_path("boom_dielectric_ring_b", [_lerp_up(0.64), _lerp_up(0.68)], radius=0.064, segs_rad=10, mat=m["safety_red"], parent=act_boom)
 
 # Boom-tip leveling rotator yoke & pivot pin bridging into bucket mount collar
-add_box("boom_tip_yoke", (0.11, 0.13, 0.11), (p_tip[0] - 0.03, p_tip[1], p_tip[2] - 0.01), mat=m["steel_dark"], parent=grp_pdkb, bevel=0.005, bevel_segments=1)
-add_cyl("boom_tip_pin", 0.028, 0.028, 0.18, 10, (p_tip[0] - 0.04, p_tip[1], p_tip[2] - 0.01), (math.pi * 0.5, 0, 0), mat=m["brushed_alu"], parent=grp_pdkb)
+add_box("boom_tip_yoke", (0.11, 0.13, 0.11), (tip_rel[0] - 0.03, tip_rel[1], tip_rel[2] - 0.01), mat=m["steel_dark"], parent=act_boom, bevel=0.005, bevel_segments=1)
+add_cyl("boom_tip_pin", 0.028, 0.028, 0.18, 10, (tip_rel[0] - 0.04, tip_rel[1], tip_rel[2] - 0.01), (math.pi * 0.5, 0, 0), mat=m["brushed_alu"], parent=act_boom)
 
 # Full two-stage parallelogram leveling linkage (turret anchor -> elbow idler bellcrank -> bucket rotator)
 lvl_p0 = (p_base[0] + 0.09, p_base[1] - 0.085, p_base[2] + 0.02)
 lvl_p1 = (p_elbow[0] + 0.08, p_elbow[1] - 0.085, p_elbow[2] - 0.05)
-lvl_p2 = (p_elbow[0] - 0.02, p_elbow[1] - 0.085, p_elbow[2] - 0.07)
-lvl_p3 = (p_tip[0] - 0.02, p_tip[1] - 0.085, p_tip[2] - 0.06)
+lvl_p2_rel = (-0.02, -0.085, -0.07)
+lvl_p3_rel = (tip_rel[0] - 0.02, tip_rel[1] - 0.085, tip_rel[2] - 0.06)
 add_box("boom_lvl_base_ear", (0.06, 0.05, 0.07), lvl_p0, mat=m["steel_dark"], parent=grp_pdkb, bevel=0.003, bevel_segments=1)
 add_tube_path("boom_level_rod_low", [lvl_p0, lvl_p1], radius=0.013, segs_rad=8, mat=m["steel"], parent=grp_pdkb)
-add_box("boom_elbow_bellcrank", (0.135, 0.032, 0.075), ((lvl_p1[0] + lvl_p2[0]) * 0.5, lvl_p1[1], (lvl_p1[2] + lvl_p2[2]) * 0.5), mat=m["steel_dark"], parent=grp_pdkb, bevel=0.003, bevel_segments=1)
+add_box("boom_elbow_bellcrank", (0.135, 0.032, 0.075), (p_elbow[0] + 0.03, lvl_p1[1], p_elbow[2] - 0.06), mat=m["steel_dark"], parent=grp_pdkb, bevel=0.003, bevel_segments=1)
 add_cyl("boom_elbow_lvl_pin", 0.016, 0.016, 0.068, 8, (p_elbow[0] + 0.02, lvl_p1[1] + 0.02, p_elbow[2] - 0.04), (math.pi * 0.5, 0, 0), mat=m["brushed_alu"], parent=grp_pdkb)
-add_tube_path("boom_level_rod", [lvl_p2, lvl_p3], radius=0.014, segs_rad=8, mat=m["white_paint"], parent=grp_pdkb)
-add_box("boom_lvl_clevis_t", (0.058, 0.046, 0.054), lvl_p3, mat=m["steel_dark"], parent=grp_pdkb, bevel=0.003, bevel_segments=1)
+add_tube_path("boom_level_rod", [lvl_p2_rel, lvl_p3_rel], radius=0.014, segs_rad=8, mat=m["white_paint"], parent=act_boom)
+add_box("boom_lvl_clevis_t", (0.058, 0.046, 0.054), lvl_p3_rel, mat=m["steel_dark"], parent=act_boom, bevel=0.003, bevel_segments=1)
 
 # Lower hydraulic lift cylinder (outer barrel + chrome piston rod + boom attachment clevis + twin hoses)
 add_tube_path("hyd_low_barrel", [(0.02, 0.04, CHASSIS_Z + 0.50), (0.20, 0.10, CHASSIS_Z + 0.84)], radius=0.042, segs_rad=14, mat=m["chassis"], parent=grp_pdkb)
@@ -929,7 +1010,7 @@ add_tube_path("hyd_up_rod", [(0.20, 0.30, CHASSIS_Z + 1.50), (0.04, 0.36, CHASSI
 add_box("hyd_up_clevis", (0.062, 0.076, 0.062), (0.04, 0.36, CHASSIS_Z + 1.75), mat=m["steel_dark"], parent=grp_pdkb, bevel=0.003, bevel_segments=1)
 
 # Insulated Fiberglass Crew Bucket (mat_cad_matte only = 1 prim) + Hot-Stick + Live Bypass Jumper
-grp_bkt = make_group("grp_pdkb_bucket", loc=(p_tip[0] - 0.16, p_tip[1], p_tip[2] - 0.04), parent=grp_pdkb)
+grp_bkt = make_group("grp_pdkb_bucket", loc=(tip_rel[0] - 0.16, tip_rel[1], tip_rel[2] - 0.04), parent=act_boom)
 tag_part_meta(
     grp_bkt,
     part_id="pdkb_bucket_hotstick",
@@ -1016,7 +1097,11 @@ tag_part_meta(
     pinout_ref="pinout_02",
 )
 
+# Animated bypass jumper energy pulse bead (1 prim)
+fx_bypass_pulse = add_cyl("fx_live_pulse_bypass", 0.038, 0.038, 0.11, 10, (-0.30, 0.145, 0.28), (0.35, 1.15, 0.45), mat=m["led_teal"], parent=grp_bkt)
+
 merge_static_children(grp_bkt)
+merge_static_children(act_boom)
 merge_static_children(grp_pdkb)
 ground_to_z(grp_pdkb, GROUND_Z)
 

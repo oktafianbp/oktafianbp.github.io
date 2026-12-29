@@ -98,6 +98,17 @@ export async function onRequestGet(context) {
     );
   }
 
+  let models3d = { count: 10, total_kb: 1356.3, budget_kb: 1850.0, codec: "EXT_meshopt_compression", clearcoat: true };
+  try {
+    const mmRes = await context.env.ASSETS.fetch(new Request(new URL("/data/models_manifest.json", url.origin).toString()));
+    if (mmRes.ok) {
+      const mm = await mmRes.json();
+      const cnt = mm && mm.models ? Object.keys(mm.models).length : 10;
+      const tot = mm && typeof mm.total_kb === "number" ? Number(mm.total_kb.toFixed(1)) : 1356.3;
+      models3d = { count: cnt, total_kb: tot, budget_kb: 1850.0, codec: "EXT_meshopt_compression", clearcoat: true };
+    }
+  } catch (_e) {}
+
   const body = {
     origin: "cloudflare-pages",
     version: "2.1.0",
@@ -111,7 +122,7 @@ export async function onRequestGet(context) {
     wasm_labs_count: 2,
     apps_count: 5,
     edge_endpoints_count: 13,
-    models_3d: { count: 10, total_kb: 1157.8, budget_kb: 1200.0, codec: "EXT_meshopt_compression", clearcoat: true },
+    models_3d: models3d,
     geo_framing: buildGeoFraming(cf.country || "XX"),
     repos,
   };

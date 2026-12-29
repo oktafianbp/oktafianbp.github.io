@@ -1,4 +1,4 @@
-/* Oktafian Bayu Prakosa - 3D Studio Hover Reveal, Optical Scan, 3D Gauges, Exploded OT-IT Stack & Evidence Lightbox */
+/* Oktafian Bayu Prakosa - 3D Workbench Shell, 3-Tab Inspector, Survey Scan, Exploded OT-IT Stack & Evidence Lightbox */
 (function () {
   "use strict";
 
@@ -7,8 +7,14 @@
   var prefersReduced = function () {
     return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   };
-  var isCoarsePointer = function () {
-    return window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  var getAssetVer = function () {
+    var m = document.querySelector('meta[name="obp-asset-ver"]');
+    return (m && m.getAttribute("content")) || "20261230a";
+  };
+  var withVer = function (relPath) {
+    if (!relPath || relPath.indexOf("?") !== -1) return relPath;
+    if (relPath.slice(-4).toLowerCase() === ".svg") return relPath + "?v=" + getAssetVer();
+    return relPath;
   };
 
   var MOCKUP_CATALOG = [
@@ -17,8 +23,8 @@
       img: "assets/media/motor_rs485.webp",
       title_en: "15 kW Motor Protection Bench (PT INKA (Persero))",
       title_id: "Bench Proteksi Motor 15 kW (PT INKA (Persero))",
-      spec_en: "PM2230 RS-485 · 3x 300/5 A CT · Trip 29.49 A · DOL Debounce 7.0 s · Core 0 HMI < 10 ms",
-      spec_id: "PM2230 RS-485 · 3x CT 300/5 A · Trip 29,49 A · Debounce DOL 7,0 s · HMI Core 0 < 10 ms",
+      spec_en: "PM2230 RS-485 · 3x 300/5 A CT · Trip 29.49 A · DOL Debounce 7.0 s · Core 0 HMI 10 ms",
+      spec_id: "PM2230 RS-485 · 3x CT 300/5 A · Trip 29,49 A · Debounce DOL 7,0 s · HMI Core 0 10 ms",
       href: "projects/motor-scada/",
       cta_en: "Open Case Study ->",
       cta_id: "Buka Studi Kasus ->",
@@ -36,7 +42,7 @@
     },
     {
       id: "pln",
-      img: "assets/diagrams/saidi_comparison_2024.svg?v=20261226",
+      img: "assets/diagrams/saidi_comparison_2024.svg",
       title_en: "PT PLN (Persero) Internship: 2024 SAIDI With vs Without PDKB",
       title_id: "Kerja Praktik PT PLN (Persero): SAIDI 2024 Dengan vs Tanpa PDKB",
       spec_en: "Window A (Jan + Mar-Jun) · SAIDI -53.4% · SAIFI -68.4% · 0 HSE/K3 incidents",
@@ -69,7 +75,7 @@
     },
     {
       id: "plc",
-      img: "assets/diagrams/milk_filling_timing_diagram.svg?v=20261226",
+      img: "assets/diagrams/milk_filling_timing_diagram.svg",
       title_en: "Siemens S7-1200 CPU 1214C Automated Filling PLC",
       title_id: "PLC Siemens S7-1200 CPU 1214C Lini Pengisian Otomatis",
       spec_en: "%I0.1 NC E-Stop · %I0.2 Photoelectric · %Q0.0/%Q0.1 Mutual Exclusion · 10,000-Scan Fuzzer (0 Overlaps, Sim)",
@@ -91,7 +97,7 @@
     },
     {
       id: "hydroponic",
-      img: "assets/diagrams/pinout_08_hydroponic_telemetry.svg?v=20261226",
+      img: "assets/diagrams/pinout_08_hydroponic_telemetry.svg",
       title_en: "ESP32 Hydroponic Climate & Ultrasonic Reservoir Telemetry",
       title_id: "Telemetri Iklim & Tandon Ultrasonik Hidroponik ESP32",
       spec_en: "DHT22 + HC-SR04 >= 20.0 cm Interlock · Prepared-SQL PHP/MySQL · Rev B 1 kOhm / 2 kOhm ECHO Divider",
@@ -102,7 +108,7 @@
     },
     {
       id: "parking",
-      img: "assets/diagrams/pinout_09_smart_parking.svg?v=20261226",
+      img: "assets/diagrams/pinout_09_smart_parking.svg",
       title_en: "Dual-Controller Smart Parking Occupancy & Thermal Monitor",
       title_id: "Monitor Okupansi & Keamanan Termal Parkir Cerdas Dual-MCU",
       spec_en: "Arduino Uno + ESP8266 9,600 bps UART · TCRT5000 100.00% Sep (Sim) · LDR + SW-420 + DHT22",
@@ -110,6 +116,17 @@
       href: "projects/smart-parking-telemetry/",
       cta_en: "Open Smart Parking Study ->",
       cta_id: "Buka Studi Parkir Cerdas ->",
+    },
+    {
+      id: "java",
+      img: "assets/models/posters/peta-jawa-3d.webp",
+      title_en: "3D Java Engineering Career Trajectory Map (5 Verified Sites)",
+      title_id: "Peta 3D Jejak Karier Rekayasa Pulau Jawa (5 Lokasi Terverifikasi)",
+      spec_en: "2018 Malang -> 2021 UII -> Oct-Nov 2024 PT PLN -> Jan-Feb 2025 KKN -> Aug 2026 PT INKA",
+      spec_id: "2018 Malang -> 2021 UII -> Okt-Nov 2024 PT PLN -> Jan-Feb 2025 KKN -> Agu 2026 PT INKA",
+      href: "about/",
+      cta_en: "Open Experience & Timeline ->",
+      cta_id: "Buka Pengalaman & Linimasa ->",
     },
   ];
 
@@ -196,130 +213,15 @@
     },
   ];
 
-  var _studioMode = "gallery";
   var activeIsoIdx = 1;
   var isoState = { spread: 62, yaw: -22, pitch: 58 };
+  var isoSurveyTimer = null;
   var lightboxIdx = 0;
 
-  /* 1. Feathered Radial X-Ray Ink-on-Hover + GPU 3D Card Tilt (Single-Clock rAF) */
-  function initSpecRevealAndTilt() {
-    var mediaBoxes = Array.prototype.slice.call(document.querySelectorAll(".studio-3d-media"));
-    var states = mediaBoxes.map(function (box) {
-      var card = box.closest(".studio-3d-card, .project-3d-plate");
-      return {
-        box: box,
-        card: card,
-        isHovering: false,
-        targetX: -260,
-        targetY: -260,
-        curX: -260,
-        curY: -260,
-        rx: 0,
-        ry: 0,
-        targetRx: 0,
-        targetRy: 0,
-      };
-    });
-
-    var hud = byId("scan-hud-readout");
-    var rafRunning = false;
-
-    function tick() {
-      var keepGoing = false;
-      states.forEach(function (s) {
-        s.curX += (s.targetX - s.curX) * 0.2;
-        s.curY += (s.targetY - s.curY) * 0.2;
-        s.rx += (s.targetRx - s.rx) * 0.18;
-        s.ry += (s.targetRy - s.ry) * 0.18;
-
-        s.box.style.setProperty("--ink-x", s.curX.toFixed(1) + "px");
-        s.box.style.setProperty("--ink-y", s.curY.toFixed(1) + "px");
-        if (s.card && !prefersReduced() && !isCoarsePointer() && s.card.classList.contains("tilt-3d-card") && !s.card.classList.contains("studio-3d-card")) {
-          s.card.style.setProperty("--rx", s.rx.toFixed(2) + "deg");
-          s.card.style.setProperty("--ry", s.ry.toFixed(2) + "deg");
-        }
-        if (
-          Math.abs(s.targetX - s.curX) > 0.4 ||
-          Math.abs(s.targetY - s.curY) > 0.4 ||
-          Math.abs(s.targetRx - s.rx) > 0.05 ||
-          Math.abs(s.targetRy - s.ry) > 0.05
-        ) {
-          keepGoing = true;
-        }
-      });
-      if (keepGoing) {
-        window.requestAnimationFrame(tick);
-      } else {
-        rafRunning = false;
-      }
-    }
-
-    function ensureTick() {
-      if (!rafRunning) {
-        rafRunning = true;
-        window.requestAnimationFrame(tick);
-      }
-    }
-
-    states.forEach(function (s) {
-      s.box.addEventListener("pointermove", function (ev) {
-        if (ev.pointerType === "touch") return;
-        var rect = s.box.getBoundingClientRect();
-        var x = ev.clientX - rect.left;
-        var y = ev.clientY - rect.top;
-        s.targetX = x;
-        s.targetY = y;
-        if (!s.isHovering) {
-          s.curX = x;
-          s.curY = y;
-          s.isHovering = true;
-          s.box.classList.add("is-ink-active");
-        }
-        if (!prefersReduced() && rect.width > 0 && rect.height > 0) {
-          var nx = (x / rect.width) - 0.5;
-          var ny = (y / rect.height) - 0.5;
-          s.targetRy = nx * 9;
-          s.targetRx = -ny * 7;
-          if (hud) {
-            hud.textContent =
-              "X " + Math.round(x) + "px · Y " + Math.round(y) + "px · Tilt " +
-              s.targetRx.toFixed(1) + "/" + s.targetRy.toFixed(1) + " deg";
-          }
-        }
-        ensureTick();
-      });
-
-      s.box.addEventListener("pointerleave", function () {
-        s.isHovering = false;
-        s.box.classList.remove("is-ink-active");
-        s.targetRx = 0;
-        s.targetRy = 0;
-        if (hud) {
-          hud.textContent = lang() === "id"
-            ? "Retikel Siaga · Gerakkan kursor ke kartu"
-            : "Reticle Ready · Move pointer over plates";
-        }
-        ensureTick();
-      });
-    });
-
-    // Keyboard & touch toggle buttons for X-Ray Blueprint overlay
-    Array.prototype.slice.call(document.querySelectorAll("[data-toggle-xray]")).forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var card = btn.closest(".studio-3d-card, .project-3d-plate");
-        var box = card && card.querySelector(".studio-3d-media");
-        if (!box) return;
-        var locked = box.classList.toggle("is-ink-locked");
-        btn.setAttribute("aria-pressed", locked ? "true" : "false");
-        btn.classList.toggle("is-active", locked);
-      });
-    });
-  }
-
-  /* 2. Single-Clock Optical UI Scan Sweep */
-  function initOpticalScan() {
+  /* 1. Real WebGL Canvas Scan Sweep (replaces dead .scan-beam / fake tilt loop) */
+  function initCanvasScanSweep() {
     var scanBtn = byId("studio-scan-btn");
-    var hud = byId("scan-hud-readout");
+    var statusEl = byId("studio-status-pill");
     if (!scanBtn) return;
 
     scanBtn.addEventListener("click", function () {
@@ -327,58 +229,139 @@
       if (grid && grid.hidden && byId("studio-mode-gallery")) {
         byId("studio-mode-gallery").click();
       }
-      var beams = Array.prototype.slice.call(document.querySelectorAll("#studio-3d-showcase .scan-beam"));
-      var boxes = Array.prototype.slice.call(document.querySelectorAll("#studio-3d-showcase .studio-3d-media"));
-      if (prefersReduced()) {
-        var nextPressed = scanBtn.getAttribute("aria-pressed") !== "true";
-        scanBtn.setAttribute("aria-pressed", nextPressed ? "true" : "false");
-        scanBtn.classList.toggle("is-active", nextPressed);
-        boxes.forEach(function (b) { b.classList.toggle("is-ink-locked", nextPressed); });
-        if (hud) hud.textContent = lang() === "id" ? "X-Ray Terbuka (Reduced Motion)" : "X-Ray Toggled (Reduced Motion)";
-        return;
+      var triggered = 0;
+      if (window.OBP3D_PBR && typeof window.OBP3D_PBR.triggerScanSweep === "function") {
+        triggered = window.OBP3D_PBR.triggerScanSweep();
       }
-      var duration = 1280;
-      var t0 = performance.now();
       scanBtn.setAttribute("aria-pressed", "true");
       scanBtn.classList.add("is-active");
-      boxes.forEach(function (b) { b.classList.add("is-ink-locked"); });
-
-      function step(now) {
-        var progress = Math.min(1, (now - t0) / duration);
-        var activeOpacity = progress >= 1 ? 0 : (1 - Math.abs(progress - 0.5) * 0.4);
-        beams.forEach(function (beam) {
-          var parentH = (beam.parentElement && beam.parentElement.clientHeight) || 240;
-          beam.style.opacity = activeOpacity.toFixed(3);
-          beam.style.transform = "translateY(" + (progress * parentH).toFixed(1) + "px)";
-        });
-        if (hud) {
-          hud.textContent = (lang() === "id" ? "Pindai Optik " : "Optical Scan ") + Math.round(progress * 100) + "%";
-        }
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
-        } else {
-          beams.forEach(function (beam) {
-            beam.style.opacity = "0";
-            beam.style.transform = "translateY(0)";
-          });
-          setTimeout(function () {
-            boxes.forEach(function (b) { b.classList.remove("is-ink-locked"); });
-            scanBtn.setAttribute("aria-pressed", "false");
-            scanBtn.classList.remove("is-active");
-            if (hud) {
-              var nPlates = boxes.length || 9;
-              hud.textContent = lang() === "id"
-                ? ("Scan Selesai · " + nPlates + "/" + nPlates + " Pelat 3D OK")
-                : ("Scan Complete · " + nPlates + "/" + nPlates + " 3D Plates Verified");
-            }
-          }, 420);
-        }
+      if (statusEl) {
+        statusEl.textContent = lang() === "id"
+          ? ("Pindai Kanvas 3D Aktif (" + Math.max(1, triggered) + " viewport)")
+          : ("3D Canvas Scan Active (" + Math.max(1, triggered) + " viewports)");
       }
-      window.requestAnimationFrame(step);
+      window.setTimeout(function () {
+        scanBtn.setAttribute("aria-pressed", "false");
+        scanBtn.classList.remove("is-active");
+        if (statusEl) {
+          statusEl.textContent = lang() === "id"
+            ? "10/10 CAD GLB · WebGL2 AgX · Klik Part / Seret Orbit"
+            : "10/10 CAD GLB · WebGL2 AgX · Click Part / Drag Orbit";
+        }
+      }, prefersReduced() ? 240 : 1450);
     });
   }
 
-  /* 3. Interactive GPU Exploded 3D OT-IT Stack + 3D Instrument Gauges */
+  /* 2. Option W1 Workbench Layout Toggle (Workbench Split vs 2-Col Grid) + 10-Model Jump & Category Filter Rail */
+  function initWorkbenchLayoutAndJumpRail() {
+    var grid = byId("studio-3d-gallery-panel");
+    var layoutBtn = byId("studio-layout-toggle");
+    if (grid && layoutBtn) {
+      layoutBtn.addEventListener("click", function () {
+        var isGrid = grid.classList.toggle("is-grid-2col");
+        layoutBtn.setAttribute("aria-pressed", isGrid ? "true" : "false");
+        layoutBtn.classList.toggle("is-active", isGrid);
+        layoutBtn.textContent = isGrid
+          ? (lang() === "id" ? "Layout: 2-Kolom Grid" : "Layout: 2-Col Grid")
+          : (lang() === "id" ? "Layout: Workbench" : "Layout: Workbench");
+        if (window.OBP3D_PBR && typeof window.OBP3D_PBR.refreshScrollTriggers === "function") {
+          window.OBP3D_PBR.refreshScrollTriggers();
+        }
+      });
+    }
+
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-studio-cat]"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#studio-3d-gallery-panel .studio-3d-card"));
+    var jumpPills = Array.prototype.slice.call(document.querySelectorAll("[data-studio-jump]"));
+
+    function resolveJumpId(pill) {
+      var explicit = pill.getAttribute("data-studio-jump") || "";
+      if (explicit) return explicit;
+      var href = pill.getAttribute("href") || "";
+      return href.charAt(0) === "#" ? href.slice(1) : "";
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-studio-cat") || "all";
+        filterBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        cards.forEach(function (card) {
+          var cCats = (card.getAttribute("data-cat") || card.getAttribute("data-studio-cats") || "").split(/\s+/);
+          card.hidden = cat !== "all" && cCats.indexOf(cat) === -1;
+        });
+        jumpPills.forEach(function (pill) {
+          var targetId = resolveJumpId(pill);
+          var targetCard = byId(targetId);
+          pill.hidden = Boolean(targetCard && targetCard.hidden);
+        });
+      });
+    });
+
+    jumpPills.forEach(function (pill) {
+      pill.addEventListener("click", function (ev) {
+        var targetId = resolveJumpId(pill);
+        var targetCard = byId(targetId);
+        if (!targetCard) return;
+        ev.preventDefault();
+        if (targetCard.hidden) {
+          var allBtn = document.querySelector('[data-studio-cat="all"]');
+          if (allBtn) allBtn.click();
+        }
+        jumpPills.forEach(function (p) {
+          p.classList.toggle("is-active", p === pill);
+          p.setAttribute("aria-current", p === pill ? "true" : "false");
+        });
+        targetCard.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+        var cvs = targetCard.querySelector("canvas[data-pbr-scene]");
+        if (cvs && cvs.id && window.OBP3D_PBR && typeof window.OBP3D_PBR.loadSlotById === "function") {
+          window.OBP3D_PBR.loadSlotById(cvs.id);
+        }
+      });
+    });
+  }
+
+  /* 3. WAI-ARIA APG 3-Tab Card Inspector (Simulate / CAD View / Parts & BOM) */
+  function initWorkbenchInspectorTabs() {
+    var tablists = Array.prototype.slice.call(document.querySelectorAll("[data-wb-tablist]"));
+    tablists.forEach(function (tl) {
+      var tabs = Array.prototype.slice.call(tl.querySelectorAll('[role="tab"]'));
+      if (!tabs.length) return;
+      var activateTab = function (tab, moveFocus) {
+        var card = tl.closest(".studio-3d-card, .studio-3d-fs-inspector");
+        if (!card) return;
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          var panelId = t.getAttribute("aria-controls");
+          var panel = panelId ? byId(panelId) : null;
+          if (panel) panel.hidden = !on;
+        });
+        if (moveFocus && typeof tab.focus === "function") tab.focus();
+      };
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener("click", function () { activateTab(tab, false); });
+        tab.addEventListener("keydown", function (ev) {
+          var nextIdx = -1;
+          if (ev.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+          else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (ev.key === "Home") nextIdx = 0;
+          else if (ev.key === "End") nextIdx = tabs.length - 1;
+          if (nextIdx !== -1) {
+            ev.preventDefault();
+            activateTab(tabs[nextIdx], true);
+          }
+        });
+      });
+    });
+  }
+
+  /* 4. Interactive GPU Exploded 3D OT-IT Stack + Live L0->L4 Survey Scan */
   function renderIso3DInspector() {
     var ins = byId("iso3d-inspector");
     var gauges = byId("instrument-gauges");
@@ -387,12 +370,14 @@
     var isId = lang() === "id";
 
     layers.forEach(function (el, idx) {
-      el.classList.toggle("is-selected", idx === activeIsoIdx);
-      el.setAttribute("aria-pressed", idx === activeIsoIdx ? "true" : "false");
+      var on = idx === activeIsoIdx;
+      el.classList.toggle("is-selected", on);
+      el.classList.toggle("is-survey-active", Boolean(isoSurveyTimer && on));
+      el.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
     if (ins) {
-      ins.innerHTML = "";
+      while (ins.firstChild) ins.removeChild(ins.firstChild);
       var k = document.createElement("span");
       k.className = "studio-3d-kicker";
       k.style.marginBottom = "0";
@@ -410,7 +395,7 @@
     }
 
     if (gauges) {
-      gauges.innerHTML = "";
+      while (gauges.firstChild) gauges.removeChild(gauges.firstChild);
       data.dials.forEach(function (d) {
         var card = document.createElement("div");
         card.className = "instrument-dial";
@@ -478,26 +463,43 @@
     if (byId("iso3d-pitch-lbl")) byId("iso3d-pitch-lbl").textContent = isoState.pitch + " deg";
   }
 
+  function stopIsoSurvey() {
+    if (isoSurveyTimer) {
+      window.clearInterval(isoSurveyTimer);
+      isoSurveyTimer = null;
+    }
+    document.querySelectorAll(".iso3d-layer.is-survey-active").forEach(function (el) {
+      el.classList.remove("is-survey-active");
+    });
+    var scanBtn = byId("iso3d-scan-btn");
+    if (scanBtn) {
+      scanBtn.classList.remove("is-active");
+      scanBtn.setAttribute("aria-pressed", "false");
+    }
+  }
+
   function initExploded3D() {
     var stackPanel = byId("studio-3d-stack-panel");
     var galPanel = byId("studio-3d-gallery-panel");
+    var jumpRail = document.querySelector(".studio-jump-rail");
     var btnGal = byId("studio-mode-gallery");
     var btnStack = byId("studio-mode-stack");
 
     if (btnGal && btnStack && galPanel && stackPanel) {
       btnGal.addEventListener("click", function () {
-        _studioMode = "gallery";
+        stopIsoSurvey();
         galPanel.hidden = false;
         stackPanel.hidden = true;
+        if (jumpRail) jumpRail.hidden = false;
         btnGal.classList.add("is-active");
         btnGal.setAttribute("aria-selected", "true");
         btnStack.classList.remove("is-active");
         btnStack.setAttribute("aria-selected", "false");
       });
       btnStack.addEventListener("click", function () {
-        _studioMode = "stack";
         galPanel.hidden = true;
         stackPanel.hidden = false;
+        if (jumpRail) jumpRail.hidden = true;
         btnStack.classList.add("is-active");
         btnStack.setAttribute("aria-selected", "true");
         btnGal.classList.remove("is-active");
@@ -509,10 +511,36 @@
 
     Array.prototype.slice.call(document.querySelectorAll(".iso3d-layer")).forEach(function (layerEl, idx) {
       layerEl.addEventListener("click", function () {
+        stopIsoSurvey();
         activeIsoIdx = idx;
         renderIso3DInspector();
       });
     });
+
+    var isoScanBtn = byId("iso3d-scan-btn");
+    if (isoScanBtn) {
+      isoScanBtn.addEventListener("click", function () {
+        if (isoSurveyTimer) {
+          stopIsoSurvey();
+          return;
+        }
+        isoScanBtn.classList.add("is-active");
+        isoScanBtn.setAttribute("aria-pressed", "true");
+        activeIsoIdx = 0;
+        var stepIdx = 0;
+        var intervalMs = prefersReduced() ? 220 : 620;
+        isoSurveyTimer = window.setInterval(function () {
+          stepIdx += 1;
+          if (stepIdx >= ISO3D_LAYERS.length) {
+            stopIsoSurvey();
+            return;
+          }
+          activeIsoIdx = stepIdx;
+          renderIso3DInspector();
+        }, intervalMs);
+        renderIso3DInspector();
+      });
+    }
 
     var slSpread = byId("iso3d-spread");
     var slYaw = byId("iso3d-yaw");
@@ -524,6 +552,7 @@
     if (slPitch) slPitch.addEventListener("input", function () { isoState.pitch = Number(slPitch.value); applyIsoTransform(); });
     if (btnReset) {
       btnReset.addEventListener("click", function () {
+        stopIsoSurvey();
         isoState = { spread: 62, yaw: -22, pitch: 58 };
         if (slSpread) slSpread.value = "62";
         if (slYaw) slYaw.value = "-22";
@@ -538,7 +567,7 @@
       var lastX = 0;
       var lastY = 0;
       vp.addEventListener("pointerdown", function (ev) {
-        if (ev.target && ev.target.closest && ev.target.closest(".iso3d-layer")) return;
+        if (ev.target && ev.target.closest && ev.target.closest(".iso3d-layer, button")) return;
         dragging = true;
         lastX = ev.clientX;
         lastY = ev.clientY;
@@ -560,7 +589,7 @@
     renderIso3DInspector();
   }
 
-  /* 4. Click-to-Zoom & Pan Evidence Lightbox */
+  /* 5. Click-to-Zoom & Pan Evidence Lightbox */
   var lbZoom = 1, lbPanX = 0, lbPanY = 0, lbLastFocus = null;
 
   function syncLbView() {
@@ -583,7 +612,7 @@
     var root = (document.body && document.body.getAttribute("data-root")) || "";
     var item = MOCKUP_CATALOG[lightboxIdx] || MOCKUP_CATALOG[0], isId = lang() === "id";
     if (byId("mockup-lb-img")) {
-      byId("mockup-lb-img").src = root + item.img;
+      byId("mockup-lb-img").src = root + withVer(item.img);
       byId("mockup-lb-img").alt = isId ? item.title_id : item.title_en;
     }
     if (byId("mockup-lb-title")) byId("mockup-lb-title").textContent = isId ? item.title_id : item.title_en;
@@ -675,7 +704,7 @@
     });
   }
 
-  /* 5. /twin/ Interactive 3D Isometric Camera Tilt & Studio Diorama Switcher */
+  /* 6. /twin/ Interactive 2.5D Isometric Schematic Tilt & Site Map Preview */
   function initTwin3DControls() {
     var slTilt = byId("twin-3d-tilt");
     var lblTilt = byId("twin-3d-tilt-lbl");
@@ -702,23 +731,93 @@
     }
   }
 
+  /* 7. Project Case Study Split 3D + Schematic Toggle & #panel-dissection-case focus pins */
+  function initProjectSplitAndDissection() {
+    var splitBtn = byId("trimodal-split-btn");
+    var stage = document.querySelector("[data-trimodal-stage]");
+    if (splitBtn && stage) {
+      var exitSplitMode = function () {
+        if (!stage.classList.contains("is-split-3d-schematic")) return;
+        stage.classList.remove("is-split-3d-schematic");
+        splitBtn.classList.remove("is-active");
+        splitBtn.setAttribute("aria-pressed", "false");
+      };
+      splitBtn.addEventListener("click", function () {
+        var on = stage.classList.toggle("is-split-3d-schematic");
+        splitBtn.classList.toggle("is-active", on);
+        splitBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        var p3d = byId("panel-view-3d");
+        var ppin = byId("panel-view-pinout");
+        var pph = byId("panel-view-photo");
+        if (on) {
+          if (p3d) p3d.hidden = false;
+          if (ppin) ppin.hidden = false;
+          if (pph) pph.hidden = true;
+          if (window.OBP3D_PBR && typeof window.OBP3D_PBR.loadSlotById === "function") {
+            window.OBP3D_PBR.loadSlotById("project-pbr-canvas");
+          }
+          try { window.dispatchEvent(new CustomEvent("obp:hydrate-pinout")); } catch (_e) {}
+        } else {
+          var tab3d = byId("tab-view-3d");
+          if (tab3d) tab3d.click();
+        }
+      });
+      stage.querySelectorAll("[data-trimodal-tab]").forEach(function (tab) {
+        tab.addEventListener("click", exitSplitMode);
+      });
+    }
+
+    var pinPartMap = {
+      pm2230: "scada_lv_bay",
+      ct300: "ct_metsect5ma030_bank",
+      contactor: "contactor_fuji_scn2",
+      esp32: "esp32_core1_ot_led",
+      opto: "el817_5kv_barrier",
+    };
+    var panelSec = byId("panel-dissection-case");
+    if (panelSec) {
+      panelSec.querySelectorAll("[data-panel-pin]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-panel-pin") || "";
+          var pid = pinPartMap[key];
+          if (!pid) return;
+          try {
+            window.dispatchEvent(new CustomEvent("obp:3d-focus-node", {
+              detail: { slotId: "project-pbr-canvas", partId: pid, source: "panel_dissection" },
+            }));
+          } catch (_e) {}
+        });
+      });
+    }
+  }
+
   function sync3DStudioLanguage() {
     renderIso3DInspector();
     var dlg = byId("mockup-lightbox");
     if (dlg && dlg.open) renderLightbox();
-    var scanHud = byId("scan-hud-readout");
-    if (scanHud && scanHud.textContent.indexOf("deg") === -1 && scanHud.textContent.indexOf("%") === -1) {
-      scanHud.textContent = lang() === "id"
-        ? "Retikel Siaga · Gerakkan kursor ke pelat 3D"
-        : "Reticle Ready · Move pointer over 3D plates";
+    var statusEl = byId("studio-status-pill");
+    if (statusEl) {
+      statusEl.textContent = lang() === "id"
+        ? "10/10 CAD GLB · WebGL2 AgX · Klik Part / Seret Orbit"
+        : "10/10 CAD GLB · WebGL2 AgX · Click Part / Drag Orbit";
+    }
+    var grid = byId("studio-3d-gallery-panel");
+    var layoutBtn = byId("studio-layout-toggle");
+    if (grid && layoutBtn) {
+      var isGrid = grid.classList.contains("is-grid-2col");
+      layoutBtn.textContent = isGrid
+        ? (lang() === "id" ? "Layout: 2-Kolom Grid" : "Layout: 2-Col Grid")
+        : (lang() === "id" ? "Layout: Workbench" : "Layout: Workbench");
     }
   }
 
   window.addEventListener("obp:langchange", sync3DStudioLanguage);
 
-  initSpecRevealAndTilt();
-  initOpticalScan();
+  initCanvasScanSweep();
+  initWorkbenchLayoutAndJumpRail();
+  initWorkbenchInspectorTabs();
   initExploded3D();
   initLightbox();
   initTwin3DControls();
+  initProjectSplitAndDissection();
 })();

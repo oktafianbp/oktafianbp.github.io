@@ -28,7 +28,7 @@ Paddy Field Telemetry Station (100% Post-Pivot As-Built Pinout Parity with pinou
   visible flat V-tapered plated PCB forks + LM393 comparator cap (A0, 93.34%, n=50, 6.66%
   mean error) + TCS3200 optical RGB color sensor hood (D6/D7, A3/A4, D2; 6 paddy soil samples)
   with soil-contact light-baffle skirt, 4 domed white LED lenses, and led_soil_scan emitter.
-- Strict budget invariant: primitives <= 14, draw_calls <= 14, GLB <= 132.0 KB (hard cap 135.0 KB).
+- Strict budget invariant: primitives <= 24, draw_calls <= 28, GLB <= 215.0 KB.
 """
 import math
 import os
@@ -48,6 +48,7 @@ from common.utils import (
     add_din_rail,
     add_hex_bolt,
     add_pe_striped_cable,
+    add_iec60417_pe_symbol,
     add_torus,
     add_tube_path,
     ground_to_z,
@@ -599,6 +600,16 @@ add_cyl(
     mat=pal["brass"],
     parent=grp_mast,
 )
+# IEC 60417-5019 PE earth symbol near mast base earthing lug (uses s_metal -> +0 prims)
+add_iec60417_pe_symbol(
+    "mast_pe_symbol",
+    loc=(POLE_X - 0.145, POLE_Y - 0.192, PLINTH_TOP_Z + 0.068),
+    rot=(math.pi * 0.5, 0.0, math.radians(28.0)),
+    scale=1.6,
+    pal=pal,
+    parent=grp_mast,
+    use_metal=True,
+)
 
 # 2.2 m 2-section galvanized steel mast pipe + bolted slip-joint coupling + weatherproof cap
 MAST_BASE_Z = PLINTH_TOP_Z + 0.038
@@ -1118,6 +1129,29 @@ tag_part_meta(
     spec_id="Panel surya PV monokristalin 36-sel off-grid dengan rangka aluminium anodized, sel silikon clearcoat, kotak sambung IP67 bersirip dioda bypass, konektor MC4 inline, dan batang penopang sudut teleskopik (open-loop 17,36-21,41 V; berbeban 11,56-12,60 V).",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_06",
+    iec_tag="-G2",
+    ip_rating="IP65",
+)
+fx_pv_charge = add_box(
+    "fx_pv_sun_charge",
+    (1.06, 0.024, 0.014),
+    pv_loc(0.0, 0.398, 0.046),
+    rot=(TILT, 0.0, 0.0),
+    mat=pal["led_teal"],
+    parent=grp_pv,
+    bevel=0.0,
+)
+tag_part_meta(
+    fx_pv_charge,
+    part_id="solar_pv_array",
+    label_en="Solar PV Irradiance & Charge Strip",
+    label_id="Indikator Iradiansi & Pengisian Panel Surya PV",
+    spec_en="Live off-grid solar harvest bar scaling with irradiance and PWM SCC charge state (17.36-21.41 V Voc open-loop to 11.56-12.60 V closed-loop battery bus).",
+    spec_id="Indikator panen energi surya off-grid mengikuti iradiansi dan status pengisian PWM SCC (17,36-21,41 V Voc open-loop menuju bus aki closed-loop 11,56-12,60 V).",
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_06",
+    iec_tag="-G2",
+    ip_rating="IP65",
 )
 
 # ------------------------------------------------------------------
@@ -1295,6 +1329,17 @@ add_hex_bolt(
 )
 
 merge_static_children(grp_door)
+# Wrap merged door meshes inside pivoted hinge empty so door opens cleanly around left barrel hinge
+_door_meshes = list(grp_door.children)
+act_door_hinge = make_group(
+    "act_ip_door_hinge",
+    loc=(-0.328, 0.015, 0.0),
+    parent=grp_door,
+    housing=True,
+)
+for _dm in _door_meshes:
+    _dm.parent = act_door_hinge
+    _dm.location = (0.328, -0.015, 0.0)
 tag_part_meta(
     grp_door,
     part_id="ip65_enclosure_door",
@@ -1304,6 +1349,8 @@ tag_part_meta(
     spec_id="Pintu polikarbonat kedap cuaca IP65 berengsel dengan gasket kompresi EPDM, engsel stainless, kait kompresi quarter-turn, dan pelat nama lapangan (housing X-Ray).",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_06",
+    iec_tag="-E1",
+    ip_rating="IP65",
 )
 
 # ------------------------------------------------------------------
@@ -1827,6 +1874,50 @@ tag_part_meta(
     spec_id="Konektor bulkhead SMA kuningan & antena whip 4G eksternal digerakkan modem SIM7000E melalui SoftwareSerial (D3 RX / D4 TX) untuk telemetri Blynk dan peringatan SMS, dengan cadangan CSV offline MicroSD SPI (D10-D13).",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_06",
+    iec_tag="-A1",
+    ip_rating="IP65",
+)
+
+led_sd = add_box(
+    "led_microsd_spi",
+    (0.024, 0.014, 0.016),
+    (SD_X + 0.048, SD_Y - 0.024, SD_Z - 0.036),
+    mat=pal["led_amber"],
+    parent=grp_int,
+    bevel=0.0,
+)
+tag_part_meta(
+    led_sd,
+    part_id="microsd_spi_logger",
+    label_en="MicroSD SPI Offline CSV Logger (D10-D13)",
+    label_id="Pencatat CSV Offline MicroSD SPI (D10-D13)",
+    spec_en="[As-Built] MicroSD SPI data logger on Arduino UNO D10 (CS), D11 (MOSI), D12 (MISO), D13 (SCK). Writes local CSV records every 30 s automatically whenever SIM7000E 4G LTE/NB-IoT uplink drops.",
+    spec_id="[As-Built] Modul data logger MicroSD SPI pada Arduino UNO D10 (CS), D11 (MOSI), D12 (MISO), D13 (SCK). Menyimpan rekaman CSV lokal tiap 30 s otomatis saat uplink 4G LTE/NB-IoT SIM7000E terputus.",
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_06",
+    iec_tag="-A2",
+    ip_rating="IP65",
+)
+
+led_sla = add_box(
+    "led_sla_soc",
+    (0.118, 0.010, 0.016),
+    (SCC_X, SCC_Y - 0.064, SCC_Z - 0.012),
+    mat=pal["led_teal"],
+    parent=grp_int,
+    bevel=0.0,
+)
+tag_part_meta(
+    led_sla,
+    part_id="pwm_scc_xl4015_rail",
+    label_en="PWM Solar Charge Controller, 12 V 7 Ah SLA & XL4015 5 V Rail",
+    label_id="PWM Solar Charge Controller, Aki SLA 12 V 7 Ah & Rel XL4015 5 V",
+    spec_en="[As-Built] Dual-rail off-grid power stage: 17.36-21.41 V open-loop PV input regulated via PWM SCC to 11.56-12.60 V closed-loop 12 V 7 Ah SLA bus, stepped down via XL4015 5 A buck converter to 5.0 V logic rail.",
+    spec_id="[As-Built] Tahap daya off-grid rel ganda: masukan PV open-loop 17,36-21,41 V diregulasi PWM SCC menuju bus aki SLA 12 V 7 Ah closed-loop 11,56-12,60 V, lalu diturunkan konverter buck XL4015 5 A ke rel logika 5,0 V.",
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_06",
+    iec_tag="-G1",
+    ip_rating="IP65",
 )
 
 # ------------------------------------------------------------------
@@ -2035,12 +2126,60 @@ led_scan = add_box(
 tag_part_meta(
     led_scan,
     part_id="tcs3200_optical_emitter",
-    label_en="TCS3200 Optical RGB Scan Illuminator",
-    label_id="Iluminator Pindai Optik RGB TCS3200",
-    spec_en="4-LED optical chamber illuminating paddy soil for Arduino UNO int32 Q10 Gaussian Naive Bayes fertility classification (6 field samples, UII DSpace 123456789/58423).",
-    spec_id="Ruang optik 4-LED menerangi tanah sawah untuk klasifikasi kesuburan Gaussian Naive Bayes int32 Q10 pada Arduino UNO (6 sampel lapangan, UII DSpace 123456789/58423).",
+    label_en="TCS3200 Optical RGB Scan Illuminator (2-Class Q10 NB)",
+    label_id="Iluminator Pindai Optik RGB TCS3200 (NB Q10 2-Kelas)",
+    spec_en="[As-Built] 4-LED optical chamber feeding deployed 2-class Arduino UNO int32 Q10 Gaussian Naive Bayes (NB_NUM_CLASSES=2: Tanah Sangat Subur vs Tanah Kurang Subur, 56 B RAM). Thesis Table 5.2 additionally records a 6-sample 3-class qualitative lab survey (Fertile / Less / Infertile, UII DSpace 123456789/58423).",
+    spec_id="[As-Built] Ruang optik 4-LED menyuplai klasifier Gaussian Naive Bayes int32 Q10 2-kelas terpasang di Arduino UNO (NB_NUM_CLASSES=2: Tanah Sangat Subur vs Tanah Kurang Subur, 56 B RAM). Tabel 5.2 skripsi mencatat survei kualitatif 3-kelas 6 sampel (Subur / Kurang / Tidak Subur, UII DSpace 123456789/58423).",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_06",
+    iec_tag="-B2",
+    ip_rating="IP65",
+)
+
+fx_tcs_beam = add_cyl(
+    "fx_tcs3200_beam",
+    0.152,
+    0.120,
+    0.048,
+    12,
+    (TCS_X, TCS_Y, SOIL_TOP_Z + 0.026),
+    mat=pal["led_teal"],
+    parent=grp_prb,
+)
+tag_part_meta(
+    fx_tcs_beam,
+    part_id="tcs3200_optical_emitter",
+    label_en="TCS3200 Soil Optical Reflectance Beam",
+    label_id="Berkas Reflektansi Optik Tanah TCS3200",
+    spec_en="[As-Built] Optical scan cone under TCS3200 soil-contact skirt reflecting live 2-class Q10 Naive Bayes output (Tanah Sangat Subur vs Tanah Kurang Subur).",
+    spec_id="[As-Built] Kerucut pindai optik di bawah rok kontak tanah TCS3200 menampilkan keluaran langsung Naive Bayes Q10 2-kelas (Tanah Sangat Subur vs Tanah Kurang Subur).",
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_06",
+    iec_tag="-B2",
+    ip_rating="IP65",
+)
+
+fx_moist = add_cyl(
+    "fx_soil_moisture_zone",
+    0.124,
+    0.114,
+    0.028,
+    12,
+    (FC_X, FC_Y, SOIL_TOP_Z + 0.016),
+    mat=pal["led_blue"],
+    parent=grp_prb,
+)
+tag_part_meta(
+    fx_moist,
+    part_id="fc28_tcs3200_soil_pod",
+    label_en="FC-28 Soil Moisture Conductivity Zone (A0)",
+    label_id="Zona Konduktivitas Kelembapan Tanah FC-28 (A0)",
+    spec_en="[As-Built] Live soil saturation indicator around FC-28 resistive forks (93.34% accuracy, 6.66% mean error, n=50).",
+    spec_id="[As-Built] Indikator saturasi tanah di sekitar garpu resistif FC-28 (akurasi 93,34%, galat rata-rata 6,66%, n=50).",
+    honesty_tag="[As-Built]",
+    pinout_ref="pinout_06",
+    iec_tag="-B1",
+    ip_rating="IP65",
 )
 
 export_glb(OUT)

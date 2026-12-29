@@ -1575,14 +1575,14 @@
         "raycast",
         "picking",
         "explode",
-        "1157",
+        "1356",
         "clearcoat",
         "iec 60445"
       ],
       "q_en": "How were the 10 interactive 3D Blender CAD engineering dioramas engineered?",
       "q_id": "Bagaimana 10 diorama 3D Blender CAD interaktif di portofolio ini dibangun?",
-      "a_en": "All 10 hard-surface parametric Blender CAD models (9 systems + 1 Java career map) were generated deterministically in Blender 4.2 LTS using IEC 60445/PUIL 2020 conductor colors, ISO 13850 E-Stops, Khronos PBR Clearcoat, and EXT_meshopt_compression totaling 1,157.9 KB (<= 1,200 KB cap, 0 gltf-validator errors/warnings). They render with Three.js AgXToneMapping, 160 spp Cycles AgX+OIDN WebP/AVIF posters, real-machine interactive controls + live telemetry HUD, raycast clickable part inspection (98 partInfo nodes), camera presets, and native fullscreen dialog.",
-      "a_id": "Seluruh 10 model parametric Blender CAD hard-surface (9 sistem + 1 peta karier Jawa) dibangun secara deterministik di Blender 4.2 LTS memakai kode warna kabel IEC 60445/PUIL 2020, E-Stop ISO 13850, Khronos PBR Clearcoat, dan EXT_meshopt_compression dengan total 1.157,9 KB (<= plafon 1.200 KB, 0 error/warning gltf-validator). Semuanya dirender dengan Three.js AgXToneMapping, poster Cycles 160 spp AgX+OIDN WebP/AVIF, kontrol simulasi alat nyata + HUD telemetri langsung, inspeksi komponen klik raycast (98 node partInfo), preset kamera, dan dialog layar penuh.",
+      "a_en": "All 10 hard-surface parametric Blender CAD models (9 systems + 1 Java career map) were generated deterministically in Blender 4.2 LTS using IEC 60445/PUIL 2020 conductor colors, ISO 13850 E-Stops, IEC 62271-200 switchgear compartments, Khronos PBR Clearcoat, and EXT_meshopt_compression totaling 1,356.3 KB (<= 1,850 KB cap, 0 gltf-validator errors/warnings). They render in a Split CAD Workbench with Three.js AgXToneMapping / PBR Neutral toggle, Orthographic projection, 6 live ANSI/ISA-101 CanvasTexture HMI displays, 160 spp Cycles AgX+OIDN WebP/AVIF posters, real-machine controls + telemetry HUD, raycast clickable part inspection (132 partInfo nodes), and 65%/35% split fullscreen dialog.",
+      "a_id": "Seluruh 10 model parametric Blender CAD hard-surface (9 sistem + 1 peta karier Jawa) dibangun secara deterministik di Blender 4.2 LTS memakai kode warna kabel IEC 60445/PUIL 2020, E-Stop ISO 13850, sekat switchgear IEC 62271-200, Khronos PBR Clearcoat, dan EXT_meshopt_compression dengan total 1.356,3 KB (<= plafon 1.850 KB, 0 error/warning gltf-validator). Semuanya dirender di Meja Kerja Split CAD dengan Three.js AgXToneMapping / PBR Neutral, proyeksi Ortografik, 6 layar HMI CanvasTexture ANSI/ISA-101, poster Cycles 160 spp AgX+OIDN WebP/AVIF, kontrol simulasi alat nyata + HUD telemetri, inspeksi komponen klik raycast (132 node partInfo), dan dialog layar penuh split 65%/35%.",
       "citations": [
         {
           "label": "3D Blender CAD Gallery",

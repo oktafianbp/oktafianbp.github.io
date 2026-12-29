@@ -1,15 +1,22 @@
 /* 3D CAD Studio Layout, Viewport Controls & Exploded OT-IT Stack */
 
 .studio-3d-band {
+  --hdr-h: 56px;
   margin-block: clamp(1.5rem, 3vw, 2.5rem);
-  padding: clamp(22px, 3.6vw, 42px) clamp(16px, 2.8vw, 32px);
+  padding: clamp(20px, 3.2vw, 38px) clamp(14px, 2.4vw, 28px);
   border-radius: 14px;
   background: #0B0F14;
   border: 1px solid #24303D;
   color: #F3F5F7;
   display: grid;
-  gap: 20px;
-  overflow: hidden;
+  gap: 18px;
+  overflow: clip;
+}
+
+@media (min-width: 1024px) {
+  .studio-3d-band {
+    --hdr-h: 60px;
+  }
 }
 
 .studio-3d-head {
@@ -54,31 +61,81 @@
   gap: 8px;
 }
 
+.studio-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #0E151D;
+  border: 1px solid #2A3744;
+  color: #5EEAD4;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
 .studio-3d-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
+  gap: 20px;
 }
 
-@media (min-width: 780px) {
-  .studio-3d-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .studio-3d-card.is-hero-plate {
-    grid-column: span 2;
+/* Collective Minds Architectural Workbench Card (Option W1 Split Workbench + Optional 2-Col Grid) */
+.studio-jump-rail {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(14, 21, 29, 0.96);
+  border: 1px solid #24303D;
+}
+
+@media (min-width: 1024px) {
+  .studio-jump-rail {
+    position: sticky;
+    top: var(--hdr-h, 60px);
+    z-index: 8;
+    backdrop-filter: blur(8px);
   }
 }
 
-@media (min-width: 1120px) {
-  .studio-3d-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .studio-3d-card.is-hero-plate {
-    grid-column: span 2;
-  }
+.studio-cat-group,
+.studio-jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
-/* Collective Minds Architectural Chamfered Double-Frame + Vitora 18px Studio Card + GPU 3D Tilt */
+.studio-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid #334155;
+  background: #111822;
+  color: #CBD5E1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.studio-jump-pill:hover,
+.studio-jump-pill:focus-visible,
+.studio-jump-pill.is-active {
+  border-color: #5EEAD4;
+  background: #122B27;
+  color: #5EEAD4;
+  outline: none;
+}
+
+.studio-jump-pill:focus-visible {
+  outline: 2px solid #5EEAD4;
+  outline-offset: 2px;
+}
+
 .studio-3d-card {
   position: relative;
   border-radius: 12px;
@@ -86,40 +143,169 @@
   border: 1px solid #2A3744;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transform-style: preserve-3d;
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
-  overflow: hidden;
+  transition: border-color 220ms ease;
+  overflow: clip;
+  scroll-margin-top: calc(var(--hdr-h, 60px) + 92px);
 }
 
 .studio-3d-card:hover {
   border-color: #5EEAD4;
 }
 
+.studio-3d-viewport-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: #0E141C;
+  border-bottom: 1px solid #24303D;
+}
+
+.studio-3d-hud-mount {
+  min-width: 0;
+}
+
+.studio-3d-hud-mount .sim-hud-strip {
+  border-top: 0;
+  padding-top: 0;
+}
+
+@media (max-width: 1023px) {
+  .studio-3d-viewport-col {
+    display: contents;
+  }
+  .studio-3d-card > .studio-3d-viewport-col > .studio-3d-media {
+    position: sticky;
+    top: var(--hdr-h, 56px);
+    z-index: 6;
+    width: 100%;
+    max-height: min(36dvh, 204px);
+    border-bottom: 1px solid #24303D;
+  }
+  .studio-3d-card > .studio-3d-viewport-col > .pbr-view-bar,
+  .studio-3d-card > .studio-3d-viewport-col > .studio-3d-hud-mount {
+    padding-inline: 12px;
+  }
+  .studio-3d-card > .studio-3d-viewport-col > .pbr-view-bar {
+    padding-top: 10px;
+    margin-bottom: 4px;
+  }
+  .studio-3d-card > .studio-3d-viewport-col > .studio-3d-hud-mount {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #24303D;
+  }
+}
+
+@media (min-width: 1024px) {
+  .studio-3d-grid:not(.is-grid-2col) .studio-3d-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(360px, 1fr);
+    align-items: start;
+  }
+  .studio-3d-grid:not(.is-grid-2col) .studio-3d-viewport-col {
+    position: sticky;
+    top: calc(var(--hdr-h, 60px) + var(--rail-h, 74px) + 8px);
+    padding: 12px;
+    border-bottom: 0;
+    border-right: 1px solid #24303D;
+  }
+  .studio-3d-grid:not(.is-grid-2col) .studio-3d-body {
+    padding: 12px 14px;
+    gap: 6px;
+  }
+  .studio-3d-grid:not(.is-grid-2col) .studio-3d-body p {
+    font-size: 0.82rem;
+    line-height: 1.42;
+  }
+  .studio-3d-grid:not(.is-grid-2col) .sim-deck-box {
+    padding: 8px 10px;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .studio-3d-grid:not(.is-grid-2col) .sim-mode-row {
+    gap: 4px;
+  }
+  .studio-3d-grid:not(.is-grid-2col) .sim-mode-btn {
+    padding: 3px 7px;
+    font-size: 0.68rem;
+    min-height: 26px;
+  }
+  .studio-3d-grid.is-grid-2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.studio-3d-inspector {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wb-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #0B1118;
+  border: 1px solid #24303D;
+}
+
+.wb-tab {
+  flex: 1 1 0;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #B4C2CF;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.wb-tab:hover,
+.wb-tab:focus-visible {
+  color: #F3F5F7;
+  background: #14202C;
+  outline: 2px solid #5EEAD4;
+  outline-offset: -2px;
+}
+
+.wb-tab.is-active,
+.wb-tab[aria-selected="true"] {
+  background: #12332D;
+  border-color: #5EEAD4;
+  color: #5EEAD4;
+}
+
+.wb-tabpanel {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wb-tabpanel[hidden] {
+  display: none;
+}
+
+.studio-3d-inspector .pbr-part-chips {
+  max-height: 210px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 4px 2px 0;
+  align-content: start;
+}
+
 .chamfer-frame {
   position: relative;
   overflow: hidden;
   background: #090D11;
-  clip-path: polygon(0 0, 100% 0, 100% 89%, 92% 100%, 0 100%);
   border-bottom: 1px solid #24303D;
-}
-
-.chamfer-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 1px solid rgba(94, 234, 212, 0.22);
-  clip-path: polygon(0 0, 100% 0, 100% 89%, 92% 100%, 0 100%);
-  transform: translate(0, 0);
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), border-color 340ms ease;
-}
-
-.studio-3d-card:hover .chamfer-frame::after,
-.project-3d-plate:hover .chamfer-frame::after {
-  border-color: rgba(94, 234, 212, 0.65);
-  transform: translate(-3px, -3px);
 }
 
 .studio-3d-media {
@@ -127,6 +313,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #090D11;
+  border-radius: 8px;
 }
 
 .studio-3d-img {
@@ -134,13 +321,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transform: scale(1.01);
-  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.studio-3d-card:hover .studio-3d-img,
-.project-3d-plate:hover .studio-3d-img {
-  transform: scale(1.05);
 }
 
 /* ThreeUI Folvra: Pointer-Tracked Feathered Radial Ink-on-Hover X-Ray Blueprint Reveal */
@@ -213,7 +393,8 @@
   padding: 14px 16px 16px;
   display: grid;
   gap: 8px;
-  transform: translateZ(18px);
+  align-content: start;
+  min-width: 0;
 }
 
 .studio-3d-meta-row {

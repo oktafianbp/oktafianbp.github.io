@@ -49,6 +49,11 @@ jobs:
           node --check scripts/webgl-engine.js
           node --check scripts/webgl-scenes.js
           node --check scripts/pbr-viewer.js
+          node --check scripts/digital-twin-sim.js
+          node --check scripts/reactive-schematic.js
+          node --check scripts/app_scada.js
+          node --check scripts/app_plc_studio.js
+          node --check scripts/app_twin.js
           node --check scripts/spatial-ui.js
           node --check scripts/notfound.js
           node --check scripts/simulators.js

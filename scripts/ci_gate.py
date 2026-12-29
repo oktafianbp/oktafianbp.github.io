@@ -878,8 +878,8 @@ def main() -> int:
         if len(mm_models) < 10:
             errors.append(f"Expected 10 illustrative GLBs in models_manifest.json, found {len(mm_models)}.")
         total_glb_kb = sum((ROOT / m["file"]).stat().st_size / 1024.0 for m in mm_models.values() if (ROOT / m["file"]).exists())
-        if not (1100.0 <= total_glb_kb <= 1195.0) or total_glb_kb > 1200.0:
-            errors.append(f"Total 10 GLB size {total_glb_kb:.1f} KB outside Hard Pass Band [1100.0, 1195.0] KB (<= 1200.0 KB).")
+        if not (1300.0 <= total_glb_kb <= 1820.0) or total_glb_kb > 1850.0:
+            errors.append(f"Total 10 GLB size {total_glb_kb:.1f} KB outside Hard Pass Band [1300.0, 1820.0] KB (<= 1850.0 KB).")
         total_poster_kb = 0.0
         for mk, mv in mm_models.items():
             glb_p = ROOT / mv["file"]
@@ -887,11 +887,11 @@ def main() -> int:
                 errors.append(f"Missing GLB file for {mk}: {mv['file']}")
             else:
                 sz_kb = glb_p.stat().st_size / 1024.0
-                b_kb = float(mv.get("budget_kb", 250.0))
+                b_kb = float(mv.get("budget_kb", 265.0))
                 if sz_kb > b_kb:
                     errors.append(f"GLB {mv['file']} ({sz_kb:.1f} KB) exceeded per-model ceiling {b_kb:.1f} KB.")
-            if int(mv.get("primitives", 0)) > 14:
-                errors.append(f"GLB {mk} primitives={mv.get('primitives')} exceeded <= 14.")
+            if int(mv.get("primitives", 0)) > 24:
+                errors.append(f"GLB {mk} primitives={mv.get('primitives')} exceeded <= 24.")
             poster_rel = mv.get("poster")
             if not poster_rel or not (ROOT / poster_rel).exists():
                 errors.append(f"Missing Studio Poster WebP for {mk}: {poster_rel}")
@@ -1039,7 +1039,7 @@ def main() -> int:
             errors.append(f"Missing vendor license file: {lic_rel}")
     if headers_path.is_file() and "interest-cohort" in headers_path.read_text(encoding="utf-8"):
         errors.append("_headers still contains deprecated interest-cohort=() permission policy.")
-    expected_ver = "20261226b"
+    expected_ver = "20261230a"
     ssot_mf_path = ROOT / "data" / "ssot_manifest.json"
     if ssot_mf_path.is_file():
         try:
@@ -1088,6 +1088,7 @@ def main() -> int:
         "pbr-fire-ews": "forest-fire-ews.glb",
         "pbr-hydroponic": "hydroponic-telemetry.glb",
         "pbr-smart-parking": "smart-parking-dual-mcu.glb",
+        "pbr-java-career-map": "peta-jawa-3d.glb",
     }
     _glb_part_cache: dict[str, set[str]] = {}
     for _gfn in set(_scene_glb.values()):
@@ -1133,6 +1134,16 @@ def main() -> int:
                         errors.append(f"[{_svgp.name}] data-part='{_dp}' not found in {_scene_glb[_sc]} partInfo.")
         except (_ET.ParseError, OSError) as _xml_err:
             errors.append(f"[{_svgp.name}] SVG XML parse failed: {_xml_err}")
+
+    # Guard: digital-twin-sim.js canonical activeParts must resolve against actual GLB partInfo IDs
+    _sim_js_p = ROOT / "scripts" / "digital-twin-sim.js"
+    if _sim_js_p.is_file() and _glb_part_cache:
+        _all_glb_pids = set().union(*_glb_part_cache.values())
+        _sim_src = _sim_js_p.read_text(encoding="utf-8")
+        for _ap_arr in re.findall(r"activeParts\s*:\s*\[([^\]]+)\]", _sim_src):
+            for _pid in re.findall(r'"([a-z0-9_]+)"', _ap_arr):
+                if _pid not in _all_glb_pids and not _pid.startswith("beacon_"):
+                    errors.append(f"[scripts/digital-twin-sim.js] activeParts token '{_pid}' not found in any promoted GLB partInfo.")
 
     # Guard: Verify all backticked repo file paths cited in spec_snapshot exist on disk in github_repositories/
     _slug_repo = {

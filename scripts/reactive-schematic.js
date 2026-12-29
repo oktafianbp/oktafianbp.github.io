@@ -31,7 +31,7 @@
 
   function getAssetVer() {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261226b";
+    return (m && m.getAttribute("content")) || "20261230a";
   }
 
   function sameOriginUrl(rawUrl) {
@@ -450,6 +450,12 @@
         return v.indexOf(q) !== -1 || q.indexOf(v) !== -1 || lbl.indexOf(q) !== -1;
       });
       if (match) selectPartInEntry(pinEntry, match);
+    });
+  });
+
+  window.addEventListener("obp:hydrate-pinout", function () {
+    hydratedList.forEach(function (entry) {
+      if (entry.kind === "pinout") hydrateEntry(entry);
     });
   });
 

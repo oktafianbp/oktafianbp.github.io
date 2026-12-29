@@ -49,6 +49,8 @@ from common.utils import (
     add_tube_path,
     add_pe_striped_cable,
     add_din_rail,
+    add_torus,
+    set_hide_render_recursive,
     ground_to_z,
     merge_static_children,
     _finalize_mesh,
@@ -57,18 +59,18 @@ from common.exporter import export_glb
 
 OUT = sys.argv[-1]
 reset_scene()
-# Calibrate parametric tessellation for crisp macro chamfers while keeping GLB <= 85.0 KB (cap 88.0 KB)
+# Calibrate parametric tessellation for high-detail OEM chamfers within <= 150.0 KB budget
 set_cad_lod(
-    bevel_min=0.18,
-    bevel2_min=0.55,
-    cyl_caps=(5, 7, 9, 12),
-    bevel_cap_min=0.22,
-    torus_u=10,
-    torus_v=4,
-    tube_thin=4,
-    tube_thick=5,
-    cat_steps=8,
-    pe_stripes=6,
+    bevel_min=0.095,
+    bevel2_min=0.38,
+    cyl_caps=(6, 8, 12, 16),
+    bevel_cap_min=0.14,
+    torus_u=14,
+    torus_v=5,
+    tube_thin=6,
+    tube_thick=8,
+    cat_steps=10,
+    pe_stripes=8,
 )
 m = palette()
 
@@ -375,7 +377,7 @@ add_tube_path(
 merge_static_children(grp_deck)
 dz_deck = ground_to_z(grp_deck, GROUND_Z)
 
-# Active Street Lamp Emissive Diffuser (D9)
+# Active Street Lamp Emissive Diffuser (D9) + Nighttime Lamp Cone + Bay 1 TCRT5000 IR Beam + Fault-Only Rings
 led_lamp = add_box(
     "led_park_lamp",
     (0.28, 0.145, 0.026),
@@ -384,6 +386,79 @@ led_lamp = add_box(
     mat=m["led_amber"],
     parent=grp_deck,
     bevel=0.0,
+)
+fx_lamp_cone = add_cyl(
+    "fx_park_lamp_cone",
+    0.58,
+    0.095,
+    1.64,
+    14,
+    (LAMP_X, LAMP_Y, ASPHALT_Z + 0.86 + dz_deck),
+    mat=m["glass_teal"],
+    parent=grp_deck,
+)
+fx_ir_beam = add_cyl(
+    "fx_tcrt5000_ir_beam",
+    0.042,
+    0.075,
+    0.42,
+    10,
+    (-1.05, 0.05, ASPHALT_Z + 0.28 + dz_deck),
+    mat=m["led_teal"],
+    parent=grp_deck,
+)
+tag_part_meta(
+    fx_ir_beam,
+    part_id="tcrt5000_floor_pod_a1",
+    label_en="[-B1] TCRT5000 Reflective IR Bay Sensor (A1, Clear > 850 / Occupied <= 850)",
+    label_id="[-B1] Sensor IR Reflektif Lantai TCRT5000 (A1, Kosong > 850 / Terisi <= 850)",
+    spec_en="[Derived from Firmware] 950 nm IR reflective floor pod on Arduino UNO A1: cyan full beam when clear (> 850); short red beam when Bay 1 sedan triggers <= 850 -> D10 LED.",
+    spec_id="[Derived from Firmware] Pod IR reflektif 950 nm lantai pada A1 Arduino UNO: berkas cyan penuh saat kosong (> 850); berkas merah pendek saat sedan Slot 1 memicu <= 850 -> LED D10.",
+    honesty_tag="[Derived from Firmware]",
+    pinout_ref="pinout_09",
+    iec_tag="-B1",
+)
+fx_sw420_ring = add_torus(
+    "fx_sw420_shock_ring",
+    0.135,
+    0.014,
+    12,
+    5,
+    (-0.61, 0.99, SW_TOP_Z + 0.095 + dz_deck),
+    mat=m["led_rose"],
+    parent=grp_deck,
+)
+set_hide_render_recursive(fx_sw420_ring, True)
+tag_part_meta(
+    fx_sw420_ring,
+    part_id="sw420_vibration_d7",
+    label_en="[-B2] SW-420 Curb Vibration Sensor (D7 -> D11 LED + D12 Buzzer)",
+    label_id="[-B2] Sensor Getaran Tepi Jalan SW-420 (D7 -> LED D11 + Buzzer D12)",
+    spec_en="[Derived from Firmware] Digital impact/vibration switch on Arduino UNO D7 driving D11 shock warning LED and D12 piezo buzzer for 1,000 ms on impact.",
+    spec_id="[Derived from Firmware] Sakelar getaran digital pada D7 Arduino UNO yang menyalakan LED peringatan getar D11 dan buzzer piezo D12 selama 1.000 ms saat benturan.",
+    honesty_tag="[Derived from Firmware]",
+    pinout_ref="pinout_09",
+    iec_tag="-B2",
+)
+fx_dht22_glow = add_box(
+    "fx_dht22_heat_glow",
+    (0.195, 0.128, 0.215),
+    (-0.33, 0.99, SW_TOP_Z + 0.152 + dz_deck),
+    mat=m["led_amber"],
+    parent=grp_deck,
+    bevel=0.0,
+)
+set_hide_render_recursive(fx_dht22_glow, True)
+tag_part_meta(
+    fx_dht22_glow,
+    part_id="dht22_thermal_d6",
+    label_en="[-BT1] DHT22 Thermal Safety Sensor (D6 -> D8 >= 32.0 °C)",
+    label_id="[-BT1] Sensor Keselamatan Suhu DHT22 (D6 -> D8 >= 32,0 °C)",
+    spec_en="[Derived from Firmware] Digital temperature probe on Arduino UNO D6 driving D8 warning LED >= 32.0 °C (Rev B removes shared D6 pinIRd conflict).",
+    spec_id="[Derived from Firmware] Probe suhu digital pada D6 Arduino UNO menggerakkan LED peringatan D8 >= 32,0 °C (Rev B menghapus konflik pinIRd D6).",
+    honesty_tag="[Derived from Firmware]",
+    pinout_ref="pinout_09",
+    iec_tag="-BT1",
 )
 
 # Bilingual partInfo metadata on deck & active streetlight (strict K13 static barrier + 4 sensors parity)
@@ -689,10 +764,23 @@ fx_uart = add_tube_path(
     parent=grp_mcu,
 )
 
-# 3 Clearcoat Dome Status LEDs on Front Bezel (D10 Occupied, D11 Shock, D8 Thermal Warn)
+# 3 Clearcoat Dome Status LEDs on Front Bezel (D10 Occupied, D11 Shock, D8 Thermal Warn) + Fault-Only D12 Buzzer Ring
 led_occ = add_dome_led("led_bay_occupied", radius=0.027, flange_r=0.032, body_len=0.032, segs=10, dome_rings=3, loc=(LED_XS[0], -ED * 0.5 + 0.002, 0.32), rot=(math.pi * 0.5, 0, 0), mat=m["led_rose"], parent=grp_mcu)
-led_free = add_dome_led("led_bay_free", radius=0.027, flange_r=0.032, body_len=0.032, segs=10, dome_rings=3, loc=(LED_XS[1], -ED * 0.5 + 0.002, 0.32), rot=(math.pi * 0.5, 0, 0), mat=m["led_teal"], parent=grp_mcu)
+led_free = add_dome_led("led_bay_free", radius=0.027, flange_r=0.032, body_len=0.032, segs=10, dome_rings=3, loc=(LED_XS[1], -ED * 0.5 + 0.002, 0.32), rot=(math.pi * 0.5, 0, 0), mat=m["led_rose"], parent=grp_mcu)
 led_therm = add_dome_led("led_thermal_warn", radius=0.027, flange_r=0.032, body_len=0.032, segs=10, dome_rings=3, loc=(LED_XS[2], -ED * 0.5 + 0.002, 0.32), rot=(math.pi * 0.5, 0, 0), mat=m["led_amber"], parent=grp_mcu)
+fx_buzz_d12 = add_torus("fx_buzzer_d12_ring", 0.115, 0.012, 12, 5, (0.175, 0.32, -0.22), (0, math.pi * 0.5, 0), mat=m["led_rose"], parent=grp_mcu)
+set_hide_render_recursive(fx_buzz_d12, True)
+tag_part_meta(
+    fx_buzz_d12,
+    part_id="d12_piezo_buzzer",
+    label_en="[-H1] D12 Active Piezo Alarm Buzzer (1,000 ms Impact Alert)",
+    label_id="[-H1] Buzzer Alarm Piezo Aktif D12 (Peringatan Benturan 1.000 ms)",
+    spec_en="[Derived from Firmware] Driven by Arduino UNO D12 alongside D11 shock LED whenever SW-420 D7 detects impact.",
+    spec_id="[Derived from Firmware] Digerakkan Arduino UNO D12 bersama LED getar D11 setiap kali SW-420 D7 mendeteksi benturan.",
+    honesty_tag="[Derived from Firmware]",
+    pinout_ref="pinout_09",
+    iec_tag="-H1",
+)
 
 # Bilingual glTF extras.partInfo metadata on Dual-MCU Enclosure & Sub-Assemblies
 tag_part_meta(

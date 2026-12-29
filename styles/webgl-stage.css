@@ -293,6 +293,19 @@ html[data-3d-mode="eco"] .hero-3d-wrap .hero-schematic-img {
   height: 205px;
 }
 
+/* Native Blender 4.2 PBR CAD standalone app stages (16:9 Cycles poster parity) */
+.webgl-stage-viewport.studio-3d-media {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 460px;
+}
+
+.webgl-stage-viewport.studio-3d-media.is-compact {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 380px;
+}
+
 .webgl-hud-bar {
   display: flex;
   flex-wrap: wrap;
@@ -352,6 +365,11 @@ html[data-3d-mode="eco"] .hero-3d-wrap .hero-schematic-img {
   }
   .webgl-stage-viewport.is-compact {
     height: 185px;
+  }
+  .webgl-stage-viewport.studio-3d-media,
+  .webgl-stage-viewport.studio-3d-media.is-compact {
+    height: auto;
+    max-height: 280px;
   }
 }
 
@@ -465,8 +483,8 @@ html[data-3d-mode="eco"] .sim-wake-3d-btn {
 
 .sim-params-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 8px 12px;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 6px 10px;
   align-items: end;
 }
 
@@ -556,9 +574,106 @@ html[data-3d-mode="eco"] .sim-wake-3d-btn {
   max-width: 100%;
 }
 
+.sim-hud-sym {
+  font-size: 0.66rem;
+  line-height: 1;
+  color: #94A3B8;
+}
+
+.sim-hud-chip.is-ok .sim-hud-sym {
+  color: #5EEAD4;
+}
+
+.sim-hud-chip.is-warn .sim-hud-sym {
+  color: #FDE68A;
+}
+
+.sim-hud-chip.is-err .sim-hud-sym {
+  color: #FDA4AF;
+}
+
 .sim-hud-k {
   color: #B4C2CF;
   font-size: 0.68rem;
+}
+
+/* ISO 23247 4-Domain Signal-Chain Trace Strip */
+.sim-signal-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed #243447;
+  font-size: 0.66rem;
+}
+
+.sim-chain-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #2A3B4D;
+  background: #0F1722;
+  color: #CBD5E1;
+}
+
+.sim-chain-step:not(:last-child)::after {
+  content: "->";
+  margin-left: 4px;
+  color: #64748B;
+}
+
+.sim-chain-step.is-ok {
+  border-color: #1F6F62;
+  color: #5EEAD4;
+}
+
+.sim-chain-step.is-warn {
+  border-color: #9A6700;
+  color: #FDE68A;
+}
+
+.sim-chain-step.is-err {
+  border-color: #B91C1C;
+  color: #FDA4AF;
+}
+
+.twin-shared-3d-bar {
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid #24303D;
+}
+
+/* Desktop Split 3D + Schematic View on Case Study Pages (>= 1080 px) */
+.trimodal-split-btn {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .trimodal-split-btn {
+    display: inline-flex;
+  }
+  .trimodal-stage.is-split-3d-schematic {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .trimodal-stage.is-split-3d-schematic > .trimodal-bar {
+    grid-column: 1 / -1;
+  }
+  .trimodal-stage.is-split-3d-schematic > #panel-view-3d,
+  .trimodal-stage.is-split-3d-schematic > #panel-view-pinout {
+    display: block !important;
+    min-width: 0;
+  }
+}
+
+.iso3d-layer.is-survey-active {
+  border-color: #FDE68A;
+  box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.45), 0 16px 30px rgba(0, 0, 0, 0.55);
 }
 
 .sim-hud-v {
