@@ -1039,7 +1039,7 @@ def main() -> int:
             errors.append(f"Missing vendor license file: {lic_rel}")
     if headers_path.is_file() and "interest-cohort" in headers_path.read_text(encoding="utf-8"):
         errors.append("_headers still contains deprecated interest-cohort=() permission policy.")
-    expected_ver = "20261230b"
+    expected_ver = "20261230c"
     ssot_mf_path = ROOT / "data" / "ssot_manifest.json"
     if ssot_mf_path.is_file():
         try:

@@ -525,6 +525,15 @@
   font-size: 0.74rem;
 }
 
+.studio-3d-actions .text-link {
+  color: #5EEAD4;
+}
+
+.studio-3d-actions .text-link:hover,
+.studio-3d-actions .text-link:focus-visible {
+  color: #99F6E4;
+}
+
 /* Interactive Pure-GPU Exploded 3D OT-IT Purdue Stack + Saltmere 3D Gauges */
 .iso3d-wrap {
   display: grid;
