@@ -809,8 +809,8 @@
       ],
       "q_en": "ADR-0005: Why run Gaussian Naive Bayes on-device instead of cloud ML inference?",
       "q_id": "ADR-0005: Mengapa menjalankan Naive Bayes langsung di MCU alih-alih mengirim ke cloud ML?",
-      "a_en": "Rural SIM7000E 4G LTE/NB-IoT links suffer intermittent coverage and tight solar battery budgets (18 Wh/day). Streaming raw RGB + moisture arrays drains cellular TX current quickly and fails when disconnected. Compiling 6-class Gaussian Naive Bayes weights down to 56 B SRAM yields 0.14 ms local classification (93.34% accuracy, n=50) before compact batch uplinks.",
-      "a_id": "Jaringan SIM7000E di area persawahan sering tidak stabil dan baterai surya terbatas (18 Wh/hari). Mengirim data mentah terus-menerus ke cloud menguras daya TX. Menjalankan Gaussian Naive Bayes langsung di MCU hanya memakan 56 B SRAM dengan latensi 0,14 ms dan akurasi 93,34% (n=50) sebelum sinkronisasi ringkas.",
+      "a_en": "Rural SIM7000E 4G LTE/NB-IoT links suffer intermittent coverage and tight solar battery budgets (18 Wh/day). Streaming raw sensor arrays drains cellular TX current quickly and fails when disconnected. The Arduino UNO firmware runs fixed-point 2-class Q10 Gaussian Naive Bayes on TCS3200 RGB (6 field samples, Table 5.2) alongside FC-28 soil moisture logging (93.34% accuracy, n = 50, mean error 6.66%, Table 5.1); Companion Lab 03 Simulation benchmarks 56 B SRAM and 0.14 ms simulated inference with emlearn RF before compact batch uplinks.",
+      "a_id": "Jaringan SIM7000E di area persawahan sering tidak stabil dan anggaran baterai surya terbatas (18 Wh/hari). Mengirim array sensor mentah ke cloud menguras daya TX dan gagal saat terputus. Firmware Arduino UNO menjalankan Gaussian Naive Bayes 2-kelas fixed-point Q10 pada RGB TCS3200 (6 sampel lapangan, Tabel 5.2) bersama pencatatan kelembapan tanah FC-28 (akurasi 93,34%, n = 50, galat rata-rata 6,66%, Tabel 5.1); Simulasi Lab Pendamping 03 menguji jejak 56 B SRAM dan inferensi simulasi 0,14 ms dengan emlearn RF sebelum sinkronisasi ringkas.",
       "citations": [
         {
           "label": "Interactive TinyML Lab 03",
@@ -1578,14 +1578,14 @@
         "raycast",
         "picking",
         "explode",
-        "1375.9",
+        "1372.1",
         "clearcoat",
         "iec 60445"
       ],
       "q_en": "How were the 10 interactive 3D Blender CAD engineering dioramas engineered?",
       "q_id": "Bagaimana 10 diorama 3D Blender CAD interaktif di portofolio ini dibangun?",
-      "a_en": "All 10 hard-surface parametric Blender CAD models (9 systems + 1 Java career map) were generated deterministically in Blender 4.2 LTS using IEC 60445/PUIL 2020 conductor colors, ISO 13850 E-Stops, IEC 62271-200 switchgear compartments, Khronos PBR Clearcoat, and EXT_meshopt_compression totaling 1,375.9 KB (<= 1,850 KB cap, 0 gltf-validator errors/warnings). They render in a Split CAD Workbench with Three.js AgXToneMapping / PBR Neutral toggle, Orthographic projection, 7 live ANSI/ISA-101 CanvasTexture HMI displays, 160 spp Cycles AgX+OIDN WebP/AVIF posters, real-machine controls + telemetry HUD, raycast clickable part inspection (137 partInfo nodes), and 65%/35% split fullscreen dialog.",
-      "a_id": "Seluruh 10 model parametric Blender CAD hard-surface (9 sistem + 1 peta karier Jawa) dibangun secara deterministik di Blender 4.2 LTS memakai kode warna kabel IEC 60445/PUIL 2020, E-Stop ISO 13850, sekat switchgear IEC 62271-200, Khronos PBR Clearcoat, dan EXT_meshopt_compression dengan total 1.375,9 KB (<= plafon 1.850 KB, 0 error/warning gltf-validator). Semuanya dirender di Meja Kerja Split CAD dengan Three.js AgXToneMapping / PBR Neutral, proyeksi Ortografik, 7 layar HMI CanvasTexture ANSI/ISA-101, poster Cycles 160 spp AgX+OIDN WebP/AVIF, kontrol simulasi alat nyata + HUD telemetri, inspeksi komponen klik raycast (137 node partInfo), dan dialog layar penuh split 65%/35%.",
+      "a_en": "All 10 hard-surface parametric Blender CAD models (9 systems + 1 Java career map) were generated deterministically in Blender 4.2 LTS using IEC 60445/PUIL 2020 conductor colors, ISO 13850 E-Stops, IEC 62271-200 switchgear compartments, Khronos PBR Clearcoat, and EXT_meshopt_compression totaling 1,372.1 KB (<= 1,850 KB cap, 0 gltf-validator errors/warnings). They render in a Split CAD Workbench with Three.js AgXToneMapping / PBR Neutral toggle, Orthographic projection, 7 live ANSI/ISA-101 CanvasTexture HMI displays, 160 spp Cycles AgX+OIDN WebP/AVIF posters, real-machine controls + telemetry HUD, raycast clickable part inspection (137 partInfo nodes), and 65%/35% split fullscreen dialog.",
+      "a_id": "Seluruh 10 model parametric Blender CAD hard-surface (9 sistem + 1 peta karier Jawa) dibangun secara deterministik di Blender 4.2 LTS memakai kode warna kabel IEC 60445/PUIL 2020, E-Stop ISO 13850, sekat switchgear IEC 62271-200, Khronos PBR Clearcoat, dan EXT_meshopt_compression dengan total 1.372,1 KB (<= plafon 1.850 KB, 0 error/warning gltf-validator). Semuanya dirender di Meja Kerja Split CAD dengan Three.js AgXToneMapping / PBR Neutral, proyeksi Ortografik, 7 layar HMI CanvasTexture ANSI/ISA-101, poster Cycles 160 spp AgX+OIDN WebP/AVIF, kontrol simulasi alat nyata + HUD telemetri, inspeksi komponen klik raycast (137 node partInfo), dan dialog layar penuh split 65%/35%.",
       "citations": [
         {
           "label": "3D Blender CAD Gallery",

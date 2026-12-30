@@ -25,7 +25,7 @@ const RULES = [
   { kw: ["sbom", "cyclonedx", "ci/cd", "devsecops", "github actions", "gitlab", "docker", "osv", "gitleaks"], tag: "CycloneDX 1.6 SBOM & DevSecOps CI/CD", track: "systems", proofId: "labs" },
   { kw: ["laravel", "php", "mysql", "fullstack", "full-stack", "backend", "api", "rest", "etag", "phpunit", "software", "web"], tag: "Laravel 11 / PHP 8.3 (394 Automated Tests)", track: "systems", proofId: "cost" },
   { kw: ["esp32", "freertos", "iiot", "iot", "embedded", "firmware", "emc", "opto", "mqtt", "sparkplug", "4g", "lte"], tag: "ESP32 Dual-Core FreeRTOS & 5 kV Isolation", track: "systems", proofId: "iiot" },
-  { kw: ["tinyml", "naive bayes", "emlearn", "machine learning", "sensor fusion", "roc", "sensor"], tag: "Edge ML & Sensor Telemetry (93.34% FC-28, n = 50)", track: "systems", proofId: "iiot" },
+  { kw: ["tinyml", "naive bayes", "emlearn", "machine learning", "sensor fusion", "roc", "sensor"], tag: "Sensor Telemetry (93.34% FC-28, n = 50) & Companion Lab 03 Sim", track: "systems", proofId: "iiot" },
   { kw: ["python", "scipy", "pandapower", "wasm", "colab", "simulation", "cloudflare"], tag: "Python SciPy / Colab (9 Labs) & Cloudflare Edge", track: "systems", proofId: "labs" },
   { kw: ["toefl", "english", "inggris", "iabee", "washington accord", "global", "relocation", "international", "c1"], tag: "IABEE Washington Accord & TOEFL 590 (C1 L)", track: "hybrid", proofId: "pln" },
 ];

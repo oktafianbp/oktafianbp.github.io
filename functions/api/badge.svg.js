@@ -67,14 +67,14 @@ export async function onRequestGet(context) {
     accent = "#0B5D4E";
   } else if (metric === "3d") {
     label = "3D CAD GLBs";
-    value = "10 Models · 1,356.3 KB";
+    value = "10 Models · 1,372.1 KB";
     accent = "#0B5D4E";
     try {
       const mmRes = await context.env.ASSETS.fetch(new Request(new URL("/data/models_manifest.json", url.origin).toString()));
       if (mmRes.ok) {
         const mm = await mmRes.json();
         const cnt = mm && mm.models ? Object.keys(mm.models).length : 10;
-        const tot = mm && typeof mm.total_kb === "number" ? mm.total_kb.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "1,356.3";
+        const tot = mm && typeof mm.total_kb === "number" ? mm.total_kb.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "1,372.1";
         value = `${cnt} Models · ${tot} KB`;
       }
     } catch (_e) {}

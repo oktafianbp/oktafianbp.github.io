@@ -140,7 +140,7 @@
   "console_log": "emlearn 0.23.2 ready | n=50\nExported firmware/naive_bayes_weights.h (56B state) & emlearn RF (4868B C99 source)\nNB03_EXPORT_OK",
   "verified_on": "2026-12-06 (nbclient deterministic, 0 errors)",
   "sweep": {
-    "param_label": "ESP32 TinyML Quantization Precision (bits)",
+    "param_label": "Companion ESP32 TinyML Quantization Precision (bits, Sim)",
     "unit": "bit",
     "min": 8,
     "max": 32,
@@ -149,27 +149,27 @@
     "points": [
       {
         "p": 8,
-        "k1": "93.10% acc",
+        "k1": "0.14 ms (Sim)",
         "k2": "2.4 KB Flash",
-        "note": "INT8 emlearn C99 footprint; optimal for 32 KB AVR / ESP32."
+        "note": "INT8 emlearn C99 footprint (Companion Lab 03 Sim); optimal for 32 KB AVR / ESP32."
       },
       {
         "p": 16,
-        "k1": "93.30% acc",
+        "k1": "0.18 ms (Sim)",
         "k2": "4.8 KB Flash",
-        "note": "Q15 fixed-point; near-zero variance vs float32."
+        "note": "Q15 fixed-point (Companion Lab 03 Sim); near-zero quantization drift vs Float32."
       },
       {
         "p": 24,
-        "k1": "93.33% acc",
+        "k1": "0.24 ms (Sim)",
         "k2": "7.2 KB Flash",
-        "note": "Packed fixed-point; minimal accuracy gain."
+        "note": "Packed fixed-point (Companion Lab 03 Sim); minimal fidelity gain over Q15."
       },
       {
         "p": 32,
-        "k1": "93.34% acc",
+        "k1": "0.31 ms (Sim)",
         "k2": "9.6 KB Flash",
-        "note": "Float32 calibrated baseline (n = 50 field runs)."
+        "note": "Float32 Companion Lab 03 synthetic benchmark (decoupled from FC-28 moisture ref, n = 50)."
       }
     ]
   },

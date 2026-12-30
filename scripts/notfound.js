@@ -22,7 +22,7 @@
   }
   const routes = [
     { rx: /(plc-studio|ladder|scl|rs485|studio|crc)/, title: "IEC 61131-3 PLC & Modbus Studio (/plc-studio/)", href: "/plc-studio/" },
-    { rx: /(twin(?!cat)|isometric)/, title: "2.5D Isometric Digital Twins (/twin/)", href: "/twin/" },
+    { rx: /(twin(?!cat)|isometric)/, title: "3D PBR Engineering Digital Twins (/twin/)", href: "/twin/" },
     { rx: /(3d|glb|blender|showcase|(?:^|[^a-z])cad(?:$|[^a-z]))/, title: "3D Blender CAD Gallery (10 GLBs) (/3d-showcase/)", href: "/3d-showcase/", idSibling: true },
     { rx: /(skill|competenc|matrix|toolchain|keahlian)/, title: "Verified Engineering Skills & Standards (/skills/)", href: "/skills/", idSibling: true },
     { rx: /(note(?!book)|(?:^|[^a-z])adrs?(?:$|[^a-z])|field-note|catatan)/, title: "Engineering Notes & ADRs (/notes/)", href: "/notes/" },

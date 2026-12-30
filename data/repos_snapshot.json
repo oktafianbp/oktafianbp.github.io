@@ -192,7 +192,7 @@
     },
     {
       "name": "solar-iot-paddy-field-telemetry",
-      "description": "Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry & On-Device Soil Classifier (93.34% Field Accuracy, n = 50, UII DSpace Thesis)",
+      "description": "Off-Grid Solar 4G LTE/NB-IoT Paddy Telemetry & 2-Class Soil Classifier (93.34% FC-28 Soil Moisture Accuracy, n = 50, UII DSpace Thesis)",
       "language": "C++",
       "stars": 0,
       "forks": 0,

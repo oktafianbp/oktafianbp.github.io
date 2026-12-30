@@ -83,8 +83,8 @@
       var mode = byId("l3-prec").value;
       byId("l3-trees-v").textContent = trees;
       if (mode === "nb") {
-        byId("l3-out-mem").textContent = "56 B SRAM (93.34% acc)";
-        byId("l3-out-ms").textContent = "0.04 ms";
+        byId("l3-out-mem").textContent = "56 B SRAM (Lab 03 Sim · 2-Class)";
+        byId("l3-out-ms").textContent = "0.14 ms";
       } else {
         var mult = mode === "int8" ? 0.6 : 1.4;
         byId("l3-out-mem").textContent = (trees * mult).toFixed(1) + " KB";

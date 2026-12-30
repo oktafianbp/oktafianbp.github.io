@@ -244,7 +244,7 @@
 
   function getAssetVer() {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261230d";
+    return (m && m.getAttribute("content")) || "20261230e";
   }
 
   function getSriHash(fileName) {
@@ -300,14 +300,14 @@
   var JAVA_DESC_MAP = {
     en: {
       malang: "SMK Telkom Malang (2018 - 2021): Computer & Network Engineering (TKJ, avg 89.94/100), UKK Network Technician certification (PT BEON Intermedia x MikroTik, Reg. SRK/479).",
-      uii: "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00), 4G LTE/NB-IoT Thesis 93.34% (n=50), S7-1200 Lab, TOEFL ITP 590.",
+      uii: "UII Yogyakarta (2021 - 2025): B.Eng. Electrical Engineering (BAN-PT Unggul & IABEE Washington Accord, GPA 3.20/4.00), 4G LTE/NB-IoT Thesis FC-28 93.34% (n=50), S7-1200 Lab, TOEFL ITP 590.",
       pln: "PT PLN (Persero) - Sukoharjo, Central Java (Oct - Nov 2024): 20 kV PDKB (Window A: SAIDI -53.4%, SAIFI -68.4%), 0 HSE/K3 incidents.",
       kkn: "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Field Technical Team Leader & co-author of 6-point solar LED lighting study (~11-12 h/night, ~1-week test), JUPAMU DOI 10.66031.",
       inka: "PT INKA (Persero) Madiun (Aug 2026 - Present): 15 kW 3-Phase Motor Protection Web SCADA + Multi-Division Cost Governance Platform (394 tests).",
     },
     id: {
       malang: "SMK Telkom Malang (2018 - 2021): Teknik Komputer & Jaringan (TKJ, rata-rata 89,94/100), sertifikasi UKK Teknisi Jaringan (PT BEON Intermedia x MikroTik, No. Reg. SRK/479).",
-      uii: "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (BAN-PT Unggul & IABEE Washington Accord, IPK 3,20/4,00), Skripsi 4G LTE/NB-IoT 93,34% (n=50), Lab PLC S7-1200, TOEFL ITP 590.",
+      uii: "UII Yogyakarta (2021 - 2025): S.T. Teknik Elektro (BAN-PT Unggul & IABEE Washington Accord, IPK 3,20/4,00), Skripsi 4G LTE/NB-IoT FC-28 93,34% (n=50), Lab PLC S7-1200, TOEFL ITP 590.",
       pln: "PT PLN (Persero) - Sukoharjo, Jawa Tengah (Kerja Praktik, Okt - Nov 2024): PDKB 20 kV (Jendela A: SAIDI -53,4%, SAIFI -68,4%), 0 insiden HSE/K3.",
       kkn: "RTH Cingkrang, Desa Tepus (KKN UII 70, Jan - Feb 2025): Ketua Tim Teknis & rekan penulis kajian 6 titik PJU LED surya (~11-12 jam/malam, uji ~1 pekan), JUPAMU DOI 10.66031.",
       inka: "PT INKA (Persero) Madiun (Magang, Agu 2026 - Kini): Proteksi Motor 3 fasa 15 kW Web SCADA Dual-Core + Platform Tata Kelola Biaya Multi-Divisi (394 tes).",
@@ -2504,7 +2504,7 @@
       var fert6 = pAppC && pAppC.nbFertile != null ? Boolean(pAppC.nbFertile) : (tel ? Boolean(tel.nbFertile) : true);
       return [
         { pos: resolveAnchorPos(slot, "grp_mast_22m", [-0.28, 2.30, -0.15]), text: lte6 ? (isId ? "SIM7000E 4G LTE AKTIF" : "SIM7000E 4G LTE ONLINE") : "MICROSD SPI OFFLINE (30 s)", col: lte6 ? "#93C5FD" : "#FDA4AF", partId: "sim7000e_rf_uplink" },
-        { pos: resolveAnchorPos(slot, "grp_soil_probes", [1.26, -0.54, 0.72]), text: "FC-28 " + m6 + "% · Q10 " + (fert6 ? "SUBUR" : "KURANG") + " (" + fmtNum(93.34, 2, isId) + "%)", col: fert6 ? "#5EEAD4" : "#FDE68A", partId: "fc28_tcs3200_soil_pod" },
+        { pos: resolveAnchorPos(slot, "grp_soil_probes", [1.26, -0.54, 0.72]), text: "FC-28 " + m6 + "% (" + fmtNum(93.34, 2, isId) + "%) · Q10 " + (fert6 ? "SUBUR" : "KURANG"), col: fert6 ? "#5EEAD4" : "#FDE68A", partId: "fc28_tcs3200_soil_pod" },
       ];
     }
     if (k === "pbr-fire-ews") {

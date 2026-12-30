@@ -763,7 +763,7 @@
           tone: pTone,
           steps: [
             { lbl: revBCap ? "Capacitive+TCS3200" : "FC-28+TCS3200", state: "ok" },
-            { lbl: "UNO Q10 NB (56 B)", state: nbFertile ? "ok" : "warn" },
+            { lbl: "UNO Q10 NB (Sim 56 B)", state: nbFertile ? "ok" : "warn" },
             { lbl: lte ? "SIM7000E 4G LTE" : "MicroSD SPI (30 s)", state: lte ? "ok" : "warn" },
             { lbl: "3D + Dual-Rail + SVG", state: pTone }
           ]
@@ -772,7 +772,7 @@
           { lbl: "UNO Q10 (2-Cls)", val: fmtNum(moist, 0) + "% · " + nbClass, tone: nbFertile ? "ok" : "warn" },
           { lbl: "PV -> SLA -> 5 V", val: fmtNum(pvV, 2) + " V -> " + fmtNum(slaV, 2) + " V -> 5" + (isIdLang() ? ",0" : ".0") + " V", tone: pv >= 25 ? "ok" : "warn" },
           { lbl: txt("Link", "Tautan"), val: lte ? "SIM7000E 4G LTE" : txt("MicroSD SPI (30 s Failover)", "MicroSD SPI (Cadangan 30 s)"), tone: lte ? "ok" : "warn" },
-          { lbl: txt("Field Acc", "Akurasi Lap."), val: txt("93.34% (n=50)", "93,34% (n=50)"), tone: "ok" }
+          { lbl: txt("FC-28 Acc", "Akurasi FC-28"), val: txt("93.34% (n=50)", "93,34% (n=50)"), tone: "ok" }
         ]
       };
       return;
