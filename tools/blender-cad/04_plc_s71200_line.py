@@ -41,6 +41,7 @@ from common.utils import (
     add_pe_striped_cable,
     add_estop_iso13850,
     add_screen_marker,
+    set_hide_render_recursive,
     ground_to_z,
     merge_static_children,
 )
@@ -534,60 +535,106 @@ add_tube_path(
     radius=0.013, segs_rad=10, mat=m["safety_green"], parent=grp_plc,
 )
 
+# --- 1F-3. [Rev B Proposed] External Cat.3 PLd Dual-Channel Safety Relay on DIN Rail Stub ---
+# Strictly s_matte ONLY -> merges into 1 prim / 1 draw call; hide_render=True for As-Built Cycles posters.
+SR_X, SR_Y, SR_Z = -0.04, 0.14, RACK_Z + 0.88
+grp_revb_safety = make_group("grp_revb_safety_relay", loc=(SR_X, SR_Y, SR_Z), parent=grp_plc)
+# Vertical DIN-rail mounting bracket seated flush on plc_frame_top + short 35 mm DIN rail segment
+add_box("srel_bracket_foot", (0.28, 0.12, 0.024), (0.0, 0.08, -0.228), mat=m["panel_dark"], parent=grp_revb_safety, bevel=0.004, bevel_segments=1)
+add_box("srel_bracket_back", (0.28, 0.032, 0.44), (0.0, 0.12, -0.02), mat=m["relief_slate"], parent=grp_revb_safety, bevel=0.005, bevel_segments=1)
+add_din_rail("srel_din_rail", length=0.26, loc=(0.0, 0.088, 0.0), rot=(-math.pi * 0.5, 0.0, 0.0), mat=m["din_grey"], parent=grp_revb_safety)
+# Yellow ISO 13849-1 Cat.3 PLd safety relay housing (Siemens 3SK1 / Pilz style) + front fascia
+add_box("srel_body", (0.22, 0.24, 0.40), (0.0, -0.04, 0.0), mat=m["w012_yellow"], parent=grp_revb_safety, bevel=0.010, bevel_segments=1)
+add_box("srel_fascia", (0.18, 0.018, 0.34), (0.0, -0.165, 0.0), mat=m["panel_dark"], parent=grp_revb_safety, bevel=0.004, bevel_segments=1)
+add_box("srel_hdr_band", (0.16, 0.010, 0.042), (0.0, -0.175, 0.125), mat=m["safety_red"], parent=grp_revb_safety, bevel=0.002, bevel_segments=1)
+add_box("srel_plaque", (0.14, 0.008, 0.036), (0.0, -0.175, 0.065), mat=m["white_paint"], parent=grp_revb_safety, bevel=0.001, bevel_segments=1)
+# Dual-channel CH1/CH2/PWR/FAULT diagnostic indicators + manual Start/Reset button
+for si_r, (rx, rmat) in enumerate(((-0.055, m["safety_green"]), (-0.018, m["safety_green"]), (0.018, m["safety_amber"]), (0.055, m["safety_red"]))):
+    add_box(f"srel_led_{si_r}", (0.022, 0.014, 0.022), (rx, -0.176, 0.005), mat=rmat, parent=grp_revb_safety, bevel=0.002, bevel_segments=1)
+add_box("srel_reset_btn", (0.052, 0.024, 0.040), (0.0, -0.178, -0.068), mat=m["ctrl_dc_blue"], parent=grp_revb_safety, bevel=0.004, bevel_segments=1)
+# Top & bottom pluggable 4-way dual-channel safety terminal blocks + orange E-Stop loop drop
+for ttag, tz in (("top", 0.175), ("bot", -0.175)):
+    add_box(f"srel_tb_{ttag}", (0.19, 0.060, 0.052), (0.0, -0.125, tz), mat=m["din_grey"], parent=grp_revb_safety, bevel=0.004, bevel_segments=1)
+    for ti_s in range(4):
+        add_box(f"srel_sc_{ttag}_{ti_s}", (0.022, 0.016, 0.022), (-0.060 + ti_s * 0.040, -0.158, tz), mat=m["ic_black"], parent=grp_revb_safety, bevel=0.0)
+add_tube_path(
+    "srel_interlock_drop",
+    [(0.0, -0.12, -0.20), (0.0, 0.06, -0.24), (0.0, 0.06, -0.35)],
+    radius=0.012, segs_rad=8, mat=m["ctrl_interlock_orange"], parent=grp_revb_safety,
+)
+merge_static_children(grp_revb_safety)
+set_hide_render_recursive(grp_revb_safety, True)
+tag_part_meta(
+    grp_revb_safety,
+    "revb_cat3_safety_relay",
+    "[-K1] [Rev B] External Cat.3 PLd Safety Relay (ISO 13849-1)",
+    "[-K1] [Rev B] Relai Keselamatan Cat.3 PLd Eksternal (ISO 13849-1)",
+    "[Rev B Proposed] Hardwired dual-channel DIN-rail safety relay (ISO 13849-1 Cat.3 PLd) cutting actuator 24 VDC / mains power independently of CPU 1214C software scan upon %I0.1 E-Stop press.",
+    "[Rev B Proposed] Relai keselamatan rel DIN kanal ganda perangkat keras (ISO 13849-1 Cat.3 PLd) memutus daya aktuator 24 VDC / jala-jala independen dari pindai perangkat lunak CPU 1214C saat E-Stop %I0.1 ditekan.",
+    "[Rev B Proposed]",
+    pinout_ref="pinout_05",
+    iec_tag="-K1",
+)
+
 # --- 1G. 5 Live Animated I/O Status LEDs on S7-1200 Faceplate (Contract Required Nodes) ---
 led_specs = [
     (
         "led_i01_estop",
         "io_i01_estop_nc",
-        "%I0.1 E-Stop NC Status LED",
-        "LED Status E-Stop NC %I0.1",
+        "[-H2] %I0.1 E-Stop NC Status LED",
+        "[-H2] LED Status E-Stop NC %I0.1",
         "CPU 1214C DI %I0.1 (Stop_EStop_NC): hardwired NC = TRUE healthy; logic 0 drops %Q0.0/%Q0.1/%Q0.4/%Q0.6 in 1 scan and latches %Q0.5 (10,000-scan Python fuzzer: 0 safety violations).",
         "DI %I0.1 CPU 1214C (Stop_EStop_NC): kontak NC perangkat keras sehat = TRUE; logika 0 memutus %Q0.0/%Q0.1/%Q0.4/%Q0.6 dalam 1 pindai dan mengunci %Q0.5 (fuzzer Python 10.000 pindai: 0 pelanggaran).",
         "[Python Fuzzer Simulation]",
+        "-H2",
     ),
     (
         "led_i02_sensor",
         "io_i02_bottle_sensor_led",
-        "%I0.2 Bottle Sensor Status LED",
-        "LED Status Sensor Botol %I0.2",
+        "[-H3] %I0.2 Bottle Sensor Status LED",
+        "[-H3] LED Status Sensor Botol %I0.2",
         "CPU 1214C DI %I0.2 (Bottle_Sensor): photoelectric rising edge latches 5.0 s tonFillDwell and pauses %Q0.0 before enabling %Q0.1 (verified across 10,000 simulated scans).",
         "DI %I0.2 CPU 1214C (Bottle_Sensor): tepi naik sensor fotolistrik mengunci jeda isi 5,0 s tonFillDwell dan menghentikan %Q0.0 sebelum mengaktifkan %Q0.1 (teruji 10.000 pindai simulasi).",
         "[Python Fuzzer Simulation]",
+        "-H3",
     ),
     (
         "led_q00_conv",
         "io_q00_conveyor_led",
-        "%Q0.0 Conveyor Drive Status LED",
-        "LED Status Motor Konveyor %Q0.0",
+        "[-H4] %Q0.0 Conveyor Drive Status LED",
+        "[-H4] LED Status Motor Konveyor %Q0.0",
         "CPU 1214C DQ %Q0.0 (Conveyor_Drive): 24 VDC relay output with strict mutual exclusion (%Q0.0 AND %Q0.1 = 0 across 10,000 Python fuzzer scans).",
         "DQ %Q0.0 CPU 1214C (Conveyor_Drive): keluaran relai 24 VDC dengan saling kunci ketat (%Q0.0 AND %Q0.1 = 0 sepanjang 10.000 pindai fuzzer Python).",
         "[Python Fuzzer Simulation]",
+        "-H4",
     ),
     (
         "led_q01_fill",
         "io_q01_filling_led",
-        "%Q0.1 Filling Solenoid Status LED",
-        "LED Status Solenoid Pengisian %Q0.1",
+        "[-H5] %Q0.1 Filling Solenoid Status LED",
+        "[-H5] LED Status Solenoid Pengisian %Q0.1",
         "CPU 1214C DQ %Q0.1 (Filling_Solenoid): energizes strictly during 5.0 s TON dwell while %Q0.0 is OFF and %I0.1 NC is healthy.",
         "DQ %Q0.1 CPU 1214C (Filling_Solenoid): aktif ketat selama jeda TON 5,0 s saat %Q0.0 mati dan %I0.1 NC sehat.",
         "[Python Fuzzer Simulation]",
+        "-H5",
     ),
     (
         "led_q04_heat",
         "io_q04_heater_led",
-        "%Q0.4 Tank Heater Status LED",
-        "LED Status Pemanas Tangki %Q0.4",
+        "[-H6] %Q0.4 Tank Heater Status LED",
+        "[-H6] LED Status Pemanas Tangki %Q0.4",
         "CPU 1214C DQ %Q0.4 (Tank_Heater): closed-loop thermal interlock active when %IW64 scaled temperature < 63.0 °C during auto run.",
         "DQ %Q0.4 CPU 1214C (Tank_Heater): interlock termal lingkar tertutup aktif saat suhu terskala %IW64 < 63,0 °C pada mode jalan otomatis.",
         "[Python Fuzzer Simulation]",
+        "-H6",
     ),
 ]
-for i, (lname, pid, len_t, lid_t, sen, sid, htag) in enumerate(led_specs):
+for i, (lname, pid, len_t, lid_t, sen, sid, htag, itag) in enumerate(led_specs):
     led_obj = add_box(
         lname, (0.11, 0.045, 0.09), (-0.74 + i * 0.16, -0.215, RACK_Z + 0.05),
         mat=m["led_teal"], parent=grp_plc, bevel=0.005, bevel_segments=1,
     )
-    tag_part_meta(led_obj, pid, len_t, lid_t, sen, sid, htag, pinout_ref="pinout_05")
+    tag_part_meta(led_obj, pid, len_t, lid_t, sen, sid, htag, pinout_ref="pinout_05", iec_tag=itag)
 
 merge_static_children(grp_plc)
 ground_to_z(grp_plc, GROUND_Z)
@@ -605,22 +652,24 @@ grp_estop["explodeVec"] = [-0.78, 0.30, -0.30]
 tag_part_meta(
     grp_plc,
     "plc_s71200_rack",
-    "Siemens S7-1200 CPU 1214C Rack, KTP400 HMI, 2P MCB & %Q0.5 Stack Light",
-    "Rak PLC Siemens S7-1200 CPU 1214C, HMI KTP400, MCB 2P & Menara Alarm %Q0.5",
+    "[-A1] Siemens S7-1200 CPU 1214C Rack, KTP400 HMI, 2P MCB & %Q0.5 Stack Light",
+    "[-A1] Rak PLC Siemens S7-1200 CPU 1214C, HMI KTP400, MCB 2P & Menara Alarm %Q0.5",
     "DIN-rail (35 mm) CPU 1214C DC/DC/DC, SM 1223 DI/DQ, SM 1231 AI, SITOP 24 VDC PSU, 2-pole MCB breaker, SIMATIC KTP400 Basic HMI bezel, %I0.0 Start_PB (NO), %Q0.5 System_Alarm 3-tier stack light/horn, IEC 60204-1 blue/red wiring + PE earth. 10 IEC 61131-3 SCL modules verified via 10,000-scan Python invariant fuzzer (0 mutex overlaps).",
     "CPU 1214C DC/DC/DC pada rel DIN 35 mm, SM 1223 DI/DQ, SM 1231 AI, catu daya SITOP 24 VDC, MCB 2 kutub, bezel HMI SIMATIC KTP400 Basic, tombol Start_PB %I0.0 (NO), menara lampu/klakson System_Alarm %Q0.5, kabel biru/merah IEC 60204-1 + pembumian PE. 10 modul SCL IEC 61131-3 diverifikasi fuzzer invarian Python 10.000 pindai (0 tumpang tindih).",
     "[Python Fuzzer Simulation]",
     pinout_ref="pinout_05",
+    iec_tag="-A1",
 )
 tag_part_meta(
     grp_estop,
     "estop_i01_iso13850",
-    "ISO 13850 Emergency Stop (%I0.1 Stop_EStop_NC)",
-    "Tombol Berhenti Darurat ISO 13850 (%I0.1 Stop_EStop_NC)",
+    "[-S1] ISO 13850 Emergency Stop (%I0.1 Stop_EStop_NC)",
+    "[-S1] Tombol Berhenti Darurat ISO 13850 (%I0.1 Stop_EStop_NC)",
     "Hardwired Normally-Closed (NC) RAL 3001 safety red mushroom actuator on RAL 1003 yellow collar. Wire break or press forces %I0.1 = 0, de-energizing %Q0.0/%Q0.1/%Q0.4/%Q0.6 at Rung 0 and latching %Q0.5 System_Alarm.",
     "Aktuator jamur merah keselamatan RAL 3001 dengan kerah kuning RAL 1003 berkontak Normally-Closed (NC) perangkat keras. Kabel putus atau penekanan menjatuhkan %I0.1 = 0, memutus %Q0.0/%Q0.1/%Q0.4/%Q0.6 di Rung 0 dan mengunci alarm %Q0.5.",
     "[As-Built]",
     pinout_ref="pinout_05",
+    iec_tag="-S1",
 )
 
 
@@ -752,12 +801,13 @@ fx_laser = add_cyl(
 tag_part_meta(
     fx_laser,
     "sensor_i02_photoelectric",
-    "Photoelectric Bottle Sensor (%I0.2 Bottle_Sensor)",
-    "Sensor Botol Fotolistrik (%I0.2 Bottle_Sensor)",
+    "[-B1] Photoelectric Bottle Sensor (%I0.2 Bottle_Sensor)",
+    "[-B1] Sensor Botol Fotolistrik (%I0.2 Bottle_Sensor)",
     "Through-beam optical emitter/receiver pair aligned at x = 0.0 filling axis. Rising edge sets #statDwellActive, halts %Q0.0 Conveyor_Drive, and initiates 5.0 s TON fill dwell for %Q0.1.",
     "Pasangan pemancar/penerima fotolistrik sejajar sumbu pengisian x = 0,0. Tepi naik mengaktifkan #statDwellActive, menghentikan konveyor %Q0.0, dan memulai jeda isi TON 5,0 s untuk %Q0.1.",
     "[As-Built]",
     pinout_ref="pinout_05",
+    iec_tag="-B1",
 )
 
 merge_static_children(grp_conv)
@@ -766,12 +816,13 @@ ground_to_z(grp_conv, GROUND_Z)
 tag_part_meta(
     grp_conv,
     "conveyor_drive_q00",
-    "9-Roller Stainless Conveyor & Gearhead Motor (%Q0.0 Conveyor_Drive)",
-    "Konveyor Baja Tahan Karat 9 Rol & Motor Girboks (%Q0.0 Conveyor_Drive)",
+    "[-M1] 9-Roller Stainless Conveyor & Gearhead Motor (%Q0.0 Conveyor_Drive)",
+    "[-M1] Konveyor Baja Tahan Karat 9 Rol & Motor Girboks (%Q0.0 Conveyor_Drive)",
     "304 stainless 9-roller belt conveyor with adjustable guide rails, pillow-block bearings, and finned gearhead drive motor (%Q0.0). Latched by %I0.0 Start_PB and strictly mutually exclusive with %Q0.1 Filling_Solenoid.",
     "Konveyor sabuk baja tahan karat 304 dengan 9 rol, rel pemandu dapat disetel, bantalan blok bantal, dan motor girboks bersirip (%Q0.0). Dikunci tombol Start_PB %I0.0 dan saling kunci ketat dengan solenoid %Q0.1.",
     "[As-Built]",
     pinout_ref="pinout_05",
+    iec_tag="-M1",
 )
 
 
@@ -962,12 +1013,13 @@ ground_to_z(grp_tank, GROUND_Z)
 tag_part_meta(
     grp_tank,
     "tank_thermal_level_loop",
-    "Pasteurization Heater (%Q0.4), %IW64 PT100, %IW66 Level & %Q0.6 Refill",
-    "Pemanas Pasteurisasi (%Q0.4), PT100 %IW64, Level %IW66 & Isi Ulang %Q0.6",
+    "[-BT1/-BL1] Pasteurization Heater (%Q0.4), %IW64 PT100, %IW66 Level & %Q0.6 Refill",
+    "[-BT1/-BL1] Pemanas Pasteurisasi (%Q0.4), PT100 %IW64, Level %IW66 & Isi Ulang %Q0.6",
     "Internal copper helical immersion heater (%Q0.4 < 63.0 °C), %IW64 Tank_Temp_Raw PT100 (0-27648 -> °C), %IW66 Tank_Level_Raw capacitive/float transducer (0-27648 -> 0-200 L), and %Q0.6 Refill_Valve (< 50.0 L -> triggers %Q0.6 refill & %Q0.5 System_Alarm).",
     "Koil pemanas celup tembaga heliks internal (%Q0.4 < 63,0 °C), probe PT100 Tank_Temp_Raw %IW64 (0-27648 -> °C), transduser level Tank_Level_Raw %IW66 (0-27648 -> 0-200 L), dan katup isi ulang Refill_Valve %Q0.6 (< 50,0 L -> mengaktifkan isi ulang %Q0.6 & alarm %Q0.5).",
     "[Python Fuzzer Simulation]",
     pinout_ref="pinout_05",
+    iec_tag="-BT1/-BL1",
 )
 if "grp_heater_tank_shell" in bpy.data.objects:
     tag_part_meta(
@@ -1042,12 +1094,13 @@ fx_fluid = add_cyl(
 tag_part_meta(
     fx_fluid,
     "nozzle_q01_filling_solenoid",
-    "Pneumatic Filling Nozzle & Stream (%Q0.1 Filling_Solenoid)",
-    "Nozel Pengisian Pneumatik & Aliran Susu (%Q0.1 Filling_Solenoid)",
+    "[-Y1] Pneumatic Filling Nozzle & Stream (%Q0.1 Filling_Solenoid)",
+    "[-Y1] Nozel Pengisian Pneumatik & Aliran Susu (%Q0.1 Filling_Solenoid)",
     "Sanitary pneumatic/solenoid dispensing valve (%Q0.1) over x = 0.0 bottle axis. Opens for 5.0 s TON volumetric dwell strictly when %Q0.0 Conveyor_Drive is OFF and %I0.1 NC E-Stop is healthy.",
     "Katup dispenser pneumatik/solenoid sanitasi (%Q0.1) di sumbu botol x = 0,0. Terbuka selama jeda volumetrik TON 5,0 s ketat saat konveyor %Q0.0 mati dan E-Stop NC %I0.1 sehat.",
     "[Python Fuzzer Simulation]",
     pinout_ref="pinout_05",
+    iec_tag="-Y1",
 )
 
 merge_static_children(grp_filling_gantry)
@@ -1056,12 +1109,13 @@ ground_to_z(grp_filling_gantry, GROUND_Z)
 tag_part_meta(
     grp_filling_gantry,
     "filling_gantry_q01_assembly",
-    "Stainless Filling Gantry & %Q0.1 Pneumatic Solenoid Actuator",
-    "Gantry Pengisian Baja Tahan Karat & Aktuator Solenoid Pneumatik %Q0.1",
+    "[-Y1] Stainless Filling Gantry & %Q0.1 Pneumatic Solenoid Actuator",
+    "[-Y1] Gantry Pengisian Baja Tahan Karat & Aktuator Solenoid Pneumatik %Q0.1",
     "304 stainless cantilever gantry mast with sanitary tri-clamp union, %Q0.1 pneumatic filling solenoid actuator, pilot valve block, and tapered brass anti-drip nozzle aligned at x = 0.0 (5.0 s TON fill dwell mutually exclusive with %Q0.0 conveyor).",
     "Tiang gantry kantilever baja tahan karat 304 dengan sambungan tri-clamp sanitasi, aktuator solenoid pengisian pneumatik %Q0.1, blok katup pilot, dan nozel antitetes kuningan tirus pada sumbu x = 0,0 (jeda isi TON 5,0 s saling kunci dengan konveyor %Q0.0).",
     "[Python Fuzzer Simulation]",
     pinout_ref="pinout_05",
+    iec_tag="-Y1",
 )
 
 

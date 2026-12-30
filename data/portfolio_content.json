@@ -603,8 +603,8 @@
       "cover_caption": "2024 monthly IEEE 1366 SAIDI comparison (Window A: Jan + Mar-Jun complete baseline months)",
       "cover_is_diagram": true,
       "live_app_url": "twin/",
-      "live_app_label": "2.5D Grid Twin",
-      "live_app_cta": "Open 2.5D Grid Twin",
+      "live_app_label": "3D PBR Grid Twin",
+      "live_app_cta": "Open 3D PBR Grid Twin",
       "cv_track": {
         "label": "Master CV (EN, Direct PDF)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf"
@@ -993,8 +993,8 @@
       "cover_alt_id": "Titik penerangan LED tenaga surya terpasang di RTH Cingkrang, Desa Tepus, Gunung Kidul",
       "cover_caption": "Installed solar-powered LED lighting point at RTH Cingkrang, Gunung Kidul (KKN UII)",
       "live_app_url": "twin/",
-      "live_app_label": "2.5D Solar Twin",
-      "live_app_cta": "Open 2.5D Solar Twin (Sim)",
+      "live_app_label": "3D PBR Solar Twin",
+      "live_app_cta": "Open 3D PBR Solar Twin (Sim)",
       "cv_track": {
         "label": "Master CV (EN, Direct PDF)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf"
@@ -2239,8 +2239,8 @@
       "cover_alt_id": "Tiang telemetri sawah surya 4G LTE off-grid setinggi 2,2 m yang dipasang di lapangan untuk skripsi S.T. UII",
       "cover_caption": "Commissioned 2.2 m solar paddy field telemetry pole (UII B.Eng. Thesis, 2-person team)",
       "live_app_url": "twin/",
-      "live_app_label": "2.5D Paddy Twin",
-      "live_app_cta": "Open 2.5D Paddy Twin (Sim)",
+      "live_app_label": "3D PBR Paddy Twin",
+      "live_app_cta": "Open 3D PBR Paddy Twin (Sim)",
       "cv_track": {
         "label": "Master CV (EN, Direct PDF)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_EN.pdf"

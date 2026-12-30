@@ -5,7 +5,11 @@
       "url": [
         "http://localhost/index.html",
         "http://localhost/projects/motor-scada/index.html",
-        "http://localhost/labs/01-pln-20kv-pdkb-solar-lcoe/index.html"
+        "http://localhost/labs/01-pln-20kv-pdkb-solar-lcoe/index.html",
+        "http://localhost/3d-showcase/index.html",
+        "http://localhost/scada/index.html",
+        "http://localhost/plc-studio/index.html",
+        "http://localhost/twin/index.html"
       ],
       "numberOfRuns": 1
     },

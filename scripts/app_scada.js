@@ -13,6 +13,7 @@
     iAvg: 25.64,
     vLine: 380.0,
     tempC: 62.4,
+    debounceSec: 0.0,
     nvsLatched: false,
     shortCircuitFault: false,
     ndeath: false,
@@ -25,6 +26,30 @@
     inrushTimer: null,
     plot: null,
   };
+
+  function isIdLang() {
+    var lg = typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang;
+    return String(lg || "en").toLowerCase().indexOf("id") === 0;
+  }
+
+  function syncToolbarLabels() {
+    var isId = isIdLang();
+    var flowBtn = byId("scada-flow-btn");
+    if (flowBtn) {
+      var paused = document.documentElement.classList.contains("motion-paused");
+      flowBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      flowBtn.textContent = paused
+        ? (isId ? "Lanjutkan Aliran" : "Resume Flow")
+        : (isId ? "Jeda Aliran" : "Pause Flow");
+    }
+    var audioBtn = byId("scada-audio-btn");
+    if (audioBtn) {
+      audioBtn.setAttribute("aria-pressed", state.audioEnabled ? "true" : "false");
+      audioBtn.textContent = state.audioEnabled
+        ? (isId ? "Suara: Aktif (Nada)" : "Sound: On (Chime)")
+        : (isId ? "Suara: Bisu" : "Sound: Muted");
+    }
+  }
 
   var sharedAudioCtx = null;
 
@@ -192,12 +217,13 @@
     var xs = [];
     var ia = [];
     var trip = [];
+    var energizedPlot = state.pmtClosed && state.lbsClosed && state.km1Closed && !state.nvsLatched;
     for (var k = 0; k <= 36; k += 1) {
       var t = k * 0.25;
       xs.push(t);
-      var amp = state.iAvg >= 100
+      var amp = (energizedPlot && state.iAvg >= 100)
         ? state.iAvg * Math.exp(-t / 1.2) + 25.64 * (1 - Math.exp(-t / 1.2))
-        : (state.km1Closed ? state.iAvg + 0.4 * Math.sin(t * 2.5) : 0);
+        : (energizedPlot ? state.iAvg + 0.4 * Math.sin(t * 2.5) : 0);
       ia.push(Number(amp.toFixed(2)));
       trip.push(29.49);
     }
@@ -303,15 +329,19 @@
         : "SBOw Idle (15 s auto-cancel timeout · Hotkeys: A/R/1-5/Esc)";
     }
     try {
+      var rawI = Number(state.iAvg || 0);
       window.dispatchEvent(new CustomEvent("obp:scada-state", {
         detail: {
+          energized: Boolean(energized),
           pmtClosed: Boolean(state.pmtClosed),
           lbsClosed: Boolean(state.lbsClosed),
           km1Closed: Boolean(state.km1Closed),
-          mode: (state.nvsLatched || state.shortCircuitFault) ? "fault" : (state.inrushActive ? "dol_inrush" : "auto"),
-          iAvg: state.iAvg,
+          mode: (state.nvsLatched || state.shortCircuitFault) ? "fault" : (state.inrushActive ? "dol_inrush" : (energized ? "auto" : "open")),
+          iAvg: energized ? rawI : 0,
+          faultIscA: state.shortCircuitFault ? rawI : 0,
           vLine: state.vLine,
           tempC: state.tempC,
+          debounceSec: Number((state.debounceSec || 0).toFixed(1)),
           nvsLatched: Boolean(state.nvsLatched),
           inrushActive: Boolean(state.inrushActive),
           shortCircuitFault: Boolean(state.shortCircuitFault),
@@ -448,11 +478,12 @@
       state.shortCircuitFault = false;
       var mode = btn.getAttribute("data-chaos");
       if (mode === "nominal") {
-        state.iAvg = 25.64; state.vLine = 380.0; state.tempC = 62.4; state.ndeath = false; state.pmtClosed = true; state.lbsClosed = true; state.km1Closed = true; state.nvsLatched = false;
+        state.iAvg = 25.64; state.vLine = 380.0; state.tempC = 62.4; state.debounceSec = 0.0; state.ndeath = false; state.pmtClosed = true; state.lbsClosed = true; state.km1Closed = true; state.nvsLatched = false;
         pushSoe("SYS", "Chaos reset: Nominal 25.64 A", "INFO");
       } else if (mode === "inrush") {
         state.inrushActive = true;
-        state.iAvg = 180.0; state.vLine = 376.0; state.tempC = 64.0; state.ndeath = false; state.km1Closed = true; state.nvsLatched = false;
+        state.debounceSec = 0.0;
+        state.iAvg = 180.0; state.vLine = 376.0; state.tempC = 64.0; state.ndeath = false; state.pmtClosed = true; state.lbsClosed = true; state.km1Closed = true; state.nvsLatched = false;
         pushSoe("M1", "DOL 180 A transient active (7.0 s debounce ride-through)", "WARN");
         var elapsedMs = 0;
         state.inrushTimer = window.setInterval(function () {
@@ -461,26 +492,29 @@
             window.clearInterval(state.inrushTimer);
             state.inrushTimer = null;
             state.inrushActive = false;
+            state.debounceSec = 0.0;
             state.iAvg = 25.64;
             state.vLine = 380.0;
             pushSoe("M1", "DOL 7.0 s debounce cleared: settled at 25.64 A nominal", "INFO");
           } else {
             var frac = elapsedMs / 7000;
+            state.debounceSec = Number((elapsedMs / 1000).toFixed(1));
             state.iAvg = Number((25.64 + (180.0 - 25.64) * Math.exp(-frac * 3.4)).toFixed(2));
           }
           syncUi();
         }, 500);
       } else if (mode === "overcurrent") {
-        state.iAvg = 34.80; state.km1Closed = true;
+        state.iAvg = 34.80; state.debounceSec = 7.0; state.km1Closed = true;
         pushSoe("I_AVG_OC", "Sustained 34.80 A >= 29.49 A trip latched to NVS", "P1 CRIT");
       } else if (mode === "pt100") {
-        state.tempC = 108.0; state.km1Closed = true;
+        state.tempC = 108.0; state.debounceSec = 0.0; state.km1Closed = true;
         pushSoe("TT_101", "Bearing overheat 108.0 \u00b0C >= 100.0 \u00b0C latched", "P1 CRIT");
       } else if (mode === "sag") {
-        state.vLine = 332.0;
+        state.vLine = 332.0; state.debounceSec = 0.0;
         pushSoe("V_BUS_SAG", "Undervoltage bus sag 332.0 VAC < 342.0 V", "P2 WARN");
       } else if (mode === "shortcircuit") {
         state.shortCircuitFault = true;
+        state.debounceSec = 0.0;
         state.iAvg = 20210.0;
         state.vLine = 112.0;
         pushSoe("BUS_ISC_20KA", "3-Ph Bus Fault Isc 20.21 kA (Ip 40.54 kA) cleared by Icu >= 25 kA breaker; PMT-201 & KM1 tripped", "P1 CRIT");
@@ -511,7 +545,12 @@
   }
   if (byId("scada-reset-latch")) {
     byId("scada-reset-latch").addEventListener("click", function () {
-      state.nvsLatched = false; state.shortCircuitFault = false; state.iAvg = 25.64; state.vLine = 380.0; state.tempC = 62.4; state.pmtClosed = true; state.lbsClosed = true; state.km1Closed = true;
+      if (state.inrushTimer) {
+        window.clearInterval(state.inrushTimer);
+        state.inrushTimer = null;
+      }
+      state.inrushActive = false;
+      state.nvsLatched = false; state.shortCircuitFault = false; state.debounceSec = 0.0; state.iAvg = 25.64; state.vLine = 380.0; state.tempC = 62.4; state.pmtClosed = true; state.lbsClosed = true; state.km1Closed = true;
       alarms.forEach(function (a) { if (a.state === "Latched" || a.state === "Unack-Active" || a.state === "Ack-Active") a.state = "Normal"; });
       pushSoe("NVS_RESET", "Manual fault latch reset verified", "OPERATOR");
       syncUi();
@@ -537,16 +576,14 @@
 
   if (byId("scada-flow-btn")) {
     byId("scada-flow-btn").addEventListener("click", function () {
-      var paused = document.documentElement.classList.toggle("motion-paused");
-      this.setAttribute("aria-pressed", paused ? "true" : "false");
-      this.textContent = paused ? "Resume Flow" : "Pause Flow";
+      document.documentElement.classList.toggle("motion-paused");
+      syncToolbarLabels();
     });
   }
   if (byId("scada-audio-btn")) {
     byId("scada-audio-btn").addEventListener("click", function () {
       state.audioEnabled = !state.audioEnabled;
-      this.setAttribute("aria-pressed", state.audioEnabled ? "true" : "false");
-      this.textContent = state.audioEnabled ? "Sound: On (Chime)" : "Sound: Muted";
+      syncToolbarLabels();
       if (state.audioEnabled) playChime(660);
     });
   }
@@ -586,6 +623,12 @@
     });
   }
 
+  window.addEventListener("obp:langchange", function () {
+    syncToolbarLabels();
+    renderUplot();
+  });
+
   pushSoe("SYS_BOOT", "ISA-101 Control Room initialized (Nominal 25.64 A)", "INFO");
+  syncToolbarLabels();
   syncUi();
 })();

@@ -8,7 +8,7 @@
 - [All 9 Case Studies Archive](https://oktafianbp.github.io/projects/): Dedicated technical case studies across OT power, PLC/SCADA, IIoT, and enterprise software.
 - [Verified Skills & Standards Matrix](https://oktafianbp.github.io/skills/): Four engineering pillars, Purdue L0-L4 competencies, and IEC/IEEE/PUIL 2020 toolchain.
 - [Experience, Leadership & Education](https://oktafianbp.github.io/about/): PT INKA & PT PLN placements, STAR leadership, UII & SMK Telkom records, and 3D Java field map.
-- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): 10 illustrative Blender 4.2 CAD GLB models (1356.3 KB total) with Cycles posters, Wireframe/X-Ray, and bench photos.
+- [3D Blender CAD Gallery](https://oktafianbp.github.io/3d-showcase/): 10 illustrative Blender 4.2 CAD GLB models (1372.1 KB total) with Cycles posters, Wireframe/X-Ray, and bench photos.
 - [9 Engineering Simulation Labs](https://oktafianbp.github.io/labs/): Zero-login static verification reports (+2 Pyodide Python WASM modules).
 - [4 Engineering Field Notes](https://oktafianbp.github.io/notes/): First-principles monographs on CT sizing, dual-core EMC, IEEE 1366 Window A, and SHA-256 governance.
 - [Full Dossier Markdown](https://oktafianbp.github.io/llms-full.txt): Extended machine-readable dossier with all 9 case studies, 9 labs, and Purdue L0-L4 skills.
@@ -21,7 +21,7 @@
 ## Interactive Engineering Workspaces
 - [ISA-101 SCADA Control Room](https://oktafianbp.github.io/scada/): Interactive 20 kV switchgear & 15 kW motor protection mimic.
 - [Siemens S7-1200 PLC Studio](https://oktafianbp.github.io/plc-studio/): IEC 61131-3 scan-cycle stepper, Modbus RTU CRC-16 decoder, and 10 missions.
-- [2.5D Digital Twins](https://oktafianbp.github.io/twin/): Interactive simulation scenes for PT PLN 20 kV PDKB, RTH Cingkrang Night Solar LED, and UII Paddy Telemetry.
+- [3D PBR Digital Twins](https://oktafianbp.github.io/twin/): Interactive 3D PBR Blender CAD simulation scenes for PT PLN 20 kV PDKB, RTH Cingkrang Night Solar LED, and UII Paddy Telemetry.
 - [Design System & SBOM Foundry](https://oktafianbp.github.io/design-system/): W3C DTCG OKLCH tokens, APCA contrast checker, and CycloneDX 1.6 SBOM.
 - [Edge API & MCP Playground](https://oktafianbp.github.io/api-docs/): Interactive Try-It console for all 13 Cloudflare Edge endpoints.
 
@@ -47,4 +47,4 @@
 - [ETS TOEFL ITP 590 Certificate (PDF)](https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf): Silver Cert. No. 1507638 (07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
 - [GitHub](https://github.com/oktafianbp): Canonical repositories | [GitLab](https://gitlab.com/oktafianbp) | [LinkedIn](https://www.linkedin.com/in/oktafianbp) | Email: ooktafian77@gmail.com.
 
-Manifest Digest (SHA-256): f266c653768e | Pages: 52 HTML (+2 WASM) | Version: 2.1.0
+Manifest Digest (SHA-256): 3dc34b0366f7 | Pages: 52 HTML (+2 WASM) | Version: 2.1.0

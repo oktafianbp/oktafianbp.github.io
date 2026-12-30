@@ -174,10 +174,14 @@
         "act_refill_valve_glow",
         "led_stack_green",
         "led_stack_amber",
-        "led_stack_red"
+        "led_stack_red",
+        "grp_revb_safety_relay"
       ],
       "screen_nodes": [
         "lcd_ktp400_hmi"
+      ],
+      "rev_b_nodes": [
+        "grp_revb_safety_relay"
       ],
       "required_nodes": [
         "act_conveyor_rollers",
@@ -194,6 +198,7 @@
         "grp_heater_tank",
         "grp_i01_estop_iso13850",
         "grp_plc_rack",
+        "grp_revb_safety_relay",
         "inst_bottle_1",
         "lcd_ktp400_hmi",
         "led_i01_estop",
@@ -237,10 +242,14 @@
         "fx_sod_packet",
         "fx_occ_409_shield",
         "act_lock_422_clamp",
-        "fx_sha256_links"
+        "fx_sha256_links",
+        "grp_revb_kms_hsm"
       ],
       "screen_nodes": [
         "lcd_vault_ledger"
+      ],
+      "rev_b_nodes": [
+        "grp_revb_kms_hsm"
       ],
       "required_nodes": [
         "act_lock_422_clamp",
@@ -249,6 +258,7 @@
         "fx_sha256_links",
         "fx_sod_packet",
         "grp_etag_ring",
+        "grp_revb_kms_hsm",
         "grp_sha256_vault",
         "inst_div_1",
         "inst_div_2",
@@ -287,7 +297,14 @@
         "fx_tcs3200_beam",
         "fx_pv_sun_charge",
         "led_microsd_spi",
-        "led_sla_soc"
+        "led_sla_soc",
+        "grp_revb_cap_probe"
+      ],
+      "screen_nodes": [
+        "lcd_pwm_scc"
+      ],
+      "rev_b_nodes": [
+        "grp_revb_cap_probe"
       ],
       "required_nodes": [
         "act_ip_door_hinge",
@@ -297,8 +314,10 @@
         "fx_tcs3200_beam",
         "grp_ip_box_door",
         "grp_ip_internals",
+        "grp_revb_cap_probe",
         "grp_soil_probes",
         "grp_solar_panel",
+        "lcd_pwm_scc",
         "led_microsd_spi",
         "led_sla_soc",
         "led_soil_scan"
@@ -409,7 +428,11 @@
         "fx_nft_flow_stream",
         "fx_dht22_thermal_aura",
         "fx_wifi_mysql_pulse",
-        "led_revb_relay_cutoff"
+        "led_revb_relay_cutoff",
+        "grp_revb_divider"
+      ],
+      "rev_b_nodes": [
+        "grp_revb_divider"
       ],
       "required_nodes": [
         "act_pump_impeller",
@@ -420,6 +443,7 @@
         "fx_wifi_mysql_pulse",
         "grp_esp32_box",
         "grp_nft_rack",
+        "grp_revb_divider",
         "led_revb_relay_cutoff",
         "led_water_low",
         "led_water_ok"
@@ -448,7 +472,11 @@
         "fx_park_lamp_cone",
         "fx_buzzer_d12_ring",
         "fx_sw420_shock_ring",
-        "fx_dht22_heat_glow"
+        "fx_dht22_heat_glow",
+        "grp_revb_uart_divider"
+      ],
+      "rev_b_nodes": [
+        "grp_revb_uart_divider"
       ],
       "required_nodes": [
         "fx_buzzer_d12_ring",
@@ -459,6 +487,7 @@
         "fx_uart_bus",
         "grp_car_bay1",
         "grp_dual_mcu_box",
+        "grp_revb_uart_divider",
         "led_bay_free",
         "led_bay_occupied",
         "led_park_lamp",

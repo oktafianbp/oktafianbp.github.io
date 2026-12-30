@@ -448,24 +448,27 @@ ground_to_z(grp_base, GROUND_Z)
 tag_part_meta(
     grp_base,
     part_id="enclosure_base",
-    label_en="Bench Subplate, Cable Glands & Multi-Sensor Harness",
-    label_id="Pelat Sub-Panel, Cable Gland & Kabel Multi-Sensor",
+    label_en="[-X1] Bench Subplate, Cable Glands & Multi-Sensor Harness",
+    label_id="[-X1] Pelat Sub-Panel, Cable Gland & Kabel Multi-Sensor",
     spec_en="[As-Built] Galvanized mounting subplate, 3x PG9 brass cable glands, IEC 60445 PE earth bond, and multi-sensor harness feeding external pedestal.",
     spec_id="[As-Built] Sub-pelat galvanis, 3x cable gland kuningan PG9, ikatan pembumian PE IEC 60445, dan jalur kabel multi-sensor menuju pedestal eksternal.",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_07",
+    iec_tag="-X1",
 )
 enc_shell = bpy.data.objects.get("grp_base_enclosure_shell")
 if enc_shell is not None:
     tag_part_meta(
         enc_shell,
         part_id="enclosure_ip65_shell",
-        label_en="IP65 Weatherproof Field Enclosure Shell",
-        label_id="Rumah Enklosur Lapangan Tahan Cuaca IP65",
+        label_en="[-E1] IP65 Weatherproof Field Enclosure Shell",
+        label_id="[-E1] Rumah Enklosur Lapangan Tahan Cuaca IP65",
         spec_en="[As-Built] Powder-coated IP65 field enclosure housing with ribbed sidewalls, passive drip louvers, corner screw bosses, and X-Ray inspection support.",
         spec_id="[As-Built] Enklosur lapangan IP65 berlapis powder-coat dengan rusuk penguat samping, kisi ventilasi anti-tetes, bos sekrup sudut, dan dukungan inspeksi X-Ray.",
         honesty_tag="[As-Built]",
         pinout_ref="pinout_07",
+        iec_tag="-E1",
+        ip_rating="IP65",
     )
 
 # ------------------------------------------------------------------
@@ -570,8 +573,8 @@ for _lm in _lid_meshes:
 tag_part_meta(
     grp_lid,
     part_id="front_polycarb_lid",
-    label_en="Hinged IP65 Lid with Machined Sensor Viewport Windows",
-    label_id="Tutup IP65 Berengsel dengan Jendela Viewport Mesin",
+    label_en="[-E1] Hinged IP65 Lid with Machined Sensor Viewport Windows",
+    label_id="[-E1] Tutup IP65 Berengsel dengan Jendela Viewport Mesin",
     spec_en="[As-Built] Hinged clearcoat polycarbonate lid with CNC-machined viewport frames (ESP32, SSD1306 OLED, 3-stage LEDs, Rev B guard, piezo buzzer acoustic collar), EPDM seal bead, barrel hinges, toggle clasps, and 4 captive corner screws.",
     spec_id="[As-Built] Tutup polikarbonat clearcoat berengsel dengan bingkai viewport CNC (ESP32, OLED SSD1306, LED 3 tahap, proteksi Rev B, kerah akustik buzzer piezo), seal EPDM, engsel barel, kait kompresi, dan 4 sekrup sudut.",
     honesty_tag="[As-Built]",
@@ -775,12 +778,13 @@ merge_static_children(grp_pcb)
 tag_part_meta(
     grp_pcb,
     part_id="esp32_oled_revb_pcb",
-    label_en="ESP32-WROOM-32 PCB, SSD1306 OLED & Rev B ADC Guard",
-    label_id="PCB ESP32-WROOM-32, OLED SSD1306 & Proteksi ADC Rev B",
+    label_en="[-A1] ESP32-WROOM-32 PCB, SSD1306 OLED & Rev B ADC Guard",
+    label_id="[-A1] PCB ESP32-WROOM-32, OLED SSD1306 & Proteksi ADC Rev B",
     spec_en="[As-Built] ESP32-WROOM-32 (3.3 V, stamped RF can + USB-C) + SSD1306 128x64 I2C OLED (GPIO 21/22, 0x3C, stepped bezel + FPC ZIF header, 500 ms loop) running 3-stage firmware (Stage 0/1/2) + GPIO 23 piezo buzzer resonant collar. [Rev B Protection] 10 kOhm / 18 kOhm ADC voltage divider pair + 3.3 V Schottky clamp diode protecting GPIO 32.",
     spec_id="[As-Built] Perfboard ESP32-WROOM-32 (3,3 V, kaleng RF + USB-C) + OLED I2C SSD1306 128x64 (GPIO 21/22, 0x3C, bezel bertingkat + header pita FPC ZIF, loop 500 ms) dengan firmware 3 tahap (Tahap 0/1/2) + kerah resonansi buzzer piezo GPIO 23. [Rev B Protection] Pasangan resistor pembagi ADC 10 kOhm / 18 kOhm + dioda clamp Schottky 3,3 V melindungi GPIO 32.",
     honesty_tag="[Rev B Protection]",
     pinout_ref="pinout_07",
+    iec_tag="-A1",
 )
 
 # Interactive unmerged clearcoat status LEDs (frozen node_contract names) & Active Piezo Buzzer pulse ring
@@ -817,55 +821,59 @@ led_revb = add_dome_led(
 tag_part_meta(
     led_revb,
     part_id="revb_adc_divider_10k18k",
-    label_en="Rev B 10 kOhm / 18 kOhm ADC Divider & 3.3 V Clamp",
-    label_id="Pembagi ADC 10 kOhm / 18 kOhm & Clamp 3,3 V Rev B",
+    label_en="[-R1] Rev B 10 kOhm / 18 kOhm ADC Divider & 3.3 V Clamp",
+    label_id="[-R1] Pembagi ADC 10 kOhm / 18 kOhm & Clamp 3,3 V Rev B",
     spec_en="[Rev B Proposed] Precision 10 kOhm / 18 kOhm resistive voltage divider (5.0 V * 18/28 = 3.21 V <= 3.3 V) plus 3.3 V Schottky clamp diode protecting ESP32 GPIO 32 ADC from 5 V MQ-135 AO overvoltage.",
     spec_id="[Rev B Proposed] Pembagi tegangan resistif presisi 10 kOhm / 18 kOhm (5,0 V * 18/28 = 3,21 V <= 3,3 V) beserta dioda clamp Schottky 3,3 V melindungi ADC ESP32 GPIO 32 dari tegangan lebih AO 5 V MQ-135.",
     honesty_tag="[Rev B Proposed]",
     pinout_ref="pinout_07",
-    iec_tag="-F1",
+    iec_tag="-R1",
     ip_rating="IP65",
 )
 
 tag_part_meta(
     led_g,
     part_id="led_stage0_normal",
-    label_en="Stage 0 Normal Status LED (GPIO 2 - Green)",
-    label_id="LED Status Tahap 0 Normal (GPIO 2 - Hijau)",
+    label_en="[-H1] Stage 0 Normal Status LED (GPIO 2 - Green)",
+    label_id="[-H1] LED Status Tahap 0 Normal (GPIO 2 - Hijau)",
     spec_en="[As-Built] 5 mm clearcoat green LED on ESP32 GPIO 2. Illuminated exclusively during Stage 0 Normal (0/3 sensors triggered; Active Piezo Buzzer OFF).",
     spec_id="[As-Built] LED hijau clearcoat 5 mm pada ESP32 GPIO 2. Menyala eksklusif saat Tahap 0 Normal (0/3 sensor terpicu; Active Piezo Buzzer mati).",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_07",
+    iec_tag="-H1",
 )
 tag_part_meta(
     led_y,
     part_id="led_stage1_waspada",
-    label_en="Stage 1 Waspada Status LED (GPIO 4 - Yellow)",
-    label_id="LED Status Tahap 1 Waspada (GPIO 4 - Kuning)",
+    label_en="[-H2] Stage 1 Waspada Status LED (GPIO 4 - Yellow)",
+    label_id="[-H2] LED Status Tahap 1 Waspada (GPIO 4 - Kuning)",
     spec_en="[As-Built] 5 mm clearcoat yellow LED on ESP32 GPIO 4. Active during Stage 1 Waspada advisory (1/3 channels triggered) paired with a short 200 ms 1 kHz beep on GPIO 23.",
     spec_id="[As-Built] LED kuning clearcoat 5 mm pada ESP32 GPIO 4. Aktif saat Tahap 1 Waspada (1/3 kanal terpicu) disertai bip singkat 200 ms 1 kHz pada GPIO 23.",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_07",
+    iec_tag="-H2",
 )
 tag_part_meta(
     led_r,
     part_id="led_stage2_bahaya",
-    label_en="Stage 2 Bahaya Alarm LED (GPIO 15 - Red)",
-    label_id="LED Alarm Tahap 2 Bahaya (GPIO 15 - Merah)",
+    label_en="[-H3] Stage 2 Bahaya Alarm LED (GPIO 15 - Red)",
+    label_id="[-H3] LED Alarm Tahap 2 Bahaya (GPIO 15 - Merah)",
     spec_en="[As-Built] 5 mm clearcoat red LED on ESP32 GPIO 15. Active during Stage 2 Bahaya (2/3 channels: 500 ms pulse; 3/3 channels: 5x all-LED strobe + 1 kHz alarm on GPIO 23). [Lab 05 Simulation] 97.8% TPR / -89% FP.",
     spec_id="[As-Built] LED merah clearcoat 5 mm pada ESP32 GPIO 15. Aktif saat Tahap 2 Bahaya (2/3 kanal: pulsa 500 ms; 3/3 kanal: strobo 5x seluruh LED + alarm 1 kHz GPIO 23). [Lab 05 Simulation] 97,8% TPR / -89% FP.",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_07",
+    iec_tag="-H3",
 )
 tag_part_meta(
     fx_buz,
     part_id="active_piezo_buzzer",
-    label_en="Active Piezo Buzzer (GPIO 23) Acoustic Pulse",
-    label_id="Pulsa Akustik Active Piezo Buzzer (GPIO 23)",
+    label_en="[-H4] Active Piezo Buzzer (GPIO 23) Acoustic Pulse",
+    label_id="[-H4] Pulsa Akustik Active Piezo Buzzer (GPIO 23)",
     spec_en="[As-Built] Compact PCB-mount cylindrical Active Piezo Buzzer driven by ESP32 GPIO 23 (Stage 0 OFF; Stage 1 200 ms 1 kHz beep; Stage 2 500 ms pulse; 3/3 channels 5x strobe + 1 kHz alarm).",
     spec_id="[As-Built] Active Piezo Buzzer silinder pada PCB dikendalikan ESP32 GPIO 23 (Tahap 0 mati; Tahap 1 bip 200 ms 1 kHz; Tahap 2 pulsa 500 ms; 3/3 kanal strobo 5x + alarm 1 kHz).",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_07",
+    iec_tag="-H4",
 )
 
 # ------------------------------------------------------------------
@@ -1042,12 +1050,13 @@ merge_static_children(grp_sns)
 tag_part_meta(
     grp_sns,
     part_id="sensor_fusion_cluster",
-    label_en="Multi-Sensor Majority-Vote Cluster (IR Flame, MQ-135, DHT11)",
-    label_id="Klaster Voting Mayoritas Multi-Sensor (IR Flame, MQ-135, DHT11)",
+    label_en="[-B1/-B2/-B3] Multi-Sensor Majority-Vote Cluster (IR Flame, MQ-135, DHT11)",
+    label_id="[-B1/-B2/-B3] Klaster Voting Mayoritas Multi-Sensor (IR Flame, MQ-135, DHT11)",
     spec_en="[As-Built] IR Flame photodiode with optical barrel & hood (GPIO 34, ADC < 2000), MQ-135 cylindrical stainless steel mesh cage gas sensor (GPIO 32, ADC > 1800), DHT11 slotted blue grille sensor (GPIO 13, >= 30.0 °C). [Rev B Protection] 10 kOhm / 18 kOhm divider + 3.3 V Schottky clamp on 5 V MQ-135 AO. [Lab 05 Simulation] 50,000-frame synthetic ROC: 97.8% TPR / -89% FP.",
     spec_id="[As-Built] Fotodioda IR Flame dengan barel & tudung optik (GPIO 34, ADC < 2000), sensor gas sangkar kasa baja tahan karat MQ-135 (GPIO 32, ADC > 1800), sensor kisi biru berlubang DHT11 (GPIO 13, >= 30,0 °C). [Rev B Protection] Pembagi 10 kOhm / 18 kOhm + clamp Schottky 3,3 V pada AO 5 V MQ-135. [Lab 05 Simulation] ROC sintetis 50.000 frame: 97,8% TPR / -89% FP.",
     honesty_tag="[Lab 05 Simulation]",
     pinout_ref="pinout_07",
+    iec_tag="-B1/-B2/-B3",
 )
 
 # Fault-only hazard indicators (hide_render=True for clean Cycles hero renders; driven live in Three.js)
@@ -1066,8 +1075,8 @@ set_hide_render_recursive(fx_flame, True)
 tag_part_meta(
     fx_flame,
     part_id="ir_flame_sensor_g34",
-    label_en="IR Flame Photodiode Channel (GPIO 34)",
-    label_id="Kanal Fotodioda IR Flame (GPIO 34)",
+    label_en="[-B1] IR Flame Photodiode Channel (GPIO 34)",
+    label_id="[-B1] Kanal Fotodioda IR Flame (GPIO 34)",
     spec_en="[As-Built] 760-1,100 nm IR flame photodiode with optical glare-rejection hood wired to ESP32 GPIO 34 (active-low ADC < 2000 / 4095 triggers channel 1 of 3-sensor majority vote).",
     spec_id="[As-Built] Fotodioda api IR 760-1.100 nm dengan tudung anti-silau terhubung ke ESP32 GPIO 34 (active-low ADC < 2000 / 4095 memicu kanal 1 dari voting mayoritas 3 sensor).",
     honesty_tag="[As-Built]",
@@ -1089,8 +1098,8 @@ set_hide_render_recursive(fx_smoke, True)
 tag_part_meta(
     fx_smoke,
     part_id="mq135_gas_sensor_g32",
-    label_en="MQ-135 Smoke & Gas Sensor Channel (GPIO 32)",
-    label_id="Kanal Sensor Asap & Gas MQ-135 (GPIO 32)",
+    label_en="[-B2] MQ-135 Smoke & Gas Sensor Channel (GPIO 32)",
+    label_id="[-B2] Kanal Sensor Asap & Gas MQ-135 (GPIO 32)",
     spec_en="[As-Built] SnO2 stainless wire-mesh MQ-135 gas sensor on ESP32 GPIO 32 (ADC > 1800 / 4095 triggers smoke channel). [Rev B Proposed] 10 kOhm / 18 kOhm divider + 3.3 V clamp protects GPIO 32.",
     spec_id="[As-Built] Sensor gas SnO2 kasa baja MQ-135 pada ESP32 GPIO 32 (ADC > 1800 / 4095 memicu kanal asap). [Rev B Proposed] Pembagi 10 kOhm / 18 kOhm + clamp 3,3 V melindungi GPIO 32.",
     honesty_tag="[As-Built]",
@@ -1110,13 +1119,13 @@ set_hide_render_recursive(fx_dht, True)
 tag_part_meta(
     fx_dht,
     part_id="dht11_temp_sensor_g13",
-    label_en="DHT11 Ambient Thermal Channel (GPIO 13)",
-    label_id="Kanal Suhu Ambien DHT11 (GPIO 13)",
+    label_en="[-B3] DHT11 Ambient Thermal Channel (GPIO 13)",
+    label_id="[-B3] Kanal Suhu Ambien DHT11 (GPIO 13)",
     spec_en="[As-Built] Digital 1-wire DHT11 temperature & humidity sensor on ESP32 GPIO 13 (thermal trip >= 30.0 °C contributes channel 3 of majority vote).",
     spec_id="[As-Built] Sensor suhu & kelembapan digital 1-wire DHT11 pada ESP32 GPIO 13 (trip termal >= 30,0 °C berkontribusi sebagai kanal 3 voting mayoritas).",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_07",
-    iec_tag="-BT1",
+    iec_tag="-B3",
 )
 
 export_glb(OUT)

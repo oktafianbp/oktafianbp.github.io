@@ -77,7 +77,10 @@
         { id: "k3_trafo", en: "K3 Trafo Inspect", idLbl: "Inspeksi K3 Trafo" },
         { id: "outage", en: "No PDKB (Outage)", idLbl: "Gangguan Padam" }
       ],
-      sliders: [],
+      sliders: [
+        { key: "load_current", min: 40, max: 240, step: 5, def: 120, dec: 0, unit: "A", en: "Feeder Load Current", idLbl: "Arus Beban Penyulang" },
+        { key: "power_factor", min: 0.75, max: 0.98, step: 0.01, def: 0.90, dec: 2, unit: "PF", en: "Power Factor cos(phi)", idLbl: "Faktor Daya cos(phi)" }
+      ],
       toggles: [{ key: "lbs_closed", def: true, en: "LBS / Vacuum PMT Closed", idLbl: "Sakelar LBS / PMT Tertutup" }],
       actions: []
     },
@@ -408,12 +411,29 @@
       }
       var buzzerOn = sim.nvsLatched && ((sim.elapsed % 10.0) < 5.0);
       var lcdPage = sim.nvsLatched ? 2 : (Math.floor(sim.elapsed / 2.5) % 2);
-      var statusCode = sim.nvsLatched ? "TRIP" : ((isOc || isOverload) ? "DEBOUNCE" : (standby ? "STANDBY" : "RUN"));
+      var statusCode = sim.nvsLatched
+        ? "TRIP"
+        : (isOc ? "DEBOUNCE" : (isOverload ? "WARN_OVERLOAD" : (standby ? "STANDBY" : "RUN")));
       var sigTone = sim.nvsLatched ? "err" : ((isOc || isOverload) ? "warn" : "ok");
+      var nvsLatchedHint = sim.nvsLatched
+        ? txt("NVS LATCHED -> Click Reset NVS Latch", "NVS TERKUNCI -> Klik Reset NVS Latch")
+        : "";
       var activePartsM = sim.nvsLatched
         ? ["contactor_fuji_scn2", "el817_5kv_barrier", "esp32_core1_ot_led", "active_buzzer_5v", "pilot_lamps_220v"]
         : ["motor_15kw_stator", "ct_metsect5ma030_bank", "scada_lv_bay", "contactor_fuji_scn2", "lcd_16x2_display"];
       if (revB) activePartsM.push("revb_hardened_hardware");
+
+      var motorChips = [
+        { lbl: "K1 SC-N2", val: k1Closed ? txt("CLOSED", "TERTUTUP") : txt("OPEN", "TERBUKA"), tone: sim.nvsLatched ? "err" : (k1Closed ? "ok" : "muted") },
+        { lbl: txt("Current", "Arus"), val: fmtNum(cur, 2) + " A" + (cur > 35 ? " (Sim)" : ""), tone: isOc ? "warn" : "ok" },
+        { lbl: txt("Power / V", "Daya / V"), val: fmtNum(powerKw, 2) + " kW · " + fmtNum(volt, 0) + " V", tone: (isUnderV || isOverV) ? "err" : (isOverload ? "warn" : "ok") },
+        { lbl: "PT100", val: fmtNum(temp, 1) + " \u00b0C", tone: temp >= 100.0 ? "err" : "ok" },
+        { lbl: "Debounce", val: fmtNum(sim.debounceSec, 1) + " / " + fmtNum(7.0, 1) + " s", tone: sim.debounceSec > 0 ? "warn" : "muted" },
+        { lbl: "NVS / RPM", val: sim.nvsLatched ? ("LOCK (" + (sim.tripReason || "TRIP") + ")") : (rpm + " RPM"), tone: sim.nvsLatched ? "err" : "ok" }
+      ];
+      if (sim.nvsLatched) {
+        motorChips.push({ lbl: "NVS", val: nvsLatchedHint, tone: "warn" });
+      }
 
       inst.telemetry = {
         statusCode: statusCode,
@@ -429,6 +449,7 @@
         debounceSec: sim.debounceSec,
         staleMs: isStale ? 2600 : 0,
         nvsLatched: sim.nvsLatched,
+        nvsLatchedHint: nvsLatchedHint,
         tripReason: sim.tripReason,
         k1Closed: k1Closed,
         rpm: rpm,
@@ -445,14 +466,7 @@
             { lbl: "3D + LCD + SVG", state: sigTone }
           ]
         },
-        chips: [
-          { lbl: "K1 SC-N2", val: k1Closed ? txt("CLOSED", "TERTUTUP") : txt("OPEN", "TERBUKA"), tone: sim.nvsLatched ? "err" : (k1Closed ? "ok" : "muted") },
-          { lbl: txt("Current", "Arus"), val: fmtNum(cur, 2) + " A" + (cur > 35 ? " (Sim)" : ""), tone: isOc ? "warn" : "ok" },
-          { lbl: txt("Power / V", "Daya / V"), val: fmtNum(powerKw, 2) + " kW · " + fmtNum(volt, 0) + " V", tone: (isUnderV || isOverV) ? "err" : (isOverload ? "warn" : "ok") },
-          { lbl: "PT100", val: fmtNum(temp, 1) + " \u00b0C", tone: temp >= 100.0 ? "err" : "ok" },
-          { lbl: "Debounce", val: fmtNum(sim.debounceSec, 1) + " / " + fmtNum(7.0, 1) + " s", tone: sim.debounceSec > 0 ? "warn" : "muted" },
-          { lbl: "NVS / RPM", val: sim.nvsLatched ? ("LOCK (" + (sim.tripReason || "TRIP") + ")") : (rpm + " RPM"), tone: sim.nvsLatched ? "err" : "ok" }
-        ]
+        chips: motorChips
       };
       return;
     }
@@ -464,7 +478,10 @@
       var energized = m2 !== "outage";
       var isK3 = m2 === "k3_trafo";
       var statusPln = !energized ? "OUTAGE" : (isLbsTransfer ? "TRANSFER" : (isK3 ? "K3_INSPECT" : "PDKB_LIVE"));
-      var loadMw = energized ? (isLbsTransfer ? 3.8 : 4.2) : 0.0;
+      var loadA = clamp(p.load_current != null ? p.load_current : 120, 40, 240);
+      var pf2 = clamp(p.power_factor != null ? p.power_factor : 0.90, 0.75, 0.98);
+      var rawMw = (1.73205 * 20.0 * loadA * pf2) / 1000.0;
+      var loadMw = energized ? Number((isLbsTransfer ? rawMw * 0.92 : rawMw).toFixed(2)) : 0.0;
       var plnTone = !energized ? "err" : (isLbsTransfer ? "warn" : "ok");
       inst.telemetry = {
         statusCode: statusPln,
@@ -473,6 +490,8 @@
         energized: energized,
         fcoOpen: !energized,
         voltageKv: energized ? 20.0 : 0.0,
+        loadCurrentA: loadA,
+        powerFactor: pf2,
         loadMw: loadMw,
         splnBand: "18.0-21.0 kV",
         activeLayers: !energized ? ["safety"] : (isLbsTransfer ? ["power", "control"] : ["power", "safety"]),
@@ -490,10 +509,10 @@
           ]
         },
         chips: [
-          { lbl: txt("Feeder", "Penyulang"), val: fmtNum(energized ? 20.0 : 0.0, 1) + " kV (" + fmtNum(loadMw, 1) + " MW Sim)", tone: energized ? "ok" : "err" },
+          { lbl: txt("Feeder", "Penyulang"), val: fmtNum(energized ? 20.0 : 0.0, 1) + " kV · " + fmtNum(loadA, 0) + " A (" + fmtNum(loadMw, 2) + " MW Sim)", tone: energized ? "ok" : "err" },
           { lbl: "LBS / PMT", val: !energized ? txt("OUTAGE IMPACT", "DAMPAK PADAM") : (isLbsTransfer ? txt("LBS/PMT TRANSFER", "TRANSFER LBS/PMT") : txt("CLOSED (PDKB)", "TERTUTUP (PDKB)")), tone: plnTone },
-          { lbl: "SAIDI (Win A)", val: txt("-53.4% (98.75 -> 45.97)", "-53,4% (98,75 -> 45,97)"), tone: "ok" },
-          { lbl: "SAIFI (Win A)", val: txt("-68.4% (7.15 -> 2.26)", "-68,4% (7,15 -> 2,26)"), tone: "ok" },
+          { lbl: "PF / SAIDI", val: "PF " + fmtNum(pf2, 2) + " · " + txt("-53.4% SAIDI", "SAIDI -53,4%"), tone: "ok" },
+          { lbl: txt("SAIFI (Win A)", "SAIFI (Jendela A)"), val: txt("-68.4% (7.15 -> 2.26)", "-68,4% (7,15 -> 2,26)"), tone: "ok" },
           { lbl: "SPLN / K3", val: txt("18-21 kV · 0 Incidents", "18-21 kV · 0 Insiden"), tone: "ok" }
         ]
       };
@@ -508,9 +527,18 @@
       inst.mode = isNight ? "night_ldr" : (ov ? "overcast" : "day_charge");
       var sunCurve = isNight ? 0 : Math.sin(((hr - 6) / 12) * Math.PI);
       var pvPct = Math.round(sunCurve * (ov ? 35 : 100));
+      var nightStep = hr >= 18 ? (hr - 18) : (hr + 6);
+      var socPct = isNight
+        ? Math.round(clamp(92 - nightStep * (ov ? 3.5 : 3.09), 52, 92))
+        : Math.round(clamp(58 + (hr - 6) * (ov ? 1.8 : 3.45), 58, 96));
       var lampsOn = isNight;
       var runtimeLbl = ov ? txt("Shorter (overcast)", "Lebih singkat (mendung)") : txt("~11-12 h/night (~1 wk)", "~11-12 jam/malam (~1 pkn)");
       var kknTone = lampsOn ? "warn" : (ov ? "warn" : "ok");
+      var zoneKey = sim.focusZone || "";
+      var zoneName = zoneKey === "panggung"
+        ? txt("STAGE", "PANGGUNG")
+        : (zoneKey === "taman" ? txt("GARDEN", "TAMAN")
+          : (zoneKey === "parkir" ? txt("PARKING", "PARKIR") : txt("ALL (6 PTS)", "SEMUA (6 TITIK)")));
       inst.telemetry = {
         statusCode: lampsOn ? "NIGHT_ON" : (ov ? "OVERCAST_CHG" : "DAY_CHG"),
         revLayer: "field_layout",
@@ -519,6 +547,9 @@
         isNight: isNight,
         lampsOn: lampsOn,
         pvPct: pvPct,
+        pvW: pvPct,
+        socPct: socPct,
+        focusZone: zoneKey,
         energyWhPt: 202.94,
         activeLayers: lampsOn ? ["power", "control"] : ["power", "signal"],
         activeParts: lampsOn ? ["led_lamps_all", "ldr_twilight_sensors", "ip65_battery_controllers"] : ["lamps_all", "ip65_battery_controllers", "site_base"],
@@ -532,10 +563,10 @@
           ]
         },
         chips: [
-          { lbl: txt("Time", "Waktu"), val: String(hr).padStart(2, "0") + ":00 WIB", tone: "ok" },
-          { lbl: "PV / Yield", val: pvPct + "% · " + fmtNum(202.94, 2) + " Wh/pt (Sim)", tone: pvPct > 30 ? "ok" : "muted" },
+          { lbl: txt("Time", "Waktu"), val: String(hr).padStart(2, "0") + ":00 WIB · SOC " + socPct + "%", tone: socPct < 65 ? "warn" : "ok" },
+          { lbl: txt("PV / Yield", "PV / Hasil"), val: pvPct + "% · " + fmtNum(202.94, 2) + " Wh/pt (Sim)", tone: pvPct > 30 ? "ok" : "muted" },
           { lbl: "6 LED (LDR)", val: lampsOn ? txt("ON (6/6)", "NYALA (6/6)") : txt("OFF (Charge)", "MATI (Isi)"), tone: lampsOn ? "warn" : "ok" },
-          { lbl: txt("Control", "Kontrol"), val: txt("0 Wireless / Analog LDR · IP65", "0 Nirkabel / LDR Analog · IP65"), tone: "muted" },
+          { lbl: txt("Zone", "Zona"), val: zoneName, tone: zoneKey ? "ok" : "muted" },
           { lbl: txt("Runtime", "Durasi"), val: runtimeLbl, tone: ov ? "warn" : "ok" }
         ]
       };
@@ -650,7 +681,7 @@
         chips: [
           { lbl: "%I0.1 NC", val: iStopNC ? (revBPlc ? "1 (Cat.3 PLd)" : "1 (OK)") : "0 (STOP)", tone: iStopNC ? "ok" : "err" },
           { lbl: "%Q0.0 / %Q0.1", val: (qConveyor ? "CONV=1" : "CONV=0") + " · " + (qFillValve ? ("FILL " + fmtNum(sim.tonSec, 1) + " s") : "FILL=0"), tone: qFillValve ? "warn" : (qConveyor ? "ok" : "muted") },
-          { lbl: "%IW64 / %Q0.4", val: wireBreak ? "< 3.6 mA FAULT" : (iw64Raw + " (" + fmtNum(tC, 1) + " \u00b0C · H=" + (qHeater ? "1" : "0") + ")"), tone: wireBreak ? "err" : (qHeater ? "warn" : "ok") },
+          { lbl: "%IW64 / %Q0.4", val: wireBreak ? txt("< 3.6 mA FAULT", "GANGGUAN < 3,6 mA") : (iw64Raw + " (" + fmtNum(tC, 1) + " \u00b0C · H=" + (qHeater ? "1" : "0") + ")"), tone: wireBreak ? "err" : (qHeater ? "warn" : "ok") },
           { lbl: "%IW66 / %Q0.6", val: iw66Raw + " (" + fmtNum(lvl, 0) + " L · R=" + (qRefill ? "1" : "0") + ")", tone: lowLvl ? "err" : "ok" },
           { lbl: "Mutex", val: mutexSafe ? "Q0.0&Q0.1=0" : "ERR", tone: mutexSafe ? "ok" : "err" }
         ]
@@ -696,8 +727,8 @@
           { lbl: "HTTP", val: httpCode, tone: vTone },
           { lbl: txt("State", "Status"), val: note5, tone: vTone === "err" ? "err" : "ok" },
           { lbl: "Incoterms", val: incoterms + " · 6-Field Hash", tone: "ok" },
-          { lbl: "Tests", val: txt("394 (> 6,255 asserts)", "394 (> 6.255 asersi)"), tone: "ok" },
-          { lbl: "Scope", val: txt("Anonymized NDA-Safe", "Anonim Aman NDA"), tone: "muted" }
+          { lbl: txt("Tests", "Tes"), val: txt("394 (> 6,255 asserts)", "394 (> 6.255 asersi)"), tone: "ok" },
+          { lbl: txt("Scope", "Lingkup"), val: txt("Anonymized NDA-Safe", "Anonim Aman NDA"), tone: "muted" }
         ]
       };
       return;
@@ -740,8 +771,8 @@
         chips: [
           { lbl: "UNO Q10 (2-Cls)", val: fmtNum(moist, 0) + "% · " + nbClass, tone: nbFertile ? "ok" : "warn" },
           { lbl: "PV -> SLA -> 5 V", val: fmtNum(pvV, 2) + " V -> " + fmtNum(slaV, 2) + " V -> 5" + (isIdLang() ? ",0" : ".0") + " V", tone: pv >= 25 ? "ok" : "warn" },
-          { lbl: txt("Link", "Tautan"), val: lte ? "SIM7000E 4G LTE" : "MicroSD SPI (30 s Failover)", tone: lte ? "ok" : "warn" },
-          { lbl: "Field Acc", val: txt("93.34% (n=50)", "93,34% (n=50)"), tone: "ok" }
+          { lbl: txt("Link", "Tautan"), val: lte ? "SIM7000E 4G LTE" : txt("MicroSD SPI (30 s Failover)", "MicroSD SPI (Cadangan 30 s)"), tone: lte ? "ok" : "warn" },
+          { lbl: txt("Field Acc", "Akurasi Lap."), val: txt("93.34% (n=50)", "93,34% (n=50)"), tone: "ok" }
         ]
       };
       return;
@@ -806,12 +837,13 @@
       var irAdc = fIr ? 840 : 3820;
       var mqAdc = fGas ? 2640 : 620;
       var mqPinV = revBAdc ? 3.21 : 4.55;
+      var buzzerActive = votes >= 2;
       var stageTxt = votes === 3
         ? "STAGE 2 BAHAYA (3/3 STROBE)"
         : (stage === 2 ? "STAGE 2 BAHAYA" : (stage === 1 ? "STAGE 1 WASPADA" : "STAGE 0 NORMAL"));
       var bzTxt = votes === 3
-        ? txt("1 kHz STROBE (G23)", "1 kHz STROBE (G23)")
-        : (stage === 2 ? txt("500 ms PULSE (G23)", "PULSA 500 ms (G23)") : (stage === 1 ? txt("200 ms BEEP (G23)", "BIP 200 ms (G23)") : "OFF"));
+        ? txt("1 kHz STROBE (G23)", "1 kHz STROBO (G23)")
+        : (stage === 2 ? txt("500 ms PULSE (G23)", "PULSA 500 ms (G23)") : (stage === 1 ? txt("SILENT (1/3 WASPADA)", "SENYAP (1/3 WASPADA)") : txt("OFF", "MATI")));
       var oledLine = "SSD1306 | " + stageTxt + " | V:" + votes + "/3 T:" + fmtNum(fTemp, 1) + " \u00b0C | BZ:" + bzTxt;
       var fTone = stage === 2 ? "err" : (stage === 1 ? "warn" : "ok");
       inst.telemetry = {
@@ -825,7 +857,7 @@
         irAdc: irAdc,
         mqAdc: mqAdc,
         mqPinV: mqPinV,
-        buzzerOn: stage >= 1,
+        buzzerOn: buzzerActive,
         dhtTemp: fTemp,
         oledText: oledLine,
         activeLayers: stage === 2 ? ["safety", "signal"] : (stage === 1 ? ["signal", "control"] : ["signal"]),
@@ -897,7 +929,7 @@
           ]
         },
         chips: [
-          { lbl: "HC-SR04", val: fmtNum(dist, 1) + " cm (drift " + fmtNum(driftCm, 2) + " cm)", tone: isLow ? "err" : "ok" },
+          { lbl: "HC-SR04", val: fmtNum(dist, 1) + " cm (" + txt("drift ", "geser ") + fmtNum(driftCm, 2) + " cm)", tone: isLow ? "err" : "ok" },
           { lbl: "LED (G12/G14)", val: isLow ? "LED2 KURANG (G14)" : "LED1 CUKUP (G12)", tone: isLow ? "err" : "ok" },
           { lbl: "DHT22 / c", val: fmtNum(airT, 1) + " \u00b0C · " + fmtNum(cSound, 1) + " m/s", tone: "ok" },
           { lbl: txt("Revision", "Revisi"), val: revB ? (pumpRunning ? txt("Rev B 1k/2k Armed", "Rev B 1k/2k Siaga") : txt("Rev B Cutoff: PUMP OFF", "Rev B Cutoff: POMPA MATI")) : txt("As-Built Monitoring Only", "Monitoring As-Built Saja"), tone: revB && !pumpRunning ? "warn" : "muted" }
@@ -949,8 +981,8 @@
         chips: [
           { lbl: "TCRT5000 A1->D10", val: occ ? (tcrtAdc + " <= 850 (" + txt("OCC", "TERISI") + ")") : (tcrtAdc + " > 850 (" + txt("CLEAR", "KOSONG") + ")"), tone: occ ? "warn" : "ok" },
           { lbl: "UART V0..V3", val: "V0:" + v0Frame + (ldrCollision ? " (V1 COLLIDE!)" : "") + " · V1:" + v1Frame + " · V2:" + v2Frame + " · V3:" + v3Frame, tone: ldrCollision ? "warn" : "ok" },
-          { lbl: "LDR D9 / DHT D8", val: (dark ? "LAMP ON" : "LAMP OFF") + " · " + (hot ? ">= 32 \u00b0C" : "OK"), tone: hot ? "warn" : "ok" },
-          { lbl: "SW-420 D11/D12", val: shock ? txt("LED+BUZZER ALARM", "ALARM LED+BUZZER") : "QUIET", tone: shock ? "err" : "muted" },
+          { lbl: "LDR D9 / DHT D8", val: (dark ? txt("LAMP ON", "LAMPU NYALA") : txt("LAMP OFF", "LAMPU MATI")) + " · " + (hot ? ">= 32 \u00b0C" : "OK"), tone: hot ? "warn" : "ok" },
+          { lbl: "SW-420 D11/D12", val: shock ? txt("LED+BUZZER ALARM", "ALARM LED+BUZZER") : txt("QUIET", "SENYAP"), tone: shock ? "err" : "muted" },
           { lbl: txt("Barrier", "Palang"), val: txt("Static (Non-Actuated)", "Statis (Non-Aktuator)"), tone: "muted" }
         ]
       };
@@ -1075,6 +1107,25 @@
       var cb = deck.querySelector('input[data-sim-toggle="' + tg.key + '"]');
       if (cb) cb.checked = Boolean(inst.params[tg.key]);
     });
+    if (inst.scene === "pbr-motor-inka") {
+      var resetBtn = deck.querySelector('[data-sim-action="reset_nvs_latch"]');
+      if (resetBtn) {
+        var isLatched = Boolean(inst.sim.nvsLatched);
+        resetBtn.classList.toggle("is-active", isLatched);
+        resetBtn.setAttribute("aria-pressed", isLatched ? "true" : "false");
+      }
+    }
+    if (inst.scene === "pbr-kkn-cingkrang") {
+      var fz = inst.sim.focusZone || "";
+      ["panggung", "taman", "parkir"].forEach(function (zk) {
+        var zb = deck.querySelector('[data-sim-action="focus_' + zk + '"]');
+        if (zb) {
+          var on = fz === zk;
+          zb.classList.toggle("is-active", on);
+          zb.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+      });
+    }
     renderHud(inst);
   }
 
@@ -1136,7 +1187,13 @@
         btn.title = lbl;
         btn.addEventListener("click", function () {
           inst.sim.manualCurrent = false;
+          var wasLatchedMotor = inst.scene === "pbr-motor-inka" && Boolean(inst.sim.nvsLatched);
+          var prevTripReason = inst.sim.tripReason || "";
           applyModePreset(inst, m.id);
+          if (wasLatchedMotor && m.id !== "normal" && !inst.sim.nvsLatched) {
+            inst.sim.nvsLatched = true;
+            inst.sim.tripReason = prevTripReason || "LATCHED";
+          }
           stepPhysics(inst, 0);
           syncDeckUi(inst);
           emitState(inst, true);
@@ -1254,7 +1311,12 @@
               btn.classList.toggle("is-active", inst.sim.routePlaying);
               btn.setAttribute("aria-pressed", inst.sim.routePlaying ? "true" : "false");
             } else if (ac.id === "focus_panggung" || ac.id === "focus_taman" || ac.id === "focus_parkir") {
-              var zonePart = ac.id === "focus_panggung" ? "zone_panggung" : (ac.id === "focus_taman" ? "zone_taman" : "zone_parkir");
+              var zoneKey = ac.id === "focus_panggung" ? "panggung" : (ac.id === "focus_taman" ? "taman" : "parkir");
+              var zonePart = "zone_" + zoneKey;
+              inst.sim.focusZone = zoneKey;
+              stepPhysics(inst, 0);
+              syncDeckUi(inst);
+              emitState(inst, true);
               try {
                 window.dispatchEvent(new CustomEvent("obp:3d-focus-node", {
                   detail: { slotId: inst.slotId, partId: zonePart, source: "kkn_zone_action" }
@@ -1391,6 +1453,7 @@
         plcHeatLatch: false,
         plcRefillLatch: false,
         hydroLowLatch: false,
+        focusZone: "",
         activePin: "inka",
         routePlaying: false,
         routeClock: 0
@@ -1548,7 +1611,13 @@
       var inst = instances[slotId];
       if (!inst) return null;
       inst.sim.manualCurrent = false;
+      var wasLatchedMotor = inst.scene === "pbr-motor-inka" && Boolean(inst.sim.nvsLatched);
+      var prevTripReason = inst.sim.tripReason || "";
       applyModePreset(inst, mode);
+      if (wasLatchedMotor && mode !== "normal" && !inst.sim.nvsLatched) {
+        inst.sim.nvsLatched = true;
+        inst.sim.tripReason = prevTripReason || "LATCHED";
+      }
       stepPhysics(inst, 0);
       syncDeckUi(inst);
       emitState(inst, true);
@@ -1562,6 +1631,15 @@
       var sl = spec && spec.sliders.find(function (x) { return x.key === key; });
       inst.params[key] = sl ? clamp(val, sl.min, sl.max) : Boolean(val);
       if (inst.scene === "pbr-motor-inka" && key === "current") inst.sim.manualCurrent = true;
+      if (inst.scene === "pbr-motor-inka" && key === "rev_b" && inst.mode === "normal") {
+        inst.params.current = Boolean(val) ? 29.14 : 25.64;
+      }
+      if (inst.scene === "pbr-pln-pdkb" && key === "lbs_closed") {
+        inst.mode = Boolean(val) ? "pdkb_live" : "lbs_switch";
+      }
+      if (inst.scene === "pbr-thesis-paddy" && key === "lte_online") {
+        inst.mode = Boolean(val) ? "lte_uplink" : "sd_offline";
+      }
       stepPhysics(inst, 0);
       syncDeckUi(inst);
       emitState(inst, true);
@@ -1594,6 +1672,18 @@
       } else if (actionId === "play_career_route") {
         inst.sim.routePlaying = !inst.sim.routePlaying;
         inst.sim.routeClock = 0;
+      } else if (actionId === "focus_panggung" || actionId === "focus_taman" || actionId === "focus_parkir") {
+        var zKey = actionId.replace("focus_", "");
+        inst.sim.focusZone = zKey;
+        stepPhysics(inst, 0);
+        syncDeckUi(inst);
+        emitState(inst, true);
+        try {
+          window.dispatchEvent(new CustomEvent("obp:3d-focus-node", {
+            detail: { slotId: inst.slotId, partId: "zone_" + zKey, source: "kkn_zone_action" }
+          }));
+        } catch (_eZoneApi) {}
+        return this.getState(slotId);
       }
       stepPhysics(inst, 0);
       syncDeckUi(inst);

@@ -45,6 +45,7 @@ from common.utils import (
     merge_static_children,
     reset_scene,
     set_cad_lod,
+    set_hide_render_recursive,
     tag_part_meta,
 )
 
@@ -440,12 +441,13 @@ ground_to_z(grp_res, GROUND_Z)
 tag_part_meta(
     grp_res,
     part_id="reservoir_pump_assembly",
-    label_en="Reservoir Frame, Submersible Pump & Graduated Sight Gauge",
-    label_id="Rangka Tandon, Pompa Celup & Skala Ketinggian Air",
+    label_en="[-M1] Reservoir Frame, Submersible Pump & Graduated Sight Gauge",
+    label_id="[-M1] Rangka Tandon, Pompa Celup & Skala Ketinggian Air",
     spec_en="Aluminum T-slot frame, submersible NFT pump, PVC riser with union & ball valve, submerged return elbow & diffuser, drain valve, anodized 20.0 cm graduated sight gauge.",
     spec_id="Rangka aluminium T-slot, pompa celup NFT, riser PVC dengan union & ball valve, elbow balik tercelup & difuser, katup kuras, skala ketinggian air anodisasi 20,0 cm.",
     honesty_tag="[As-Built Monitoring]",
     pinout_ref=PINOUT_REF,
+    iec_tag="-M1",
 )
 
 res_shell_obj = bpy.data.objects.get("grp_reservoir_shell")
@@ -749,22 +751,24 @@ fx_sonar = _add_sonar_cone(
 tag_part_meta(
     grp_nft,
     part_id="nft_rack_sensors",
-    label_en="Sloped NFT Rack, Bracketed HC-SR04 & Louvered DHT22",
-    label_id="Rak NFT Miring, HC-SR04 Braket CNC & DHT22 Berlouvre",
+    label_en="[-B1/-BT1] Sloped NFT Rack, Bracketed HC-SR04 & Louvered DHT22",
+    label_id="[-B1/-BT1] Rak NFT Miring, HC-SR04 Braket CNC & DHT22 Berlouvre",
     spec_en="3.15 deg sloped twin PVC NFT channels with 6 flanged net-cup collars, inlet/return manifold elbows, CNC-bracketed HC-SR04 twin 40 kHz barrels (GPIO 23/22), and louvered radiation-shielded DHT22 probe (GPIO 15).",
     spec_id="2 kanal PVC NFT miring 3,15 derajat dengan 6 kerah net-cup berflensa, elbow manifold masuk/balik, HC-SR04 tabung ganda 40 kHz berbraket CNC (GPIO 23/22), serta probe DHT22 berlouvre pelindung radiasi (GPIO 15).",
     honesty_tag="[As-Built Monitoring]",
     pinout_ref=PINOUT_REF,
+    iec_tag="-B1/-BT1",
 )
 tag_part_meta(
     fx_sonar,
     part_id="hcsr04_sonar_cone",
-    label_en="HC-SR04 40 kHz Ultrasonic Sonar Beam",
-    label_id="Berkas Sonar Ultrasonik 40 kHz HC-SR04",
+    label_en="[-B1] HC-SR04 40 kHz Ultrasonic Sonar Beam",
+    label_id="[-B1] Berkas Sonar Ultrasonik 40 kHz HC-SR04",
     spec_en="Measures lid-to-water clearance every 2.0 s via d = t_echo * 0.034 / 2 (TRIG GPIO 23, ECHO GPIO 22; threshold >= 20.0 cm KURANG).",
     spec_id="Mengukur jarak tutup ke muka air tiap 2,0 s melalui d = t_echo * 0,034 / 2 (TRIG GPIO 23, ECHO GPIO 22; ambang >= 20,0 cm KURANG).",
     honesty_tag="[As-Built Monitoring]",
     pinout_ref=PINOUT_REF,
+    iec_tag="-B1",
 )
 
 # ------------------------------------------------------------------
@@ -892,6 +896,7 @@ for sx in (-0.048, 0.0, 0.048):
     add_cyl(f"revb_tscr_{sx:+.2f}", 0.011, 0.011, 0.018, 8, (sx, -0.076, -0.194), (math.pi * 0.5, 0.0, 0.0), mat=m["din_grey"], parent=grp_revb)
 merge_static_children(grp_revb)
 led_revb_cutoff = add_box("led_revb_relay_cutoff", (0.048, 0.022, 0.024), (0.0, -0.134, -0.095), mat=m["led_amber"], parent=grp_revb, bevel=0.0)
+set_hide_render_recursive(grp_revb, True)
 
 merge_static_children(grp_box, shell_name="grp_esp32_box_shell")
 
@@ -928,54 +933,60 @@ led_low = add_cyl(
 tag_part_meta(
     grp_box,
     part_id="esp32_telemetry_controller",
-    label_en="ESP32 IP65 Hydroponic Telemetry Controller",
-    label_id="Kontroler Telemetri Hidroponik ESP32 IP65",
+    label_en="[-A1] ESP32 IP65 Hydroponic Telemetry Controller",
+    label_id="[-A1] Kontroler Telemetri Hidroponik ESP32 IP65",
     spec_en="ESP32 DevKit Wi-Fi STA sampling DHT22 (GPIO 15) & HC-SR04 (GPIO 23/22), driving 2 status LEDs (GPIO 12/14), and sending HTTP POST every 2.0 s to PHP/MySQL mysqli_prepare (sensor_data.data).",
     spec_id="ESP32 DevKit Wi-Fi STA membaca DHT22 (GPIO 15) & HC-SR04 (GPIO 23/22), menggerakkan 2 LED status (GPIO 12/14), dan mengirim HTTP POST tiap 2,0 s ke PHP/MySQL mysqli_prepare (sensor_data.data).",
     honesty_tag="[As-Built Monitoring]",
     pinout_ref=PINOUT_REF,
+    iec_tag="-A1",
 )
 box_shell_obj = bpy.data.objects.get("grp_esp32_box_shell")
 if box_shell_obj is not None:
     tag_part_meta(
         box_shell_obj,
         part_id="ip65_enclosure_shell",
-        label_en="IP65 Weatherproof Controller Enclosure (X-Ray)",
-        label_id="Kotak Panel Tahan Cuaca IP65 (X-Ray)",
+        label_en="[-E1] IP65 Weatherproof Controller Enclosure (X-Ray)",
+        label_id="[-E1] Kotak Panel Tahan Cuaca IP65 (X-Ray)",
         spec_en="Weatherproof polycarbonate IP65 enclosure with perimeter neoprene seal, side clasps, hinges, and X-Ray housing fade revealing ESP32 and Rev B sub-board.",
         spec_id="Kotak polikarbonat tahan cuaca IP65 dengan gasket neoprena, kunci klip samping, engsel, serta mode X-Ray untuk meninjau ESP32 dan sub-board Rev B.",
         honesty_tag="[As-Built Monitoring]",
         pinout_ref=PINOUT_REF,
+        iec_tag="-E1",
+        ip_rating="IP65",
     )
 tag_part_meta(
     grp_revb,
     part_id="revb_echo_divider_relay",
-    label_en="Rev B 1 kOhm / 2 kOhm ECHO Divider & Optional Pump Cutoff",
-    label_id="Daughterboard Rev B: Pembagi ECHO 1 kOhm / 2 kOhm & Cutoff Pompa Opsional",
+    label_en="[-R1/-K1] Rev B 1 kOhm / 2 kOhm ECHO Divider & Optional Pump Cutoff",
+    label_id="[-R1/-K1] Daughterboard Rev B: Pembagi ECHO 1 kOhm / 2 kOhm & Cutoff Pompa Opsional",
     spec_en="Proposed next-revision daughterboard (NOT in As-Built monitoring firmware): upper 1 kOhm / 2 kOhm ECHO voltage divider (5.0 V * 2/3 = 3.33 V on GPIO 22) and lower optional 5 V dry-run pump cutoff relay + PC817 optocoupler.",
     spec_id="Usulan daughterboard revisi berikutnya (BELUM ada di firmware monitoring As-Built): zona atas pembagi tegangan ECHO 1 kOhm / 2 kOhm (5,0 V * 2/3 = 3,33 V pada GPIO 22) dan zona bawah relai pemutus pompa kering 5 V opsional + optokopler PC817.",
     honesty_tag="[Rev B / Next Revision]",
     pinout_ref=PINOUT_REF,
+    iec_tag="-R1/-K1",
 )
 tag_part_meta(
     led_ok,
     part_id="led1_water_ok",
-    label_en="LED1 CUKUP Indicator (GPIO 12)",
-    label_id="Indikator LED1 CUKUP (GPIO 12)",
+    label_en="[-H1] LED1 CUKUP Indicator (GPIO 12)",
+    label_id="[-H1] Indikator LED1 CUKUP (GPIO 12)",
     spec_en="As-Built local status LED (GPIO 12): illuminated when HC-SR04 lid-to-water clearance < 20.0 cm (nutrient level sufficient).",
     spec_id="LED status lokal As-Built (GPIO 12): menyala saat jarak tutup ke muka air HC-SR04 < 20,0 cm (level nutrisi mencukupi).",
     honesty_tag="[As-Built Monitoring]",
     pinout_ref=PINOUT_REF,
+    iec_tag="-H1",
 )
 tag_part_meta(
     led_low,
     part_id="led2_water_low",
-    label_en="LED2 KURANG Alert Indicator (GPIO 14)",
-    label_id="Indikator Peringatan LED2 KURANG (GPIO 14)",
+    label_en="[-H2] LED2 KURANG Alert Indicator (GPIO 14)",
+    label_id="[-H2] Indikator Peringatan LED2 KURANG (GPIO 14)",
     spec_en="As-Built local monitoring alert LED (GPIO 14): illuminated when HC-SR04 clearance >= 20.0 cm. Visual alert only; pump cutoff relay is proposed for Rev B.",
     spec_id="LED peringatan pemantauan lokal As-Built (GPIO 14): menyala saat jarak HC-SR04 >= 20,0 cm. Peringatan visual saja; relai pemutus pompa diusulkan untuk Rev B.",
     honesty_tag="[As-Built Monitoring]",
     pinout_ref=PINOUT_REF,
+    iec_tag="-H2",
 )
 
 export_glb(OUT)

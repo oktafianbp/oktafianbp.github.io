@@ -208,8 +208,8 @@ grp_base = make_group("grp_base_grid", loc=(0.0, 0.0, 0.0), parent=root)
 tag_part_meta(
     grp_base,
     part_id="acid_base_dais",
-    label_en="MySQL 8.0 InnoDB ACID Dais & Integer Busways",
-    label_id="Dais ACID MySQL 8.0 InnoDB & Busway Integer",
+    label_en="[-W1] MySQL 8.0 InnoDB ACID Dais & Integer Busways",
+    label_id="[-W1] Dais ACID MySQL 8.0 InnoDB & Busway Integer",
     spec_en=(
         "ACID transactions with InnoDB lockForUpdate() row locks on quotations and ledger tail; "
         "fixed-precision integer minor-unit math eliminates IEEE-754 float drift across 6 divisions."
@@ -220,6 +220,7 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built]",
     pinout_ref="pinout_04",
+    iec_tag="-W1",
 )
 
 # Subtle brushed aluminum baseplate seated at GROUND_Z with corner mounting pads and hex fasteners
@@ -447,8 +448,9 @@ DIV_SPECS = [
         "idx": 1,
         "part_id": "sod_div_engineering",
         "accent": m["anodized_teal"],
-        "label_en": "Division 1: Engineering (BOM & Spec)",
-        "label_id": "Divisi 1: Engineering (BOM & Spesifikasi)",
+        "iec_tag": "-A1",
+        "label_en": "[-A1] Division 1: Engineering (BOM & Spec)",
+        "label_id": "[-A1] Divisi 1: Engineering (BOM & Spesifikasi)",
         "spec_en": (
             "Initiates DRAFT BoQ and technical specs using fixed-precision integer minor-units "
             "(zero IEEE-754 drift); HTTP 403 SoD blocks self-approval."
@@ -463,8 +465,9 @@ DIV_SPECS = [
         "idx": 2,
         "part_id": "sod_div_ppc",
         "accent": m["brushed_alu"],
-        "label_en": "Division 2: PPC (Routing & Schedule)",
-        "label_id": "Divisi 2: PPC (Routing & Penjadwalan)",
+        "iec_tag": "-A2",
+        "label_en": "[-A2] Division 2: PPC (Routing & Schedule)",
+        "label_id": "[-A2] Divisi 2: PPC (Routing & Penjadwalan)",
         "spec_en": (
             "Validates routing and manufacturing schedules across 4 SoD states (DRAFT, "
             "REVISION_REQUESTED, UNDER_REVIEW, APPROVED) under InnoDB lockForUpdate() and HTTP 409 OCC."
@@ -479,8 +482,9 @@ DIV_SPECS = [
         "idx": 3,
         "part_id": "sod_div_procurement",
         "accent": m["copper"],
-        "label_en": "Division 3: Procurement (Vendor Pricing)",
-        "label_id": "Divisi 3: Procurement (Harga Vendor)",
+        "iec_tag": "-A3",
+        "label_en": "[-A3] Division 3: Procurement (Vendor Pricing)",
+        "label_id": "[-A3] Divisi 3: Procurement (Harga Vendor)",
         "spec_en": (
             "Ingests vendor quotes and Incoterms 2020 rollups under strict FormRequest validation; "
             "concurrent stale edits rejected with HTTP 409 OCC and cross-division writes blocked by HTTP 403."
@@ -495,8 +499,9 @@ DIV_SPECS = [
         "idx": 4,
         "part_id": "sod_div_finance",
         "accent": m["brass"],
-        "label_en": "Division 4: Finance (Margin & FX Engine)",
-        "label_id": "Divisi 4: Finance (Margin & Kurs)",
+        "iec_tag": "-A4",
+        "label_en": "[-A4] Division 4: Finance (Margin & FX Engine)",
+        "label_id": "[-A4] Divisi 4: Finance (Margin & Kurs)",
         "spec_en": (
             "Executes server-side integer minor-unit margin and FX calculations; mutations are frozen "
             "with HTTP 422 Approved Lock once status enters UNDER_REVIEW or APPROVED."
@@ -511,8 +516,9 @@ DIV_SPECS = [
         "idx": 5,
         "part_id": "sod_div_qa_audit",
         "accent": m["anodized_teal"],
-        "label_en": "Division 5: QA/Audit (Compliance Gate)",
-        "label_id": "Divisi 5: QA/Audit (Gerbang Kepatuhan)",
+        "iec_tag": "-A5",
+        "label_en": "[-A5] Division 5: QA/Audit (Compliance Gate)",
+        "label_id": "[-A5] Divisi 5: QA/Audit (Gerbang Kepatuhan)",
         "spec_en": (
             "Verifies SoD transition compliance and O(1) append-only SHA-256 chain (100% 1-byte app-layer "
             "tamper detection; DBA write-access caveat mitigated in [Rev B] via KMS HMAC and WORM)."
@@ -527,8 +533,9 @@ DIV_SPECS = [
         "idx": 6,
         "part_id": "sod_div_management",
         "accent": m["brass"],
-        "label_en": "Division 6: Management (Executive Sign-Off)",
-        "label_id": "Divisi 6: Manajemen (Persetujuan Eksekutif)",
+        "iec_tag": "-A6",
+        "label_en": "[-A6] Division 6: Management (Executive Sign-Off)",
+        "label_id": "[-A6] Divisi 6: Manajemen (Persetujuan Eksekutif)",
         "spec_en": (
             "Issues final APPROVED sign-off enforcing immutable HTTP 422 Approved Lock gate; "
             "HTTP 403 SoD Deny prevents initiating division from self-approving quotations."
@@ -565,6 +572,7 @@ for i, dspec in enumerate(DIV_SPECS):
         spec_id=dspec["spec_id"],
         honesty_tag="[As-Built]",
         pinout_ref="pinout_04",
+        iec_tag=dspec["iec_tag"],
     )
 
     accent = dspec["accent"]
@@ -635,8 +643,8 @@ grp_vault = make_group(
 tag_part_meta(
     grp_vault,
     part_id="sha256_audit_vault",
-    label_en="Append-Only SHA-256 Audit Vault (X-Ray Armor)",
-    label_id="Brankas Audit SHA-256 Append-Only (Armor X-Ray)",
+    label_en="[-E1] Append-Only SHA-256 Audit Vault (X-Ray Armor)",
+    label_id="[-E1] Brankas Audit SHA-256 Append-Only (Armor X-Ray)",
     spec_en=(
         "Chains H(n) = SHA256(prev_hash || canonical_payload || actor || ts) inside the ACID transaction "
         "to catch 1-byte app-layer tampering in O(1) memory. Honest caveat: a privileged DBA with direct DB "
@@ -649,6 +657,7 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built]",
     pinout_ref="pinout_04",
+    iec_tag="-E1",
 )
 
 # Layered octagonal armor shell (housing=True -> grp_sha256_vault_shell for X-Ray reveal)
@@ -805,6 +814,38 @@ tag_part_meta(
     iec_tag="-Y1",
 )
 
+# [Rev B Proposed] KMS HMAC-SHA256 / HSM Hardware Security Seal docked on vault crown (s_matte ONLY -> +1 prim)
+grp_revb_kms = make_group("grp_revb_kms_hsm", loc=(0.0, 0.0, 0.59), parent=grp_vault)
+add_cyl("kms_seal_collar", 0.245, 0.235, 0.044, 8, (0.0, 0.0, 0.022), rot=(0.0, 0.0, math.pi / 8.0), mat=m["safety_amber"], parent=grp_revb_kms)
+add_cyl("kms_hsm_body", 0.215, 0.200, 0.145, 8, (0.0, 0.0, 0.115), rot=(0.0, 0.0, math.pi / 8.0), mat=m["panel_dark"], parent=grp_revb_kms)
+add_cyl("kms_hsm_crown", 0.175, 0.145, 0.048, 8, (0.0, 0.0, 0.210), rot=(0.0, 0.0, math.pi / 8.0), mat=m["din_grey"], parent=grp_revb_kms)
+add_cyl("kms_key_cyl", 0.068, 0.068, 0.036, 8, (0.0, 0.0, 0.248), mat=m["wire_pe_yellow"], parent=grp_revb_kms)
+add_box("kms_key_slot", (0.018, 0.058, 0.018), (0.0, 0.0, 0.268), mat=m["ic_black"], parent=grp_revb_kms, bevel=0.0)
+for ki in range(4):
+    ka = (ki / 4.0) * math.pi * 2.0
+    kx, ky = math.cos(ka) * 0.202, math.sin(ka) * 0.202
+    add_box(f"kms_worm_badge_{ki}", (0.024, 0.110, 0.056), (kx, ky, 0.115), rot=(0.0, 0.0, ka), mat=m["ctrl_dc_blue"] if (ki % 2 == 0) else m["safety_green"], parent=grp_revb_kms, bevel=0.0)
+    add_box(f"kms_tamper_tab_{ki}", (0.026, 0.042, 0.030), (math.cos(ka + math.pi * 0.25) * 0.236, math.sin(ka + math.pi * 0.25) * 0.236, 0.032), rot=(0.0, 0.0, ka + math.pi * 0.25), mat=m["safety_red"], parent=grp_revb_kms, bevel=0.0)
+merge_static_children(grp_revb_kms)
+set_hide_render_recursive(grp_revb_kms, True)
+tag_part_meta(
+    grp_revb_kms,
+    part_id="revb_kms_hsm_seal",
+    label_en="[-K2] [Rev B] KMS HMAC-SHA256 & WORM Hardware Security Seal",
+    label_id="[-K2] [Rev B] Segel Keamanan Perangkat Keras KMS HMAC-SHA256 & WORM",
+    spec_en=(
+        "[Rev B Proposed] Hardware-backed KMS/HSM signing seal & WORM immutable audit witness "
+        "closing the privileged-DBA write-access caveat on unkeyed SHA-256 chains."
+    ),
+    spec_id=(
+        "[Rev B Proposed] Segel penandatanganan KMS/HSM berbasis perangkat keras & saksi audit "
+        "WORM tak dapat diubah untuk menutup celah akses tulis DBA pada rantai SHA-256 tanpa kunci."
+    ),
+    honesty_tag="[Rev B Proposed]",
+    pinout_ref="pinout_04",
+    iec_tag="-K2",
+)
+
 # Animated RBAC/SoD data packet traveling along radial division conduit -> central vault (1 prim)
 fx_sod_packet = add_box("fx_sod_packet", (0.14, 0.11, 0.075), (1.02, 0.0, DAIS_TOP_Z + 0.11), mat=m["led_teal"], parent=root, bevel=0.012, bevel_segments=1)
 
@@ -818,8 +859,8 @@ led_core = _join_objects(core_parts, "led_sha256_core", parent=grp_vault)
 tag_part_meta(
     led_core,
     part_id="sha256_hash_core_revb",
-    label_en="SHA-256 Hash Core & [Rev B] KMS HMAC / WORM Roadmap",
-    label_id="Inti Hash SHA-256 & Peta Jalan [Rev B] KMS HMAC / WORM",
+    label_en="[-A7] SHA-256 Hash Core & [Rev B] KMS HMAC / WORM Roadmap",
+    label_id="[-A7] Inti Hash SHA-256 & Peta Jalan [Rev B] KMS HMAC / WORM",
     spec_en=(
         "Unkeyed SHA-256 core flags app-layer tampering immediately; [Rev B] closes the privileged-DBA "
         "write-access boundary with KMS-backed HMAC-SHA256 signing, WORM immutable audit sink, and external witness."
@@ -830,6 +871,7 @@ tag_part_meta(
     ),
     honesty_tag="[Rev B]",
     pinout_ref="pinout_04",
+    iec_tag="-A7",
 )
 
 # Beveled orbiting HTTP 304 Strong SHA-256 ETag cache ring (-85% payload) with radial telemetry nodes
@@ -842,8 +884,8 @@ grp_etag = make_group(
 tag_part_meta(
     grp_etag,
     part_id="http_304_etag_ring",
-    label_en="HTTP 304 Strong SHA-256 ETag Cache Ring (-85% Payload)",
-    label_id="Cincin Cache HTTP 304 Strong SHA-256 ETag (-85% Payload)",
+    label_en="[-P1] HTTP 304 Strong SHA-256 ETag Cache Ring (-85% Payload)",
+    label_id="[-P1] Cincin Cache HTTP 304 Strong SHA-256 ETag (-85% Payload)",
     spec_en=(
         "Strong deterministic SHA-256 ETag negotiation (If-None-Match -> HTTP 304 Not Modified) cuts "
         "read-dashboard payload by -85%, cleanly decoupled from mutation expected_version HTTP 409 OCC."
@@ -854,6 +896,7 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built]",
     pinout_ref="pinout_04",
+    iec_tag="-P1",
 )
 
 # Build ring flat in XY, join into fx_etag_torus (2 prims: s_metal carrier + led_teal track), then tilt cleanly

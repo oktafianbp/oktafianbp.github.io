@@ -1,4 +1,4 @@
-/* 2.5D Isometric Vector Digital Twin Runtime (Simulation) */
+/* 3D PBR Engineering Digital Twin Runtime (Simulation) */
 (function () {
   "use strict";
 
@@ -11,12 +11,17 @@
   }
 
   function syncFlowBtnLabel() {
-    var b = byId("twin-flow-btn");
-    if (!b) return;
-    var paused = document.documentElement.classList.contains("motion-paused");
     var isId = isIdLang();
-    b.setAttribute("aria-pressed", paused ? "true" : "false");
-    b.textContent = paused ? (isId ? "Lanjutkan Aliran" : "Resume Flow") : (isId ? "Jeda Aliran" : "Pause Flow");
+    var b = byId("twin-flow-btn");
+    if (b) {
+      var paused = document.documentElement.classList.contains("motion-paused");
+      b.setAttribute("aria-pressed", paused ? "true" : "false");
+      b.textContent = paused ? (isId ? "Lanjutkan Aliran" : "Resume Flow") : (isId ? "Jeda Aliran" : "Pause Flow");
+    }
+    var expBtn = byId("twin-export-json");
+    if (expBtn) {
+      expBtn.textContent = isId ? "Ekspor Snapshot (.json)" : "Export Snapshot (.json)";
+    }
   }
 
   var twinSlotByScene = {
@@ -26,13 +31,14 @@
   };
   var twinState = {
     pdkb: { cur: 50, pf: 0.85, hr: 2.0, kwh: 2944.5 },
-    solar: { hr: 12, pvW: 100, ledW: 0, soc: 93 },
-    paddy: { moist: 72, water: 8.5, green: 0.46, cls: "LCC-4 Optimal Growth" },
+    solar: { hour: 12, hr: 12, overcast: false, pvW: 100, ledW: 0, soc: 93 },
+    paddy: { moisture: 68, moist: 68, rgb: 0.46, green: 0.46, pvV: 20.60, slaV: 12.39, lteOnline: true, nbClass: "Tanah Sangat Subur", nbFertile: true, cls: "Tanah Sangat Subur" },
   };
   function emitTwinState() {
     try {
       window.dispatchEvent(new CustomEvent("obp:twin-state", {
         detail: {
+          activeTab: activeTwinScene,
           activeScene: activeTwinScene,
           pdkb: Object.assign({}, twinState.pdkb),
           solar: Object.assign({}, twinState.solar),
@@ -49,14 +55,6 @@
       try {
         window.dispatchEvent(new CustomEvent("obp:twin-flow-pause", { detail: { paused: paused } }));
       } catch (_e) {}
-    });
-  }
-
-  if (byId("twin-3d-tilt")) {
-    byId("twin-3d-tilt").addEventListener("input", function () {
-      var v = this.value;
-      if (byId("twin-3d-tilt-lbl")) byId("twin-3d-tilt-lbl").textContent = v + " deg";
-      this.setAttribute("aria-valuetext", v + " deg");
     });
   }
 
@@ -106,9 +104,9 @@
     var iEl = byId("tw-pdkb-i");
     var pfEl = byId("tw-pdkb-pf");
     var hrEl = byId("tw-pdkb-hr");
-    var cur = Number((iEl && iEl.value) || 50);
-    var pf = Number((pfEl && pfEl.value) || 0.85);
-    var hr = Number((hrEl && hrEl.value) || 2.0);
+    var cur = (iEl && iEl.value !== "" && iEl.value != null) ? Number(iEl.value) : 50;
+    var pf = (pfEl && pfEl.value !== "" && pfEl.value != null) ? Number(pfEl.value) : 0.85;
+    var hr = (hrEl && hrEl.value !== "" && hrEl.value != null) ? Number(hrEl.value) : 2.0;
     if (byId("tw-pdkb-i-lbl")) byId("tw-pdkb-i-lbl").textContent = cur.toFixed(1);
     if (byId("tw-pdkb-pf-lbl")) byId("tw-pdkb-pf-lbl").textContent = pf.toFixed(2);
     if (byId("tw-pdkb-hr-lbl")) byId("tw-pdkb-hr-lbl").textContent = hr.toFixed(1);
@@ -133,27 +131,33 @@
 
   function updateSolar() {
     var hrEl = byId("tw-solar-hr");
-    var hr = Number((hrEl && hrEl.value) || 12);
+    var ovEl = byId("tw-solar-overcast");
+    var hr = (hrEl && hrEl.value !== "" && hrEl.value != null) ? Number(hrEl.value) : 12;
+    var overcast = Boolean(ovEl && ovEl.checked);
     var isId = isIdLang();
     if (byId("tw-solar-hr-lbl")) byId("tw-solar-hr-lbl").textContent = ("00" + hr).slice(-2);
     if (hrEl) hrEl.setAttribute("aria-valuetext", ("00" + hr).slice(-2) + ":00 WIB");
     var isDay = hr >= 6 && hr <= 17;
-    var pvW = isDay ? Math.round(100 * Math.sin(((hr - 6) / 11) * Math.PI)) : 0;
+    var pvPeak = overcast ? 35 : 100;
+    var pvW = isDay ? Math.round(pvPeak * Math.sin(((hr - 6) / 11) * Math.PI)) : 0;
     var ledW = isDay ? 0 : 30;
-    var nightHr = hr >= 18 ? (hr - 17) : (hr + 7);
-    var soc = isDay ? Math.min(100, 59 + Math.round((hr - 6) * 3.8)) : Math.max(59, Math.round(100 - nightHr * 3.2));
+    var nightStep = hr >= 18 ? (hr - 18) : (hr + 6);
+    var soc = isDay
+      ? Math.min(96, 58 + Math.round((hr - 6) * (overcast ? 1.8 : 3.45)))
+      : Math.max(58, Math.round(92 - nightStep * (overcast ? 3.5 : 3.09)));
     if (byId("tw-solar-watts")) byId("tw-solar-watts").textContent = "+" + pvW + " W PV / " + ledW + " W LED (Sim)";
     if (byId("tw-solar-soc")) byId("tw-solar-soc").textContent = soc + "% (Sim)";
-    if (byId("twin-solar-sky")) byId("twin-solar-sky").setAttribute("fill", isDay ? "#102136" : "#070B10");
-    if (byId("twin-solar-sun")) byId("twin-solar-sun").setAttribute("fill", isDay ? "#FDE68A" : "#64748B");
+    if (byId("twin-solar-sky")) byId("twin-solar-sky").setAttribute("fill", isDay ? (overcast ? "#16202C" : "#102136") : "#070B10");
+    if (byId("twin-solar-sun")) byId("twin-solar-sun").setAttribute("fill", isDay ? (overcast ? "#94A3B8" : "#FDE68A") : "#64748B");
     if (byId("twin-led-glow")) byId("twin-led-glow").setAttribute("fill", isDay ? "rgba(100,116,139,0.12)" : "rgba(253, 230, 138, 0.42)");
     if (byId("twin-solar-svg-txt")) {
       byId("twin-solar-svg-txt").textContent = (isId ? "[SIMULASI] " : "[SIMULATION] ") + ("00" + hr).slice(-2) + ":00 WIB · PV " + pvW + " W · LED " + (isDay ? (isId ? "MATI (0 W Siang)" : "OFF (0 W Day)") : (isId ? "MENYALA (" + ledW + " W Malam)" : "ON (" + ledW + " W Night)"));
     }
-    twinState.solar = { hr: hr, pvW: pvW, ledW: ledW, soc: soc };
+    twinState.solar = { hour: hr, hr: hr, overcast: overcast, pvW: pvW, ledW: ledW, soc: soc };
     emitTwinState();
   }
   if (byId("tw-solar-hr")) byId("tw-solar-hr").addEventListener("input", updateSolar);
+  if (byId("tw-solar-overcast")) byId("tw-solar-overcast").addEventListener("change", updateSolar);
 
   var CITATIONS = {
     ieee: 'H. N. P. Wisudawan, O. B. Prakosa et al., "Implementasi Penerangan Jalan Umum Berbasis Panel Surya untuk Optimalisasi Infrastruktur Desa," JUPAMU, vol. 1, no. 3, May 2026, doi: 10.66031/jupamu.v1i3.297.',
@@ -175,48 +179,88 @@
   }
   function updatePaddy() {
     var mEl = byId("tw-pad-moist");
-    var wEl = byId("tw-pad-water");
-    var gEl = byId("tw-pad-green");
+    var gEl = byId("tw-pad-rgb") || byId("tw-pad-green");
+    var pvEl = byId("tw-pad-pv") || byId("tw-pad-irrad");
+    var lteEl = byId("tw-pad-lte");
     var isId = isIdLang();
-    var moist = Number((mEl && mEl.value) || 72);
-    var water = Number((wEl && wEl.value) || 8.5);
-    var green = Number((gEl && gEl.value) || 0.46);
-    if (byId("tw-pad-moist-lbl")) byId("tw-pad-moist-lbl").textContent = moist.toFixed(0);
-    if (byId("tw-pad-water-lbl")) byId("tw-pad-water-lbl").textContent = water.toFixed(1);
-    if (byId("tw-pad-green-lbl")) byId("tw-pad-green-lbl").textContent = green.toFixed(2);
-    if (mEl) mEl.setAttribute("aria-valuetext", moist.toFixed(0) + "%");
-    if (wEl) wEl.setAttribute("aria-valuetext", water.toFixed(1) + " cm");
-    if (gEl) gEl.setAttribute("aria-valuetext", green.toFixed(2));
 
-    var classes = [
-      { name: isId ? "LCC-4 Pertumbuhan Optimal" : "LCC-4 Optimal Growth", m: [74, 10, 0.48], s: [12, 4.5, 0.06] },
-      { name: isId ? "LCC-2 Defisit Nitrogen" : "LCC-2 Nitrogen Deficient", m: [66, 9, 0.31], s: [14, 5.0, 0.05] },
-      { name: isId ? "Peringatan Irigasi / Genangan" : "Irrigation / Flood Alert", m: [42, 2.5, 0.38], s: [18, 3.0, 0.08] },
-    ];
-    if (water > 20.0) {
-      if (byId("tw-pad-class")) byId("tw-pad-class").textContent = isId ? "PERINGATAN TINGGI AIR > 20 cm (Sim)" : "DEPTH > 20 cm ALERT (Sim)";
-      if (byId("twin-paddy-svg-txt")) byId("twin-paddy-svg-txt").textContent = (isId ? "[SIM] TINGGI AIR > 20 cm (" : "[SIM] WATER LEVEL > 20 cm ALERT (") + water.toFixed(1) + " cm)";
-      twinState.paddy = { moist: moist, water: water, green: green, cls: "DEPTH > 20 cm ALERT" };
-      emitTwinState();
-      return;
+    var moist = (mEl && mEl.value !== "" && mEl.value != null) ? Number(mEl.value) : 68;
+    if (!Number.isFinite(moist)) moist = 68;
+    var rawRgb = (gEl && gEl.value !== "" && gEl.value != null) ? Number(gEl.value) : 0.46;
+    if (!Number.isFinite(rawRgb)) rawRgb = 0.46;
+    var rgbRatio = rawRgb > 1 ? Math.max(0, Math.min(1, rawRgb / 255)) : Math.max(0, Math.min(1, rawRgb));
+
+    var pvIrrad = 80;
+    var pvV = 20.60;
+    if (pvEl) {
+      var rawPv = Number(pvEl.value);
+      if (Number.isFinite(rawPv)) {
+        if (rawPv >= 12 && rawPv <= 25 && Number(pvEl.max || 100) <= 25) {
+          pvV = rawPv;
+          pvIrrad = Math.max(0, Math.min(100, Math.round(((pvV - 17.36) / (21.41 - 17.36)) * 100)));
+        } else {
+          pvIrrad = Math.max(0, Math.min(100, rawPv));
+          pvV = 17.36 + (pvIrrad / 100) * (21.41 - 17.36);
+        }
+      }
     }
-    var logs = classes.map(function (c) {
-      return gaussLogLik(moist, c.m[0], c.s[0]) + gaussLogLik(water, c.m[1], c.s[1]) + gaussLogLik(green, c.m[2], c.s[2]);
-    });
-    var mx = Math.max.apply(null, logs);
-    var exps = logs.map(function (v) { return Math.exp(v - mx); });
-    var sum = exps.reduce(function (a, b) { return a + b; }, 0);
-    var bestIdx = 0;
-    for (var i = 1; i < exps.length; i += 1) { if (exps[i] > exps[bestIdx]) bestIdx = i; }
-    var probPct = Math.round((exps[bestIdx] / sum) * 100);
-    if (byId("tw-pad-class")) byId("tw-pad-class").textContent = classes[bestIdx].name + " (" + probPct + "% Sim)";
-    if (byId("twin-paddy-svg-txt")) byId("twin-paddy-svg-txt").textContent = "[SIM] GAUSSIAN NB: " + classes[bestIdx].name.toUpperCase() + " · " + probPct + "%";
-    twinState.paddy = { moist: moist, water: water, green: green, cls: classes[bestIdx].name };
+    var slaV = 11.56 + (pvIrrad / 100) * (12.60 - 11.56);
+    var lteOnline = lteEl ? Boolean(lteEl.checked) : true;
+
+    if (byId("tw-pad-moist-lbl")) byId("tw-pad-moist-lbl").textContent = moist.toFixed(0);
+    if (byId("tw-pad-green-lbl")) byId("tw-pad-green-lbl").textContent = isId ? rgbRatio.toFixed(2).replace(".", ",") : rgbRatio.toFixed(2);
+    if (byId("tw-pad-rgb-lbl")) byId("tw-pad-rgb-lbl").textContent = isId ? rgbRatio.toFixed(2).replace(".", ",") : rgbRatio.toFixed(2);
+    if (byId("tw-pad-pv-lbl")) byId("tw-pad-pv-lbl").textContent = isId ? pvV.toFixed(2).replace(".", ",") : pvV.toFixed(2);
+    if (mEl) mEl.setAttribute("aria-valuetext", moist.toFixed(0) + "%");
+    if (gEl) gEl.setAttribute("aria-valuetext", rgbRatio.toFixed(2));
+    if (pvEl) pvEl.setAttribute("aria-valuetext", pvV.toFixed(2) + " V");
+
+    // Verified Thesis 2-Class Q10 Naive Bayes (NB_NUM_CLASSES=2, 56 B RAM, FC-28 93.34% n=50, TCS3200 RGB)
+    var fertile = moist >= 45 && moist <= 80 && rgbRatio >= 0.34;
+    var logFertile = gaussLogLik(moist, 64, 13) + gaussLogLik(rgbRatio, 0.46, 0.08);
+    var logLess = gaussLogLik(moist, moist > 80 ? 90 : 32, 16) + gaussLogLik(rgbRatio, 0.28, 0.10);
+    var mx = Math.max(logFertile, logLess);
+    var pFertile = Math.exp(logFertile - mx);
+    var pLess = Math.exp(logLess - mx);
+    var confPct = Math.round((fertile ? Math.max(pFertile, pLess) : Math.max(pLess, 0.55 * (pFertile + pLess))) / (pFertile + pLess) * 100);
+    confPct = Math.max(52, Math.min(99, confPct));
+
+    var nbClass = fertile ? "Tanah Sangat Subur" : "Tanah Kurang Subur";
+    var nbLabel = fertile
+      ? (isId ? "Tanah Sangat Subur" : "Tanah Sangat Subur (Fertile)")
+      : (isId ? "Tanah Kurang Subur" : "Tanah Kurang Subur (Less Fertile)");
+    var linkTxt = lteOnline
+      ? "SIM7000E 4G LTE"
+      : (isId ? "MicroSD SPI (Cadangan 30 s)" : "MicroSD SPI (30 s Failover)");
+    var accStr = isId ? "93,34%" : "93.34%";
+
+    if (byId("tw-pad-class")) {
+      byId("tw-pad-class").textContent = nbLabel + " · Q10 NB (" + confPct + "% Sim · FC-28 " + accStr + ")";
+    }
+    if (byId("tw-pad-link")) {
+      byId("tw-pad-link").textContent = linkTxt;
+    }
+    if (byId("twin-paddy-svg-txt")) {
+      byId("twin-paddy-svg-txt").textContent = "[SIM] Q10 2-CLASS NB: " + nbClass.toUpperCase() + " · " + linkTxt;
+    }
+    twinState.paddy = {
+      moisture: moist,
+      moist: moist,
+      rgb: Number(rgbRatio.toFixed(2)),
+      green: Number(rgbRatio.toFixed(2)),
+      pvV: Number(pvV.toFixed(2)),
+      slaV: Number(slaV.toFixed(2)),
+      lteOnline: lteOnline,
+      nbClass: nbClass,
+      nbFertile: fertile,
+      cls: nbClass,
+    };
     emitTwinState();
   }
-  ["tw-pad-moist", "tw-pad-water", "tw-pad-green"].forEach(function (id) {
+  ["tw-pad-moist", "tw-pad-rgb", "tw-pad-green", "tw-pad-pv", "tw-pad-irrad"].forEach(function (id) {
     if (byId(id)) byId(id).addEventListener("input", updatePaddy);
   });
+  if (byId("tw-pad-lte")) byId("tw-pad-lte").addEventListener("change", updatePaddy);
 
   if (byId("twin-export-json")) {
     byId("twin-export-json").addEventListener("click", function () {
@@ -226,21 +270,28 @@
         simulated: true,
         active_scene: activeTwinScene,
         scene_a_pdkb_20kv: {
-          current_a: Number((byId("tw-pdkb-i") && byId("tw-pdkb-i").value) || 50),
-          power_factor: Number((byId("tw-pdkb-pf") && byId("tw-pdkb-pf").value) || 0.85),
-          duration_h: Number((byId("tw-pdkb-hr") && byId("tw-pdkb-hr").value) || 2.0),
+          current_a: twinState.pdkb.cur,
+          power_factor: twinState.pdkb.pf,
+          duration_h: twinState.pdkb.hr,
           computed_load_label: byId("tw-pdkb-kwh") ? byId("tw-pdkb-kwh").textContent : "",
         },
         scene_b_solar_led: {
-          wib_hour: Number((byId("tw-solar-hr") && byId("tw-solar-hr").value) || 12),
+          wib_hour: twinState.solar.hour,
+          overcast: twinState.solar.overcast,
+          pv_w: twinState.solar.pvW,
+          soc_pct: twinState.solar.soc,
           dispatch_label: byId("tw-solar-watts") ? byId("tw-solar-watts").textContent : "",
           battery_soc_label: byId("tw-solar-soc") ? byId("tw-solar-soc").textContent : "",
         },
         scene_c_paddy_nb: {
-          moisture_pct: Number((byId("tw-pad-moist") && byId("tw-pad-moist").value) || 72),
-          water_depth_cm: Number((byId("tw-pad-water") && byId("tw-pad-water").value) || 8.5),
-          green_ratio: Number((byId("tw-pad-green") && byId("tw-pad-green").value) || 0.46),
-          predicted_class: byId("tw-pad-class") ? byId("tw-pad-class").textContent : "",
+          model: "Q10 2-Class Naive Bayes (FC-28 93.34%, n=50, TCS3200 RGB)",
+          moisture_pct: twinState.paddy.moisture,
+          tcs3200_rgb_ratio: twinState.paddy.rgb,
+          pv_voltage_v: twinState.paddy.pvV,
+          sla_voltage_v: twinState.paddy.slaV,
+          lte_online: twinState.paddy.lteOnline,
+          failover_mode: twinState.paddy.lteOnline ? "SIM7000E 4G LTE" : "MicroSD SPI 30 s",
+          predicted_class: twinState.paddy.nbClass,
         },
       };
       var blob = new Blob([JSON.stringify(snap, null, 2) + "\n"], { type: "application/json;charset=utf-8" });

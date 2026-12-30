@@ -351,6 +351,42 @@ dialog:modal {
   background: #0B121A;
 }
 
+#studio-3d-fullscreen-dialog .pbr-view-bar [data-pbr-fullscreen],
+#studio-3d-fullscreen-dialog .pbr-view-bar [data-pbr-reset],
+#studio-3d-fullscreen-dialog .webgl-stage-actions [data-pbr-fullscreen],
+#studio-3d-fullscreen-dialog .webgl-stage-actions [data-pbr-reset] {
+  display: none;
+}
+
+.pbr-part-chip {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+  padding: 5px 8px;
+  max-width: 100%;
+  height: auto;
+}
+
+.pbr-iec-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #122B27;
+  border: 1px solid #2A6459;
+  color: #5EEAD4;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
 .pbr-glb-error-pill,
 .pbr-ctx-status {
   position: absolute;
@@ -417,6 +453,30 @@ html[data-3d-mode="eco"] .showcase-3d-canvas {
   max-width: 100%;
 }
 
+@media (max-width: 1023px) {
+  .pbr-view-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .pbr-view-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .pbr-view-bar > .pbr-view-btn,
+  .pbr-view-bar > .webgl-ctrl-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+}
+
 a.pbr-view-btn {
   display: inline-flex;
   align-items: center;
@@ -474,6 +534,11 @@ a.pbr-view-btn {
   color: #FFFFFF;
   outline: 2px solid #5EEAD4;
   outline-offset: 2px;
+}
+
+.studio-preview-card picture {
+  display: block;
+  width: 100%;
 }
 
 .studio-preview-thumb {
@@ -695,26 +760,20 @@ a.pbr-view-btn {
 }
 
 .ios-app-pbr-box {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 56px;
-  height: 44px;
-  border-radius: 7px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
   overflow: hidden;
-  border: 1px solid rgba(94, 234, 212, 0.35);
-  background: #0C131C;
-  pointer-events: none;
+  border: 1px solid rgba(94, 234, 212, 0.28);
+  background: #0B1017;
+  margin-bottom: 10px;
 }
 
 .ios-app-pbr-canvas {
   display: block;
   width: 100%;
   height: 100%;
-}
-
-html[data-3d-mode="eco"] .ios-app-pbr-box {
-  display: none;
 }
 
 .java-career-stage {

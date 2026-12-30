@@ -434,8 +434,8 @@
         "0 Insiden HSE/K3 · Nol Padam"
       ],
       "cover_caption": "Perbandingan SAIDI bulanan IEEE 1366 tahun 2024 (Jendela A: Jan + Mar-Jun, 5 bulan ber-baseline lengkap)",
-      "live_app_label": "Simulasi Grid 2.5D",
-      "live_app_cta": "Buka Simulasi Grid 2.5D",
+      "live_app_label": "Simulasi Grid 3D PBR",
+      "live_app_cta": "Buka Simulasi Grid 3D PBR",
       "cv_track": {
         "label": "Master CV Utuh (ID, PDF Langsung)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf"
@@ -775,8 +775,8 @@
         "DOI JUPAMU 10.66031"
       ],
       "cover_caption": "Titik penerangan LED tenaga surya terpasang di RTH Cingkrang, Gunung Kidul (KKN UII)",
-      "live_app_label": "Simulasi Surya 2.5D",
-      "live_app_cta": "Buka Simulasi Surya 2.5D (Sim)",
+      "live_app_label": "Simulasi Surya 3D PBR",
+      "live_app_cta": "Buka Simulasi Surya 3D PBR (Sim)",
       "cv_track": {
         "label": "Master CV Utuh (ID, PDF Langsung)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf"
@@ -1824,8 +1824,8 @@
         "UII DSpace 123456789/58423"
       ],
       "cover_caption": "Tiang telemetri sawah tenaga surya 2,2 m terpasang di lapangan (Skripsi S1 UII, tim 2 orang)",
-      "live_app_label": "Simulasi Sawah 2.5D",
-      "live_app_cta": "Buka Simulasi Sawah 2.5D (Sim)",
+      "live_app_label": "Simulasi Sawah 3D PBR",
+      "live_app_cta": "Buka Simulasi Sawah 3D PBR (Sim)",
       "cv_track": {
         "label": "Master CV Utuh (ID, PDF Langsung)",
         "url": "https://oktafianbp.github.io/assets/docs/CV_Oktafian_Bayu_Prakosa_Master_ID.pdf"

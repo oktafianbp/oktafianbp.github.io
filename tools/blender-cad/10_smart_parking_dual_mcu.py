@@ -465,22 +465,24 @@ tag_part_meta(
 tag_part_meta(
     grp_deck,
     part_id="smart_parking_deck",
-    label_en="2-Bay Smart Parking Deck & 4-Sensor Array (TCRT5000 A1, SW-420 D7, DHT22 D6, LDR A0)",
-    label_id="Dek Parkir Pintar 2-Slot & Larik 4 Sensor (TCRT5000 A1, SW-420 D7, DHT22 D6, LDR A0)",
+    label_en="[-B1/-B2/-BT1] 2-Bay Smart Parking Deck & 4-Sensor Array (TCRT5000 A1, SW-420 D7, DHT22 D6, LDR A0)",
+    label_id="[-B1/-B2/-BT1] Dek Parkir Pintar 2-Slot & Larik 4 Sensor (TCRT5000 A1, SW-420 D7, DHT22 D6, LDR A0)",
     spec_en="[As-Built] 2-bay diorama with floor TCRT5000 reflective IR pods (A1: Clear > 850, Occupied <= 850 -> LED D10; 100.00% Sim; Rev B decouples shared pinIRd=6 to D5), curb SW-420 vibration (D7 -> LED D11 + buzzer D12) & DHT22 thermal sensor (D6 >= 32.0 °C -> LED D8), and LDR dusk-to-dawn streetlight (A0 >= 600 -> D9).",
     spec_id="[As-Built] Diorama 2 slot dengan pod IR reflektif TCRT5000 lantai (A1: Kosong > 850, Terisi <= 850 -> LED D10; Sim 100,00%; Rev B memisahkan pinIRd=6 ke D5), sensor getar SW-420 (D7 -> LED D11 + buzzer D12) & suhu DHT22 (D6 >= 32,0 °C -> LED D8) tepi jalan, serta lampu LDR otomatis (A0 >= 600 -> D9).",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_09",
+    iec_tag="-B1/-B2/-BT1",
 )
 tag_part_meta(
     led_lamp,
     part_id="ldr_streetlight_d9",
-    label_en="LDR Dusk-to-Dawn Streetlight (A0 -> D9)",
-    label_id="Lampu Jalan Otomatis LDR (A0 -> D9)",
+    label_en="[-E1] LDR Dusk-to-Dawn Streetlight (A0 -> D9)",
+    label_id="[-E1] Lampu Jalan Otomatis LDR (A0 -> D9)",
     spec_en="[As-Built] Overhead cobra-head LED luminaire driven by Arduino UNO D9 when the top-mounted NEMA LDR photoresistor dome reading on A0 (pin 14) reaches >= 600 for automatic night illumination.",
     spec_id="[As-Built] Luminer LED kepala kobra yang dikendalikan Arduino UNO D9 saat pembacaan kubah fotosel LDR NEMA pada A0 (pin 14) mencapai >= 600 untuk pencahayaan parkir malam otomatis.",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_09",
+    iec_tag="-E1",
 )
 
 # ------------------------------------------------------------------
@@ -659,31 +661,32 @@ for hz in (-0.128, 0.128):
     add_box(f"esp_pins_{hz:.3f}", (0.016, 0.43, 0.008), (ESP_X - 0.064, ESP_Y + 0.01, ESP_Z + hz), mat=m["brass"], parent=grp_mcu, bevel=0.0)
 add_box("esp_uart_plug", (0.038, 0.058, 0.032), (ESP_X - 0.068, ESP_Y + 0.12, ESP_Z - 0.128), mat=m["ic_black"], parent=grp_mcu, bevel=0.0)
 
-# --- 3C. [Rev B] 1 kOhm / 2 kOhm 5 V -> 3.3 V UART Divider Board + 9,600 bps Jumper Harness ---
-add_box("uart_div_board", (0.026, 0.25, 0.155), (0.28, 0.29, 0.07), mat=m["safety_amber"], parent=grp_mcu, bevel=0.0)
+# --- 3C. [Rev B] Toggleable 1 kOhm / 2 kOhm 5 V -> 3.3 V UART Divider Board (s_matte ONLY -> +1 prim, hide_render=True) ---
+grp_revb_uart = make_group("grp_revb_uart_divider", loc=(0.0, 0.0, 0.0), parent=grp_mcu)
+add_box("uart_div_board", (0.026, 0.25, 0.155), (0.28, 0.29, 0.07), mat=m["safety_amber"], parent=grp_revb_uart, bevel=0.0)
 for dy in (0.19, 0.39):
-    add_cyl(f"uart_div_st_{dy:.2f}", 0.010, 0.010, 0.048, 6, (0.312, dy, 0.07), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_mcu)
+    add_cyl(f"uart_div_st_{dy:.2f}", 0.010, 0.010, 0.048, 6, (0.312, dy, 0.07), (0, math.pi * 0.5, 0), mat=m["white_paint"], parent=grp_revb_uart)
 # Axial resistors: R1 = 1 kOhm (Brown-Black-Red) at y=0.225, R2 = 2 kOhm (Red-Black-Red) at y=0.355
 for ri, (ry, band1_mat) in enumerate(((0.225, m["wire_l1_brown"]), (0.355, m["ctrl_ac_red"]))):
-    add_cyl(f"uart_res_{ri}", 0.017, 0.017, 0.078, 8, (0.244, ry, 0.088), mat=m["white_paint"], parent=grp_mcu)
-    add_cyl(f"uart_res_b1_{ri}", 0.0185, 0.0185, 0.012, 8, (0.244, ry, 0.110), mat=band1_mat, parent=grp_mcu)
-    add_cyl(f"uart_res_b2_{ri}", 0.0185, 0.0185, 0.012, 8, (0.244, ry, 0.090), mat=m["ic_black"], parent=grp_mcu)
-    add_cyl(f"uart_res_b3_{ri}", 0.0185, 0.0185, 0.012, 8, (0.244, ry, 0.070), mat=m["ctrl_ac_red"], parent=grp_mcu)
+    add_cyl(f"uart_res_{ri}", 0.017, 0.017, 0.078, 8, (0.244, ry, 0.088), mat=m["white_paint"], parent=grp_revb_uart)
+    add_cyl(f"uart_res_b1_{ri}", 0.0185, 0.0185, 0.012, 8, (0.244, ry, 0.110), mat=band1_mat, parent=grp_revb_uart)
+    add_cyl(f"uart_res_b2_{ri}", 0.0185, 0.0185, 0.012, 8, (0.244, ry, 0.090), mat=m["ic_black"], parent=grp_revb_uart)
+    add_cyl(f"uart_res_b3_{ri}", 0.0185, 0.0185, 0.012, 8, (0.244, ry, 0.070), mat=m["ctrl_ac_red"], parent=grp_revb_uart)
     for lz in (0.036, 0.136):
-        add_box(f"uart_res_lead_{ri}_{lz:.3f}", (0.036, 0.008, 0.008), (0.258, ry, lz), mat=m["brushed_alu"], parent=grp_mcu, bevel=0.0)
+        add_box(f"uart_res_lead_{ri}_{lz:.3f}", (0.036, 0.008, 0.008), (0.258, ry, lz), mat=m["din_grey"], parent=grp_revb_uart, bevel=0.0)
 # 3-pin green screw terminal block (5V_TX | 3V3_DIV | GND)
-add_box("uart_term_blk", (0.044, 0.138, 0.042), (0.244, 0.29, 0.006), mat=m["safety_green"], parent=grp_mcu, bevel=0.0)
+add_box("uart_term_blk", (0.044, 0.138, 0.042), (0.244, 0.29, 0.006), mat=m["safety_green"], parent=grp_revb_uart, bevel=0.0)
 for si, sy in enumerate((0.245, 0.290, 0.335)):
-    add_cyl(f"uart_term_scr_{si}", 0.009, 0.009, 0.012, 6, (0.218, sy, 0.006), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_mcu)
+    add_cyl(f"uart_term_scr_{si}", 0.009, 0.009, 0.012, 6, (0.218, sy, 0.006), (0, math.pi * 0.5, 0), mat=m["din_grey"], parent=grp_revb_uart)
 
-# Physical 9,600 bps UART Jumper Harness (TX 5 V -> Divider -> 3.33 V RX, RX return, Common GND)
+# Physical 9,600 bps UART Divider Jumper Harness (TX 5 V -> Divider -> 3.33 V RX)
 add_tube_path(
     "uart_tx_5v_wire",
     [(UNO_X - 0.072, UNO_Y + 0.19, UNO_Z + 0.20), (0.175, 0.14, 0.02), (0.222, 0.245, 0.006)],
     radius=0.009,
     segs_rad=5,
     mat=m["ctrl_interlock_orange"],
-    parent=grp_mcu,
+    parent=grp_revb_uart,
 )
 add_tube_path(
     "uart_tx_3v3_wire",
@@ -691,8 +694,23 @@ add_tube_path(
     radius=0.009,
     segs_rad=5,
     mat=m["safety_amber"],
-    parent=grp_mcu,
+    parent=grp_revb_uart,
 )
+merge_static_children(grp_revb_uart)
+set_hide_render_recursive(grp_revb_uart, True)
+tag_part_meta(
+    grp_revb_uart,
+    part_id="revb_uart_divider_board",
+    label_en="[-R1] [Rev B] 1 kOhm / 2 kOhm UART Level-Shifter Board",
+    label_id="[-R1] [Rev B] Papan Pembagi Level UART 1 kOhm / 2 kOhm",
+    spec_en="[Rev B Proposed] Dedicated 1 kOhm / 2 kOhm resistive divider daughterboard clamping Arduino UNO 5 V D2 TX down to 3.33 V before ESP8266 GPIO 14 RX, paired with D6/D5 pinIRd conflict decoupling.",
+    spec_id="[Rev B Proposed] Papan pembagi resistif 1 kOhm / 2 kOhm terpisah yang menurunkan TX 5 V Arduino UNO D2 menjadi 3,33 V ke RX ESP8266 GPIO 14, sekaligus memisahkan konflik pinIRd D6 ke D5.",
+    honesty_tag="[Rev B Proposed]",
+    pinout_ref="pinout_09",
+    iec_tag="-R1",
+)
+
+# As-Built Direct RX Return & Common GND Harness on main subplate
 add_tube_path(
     "uart_rx_ret_wire",
     [(ESP_X - 0.068, ESP_Y + 0.14, ESP_Z - 0.128), (0.155, 0.09, 0.11), (UNO_X - 0.072, UNO_Y + 0.22, UNO_Z + 0.20)],
@@ -703,7 +721,7 @@ add_tube_path(
 )
 add_tube_path(
     "uart_gnd_wire",
-    [(UNO_X - 0.055, UNO_Y + 0.12, UNO_Z - 0.20), (0.190, 0.335, -0.14), (0.222, 0.335, 0.006), (0.185, 0.335, 0.18), (ESP_X - 0.055, ESP_Y + 0.18, ESP_Z - 0.128)],
+    [(UNO_X - 0.055, UNO_Y + 0.12, UNO_Z - 0.20), (0.190, 0.14, -0.10), (0.185, 0.16, 0.12), (ESP_X - 0.055, ESP_Y + 0.18, ESP_Z - 0.128)],
     radius=0.009,
     segs_rad=5,
     mat=m["wire_l2_black"],
@@ -786,52 +804,57 @@ tag_part_meta(
 tag_part_meta(
     grp_mcu,
     part_id="dual_mcu_enclosure",
-    label_en="Dual-MCU IP65 Enclosure (Arduino UNO 5 V + ESP8266 3.3 V)",
-    label_id="Enklosur IP65 Dual-MCU (Arduino UNO 5 V + ESP8266 3,3 V)",
+    label_en="[-A1/-A2] Dual-MCU IP65 Enclosure (Arduino UNO 5 V + ESP8266 3.3 V)",
+    label_id="[-A1/-A2] Enklosur IP65 Dual-MCU (Arduino UNO 5 V + ESP8266 3,3 V)",
     spec_en="[As-Built] Industrial IP65 cabinet with X-Ray shell housing Arduino UNO R3 (5 V sensor/alert master, USB-B, D2/D3 UART), ESP8266 NodeMCU (3.3 V Wi-Fi bridge, ESP-12E RF shield, GPIO 14/12), D12 piezo buzzer, DIN terminals, and front D8/D10/D11 LED bar.",
     spec_id="[As-Built] Kabinet industri IP65 bercangkang X-Ray berisi Arduino UNO R3 (master sensor/aktuator 5 V, USB-B, UART D2/D3), ESP8266 NodeMCU (jembatan Wi-Fi 3,3 V, pelindung RF ESP-12E, GPIO 14/12), buzzer piezo D12, terminal DIN, dan bilah LED D8/D10/D11.",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_09",
+    iec_tag="-A1/-A2",
 )
 tag_part_meta(
     fx_uart,
     part_id="revb_uart_level_shifter",
-    label_en="9,600 bps UART Bridge & 1 kOhm / 2 kOhm Level Shifter",
-    label_id="Jembatan UART 9.600 bps & Pembagi Tegangan 1 kOhm / 2 kOhm",
+    label_en="[-W1] 9,600 bps UART Bridge & 1 kOhm / 2 kOhm Level Shifter",
+    label_id="[-W1] Jembatan UART 9.600 bps & Pembagi Tegangan 1 kOhm / 2 kOhm",
     spec_en="[Rev B] 9,600 bps 8N1 SoftwareSerial link from Arduino UNO D2 (5 V TX) through a 1 kOhm / 2 kOhm voltage divider (3.33 V) to ESP8266 GPIO 14 (RX), paired with GPIO 12 (TX) -> UNO D3 (RX) return and common GND.",
     spec_id="[Rev B] Jalur SoftwareSerial 9.600 bps 8N1 dari Arduino UNO D2 (TX 5 V) melalui pembagi tegangan 1 kOhm / 2 kOhm (3,33 V) ke ESP8266 GPIO 14 (RX), dipadukan jalur balik GPIO 12 (TX) -> UNO D3 (RX) serta GND bersama.",
     honesty_tag="[Rev B]",
     pinout_ref="pinout_09",
+    iec_tag="-W1",
 )
 tag_part_meta(
     led_occ,
     part_id="led_bay_occupied_d10",
-    label_en="Bay Occupied Indicator LED (D10 - Red)",
-    label_id="LED Indikator Slot Terisi (D10 - Merah)",
+    label_en="[-H2] Bay Occupied Indicator LED (D10 - Red)",
+    label_id="[-H2] LED Indikator Slot Terisi (D10 - Merah)",
     spec_en="[As-Built] Driven HIGH by Arduino UNO D10 (led) when floor TCRT5000 A1 ADC reading drops <= 850 (vehicle parked in bay; 100.00% Sim).",
     spec_id="[As-Built] Aktif HIGH oleh Arduino UNO D10 (led) saat pembacaan ADC TCRT5000 A1 lantai turun <= 850 (kendaraan terparkir di slot; Sim 100,00%).",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_09",
+    iec_tag="-H2",
 )
 tag_part_meta(
     led_free,
     part_id="led_shock_warn_d11",
-    label_en="SW-420 Shock Indicator LED (D11) & Buzzer (D12)",
-    label_id="LED Indikator Getaran SW-420 (D11) & Buzzer (D12)",
+    label_en="[-H3] SW-420 Shock Indicator LED (D11) & Buzzer (D12)",
+    label_id="[-H3] LED Indikator Getaran SW-420 (D11) & Buzzer (D12)",
     spec_en="[As-Built] Driven HIGH by Arduino UNO D11 (ledgetar) paired with D12 piezo buzzer (1,000 ms) whenever SW-420 vibration input D7 reads HIGH.",
     spec_id="[As-Built] Aktif HIGH oleh Arduino UNO D11 (ledgetar) bersama buzzer piezo D12 (1.000 ms) saat input getaran SW-420 D7 membaca HIGH.",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_09",
+    iec_tag="-H3",
 )
 tag_part_meta(
     led_therm,
     part_id="led_thermal_warn_d8",
-    label_en="DHT22 Thermal Warning LED (D8 >= 32.0 °C)",
-    label_id="LED Peringatan Suhu DHT22 (D8 >= 32,0 °C)",
+    label_en="[-H4] DHT22 Thermal Warning LED (D8 >= 32.0 °C)",
+    label_id="[-H4] LED Peringatan Suhu DHT22 (D8 >= 32,0 °C)",
     spec_en="[As-Built] Driven HIGH by Arduino UNO D8 (led3) whenever DHT22 (D6) temperature reaches >= 32.0 °C.",
     spec_id="[As-Built] Aktif HIGH oleh Arduino UNO D8 (led3) saat suhu DHT22 (D6) mencapai >= 32,0 °C.",
     honesty_tag="[As-Built]",
     pinout_ref="pinout_09",
+    iec_tag="-H4",
 )
 
 export_glb(OUT)

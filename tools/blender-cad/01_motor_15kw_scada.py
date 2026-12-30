@@ -76,6 +76,16 @@ BACK_Y = 0.56
 root = make_group("grp_root_motor")
 
 
+def unify_static_shader(group_empty, target_mat, keep_prefixes=("led_", "fx_", "grp_", "inst_", "act_", "lcd_")):
+    """Unifies static vertex-colored mesh children onto one shared shader while preserving Col RGB."""
+    vcol_shaders = {"mat_cad_metal", "mat_cad_matte", "mat_cad_gloss"}
+    for ch in group_empty.children:
+        if ch.type != "MESH" or ch.children or ch.name.startswith(keep_prefixes) or bool(ch.get("housing")):
+            continue
+        if ch.data and ch.data.materials and ch.data.materials[0] and ch.data.materials[0].name in vcol_shaders:
+            ch.data.materials[0] = target_mat
+
+
 def join_as_single_mesh(objs, target_name):
     """Joins homogeneous-material mesh parts into one named mesh (preserves 1-primitive budget)."""
     bpy.context.view_layer.update()
@@ -733,7 +743,7 @@ add_box("pcf8574_backpack", (0.19, 0.034, 0.10), (LCD_X - 0.08, LCD_Y + 0.028, L
 add_box("pcf8574_pot", (0.048, 0.032, 0.048), (LCD_X + 0.05, LCD_Y + 0.030, LCD_Z + 0.015), mat=m["pcb_blue"], parent=grp_lv, bevel=0.003, bevel_segments=1)
 for lx in (LCD_X - 0.185, LCD_X + 0.185):
     for lz in (LCD_Z - 0.095, LCD_Z + 0.095):
-        add_hex_bolt(f"lcd_scr_{lx:.2f}_{lz:.2f}", 0.013, 0.018, (lx, LCD_Y - 0.020, lz), (math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_lv)
+        add_hex_bolt(f"scr_lcd_{lx:.2f}_{lz:.2f}", 0.013, 0.018, (lx, LCD_Y - 0.020, lz), (math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_lv)
 
 # 220 VAC Pilot Lamp Panel driven by EL817 CH2 SPDT Relay (GPIO 32): Green RUN (NO) + Red TRIP (NC)
 LAMP_Y, LAMP_Z = BACK_Y - 0.08, BASE_TOP_Z + 0.44
@@ -974,6 +984,7 @@ add_tube_path(
 led_core1 = add_box("led_core1", (0.16, 0.12, 0.054), (-0.12, PCB_Y - 0.26, PCB_Z + 0.056), mat=m["led_teal"], parent=grp_lv, bevel=0.008, bevel_segments=2)
 add_box("pm_core0_ind", (0.16, 0.12, 0.054), (0.10, PCB_Y - 0.26, PCB_Z + 0.056), mat=m["lcd_matte"], parent=grp_lv, bevel=0.008, bevel_segments=1)
 
+unify_static_shader(grp_lv, m["panel_dark"][0])
 merge_static_children(grp_lv)
 
 # ------------------------------------------------------------------
@@ -1068,6 +1079,7 @@ add_tube_path(
     mat=m["ctrl_interlock_orange"],
     parent=grp_revb,
 )
+unify_static_shader(grp_revb, m["panel_dark"][0])
 merge_static_children(grp_revb)
 set_hide_render_recursive(grp_revb, True)
 
@@ -1117,8 +1129,8 @@ tag_part_meta(
 tag_part_meta(
     led_pt100,
     part_id="pt100_rtd_probe",
-    label_en="PT100 3-Wire Stator Probe & Stainless Junction Head",
-    label_id="Probe Stator PT100 3-Kawat & Kepala Sambung Stainless",
+    label_en="[-BT1] PT100 3-Wire Stator Probe & Stainless Junction Head",
+    label_id="[-BT1] Probe Stator PT100 3-Kawat & Kepala Sambung Stainless",
     spec_en=(
         "3-wire PT100 RTD with DIN Form B stainless junction head, M16 brass gland & braided "
         "conduit wired to MAX31865 (Rref 430 Ohm, VSPI GPIO 5/18/19/23). [As-Built Bench] stator "
@@ -1131,12 +1143,13 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-BT1",
 )
 tag_part_meta(
     grp_ct,
     part_id="ct_metsect5ma030_bank",
-    label_en="3x METSECT5MA030 CTs, Copper Lugs & Busbar Sleeves",
-    label_id="3x CT METSECT5MA030, Skun Tembaga & Selongsong Busbar",
+    label_en="[-T1/-T2/-T3] 3x METSECT5MA030 CTs, Copper Lugs & Busbar Sleeves",
+    label_id="[-T1/-T2/-T3] 3x CT METSECT5MA030, Skun Tembaga & Selongsong Busbar",
     spec_en=(
         "3x 300/5 A Class 0.5 toroidal CTs on laminated copper busbars with phase heat-shrink "
         "sleeves & crimped copper palm lugs (IEC 60445 / SNI 0225:2020 PUIL 2020 L1 Brown, L2 "
@@ -1151,12 +1164,13 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-T1/-T2/-T3",
 )
 tag_part_meta(
     grp_con,
     part_id="contactor_fuji_scn2",
-    label_en="Fuji Electric SC-N2 40 A AC-3 Contactor",
-    label_id="Kontaktor Fuji Electric SC-N2 40 A AC-3",
+    label_en="[-KM1] Fuji Electric SC-N2 40 A AC-3 Contactor",
+    label_id="[-KM1] Kontaktor Fuji Electric SC-N2 40 A AC-3",
     spec_en=(
         "3-pole 40 A AC-3 (Ith 60 A), encapsulated 220 VAC coil housing (A1/A2) driven via EL817 "
         "5 kV CH1 (GPIO 26), removable arc-chute hood, shrouded plunger & 1NO+1NC aux block. "
@@ -1169,12 +1183,13 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-KM1",
 )
 tag_part_meta(
     grp_plg,
     part_id="contactor_plunger_act",
-    label_en="Contactor Armature Plunger Indicator",
-    label_id="Indikator Plunger Armatur Kontaktor",
+    label_en="[-KM1] Contactor Armature Plunger Indicator",
+    label_id="[-KM1] Indikator Plunger Armatur Kontaktor",
     spec_en=(
         "Mechanical armature travel flag inside Fuji SC-N2 front guide bezel: retracted when "
         "220 VAC A1/A2 coil is energized (RUN), extended outward on de-energized fault TRIP."
@@ -1185,12 +1200,13 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-KM1",
 )
 tag_part_meta(
     led_plg,
     part_id="led_contactor_state",
-    label_en="Contactor Energization Status Flag",
-    label_id="Penanda Status Energi Kontaktor",
+    label_en="[-KM1] Contactor Energization Status Flag",
+    label_id="[-KM1] Penanda Status Energi Kontaktor",
     spec_en=(
         "Live visual status synced with EL817 5 kV CH1 (GPIO 26): teal = closed AC-3 run, "
         "amber = DOL inrush transient, rose = latched fault trip."
@@ -1201,12 +1217,13 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-KM1",
 )
 tag_part_meta(
     grp_opto,
     part_id="el817_5kv_barrier",
-    label_en="5 kV EL817 Galvanic Isolation Barrier",
-    label_id="Penghalang Isolasi Galvanik EL817 5 kV",
+    label_en="[-K1] 5 kV EL817 Galvanic Isolation Barrier",
+    label_id="[-K1] Penghalang Isolasi Galvanik EL817 5 kV",
     spec_en=(
         "Ribbed 5 kV HV/LV dielectric segregation partition paired with PCB milled creepage slot, "
         "raised barrier wall & dual DIP-4 EL817 5 kV optocouplers: CH1 (GPIO 26) -> SC-N2 220 VAC "
@@ -1219,12 +1236,13 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-K1",
 )
 tag_part_meta(
     fx_opto,
     part_id="opto_isolation_pane",
-    label_en="5 kV Dielectric Optical Partition Pane",
-    label_id="Panel Partisi Dielektrik Isolasi 5 kV",
+    label_en="[-K1] 5 kV Dielectric Optical Partition Pane",
+    label_id="[-K1] Panel Partisi Dielektrik Isolasi 5 kV",
     spec_en=(
         "Removable ribbed polycarbonate baffle with top extraction tab separating 380/220 VAC "
         "power zone (left) from 3.3 V / 5 V ESP32 SCADA logic zone (right) against switching EMI."
@@ -1235,12 +1253,13 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-K1",
 )
 tag_part_meta(
     grp_lv,
     part_id="scada_lv_bay",
-    label_en="PM2230, ESP32 SCADA, X1/X2 Terminals & Rev B Bay",
-    label_id="PM2230, SCADA ESP32, Terminal X1/X2 & Modul Rev B",
+    label_en="[-P1/-A1] PM2230, ESP32 SCADA, X1/X2 Terminals & Rev B Bay",
+    label_id="[-P1/-A1] PM2230, SCADA ESP32, Terminal X1/X2 & Modul Rev B",
     spec_en=(
         "[As-Built Bench] Schneider PM2230 front bezel & 4 nav keys (RS-485 Term 22/23 twisted-pair "
         "stub, 9600 bps) -> MAX485 (GPIO 16/17), MAX31865 RTD (VSPI), 16x2 I2C LCD (GPIO 21/22), "
@@ -1257,12 +1276,13 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-P1/-A1",
 )
 tag_part_meta(
     led_core1,
     part_id="esp32_core1_ot_led",
-    label_en="ESP32 Core 1 OT Protection Heartbeat",
-    label_id="Indikator Detak Proteksi OT Core 1 ESP32",
+    label_en="[-A1] ESP32 Core 1 OT Protection Heartbeat",
+    label_id="[-A1] Indikator Detak Proteksi OT Core 1 ESP32",
     spec_en=(
         "FreeRTOS Core 1 deterministic 500 ms OT loop (Modbus RTU poll + 5-parameter trip FSM: "
         ">= 29.49 A / 7.0 s debounce, >= 16.50 kW, < 342 V or > 399 V, >= 100.0 °C), decoupled from "
@@ -1275,12 +1295,13 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-A1",
 )
 tag_part_meta(
     grp_ch,
     part_id="enclosure_backplane_din",
-    label_en="Baseplate, Dual DIN Rails & Slotted EMC Ducts (IP54)",
-    label_id="Pelat Dasar, Rel DIN Ganda & Saluran EMC (IP54)",
+    label_en="[-E1] Baseplate, Dual DIN Rails & Slotted EMC Ducts (IP54)",
+    label_id="[-E1] Pelat Dasar, Rel DIN Ganda & Saluran EMC (IP54)",
     spec_en=(
         "Heavy-duty indoor IP54 steel test bench, dual 35 mm hat-section DIN rails with end clamps, "
         "slotted HV/LV wire ducts, brass EMC divider, ISO 7010 W012 380 V warning plaque, 5 kV "
@@ -1293,6 +1314,7 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built Bench]",
     pinout_ref="pinout_01",
+    iec_tag="-E1",
     ip_rating="IP54",
 )
 tag_part_meta(
@@ -1349,8 +1371,8 @@ tag_part_meta(
 tag_part_meta(
     grp_revb,
     part_id="revb_hardened_hardware",
-    label_en="[Rev B] Hardened Panel Upgrades (E-Stop, Busbars, 24 VDC PSU, Divider)",
-    label_id="[Rev B] Peningkatan Panel (E-Stop, Busbar, PSU 24 VDC, Divider)",
+    label_en="[-S1] [Rev B] Hardened Panel Upgrades (E-Stop, Busbars, 24 VDC PSU, Divider)",
+    label_id="[-S1] [Rev B] Peningkatan Panel (E-Stop, Busbar, PSU 24 VDC, Divider)",
     spec_en=(
         "[Rev B Proposed] Adds ISO 13850 E-Stop NC console, laminated copper power + PE busbars, "
         "24 VDC DIN-rail PSU, MAX485 5 V -> 3.3 V GPIO 16 divider, and upstream 3P MCB. Excluded "
@@ -1387,8 +1409,8 @@ if chassis_shell is not None:
     tag_part_meta(
         chassis_shell,
         part_id="cabinet_xray_enclosure",
-        label_en="Cutaway Control Cabinet Shell (IP54, X-Ray)",
-        label_id="Cangkang Kabinet Kontrol Potong-Sisi (IP54, X-Ray)",
+        label_en="[-E1] Cutaway Control Cabinet Shell (IP54, X-Ray)",
+        label_id="[-E1] Cangkang Kabinet Kontrol Potong-Sisi (IP54, X-Ray)",
         spec_en=(
             "Powder-coated indoor IP54 cutaway enclosure shell with top drip brow, lifting eyebolts, "
             "barrel hinges, cooling louvers & cam latch. Tagged extras.housing=true for X-Ray reveal."
@@ -1399,6 +1421,7 @@ if chassis_shell is not None:
         ),
         honesty_tag="[As-Built Bench]",
         pinout_ref="pinout_01",
+        iec_tag="-E1",
         ip_rating="IP54",
     )
 

@@ -503,7 +503,7 @@
     var p = (window.location.pathname || "").toLowerCase().replace(/\/index\.html$/, "/");
     if (p.indexOf("/scada/") !== -1) document.title = "Ruang Kontrol SCADA ISA-101 | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/plc-studio/") !== -1) document.title = "Studio PLC Siemens S7-1200 & Modbus | Oktafian Bayu Prakosa, S.T.";
-    else if (p.indexOf("/twin/") !== -1) document.title = "Simulasi Digital 2.5D | Oktafian Bayu Prakosa, S.T.";
+    else if (p.indexOf("/twin/") !== -1) document.title = "Simulasi Digital 3D PBR | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/design-system/") !== -1) document.title = "Sistem Desain, Kontras APCA & SBOM | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/api-docs/") !== -1) document.title = "Dokumentasi OpenAPI 3.1 & Server MCP | Oktafian Bayu Prakosa, S.T.";
     else if (p.indexOf("/3d-showcase/") !== -1) document.title = "Galeri 3D Blender CAD (10 GLB: 9 Sistem + 1 Peta Jawa) | Oktafian Bayu Prakosa, S.T.";
@@ -610,7 +610,8 @@
     toggleLang();
   });
   try {
-    var isStaticIdPage = document.documentElement.getAttribute("data-static-lang") === "id";
+    var isStaticIdPage = document.documentElement.getAttribute("data-static-lang") === "id"
+      || /^\/id(?:\/|$)/.test(window.location.pathname || "");
     if (isStaticIdPage) {
       curLang = "id";
       document.documentElement.lang = "id";
@@ -618,18 +619,26 @@
         b.setAttribute("aria-pressed", "true");
       });
       if (langLabel) langLabel.textContent = "ID | EN";
-      try { localStorage.setItem("obp-lang", "id"); } catch (_e) {}
     } else {
       var qLang = new URLSearchParams(window.location.search).get("lang");
       var altOnLoad = langBtn && langBtn.getAttribute("data-alt-lang-url");
+      var storedLang = null;
+      try { storedLang = localStorage.getItem("obp-lang"); } catch (_eL) {}
       if (qLang === "id") {
         if (altOnLoad) {
           window.location.replace(altOnLoad + (window.location.hash || ""));
         } else {
           applyLanguage("id", false);
         }
-      } else if (!altOnLoad && localStorage.getItem("obp-lang") === "id") {
+      } else if (!altOnLoad && qLang !== "en" && storedLang === "id") {
         applyLanguage("id", false);
+      } else {
+        curLang = "en";
+        document.documentElement.lang = "en";
+        [langBtn, mobileLangBtn].filter(Boolean).forEach(function (b) {
+          b.setAttribute("aria-pressed", "false");
+        });
+        if (langLabel) langLabel.textContent = "EN | ID";
       }
     }
   } catch (_e) {}
@@ -769,7 +778,7 @@
   var COMMANDS = [
     { label: "Launch /scada/ ISA-101 Control Room & 7-State Alarms", meta: "App", keys: "scada isa-101 sbo alarm 20kv 15kw", run: function () { navTo("scada/"); } },
     { label: "Launch /plc-studio/ S7-1200 Ladder + SCL & Modbus CRC", meta: "App", keys: "plc ladder scl modbus crc rs485 studio", run: function () { navTo("plc-studio/"); } },
-    { label: "Launch /twin/ 2.5D Isometric Engineering Digital Twins", meta: "App", keys: "twin isometric pdkb solar paddy naive bayes", run: function () { navTo("twin/"); } },
+    { label: "Launch /twin/ 3D PBR Engineering Digital Twins", meta: "App", keys: "twin 3d pbr pdkb solar paddy naive bayes", run: function () { navTo("twin/"); } },
     { label: "Launch /design-system/ Design Tokens, APCA & SBOM", meta: "Docs", keys: "design system tokens dtcg apca symbols sbom", run: function () { navTo("design-system/"); } },
     { label: "Launch /api-docs/ OpenAPI 3.1 & Verification APIs", meta: "Docs", keys: "api docs openapi mcp remote server json-rpc", run: function () { navTo("api-docs/"); } },
     { label: "Ask Project Details & Availability [?] (EN / ID)", meta: "Q&A", keys: "ask q&a availability pln inka toefl iabee question", run: function () { var b = byId("ask-dossier-btn") || document.querySelector("[data-open-ask]"); if (b) b.click(); } },
@@ -1469,7 +1478,7 @@
     var queuedSlots = [];
     var pendingHeroReplay = false;
     var verMeta = document.querySelector('meta[name="obp-asset-ver"]');
-    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261226";
+    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261230b";
     var sriMap = {};
     try {
       var sriMeta = document.querySelector('meta[name="obp-sri-map"]');

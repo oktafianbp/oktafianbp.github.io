@@ -9,6 +9,7 @@
   border: 1px solid #24303D;
   color: #F3F5F7;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   overflow: clip;
 }
@@ -80,13 +81,68 @@
 }
 
 /* Collective Minds Architectural Workbench Card (Option W1 Split Workbench + Optional 2-Col Grid) */
-.studio-jump-rail {
-  display: grid;
+.showcase-3d-page .breadcrumb-nav {
+  margin-bottom: 6px;
+}
+
+.showcase-3d-hero {
+  padding-block: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.showcase-3d-hero .eyebrow {
+  margin-bottom: 4px;
+}
+
+.showcase-3d-hero h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.85rem);
+  line-height: 1.18;
+}
+
+.showcase-3d-hero .hero-lead {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  max-width: 96ch;
+}
+
+.showcase-3d-hero .item-actions {
+  margin-top: 8px;
   gap: 6px;
-  padding: 8px 10px;
+}
+
+.showcase-3d-page .studio-3d-band {
+  margin-block: 0 1.5rem;
+  padding: 12px clamp(12px, 2vw, 22px) 22px;
+  gap: 10px;
+}
+
+.showcase-3d-page .studio-3d-head {
+  gap: 8px 12px;
+}
+
+.studio-jump-rail {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  gap: 6px;
+  padding: 6px 10px;
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
   border-radius: 10px;
   background: rgba(14, 21, 29, 0.96);
   border: 1px solid #24303D;
+}
+
+.studio-jump-rail::-webkit-scrollbar {
+  display: none;
 }
 
 @media (min-width: 1024px) {
@@ -100,10 +156,22 @@
 
 .studio-cat-group,
 .studio-jump-links {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px;
+  flex: 0 0 auto;
+}
+
+.studio-cat-group {
+  padding-right: 8px;
+  border-right: 1px solid #24303D;
+}
+
+.studio-cat-group .webgl-ctrl-btn,
+.studio-jump-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .studio-jump-pill {
@@ -145,7 +213,7 @@
   flex-direction: column;
   transition: border-color 220ms ease;
   overflow: clip;
-  scroll-margin-top: calc(var(--hdr-h, 60px) + 92px);
+  scroll-margin-top: calc(var(--hdr-h, 60px) + var(--rail-h, 52px) + 14px);
 }
 
 .studio-3d-card:hover {
@@ -171,6 +239,9 @@
 }
 
 @media (max-width: 1023px) {
+  .studio-jump-rail {
+    padding: 4px 8px;
+  }
   .studio-3d-viewport-col {
     display: contents;
   }
@@ -187,7 +258,8 @@
     padding-inline: 12px;
   }
   .studio-3d-card > .studio-3d-viewport-col > .pbr-view-bar {
-    padding-top: 10px;
+    padding-top: 8px;
+    padding-bottom: 2px;
     margin-bottom: 4px;
   }
   .studio-3d-card > .studio-3d-viewport-col > .studio-3d-hud-mount {
@@ -204,7 +276,7 @@
   }
   .studio-3d-grid:not(.is-grid-2col) .studio-3d-viewport-col {
     position: sticky;
-    top: calc(var(--hdr-h, 60px) + var(--rail-h, 74px) + 8px);
+    top: calc(var(--hdr-h, 60px) + var(--rail-h, 52px) + 8px);
     padding: 12px;
     border-bottom: 0;
     border-right: 1px solid #24303D;
@@ -294,7 +366,7 @@
 }
 
 .studio-3d-inspector .pbr-part-chips {
-  max-height: 210px;
+  max-height: 230px;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 2px 4px 2px 0;

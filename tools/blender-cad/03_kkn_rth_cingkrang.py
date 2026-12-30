@@ -1088,12 +1088,13 @@ ground_to_z(grp_stage, GROUND_Z)
 tag_part_meta(
     grp_stage,
     "zone_panggung",
-    "Zone 1: Area Panggung (Stage Canopy & Poles P1-P2)",
-    "Zona 1: Area Panggung (Kanopi Panggung & Tiang P1-P2)",
+    "[-E1-E2] Zone 1: Area Panggung (Stage Canopy & Poles P1-P2)",
+    "[-E1-E2] Zona 1: Area Panggung (Kanopi Panggung & Tiang P1-P2)",
     "Community stage platform with standing-seam canopy roof, 3-step access stairs with handrails, and 2 standalone Solar LED poles (angled PV frame + tilt bracket, pole-mounted battery/controller enclosure + conduit stub, cobra-head luminaire + clear LDR dome; ~11-12 h/night over ~1-week test, shorter on overcast days).",
     "Panggung komunitas beratap kanopi standing-seam, tangga akses 3 anak tangga berpegangan tangan, dan 2 tiang PJU LED surya mandiri (bingkai PV miring + braket tilt, boks baterai/kontroler tiang + konduit stub, luminer cobra-head + kubah LDR bening; ~11-12 jam/malam selama uji ~1 pekan, lebih singkat saat mendung).",
     "[As-Built]",
     "pinout_03",
+    iec_tag="-E1-E2",
 )
 
 # ------------------------------------------------------------------
@@ -1298,12 +1299,13 @@ ground_to_z(grp_garden, GROUND_Z)
 tag_part_meta(
     grp_garden,
     "zone_taman",
-    "Zone 2: Area Taman (Park Benches, Planters & Poles P3-P4)",
-    "Zona 2: Area Taman (Bangku Taman, Planter & Tiang P3-P4)",
+    "[-E3-E4] Zone 2: Area Taman (Park Benches, Planters & Poles P3-P4)",
+    "[-E3-E4] Zona 2: Area Taman (Bangku Taman, Planter & Tiang P3-P4)",
     "Landscaped garden lawn with raised perimeter coping curbs, central planter bed, concrete stepping walkways, 2 multi-slat park benches, perimeter bollards, and 2 standalone Solar LED poles with pole-mounted battery/controller enclosures and cobra-head luminaires.",
     "Area taman berumput dengan kerb koping tinggi, bak tanaman tengah, jalur pijakan beton, 2 bangku taman bilah kayu, bollard tepi, dan 2 tiang PJU LED surya mandiri dengan boks baterai/kontroler tiang dan luminer cobra-head.",
     "[As-Built]",
     "pinout_03",
+    iec_tag="-E3-E4",
 )
 
 # ------------------------------------------------------------------
@@ -1405,12 +1407,13 @@ ground_to_z(grp_park, GROUND_Z)
 tag_part_meta(
     grp_park,
     "zone_parkir",
-    "Zone 3: Area Parkir (Parking Bays, Wheel Stops & Poles P5-P6)",
-    "Zona 3: Area Parkir (Slot Parkir, Wheel Stop & Tiang P5-P6)",
+    "[-E5-E6] Zone 3: Area Parkir (Parking Bays, Wheel Stops & Poles P5-P6)",
+    "[-E5-E6] Zona 3: Area Parkir (Slot Parkir, Wheel Stop & Tiang P5-P6)",
     "Asphalt visitor parking apron with 4 marked bays, precast concrete wheel stops, pole-guard bollards, and 2 standalone Solar LED poles with tapered galvanized shafts, pole-mounted battery/controller enclosures, and access handhole covers.",
     "Area parkir aspal pengunjung dengan 4 slot bermarka, wheel stop beton pracetak, bollard pelindung tiang, dan 2 tiang PJU LED surya mandiri berbatang galvanis tirus, boks baterai/kontroler tiang, dan pintu inspeksi.",
     "[As-Built]",
     "pinout_03",
+    iec_tag="-E5-E6",
 )
 
 # Merge animated LED optics & nighttime light cones while preserving exact contract node names
@@ -1465,42 +1468,46 @@ tag_part_meta(
 tag_part_meta(
     grp_lamps,
     "lamps_all",
-    "Standalone Solar LED Luminaire Array (6 Points)",
-    "Susunan Luminer LED Surya Mandiri (6 Titik)",
+    "[-E1-E6] Standalone Solar LED Luminaire Array (6 Points)",
+    "[-E1-E6] Susunan Luminer LED Surya Mandiri (6 Titik)",
     "6 DC LED cobra-head street luminaires switched automatically by clear dusk-to-dawn LDR photocell domes; ~11-12 h/night over ~1-week test (shorter on overcast days); JUPAMU 1(3) DOI 10.66031/jupamu.v1i3.297.",
     "6 luminer jalan LED DC model cobra-head dengan sakelar otomatis kubah LDR senja-fajar bening; uji lapangan ~11-12 jam/malam selama ~1 pekan (lebih singkat saat mendung); JUPAMU 1(3) DOI 10.66031/jupamu.v1i3.297.",
     "[As-Built]",
     "pinout_03",
+    iec_tag="-E1-E6",
 )
 tag_part_meta(
     lm,
     "led_lamps_all",
-    "Clearcoat Optical LED Lens Diffusers (P1-P6)",
-    "Lensa Optik Difuser LED Clearcoat (P1-P6)",
+    "[-H1-H6] Clearcoat Optical LED Lens Diffusers (P1-P6)",
+    "[-H1-H6] Lensa Optik Difuser LED Clearcoat (P1-P6)",
     "6 multi-optic clearcoat LED diffusers housed under ribbed die-cast cobra-head luminaire bodies; energized automatically at dusk by pole-mounted charge controller and battery enclosure.",
     "6 difuser optik LED clearcoat di bawah bodi luminer cobra-head die-cast bersirip pendingin; menyala otomatis saat senja dari boks kontroler pengisian dan baterai pada tiang.",
     "[As-Built]",
     "pinout_03",
+    iec_tag="-H1-H6",
 )
 tag_part_meta(
     grp_cones,
     "cones_all",
-    "Nighttime Dusk-LDR Illumination Coverage Cones",
-    "Kerucut Cakupan Pencahayaan Malam Sensor LDR",
+    "[-E1-E6] Nighttime Dusk-LDR Illumination Coverage Cones",
+    "[-E1-E6] Kerucut Cakupan Pencahayaan Malam Sensor LDR",
     "Illustrative nighttime coverage cones for all 6 standalone Solar LED points across Panggung, Taman, and Parkir zones; toggled automatically when dusk LDR triggers.",
     "Kerucut cakupan iluminasi malam ilustratif untuk 6 titik PJU LED surya mandiri di zona Panggung, Taman, dan Parkir; aktif otomatis saat LDR senja terpicu.",
     "[As-Built]",
     "pinout_03",
+    iec_tag="-E1-E6",
 )
 tag_part_meta(
     cm,
     "fx_cones_all",
-    "6-Point Night Beam Photometric Envelope",
-    "Selubung Fotometrik Berkas Cahaya 6 Titik Malam",
+    "[-E1-E6] 6-Point Night Beam Photometric Envelope",
+    "[-E1-E6] Selubung Fotometrik Berkas Cahaya 6 Titik Malam",
     "Translucent nighttime light envelopes spanning P1-P6 luminaire optics down to zone ground plane; runtime follows daytime solar irradiance (~11-12 h/night over ~1-week test, shorter overcast).",
     "Selubung berkas cahaya malam transparan dari optik P1-P6 ke permukaan tiap zona; durasi nyala mengikuti iradiasi surya siang (~11-12 jam/malam selama uji ~1 pekan, lebih singkat saat mendung).",
     "[As-Built]",
     "pinout_03",
+    iec_tag="-E1-E6",
 )
 
 export_glb(OUT)

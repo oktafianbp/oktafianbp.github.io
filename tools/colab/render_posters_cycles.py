@@ -119,15 +119,19 @@ def configure_cycles(scene, samples):
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
 
-    vt_items = [it.identifier for it in scene.view_settings.bl_rna.properties["view_transform"].enum_items]
-    scene.view_settings.view_transform = "AgX" if "AgX" in vt_items else "Filmic"
-    look_items = [it.identifier for it in scene.view_settings.bl_rna.properties["look"].enum_items]
-    if "AgX - Medium High Contrast" in look_items:
-        scene.view_settings.look = "AgX - Medium High Contrast"
-    elif "Medium High Contrast" in look_items:
-        scene.view_settings.look = "Medium High Contrast"
-    else:
-        scene.view_settings.look = "None"
+    # Dynamic OCIO enums in Blender 4.2 report only ['NONE'] in bl_rna; assign directly with fallback.
+    for vt_name in ("AgX", "Filmic", "Standard"):
+        try:
+            scene.view_settings.view_transform = vt_name
+            break
+        except (TypeError, ValueError):
+            continue
+    for look_name in ("AgX - Medium High Contrast", "Medium High Contrast", "None"):
+        try:
+            scene.view_settings.look = look_name
+            break
+        except (TypeError, ValueError):
+            continue
     scene.view_settings.exposure = 0.30
     return device_used
 
@@ -220,6 +224,11 @@ CLEAN_HERO_HIDE_RENDER = {
     "fx_dht22_heat_glow",
     "grp_revb_hardware",
     "act_mcb_handle",
+    "grp_revb_divider",
+    "grp_revb_kms_hsm",
+    "grp_revb_safety_relay",
+    "grp_revb_cap_probe",
+    "grp_revb_uart_divider",
 }
 
 
@@ -247,7 +256,10 @@ for script_name, slug, cam_cfg in MODELS:
     dev = configure_cycles(scene, SAMPLES)
     if device_summary is None:
         device_summary = dev
-        print(f"[CYCLES DEVICE] {device_summary} | samples={SAMPLES} | AgX={scene.view_settings.look}", flush=True)
+        print(
+            f"[CYCLES DEVICE] {device_summary} | samples={SAMPLES} | vt={scene.view_settings.view_transform} | look={scene.view_settings.look}",
+            flush=True,
+        )
     setup_studio_stage(scene, cam_cfg)
     out_png = PNG_DIR / f"{slug}.png"
     scene.render.filepath = str(out_png)
@@ -265,12 +277,19 @@ def _encode_dual_format_posters(png_dir: pathlib.Path, out_posters_dir: pathlib.
     if not has_avif:
         raise RuntimeError("Pillow AVIF codec is required for dual-format <picture> posters.")
 
-    webp_q_1200 = [82, 76, 70, 64, 58, 52, 46, 40, 34, 30, 26]
-    webp_q_600 = [78, 72, 66, 60, 52, 44]
-    avif_q_1200 = [62, 56, 50, 44, 38, 32]
-    avif_q_600 = [58, 52, 46, 40, 34]
+    webp_q_1200 = [80, 74, 68, 62, 56, 50, 44, 38, 32, 28, 24, 20, 16]
+    webp_q_600 = [76, 70, 64, 58, 52, 46, 40, 34, 28, 22, 18, 16]
+    avif_q_1200 = [60, 54, 48, 42, 36, 30, 26, 22, 18, 14]
+    avif_q_600 = [56, 50, 44, 38, 32, 26, 22, 18, 14]
+
+    cap_w1200 = int(23.8 * 1024)
+    cap_w600 = int(9.2 * 1024)
+    cap_a1200 = int(16.8 * 1024)
+    cap_a600 = int(7.2 * 1024)
+    cap_w1200_total = int(238.0 * 1024)
 
     items = []
+    im1200_cache = {}
     tot_w1200 = 0
     tot_w600 = 0
     tot_a1200 = 0
@@ -280,6 +299,7 @@ def _encode_dual_format_posters(png_dir: pathlib.Path, out_posters_dir: pathlib.
         slug = png_path.stem
         im1200 = Image.open(png_path).convert("RGB")
         assert im1200.size == (1200, 675), f"Unexpected poster size {im1200.size} for {slug}"
+        im1200_cache[slug] = im1200
         im600 = im1200.resize((600, 338), Image.Resampling.LANCZOS)
         im960 = im1200.resize((960, 540), Image.Resampling.LANCZOS)
 
@@ -287,49 +307,49 @@ def _encode_dual_format_posters(png_dir: pathlib.Path, out_posters_dir: pathlib.
         og_png = og_src_dir / f"{slug}_og_src.png"
         im960.save(og_png, format="PNG", optimize=True)
 
-        # 1. WebP 1200x675 (< 25.0 KB strict ci_gate)
+        # 1. WebP 1200x675 (< 23.8 KB strict margin under 25.0 KB ci_gate)
         w1200_path = out_posters_dir / f"{slug}.webp"
         q_w1200 = webp_q_1200[-1]
         for q in webp_q_1200:
             im1200.save(w1200_path, format="WEBP", quality=q, method=6)
             q_w1200 = q
-            if w1200_path.stat().st_size < 25 * 1024:
+            if w1200_path.stat().st_size < cap_w1200:
                 break
         sz_w1200 = w1200_path.stat().st_size
-        assert sz_w1200 < 25 * 1024, f"{w1200_path.name} ({sz_w1200/1024:.1f} KB) >= 25.0 KB"
+        assert sz_w1200 < cap_w1200, f"{w1200_path.name} ({sz_w1200/1024:.1f} KB) >= 23.8 KB"
 
-        # 2. WebP 600x338 (< 10.0 KB)
+        # 2. WebP 600x338 (< 9.2 KB strict margin under 10.0 KB ci_gate)
         w600_path = out_posters_dir / f"{slug}-600w.webp"
         q_w600 = webp_q_600[-1]
         for q in webp_q_600:
             im600.save(w600_path, format="WEBP", quality=q, method=6)
             q_w600 = q
-            if w600_path.stat().st_size < 10 * 1024:
+            if w600_path.stat().st_size < cap_w600:
                 break
         sz_w600 = w600_path.stat().st_size
-        assert sz_w600 < 10 * 1024, f"{w600_path.name} ({sz_w600/1024:.1f} KB) >= 10.0 KB"
+        assert sz_w600 < cap_w600, f"{w600_path.name} ({sz_w600/1024:.1f} KB) >= 9.2 KB"
 
-        # 3. AVIF 1200x675 (< 18.0 KB)
+        # 3. AVIF 1200x675 (< 16.8 KB strict margin under 18.0 KB ci_gate)
         a1200_path = out_posters_dir / f"{slug}.avif"
         q_a1200 = avif_q_1200[-1]
         for q in avif_q_1200:
             im1200.save(a1200_path, format="AVIF", quality=q, speed=6)
             q_a1200 = q
-            if a1200_path.stat().st_size < 18 * 1024:
+            if a1200_path.stat().st_size < cap_a1200:
                 break
         sz_a1200 = a1200_path.stat().st_size
-        assert sz_a1200 < 18 * 1024, f"{a1200_path.name} ({sz_a1200/1024:.1f} KB) >= 18.0 KB"
+        assert sz_a1200 < cap_a1200, f"{a1200_path.name} ({sz_a1200/1024:.1f} KB) >= 16.8 KB"
 
-        # 4. AVIF 600x338 (< 8.0 KB)
+        # 4. AVIF 600x338 (< 7.2 KB strict margin under 8.0 KB ci_gate)
         a600_path = out_posters_dir / f"{slug}-600w.avif"
         q_a600 = avif_q_600[-1]
         for q in avif_q_600:
             im600.save(a600_path, format="AVIF", quality=q, speed=6)
             q_a600 = q
-            if a600_path.stat().st_size < 8 * 1024:
+            if a600_path.stat().st_size < cap_a600:
                 break
         sz_a600 = a600_path.stat().st_size
-        assert sz_a600 < 8 * 1024, f"{a600_path.name} ({sz_a600/1024:.1f} KB) >= 8.0 KB"
+        assert sz_a600 < cap_a600, f"{a600_path.name} ({sz_a600/1024:.1f} KB) >= 7.2 KB"
 
         tot_w1200 += sz_w1200
         tot_w600 += sz_w600
@@ -338,24 +358,44 @@ def _encode_dual_format_posters(png_dir: pathlib.Path, out_posters_dir: pathlib.
 
         items.append({
             "slug": slug,
+            "webp_1200_bytes": sz_w1200,
             "webp_1200_kb": round(sz_w1200 / 1024.0, 1),
             "webp_1200_q": q_w1200,
             "webp_600_kb": round(sz_w600 / 1024.0, 1),
+            "webp_600_q": q_w600,
             "avif_1200_kb": round(sz_a1200 / 1024.0, 1),
             "avif_1200_q": q_a1200,
             "avif_600_kb": round(sz_a600 / 1024.0, 1),
+            "avif_600_q": q_a600,
             "og_src": og_png.name,
         })
         print(
             f"  [POSTER PASS] {slug:24s} "
-            f"W1200={sz_w1200/1024:4.1f}KB(q{q_w1200}) W600={sz_w600/1024:3.1f}KB | "
-            f"A1200={sz_a1200/1024:4.1f}KB(q{q_a1200}) A600={sz_a600/1024:3.1f}KB",
+            f"W1200={sz_w1200/1024:4.1f}KB(q{q_w1200}) W600={sz_w600/1024:3.1f}KB(q{q_w600}) | "
+            f"A1200={sz_a1200/1024:4.1f}KB(q{q_a1200}) A600={sz_a600/1024:3.1f}KB(q{q_a600})",
             flush=True,
         )
 
     assert len(items) == 10, f"Expected 10 poster sets, got {len(items)}"
+    # Step down largest 1200w WebP files by one rung if aggregate approaches 238.0 KB cap
+    while tot_w1200 >= cap_w1200_total:
+        candidates = [it for it in items if webp_q_1200.index(it["webp_1200_q"]) + 1 < len(webp_q_1200)]
+        if not candidates:
+            break
+        heaviest = max(candidates, key=lambda it: it["webp_1200_bytes"])
+        next_q = webp_q_1200[webp_q_1200.index(heaviest["webp_1200_q"]) + 1]
+        p_w = out_posters_dir / f"{heaviest['slug']}.webp"
+        im1200_cache[heaviest["slug"]].save(p_w, format="WEBP", quality=next_q, method=6)
+        new_sz = p_w.stat().st_size
+        tot_w1200 += new_sz - heaviest["webp_1200_bytes"]
+        heaviest["webp_1200_bytes"] = new_sz
+        heaviest["webp_1200_kb"] = round(new_sz / 1024.0, 1)
+        heaviest["webp_1200_q"] = next_q
+
+    for it in items:
+        it.pop("webp_1200_bytes", None)
     total_w1200_kb = round(tot_w1200 / 1024.0, 1)
-    assert total_w1200_kb < 250.0, f"Total 10 WebP 1200w ({total_w1200_kb} KB) >= 250.0 KB"
+    assert tot_w1200 < cap_w1200_total, f"Total 10 WebP 1200w ({total_w1200_kb} KB) >= 238.0 KB"
 
     return {
         "engine": engine_desc,

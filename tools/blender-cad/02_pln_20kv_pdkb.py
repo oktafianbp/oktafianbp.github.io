@@ -75,8 +75,8 @@ grp_pole = make_group("grp_pole_20kv", loc=(0.0, 0.0, 0.0), parent=root)
 tag_part_meta(
     grp_pole,
     part_id="pole_20kv",
-    label_en="20 kV Spun-Concrete Pole & PE Earthing",
-    label_id="Tiang Beton Pratekan 20 kV & Pembumian PE",
+    label_en="[-U1] 20 kV Spun-Concrete Pole & PE Earthing",
+    label_id="[-U1] Tiang Beton Pratekan 20 kV & Pembumian PE",
     spec_en=(
         "Tapered 20 kV SUTM spun-concrete pole with 10 alternating step bolts, protective "
         "down-conductor conduit, earthing test-link, driven copper-clad grounding rod, and "
@@ -89,6 +89,7 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built]",
     pinout_ref="pinout_02",
+    iec_tag="-U1",
 )
 
 # Site diorama apron with raised curb border and earth inspection test pit
@@ -203,8 +204,8 @@ grp_trafo = make_group(
 tag_part_meta(
     grp_trafo,
     part_id="trafo_20kv_400v",
-    label_en="20 kV / 400 V Pole-Mounted Distribution Transformer",
-    label_id="Transformator Distribusi Tiang 20 kV / 400 V",
+    label_en="[-T1] 20 kV / 400 V Pole-Mounted Distribution Transformer",
+    label_id="[-T1] Transformator Distribusi Tiang 20 kV / 400 V",
     spec_en=(
         "Oil-immersed 20 kV / 400 V pole-mounted distribution transformer with ONAN radiator "
         "cooling fins, conservator tank + oil sight glass + silica breather, 3 HV ceramic "
@@ -217,6 +218,7 @@ tag_part_meta(
     ),
     honesty_tag="[Field SOP]",
     pinout_ref="pinout_02",
+    iec_tag="-T1",
 )
 
 # Pole-mounting galvanized steel wrap-around bands & cantilever H-channel hanger frame
@@ -388,8 +390,8 @@ grp_arm = make_group("grp_crossarm", loc=(POLE_X, POLE_Y, ARM_Z), parent=root, e
 tag_part_meta(
     grp_arm,
     part_id="crossarm_la_fco",
-    label_en="Galvanized Travers, 20 kV Insulators, LA & FCO",
-    label_id="Travers Galvanis, Isolator 20 kV, LA & FCO",
+    label_en="[-U2] Galvanized Travers, 20 kV Insulators, LA & FCO",
+    label_id="[-U2] Travers Galvanis, Isolator 20 kV, LA & FCO",
     spec_en=(
         "Galvanized double U-channel crossarm with V-braces, 3x alternating-skirt porcelain "
         "20 kV pin insulators, 2x 3-disc suspension insulator strings, Lightning Arrester (LA) "
@@ -402,6 +404,7 @@ tag_part_meta(
     ),
     honesty_tag="[Field SOP]",
     pinout_ref="pinout_02",
+    iec_tag="-U2",
 )
 
 # Double U-channel galvanized main travers + spacer tie-bolts + pole clamp bands
@@ -625,8 +628,8 @@ pm_merged.name = "fx_live_pulse_main"
 tag_part_meta(
     w_merged,
     part_id="wires_20kv_sutm",
-    label_en="20 kV 3-Phase Overhead Conductors (L1/L2/L3)",
-    label_id="Penghantar Udara 3-Fasa 20 kV (L1/L2/L3)",
+    label_en="[-W1] 20 kV 3-Phase Overhead Conductors (L1/L2/L3)",
+    label_id="[-W1] Penghantar Udara 3-Fasa 20 kV (L1/L2/L3)",
     spec_en=(
         "Energized 20 kV SUTM 3-phase catenary lines maintained live without customer "
         "interruption (IEEE 1366 Window A: SAIDI -53.4%, SAIFI -68.4%)."
@@ -637,6 +640,7 @@ tag_part_meta(
     ),
     honesty_tag="[As-Built]",
     pinout_ref="pinout_02",
+    iec_tag="-W1",
 )
 merge_static_children(grp_arm)
 
@@ -651,8 +655,8 @@ grp_cub = make_group("grp_pmt_lbs", loc=(-1.62, 0.38, 0.0), parent=root, explode
 tag_part_meta(
     grp_cub,
     part_id="pmt_lbs_ds_switchgear",
-    label_en="20 kV Vacuum PMT, OCR/GFR Relay, LBS & Air-Break DS",
-    label_id="Kubikel PMT Vakum 20 kV, Relai OCR/GFR, LBS & DS Udara",
+    label_en="[-Q1] 20 kV Vacuum PMT, OCR/GFR Relay, LBS & Air-Break DS",
+    label_id="[-Q1] Kubikel PMT Vakum 20 kV, Relai OCR/GFR, LBS & DS Udara",
     spec_en=(
         "20 kV switchgear bay featuring 3-phase Vacuum Interrupter circuit breaker, "
         "OCR/GFR protection relay cabinet, 20 kV Load Break Switch (LBS), and front "
@@ -665,6 +669,7 @@ tag_part_meta(
     ),
     honesty_tag="[Field SOP]",
     pinout_ref="pinout_02",
+    iec_tag="-Q1",
 )
 
 PLINTH_Z = GROUND_Z + 0.08
@@ -831,8 +836,8 @@ led_pmt = add_box("led_pmt_status", (0.46, 0.045, 0.082), (0.0, -0.296, PLINTH_Z
 tag_part_meta(
     led_pmt,
     part_id="pmt_status_annunciator",
-    label_en="PMT Feeder Energized / Outage Status Annunciator",
-    label_id="Indikator Status Penyulang PMT Aktif / Padam",
+    label_en="[-H1] PMT Feeder Energized / Outage Status Annunciator",
+    label_id="[-H1] Indikator Status Penyulang PMT Aktif / Padam",
     spec_en=(
         "Fascia telemetry annunciator indicating energized 20 kV vacuum breaker closure "
         "(teal) versus de-energized feeder isolation (rose)."
@@ -843,6 +848,7 @@ tag_part_meta(
     ),
     honesty_tag="[Field SOP]",
     pinout_ref="pinout_02",
+    iec_tag="-H1",
 )
 
 merge_static_children(grp_cub, shell_name="grp_pmt_lbs_shell")
@@ -1083,8 +1089,8 @@ j_merged.name = "fx_jumper_bypass"
 tag_part_meta(
     j_merged,
     part_id="pdkb_bypass_jumper",
-    label_en="Parallel 20 kV Insulated Bypass Jumper (Live Tap In/Out)",
-    label_id="Kabel Jumper Bypass Berisolasi 20 kV (Live Tap In/Out)",
+    label_en="[-W2] Parallel 20 kV Insulated Bypass Jumper (Live Tap In/Out)",
+    label_id="[-W2] Kabel Jumper Bypass Berisolasi 20 kV (Live Tap In/Out)",
     spec_en=(
         "Parallel insulated 20 kV bypass jumper with Live Tap In/Out clamps keeping "
         "downstream 20 kV / 400 V customers energized during live-line maintenance."
@@ -1095,6 +1101,7 @@ tag_part_meta(
     ),
     honesty_tag="[Field SOP]",
     pinout_ref="pinout_02",
+    iec_tag="-W2",
 )
 
 # Animated bypass jumper energy pulse bead (1 prim)

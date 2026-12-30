@@ -122,7 +122,7 @@
           "href": "projects/pln-20kv-pdkb/"
         },
         {
-          "label": "2.5D Digital Twin (/twin/)",
+          "label": "3D PBR Digital Twin (/twin/)",
           "href": "twin/"
         },
         {
@@ -607,8 +607,8 @@
       ],
       "q_en": "What are the 5 standalone engineering web apps in Oktafian Engineering Portfolio?",
       "q_id": "Apa saja 5 aplikasi web teknik mandiri di dalam Oktafian Engineering Portfolio?",
-      "a_en": "Instead of burying tools inside one long landing page, v13.0 ships 5 dedicated interactive routes: (1) /scada/ (ISA-101 L1-L4 Control Room with Select-Before-Operate, ISA-18.2 7-state alarm matrix, Sparkplug B quality & SOE CSV export); (2) /plc-studio/ (synchronized IEC 61131-3 Ladder + SCL stepper, RS-485 timing & 10 commissioning missions); (3) /twin/ (3 isometric 2.5D vector twins for PDKB, Solar PV & TinyML); (4) /design-system/ (W3C DTCG tokens, APCA Lc checker, IEC symbols, 32-pkg SBOM); (5) /api-docs/ (live OpenAPI 3.1 + MCP console).",
-      "a_id": "Alih-alih memadati satu halaman panjang, v13.0 menghadirkan 5 aplikasi khusus: (1) /scada/ (Control Room ISA-101 L1-L4, SBO, matriks alarm 7-state ISA-18.2 & SOE CSV); (2) /plc-studio/ (eksekusi sinkron Ladder + SCL step-by-step, decoder Modbus RS-485 & 10 misi commissioning); (3) /twin/ (3 kembar digital isometrik 2.5D PDKB, PLTS & sawah TinyML); (4) /design-system/ (token DTCG, pengukur APCA, simbol IEC & SBOM 32 paket); (5) /api-docs/ (konsol OpenAPI 3.1 + MCP).",
+      "a_en": "Instead of burying tools inside one long landing page, v13.0 ships 5 dedicated interactive routes: (1) /scada/ (ISA-101 L1-L4 Control Room with Select-Before-Operate, ISA-18.2 7-state alarm matrix, Sparkplug B quality & SOE CSV export); (2) /plc-studio/ (synchronized IEC 61131-3 Ladder + SCL stepper, RS-485 timing & 10 commissioning missions); (3) /twin/ (3 interactive 3D PBR Blender CAD twins for PDKB, Solar LED & UII Paddy Telemetry); (4) /design-system/ (W3C DTCG tokens, APCA Lc checker, IEC symbols, 32-pkg SBOM); (5) /api-docs/ (live OpenAPI 3.1 + MCP console).",
+      "a_id": "Alih-alih memadati satu halaman panjang, v13.0 menghadirkan 5 aplikasi khusus: (1) /scada/ (Control Room ISA-101 L1-L4, SBO, matriks alarm 7-state ISA-18.2 & SOE CSV); (2) /plc-studio/ (eksekusi sinkron Ladder + SCL step-by-step, decoder Modbus RS-485 & 10 misi commissioning); (3) /twin/ (3 simulasi digital 3D PBR Blender CAD untuk PDKB, LED Surya & Sawah UII); (4) /design-system/ (token DTCG, pengukur APCA, simbol IEC & SBOM 32 paket); (5) /api-docs/ (konsol OpenAPI 3.1 + MCP).",
       "citations": [
         {
           "label": "Open /scada/",
@@ -817,7 +817,7 @@
           "href": "labs/03-edge-tinyml-emlearn-quantization/"
         },
         {
-          "label": "2.5D Paddy Twin (/twin/)",
+          "label": "3D PBR Paddy Twin (/twin/)",
           "href": "twin/"
         }
       ],
@@ -932,15 +932,18 @@
         "isometric",
         "chart",
         "canvas",
-        "lightweight"
+        "lightweight",
+        "3d pbr",
+        "pbr",
+        "meshopt"
       ],
-      "q_en": "Why use uPlot + 2.5D Vector SVG Twins instead of Three.js / heavy charting suites?",
-      "q_id": "Mengapa memilih uPlot + SVG Isometrik 2.5D daripada Three.js atau library chart berat?",
-      "a_en": "Industrial waveforms (180 A DOL inrush, PLC scan ticks) demand 60 fps canvas clarity with minimal JS overhead (uPlot is ~50 KB with zero bloat), while 2.5D isometric vector SVG twins stay sharp at 4K/200% zoom, cost < 45 KB, support keyboard/screen-reader semantics, and keep mobile CPUs cool instead of burning battery on unnecessary 3D shaders.",
-      "a_id": "Gelombang arus industri dan trace PLC butuh grafik 60 fps yang ringan (uPlot ~50 KB) tanpa overhead library raksasa, sedangkan kembar digital isometrik 2.5D berbasis SVG vektor tetap tajam di layar 4K/zoom 200%, berukuran < 45 KB, mendukung navigasi keyboard, dan tidak membebani GPU ponsel.",
+      "q_en": "Why pair uPlot 60 fps charts with lazy-loaded 3D PBR Blender CAD twins instead of heavy charting suites?",
+      "q_id": "Mengapa memadukan grafik uPlot 60 fps dengan kembar digital 3D PBR Blender CAD lazy-load daripada library chart berat?",
+      "a_en": "Industrial waveforms (180 A DOL inrush, PLC scan ticks) demand 60 fps canvas clarity with minimal JS overhead (uPlot is ~50 KB with zero bloat), while the 3D PBR Blender CAD twins (/twin/, /3d-showcase/) keep cold LCP at 0 B WebGL overhead via Cycles AVIF/WebP posters, load EXT_meshopt-compressed GLBs on demand, support keyboard/screen-reader fallbacks, and run cleanly without legacy WebGL1 scripts.",
+      "a_id": "Gelombang arus industri (lonjakan DOL 180 A, siklus scan PLC) membutuhkan grafik kanvas 60 fps yang ringan (uPlot ~50 KB) tanpa overhead library raksasa, sementara kembar digital 3D PBR Blender CAD (/twin/, /3d-showcase/) menjaga cold LCP pada 0 B beban WebGL lewat poster Cycles AVIF/WebP, memuat GLB terkompresi EXT_meshopt sesuai kebutuhan, mendukung navigasi keyboard, dan berjalan bersih tanpa skrip WebGL1 lawas.",
       "citations": [
         {
-          "label": "2.5D Digital Twin (/twin/)",
+          "label": "3D PBR Digital Twin (/twin/)",
           "href": "twin/"
         },
         {
@@ -1163,7 +1166,7 @@
           "href": "projects/pln-20kv-pdkb/"
         },
         {
-          "label": "2.5D Utility Twin (/twin/)",
+          "label": "3D PBR Utility Twin (/twin/)",
           "href": "twin/"
         }
       ],
@@ -1290,7 +1293,7 @@
           "href": "labs/01-pln-20kv-pdkb-solar-lcoe/"
         },
         {
-          "label": "2.5D Utility Twin (/twin/)",
+          "label": "3D PBR Utility Twin (/twin/)",
           "href": "twin/"
         }
       ],
@@ -1575,14 +1578,14 @@
         "raycast",
         "picking",
         "explode",
-        "1356",
+        "1375.9",
         "clearcoat",
         "iec 60445"
       ],
       "q_en": "How were the 10 interactive 3D Blender CAD engineering dioramas engineered?",
       "q_id": "Bagaimana 10 diorama 3D Blender CAD interaktif di portofolio ini dibangun?",
-      "a_en": "All 10 hard-surface parametric Blender CAD models (9 systems + 1 Java career map) were generated deterministically in Blender 4.2 LTS using IEC 60445/PUIL 2020 conductor colors, ISO 13850 E-Stops, IEC 62271-200 switchgear compartments, Khronos PBR Clearcoat, and EXT_meshopt_compression totaling 1,356.3 KB (<= 1,850 KB cap, 0 gltf-validator errors/warnings). They render in a Split CAD Workbench with Three.js AgXToneMapping / PBR Neutral toggle, Orthographic projection, 6 live ANSI/ISA-101 CanvasTexture HMI displays, 160 spp Cycles AgX+OIDN WebP/AVIF posters, real-machine controls + telemetry HUD, raycast clickable part inspection (132 partInfo nodes), and 65%/35% split fullscreen dialog.",
-      "a_id": "Seluruh 10 model parametric Blender CAD hard-surface (9 sistem + 1 peta karier Jawa) dibangun secara deterministik di Blender 4.2 LTS memakai kode warna kabel IEC 60445/PUIL 2020, E-Stop ISO 13850, sekat switchgear IEC 62271-200, Khronos PBR Clearcoat, dan EXT_meshopt_compression dengan total 1.356,3 KB (<= plafon 1.850 KB, 0 error/warning gltf-validator). Semuanya dirender di Meja Kerja Split CAD dengan Three.js AgXToneMapping / PBR Neutral, proyeksi Ortografik, 6 layar HMI CanvasTexture ANSI/ISA-101, poster Cycles 160 spp AgX+OIDN WebP/AVIF, kontrol simulasi alat nyata + HUD telemetri, inspeksi komponen klik raycast (132 node partInfo), dan dialog layar penuh split 65%/35%.",
+      "a_en": "All 10 hard-surface parametric Blender CAD models (9 systems + 1 Java career map) were generated deterministically in Blender 4.2 LTS using IEC 60445/PUIL 2020 conductor colors, ISO 13850 E-Stops, IEC 62271-200 switchgear compartments, Khronos PBR Clearcoat, and EXT_meshopt_compression totaling 1,375.9 KB (<= 1,850 KB cap, 0 gltf-validator errors/warnings). They render in a Split CAD Workbench with Three.js AgXToneMapping / PBR Neutral toggle, Orthographic projection, 7 live ANSI/ISA-101 CanvasTexture HMI displays, 160 spp Cycles AgX+OIDN WebP/AVIF posters, real-machine controls + telemetry HUD, raycast clickable part inspection (137 partInfo nodes), and 65%/35% split fullscreen dialog.",
+      "a_id": "Seluruh 10 model parametric Blender CAD hard-surface (9 sistem + 1 peta karier Jawa) dibangun secara deterministik di Blender 4.2 LTS memakai kode warna kabel IEC 60445/PUIL 2020, E-Stop ISO 13850, sekat switchgear IEC 62271-200, Khronos PBR Clearcoat, dan EXT_meshopt_compression dengan total 1.375,9 KB (<= plafon 1.850 KB, 0 error/warning gltf-validator). Semuanya dirender di Meja Kerja Split CAD dengan Three.js AgXToneMapping / PBR Neutral, proyeksi Ortografik, 7 layar HMI CanvasTexture ANSI/ISA-101, poster Cycles 160 spp AgX+OIDN WebP/AVIF, kontrol simulasi alat nyata + HUD telemetri, inspeksi komponen klik raycast (137 node partInfo), dan dialog layar penuh split 65%/35%.",
       "citations": [
         {
           "label": "3D Blender CAD Gallery",

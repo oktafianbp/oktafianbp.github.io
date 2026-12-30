@@ -9,7 +9,7 @@
   };
   var getAssetVer = function () {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261230a";
+    return (m && m.getAttribute("content")) || "20261230b";
   };
   var withVer = function (relPath) {
     if (!relPath || relPath.indexOf("?") !== -1) return relPath;
@@ -253,6 +253,18 @@
   }
 
   /* 2. Option W1 Workbench Layout Toggle (Workbench Split vs 2-Col Grid) + 10-Model Jump & Category Filter Rail */
+  var updateJumpRailHeight = function () {
+    var rail = document.querySelector(".studio-jump-rail");
+    var gridEl = byId("studio-3d-gallery-panel");
+    if (!rail) return;
+    var h = rail.hidden ? 0 : Math.ceil(rail.getBoundingClientRect().height || 0);
+    if (h > 0 || rail.hidden) {
+      var val = h + "px";
+      document.documentElement.style.setProperty("--rail-h", val);
+      if (gridEl) gridEl.style.setProperty("--rail-h", val);
+    }
+  };
+
   function initWorkbenchLayoutAndJumpRail() {
     var grid = byId("studio-3d-gallery-panel");
     var layoutBtn = byId("studio-layout-toggle");
@@ -263,11 +275,22 @@
         layoutBtn.classList.toggle("is-active", isGrid);
         layoutBtn.textContent = isGrid
           ? (lang() === "id" ? "Layout: 2-Kolom Grid" : "Layout: 2-Col Grid")
-          : (lang() === "id" ? "Layout: Workbench" : "Layout: Workbench");
+          : (lang() === "id" ? "Layout: Meja Kerja" : "Layout: Workbench");
+        updateJumpRailHeight();
         if (window.OBP3D_PBR && typeof window.OBP3D_PBR.refreshScrollTriggers === "function") {
           window.OBP3D_PBR.refreshScrollTriggers();
         }
       });
+    }
+
+    var jumpRail = document.querySelector(".studio-jump-rail");
+    if (jumpRail) {
+      updateJumpRailHeight();
+      if (typeof ResizeObserver === "function") {
+        var ro = new ResizeObserver(function () { updateJumpRailHeight(); });
+        ro.observe(jumpRail);
+      }
+      window.addEventListener("resize", updateJumpRailHeight, { passive: true });
     }
 
     var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-studio-cat]"));
@@ -298,6 +321,7 @@
           var targetCard = byId(targetId);
           pill.hidden = Boolean(targetCard && targetCard.hidden);
         });
+        updateJumpRailHeight();
       });
     });
 
@@ -495,6 +519,7 @@
         btnGal.setAttribute("aria-selected", "true");
         btnStack.classList.remove("is-active");
         btnStack.setAttribute("aria-selected", "false");
+        updateJumpRailHeight();
       });
       btnStack.addEventListener("click", function () {
         galPanel.hidden = true;
@@ -504,6 +529,7 @@
         btnStack.setAttribute("aria-selected", "true");
         btnGal.classList.remove("is-active");
         btnGal.setAttribute("aria-selected", "false");
+        updateJumpRailHeight();
         applyIsoTransform();
         renderIso3DInspector();
       });
@@ -704,23 +730,10 @@
     });
   }
 
-  /* 6. /twin/ Interactive 2.5D Isometric Schematic Tilt & Site Map Preview */
+  /* 6. /twin/ KKN Site Map Preview Toggle */
   function initTwin3DControls() {
-    var slTilt = byId("twin-3d-tilt");
-    var lblTilt = byId("twin-3d-tilt-lbl");
-    var viewports = Array.prototype.slice.call(document.querySelectorAll(".twin-3d-viewport"));
     var btnDiorama = byId("twin-view-3d-mockup");
     var dioramaCard = byId("twin-studio-diorama-box");
-
-    if (slTilt) {
-      var updateTilt = function () {
-        var val = slTilt.value + "deg";
-        viewports.forEach(function (vp) { vp.style.setProperty("--twin-tilt", val); });
-        if (lblTilt) lblTilt.textContent = slTilt.value + " deg";
-      };
-      slTilt.addEventListener("input", updateTilt);
-      updateTilt();
-    }
     if (btnDiorama && dioramaCard) {
       btnDiorama.addEventListener("click", function () {
         var show = dioramaCard.hidden;
@@ -731,7 +744,7 @@
     }
   }
 
-  /* 7. Project Case Study Split 3D + Schematic Toggle & #panel-dissection-case focus pins */
+  /* 7. Project Case Study Split 3D + Schematic Toggle & Photo-to-3D Dissection Focus Pins (5 Verified Projects) */
   function initProjectSplitAndDissection() {
     var splitBtn = byId("trimodal-split-btn");
     var stage = document.querySelector("[data-trimodal-stage]");
@@ -767,48 +780,211 @@
       });
     }
 
-    var pinPartMap = {
-      pm2230: "scada_lv_bay",
-      ct300: "ct_metsect5ma030_bank",
-      contactor: "contactor_fuji_scn2",
-      esp32: "esp32_core1_ot_led",
-      opto: "el817_5kv_barrier",
+    var pinPartMapsByProject = {
+      "motor-scada": {
+        pm2230: "scada_lv_bay",
+        ct300: "ct_metsect5ma030_bank",
+        contactor: "contactor_fuji_scn2",
+        esp32: "esp32_core1_ot_led",
+        opto: "el817_5kv_barrier",
+      },
+      "kkn-rth-cingkrang-solar": {
+        pv_array: "lamps_all",
+        ldr_ctrl: "ldr_twilight_sensors",
+        zone_panggung: "zone_panggung",
+        zone_parkir: "zone_parkir",
+        zone_taman: "zone_taman",
+        panggung: "zone_panggung",
+        kkn_panggung: "zone_panggung",
+        stage: "zone_panggung",
+        taman: "zone_taman",
+        kkn_taman: "zone_taman",
+        garden: "zone_taman",
+        parkir: "zone_parkir",
+        kkn_parkir: "zone_parkir",
+        parking: "zone_parkir",
+        solar_pv: "lamps_all",
+        kkn_lamps: "lamps_all",
+        kkn_solar_pv: "lamps_all",
+        led_luminaire: "led_lamps_all",
+        kkn_led: "led_lamps_all",
+        ldr: "ldr_twilight_sensors",
+        kkn_ldr: "ldr_twilight_sensors",
+        battery_ctrl: "ip65_battery_controllers",
+        kkn_battery: "ip65_battery_controllers",
+        kkn_ip65: "ip65_battery_controllers",
+      },
+      "solar-paddy-telemetry": {
+        solar_sla: "solar_pv_array",
+        uno_power: "uno_sim7000e_power_bay",
+        fc28_tcs: "fc28_tcs3200_soil_pod",
+        solar_array: "solar_pv_array",
+        paddy_pv: "solar_pv_array",
+        paddy_solar: "solar_pv_array",
+        mast_22m: "galvanized_mast_22m",
+        paddy_mast: "galvanized_mast_22m",
+        uno_bay: "uno_sim7000e_power_bay",
+        paddy_uno: "uno_sim7000e_power_bay",
+        paddy_box: "uno_sim7000e_power_bay",
+        sim7000e: "sim7000e_rf_uplink",
+        paddy_lte: "sim7000e_rf_uplink",
+        rf_antenna: "sim7000e_rf_uplink",
+        microsd: "microsd_spi_logger",
+        paddy_sd: "microsd_spi_logger",
+        pwm_scc: "pwm_scc_xl4015_rail",
+        paddy_scc: "pwm_scc_xl4015_rail",
+        paddy_power: "pwm_scc_xl4015_rail",
+        fc28_probe: "fc28_tcs3200_soil_pod",
+        paddy_soil: "fc28_tcs3200_soil_pod",
+        paddy_fc28: "fc28_tcs3200_soil_pod",
+        tcs3200: "tcs3200_optical_emitter",
+        paddy_tcs3200: "tcs3200_optical_emitter",
+      },
+      "forest-fire-ews": {
+        sensors: "sensor_fusion_cluster",
+        buzzer: "active_piezo_buzzer",
+        ir_flame: "ir_flame_sensor_g34",
+        fire_ir: "ir_flame_sensor_g34",
+        flame_sensor: "ir_flame_sensor_g34",
+        mq135: "mq135_gas_sensor_g32",
+        fire_mq135: "mq135_gas_sensor_g32",
+        gas_sensor: "mq135_gas_sensor_g32",
+        dht11: "dht11_temp_sensor_g13",
+        fire_dht11: "dht11_temp_sensor_g13",
+        temp_sensor: "dht11_temp_sensor_g13",
+        esp32_oled: "esp32_oled_revb_pcb",
+        fire_esp32: "esp32_oled_revb_pcb",
+        fire_oled: "esp32_oled_revb_pcb",
+        ssd1306: "esp32_oled_revb_pcb",
+        piezo_buzzer: "active_piezo_buzzer",
+        fire_buzzer: "active_piezo_buzzer",
+        stage_leds: "led_stage2_bahaya",
+        fire_leds: "led_stage2_bahaya",
+        adc_divider: "revb_adc_divider_10k18k",
+        fire_divider: "revb_adc_divider_10k18k",
+        ip65_shell: "enclosure_ip65_shell",
+        fire_enclosure: "enclosure_ip65_shell",
+      },
+      "enterprise-cost-governance": {
+        acid_cost: "acid_base_dais",
+        occ_etag: "http_304_etag_ring",
+        sha256_vault: "sha256_audit_vault",
+        gov_vault: "sha256_audit_vault",
+        gov_sha256: "sha256_audit_vault",
+        sod_rbac: "sod_div_engineering",
+        gov_eng: "sod_div_engineering",
+        gov_sod: "sod_div_engineering",
+        div_procurement: "sod_div_procurement",
+        gov_proc: "sod_div_procurement",
+        div_finance: "sod_div_finance",
+        gov_fin: "sod_div_finance",
+        occ_409: "occ_409_guard_gate",
+        gov_occ: "occ_409_guard_gate",
+        lock_422: "approved_422_lock_clamp",
+        gov_lock: "approved_422_lock_clamp",
+        etag_304: "http_304_etag_ring",
+        gov_etag: "http_304_etag_ring",
+        kms_hsm: "sha256_hash_core_revb",
+        gov_kms: "sha256_hash_core_revb",
+      },
     };
-    var panelSec = byId("panel-dissection-case");
-    if (panelSec) {
-      panelSec.querySelectorAll("[data-panel-pin]").forEach(function (btn) {
+    var flatPinPartMap = {};
+    Object.keys(pinPartMapsByProject).forEach(function (projKey) {
+      var m = pinPartMapsByProject[projKey];
+      Object.keys(m).forEach(function (k) { flatPinPartMap[k] = m[k]; });
+    });
+
+    var dissectionSections = Array.prototype.slice.call(
+      document.querySelectorAll("#panel-dissection-case, .panel-dissection[data-dissection-project], .panel-dissection")
+    );
+    var seenSec = [];
+    dissectionSections.forEach(function (sec) {
+      if (!sec || seenSec.indexOf(sec) !== -1) return;
+      seenSec.push(sec);
+      var projSlug = sec.getAttribute("data-dissection-project") || "";
+      var projMap = (projSlug && pinPartMapsByProject[projSlug]) || flatPinPartMap;
+      var slotId = sec.getAttribute("data-dissection-slot") || "project-pbr-canvas";
+      sec.querySelectorAll("[data-panel-pin]").forEach(function (btn) {
+        if (btn.dataset.pbrDissectBound === "1") return;
+        btn.dataset.pbrDissectBound = "1";
         btn.addEventListener("click", function () {
+          // Avoid duplicate obp:3d-focus-node dispatch when digital-twin-sim.js [data-focus-node] delegate is active
+          if (btn.hasAttribute("data-focus-node") && document.documentElement.dataset.obpFocusBound === "1") return;
           var key = btn.getAttribute("data-panel-pin") || "";
-          var pid = pinPartMap[key];
+          var explicitPart = btn.getAttribute("data-focus-node") || btn.getAttribute("data-focus-part") || btn.getAttribute("data-panel-part") || "";
+          var targetSlot = btn.getAttribute("data-focus-slot") || slotId;
+          var pid = explicitPart || projMap[key] || flatPinPartMap[key] || key;
           if (!pid) return;
           try {
             window.dispatchEvent(new CustomEvent("obp:3d-focus-node", {
-              detail: { slotId: "project-pbr-canvas", partId: pid, source: "panel_dissection" },
+              detail: { slotId: targetSlot, partId: pid, source: "panel_dissection" },
             }));
           } catch (_e) {}
         });
       });
-    }
+    });
   }
 
   function sync3DStudioLanguage() {
+    var isId = lang() === "id";
     renderIso3DInspector();
     var dlg = byId("mockup-lightbox");
     if (dlg && dlg.open) renderLightbox();
     var statusEl = byId("studio-status-pill");
     if (statusEl) {
-      statusEl.textContent = lang() === "id"
-        ? "10/10 CAD GLB · WebGL2 AgX · Klik Part / Seret Orbit"
-        : "10/10 CAD GLB · WebGL2 AgX · Click Part / Drag Orbit";
+      var isNeutral = Boolean(document.querySelector('[data-pbr-tone][aria-pressed="true"]'));
+      var toneLbl = isNeutral ? (isId ? "PBR Netral" : "PBR Neutral") : "AgX";
+      statusEl.textContent = isId
+        ? ("10/10 CAD GLB · WebGL2 " + toneLbl + " · Klik Part / Seret Orbit")
+        : ("10/10 CAD GLB · WebGL2 " + toneLbl + " · Click Part / Drag Orbit");
     }
     var grid = byId("studio-3d-gallery-panel");
     var layoutBtn = byId("studio-layout-toggle");
     if (grid && layoutBtn) {
       var isGrid = grid.classList.contains("is-grid-2col");
       layoutBtn.textContent = isGrid
-        ? (lang() === "id" ? "Layout: 2-Kolom Grid" : "Layout: 2-Col Grid")
-        : (lang() === "id" ? "Layout: Workbench" : "Layout: Workbench");
+        ? (isId ? "Layout: 2-Kolom Grid" : "Layout: 2-Col Grid")
+        : (isId ? "Layout: Meja Kerja" : "Layout: Workbench");
     }
+    document.querySelectorAll("#studio-tone-toggle, [data-pbr-tone]").forEach(function (tb) {
+      var isNeutral = tb.getAttribute("aria-pressed") === "true";
+      tb.textContent = isNeutral
+        ? (isId ? "Nada: PBR Netral" : "Tone: PBR Neutral")
+        : (isId ? "Nada: AgX" : "Tone: AgX");
+    });
+    document.querySelectorAll('label[for$="-sec"]').forEach(function (lbl) {
+      lbl.textContent = isId ? "Potongan" : "Section Cut";
+    });
+    document.querySelectorAll("[data-pbr-section-axis]").forEach(function (axBtn) {
+      var curTxt = String(axBtn.textContent || "Axis X").trim();
+      var axChar = curTxt.slice(-1).toUpperCase();
+      if (axChar !== "X" && axChar !== "Y" && axChar !== "Z") axChar = "X";
+      axBtn.textContent = (isId ? "Sumbu " : "Axis ") + axChar;
+    });
+    document.querySelectorAll("[data-pbr-ortho]").forEach(function (ob) {
+      var isOrtho = ob.getAttribute("aria-pressed") === "true";
+      ob.textContent = isOrtho ? (isId ? "Orto" : "Ortho") : "Persp";
+    });
+    document.querySelectorAll("[data-pbr-labels]").forEach(function (lb) {
+      var curL = String(lb.textContent || "").toLowerCase();
+      if (curL.indexOf("off") !== -1 || curL.indexOf("mati") !== -1) {
+        lb.textContent = isId ? "Label: Mati" : "Labels: Off";
+      } else if (curL.indexOf("select") !== -1 || curL.indexOf("terpilih") !== -1) {
+        lb.textContent = isId ? "Label: Terpilih" : "Labels: Selected";
+      } else {
+        lb.textContent = isId ? "Label: Otomatis" : "Labels: Auto";
+      }
+    });
+    var camLblMap = {
+      front: isId ? "DEPAN" : "FRONT",
+      top: isId ? "ATAS" : "TOP",
+      side: isId ? "SAMPING" : "SIDE",
+    };
+    document.querySelectorAll("[data-pbr-cam]").forEach(function (cb) {
+      var preset = cb.getAttribute("data-pbr-cam");
+      if (camLblMap[preset]) cb.textContent = camLblMap[preset];
+    });
+    updateJumpRailHeight();
   }
 
   window.addEventListener("obp:langchange", sync3DStudioLanguage);
@@ -820,4 +996,5 @@
   initLightbox();
   initTwin3DControls();
   initProjectSplitAndDissection();
+  sync3DStudioLanguage();
 })();

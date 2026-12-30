@@ -956,8 +956,8 @@ def main() -> int:
 
             page.goto(f"{base_url}/twin/index.html", wait_until="networkidle")
             page.click("[data-twin-scene='paddy']")
-            if "GAUSSIAN NB" not in (page.text_content("#twin-paddy-svg-txt") or ""):
-                failures.append("/twin/ Naive Bayes classifier did not update.")
+            if "Q10 NB" not in (page.text_content("#tw-pad-class") or "") and "GAUSSIAN NB" not in (page.text_content("#tw-pad-class") or ""):
+                failures.append("/twin/ 2-Class Q10 Naive Bayes classifier did not update.")
 
             page.goto(f"{base_url}/design-system/index.html", wait_until="networkidle")
             page.wait_for_timeout(150)
@@ -1781,6 +1781,41 @@ def main() -> int:
                 p_f4.keyboard.press("Escape")
                 if not (split_exit_ok and pin_hits == 5 and proj_fs_photo):
                     failures.append(f"Gate 33.9 Project split/pins/fullscreen failed: split_exit_ok={split_exit_ok}, pin_hits={pin_hits}/5, proj_fs_photo={proj_fs_photo}")
+
+                # 33.10 v3.7.0 Maximization Regressions: 0px sticky overlap, single-row rail, 0 truncated BOM chips, 0 blank legacy canvases, deep-link URL & /twin/ 2-class Q10 controls
+                p_f4.set_viewport_size({"width": 1280, "height": 800})
+                p_f4.goto(f"{base_url}/3d-showcase/index.html?model=motor&mode=overcurrent&part=contactor_fuji_scn2", wait_until="networkidle")
+                p_f4.wait_for_function("() => document.getElementById('showcase-3d-motor')?.getAttribute('data-model-loaded') === 'true'", timeout=35000)
+                p_f4.wait_for_timeout(160)
+                v37_chk = p_f4.evaluate("""() => {
+                    const hdr = document.querySelector('header.site-header');
+                    const rail = document.querySelector('.studio-jump-rail');
+                    const vp = document.querySelector('#motor-3d .studio-3d-viewport-col');
+                    const hdrH = hdr ? hdr.getBoundingClientRect().height : 60;
+                    const railH = rail ? rail.getBoundingClientRect().height : 999;
+                    const vpTopCss = vp ? parseFloat(getComputedStyle(vp).top || '0') : 0;
+                    const truncChips = Array.from(document.querySelectorAll('#showcase-3d-motor-part-chips .pbr-part-chip'))
+                        .filter(el => el.textContent.trim().endsWith('..')).length;
+                    const hud = document.getElementById('showcase-3d-motor-part-hud');
+                    return {
+                        railH: Math.round(railH),
+                        stickyOverlapPx: Math.round(Math.max(0, (hdrH + railH) - vpTopCss)),
+                        truncChips,
+                        deepLinkHud: Boolean(hud && !hud.hidden && hud.textContent.trim().length > 0),
+                    };
+                }""")
+                p_f4.set_viewport_size({"width": 375, "height": 812})
+                p_f4.wait_for_timeout(80)
+                mob_rail_h = p_f4.evaluate("() => Math.round(document.querySelector('.studio-jump-rail')?.getBoundingClientRect().height || 999)")
+                if not (v37_chk["railH"] <= 68 and v37_chk["stickyOverlapPx"] <= 2 and v37_chk["truncChips"] == 0 and v37_chk["deepLinkHud"] and mob_rail_h <= 68):
+                    failures.append(f"Gate 33.10 v3.7.0 showcase layout/BOM/deep-link failed: {v37_chk}, mob_rail_h={mob_rail_h}")
+
+                p_f4.set_viewport_size({"width": 1280, "height": 800})
+                for dead_route in ("/labs/01-pln-20kv-pdkb-solar-lcoe/index.html", "/design-system/index.html", "/api-docs/index.html", "/index.html"):
+                    p_f4.goto(f"{base_url}{dead_route}", wait_until="networkidle")
+                    dead_cnt = p_f4.evaluate("() => document.querySelectorAll('canvas[data-3d-scene]').length")
+                    if dead_cnt != 0:
+                        failures.append(f"Gate 33.10 dead legacy canvas[data-3d-scene] found ({dead_cnt}) on {dead_route}")
             finally:
                 ctx_f4.close()
 

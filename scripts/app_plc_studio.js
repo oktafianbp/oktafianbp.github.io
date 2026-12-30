@@ -10,31 +10,61 @@
   var running = !prefersReduced;
   var q00 = false;
   var q01 = false;
+  var q04Heat = false;
+  var q06Refill = false;
   var m01 = false;
   var tonElapsed = 0.0;
+  var fillProgress = 0.0;
 
   if (prefersReduced) {
     if (byId("plc-mode-run")) { byId("plc-mode-run").classList.remove("is-active"); byId("plc-mode-run").setAttribute("aria-pressed", "false"); }
     if (byId("plc-mode-pause")) { byId("plc-mode-pause").classList.add("is-active"); byId("plc-mode-pause").setAttribute("aria-pressed", "true"); }
   }
 
-  function stepPlcScan() {
-    scanCount += 1;
+  function readAnalogInputs() {
+    var curEl = byId("plc-in-current");
+    var iRms = (curEl && curEl.value !== "" && curEl.value != null) ? Number(curEl.value) : 25.64;
+    if (!Number.isFinite(iRms)) iRms = 25.64;
+    if (byId("plc-cur-readout")) byId("plc-cur-readout").textContent = iRms.toFixed(2);
+    if (curEl) curEl.setAttribute("aria-valuetext", iRms.toFixed(2) + " A");
+
+    var tempEl = byId("plc-in-temp");
+    var tankTempC = (tempEl && tempEl.value !== "" && tempEl.value != null) ? Number(tempEl.value) : 64.5;
+    if (!Number.isFinite(tankTempC)) tankTempC = 64.5;
+    if (byId("plc-temp-readout")) byId("plc-temp-readout").textContent = tankTempC.toFixed(1);
+    if (tempEl) tempEl.setAttribute("aria-valuetext", tankTempC.toFixed(1) + " \u00b0C");
+
+    var lvlEl = byId("plc-in-level");
+    var tankLevelL = (lvlEl && lvlEl.value !== "" && lvlEl.value != null) ? Number(lvlEl.value) : 82.0;
+    if (!Number.isFinite(tankLevelL)) tankLevelL = 82.0;
+    if (byId("plc-level-readout")) byId("plc-level-readout").textContent = tankLevelL.toFixed(0);
+    if (lvlEl) lvlEl.setAttribute("aria-valuetext", tankLevelL.toFixed(0) + " L");
+
+    return { iRms: iRms, tankTempC: tankTempC, tankLevelL: tankLevelL, hasThermalDom: Boolean(tempEl || lvlEl) };
+  }
+
+  function stepPlcScan(advanceTimers) {
+    var doAdvance = advanceTimers !== false;
+    if (doAdvance) scanCount += 1;
     var iStart = Boolean(byId("plc-in-start") && byId("plc-in-start").checked);
     var iEstop = Boolean(byId("plc-in-estop") && byId("plc-in-estop").checked);
     var iStop = Boolean(byId("plc-in-stop") && byId("plc-in-stop").checked);
     var iBottle = Boolean(byId("plc-in-bottle") && byId("plc-in-bottle").checked);
     var iReset = Boolean(byId("plc-in-reset") && byId("plc-in-reset").checked);
-    var curEl = byId("plc-in-current");
-    var iRms = Number((curEl && curEl.value) || 25.64);
-    if (byId("plc-cur-readout")) byId("plc-cur-readout").textContent = iRms.toFixed(2);
-    if (curEl) curEl.setAttribute("aria-valuetext", iRms.toFixed(2) + " A");
+    var analog = readAnalogInputs();
+    var iRms = analog.iRms;
+    var tankTempC = analog.tankTempC;
+    var tankLevelL = analog.tankLevelL;
 
     // IEC 61131-3 TON timer: increments +0.1 s per 100 ms scan while IN=TRUE; resets immediately to 0.0 s when IN=FALSE.
-    if (iRms >= 29.49) {
-      tonElapsed = Number(Math.min(7.0, tonElapsed + 0.1).toFixed(1));
-      if (tonElapsed >= 7.0) m01 = true;
-    } else {
+    if (doAdvance) {
+      if (iRms >= 29.49) {
+        tonElapsed = Number(Math.min(7.0, tonElapsed + 0.1).toFixed(1));
+        if (tonElapsed >= 7.0) m01 = true;
+      } else {
+        tonElapsed = 0.0;
+      }
+    } else if (iRms < 29.49) {
       tonElapsed = 0.0;
     }
     if (iReset && iRms < 29.49) m01 = false;
@@ -42,6 +72,15 @@
     var safe = iEstop && iStop && !m01;
     q01 = safe && iBottle;
     q00 = safe && (iStart || q00) && !q01;
+    q04Heat = safe && tankTempC < 63.0;
+    q06Refill = safe && tankLevelL < 50.0;
+
+    // Dedicated bottle fill progression (0..1 over 5.0 s while %Q0.1 open; resets on bottle exit or unsafe/E-Stop)
+    if (!safe || !iBottle) {
+      fillProgress = 0.0;
+    } else if (q01 && doAdvance) {
+      fillProgress = Number(Math.min(1.0, fillProgress + 0.02).toFixed(3));
+    }
 
     if (byId("plc-scan-counter")) byId("plc-scan-counter").textContent = "SCAN #" + ("0000" + scanCount).slice(-4);
     if (byId("plc-ton-box")) byId("plc-ton-box").textContent = "TON ET: " + tonElapsed.toFixed(1) + " s";
@@ -94,7 +133,8 @@
     if (byId("plc-io-force-row")) {
       byId("plc-io-force-row").textContent =
         "%I0.0=" + (iStart ? 1 : 0) + " %I0.1=" + (iEstop ? 1 : 0) + " %I0.2=" + (iBottle ? 1 : 0) +
-        " | %Q0.0=" + (q00 ? 1 : 0) + " %Q0.1=" + (q01 ? 1 : 0) + " %M0.1=" + (m01 ? 1 : 0);
+        " | %Q0.0=" + (q00 ? 1 : 0) + " %Q0.1=" + (q01 ? 1 : 0) + " %M0.1=" + (m01 ? 1 : 0) +
+        (analog.hasThermalDom ? (" %Q0.4=" + (q04Heat ? 1 : 0) + " %Q0.6=" + (q06Refill ? 1 : 0)) : "");
     }
     if (byId("plc-io-ton-row")) {
       byId("plc-io-ton-row").textContent = "ET " + tonElapsed.toFixed(1) + " s / 7.0 s PT (" + iRms.toFixed(2) + " A)";
@@ -104,19 +144,35 @@
         detail: {
           q00: q00,
           q01: q01,
+          q04Heat: q04Heat,
+          q06Refill: q06Refill,
           m01: m01,
           estopOk: iEstop,
-          tonElapsed: tonElapsed,
-          scanCount: scanCount,
+          iStop: iStop,
           iBottle: iBottle,
+          tonElapsed: tonElapsed,
+          fillProgress: fillProgress,
+          tankTempC: tankTempC,
+          tankLevelL: tankLevelL,
+          iCurrentA: iRms,
           iRms: iRms,
+          scanCount: scanCount,
         },
       }));
     } catch (_e) {}
   }
 
+  ["plc-in-current", "plc-in-temp", "plc-in-level"].forEach(function (id) {
+    var el = byId(id);
+    if (el) el.addEventListener("input", function () { stepPlcScan(false); });
+  });
+  ["plc-in-start", "plc-in-estop", "plc-in-stop", "plc-in-bottle", "plc-in-reset"].forEach(function (id) {
+    var el = byId(id);
+    if (el) el.addEventListener("change", function () { stepPlcScan(false); });
+  });
+
   window.setInterval(function () {
-    if (running) stepPlcScan();
+    if (running) stepPlcScan(true);
   }, 100);
 
   if (byId("plc-mode-run")) {
