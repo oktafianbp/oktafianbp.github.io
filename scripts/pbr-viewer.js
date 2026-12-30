@@ -244,7 +244,7 @@
 
   function getAssetVer() {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261230c";
+    return (m && m.getAttribute("content")) || "20261230d";
   }
 
   function getSriHash(fileName) {

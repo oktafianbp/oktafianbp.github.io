@@ -22,9 +22,10 @@
     return (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
   }
 
-  // Defer off-screen hidden workbench initial renders on default HR mode to avoid mobile TBT blocking
+  // Defer off-screen workbench initial renders until near-viewport, interaction, or idle to avoid mobile TBT blocking
   var deferredSimInits = [];
   var deferredSimFlushed = false;
+  var deferredSimArmed = false;
   function flushDeferredSims() {
     if (deferredSimFlushed) return;
     deferredSimFlushed = true;
@@ -35,18 +36,42 @@
   }
   function scheduleInitialSim(fn) {
     var simSec = byId("simulators");
-    var isHiddenHr = Boolean(simSec && document.documentElement.getAttribute("data-visitor-mode") === "hr");
-    if (!isHiddenHr) {
+    if (!simSec) {
+      fn();
+      return;
+    }
+    var isHiddenHr = document.documentElement.getAttribute("data-visitor-mode") === "hr";
+    var isFarBelow = false;
+    if (!isHiddenHr && typeof simSec.getBoundingClientRect === "function") {
+      isFarBelow = simSec.getBoundingClientRect().top > ((window.innerHeight || 800) + 300);
+    }
+    if (!isHiddenHr && !isFarBelow) {
       fn();
       return;
     }
     deferredSimInits.push(fn);
-    if (deferredSimInits.length === 1) {
+    if (!deferredSimArmed) {
+      deferredSimArmed = true;
       window.addEventListener("obp:viewmode-full", flushDeferredSims, { once: true });
+      window.addEventListener("pointerdown", flushDeferredSims, { once: true, capture: true, passive: true });
+      window.addEventListener("keydown", flushDeferredSims, { once: true, capture: true, passive: true });
+      window.addEventListener("scroll", flushDeferredSims, { once: true, passive: true });
+      if ("IntersectionObserver" in window) {
+        var simIo = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i += 1) {
+            if (entries[i].isIntersecting) {
+              simIo.disconnect();
+              flushDeferredSims();
+              break;
+            }
+          }
+        }, { rootMargin: "450px 0px" });
+        simIo.observe(simSec);
+      }
       if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(flushDeferredSims, { timeout: 2500 });
+        window.requestIdleCallback(flushDeferredSims, { timeout: 1500 });
       } else {
-        window.setTimeout(flushDeferredSims, 1500);
+        window.setTimeout(flushDeferredSims, 100);
       }
     }
   }

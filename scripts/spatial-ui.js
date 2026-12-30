@@ -248,9 +248,13 @@
     });
   }
 
+  var gaugeDials = null;
   function animateGaugeDials(tSec) {
     if (isEco() || isReduced()) return;
-    var dials = document.querySelectorAll("#instrument-gauges .instrument-needle");
+    if (!gaugeDials) {
+      gaugeDials = document.querySelectorAll("#instrument-gauges .instrument-needle");
+    }
+    var dials = gaugeDials;
     for (var i = 0; i < dials.length; i += 1) {
       var base = Number(dials[i].getAttribute("data-base-deg") || "");
       if (!dials[i].hasAttribute("data-base-deg")) {
@@ -356,14 +360,27 @@
     if (modeBtn) modeBtn.addEventListener("click", function () { window.setTimeout(kickLoop, 40); });
     document.addEventListener("visibilitychange", kickLoop);
 
-    kickLoop();
+    // Paint one crisp static frame at boot; start continuous rAF loop only after real user interaction
+    // so cold mobile TBT and battery usage stay minimal.
+    drawSpatialFrame(0);
+    drawWaveforms(0);
+    if ((window.innerWidth || 0) >= 1024 && !document.hidden && !isEco() && !isReduced()) {
+      kickLoop();
+    }
   }
 
   function scheduleBoot() {
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(boot, { timeout: 2200 });
+    var run = function () {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(boot, { timeout: 4500 });
+      } else {
+        window.setTimeout(boot, 1800);
+      }
+    };
+    if (document.readyState === "complete") {
+      run();
     } else {
-      window.setTimeout(boot, 1100);
+      window.addEventListener("load", run, { once: true });
     }
   }
 

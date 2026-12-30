@@ -417,6 +417,10 @@
   var roiPoles = byId("roi-solar-poles");
   var roiReqs = byId("roi-etag-reqs");
 
+  function fmtCommaInt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
   function updateRoiEstimator() {
     if (!roiBaseSaidi || !roiCutPct || !roiPoles || !roiReqs) return;
     var baseSaidi = parseFloat(roiBaseSaidi.value);
@@ -427,7 +431,7 @@
     if (byId("roi-pdkb-jobs-val")) byId("roi-pdkb-jobs-val").textContent = baseSaidi.toFixed(0) + " min";
     if (byId("roi-feeder-a-val")) byId("roi-feeder-a-val").textContent = cutPct.toFixed(0) + "%";
     if (byId("roi-solar-poles-val")) byId("roi-solar-poles-val").textContent = poles + " points";
-    if (byId("roi-etag-reqs-val")) byId("roi-etag-reqs-val").textContent = reqs.toLocaleString("en-US") + " reqs";
+    if (byId("roi-etag-reqs-val")) byId("roi-etag-reqs-val").textContent = fmtCommaInt(reqs) + " reqs";
 
     // Exploratory SAIDI cut + 15 W x 11.5 h/night LED load (85% sys eff) + 85% HTTP 304 ETag bandwidth cut.
     var saidiSaved = baseSaidi * (cutPct / 100.0);
@@ -438,7 +442,7 @@
     if (byId("roi-kwh-out")) byId("roi-kwh-out").textContent = saidiSaved.toFixed(1) + " min/cust";
     if (byId("roi-pln-rp-out")) byId("roi-pln-rp-out").textContent = postSaidi.toFixed(1) + " min/cust";
     if (byId("roi-solar-rp-out")) byId("roi-solar-rp-out").textContent = nightKwh.toFixed(2) + " kWh/night";
-    if (byId("roi-bw-out")) byId("roi-bw-out").textContent = bwSavedMb.toLocaleString("en-US") + " MB / mo (-85%)";
+    if (byId("roi-bw-out")) byId("roi-bw-out").textContent = fmtCommaInt(bwSavedMb) + " MB / mo (-85%)";
   }
 
   if (roiBaseSaidi) {

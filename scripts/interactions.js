@@ -48,22 +48,34 @@
   var wibClock = byId("status-wib-clock");
   var edgeLabel = byId("status-edge-origin");
 
+  var wibFmt = null;
   function tickWib() {
     if (!wibClock) return;
     try {
-      var fmt = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Jakarta",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      });
-      wibClock.textContent = fmt.format(new Date()) + " WIB";
+      if (!wibFmt) {
+        wibFmt = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        });
+      }
+      wibClock.textContent = wibFmt.format(new Date()) + " WIB";
     } catch (_e) {
       wibClock.textContent = "UTC+7 WIB";
     }
   }
-  tickWib();
-  window.setInterval(tickWib, 30000);
+  if (wibClock) {
+    var scheduleWib = function () {
+      tickWib();
+      window.setInterval(tickWib, 30000);
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(scheduleWib, { timeout: 2500 });
+    } else {
+      window.setTimeout(scheduleWib, 250);
+    }
+  }
 
   if (edgeLabel) {
     edgeLabel.textContent = "";

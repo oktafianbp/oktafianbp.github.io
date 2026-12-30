@@ -64,11 +64,14 @@
     var isDark = mode === "dark";
     var rootEl = document.documentElement;
     var isId = rootEl.lang === "id" || rootEl.getAttribute("data-static-lang") === "id";
-    rootEl.classList.add("theme-switching");
-    rootEl.dataset.theme = isDark ? "dark" : "light";
-    // Flush styles synchronously so dark/light palette snaps atomically without mid-transition contrast drop.
-    void rootEl.offsetHeight;
-    rootEl.classList.remove("theme-switching");
+    var nextTheme = isDark ? "dark" : "light";
+    if (rootEl.dataset.theme !== nextTheme) {
+      rootEl.classList.add("theme-switching");
+      rootEl.dataset.theme = nextTheme;
+      // Flush styles synchronously so dark/light palette snaps atomically without mid-transition contrast drop.
+      void rootEl.offsetHeight;
+      rootEl.classList.remove("theme-switching");
+    }
     if (themeBtn) {
       themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
       themeBtn.setAttribute(
@@ -1478,7 +1481,7 @@
     var queuedSlots = [];
     var pendingHeroReplay = false;
     var verMeta = document.querySelector('meta[name="obp-asset-ver"]');
-    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261230c";
+    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261230d";
     var sriMap = {};
     try {
       var sriMeta = document.querySelector('meta[name="obp-sri-map"]');

@@ -9,7 +9,7 @@
   };
   var getAssetVer = function () {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261230c";
+    return (m && m.getAttribute("content")) || "20261230d";
   };
   var withVer = function (relPath) {
     if (!relPath || relPath.indexOf("?") !== -1) return relPath;
