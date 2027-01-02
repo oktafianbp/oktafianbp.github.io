@@ -26,7 +26,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common.materials import palette
+from common.textures import build_decal_atlas
+from common.materials import palette, make_decal_atlas_mat
 from common.utils import (
     reset_scene,
     set_cad_lod,
@@ -41,6 +42,9 @@ from common.utils import (
     add_pe_striped_cable,
     add_estop_iso13850,
     add_screen_marker,
+    add_decal_plate,
+    add_wiring_duct,
+    add_cable_gland,
     set_hide_render_recursive,
     ground_to_z,
     merge_static_children,
@@ -51,6 +55,101 @@ OUT = sys.argv[-1]
 reset_scene()
 set_cad_lod(bevel_min=0.095, bevel2_min=0.38, cyl_caps=(6, 8, 12, 16), bevel_cap_min=0.14, torus_u=14, torus_v=5, tube_thin=6, tube_thick=8, pe_stripes=8)
 m = palette()
+
+# Single 512x256 procedural sRGB decal atlas (decal_m04) for S7-1200 PLC & dairy line tags
+_img_decal_m04, uv_m04 = build_decal_atlas(
+    "decal_m04",
+    [
+        {
+            "id": "plc_faceplate",
+            "rect": (2, 2, 254, 124),
+            "bg": (22, 30, 40),
+            "border": (94, 234, 212),
+            "header_bg": (11, 93, 78),
+            "header_text": "SIEMENS SIMATIC",
+            "lines": [
+                ("S7-1200 CPU 1214C", (240, 246, 250), 2),
+                ("DC/DC/DC \u00b7 DI14 DQ10", (94, 234, 212), 2),
+                ("RUN STOP ERROR", (245, 200, 72), 2),
+            ],
+            "rivets": True,
+        },
+        {
+            "id": "tank_nameplate",
+            "rect": (258, 2, 252, 124),
+            "bg": (34, 42, 52),
+            "border": (204, 216, 228),
+            "header_bg": (20, 82, 124),
+            "header_text": "CIP 63.0 \u00b0C \u00b7 304 SS",
+            "lines": [
+                ("%Q0.4 HEATER \u00b7 < 50 L", (245, 200, 72), 2),
+                ("%IW64 PT100 / %IW66", (215, 228, 238), 2),
+                ("SANITARY DAIRY TANK", (165, 184, 202), 1),
+            ],
+            "rivets": True,
+        },
+        {
+            "id": "conv_tag",
+            "rect": (2, 130, 176, 124),
+            "bg": (24, 32, 42),
+            "border": (245, 200, 72),
+            "header_bg": (168, 92, 14),
+            "header_text": "%Q0.0 BELT \u00b7 MUTEX",
+            "header_scale": 1,
+            "lines": [
+                ("IEC 61131-3 \u00b7 5.0 S", (245, 200, 72), 1),
+                ("CONVEYOR", (240, 246, 250), 2),
+                ("304 SS 9-ROLLER", (180, 198, 214), 1),
+            ],
+            "rivets": True,
+        },
+        {
+            "id": "estop_plate",
+            "rect": (182, 130, 166, 124),
+            "bg": (210, 164, 18),
+            "border": (180, 26, 30),
+            "header_bg": (180, 26, 30),
+            "header_text": "ISO 13850 E-STOP",
+            "header_scale": 1,
+            "lines": [
+                ("%I0.1 NC HARDWIRED", (20, 24, 28), 1),
+                ("E-STOP", (168, 18, 22), 2),
+                ("RUNG 0 SAFETY CUT", (20, 24, 28), 1),
+            ],
+            "rivets": True,
+        },
+        {
+            "id": "valve_tag",
+            "rect": (352, 130, 158, 124),
+            "bg": (22, 30, 40),
+            "border": (94, 234, 212),
+            "header_bg": (11, 93, 78),
+            "header_text": "%Q0.1 FILL VALVE",
+            "header_scale": 1,
+            "lines": [
+                ("SOLENOID 24 VDC", (94, 234, 212), 1),
+                ("TON 5.0 S", (245, 200, 72), 2),
+                ("ANTI-DRIP NOZZLE", (210, 224, 236), 1),
+            ],
+            "rivets": True,
+        },
+    ],
+)
+mat_decal_m04 = make_decal_atlas_mat("decal_m04", _img_decal_m04, roughness=0.30, metallic=0.14)
+
+
+def _unwrap_into(obj, target_parent):
+    """Reparents helper-merged mesh directly under target_parent so it batches into 0 extra primitives."""
+    if obj is None or obj.parent == target_parent:
+        return obj
+    emp = obj.parent
+    bpy.context.view_layer.update()
+    rel = target_parent.matrix_world.inverted() @ obj.matrix_world
+    obj.parent = target_parent
+    obj.matrix_local = rel
+    if emp is not None and emp.type == "EMPTY" and len(emp.children) == 0:
+        bpy.data.objects.remove(emp, do_unlink=True)
+    return obj
 
 GROUND_Z = -0.94
 CONV_Y = -0.44
@@ -144,12 +243,40 @@ for lx in (-0.92, 1.28):
             add_hex_bolt(f"plc_fbolt_{lx}_{fx}_{fy}", r=0.018, h=0.018, loc=(lx + fx, 0.22 + fy, GROUND_Z + 0.052), mat=m["din_grey"], parent=grp_plc)
 add_box("plc_post_crossbar", (2.16, 0.055, 0.065), (0.18, 0.24, GROUND_Z + 0.26), mat=m["panel_dark"], parent=grp_plc, bevel=0.006, bevel_segments=1)
 
-# Bottom cable-entry gland plate with 4 multi-stepped industrial glands
+# Bottom cable-entry gland plate with 4 multi-stepped industrial glands + 2 PG glands (unwrapped)
 add_box("plc_gland_plate", (0.72, 0.11, 0.028), (0.48, 0.16, RACK_Z - 0.635), mat=m["panel_dark"], parent=grp_plc, bevel=0.004, bevel_segments=1)
 for gi, gx in enumerate((0.24, 0.40, 0.56, 0.72)):
     _add_cable_gland(f"plc_gland_{gi}", (gx, 0.15, RACK_Z - 0.655), (math.pi, 0, 0), grp_plc, m["din_grey"], m["ic_black"], scale=1.05)
+for pi, px_g in enumerate((0.155, 0.805)):
+    _unwrap_into(
+        add_cable_gland(
+            f"plc_rack_pg_{pi}",
+            radius=0.018,
+            length=0.048,
+            loc=(px_g, 0.15, RACK_Z - 0.660),
+            rot=(math.pi, 0.0, 0.0),
+            mat_body=m["din_grey"],
+            mat_nut=m["ic_black"],
+            parent=grp_plc,
+        ),
+        grp_plc,
+    )
 
-# Upper & lower slotted PVC wire ducts (Panduit-style trunking with comb fingers)
+# Upper & lower slotted PVC wire ducts + compact vertical slotted wiring duct accent
+_unwrap_into(
+    add_wiring_duct(
+        "plc_vert_duct_l",
+        length=0.86,
+        width=0.068,
+        height=0.068,
+        loc=(-1.09, 0.155, RACK_Z),
+        rot=(0.0, math.pi * 0.5, 0.0),
+        mat=m["din_grey"],
+        parent=grp_plc,
+        slots=8,
+    ),
+    grp_plc,
+)
 for duct_tag, dz in (("top", RACK_Z + 0.51), ("bot", RACK_Z - 0.51)):
     add_box(f"duct_base_{duct_tag}", (2.52, 0.11, 0.095), (0.23, 0.155, dz), mat=m["din_grey"], parent=grp_plc, bevel=0.006, bevel_segments=1)
     add_box(f"duct_cover_{duct_tag}", (2.52, 0.022, 0.102), (0.23, 0.095, dz), mat=m["concrete"], parent=grp_plc, bevel=0.004, bevel_segments=1)
@@ -172,6 +299,17 @@ add_box("cpu_1214c_body", (0.94, 0.34, 0.78), (CPU_X, -0.02, RACK_Z), mat=m["rel
 add_box("cpu_bezel_frame", (0.90, 0.035, 0.74), (CPU_X, -0.185, RACK_Z), mat=m["asphalt"], parent=grp_plc, bevel=0.008, bevel_segments=2)
 add_box("cpu_brand_bar", (0.86, 0.018, 0.048), (CPU_X, -0.202, RACK_Z + 0.335), mat=m["lcd_matte"], parent=grp_plc, bevel=0.003, bevel_segments=1)
 add_box("cpu_nameplate", (0.42, 0.014, 0.036), (CPU_X - 0.18, -0.206, RACK_Z + 0.335), mat=m["white_paint"], parent=grp_plc, bevel=0.002, bevel_segments=1)
+add_decal_plate(
+    "decal_plc_faceplate",
+    0.28,
+    0.14,
+    loc=(CPU_X + 0.25, -0.224, RACK_Z + 0.22),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m04,
+    uv_rect=uv_m04["plc_faceplate"],
+    parent=grp_plc,
+    offset=0.002,
+)
 
 # Hinged upper & lower I/O terminal doors with hinge knuckles & recessed screw terminal headers
 for dtag, dz in (("top", RACK_Z + 0.22), ("bot", RACK_Z - 0.24)):
@@ -410,9 +548,22 @@ add_box("start_pb_legend", (0.17, 0.014, 0.046), (OP_X, -0.136, START_Z + 0.105)
 add_cyl("start_pb_bezel", 0.095, 0.088, 0.042, 24, (OP_X, -0.145, START_Z - 0.015), (math.pi * 0.5, 0, 0), mat=m["concrete"], parent=grp_plc, bevel_caps=0.006)
 add_cyl("start_pb_green", 0.072, 0.068, 0.062, 24, (OP_X, -0.175, START_Z - 0.015), (math.pi * 0.5, 0, 0), mat=m["safety_green"], parent=grp_plc, bevel_caps=0.010)
 
-# Lower Box: %I0.1 Stop_EStop_NC IP65 Yellow Enclosure + ISO 13850 E-Stop Helper
+# Lower Box: %I0.1 Stop_EStop_NC IP65 Yellow Enclosure + ISO 13850 E-Stop Helper + Legend Plate
 ESTOP_Z = RACK_Z - 0.24
 add_box("estop_enclosure", (0.36, 0.26, 0.36), (OP_X, 0.02, ESTOP_Z), mat=m["safety_amber"], parent=grp_plc, bevel=0.018, bevel_segments=2)
+add_box("estop_legend_stem", (0.048, 0.028, 0.060), (OP_X, -0.098, ESTOP_Z - 0.195), mat=m["panel_dark"], parent=grp_plc, bevel=0.003, bevel_segments=1)
+add_box("estop_legend_plate", (0.30, 0.020, 0.14), (OP_X, -0.100, ESTOP_Z - 0.255), mat=m["panel_dark"], parent=grp_plc, bevel=0.004, bevel_segments=1)
+add_decal_plate(
+    "decal_estop_plate",
+    0.27,
+    0.12,
+    loc=(OP_X, -0.110, ESTOP_Z - 0.255),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m04,
+    uv_rect=uv_m04["estop_plate"],
+    parent=grp_plc,
+    offset=0.002,
+)
 for sx in (-0.14, 0.14):
     for sz in (-0.14, 0.14):
         add_hex_bolt(f"estop_scr_{sx}_{sz}", r=0.013, h=0.014, loc=(OP_X + sx, -0.115, ESTOP_Z + sz), rot=(math.pi * 0.5, 0, 0), mat=m["ic_black"], parent=grp_plc)
@@ -810,6 +961,40 @@ tag_part_meta(
     iec_tag="-B1",
 )
 
+# Stainless flared infeed/outfeed guide rails + conveyor drive guard decal tag
+for ex_sign in (-1.0, 1.0):
+    for ey_sign in (-1.0, 1.0):
+        add_box(
+            f"guide_flare_{ex_sign}_{ey_sign}",
+            (0.18, 0.020, 0.032),
+            (ex_sign * 2.01, ey_sign * 0.34, BELT_TOP_Z + 0.14),
+            rot=(0.0, 0.0, -ex_sign * ey_sign * 0.22),
+            mat=m["steel"],
+            parent=grp_conv,
+            bevel=0.003,
+            bevel_segments=1,
+        )
+        add_box(
+            f"guide_flare_post_{ex_sign}_{ey_sign}",
+            (0.036, 0.036, 0.16),
+            (ex_sign * 1.96, ey_sign * 0.38, BELT_TOP_Z + 0.06),
+            mat=m["steel_dark"],
+            parent=grp_conv,
+            bevel=0.003,
+            bevel_segments=1,
+        )
+add_decal_plate(
+    "decal_conv_tag",
+    0.18,
+    0.11,
+    loc=(0.76, -0.468, BELT_TOP_Z - 0.10),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m04,
+    uv_rect=uv_m04["conv_tag"],
+    parent=grp_conv,
+    offset=0.002,
+)
+
 merge_static_children(grp_conv)
 ground_to_z(grp_conv, GROUND_Z)
 
@@ -888,6 +1073,30 @@ for gx in (-0.036, 0.036):
     add_cyl(f"sight_guard_{gx}", 0.010, 0.010, 0.60, 12, (TANK_X + gx, SG_Y - 0.018, TANK_BOT_Z + 0.62), mat=m["brushed_alu"], parent=grp_tank, housing=True)
 for gz in (TANK_BOT_Z + 0.31, TANK_BOT_Z + 0.93):
     add_box(f"sight_blk_{gz}", (0.10, 0.095, 0.055), (TANK_X, SG_Y + 0.02, gz), mat=m["steel"], parent=grp_tank, bevel=0.005, bevel_segments=1, housing=True)
+# Stainless nameplate boss + decal on front-left tank shell (housing=True fades cleanly in X-Ray)
+add_box(
+    "tank_nameplate_boss",
+    (0.28, 0.024, 0.14),
+    (TANK_X - 0.3288, TANK_Y - 0.3288, TANK_BOT_Z + 0.72),
+    rot=(0.0, 0.0, -math.pi * 0.25),
+    mat=m["steel_dark"],
+    parent=grp_tank,
+    bevel=0.003,
+    bevel_segments=1,
+    housing=True,
+)
+add_decal_plate(
+    "decal_tank_nameplate",
+    0.26,
+    0.125,
+    loc=(TANK_X - 0.3373, TANK_Y - 0.3373, TANK_BOT_Z + 0.72),
+    rot=(math.pi * 0.5, 0.0, -math.pi * 0.25),
+    mat=mat_decal_m04,
+    uv_rect=uv_m04["tank_nameplate"],
+    parent=grp_tank,
+    offset=0.002,
+    housing=True,
+)
 
 # --- 3C. Solid Internal %Q0.4 Tank_Heater (< 63.0 C) Helical Copper Coil & Dynamic Milk Volume ---
 _add_helix_coil(
@@ -991,6 +1200,19 @@ tag_part_meta(
     iec_tag="-Y2",
 )
 add_box("refill_din_plug", (0.065, 0.065, 0.062), (RV_X, RV_Y - 0.085, RF_TOP_Z + 0.105), mat=m["powder_dark"], parent=grp_tank, bevel=0.006, bevel_segments=1)
+_unwrap_into(
+    add_cable_gland(
+        "refill_pg_gland",
+        radius=0.014,
+        length=0.040,
+        loc=(RV_X, RV_Y - 0.085, RF_TOP_Z + 0.155),
+        rot=(0.0, 0.0, 0.0),
+        mat_body=m["brass"],
+        mat_nut=m["steel_dark"],
+        parent=grp_tank,
+    ),
+    grp_tank,
+)
 _add_triclamp_union("refill_tc_in", (TANK_X + 0.24, TANK_Y + 0.14, TANK_BOT_Z + TANK_H + 0.14), (0, 0, 0), grp_tank, m, r_pipe=0.034)
 # Pipe support tie bracket connecting riser to tank body
 add_box("refill_pipe_brace", (0.24, 0.036, 0.036), (TANK_X + 0.52, RF_Y, TANK_BOT_Z + 0.58), mat=m["steel_dark"], parent=grp_tank, bevel=0.004, bevel_segments=1)
@@ -1070,6 +1292,32 @@ add_cyl("q01_pos_pin", 0.018, 0.018, 0.055, 16, (0.0, CONV_Y, NOZ_Z + 0.585), ma
 add_box("q01_pilot_sol", (0.092, 0.088, 0.115), (-0.125, CONV_Y, NOZ_Z + 0.44), mat=m["powder_dark"], parent=grp_filling_gantry, bevel=0.008, bevel_segments=2)
 for pz in (NOZ_Z + 0.39, NOZ_Z + 0.49):
     add_cyl(f"q01_air_fit_{pz}", 0.014, 0.014, 0.036, 14, (-0.185, CONV_Y, pz), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_filling_gantry)
+add_box("q01_sol_manifold", (0.058, 0.072, 0.095), (-0.195, CONV_Y, NOZ_Z + 0.44), mat=m["brushed_alu"], parent=grp_filling_gantry, bevel=0.005, bevel_segments=1)
+_unwrap_into(
+    add_cable_gland(
+        "q01_sol_pg_gland",
+        radius=0.014,
+        length=0.038,
+        loc=(-0.125, CONV_Y, NOZ_Z + 0.515),
+        rot=(0.0, 0.0, 0.0),
+        mat_body=m["brass"],
+        mat_nut=m["steel_dark"],
+        parent=grp_filling_gantry,
+    ),
+    grp_filling_gantry,
+)
+add_box("q01_valve_tag_plate", (0.19, 0.024, 0.10), (0.0, CONV_Y - 0.084, NOZ_Z + 0.27), mat=m["steel_dark"], parent=grp_filling_gantry, bevel=0.004, bevel_segments=1)
+add_decal_plate(
+    "decal_valve_tag",
+    0.17,
+    0.086,
+    loc=(0.0, CONV_Y - 0.096, NOZ_Z + 0.27),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m04,
+    uv_rect=uv_m04["valve_tag"],
+    parent=grp_filling_gantry,
+    offset=0.002,
+)
 add_tube_path(
     "q01_pneu_supply_line",
     [

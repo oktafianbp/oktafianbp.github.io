@@ -83,11 +83,12 @@ html[data-theme="dark"] .cv-card.obp-tilt-3d {
   margin: 4px auto;
   position: relative;
   transform-style: preserve-3d;
-  animation: obpCubeOrbit 9s linear infinite;
+  transform: rotateX(-24deg) rotateY(-32deg);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ios-app-tile:hover .ios-cube-spin {
-  animation-duration: 3.2s;
+  transform: rotateX(-24deg) rotateY(58deg);
 }
 
 .ios-cube-face {

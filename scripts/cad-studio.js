@@ -9,7 +9,7 @@
   };
   var getAssetVer = function () {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261230e";
+    return (m && m.getAttribute("content")) || "20261231a";
   };
   var withVer = function (relPath) {
     if (!relPath || relPath.indexOf("?") !== -1) return relPath;
@@ -134,6 +134,7 @@
     {
       id: 0,
       tag: "L0 · FIELD OT",
+      tag_id: "L0 · LAPANGAN OT",
       name_en: "20 kV Feeders, CTs & PT100",
       name_id: "Jaringan 20 kV, CT & Sensor PT100",
       sub: "300/5 A CT · +/-0.5 \u00b0C · 5 kV EL817",
@@ -150,6 +151,7 @@
     {
       id: 1,
       tag: "L1 · CONTROL CORE 1",
+      tag_id: "L1 · KONTROL CORE 1",
       name_en: "Siemens S7-1200 & ESP32 Guard",
       name_id: "PLC Siemens S7-1200 & ESP32 Core 1",
       sub: "500 ms Loop · 7.0 s DOL · <=2 ms Scan",
@@ -166,6 +168,7 @@
     {
       id: 2,
       tag: "L2 · WEB SCADA",
+      tag_id: "L2 · WEB SCADA",
       name_en: "ESP32 Core 0 HMI & Modbus",
       name_id: "HMI Web SCADA Core 0 & Modbus",
       sub: "10 ms Core 0 Web HMI · ISA-101 · RS-485 9600",
@@ -182,6 +185,7 @@
     {
       id: 3,
       tag: "L3 · ENTERPRISE",
+      tag_id: "L3 · ENTERPRISE",
       name_en: "Laravel 11 & SHA-256 SoD API",
       name_id: "API Laravel 11 & Rantai Audit SHA-256",
       sub: "394 Tests · -85% ETag · Multi-Tier RBAC",
@@ -198,6 +202,7 @@
     {
       id: 4,
       tag: "L4 · EDGE & MCP",
+      tag_id: "L4 · EDGE & MCP",
       name_en: "Cloudflare Edge, WASM & Colab",
       name_id: "Cloudflare Edge, WASM & Google Colab",
       sub: "13 Edge APIs · 5 MCP Tools · 9 Labs",
@@ -245,8 +250,8 @@
         scanBtn.classList.remove("is-active");
         if (statusEl) {
           statusEl.textContent = lang() === "id"
-            ? "10/10 CAD GLB · WebGL2 AgX · Klik Part / Seret Orbit"
-            : "10/10 CAD GLB · WebGL2 AgX · Click Part / Drag Orbit";
+            ? "10/10 Model CAD · AgX · Klik Komponen / Seret Orbit"
+            : "10/10 CAD Models · AgX · Click Part / Drag Orbit";
         }
       }, prefersReduced() ? 240 : 1450);
     });
@@ -274,8 +279,8 @@
         layoutBtn.setAttribute("aria-pressed", isGrid ? "true" : "false");
         layoutBtn.classList.toggle("is-active", isGrid);
         layoutBtn.textContent = isGrid
-          ? (lang() === "id" ? "Layout: 2-Kolom Grid" : "Layout: 2-Col Grid")
-          : (lang() === "id" ? "Layout: Meja Kerja" : "Layout: Workbench");
+          ? (lang() === "id" ? "Tata Letak: Grid 2-Kolom" : "Layout: 2-Col Grid")
+          : (lang() === "id" ? "Tata Letak: Meja Kerja" : "Layout: Workbench");
         updateJumpRailHeight();
         if (window.OBP3D_PBR && typeof window.OBP3D_PBR.refreshScrollTriggers === "function") {
           window.OBP3D_PBR.refreshScrollTriggers();
@@ -405,7 +410,7 @@
       var k = document.createElement("span");
       k.className = "studio-3d-kicker";
       k.style.marginBottom = "0";
-      k.textContent = data.tag;
+      k.textContent = isId && data.tag_id ? data.tag_id : data.tag;
       var h = document.createElement("h3");
       h.textContent = isId ? data.name_id : data.name_en;
       var p1 = document.createElement("p");
@@ -660,7 +665,9 @@
     var closeLb = function () {
       resetLbView();
       if (typeof dlg.close === "function" && dlg.open) dlg.close(); else dlg.removeAttribute("open");
-      if (lbLastFocus && typeof lbLastFocus.focus === "function") lbLastFocus.focus();
+      var f = lbLastFocus;
+      lbLastFocus = null;
+      if (f && typeof f.focus === "function") f.focus();
     };
     var cycleLb = function (d) { lightboxIdx = (lightboxIdx + d + MOCKUP_CATALOG.length) % MOCKUP_CATALOG.length; renderLightbox(); };
 
@@ -713,6 +720,12 @@
     if (byId("mockup-lb-next")) byId("mockup-lb-next").addEventListener("click", function () { cycleLb(1); });
     if (closeBtn) closeBtn.addEventListener("click", closeLb);
     dlg.addEventListener("click", function (ev) { if (ev.target === dlg) closeLb(); });
+    dlg.addEventListener("close", function () {
+      resetLbView();
+      var f = lbLastFocus;
+      lbLastFocus = null;
+      if (f && typeof f.focus === "function") f.focus();
+    });
     dlg.addEventListener("cancel", function (ev) { ev.preventDefault(); closeLb(); });
     dlg.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") { ev.preventDefault(); closeLb(); return; }
@@ -930,27 +943,43 @@
     renderIso3DInspector();
     var dlg = byId("mockup-lightbox");
     if (dlg && dlg.open) renderLightbox();
+    var lightBtn = document.querySelector("[data-pbr-lighting]");
+    var lightMode = (lightBtn && lightBtn.getAttribute("data-lighting-mode")) || "studio_pbr";
+    if (lightMode !== "daylight_5600k" && lightMode !== "technical_cad") lightMode = "studio_pbr";
+    var lightShort = lightMode === "daylight_5600k"
+      ? (isId ? "Siang 5600 K" : "Daylight 5600 K")
+      : (lightMode === "technical_cad" ? (isId ? "CAD Teknis" : "Technical CAD") : "Studio PBR");
+    var lightBtnTxt = (isId ? "Cahaya: " : "Light: ") + lightShort;
+    document.querySelectorAll("[data-pbr-lighting]").forEach(function (lb) {
+      lb.setAttribute("data-lighting-mode", lightMode);
+      lb.setAttribute("aria-pressed", lightMode !== "studio_pbr" ? "true" : "false");
+      lb.classList.toggle("is-active", lightMode !== "studio_pbr");
+      lb.textContent = lightBtnTxt;
+    });
     var statusEl = byId("studio-status-pill");
     if (statusEl) {
       var isNeutral = Boolean(document.querySelector('[data-pbr-tone][aria-pressed="true"]'));
       var toneLbl = isNeutral ? (isId ? "PBR Netral" : "PBR Neutral") : "AgX";
       statusEl.textContent = isId
-        ? ("10/10 CAD GLB · WebGL2 " + toneLbl + " · Klik Part / Seret Orbit")
-        : ("10/10 CAD GLB · WebGL2 " + toneLbl + " · Click Part / Drag Orbit");
+        ? ("10/10 Model CAD · " + toneLbl + " · " + lightShort + " · Klik Komponen / Seret Orbit")
+        : ("10/10 CAD Models · " + toneLbl + " · " + lightShort + " · Click Part / Drag Orbit");
     }
     var grid = byId("studio-3d-gallery-panel");
     var layoutBtn = byId("studio-layout-toggle");
     if (grid && layoutBtn) {
       var isGrid = grid.classList.contains("is-grid-2col");
       layoutBtn.textContent = isGrid
-        ? (isId ? "Layout: 2-Kolom Grid" : "Layout: 2-Col Grid")
-        : (isId ? "Layout: Meja Kerja" : "Layout: Workbench");
+        ? (isId ? "Tata Letak: Grid 2-Kolom" : "Layout: 2-Col Grid")
+        : (isId ? "Tata Letak: Meja Kerja" : "Layout: Workbench");
     }
     document.querySelectorAll("#studio-tone-toggle, [data-pbr-tone]").forEach(function (tb) {
       var isNeutral = tb.getAttribute("aria-pressed") === "true";
       tb.textContent = isNeutral
-        ? (isId ? "Nada: PBR Netral" : "Tone: PBR Neutral")
-        : (isId ? "Nada: AgX" : "Tone: AgX");
+        ? (isId ? "Tone: PBR Netral" : "Tone: PBR Neutral")
+        : "Tone: AgX";
+    });
+    document.querySelectorAll("[data-pbr-export]").forEach(function (eb) {
+      eb.textContent = isId ? "Ekspor PNG" : "Export PNG";
     });
     document.querySelectorAll('label[for$="-sec"]').forEach(function (lbl) {
       lbl.textContent = isId ? "Potongan" : "Section Cut";

@@ -299,7 +299,7 @@
       "bom_matrix": [
         {
           "ref": "-M1",
-          "part": "Motor Kompresor Udara Industri 3-Fasa (Basis Referensi IE3)",
+          "part": "Motor Kompresor Udara Industri 3 Fasa (Basis Referensi IE3)",
           "rating": "15 kW (20 HP), 380 VAC, 50 Hz, 29,14 A FLA (PF 0,85, eta 0,92)",
           "rationale": "Firmware as-built memakai basis poros 25,64 A (PF 0,889, eta 1,00); arus IE3 29,14 A FLA (16,30 kW P_in) menjadi acuan pelat nama untuk penskalaan ulang Rev B.",
           "tier": "IE3 Reference",
@@ -662,7 +662,7 @@
         {
           "ref": "-F1",
           "part": "Penyulang Distribusi Tegangan Menengah 20 kV (SUTM & SKTM)",
-          "rating": "Nominal 20 kV 3-fasa, jaringan wilayah Jawa Tengah",
+          "rating": "Nominal 20 kV 3 fasa, jaringan wilayah Jawa Tengah",
           "rationale": "Saluran trunk distribusi utama yang diinspeksi untuk jarak bebas konduktor, pencegahan flashover isolator, dan keandalan terminasi selama kerja praktik Okt-Nov 2024.",
           "tier": "As-Built Field",
           "focus_node": "wires_20kv_sutm"
@@ -679,7 +679,7 @@
           "ref": "-T1",
           "part": "Transformator Distribusi 20 kV / 400 V (Tiang & Kios)",
           "rating": "Primer 20 kV / sekunder 400 V, isolasi minyak",
-          "rationale": "Diagnostik lapangan meliputi ketinggian minyak dielektrik, keutuhan bushing porselen, kontinuitas pembumian, dan keseimbangan beban 3-fasa.",
+          "rationale": "Diagnostik lapangan meliputi ketinggian minyak dielektrik, keutuhan bushing porselen, kontinuitas pembumian, dan keseimbangan beban 3 fasa.",
           "tier": "As-Built Field",
           "focus_node": "trafo_20kv_400v"
         },

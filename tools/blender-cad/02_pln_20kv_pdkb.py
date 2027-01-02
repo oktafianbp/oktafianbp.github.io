@@ -25,9 +25,11 @@ Coordinate invariants (Blender right-handed +Z-up -> glTF +Y-up via export_yup=T
 import math
 import os
 import sys
+import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common.materials import palette
+from common.materials import palette, make_decal_atlas_mat
+from common.textures import build_decal_atlas
 from common.utils import (
     reset_scene,
     set_cad_lod,
@@ -43,6 +45,8 @@ from common.utils import (
     add_screen_marker,
     add_iso7010_w012_plate,
     add_iec60417_pe_symbol,
+    add_decal_plate,
+    add_cable_gland,
     ground_to_z,
     merge_static_children,
 )
@@ -50,8 +54,79 @@ from common.exporter import export_glb
 
 OUT = sys.argv[-1]
 reset_scene()
-set_cad_lod(bevel_min=0.095, bevel2_min=0.38, cyl_caps=(6, 8, 12, 16), bevel_cap_min=0.14, torus_u=14, torus_v=5, tube_thin=6, tube_thick=8, cat_steps=10, pe_stripes=8)
+set_cad_lod(bevel_min=0.118, bevel2_min=0.45, cyl_caps=(5, 7, 10, 14), bevel_cap_min=0.16, torus_u=12, torus_v=5, tube_thin=5, tube_thick=6, cat_steps=8, pe_stripes=6)
 m = palette()
+
+# Single 512x256 procedural sRGB decal atlas for Model 02 (4 industrial plates)
+decal_img_m02, uvs_m02 = build_decal_atlas(
+    "decal_m02",
+    [
+        {
+            "id": "trafo_rating_plate",
+            "rect": (4, 4, 248, 122),
+            "bg": (28, 36, 46),
+            "border": (192, 204, 218),
+            "header_bg": (18, 86, 128),
+            "header_text": "PLN DISTRIBUSI",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "rivets": True,
+            "lines": [
+                ("20 KV / 400 V ONAN", (245, 248, 250), 2),
+                ("DYN5 \u00b7 50 HZ \u00b7 PLN", (94, 234, 212), 2),
+                ("IEC 60076 \u00b7 SPLN D3", (210, 220, 232), 1),
+            ],
+        },
+        {
+            "id": "hv_warning_20kv",
+            "rect": (260, 4, 248, 122),
+            "bg": (238, 188, 24),
+            "border": (18, 20, 24),
+            "chevron": ("both", (238, 188, 24), (20, 22, 26), 12),
+            "header_bg": (188, 28, 32),
+            "header_text": "BAHAYA LISTRIK",
+            "header_fg": (255, 255, 255),
+            "header_scale": 2,
+            "lines": [
+                ("AWAS 20 KV", (18, 20, 24), 2),
+                ("TEGANGAN MENENGAH", (18, 20, 24), 2),
+            ],
+        },
+        {
+            "id": "pdkb_livery",
+            "rect": (4, 130, 248, 122),
+            "bg": (242, 245, 248),
+            "border": (24, 30, 38),
+            "chevron": ("bottom", (240, 184, 24), (20, 24, 28), 14),
+            "header_bg": (16, 92, 132),
+            "header_text": "PT PLN (PERSERO)",
+            "header_fg": (248, 250, 252),
+            "header_scale": 2,
+            "lines": [
+                ("PDKB 20 KV", (20, 26, 34), 2),
+                ("LIVE-LINE OPS \u00b7 K3", (180, 42, 28), 2),
+            ],
+        },
+        {
+            "id": "switchgear_tag",
+            "rect": (260, 130, 248, 122),
+            "bg": (24, 32, 42),
+            "border": (94, 234, 212),
+            "header_bg": (16, 86, 74),
+            "header_text": "GARDU HUBUNG 20KV",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("PMT / LBS 20 KV", (244, 248, 250), 2),
+                ("IEEE 1366 \u00b7 0 OUTAGE", (94, 234, 212), 1),
+                ("IEC 62271-200 METAL-CLAD", (200, 212, 224), 1),
+            ],
+        },
+    ],
+    w=512,
+    h=256,
+)
+decal_mat_m02 = make_decal_atlas_mat("mat_decal_m02", decal_img_m02)
 
 GROUND_Z = -0.94
 POLE_X, POLE_Y = -0.28, 0.42
@@ -187,6 +262,22 @@ for cl_i, cl_z in enumerate((GROUND_Z + 0.88, GROUND_Z + 1.28, GROUND_Z + 1.66))
     pr = _pole_radius_at(cl_z)
     add_box(f"pe_cleat_{cl_i}", (0.065, 0.048, 0.032), (POLE_X - pr * 0.92, POLE_Y - 0.08, cl_z), mat=m["panel_dark"], parent=grp_pole, bevel=0.004, bevel_segments=1)
 
+# Pole-mounted high-voltage 20 kV warning sign plate above transformer clearance
+POLE_SIGN_Z = GROUND_Z + 1.68
+pole_sign_y = POLE_Y - _pole_radius_at(POLE_SIGN_Z) - 0.005
+add_box("pole_hv_sign_plate", (0.18, 0.014, 0.10), (POLE_X, pole_sign_y, POLE_SIGN_Z), mat=m["din_grey"], parent=grp_pole, bevel=0.002, bevel_segments=1)
+add_decal_plate(
+    "decal_pole_hv_sign",
+    w=0.17,
+    h=0.092,
+    loc=(POLE_X, pole_sign_y - 0.007, POLE_SIGN_Z),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=decal_mat_m02,
+    uv_rect=uvs_m02["hv_warning_20kv"],
+    parent=grp_pole,
+    offset=0.002,
+)
+
 merge_static_children(grp_pole)
 
 
@@ -250,17 +341,29 @@ for bx in (-0.26, 0.26):
 for sx in (-1.0, 1.0):
     add_box(f"trafo_lift_lug_{sx}", (0.036, 0.056, 0.062), (sx * 0.255, 0.0, 0.298), mat=m["steel"], parent=grp_trafo, bevel=0.005, bevel_segments=1)
     add_torus(f"trafo_lift_eye_{sx}", major_r=0.022, minor_r=0.007, seg_u=16, seg_v=8, loc=(sx * 0.255, 0.0, 0.335), rot=(0, math.pi * 0.5, 0), mat=m["steel"], parent=grp_trafo)
-add_box("trafo_nameplate", (0.14, 0.014, 0.095), (-0.15, -0.184, 0.025), mat=m["brushed_alu"], parent=grp_trafo, bevel=0.003, bevel_segments=1)
+add_box("trafo_nameplate", (0.16, 0.014, 0.095), (-0.15, -0.184, 0.025), mat=m["brushed_alu"], parent=grp_trafo, bevel=0.003, bevel_segments=1)
+add_decal_plate(
+    "decal_trafo_plate",
+    w=0.148,
+    h=0.084,
+    loc=(-0.15, -0.191, 0.025),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=decal_mat_m02,
+    uv_rect=uvs_m02["trafo_rating_plate"],
+    parent=grp_trafo,
+    offset=0.002,
+)
 add_cyl("trafo_drain_pipe", 0.016, 0.016, 0.065, 14, (0.19, -0.205, -0.175), (math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_trafo, bevel_caps=0.002)
 add_hex_bolt("trafo_drain_cap", 0.020, 0.024, (0.19, -0.242, -0.175), (math.pi * 0.5, 0, 0), mat=m["copper"], parent=grp_trafo)
 add_box("trafo_earth_boss", (0.036, 0.052, 0.052), (-0.282, 0.06, -0.14), mat=m["copper"], parent=grp_trafo, bevel=0.004, bevel_segments=1)
 add_hex_bolt("trafo_earth_bolt", 0.014, 0.034, (-0.302, 0.06, -0.14), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_trafo)
 
-# ONAN radiator cooling fin banks: 6 fins left, 6 fins right, 4 fins lower-front + oil headers
+# ONAN radiator cooling fin banks: 6 fins left, 6 fins right, 4 fins lower-front + oil headers & tie bars
 for side_x in (-1.0, 1.0):
     for fi in range(6):
         fy = -0.135 + fi * 0.054
         add_box(f"trafo_fin_s_{side_x}_{fi}", (0.115, 0.018, 0.38), (side_x * 0.325, fy, -0.01), mat=m["steel_dark"], parent=grp_trafo, bevel=0.003, bevel_segments=1)
+    add_box(f"trafo_fin_tie_{side_x}", (0.020, 0.30, 0.024), (side_x * 0.382, 0.0, 0.0), mat=m["steel"], parent=grp_trafo, bevel=0.002, bevel_segments=1)
     for hz in (-0.165, 0.145):
         add_cyl(f"trafo_hdr_s_{side_x}_{hz:.2f}", 0.020, 0.020, 0.32, 16, (side_x * 0.305, 0.0, hz), (math.pi * 0.5, 0, 0), mat=m["cast_iron"], parent=grp_trafo, bevel_caps=0.003)
         add_cyl(f"trafo_stub_s_{side_x}_{hz:.2f}", 0.018, 0.018, 0.06, 12, (side_x * 0.275, 0.0, hz), (0, math.pi * 0.5, 0), mat=m["cast_iron"], parent=grp_trafo)
@@ -333,14 +436,17 @@ add_tube_path(
     parent=grp_trafo,
 )
 add_cyl("trafo_breather_top", 0.034, 0.030, 0.022, 18, (0.28, -0.195, 0.13), mat=m["brass"], parent=grp_trafo, bevel_caps=0.003)
-add_cyl("trafo_breather_silica", 0.031, 0.031, 0.092, 22, (0.28, -0.195, 0.072), mat=m["solar"], parent=grp_trafo)
+add_cyl("trafo_breather_silica", 0.031, 0.031, 0.092, 22, (0.28, -0.195, 0.072), mat=m["estop_yellow_ral1003"], parent=grp_trafo)
 add_cyl("trafo_breather_bot", 0.034, 0.030, 0.020, 18, (0.28, -0.195, 0.018), mat=m["brass"], parent=grp_trafo, bevel_caps=0.003)
 add_cyl("trafo_breather_oilcup", 0.026, 0.022, 0.034, 18, (0.28, -0.195, -0.008), mat=m["enamel_cream"], parent=grp_trafo, bevel_caps=0.003)
 
-# 3x HV (20 kV) multi-shed clearcoat porcelain bushings with brass lugs & arcing horns
+# 3x HV (20 kV) multi-shed clearcoat porcelain bushings with bolted mounting flanges, brass lugs & arcing horns
 HV_XS = (-0.17, 0.0, 0.17)
 for hi, hx in enumerate(HV_XS):
     add_cyl(f"trafo_hv_flange_{hi}", 0.052, 0.048, 0.024, 18, (hx, -0.085, 0.294), mat=m["steel_dark"], parent=grp_trafo, bevel_caps=0.003)
+    for fbi in range(4):
+        fba = (fbi / 4.0) * math.pi * 2.0 + math.pi * 0.25
+        add_hex_bolt(f"trafo_hv_fbolt_{hi}_{fbi}", 0.008, 0.014, (hx + math.cos(fba) * 0.038, -0.085 + math.sin(fba) * 0.038, 0.308), mat=m["brass"], parent=grp_trafo)
     add_cyl(f"trafo_hv_core_{hi}", 0.022, 0.018, 0.24, 16, (hx, -0.085, 0.41), mat=m["ceramic"], parent=grp_trafo)
     for si in range(5):
         rb = 0.048 - si * 0.0032
@@ -800,6 +906,41 @@ for lx in (-0.34, 0.34):
 add_box("lbs_cabinet", (0.72, 0.56, 0.84), (0.0, -0.60, PLINTH_Z + 0.46), mat=m["chassis"], parent=grp_cub, bevel=0.018, bevel_segments=2, housing=True)
 add_box("lbs_rain_hood", (0.78, 0.62, 0.038), (0.0, -0.61, PLINTH_Z + 0.895), mat=m["steel_dark"], parent=grp_cub, bevel=0.008, bevel_segments=1, housing=True)
 add_box("lbs_door", (0.60, 0.042, 0.70), (0.0, -0.885, PLINTH_Z + 0.455), mat=m["powder_dark"], parent=grp_cub, bevel=0.008, bevel_segments=1, housing=True)
+add_decal_plate(
+    "decal_switchgear_tag",
+    w=0.38,
+    h=0.17,
+    loc=(0.0, -0.906, PLINTH_Z + 0.67),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=decal_mat_m02,
+    uv_rect=uvs_m02["switchgear_tag"],
+    parent=grp_cub,
+    offset=0.002,
+    housing=True,
+)
+for gi, gy in enumerate((-0.04, 0.14)):
+    g_obj = add_cable_gland(
+        f"cub_pg_gland_{gi}",
+        radius=0.020,
+        length=0.050,
+        loc=(0.405, gy, PLINTH_Z + 0.22),
+        rot=(0, math.pi * 0.5, 0),
+        mat_body=m["brass"],
+        mat_nut=m["steel_dark"],
+        parent=grp_cub,
+        housing=True,
+    )
+    if g_obj is not None:
+        g_empty = g_obj if g_obj.type == "EMPTY" else g_obj.parent
+        if g_empty is not None and g_empty != grp_cub:
+            bpy.context.view_layer.update()
+            for ch in list(g_empty.children):
+                local_mat = g_empty.matrix_local @ ch.matrix_local
+                ch.parent = grp_cub
+                ch.matrix_basis = local_mat
+                ch["housing"] = True
+                ch.name = f"cub_pg_gland_{gi}"
+            bpy.data.objects.remove(g_empty, do_unlink=True)
 for hi, hz in enumerate((PLINTH_Z + 0.26, PLINTH_Z + 0.66)):
     add_cyl(f"lbs_hinge_{hi}", 0.013, 0.013, 0.048, 12, (-0.305, -0.892, hz), mat=m["steel"], parent=grp_cub, housing=True)
 add_box("lbs_louver_frame", (0.45, 0.020, 0.26), (0.0, -0.900, PLINTH_Z + 0.30), mat=m["steel"], parent=grp_cub, bevel=0.003, bevel_segments=1, housing=True)
@@ -936,6 +1077,36 @@ for sy in (-0.332, 0.332):
     add_box(f"cab_mirror_head_{sy:.2f}", (0.036, 0.048, 0.13), (-0.68, sy * 1.25, CHASSIS_Z + 0.39), mat=m["panel_dark"], parent=grp_pdkb, bevel=0.005, bevel_segments=1)
 
 add_box("truck_stripe", (0.54, 0.68, 0.072), (-0.46, 0.0, CHASSIS_Z + 0.16), mat=m["safety_amber"], parent=grp_pdkb, bevel=0.006, bevel_segments=1)
+for side_y, side_rot, tag_s in (
+    (-0.330, (math.pi * 0.5, 0, 0), "l"),
+    (0.330, (math.pi * 0.5, 0, math.pi), "r"),
+):
+    add_decal_plate(
+        f"decal_pdkb_cab_{tag_s}",
+        w=0.22,
+        h=0.088,
+        loc=(-0.52, side_y, CHASSIS_Z + 0.24),
+        rot=side_rot,
+        mat=decal_mat_m02,
+        uv_rect=uvs_m02["pdkb_livery"],
+        parent=grp_pdkb,
+        offset=0.002,
+    )
+for side_y, side_rot, tag_s in (
+    (-0.363, (math.pi * 0.5, 0, 0), "l"),
+    (0.363, (math.pi * 0.5, 0, math.pi), "r"),
+):
+    add_decal_plate(
+        f"decal_pdkb_bed_{tag_s}",
+        w=0.20,
+        h=0.10,
+        loc=(0.25, side_y, CHASSIS_Z + 0.145),
+        rot=side_rot,
+        mat=decal_mat_m02,
+        uv_rect=uvs_m02["pdkb_livery"],
+        parent=grp_pdkb,
+        offset=0.002,
+    )
 for gi in range(3):
     add_box(f"truck_grille_{gi}", (0.03, 0.34, 0.024), (-0.722, 0.0, CHASSIS_Z + 0.16 + gi * 0.036), mat=m["panel_dark"], parent=grp_pdkb, bevel=0.003, bevel_segments=1)
 for hy in (-0.23, 0.23):

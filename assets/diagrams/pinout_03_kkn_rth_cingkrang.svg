@@ -27,6 +27,17 @@
 <text x="64" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#334155">Single Solar LED Luminaire Architecture &amp; 3-Zone Site Distribution (6 Points)</text>
 <rect x="651.4" y="14" width="290.6" height="28" rx="14" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.4"/>
 <text x="796.7" y="31.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#0B5D4E">STATUS: AS-BUILT (CONCEPTUAL SITE TOPOLOGY)</text>
+<g id="layer-iso-grid" aria-hidden="true">
+<text x="93.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">1</text>
+<text x="248.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">2</text>
+<text x="402.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">3</text>
+<text x="557.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">4</text>
+<text x="712.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">5</text>
+<text x="866.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">6</text>
+<text x="8.0" y="142.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">A</text>
+<text x="8.0" y="284.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">B</text>
+<text x="8.0" y="425.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">C</text>
+</g>
 <g id="layer-zones">
 <g data-layer="safety"><rect x="16.0" y="70.0" width="448.0" height="424.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="299.2" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">SINGLE SOLAR LED LIGHTING UNIT (BLOCK DIAGRAM)</text></g>
 <g data-layer="signal"><rect x="482.0" y="70.0" width="462.0" height="272.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="492.0" y="62.0" width="317.8" height="15.0" rx="3" fill="#FAFBF9"/><text x="498.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">RTH CINGKRANG 3-ZONE SITE DISTRIBUTION (6 POINTS)</text></g>
@@ -120,9 +131,10 @@
 <g data-layer="control"><rect x="279.4" y="382.8" width="77.2" height="13.5" rx="3" fill="#FAFBF9" stroke="#78350F" stroke-width="0.7" opacity="0.96"/><text x="318.0" y="392.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#78350F">Dusk DC Load</text></g>
 </g>
 <rect x="16" y="508" width="928" height="42" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="772" y1="508" x2="772" y2="550" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="744" y1="508" x2="744" y2="550" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="744" y1="529" x2="944" y2="529" stroke="#CBD5E1" stroke-width="0.8"/>
 <text x="24" y="524.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" fill="#0F172A">Source: JUPAMU Vol. 1 No. 3 (May 2026), DOI 10.66031/jupamu.v1i3.297 | Units: BIPM SI (h, V, W)</text>
 <text x="24" y="540.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" fill="#334155">Field test (~1 week): ~11-12 h/night (less on overcast days) | IoT telemetry listed as future development proposal only (not installed)</text>
-<text x="780" y="524.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" fill="#0B5D4E">DWG: OBP-SCH-03 | REV C</text>
-<text x="780" y="540.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" fill="#334155">ISO 7200 · IEC 60617/81346</text>
+<text x="752" y="522.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#0B5D4E">OBP-SCH-03 · &amp;FS | SH 1/1 REV C</text>
+<text x="752" y="542.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" fill="#334155">ISO 7200 · IEC 60617 · 61082-1 · 81346-2</text>
 </svg>

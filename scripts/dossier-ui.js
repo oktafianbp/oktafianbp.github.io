@@ -193,7 +193,9 @@
   function closeAskModal() {
     if (!askDialog) return;
     if (typeof askDialog.close === "function" && askDialog.open) askDialog.close();
-    if (askLastFocus && typeof askLastFocus.focus === "function") askLastFocus.focus();
+    var f = askLastFocus;
+    askLastFocus = null;
+    if (f && typeof f.focus === "function") f.focus();
   }
 
   Array.prototype.slice.call(document.querySelectorAll("[data-open-ask], #ask-dossier-btn, #mobile-ask-trigger")).forEach(function (btn) {
@@ -211,6 +213,11 @@
   if (askDialog) {
     askDialog.addEventListener("click", function (e) { if (e.target === askDialog) closeAskModal(); });
     askDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeAskModal(); });
+    askDialog.addEventListener("close", function () {
+      var f = askLastFocus;
+      askLastFocus = null;
+      if (f && typeof f.focus === "function") f.focus();
+    });
   }
   if (askForm && askInput) {
     askForm.addEventListener("submit", function (e) {
@@ -484,7 +491,9 @@
   function closeVerifyModal() {
     if (!verifyDialog) return;
     if (typeof verifyDialog.close === "function" && verifyDialog.open) verifyDialog.close();
-    if (verifyLastFocus && typeof verifyLastFocus.focus === "function") verifyLastFocus.focus();
+    var f = verifyLastFocus;
+    verifyLastFocus = null;
+    if (f && typeof f.focus === "function") f.focus();
   }
   Array.prototype.slice.call(document.querySelectorAll("[data-open-verify], #verify-open-btn")).forEach(function (b) {
     b.addEventListener("click", openVerifyModal);
@@ -493,6 +502,11 @@
   if (verifyDialog) {
     verifyDialog.addEventListener("click", function (e) { if (e.target === verifyDialog) closeVerifyModal(); });
     verifyDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeVerifyModal(); });
+    verifyDialog.addEventListener("close", function () {
+      var f = verifyLastFocus;
+      verifyLastFocus = null;
+      if (f && typeof f.focus === "function") f.focus();
+    });
   }
 
   // Tactile 1px Pointer-Tracked Border Illumination on [data-spotlight] instrument panels.

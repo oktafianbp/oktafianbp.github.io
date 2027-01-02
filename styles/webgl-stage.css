@@ -245,7 +245,7 @@ html[data-3d-mode="eco"] .hero-3d-wrap .hero-schematic-img {
 .webgl-stage-sub {
   margin: 0;
   font-size: 0.78rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
   line-height: 1.4;
 }
 
@@ -358,7 +358,7 @@ html[data-3d-mode="eco"] .hero-3d-wrap .hero-schematic-img {
   border-top: 1px solid #24303D;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 .webgl-hud-status {
@@ -773,16 +773,19 @@ html[data-3d-mode="eco"] .sim-wake-3d-btn {
   padding: 2px 8px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) {
+  .sim-deck-box.is-compact .webgl-ctrl-btn,
   .sim-mode-row .webgl-ctrl-btn,
   .sim-action-row .webgl-ctrl-btn,
+  .webgl-stage-actions .webgl-ctrl-btn,
+  .pbr-view-bar .webgl-ctrl-btn,
   .sim-toggle-label,
   .pbr-cam-bar .webgl-ctrl-btn,
   .pbr-part-chips .webgl-ctrl-btn,
   .pbr-part-hud-actions .webgl-ctrl-btn {
     min-height: 44px;
     min-width: 44px;
-    padding: 8px 11px;
+    padding: 8px 10px;
   }
   .sim-range-input {
     min-height: 44px;

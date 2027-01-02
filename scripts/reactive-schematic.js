@@ -13,6 +13,126 @@
   var instSeq = 0;
   var hydratedList = [];
   var lastSimByScene = {};
+  var deepLinkPartConsumed = false;
+
+  // Compact prefix/ID alias map linking 129 GLB partIds and grp_* callout anchors to parent pinout SVG data-part blocks.
+  var SUBSYSTEM_PART_ALIAS = {
+    grp_motor_15kw: ["motor_15kw_stator"],
+    grp_ct_busbar: ["motor_15kw_stator"],
+    grp_contactor_scn2: ["contactor_fuji_scn2"],
+    grp_el817_barrier: ["el817_5kv_barrier"],
+    grp_esp32_pm2230: ["esp32_core1_ot_led", "scada_lv_bay"],
+    led_pt100: ["pt100_rtd_probe"],
+    grp_crossarm: ["pole_20kv"],
+    grp_pmt_lbs: ["pmt_lbs_ds_switchgear"],
+    grp_trafo_20kv: ["trafo_20kv_400v"],
+    fx_jumper_bypass: ["pdkb_bypass_jumper"],
+    grp_pdkb_bucket: ["pdkb_boom_truck"],
+    grp_pdkb_truck: ["pdkb_boom_truck"],
+    grp_solar_lamp: ["lamps_all"],
+    grp_pole: ["lamps_all"],
+    grp_vault: ["sha256_audit_vault"],
+    grp_sha256: ["sha256_audit_vault"],
+    grp_etag: ["http_304_etag_ring"],
+    grp_sod: ["sod_div_engineering"],
+    grp_plc_rack: ["plc_s71200_rack"],
+    grp_i01_estop_iso13850: ["estop_i01_iso13850"],
+    grp_conveyor: ["conveyor_drive_q00"],
+    grp_heater_tank: ["tank_thermal_level_loop"],
+    grp_filling_gantry: ["nozzle_q01_filling_solenoid"],
+    fx_laser_i02: ["sensor_i02_photoelectric"],
+    grp_solar_pv: ["solar_pv_array"],
+    grp_soil_pod: ["fc28_tcs3200_soil_pod"],
+    grp_sim7000: ["sim7000e_rf_uplink"],
+    grp_uno_bay: ["uno_sim7000e_power_bay"],
+    grp_sensor_fusion: ["sensor_fusion_cluster"],
+    grp_buzzer: ["active_piezo_buzzer"],
+    grp_esp32_oled: ["esp32_oled_revb_pcb"],
+    grp_hcsr04: ["hcsr04_sonar_cone"],
+    grp_nft_rack: ["nft_rack_sensors"],
+    grp_esp32_hydro: ["esp32_telemetry_controller"],
+    grp_parking_deck: ["smart_parking_deck"],
+    grp_dual_mcu: ["dual_mcu_enclosure"],
+    ct_metsect5ma030: ["motor_15kw_stator"],
+    mcb_3p: ["motor_15kw_stator"],
+    rotor_shaft: ["motor_15kw_stator"],
+    contactor_plunger: ["contactor_fuji_scn2"],
+    led_contactor: ["contactor_fuji_scn2"],
+    opto_isolation: ["el817_5kv_barrier"],
+    revb_hardened: ["el817_5kv_barrier"],
+    lcd_16x2: ["scada_lv_bay"],
+    active_buzzer: ["scada_lv_bay", "active_piezo_buzzer"],
+    pilot_lamps: ["scada_lv_bay"],
+    pm2230: ["scada_lv_bay"],
+    max485: ["scada_lv_bay"],
+    enclosure_backplane: ["scada_lv_bay"],
+    cabinet_xray: ["scada_lv_bay"],
+    crossarm: ["pole_20kv"],
+    fco_: ["pole_20kv"],
+    la_surge: ["pole_20kv"],
+    ocr_gfr: ["pmt_lbs_ds_switchgear"],
+    pmt_status: ["pmt_lbs_ds_switchgear"],
+    pdkb_bucket: ["pdkb_boom_truck"],
+    fx_cones: ["cones_all"],
+    ip65_battery: ["lamps_all"],
+    ldr_twilight: ["lamps_all"],
+    site_base: ["zone_panggung", "lamps_all"],
+    approved_422: ["sha256_audit_vault"],
+    occ_409: ["acid_base_dais", "sod_div_engineering"],
+    revb_kms: ["sha256_hash_core_revb"],
+    ktp400: ["plc_s71200_rack"],
+    stack_light: ["plc_s71200_rack"],
+    plc_cpu: ["plc_s71200_rack"],
+    revb_cat3: ["estop_i01_iso13850"],
+    estop: ["estop_i01_iso13850"],
+    bottle_: ["nozzle_q01_filling_solenoid"],
+    filling_gantry: ["nozzle_q01_filling_solenoid"],
+    copper_heater: ["tank_thermal_level_loop"],
+    refill_solenoid: ["tank_thermal_level_loop"],
+    tank_pasteurization: ["tank_thermal_level_loop"],
+    galvanized_mast: ["solar_pv_array"],
+    solar_pv: ["solar_pv_array"],
+    paddy_soil: ["fc28_tcs3200_soil_pod"],
+    revb_capacitive: ["fc28_tcs3200_soil_pod"],
+    fc28: ["fc28_tcs3200_soil_pod"],
+    microsd_spi: ["uno_sim7000e_power_bay"],
+    pwm_scc: ["uno_sim7000e_power_bay"],
+    sim7000: ["sim7000e_rf_uplink", "uno_sim7000e_power_bay"],
+    ip65_enclosure: ["uno_sim7000e_power_bay", "esp32_telemetry_controller", "esp32_oled_revb_pcb"],
+    ir_flame: ["sensor_fusion_cluster"],
+    mq135: ["sensor_fusion_cluster"],
+    dht11: ["sensor_fusion_cluster"],
+    revb_adc: ["sensor_fusion_cluster"],
+    enclosure_base: ["esp32_oled_revb_pcb"],
+    enclosure_ip65: ["esp32_oled_revb_pcb"],
+    front_polycarb: ["esp32_oled_revb_pcb"],
+    led_stage0: ["led_stage2_bahaya"],
+    led_stage1: ["led_stage2_bahaya"],
+    dht22_radiation: ["nft_rack_sensors"],
+    nft_6cup: ["nft_rack_sensors"],
+    hc_sr04: ["hcsr04_sonar_cone"],
+    hcsr04: ["hcsr04_sonar_cone"],
+    ultrasonic: ["hcsr04_sonar_cone"],
+    nutrient_water: ["hcsr04_sonar_cone"],
+    reservoir_tank: ["hcsr04_sonar_cone"],
+    reservoir_pump: ["revb_echo_divider_relay"],
+    submersible_pump: ["revb_echo_divider_relay"],
+    led2_water: ["led1_water_ok"],
+    tcrt5000: ["smart_parking_deck"],
+    ldr: ["smart_parking_deck", "lamps_all"],
+    sw420: ["smart_parking_deck"],
+    dht22_thermal: ["smart_parking_deck"],
+    parked_sedan: ["smart_parking_deck"],
+    static_entry: ["smart_parking_deck"],
+    d12_piezo: ["dual_mcu_enclosure"],
+    led_bay: ["dual_mcu_enclosure"],
+    led_shock: ["dual_mcu_enclosure"],
+    led_thermal: ["dual_mcu_enclosure"],
+    revb_uart: ["revb_uart_level_shifter"]
+  };
+  var ALIAS_KEYS = Object.keys(SUBSYSTEM_PART_ALIAS).sort(function (a, b) {
+    return b.length - a.length;
+  });
 
   var ALLOWED_TAGS = {
     svg: 1, g: 1, title: 1, desc: 1, defs: 1, pattern: 1, marker: 1,
@@ -31,7 +151,7 @@
 
   function getAssetVer() {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261230e";
+    return (m && m.getAttribute("content")) || "20261231a";
   }
 
   function sameOriginUrl(rawUrl) {
@@ -211,6 +331,88 @@
     bar.hidden = false;
   }
 
+  function resolvePartInSvg(entry, rawPartId) {
+    if (!entry || !entry.svgEl || !rawPartId) return null;
+    var rawStr = String(rawPartId).trim();
+    var q = rawStr.toLowerCase();
+    if (!q) return null;
+    var parts = Array.prototype.slice.call(entry.svgEl.querySelectorAll(".svg-interactive-part[data-part]"));
+    if (!parts.length) return null;
+
+    // (a) Exact data-part match (case-insensitive)
+    var match = parts.find(function (p) {
+      return String(p.getAttribute("data-part") || "").toLowerCase() === q;
+    });
+
+    // (b) Compact SUBSYSTEM_PART_ALIAS prefix/ID lookup
+    if (!match) {
+      for (var i = 0; i < ALIAS_KEYS.length; i += 1) {
+        var ak = ALIAS_KEYS[i];
+        if (q === ak || q.indexOf(ak) !== -1) {
+          var targets = SUBSYSTEM_PART_ALIAS[ak];
+          for (var t = 0; t < targets.length; t += 1) {
+            var tgt = targets[t].toLowerCase();
+            match = parts.find(function (p) {
+              return String(p.getAttribute("data-part") || "").toLowerCase() === tgt;
+            }) || parts.find(function (p) {
+              var v = String(p.getAttribute("data-part") || "").toLowerCase();
+              var lbl = String(p.getAttribute("aria-label") || "").toLowerCase();
+              return v.indexOf(tgt) !== -1 || lbl.indexOf(tgt) !== -1;
+            });
+            if (match) break;
+          }
+          if (match) break;
+        }
+      }
+    }
+
+    // (c) Substring / aria-label / token-overlap fallback
+    if (!match) {
+      match = parts.find(function (p) {
+        var v = String(p.getAttribute("data-part") || "").toLowerCase();
+        var lbl = String(p.getAttribute("aria-label") || "").toLowerCase();
+        return v.indexOf(q) !== -1 || q.indexOf(v) !== -1 || lbl.indexOf(q) !== -1;
+      });
+    }
+    if (!match) {
+      var tokens = q.split(/[^a-z0-9]+/).filter(function (tok) {
+        return tok.length >= 3 && tok !== "revb" && tok !== "all" && tok !== "part" && tok !== "unit" && tok !== "node";
+      });
+      var bestScore = 0;
+      parts.forEach(function (p) {
+        var hay = (
+          String(p.getAttribute("data-part") || "") + " " +
+          String(p.getAttribute("aria-label") || "") + " " +
+          String(p.getAttribute("data-spec") || "")
+        ).toLowerCase();
+        var score = 0;
+        tokens.forEach(function (tok) {
+          if (hay.indexOf(tok) !== -1) score += 1;
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          match = p;
+        }
+      });
+      if (bestScore < 1) match = null;
+    }
+
+    if (match) {
+      selectPartInEntry(entry, match);
+      return match;
+    }
+
+    // (d) Bilingual fallback note so 0 sub-parts produce silent no-ops
+    if (entry.inspectorEl) {
+      entry.inspectorEl.textContent = txt(
+        "3D sub-part '" + rawStr + "' belongs to this system schematic; select any highlighted block to inspect pins.",
+        "Sub-komponen 3D '" + rawStr + "' tercakup dalam skematik sistem ini; klik blok mana pun untuk melihat pin."
+      );
+      entry.inspectorEl.hidden = false;
+    }
+    return null;
+  }
+
   function applySimToSvg(entry, detail) {
     if (!entry || !entry.svgEl || !detail || !detail.telemetry) return;
     var tel = detail.telemetry;
@@ -338,6 +540,13 @@
         if (sceneKey && lastSimByScene[sceneKey]) {
           applySimToSvg(entry, lastSimByScene[sceneKey]);
         }
+        if (entry.kind === "pinout" && !deepLinkPartConsumed) {
+          deepLinkPartConsumed = true;
+          try {
+            var dlPart = new URLSearchParams(window.location.search || "").get("part");
+            if (dlPart) resolvePartInSvg(entry, dlPart);
+          } catch (_e) {}
+        }
         return svgEl;
       })
       .catch(function () {
@@ -436,20 +645,12 @@
   window.addEventListener("obp:schematic-select-part", function (ev) {
     var det = ev && ev.detail;
     if (!det || !det.partId) return;
-    var q = String(det.partId).toLowerCase();
     var pinEntry = hydratedList.find(function (e) { return e.kind === "pinout"; }) || hydratedList[0];
     if (!pinEntry) return;
+    deepLinkPartConsumed = true;
     hydrateEntry(pinEntry).then(function (svgEl) {
       if (!svgEl) return;
-      var parts = Array.prototype.slice.call(svgEl.querySelectorAll(".svg-interactive-part[data-part]"));
-      var match = parts.find(function (p) {
-        return String(p.getAttribute("data-part") || "").toLowerCase() === q;
-      }) || parts.find(function (p) {
-        var v = String(p.getAttribute("data-part") || "").toLowerCase();
-        var lbl = String(p.getAttribute("aria-label") || "").toLowerCase();
-        return v.indexOf(q) !== -1 || q.indexOf(v) !== -1 || lbl.indexOf(q) !== -1;
-      });
-      if (match) selectPartInEntry(pinEntry, match);
+      resolvePartInSvg(pinEntry, det.partId);
     });
   });
 

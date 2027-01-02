@@ -98,14 +98,14 @@ export async function onRequestGet(context) {
     );
   }
 
-  let models3d = { count: 10, total_kb: 1372.1, budget_kb: 1850.0, codec: "EXT_meshopt_compression", clearcoat: true };
+  let models3d = { count: 10, total_kb: 3475.4, budget_kb: 4200.0, codec: "EXT_meshopt_compression", textures: "EXT_texture_webp", clearcoat: true };
   try {
     const mmRes = await context.env.ASSETS.fetch(new Request(new URL("/data/models_manifest.json", url.origin).toString()));
     if (mmRes.ok) {
       const mm = await mmRes.json();
       const cnt = mm && mm.models ? Object.keys(mm.models).length : 10;
-      const tot = mm && typeof mm.total_kb === "number" ? Number(mm.total_kb.toFixed(1)) : 1372.1;
-      models3d = { count: cnt, total_kb: tot, budget_kb: 1850.0, codec: "EXT_meshopt_compression", clearcoat: true };
+      const tot = mm && typeof mm.total_kb === "number" ? Number(mm.total_kb.toFixed(1)) : 3475.4;
+      models3d = { count: cnt, total_kb: tot, budget_kb: 4200.0, codec: "EXT_meshopt_compression", textures: "EXT_texture_webp", clearcoat: true };
     }
   } catch (_e) {}
 

@@ -23,7 +23,8 @@ import bmesh
 from mathutils import Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common.materials import palette
+from common.materials import palette, make_decal_atlas_mat
+from common.textures import build_decal_atlas
 from common.utils import (
     reset_scene,
     set_cad_lod,
@@ -33,6 +34,7 @@ from common.utils import (
     add_cyl,
     add_hex_bolt,
     add_torus,
+    add_decal_plate,
     _finalize_mesh,
     ground_to_z,
     merge_static_children,
@@ -55,13 +57,60 @@ set_cad_lod(
 )
 m = palette()
 
-# Refined cartographic relief colors reusing existing mat_cad_matte shader (0 extra primitives/dc,
-# Khronos PBR safe sRGB [0.12..0.95]).
+# Refined cartographic relief colors reusing existing mat_cad_matte / mat_cad_concrete_asphalt shaders
+# while main Java island tiers 1 & 2 use m["topo_java"] procedural topographic contour + graticule PBR.
 MAT_COAST_SLATE = (m["relief_slate"][0], (0.16, 0.24, 0.33))
 MAT_UPLAND_SLATE = (m["din_grey"][0], (0.38, 0.43, 0.49))
 MAT_KARST_LIME = (m["concrete"][0], (0.55, 0.56, 0.53))
 MAT_MONTANE_CLAY = (m["terracotta_soil"][0], (0.46, 0.29, 0.19))
 MAT_ALPINE_GREEN = (m["park_green"][0], (0.15, 0.39, 0.23))
+
+# Single 512x256 cartographic decal atlas for plinth legend, career hub scale bar & compass datum
+_decal_img_07, _decal_uv_07 = build_decal_atlas(
+    "decal_m07",
+    [
+        {
+            "id": "legend_front",
+            "rect": (4, 6, 504, 64),
+            "bg": (18, 26, 36),
+            "border": (94, 234, 212),
+            "header_bg": (11, 93, 78),
+            "header_text": "JAVA ENGINEERING TOPOLOGY",
+            "header_scale": 2,
+            "lines": [
+                ("105E - 115E \u00b7 WGS84 RELIEF", (236, 242, 248), 2),
+            ],
+            "rivets": True,
+        },
+        {
+            "id": "scale_hubs",
+            "rect": (4, 82, 420, 74),
+            "bg": (22, 30, 40),
+            "border": (212, 175, 55),
+            "header_bg": (28, 52, 74),
+            "header_text": "5 VERIFIED CAREER HUBS",
+            "header_scale": 2,
+            "lines": [
+                ("YOGYA \u00b7 SUKOHARJO \u00b7 MADIUN", (236, 242, 248), 2),
+            ],
+            "rivets": True,
+        },
+        {
+            "id": "compass_grat",
+            "rect": (4, 168, 420, 74),
+            "bg": (18, 26, 36),
+            "border": (94, 234, 212),
+            "header_bg": (148, 36, 46),
+            "header_text": "N 0 | 6S - 8S \u00b7 105E-115E",
+            "header_scale": 2,
+            "lines": [
+                ("MALANG-YOGYA-PLN-KKN-INKA", (94, 234, 212), 2),
+            ],
+            "rivets": True,
+        },
+    ],
+)
+MAT_DECAL_07 = make_decal_atlas_mat("decal_m07", _decal_img_07, roughness=0.34, metallic=0.14)
 
 # Coordinate invariant: Blender +Z-up -> glTF/Three.js +Y-up (gx=bx, gy=bz, gz=-by).
 GROUND_Z = -0.580
@@ -667,6 +716,38 @@ for ki in range(4):
     k_mat = m["brushed_alu"] if (ki % 2 == 0) else m["steel_dark"]
     add_box(f"scalebar_seg_{ki}", (0.056, 0.044, 0.012), (LEG_X + 0.40 + ki * 0.058, LEG_Y, LEG_Z + 0.016), mat=k_mat, parent=grp_rel, bevel=0.0)
 
+# 3 crisp cartographic datum plates mounted on the plinth front & rim (merged into 1 decal mesh)
+add_decal_plate(
+    "decal_m07_legend_front",
+    0.64,
+    0.060,
+    loc=(CX, CY - PLINTH_D * 0.5, DECK_Z0 + 0.034),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=MAT_DECAL_07,
+    uv_rect=_decal_uv_07["legend_front"],
+    parent=grp_rel,
+)
+add_decal_plate(
+    "decal_m07_scale_hubs",
+    0.50,
+    0.088,
+    loc=(LEG_X - 0.34, LEG_Y, LEG_Z + 0.019),
+    rot=(0.0, 0.0, 0.0),
+    mat=MAT_DECAL_07,
+    uv_rect=_decal_uv_07["scale_hubs"],
+    parent=grp_rel,
+)
+add_decal_plate(
+    "decal_m07_compass_grat",
+    0.56,
+    0.098,
+    loc=(-1.96, -1.250, DECK_TOP_Z),
+    rot=(0.0, 0.0, 0.0),
+    mat=MAT_DECAL_07,
+    uv_rect=_decal_uv_07["compass_grat"],
+    parent=grp_rel,
+)
+
 # ------------------------------------------------------------------
 # 3. 4-Tier Chamfered Stepped Topographic Relief Contours (Central Java - DIY - East Java)
 # ------------------------------------------------------------------
@@ -678,7 +759,7 @@ java_tier1_coast = [
     (1.52, -0.78), (0.98, -0.84), (0.42, -0.76), (-0.06, -0.96), (-0.55, -1.03),
     (-1.04, -0.96), (-1.38, -0.66), (-1.74, -0.44), (-2.10, -0.26), (-2.18, 0.14),
 ]
-add_extruded_poly("java_tier1_coast", java_tier1_coast, BED_Z, TIER1_H, MAT_COAST_SLATE, grp_rel, bevel=0.016)
+add_extruded_poly("java_tier1_coast", java_tier1_coast, BED_Z, TIER1_H, m["topo_java"], grp_rel, bevel=0.016)
 
 # Tier 2: Interior upland plains & foothills spanning Yogyakarta - Sukoharjo - Madiun - Malang
 java_tier2_upland = [
@@ -687,7 +768,7 @@ java_tier2_upland = [
     (1.88, -0.70), (1.36, -0.52), (0.82, -0.56), (0.28, -0.44), (-0.28, -0.22),
     (-0.88, -0.18), (-1.42, -0.16), (-1.78, 0.04),
 ]
-add_extruded_poly("java_tier2_upland", java_tier2_upland, Z1_TOP, TIER2_H, MAT_UPLAND_SLATE, grp_rel, bevel=0.014)
+add_extruded_poly("java_tier2_upland", java_tier2_upland, Z1_TOP, TIER2_H, m["topo_java"], grp_rel, bevel=0.014)
 
 # Southern Gunung Kidul Sewu Karst limestone plateau (clean flat shelf under KKN RTH Cingkrang)
 java_karst_plateau = [

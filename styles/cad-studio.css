@@ -51,7 +51,7 @@
   margin: 0;
   max-width: 66ch;
   font-size: 0.92rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
   line-height: 1.55;
 }
 
@@ -59,12 +59,31 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.studio-3d-tabgroup {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 1200px) {
+  .showcase-3d-page .studio-3d-toolbar .app-btn-dark {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
 }
 
 .studio-status-pill {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   padding: 4px 9px;
   border-radius: 6px;
   background: #0E151D;
@@ -72,6 +91,8 @@
   color: #5EEAD4;
   font-size: 0.7rem;
   font-weight: 600;
+  line-height: 1.35;
+  white-space: normal;
 }
 
 .studio-3d-grid {
@@ -150,8 +171,15 @@
     position: sticky;
     top: var(--hdr-h, 60px);
     z-index: 8;
-    backdrop-filter: blur(8px);
   }
+}
+
+.plc-io-check {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  flex-shrink: 0;
+  accent-color: #34D399;
 }
 
 .studio-cat-group,
@@ -196,7 +224,6 @@
   border-color: #5EEAD4;
   background: #122B27;
   color: #5EEAD4;
-  outline: none;
 }
 
 .studio-jump-pill:focus-visible {
@@ -242,10 +269,12 @@
   .studio-jump-rail {
     padding: 4px 8px;
   }
+
   .studio-3d-viewport-col {
     display: contents;
   }
-  .studio-3d-card > .studio-3d-viewport-col > .studio-3d-media {
+
+  .studio-3d-card>.studio-3d-viewport-col>.studio-3d-media {
     position: sticky;
     top: var(--hdr-h, 56px);
     z-index: 6;
@@ -253,16 +282,19 @@
     max-height: min(36dvh, 204px);
     border-bottom: 1px solid #24303D;
   }
-  .studio-3d-card > .studio-3d-viewport-col > .pbr-view-bar,
-  .studio-3d-card > .studio-3d-viewport-col > .studio-3d-hud-mount {
+
+  .studio-3d-card>.studio-3d-viewport-col>.pbr-view-bar,
+  .studio-3d-card>.studio-3d-viewport-col>.studio-3d-hud-mount {
     padding-inline: 12px;
   }
-  .studio-3d-card > .studio-3d-viewport-col > .pbr-view-bar {
+
+  .studio-3d-card>.studio-3d-viewport-col>.pbr-view-bar {
     padding-top: 8px;
     padding-bottom: 2px;
     margin-bottom: 4px;
   }
-  .studio-3d-card > .studio-3d-viewport-col > .studio-3d-hud-mount {
+
+  .studio-3d-card>.studio-3d-viewport-col>.studio-3d-hud-mount {
     padding-bottom: 8px;
     border-bottom: 1px solid #24303D;
   }
@@ -274,6 +306,7 @@
     grid-template-columns: minmax(0, 1.38fr) minmax(360px, 1fr);
     align-items: start;
   }
+
   .studio-3d-grid:not(.is-grid-2col) .studio-3d-viewport-col {
     position: sticky;
     top: calc(var(--hdr-h, 60px) + var(--rail-h, 52px) + 8px);
@@ -281,27 +314,33 @@
     border-bottom: 0;
     border-right: 1px solid #24303D;
   }
+
   .studio-3d-grid:not(.is-grid-2col) .studio-3d-body {
     padding: 12px 14px;
     gap: 6px;
   }
+
   .studio-3d-grid:not(.is-grid-2col) .studio-3d-body p {
     font-size: 0.82rem;
     line-height: 1.42;
   }
+
   .studio-3d-grid:not(.is-grid-2col) .sim-deck-box {
     padding: 8px 10px;
     gap: 6px;
     margin-top: 2px;
   }
+
   .studio-3d-grid:not(.is-grid-2col) .sim-mode-row {
     gap: 4px;
   }
+
   .studio-3d-grid:not(.is-grid-2col) .sim-mode-btn {
     padding: 3px 7px;
     font-size: 0.68rem;
     min-height: 26px;
   }
+
   .studio-3d-grid.is-grid-2col {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
@@ -402,18 +441,14 @@
   background: rgba(8, 17, 24, 0.92);
   pointer-events: none;
   opacity: 0;
-  -webkit-mask-image: radial-gradient(
-    circle var(--ink-r, 155px) at var(--ink-x, -260px) var(--ink-y, -260px),
-    #000 0%,
-    #000 54%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    circle var(--ink-r, 155px) at var(--ink-x, -260px) var(--ink-y, -260px),
-    #000 0%,
-    #000 54%,
-    transparent 100%
-  );
+  -webkit-mask-image: radial-gradient(circle var(--ink-r, 155px) at var(--ink-x, -260px) var(--ink-y, -260px),
+      #000 0%,
+      #000 54%,
+      transparent 100%);
+  mask-image: radial-gradient(circle var(--ink-r, 155px) at var(--ink-x, -260px) var(--ink-y, -260px),
+      #000 0%,
+      #000 54%,
+      transparent 100%);
   transition: opacity 220ms ease;
 }
 
@@ -493,7 +528,7 @@
 .studio-3d-ratio-tag {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 .studio-3d-card h3 {
@@ -506,7 +541,7 @@
 .studio-3d-card p {
   margin: 0;
   font-size: 0.82rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
   line-height: 1.48;
 }
 
@@ -661,7 +696,7 @@
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 .iso3d-slider-row input[type="range"] {
@@ -706,7 +741,7 @@
 .instrument-dial-lbl {
   font-family: var(--font-mono);
   font-size: 0.63rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 .iso3d-inspector-box {
@@ -729,7 +764,7 @@
 .iso3d-inspector-box p {
   margin: 0;
   font-size: 0.8rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
   line-height: 1.48;
 }
 
@@ -764,7 +799,7 @@
 }
 
 .project-3d-plate-bar span {
-  color: #A6B1BC;
+  color: #B8C4D0;
   font-size: 0.78rem;
 }
 
@@ -837,8 +872,106 @@
   border-radius: 10px;
 }
 
+/* WebGL2 Studio Lighting Rig, Export PNG & Cross-Page Part HUD Pinout Link */
+[data-pbr-lighting] {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+[data-pbr-lighting].is-active,
+[data-pbr-lighting][aria-pressed="true"] {
+  border-color: #5EEAD4;
+  background: #12332D;
+  color: #5EEAD4;
+}
+
+[data-pbr-lighting][data-lighting-mode="daylight_5600k"] {
+  border-color: #7DD3FC;
+  background: #102A3A;
+  color: #E0F2FE;
+}
+
+[data-pbr-lighting]:focus-visible {
+  outline: 2px solid #5EEAD4;
+  outline-offset: 2px;
+}
+
+[data-pbr-export] {
+  border-color: #38BDF8;
+  color: #E0F2FE;
+}
+
+[data-pbr-export]:hover,
+[data-pbr-export]:focus-visible {
+  border-color: #7DD3FC;
+  background: #0F293A;
+  color: #FFFFFF;
+}
+
+.pbr-part-pin-btn {
+  text-decoration: none;
+  border-color: #5EEAD4;
+  background: #12332D;
+  color: #5EEAD4;
+}
+
+.pbr-part-pin-btn:hover,
+.pbr-part-pin-btn:focus-visible {
+  border-color: #99F6E4;
+  background: #0B5D4E;
+  color: #FFFFFF;
+  outline: 2px solid #5EEAD4;
+  outline-offset: 1px;
+}
+
+/* High-contrast focus ring on always-dark bands in Light Theme (WCAG 2.2 SC 1.4.11 >= 11:1) */
+:where(.studio-3d-band, .workbench-band, .mobile-bottom-dock) :focus-visible {
+  outline-color: #5EEAD4;
+}
+
+.studio-3d-band .app-btn-dark {
+  border-color: #6E7B88;
+}
+
+@media (max-width: 768px),
+(pointer: coarse) {
+
+  .studio-3d-band .app-btn-dark,
+  .studio-3d-band .wb-tab,
+  .studio-jump-pill,
+  .studio-3d-actions a,
+  .studio-3d-actions .ask-cite-link {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .studio-3d-toolbar .app-btn-dark {
+    padding: 6px 9px;
+    font-size: 0.72rem;
+  }
+
+  .studio-jump-pill {
+    padding: 6px 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .studio-3d-toolbar {
+    gap: 6px;
+  }
+
+  .studio-3d-toolbar .app-btn-dark {
+    max-width: 100%;
+  }
+}
+
 /* Touch screens & reduced-motion safety */
-@media (hover: none), (prefers-reduced-motion: reduce) {
+@media (hover: none),
+(prefers-reduced-motion: reduce) {
+
   .studio-3d-card,
   .instrument-dial,
   .twin-3d-viewport,
@@ -846,9 +979,11 @@
     transform: none;
     transition: none;
   }
+
   .mockup-lightbox-stage.is-zoomed img {
     transform: translate3d(var(--lb-x, 0px), var(--lb-y, 0px), 0) scale(var(--lb-scale, 1));
   }
+
   .scan-beam {
     display: none;
   }

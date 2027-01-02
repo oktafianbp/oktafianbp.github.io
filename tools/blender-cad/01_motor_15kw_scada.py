@@ -31,7 +31,8 @@ import sys
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common.materials import palette
+from common.materials import palette, make_decal_atlas_mat
+from common.textures import build_decal_atlas
 from common.utils import (
     reset_scene,
     set_cad_lod,
@@ -49,6 +50,9 @@ from common.utils import (
     set_hide_render_recursive,
     add_iso7010_w012_plate,
     add_iec60417_pe_symbol,
+    add_decal_plate,
+    add_wiring_duct,
+    add_cable_gland,
     ground_to_z,
     merge_static_children,
 )
@@ -71,12 +75,100 @@ set_cad_lod(
 )
 m = palette()
 
+# Single 512x256 procedural sRGB decal atlas for Model 01 (5 industrial plates)
+decal_img_m01, uvs_m01 = build_decal_atlas(
+    "decal_m01",
+    [
+        {
+            "id": "motor_nameplate",
+            "rect": (4, 4, 268, 122),
+            "bg": (34, 42, 54),
+            "border": (196, 206, 218),
+            "header_bg": (16, 88, 76),
+            "header_text": "IE3 15 KW MOTOR",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "rivets": True,
+            "lines": [
+                ("15 KW 3~ 380V 50HZ", (240, 245, 250), 2),
+                ("1465 RPM \u00b7 IE3 \u00b7 IP55", (150, 235, 220), 2),
+                ("IEC 60947-4-1", (215, 225, 235), 2),
+            ],
+        },
+        {
+            "id": "panel_legend",
+            "rect": (276, 4, 232, 122),
+            "bg": (20, 28, 38),
+            "border": (94, 234, 212),
+            "header_bg": (16, 78, 70),
+            "header_text": "CONTROL CABINET",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "rivets": True,
+            "chevron": ("bottom", (235, 175, 30), (22, 26, 32), 10),
+            "lines": [
+                ("POWER \u00b7 FAULT \u00b7 E-STOP", (244, 248, 250), 1),
+                ("IEC 60947-4-1 \u00b7 IP54", (94, 234, 212), 1),
+                ("380VAC / 24VDC / 5KV", (210, 220, 232), 1),
+            ],
+        },
+        {
+            "id": "contactor_scn2",
+            "rect": (4, 130, 166, 122),
+            "bg": (28, 34, 42),
+            "border": (180, 192, 206),
+            "header_bg": (20, 92, 130),
+            "header_text": "FUJI SC-N2",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("FUJI SC-N2 40A AC-3", (245, 248, 250), 1),
+                ("L1 L2 L3 | T1 T2 T3", (245, 198, 70), 1),
+                ("COIL 220VAC A1/A2", (175, 215, 235), 1),
+            ],
+        },
+        {
+            "id": "pm2230_bezel",
+            "rect": (174, 130, 166, 122),
+            "bg": (22, 28, 36),
+            "border": (46, 184, 114),
+            "header_bg": (24, 124, 72),
+            "header_text": "SCHNEIDER",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("PM2230 RS-485 9600", (244, 248, 250), 1),
+                ("MODBUS RTU ID:01", (94, 234, 212), 1),
+                ("V/I/KW/PF CLASS 0.5", (200, 214, 228), 1),
+            ],
+        },
+        {
+            "id": "esp32_rf_shield",
+            "rect": (344, 130, 164, 122),
+            "bg": (196, 204, 212),
+            "border": (110, 122, 136),
+            "header_bg": (34, 42, 54),
+            "header_text": "ESPRESSIF",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("ESP32-WROOM-32D", (22, 28, 36), 1),
+                ("CORE 0/1 SCADA", (18, 92, 82), 1),
+                ("WIFI + MODBUS RTU", (44, 54, 68), 1),
+            ],
+        },
+    ],
+    w=512,
+    h=256,
+)
+decal_mat_m01 = make_decal_atlas_mat("mat_decal_m01", decal_img_m01)
+
 BASE_TOP_Z = -0.82
 BACK_Y = 0.56
 root = make_group("grp_root_motor")
 
 
-def unify_static_shader(group_empty, target_mat, keep_prefixes=("led_", "fx_", "grp_", "inst_", "act_", "lcd_")):
+def unify_static_shader(group_empty, target_mat, keep_prefixes=("led_", "fx_", "grp_", "inst_", "act_", "lcd_", "decal_")):
     """Unifies static vertex-colored mesh children onto one shared shader while preserving Col RGB."""
     vcol_shaders = {"mat_cad_metal", "mat_cad_matte", "mat_cad_gloss"}
     for ch in group_empty.children:
@@ -279,9 +371,35 @@ for lx in (0.48, 2.16):
     add_cyl(f"cab_lift_boss_{lx}", 0.032, 0.038, 0.028, 12, (lx, BACK_Y + 0.04, BASE_TOP_Z + 1.31), mat=m["steel_dark"], parent=grp_ch, housing=True)
     add_torus(f"cab_lift_eye_{lx}", 0.042, 0.011, 16, 8, (lx, BACK_Y + 0.04, BASE_TOP_Z + 1.36), (math.pi * 0.5, 0, 0), mat=m["steel"], parent=grp_ch, housing=True)
 
-# Bottom brass M25/M20 cable gland array (power + RS-485 + RTD + control)
+# Bottom brass M25/M20 cable gland array (power + RS-485 + RTD + control) + PG11 brass glands at LV entry
 for gi, gx in enumerate((0.48, 0.72, 0.96, 1.54, 1.80, 2.06)):
     add_brass_gland(f"cab_gland_{gi}", (gx, BACK_Y - 0.06, BASE_TOP_Z - 0.112), (math.pi, 0, 0), m["brass"], m["powder_dark"], grp_ch, scale=0.86)
+for pgi, pgx in enumerate((1.40, 1.67)):
+    add_cable_gland(
+        f"cab_pg11_{pgi}",
+        radius=0.018,
+        length=0.055,
+        loc=(pgx, BACK_Y - 0.06, BASE_TOP_Z - 0.112),
+        rot=(math.pi, 0, 0),
+        mat_body=m["brass"],
+        mat_nut=m["steel_dark"],
+        parent=grp_ch,
+    )
+
+# Panel cabinet front legend fascia & decal plate on outer cutaway housing brow (fades with X-Ray)
+add_box("cab_legend_bezel", (0.54, 0.020, 0.11), (1.32, BACK_Y - 0.368, BASE_TOP_Z + 1.27), mat=m["steel_dark"], parent=grp_ch, bevel=0.004, bevel_segments=1, housing=True)
+add_decal_plate(
+    "decal_panel_legend",
+    w=0.50,
+    h=0.095,
+    loc=(1.32, BACK_Y - 0.378, BASE_TOP_Z + 1.27),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=decal_mat_m01,
+    uv_rect=uvs_m01["panel_legend"],
+    parent=grp_ch,
+    offset=0.002,
+    housing=True,
+)
 
 # Upper 35 mm Hat-Section DIN Rail (Fuji SC-N2 Contactor + PM2230 + LCD/Lamp bay; Rev B adds 3P MCB) + End Clamps
 add_din_rail("din_rail_upper", length=1.94, loc=(1.32, BACK_Y + 0.065, BASE_TOP_Z + 0.58), rot=(-math.pi * 0.5, 0.0, 0.0), mat=m["steel"], parent=grp_ch)
@@ -401,9 +519,17 @@ for i in range(28):
 # Embossed Brushed-Aluminum Nameplate Plate on front-facing cast pad (15 kW IE3 Frame 160L)
 add_box("nameplate_pad", (0.44, 0.065, 0.25), (0.0, -0.435, MOTOR_Z + 0.01), mat=m["cast_iron"], parent=grp_mot, bevel=0.008, bevel_segments=1)
 add_box("nameplate_plate", (0.39, 0.018, 0.21), (0.0, -0.472, MOTOR_Z + 0.01), mat=m["brushed_alu"], parent=grp_mot, bevel=0.004, bevel_segments=1)
-add_box("nameplate_hdr", (0.35, 0.010, 0.032), (0.0, -0.483, MOTOR_Z + 0.082), mat=m["steel_dark"], parent=grp_mot, bevel=0.0)
-for li, lz in enumerate((0.036, 0.002, -0.032, -0.066)):
-    add_box(f"nameplate_row_{li}", (0.33, 0.008, 0.014), (0.0, -0.482, MOTOR_Z + lz), mat=m["chassis"], parent=grp_mot, bevel=0.0)
+add_decal_plate(
+    "decal_motor_nameplate",
+    w=0.35,
+    h=0.18,
+    loc=(0.0, -0.481, MOTOR_Z + 0.01),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=decal_mat_m01,
+    uv_rect=uvs_m01["motor_nameplate"],
+    parent=grp_mot,
+    offset=0.002,
+)
 for rx in (-0.172, 0.172):
     for rz in (-0.084, 0.084):
         add_cyl(f"np_rivet_{rx}_{rz}", 0.010, 0.010, 0.014, 8, (rx, -0.484, MOTOR_Z + 0.01 + rz), (math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_mot)
@@ -637,7 +763,18 @@ for ecz in (-0.195, 0.195):
 # Front removable arc-chute chamber hood with molded ribs, exhaust louvers & shrouded plunger bezel
 add_box("contactor_main", (0.41, 0.19, 0.54), (0.0, -0.105, 0.0), mat=m["powder_dark"], parent=grp_con, bevel=0.014, bevel_segments=2)
 add_box("contactor_arc_hood", (0.39, 0.12, 0.34), (0.0, -0.225, 0.0), mat=m["chassis"], parent=grp_con, bevel=0.010, bevel_segments=1)
-add_box("contactor_badge", (0.24, 0.012, 0.048), (0.0, -0.290, 0.122), mat=m["brushed_alu"], parent=grp_con, bevel=0.0)
+add_box("contactor_badge", (0.30, 0.012, 0.078), (0.0, -0.290, 0.124), mat=m["brushed_alu"], parent=grp_con, bevel=0.0)
+add_decal_plate(
+    "decal_contactor_scn2",
+    w=0.28,
+    h=0.070,
+    loc=(0.0, -0.296, 0.124),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=decal_mat_m01,
+    uv_rect=uvs_m01["contactor_scn2"],
+    parent=grp_con,
+    offset=0.002,
+)
 add_box("contactor_plunger_bezel", (0.252, 0.032, 0.156), (0.0, -0.278, 0.0), mat=m["steel_dark"], parent=grp_con, bevel=0.005, bevel_segments=1)
 for hrx in (-0.125, 0.125):
     add_box(f"con_hood_rib_{hrx:.3f}", (0.018, 0.032, 0.30), (hrx, -0.285, 0.0), mat=m["steel_dark"], parent=grp_con, bevel=0.0)
@@ -701,8 +838,19 @@ PM_X = 0.01
 PM_Y = BACK_Y - 0.14
 PM_Z = BASE_TOP_Z + 0.66
 add_box("pm2230_body", (0.56, 0.33, 0.56), (PM_X, PM_Y, PM_Z), mat=m["panel_dark"], parent=grp_lv, bevel=0.016, bevel_segments=2)
-# Outer flush-mount DIN 96x96 flange bezel + inner stepped aperture collar
+# Outer flush-mount DIN 96x96 flange bezel + inner stepped aperture collar + PM2230 bezel silkscreen
 add_box("pm_bez_top", (0.63, 0.064, 0.056), (PM_X, PM_Y - 0.178, PM_Z + 0.275), mat=m["chassis"], parent=grp_lv, bevel=0.010, bevel_segments=1)
+add_decal_plate(
+    "decal_pm2230_bezel",
+    w=0.38,
+    h=0.048,
+    loc=(PM_X, PM_Y - 0.210, PM_Z + 0.275),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=decal_mat_m01,
+    uv_rect=uvs_m01["pm2230_bezel"],
+    parent=grp_lv,
+    offset=0.002,
+)
 add_box("pm_bez_bot", (0.63, 0.064, 0.056), (PM_X, PM_Y - 0.178, PM_Z - 0.275), mat=m["chassis"], parent=grp_lv, bevel=0.010, bevel_segments=1)
 add_box("pm_bez_l", (0.056, 0.064, 0.495), (PM_X - 0.287, PM_Y - 0.178, PM_Z), mat=m["chassis"], parent=grp_lv, bevel=0.009, bevel_segments=1)
 add_box("pm_bez_r", (0.056, 0.064, 0.495), (PM_X + 0.287, PM_Y - 0.178, PM_Z), mat=m["chassis"], parent=grp_lv, bevel=0.009, bevel_segments=1)
@@ -819,9 +967,20 @@ for sx in (-0.68, 0.60):
         add_cyl(f"pcb_standoff_{sx}_{sy:.2f}", 0.036, 0.036, 0.112, 12, (sx, sy, BASE_TOP_Z + 0.076), mat=m["brass"], parent=grp_lv)
         add_hex_bolt(f"pcb_screw_{sx}_{sy:.2f}", 0.026, 0.018, (sx, sy, PCB_Z + 0.038), mat=m["steel"], parent=grp_lv)
 
-# ESP32S 38P Module: Carrier Subboard, RF Shield Can, PCB Antenna Trace, USB-C, EN/BOOT Buttons & Headers
+# ESP32S 38P Module: Carrier Subboard, RF Shield Can + Engraving, PCB Antenna Trace, USB-C, EN/BOOT Buttons & Headers
 add_box("esp32_subboard", (0.58, 0.34, 0.042), (0.14, PCB_Y + 0.06, PCB_Z + 0.054), mat=m["ic_black"], parent=grp_lv, bevel=0.006, bevel_segments=1)
 add_box("esp32_rf_shield", (0.34, 0.25, 0.076), (0.06, PCB_Y + 0.06, PCB_Z + 0.110), mat=m["brushed_alu"], parent=grp_lv, bevel=0.010, bevel_segments=2)
+add_decal_plate(
+    "decal_esp32_rf_shield",
+    w=0.28,
+    h=0.20,
+    loc=(0.06, PCB_Y + 0.06, PCB_Z + 0.148),
+    rot=(0, 0, 0),
+    mat=decal_mat_m01,
+    uv_rect=uvs_m01["esp32_rf_shield"],
+    parent=grp_lv,
+    offset=0.002,
+)
 add_box("esp32_wifi_ant", (0.085, 0.20, 0.010), (-0.12, PCB_Y + 0.06, PCB_Z + 0.080), mat=m["copper"], parent=grp_lv, bevel=0.002, bevel_segments=1)
 add_box("esp32_usbc", (0.086, 0.108, 0.046), (0.44, PCB_Y + 0.06, PCB_Z + 0.098), mat=m["steel"], parent=grp_lv, bevel=0.006, bevel_segments=1)
 for by in (PCB_Y - 0.02, PCB_Y + 0.14):
@@ -980,9 +1139,19 @@ add_tube_path(
     parent=grp_lv,
 )
 
-# Unmerged animated Core 1 status LED (required contract node) + Core 0 HMI indicator
+# Unmerged animated Core 1 status LED (required contract node) + Core 0 HMI indicator + compact slotted wiring duct accent
 led_core1 = add_box("led_core1", (0.16, 0.12, 0.054), (-0.12, PCB_Y - 0.26, PCB_Z + 0.056), mat=m["led_teal"], parent=grp_lv, bevel=0.008, bevel_segments=2)
 add_box("pm_core0_ind", (0.16, 0.12, 0.054), (0.10, PCB_Y - 0.26, PCB_Z + 0.056), mat=m["lcd_matte"], parent=grp_lv, bevel=0.008, bevel_segments=1)
+add_wiring_duct(
+    "lv_aux_duct",
+    length=0.46,
+    width=0.060,
+    height=0.055,
+    loc=(0.02, 0.48, BASE_TOP_Z + 0.26),
+    mat=m["din_grey"],
+    parent=grp_lv,
+    slots=5,
+)
 
 unify_static_shader(grp_lv, m["panel_dark"][0])
 merge_static_children(grp_lv)

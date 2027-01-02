@@ -205,9 +205,15 @@
         : (isId ? "SIM TRIP · PENGUNCI NVS 29,49 A · K1 TERBUKA" : "SIM TRIP · 29.49 A NVS LATCH · K1 OPEN"));
     busStateEl.textContent = busPaused ? base + (isId ? " · JEDA" : " · PAUSED") : base;
   }
+  function syncBusPauseLabel() {
+    if (!busPauseBtn) return;
+    var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
+    busPauseBtn.textContent = busPaused ? (isId ? "Lanjut" : "Resume") : (isId ? "Jeda" : "Pause");
+  }
   window.addEventListener("obp:langchange", function () {
     renderBusReadout();
     updateHeroStageCaption();
+    syncBusPauseLabel();
   });
 
   function setBusMode(mode) {
@@ -226,12 +232,12 @@
 
   if (busPauseBtn) {
     busPauseBtn.setAttribute("aria-pressed", busPaused ? "true" : "false");
-    busPauseBtn.textContent = busPaused ? "Resume" : "Pause";
+    syncBusPauseLabel();
     busPauseBtn.addEventListener("click", function () {
       busPaused = !busPaused;
       document.documentElement.classList.toggle("bus-paused", busPaused);
       busPauseBtn.setAttribute("aria-pressed", busPaused ? "true" : "false");
-      busPauseBtn.textContent = busPaused ? "Resume" : "Pause";
+      syncBusPauseLabel();
       renderBusReadout();
       updateHeroStageCaption(busPaused ? "pause" : busMode);
     });
@@ -773,7 +779,9 @@
   function closeContactModal() {
     if (!contactDialog) return;
     if (typeof contactDialog.close === "function" && contactDialog.open) contactDialog.close();
-    if (lastContactFocus && typeof lastContactFocus.focus === "function") lastContactFocus.focus();
+    var f = lastContactFocus;
+    lastContactFocus = null;
+    if (f && typeof f.focus === "function") f.focus();
   }
 
   Array.prototype.slice.call(document.querySelectorAll("[data-open-contact]")).forEach(function (b) {
@@ -783,6 +791,11 @@
   if (contactDialog) {
     contactDialog.addEventListener("click", function (e) { if (e.target === contactDialog) closeContactModal(); });
     contactDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeContactModal(); });
+    contactDialog.addEventListener("close", function () {
+      var f = lastContactFocus;
+      lastContactFocus = null;
+      if (f && typeof f.focus === "function") f.focus();
+    });
   }
   [contactTrack, contactCompany, contactNote].forEach(function (el) {
     if (el) el.addEventListener("input", syncContactLinks);

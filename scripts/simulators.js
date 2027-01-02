@@ -24,16 +24,42 @@
 
   // Defer off-screen workbench initial renders until near-viewport, interaction, or idle to avoid mobile TBT blocking
   var deferredSimInits = [];
-  var deferredSimFlushed = false;
+  var deferredFlushStarted = false;
+  var yieldedFlushActive = false;
   var deferredSimArmed = false;
-  function flushDeferredSims() {
-    if (deferredSimFlushed) return;
-    deferredSimFlushed = true;
+
+  function yieldToMain() {
+    if (typeof window.scheduler === "object" && typeof window.scheduler.yield === "function") {
+      return window.scheduler.yield();
+    }
+    return new Promise(function (r) { window.setTimeout(r, 0); });
+  }
+
+  function flushDeferredSimsSync() {
+    deferredFlushStarted = true;
     while (deferredSimInits.length) {
       var fn = deferredSimInits.shift();
       try { fn(); } catch (_e) {}
     }
   }
+
+  async function flushDeferredSimsYielded() {
+    if (yieldedFlushActive || !deferredSimInits.length) return;
+    deferredFlushStarted = true;
+    yieldedFlushActive = true;
+    try {
+      while (deferredSimInits.length > 0) {
+        var fn = deferredSimInits.shift();
+        try { fn(); } catch (_e) {}
+        if (deferredSimInits.length > 0) {
+          await yieldToMain();
+        }
+      }
+    } finally {
+      yieldedFlushActive = false;
+    }
+  }
+
   function scheduleInitialSim(fn) {
     var simSec = byId("simulators");
     if (!simSec) {
@@ -52,27 +78,32 @@
     deferredSimInits.push(fn);
     if (!deferredSimArmed) {
       deferredSimArmed = true;
-      window.addEventListener("obp:viewmode-full", flushDeferredSims, { once: true });
-      window.addEventListener("pointerdown", flushDeferredSims, { once: true, capture: true, passive: true });
-      window.addEventListener("keydown", flushDeferredSims, { once: true, capture: true, passive: true });
-      window.addEventListener("scroll", flushDeferredSims, { once: true, passive: true });
+      window.addEventListener("obp:viewmode-full", flushDeferredSimsSync, { once: true });
+      window.addEventListener("pointerdown", flushDeferredSimsSync, { once: true, capture: true, passive: true });
+      window.addEventListener("keydown", flushDeferredSimsSync, { once: true, capture: true, passive: true });
+      window.addEventListener("scroll", flushDeferredSimsSync, { once: true, passive: true });
       if ("IntersectionObserver" in window) {
         var simIo = new IntersectionObserver(function (entries) {
           for (var i = 0; i < entries.length; i += 1) {
             if (entries[i].isIntersecting) {
               simIo.disconnect();
-              flushDeferredSims();
+              flushDeferredSimsSync();
               break;
             }
           }
         }, { rootMargin: "450px 0px" });
         simIo.observe(simSec);
       }
-      if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(flushDeferredSims, { timeout: 1500 });
-      } else {
-        window.setTimeout(flushDeferredSims, 100);
-      }
+      // Delay off-screen idle warm-up past cold TTI window so mobile TBT stays low while
+      // scroll / pointerdown / keydown / IntersectionObserver still flush immediately at 0 ms.
+      window.setTimeout(function () {
+        if (deferredFlushStarted || !deferredSimInits.length) return;
+        if (typeof window.requestIdleCallback === "function") {
+          window.requestIdleCallback(flushDeferredSimsYielded, { timeout: 2000 });
+        } else {
+          flushDeferredSimsYielded();
+        }
+      }, 5500);
     }
   }
 
@@ -182,6 +213,105 @@
   var motorCommLost = false;
   var motorDebounceTimer = null;
   var motorPlot = null;
+  var uplotLoadPromise = null;
+  var pendingMotorChartArgs = null;
+  var motorInteracted = false;
+  var motorUplotObserverArmed = false;
+
+  function renderUplotErrorFallback(mount) {
+    if (!mount || mount.querySelector("canvas")) return;
+    mount.textContent = isIdLang()
+      ? "Grafik tren uPlot tidak dapat dimuat (offline/jaringan). Nilai telemetri numerik dan gelombang SVG tetap aktif."
+      : "uPlot trend chart unavailable offline or on network error. Numeric telemetry and SVG mimic remain live.";
+  }
+
+  function armMotorUplotLazyTrigger(mount) {
+    if (motorUplotObserverArmed || !mount) return;
+    motorUplotObserverArmed = true;
+    var trigger = function () {
+      if (typeof window.uPlot === "function") return;
+      ensureUplotLoaded().then(function () {
+        if (pendingMotorChartArgs) {
+          updateMotorUplot(pendingMotorChartArgs[0], pendingMotorChartArgs[1]);
+        }
+      }, function () {
+        renderUplotErrorFallback(mount);
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+          io.disconnect();
+          trigger();
+        }
+      }, { rootMargin: "600px 0px" });
+      io.observe(mount);
+    } else {
+      window.addEventListener("scroll", function onUplotScroll() {
+        if (isMotorNearViewport()) {
+          window.removeEventListener("scroll", onUplotScroll);
+          trigger();
+        }
+      }, { passive: true });
+    }
+  }
+
+  function getRootPrefix() {
+    return (document.body && document.body.getAttribute("data-root")) || "";
+  }
+
+  function getSriMap() {
+    var meta = document.querySelector('meta[name="obp-sri-map"]');
+    if (!meta) return {};
+    try {
+      return JSON.parse(meta.getAttribute("content") || "{}") || {};
+    } catch (_e) {
+      return {};
+    }
+  }
+
+  function ensureUplotLoaded() {
+    if (typeof window.uPlot === "function") return Promise.resolve();
+    if (uplotLoadPromise) return uplotLoadPromise;
+    var root = getRootPrefix();
+    var sri = getSriMap();
+    if (!document.querySelector('link[href*="uPlot.min.css"]')) {
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = root + "scripts/vendor/uPlot.min.css";
+      if (sri["uPlot.min.css"]) link.integrity = sri["uPlot.min.css"];
+      document.head.appendChild(link);
+    }
+    uplotLoadPromise = new Promise(function (resolve, reject) {
+      var existing = document.querySelector('script[src*="uPlot.iife.min.js"]');
+      if (existing) {
+        if (typeof window.uPlot === "function") {
+          resolve();
+          return;
+        }
+        existing.addEventListener("load", function () { resolve(); }, { once: true });
+        existing.addEventListener("error", function () { uplotLoadPromise = null; reject(new Error("uPlot load failed")); }, { once: true });
+        return;
+      }
+      var sc = document.createElement("script");
+      sc.src = root + "scripts/vendor/uPlot.iife.min.js";
+      if (sri["uPlot.iife.min.js"]) sc.integrity = sri["uPlot.iife.min.js"];
+      sc.async = true;
+      sc.addEventListener("load", function () { resolve(); }, { once: true });
+      sc.addEventListener("error", function () { uplotLoadPromise = null; reject(new Error("uPlot load failed")); }, { once: true });
+      document.head.appendChild(sc);
+    });
+    return uplotLoadPromise;
+  }
+
+  function isMotorNearViewport() {
+    var mount = byId("motor-uplot");
+    if (!mount || typeof mount.getBoundingClientRect !== "function") return false;
+    var rect = mount.getBoundingClientRect();
+    if ((rect.width === 0 && rect.height === 0) || mount.offsetParent === null) return false;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    return rect.top <= vh + 500 && rect.bottom >= -500;
+  }
 
   function crc16Modbus(bytes) {
     var crc = 0xFFFF;
@@ -217,7 +347,24 @@
 
   function updateMotorUplot(steadyA, isInrush) {
     var mount = byId("motor-uplot");
-    if (!mount || typeof window.uPlot !== "function") return;
+    if (!mount) return;
+    if (!mount.style.minHeight && parseFloat(window.getComputedStyle(mount).minHeight || "0") < 185) {
+      mount.style.minHeight = "185px";
+    }
+    pendingMotorChartArgs = [steadyA, isInrush];
+    if (typeof window.uPlot !== "function") {
+      armMotorUplotLazyTrigger(mount);
+      if (motorInteracted || isMotorNearViewport()) {
+        ensureUplotLoaded().then(function () {
+          if (pendingMotorChartArgs) {
+            updateMotorUplot(pendingMotorChartArgs[0], pendingMotorChartArgs[1]);
+          }
+        }, function () {
+          renderUplotErrorFallback(mount);
+        });
+      }
+      return;
+    }
     var xs = [];
     var ia = [];
     var trip = [];
@@ -471,14 +618,16 @@
 
   if (motorV) {
     [motorV, motorI, motorP, motorT, motorWordOrder, motorPduOffset].forEach(function (el) {
-      if (el) el.addEventListener("input", function () { clearMotorTimer(); renderMotorState(); });
+      if (el) el.addEventListener("input", function () { motorInteracted = true; clearMotorTimer(); renderMotorState(); });
     });
     byId("motor-preset-normal").addEventListener("click", function () {
+      motorInteracted = true;
       clearMotorTimer();
       motorV.value = "380"; motorI.value = "25.64"; motorP.value = "14.80"; motorT.value = "58.0";
       renderMotorState();
     });
     byId("motor-preset-inrush").addEventListener("click", function () {
+      motorInteracted = true;
       clearMotorTimer();
       if (motorLatchedFault) {
         renderMotorState("status-fault", "BLOCKED: Clear NVS Fault Latch first", "OPEN (Latched)");
@@ -499,6 +648,7 @@
       }, 350);
     });
     byId("motor-preset-overcurrent").addEventListener("click", function () {
+      motorInteracted = true;
       clearMotorTimer();
       motorV.value = "380"; motorI.value = "31.50"; motorP.value = "15.40"; motorT.value = "62.0";
       motorLatchedFault = "OC-R (31.50 A sustained > 7.0 s)";
@@ -507,10 +657,11 @@
       renderMotorState();
     });
     var ackBtn = byId("motor-btn-ack");
-    if (ackBtn) ackBtn.addEventListener("click", function () { motorAlarmAcked = true; renderMotorState(); showToast("ISA-18.2 alarm acknowledged."); });
+    if (ackBtn) ackBtn.addEventListener("click", function () { motorInteracted = true; motorAlarmAcked = true; renderMotorState(); showToast("ISA-18.2 alarm acknowledged."); });
     var ndeathBtnEl = byId("motor-btn-ndeath");
-    if (ndeathBtnEl) ndeathBtnEl.addEventListener("click", function () { motorCommLost = !motorCommLost; renderMotorState(); });
+    if (ndeathBtnEl) ndeathBtnEl.addEventListener("click", function () { motorInteracted = true; motorCommLost = !motorCommLost; renderMotorState(); });
     byId("motor-reset-nvs").addEventListener("click", function () {
+      motorInteracted = true;
       clearMotorTimer();
       var liveFault = evaluateMotorInstantFault(parseFloat(motorV.value), parseFloat(motorI.value), parseFloat(motorP.value), parseFloat(motorT.value));
       if (liveFault) {
@@ -543,6 +694,7 @@
 
     if (autoFatBtn) {
       autoFatBtn.addEventListener("click", function () {
+        motorInteracted = true;
         if (autoFatRunning) {
           stopAutoFat(false);
           showToast("Auto-FAT sequence stopped.");

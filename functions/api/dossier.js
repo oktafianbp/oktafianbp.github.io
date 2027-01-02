@@ -15,7 +15,8 @@ export async function onRequestGet(context) {
       edge_apis: 13,
       blender_cad_glbs: 10,
       studio_posters_webp: 20,
-      pinout_schematics: 9,
+      studio_posters_avif: 20,
+      pinout_schematics: 19,
       colab_labs: 9,
       pyodide_wasm_labs: 2,
     },
@@ -55,6 +56,7 @@ export async function onRequestGet(context) {
     engineering_apps: {
       scada_control_room: "https://oktafianbp.github.io/scada/",
       plc_ladder_studio: "https://oktafianbp.github.io/plc-studio/",
+      digital_twin_3d: "https://oktafianbp.github.io/twin/",
       digital_twin_25d: "https://oktafianbp.github.io/twin/",
       design_system_sbom_foundry: "https://oktafianbp.github.io/design-system/",
       api_playground: "https://oktafianbp.github.io/api-docs/",

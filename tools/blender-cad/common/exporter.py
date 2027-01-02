@@ -1,5 +1,5 @@
-"""glTF 2.0 (.glb) exporter preserving custom extras (explodeVec, housing, partInfo, screenSpec) and COLOR_0
-across Blender 4.2 LTS and 2.93+ fallback.
+"""glTF 2.0 (.glb) exporter preserving custom extras (explodeVec, housing, partInfo, screenSpec),
+COLOR_0, TEXCOORD_0, and packed EXT_texture_webp micro-PBR maps across Blender 4.2 LTS.
 Coordinate invariant: Blender right-handed +Z-up is exported to glTF +Y-up via export_yup=True.
 """
 import os
@@ -21,8 +21,12 @@ def export_glb(filepath):
         "export_apply": True,
         "export_extras": True,
         "export_materials": "EXPORT",
-        "export_texcoords": False,
+        "export_texcoords": True,
         "export_normals": True,
+        "export_tangents": True,
+        "export_image_format": "WEBP",
+        "export_image_quality": 82,
+        "export_image_webp_fallback": False,
         "export_cameras": False,
         "export_lights": False,
     }
@@ -47,5 +51,6 @@ def export_glb(filepath):
     print(
         f"BLENDER_EXPORT_OK {os.path.basename(filepath)} "
         f"ver={bpy.app.version_string.split()[0]} meshes={len(bpy.data.meshes)} "
-        f"tris={tri_count} vcol_key={'export_vertex_color' if 'export_vertex_color' in filtered else 'export_colors'}"
+        f"tris={tri_count} images={len(bpy.data.images)} "
+        f"vcol_key={'export_vertex_color' if 'export_vertex_color' in filtered else 'export_colors'}"
     )

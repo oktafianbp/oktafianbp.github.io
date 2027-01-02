@@ -37,7 +37,8 @@ import bmesh
 import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common.materials import palette
+from common.materials import palette, make_decal_atlas_mat
+from common.textures import build_decal_atlas
 from common.utils import (
     reset_scene,
     set_cad_lod,
@@ -47,6 +48,8 @@ from common.utils import (
     add_cyl,
     add_din_rail,
     add_hex_bolt,
+    add_cable_gland,
+    add_decal_plate,
     add_pe_striped_cable,
     add_iec60417_pe_symbol,
     add_screen_marker,
@@ -75,15 +78,93 @@ set_cad_lod(
 )
 pal = palette()
 
-# Reuse the 3 existing vertex-color shaders (0 extra primitives/draw calls) with Khronos-safe sRGB [0.12..0.95]
+# Reuse the existing vertex-color shaders (0 extra primitives/draw calls) with Khronos-safe sRGB [0.12..0.95]
 S_MATTE = pal["white_paint"][0]
 S_METAL = pal["steel"][0]
-S_GLOSS = pal["solar"][0]
 MAT_LED_LENS_WHITE = (S_MATTE, (0.93, 0.94, 0.95))
 MAT_LCD_WINDOW = (S_MATTE, (0.16, 0.56, 0.64))
 MAT_LCD_INK = (S_MATTE, (0.12, 0.21, 0.26))
 MAT_FC28_FORK_METAL = (S_METAL, (0.86, 0.78, 0.42))
-MAT_PV_SILICON = (S_GLOSS, (0.12, 0.22, 0.52))
+
+# Single 512x256 decal atlas for IP65 cabinet, Arduino UNO R3, SIM7000E RF shield, and 2.2 m mast grounding tag
+img_decal_m06, uv_decal_m06 = build_decal_atlas(
+    "decal_m06",
+    [
+        {
+            "id": "ip65_nameplate",
+            "rect": (2, 2, 252, 124),
+            "bg": (22, 28, 36),
+            "border": (234, 179, 88),
+            "border_thick": 2,
+            "header_bg": (180, 126, 28),
+            "header_text": "UII B.ENG THESIS",
+            "header_fg": (18, 22, 28),
+            "header_scale": 2,
+            "lines": [
+                ("SOLAR 4G LTE \u00b7 SIM7000E", (244, 248, 250), 1),
+                ("12V 7AH \u00b7 FC-28 93.34%", (94, 234, 212), 1),
+                ("IP65 POLYCARBONATE CAB", (234, 179, 88), 1),
+            ],
+            "rivets": True,
+            "rivet_fg": (184, 196, 210),
+        },
+        {
+            "id": "uno_silkscreen",
+            "rect": (258, 2, 252, 124),
+            "bg": (22, 54, 96),
+            "border": (220, 232, 244),
+            "border_thick": 2,
+            "header_bg": (16, 40, 74),
+            "header_text": "ARDUINO UNO R3",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("ARDUINO UNO R3", (244, 248, 250), 1),
+                ("ATMEGA328P \u00b7 A0-A5 D0-D13", (94, 234, 212), 1),
+                ("INT32 Q10 NB CLASSIFIER", (200, 218, 232), 1),
+            ],
+            "rivets": False,
+        },
+        {
+            "id": "sim7000e_rf",
+            "rect": (2, 130, 252, 124),
+            "bg": (172, 182, 192),
+            "border": (38, 46, 56),
+            "border_thick": 2,
+            "header_bg": (28, 36, 46),
+            "header_text": "SIMCOM SIM7000E",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("SIMCOM SIM7000E", (22, 28, 36), 1),
+                ("4G LTE CAT-M1 \u00b7 SPI SD", (16, 68, 66), 1),
+                ("D3/D4 UART \u00b7 D5 PWRKEY", (38, 46, 56), 1),
+            ],
+            "rivets": False,
+        },
+        {
+            "id": "mast_grounding",
+            "rect": (258, 130, 252, 124),
+            "bg": (24, 30, 38),
+            "border": (234, 179, 88),
+            "border_thick": 2,
+            "header_bg": (24, 108, 56),
+            "header_text": "2.2 M MAST PUIL 2020",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("2.2 M MAST \u00b7 PUIL 2020", (244, 248, 250), 1),
+                ("PE ROD \u00b7 PWM SCC", (234, 179, 88), 1),
+                ("17.36-21.41V PV / 12V SLA", (200, 218, 232), 1),
+            ],
+            "rivets": True,
+            "rivet_fg": (184, 196, 210),
+        },
+    ],
+    w=512,
+    h=256,
+)
+mat_decal_m06 = make_decal_atlas_mat("decal_m06", img_decal_m06, roughness=0.34, metallic=0.18)
 
 # Coordinate frame: Blender right-handed +Z-up; -Y faces Three.js +Z studio camera.
 GROUND_Z = -0.94
@@ -693,6 +774,28 @@ for cz in (GROUND_Z + 0.62, GROUND_Z + 0.90, GROUND_Z + 1.46, GROUND_Z + 1.94):
         bevel=0.0,
     )
 
+# Welded mast grounding tag carrier + decal plate right above PUIL 2020 PE earth symbol
+add_box(
+    "mast_ground_tag_plate",
+    (0.14, 0.016, 0.068),
+    (POLE_X, POLE_Y - 0.064, GROUND_Z + 0.578),
+    mat=pal["steel_dark"],
+    parent=grp_mast,
+    bevel=0.0,
+)
+add_decal_plate(
+    "decal_mast_grounding",
+    0.130,
+    0.064,
+    loc=(POLE_X, POLE_Y - 0.072, GROUND_Z + 0.578),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m06,
+    uv_rect=uv_decal_m06["mast_grounding"],
+    parent=grp_mast,
+    offset=0.002,
+    housing=False,
+)
+
 merge_static_children(grp_mast)
 tag_part_meta(
     grp_mast,
@@ -738,7 +841,7 @@ add_box(
     (1.14, 0.74, 0.016),
     pv_loc(0.0, 0.0, 0.008),
     rot=(TILT, 0.0, 0.0),
-    mat=MAT_PV_SILICON,
+    mat=pal["solar"],
     parent=grp_pv,
     bevel=0.0,
 )
@@ -1343,6 +1446,19 @@ act_door_hinge = make_group(
 for _dm in _door_meshes:
     _dm.parent = act_door_hinge
     _dm.location = (0.328, -0.015, 0.0)
+# Riveted IP65 cabinet nameplate decal attached to hinged door (housing=True for X-Ray parity)
+add_decal_plate(
+    "decal_ip65_nameplate",
+    0.28,
+    0.080,
+    loc=(0.328, -0.063, 0.24),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m06,
+    uv_rect=uv_decal_m06["ip65_nameplate"],
+    parent=act_door_hinge,
+    offset=0.002,
+    housing=True,
+)
 tag_part_meta(
     grp_door,
     part_id="ip65_enclosure_door",
@@ -1466,13 +1582,27 @@ for di in range(5):
         parent=grp_int,
     )
 
-# 3 Waterproof PG Cable Glands (bottom wall: PV feed, Sensor cable, PE/aux)
+# 3 Waterproof PG9 Cable Glands (bottom wall: PV feed, Sensor cable, PE/aux) via add_cable_gland
 for gi, gx in enumerate((-0.16, 0.0, 0.16)):
-    add_cyl(f"ip_gland_lock_{gi}", 0.036, 0.036, 0.018, 6, (gx, -0.02, -0.362), mat=pal["brass"], parent=grp_int, smooth=False)
-    add_cyl(f"ip_gland_hex_{gi}", 0.035, 0.035, 0.026, 6, (gx, -0.02, -0.422), mat=pal["brass"], parent=grp_int, smooth=False)
-    add_cyl(f"ip_gland_body_{gi}", 0.028, 0.024, 0.044, 10, (gx, -0.02, -0.452), mat=pal["brass"], parent=grp_int)
-    add_cyl(f"ip_gland_dome_{gi}", 0.025, 0.017, 0.032, 10, (gx, -0.02, -0.484), mat=pal["ic_black"], parent=grp_int)
-    add_cyl(f"ip_gland_boot_{gi}", 0.017, 0.013, 0.034, 8, (gx, -0.02, -0.512), mat=pal["rubber"], parent=grp_int)
+    gland_mesh = add_cable_gland(
+        f"ip_pg9_gland_{gi}",
+        radius=0.024,
+        length=0.105,
+        loc=(gx, -0.02, -0.408),
+        rot=(math.pi, 0.0, 0.0),
+        mat_body=pal["brass"],
+        mat_nut=pal["ic_black"],
+        parent=grp_int,
+        housing=False,
+    )
+    if gland_mesh is not None and gland_mesh.parent != grp_int:
+        gland_empty = gland_mesh.parent
+        mw = gland_mesh.matrix_world.copy()
+        gland_mesh.parent = grp_int
+        gland_mesh.matrix_world = mw
+        if gland_empty is not None and not gland_empty.children:
+            bpy.data.objects.remove(gland_empty, do_unlink=True)
+    add_cyl(f"ip_gland_boot_{gi}", 0.017, 0.013, 0.034, 8, (gx, -0.02, -0.478), mat=pal["rubber"], parent=grp_int)
 
 # A. 12 V 7 Ah SLA Battery (L-shelf, VRLA manifold, crossbar hold-down, F1/F2 blade terminals)
 add_box("sla_shelf_tray", (0.50, 0.21, 0.016), (0.0, 0.012, -0.358), mat=pal["galvanized_steel"], parent=grp_int, bevel=0.0)
@@ -1559,6 +1689,31 @@ SIM_Y = UNO_Y - 0.068
 add_box("sim7000e_pcb", (0.23, 0.024, 0.18), (UNO_X + 0.008, SIM_Y, UNO_Z + 0.006), mat=pal["panel_dark"], parent=grp_int, bevel=0.0)
 add_box("sim7000e_rf_frame", (0.124, 0.010, 0.120), (UNO_X - 0.020, SIM_Y - 0.014, UNO_Z + 0.018), mat=pal["steel_dark"], parent=grp_int, bevel=0.0)
 add_box("sim7000e_rf_can", (0.114, 0.028, 0.110), (UNO_X - 0.020, SIM_Y - 0.026, UNO_Z + 0.018), mat=pal["brushed_alu"], parent=grp_int, bevel=0.0)
+# Arduino UNO R3 PCB silkscreen & SIM7000E RF shield engraving decals (batch-merged as solid decal_)
+add_decal_plate(
+    "decal_uno_silkscreen",
+    0.110,
+    0.044,
+    loc=(UNO_X + 0.030, UNO_Y - 0.013, UNO_Z + 0.052),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m06,
+    uv_rect=uv_decal_m06["uno_silkscreen"],
+    parent=grp_int,
+    offset=0.002,
+    housing=False,
+)
+add_decal_plate(
+    "decal_sim7000e_rf",
+    0.104,
+    0.080,
+    loc=(UNO_X - 0.020, SIM_Y - 0.040, UNO_Z + 0.018),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m06,
+    uv_rect=uv_decal_m06["sim7000e_rf"],
+    parent=grp_int,
+    offset=0.002,
+    housing=False,
+)
 add_box("sim7000e_sim_tray", (0.066, 0.018, 0.076), (UNO_X + 0.076, SIM_Y - 0.020, UNO_Z + 0.018), mat=pal["brass"], parent=grp_int, bevel=0.0)
 add_box("sim7000e_sim_card", (0.048, 0.008, 0.060), (UNO_X + 0.076, SIM_Y - 0.014, UNO_Z + 0.002), mat=pal["white_paint"], parent=grp_int, bevel=0.0)
 add_box("sim7000e_usb_diag", (0.034, 0.018, 0.026), (UNO_X + 0.098, SIM_Y - 0.018, UNO_Z - 0.058), mat=pal["steel"], parent=grp_int, bevel=0.0)

@@ -36,10 +36,12 @@
     document.body.appendChild(ta);
     ta.select();
     try {
+      var isIdCp = (document.documentElement.getAttribute("lang") || "en").toLowerCase().indexOf("id") === 0;
       if (document.execCommand("copy")) showToast(successMsg);
-      else showToast("Copy failed; press Ctrl+C manually.");
+      else showToast(isIdCp ? "Salin otomatis gagal; pilih teks manual lalu tekan Ctrl+C." : "Copy failed; select the text manually and press Ctrl+C.");
     } catch (_e) {
-      showToast("Copy unavailable in this browser.");
+      var isIdCp2 = (document.documentElement.getAttribute("lang") || "en").toLowerCase().indexOf("id") === 0;
+      showToast(isIdCp2 ? "Salin tidak tersedia di browser ini. Pilih teks manual lalu tekan Ctrl+C." : "Copy unavailable in this browser. Select the text manually and press Ctrl+C.");
     }
     document.body.removeChild(ta);
   }
@@ -251,17 +253,31 @@
   var curLang = document.documentElement.getAttribute("data-static-lang") === "id" ? "id" : "en";
   var SKIP_TAGS = { CODE: 1, PRE: 1, SCRIPT: 1, STYLE: 1, SVG: 1, TEXTAREA: 1, INPUT: 1, KBD: 1 };
 
-  var modelsKbRaw = "669.6";
+  var modelsKbRaw = "3475.4";
   (function captureInitialModelsKb() {
     var kbEl = document.querySelector("[data-models-kb]");
     if (!kbEl) return;
-    var rawAttr = kbEl.getAttribute("data-models-kb") || kbEl.textContent || "";
-    var m = rawAttr.trim().match(/[\d.,]+/);
-    if (m) modelsKbRaw = m[0].replace(",", ".");
+    var rawAttr = (kbEl.getAttribute("data-models-kb") || kbEl.textContent || "").trim();
+    var m = rawAttr.match(/[\d.,]+/);
+    if (!m) return;
+    var s = m[0];
+    var lastComma = s.lastIndexOf(",");
+    var lastDot = s.lastIndexOf(".");
+    if (lastComma > lastDot) {
+      s = s.replace(/\./g, "").replace(",", ".");
+    } else if (lastDot > lastComma) {
+      s = s.replace(/,/g, "");
+    }
+    var num = parseFloat(s);
+    if (!isNaN(num) && isFinite(num)) modelsKbRaw = num.toFixed(1);
   })();
 
   function formatModelsKb(langCode) {
-    return langCode === "id" ? modelsKbRaw.replace(".", ",") : modelsKbRaw.replace(",", ".");
+    var num = parseFloat(modelsKbRaw);
+    if (isNaN(num) || !isFinite(num)) return modelsKbRaw;
+    var parts = num.toFixed(1).split(".");
+    var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, langCode === "id" ? "." : ",");
+    return intPart + (langCode === "id" ? "," : ".") + parts[1];
   }
 
   function syncModelsKbDom(langCode) {
@@ -271,8 +287,7 @@
         el.textContent = val;
       } else if (el.textContent) {
         el.textContent = el.textContent
-          .replace(/\{\{\s*models_total_kb\s*\}\}|\{models_total_kb\}|\{kb\}/g, val)
-          .replace(/515[.,]4(?=\s*KB)/g, val);
+          .replace(/\{\{\s*models_total_kb\s*\}\}|\{models_total_kb\}|\{kb\}/g, val);
       }
     });
   }
@@ -716,13 +731,20 @@
   function closeAdrModal() {
     if (!adrDialog) return;
     if (typeof adrDialog.close === "function" && adrDialog.open) adrDialog.close();
-    if (lastAdrFocus && typeof lastAdrFocus.focus === "function") lastAdrFocus.focus();
+    var f = lastAdrFocus;
+    lastAdrFocus = null;
+    if (f && typeof f.focus === "function") f.focus();
   }
   if (adrOpenBtn) adrOpenBtn.addEventListener("click", openAdrModal);
   if (adrCloseBtn) adrCloseBtn.addEventListener("click", closeAdrModal);
   if (adrDialog) {
     adrDialog.addEventListener("click", function (e) { if (e.target === adrDialog) closeAdrModal(); });
     adrDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeAdrModal(); });
+    adrDialog.addEventListener("close", function () {
+      var f = lastAdrFocus;
+      lastAdrFocus = null;
+      if (f && typeof f.focus === "function") f.focus();
+    });
   }
 
   function smoothScrollClean(el) {
@@ -807,7 +829,7 @@
     { label: "Case Study 09: Dual-Controller Smart Parking Safety Telemetry", meta: "Project", keys: "parking arduino esp8266 uart tcrt5000 ldr", run: function () { navTo("projects/smart-parking-telemetry/"); } },
     { label: "Verified Skills & Standards Matrix (/skills/)", meta: "Skills", keys: "skills matrix specialization plc scada laravel python puil standards", run: function () { navTo("skills/"); } },
     { label: "Experience, STAR Leadership & 3D Java Map (/about/)", meta: "About", keys: "timeline star pln inka iabee toefl java map globe about", run: function () { navTo("about/"); } },
-    { label: "3D Blender CAD Systems Gallery (/3d-showcase/)", meta: "3D", keys: "3d blender cad glb gallery diorama", run: function () { navTo("3d-showcase/"); } },
+    { label: "3D CAD Engineering Gallery", meta: "3D", keys: "3d blender cad glb gallery diorama", run: function () { navTo("3d-showcase/"); } },
     { label: "All 9 Zero-Login Colab Engineering Reports (+2 WASM)", meta: "Labs", keys: "colab pandapower pvlib tinyml var roc hydroponic parking wasm marimo", run: function () { navTo("labs/"); } },
     { label: "Live Python WASM: Lab 02 Motor Inrush (marimo)", meta: "WASM", keys: "wasm pyodide marimo motor inrush ct", run: function () { navTo("labs/02-iec60947-motor-inrush-ct/wasm/"); } },
     { label: "Live Python WASM: Lab 06 S7-1200 PLC (marimo)", meta: "WASM", keys: "wasm pyodide marimo siemens plc s7-1200", run: function () { navTo("labs/06-plc-s7-1200-scan-interlock/wasm/"); } },
@@ -836,9 +858,13 @@
   var cmdHydrated = false;
   var cmdContentPromise = null;
   var filteredCmds = COMMANDS.slice();
-  var fuseIndex = typeof window.Fuse === "function"
-    ? new window.Fuse(COMMANDS, { keys: ["label", "meta", "keys"], threshold: 0.38, ignoreLocation: true })
-    : null;
+  var fuseIndex = null;
+  function ensureFuseIndex() {
+    if (!fuseIndex && typeof window.Fuse === "function") {
+      fuseIndex = new window.Fuse(COMMANDS, { keys: ["label", "meta", "keys"], threshold: 0.38, ignoreLocation: true });
+    }
+    return fuseIndex;
+  }
 
   function addCmdEntry(seenLabels, item) {
     var key = item.label.toLowerCase();
@@ -900,7 +926,8 @@
         });
 
         if (typeof window.Fuse === "function") {
-          fuseIndex = new window.Fuse(COMMANDS, { keys: ["label", "meta", "keys"], threshold: 0.38, ignoreLocation: true });
+          fuseIndex = null;
+          ensureFuseIndex();
         }
         if (cmdDialog && cmdDialog.open) renderCmdList();
       })
@@ -913,7 +940,7 @@
     var q = (cmdInput ? cmdInput.value : "").trim();
     if (!q) {
       filteredCmds = COMMANDS.slice();
-    } else if (fuseIndex) {
+    } else if (ensureFuseIndex()) {
       filteredCmds = fuseIndex.search(q).map(function (hit) { return hit.item; });
     } else {
       var ql = q.toLowerCase();
@@ -997,6 +1024,7 @@
     cmdIdx = 0;
     hydrateCmdCatalog();
     if (typeof cmdDialog.showModal === "function" && !cmdDialog.open) cmdDialog.showModal();
+    ensureFuseIndex();
     renderCmdList();
     if (cmdInput) cmdInput.focus();
   }
@@ -1481,7 +1509,7 @@
     var queuedSlots = [];
     var pendingHeroReplay = false;
     var verMeta = document.querySelector('meta[name="obp-asset-ver"]');
-    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261230e";
+    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261231a";
     var sriMap = {};
     try {
       var sriMeta = document.querySelector('meta[name="obp-sri-map"]');
@@ -1496,9 +1524,9 @@
       files.push("scripts/webgl-scenes.js?v=" + assetVer);
     }
     if (hasPbr) files.push("scripts/pbr-viewer.js?v=" + assetVer);
-    function loadSeq(idx) {
-      if (idx >= files.length) return Promise.resolve();
-      return new Promise(function (resolve) {
+    function loadSeq(idx, hadErr) {
+      if (idx >= files.length) return hadErr ? Promise.reject(new Error("3D bundle load failed")) : Promise.resolve();
+      return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
         s.src = ROOT + files[idx];
         var baseName = files[idx].split("?")[0].split("/").pop();
@@ -1507,19 +1535,25 @@
           s.crossOrigin = "anonymous";
         }
         s.async = false;
-        s.onload = function () { resolve(loadSeq(idx + 1)); };
-        s.onerror = function () { resolve(loadSeq(idx + 1)); };
+        s.onload = function () { loadSeq(idx + 1, hadErr).then(resolve, reject); };
+        s.onerror = function () { loadSeq(idx + 1, true).then(resolve, reject); };
         document.head.appendChild(s);
       });
     }
     function ensure3dLoaded(bootImmediate) {
       if (!bundlePromise) {
-        bundlePromise = loadSeq(0).then(function () {
+        bundlePromise = loadSeq(0, false).then(function () {
           if (bootImmediate && window.OBP3D_PBR && typeof window.OBP3D_PBR.bootNow === "function") {
             window.OBP3D_PBR.bootNow();
           }
           if (window.OBP3D_PBR && typeof window.OBP3D_PBR.loadSlotById === "function") {
             queuedSlots.splice(0).forEach(function (id) { window.OBP3D_PBR.loadSlotById(id); });
+          }
+        }, function () {
+          bundlePromise = null;
+          var isId3 = (document.documentElement.getAttribute("lang") || "en").toLowerCase().indexOf("id") === 0;
+          if (typeof window.OBP_TOAST === "function") {
+            window.OBP_TOAST(isId3 ? "Gagal memuat modul 3D (jaringan/offline). Klik lagi untuk mencoba ulang." : "Failed to load 3D module (network/offline). Click again to retry.");
           }
         });
       } else if (bootImmediate) {
@@ -1568,7 +1602,7 @@
       if (new URLSearchParams(window.location.search || "").get("mode") === "full") ensure3dLoaded();
     } catch (_e) {}
     document.addEventListener("pointerdown", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest("#hero-3d-wrap, [data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-wake-3d], [data-focus-node]")) {
+      if (ev.target && ev.target.closest && ev.target.closest("#hero-3d-wrap, [data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-lighting], [data-pbr-tone], [data-pbr-export], [data-pbr-ortho], [data-pbr-labels], [data-pbr-section], .wb-tab, [data-pbr-wake-3d], [data-focus-node]")) {
         if (ev.target.closest("#engine3d-mode-btn")) return;
         ensure3dLoaded(false);
       }
@@ -1587,7 +1621,7 @@
         });
         return;
       }
-      if (ev.target && ev.target.closest && ev.target.closest("[data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-wake-3d], [data-focus-node]")) {
+      if (ev.target && ev.target.closest && ev.target.closest("[data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-lighting], [data-pbr-tone], [data-pbr-export], [data-pbr-ortho], [data-pbr-labels], [data-pbr-section], .wb-tab, [data-pbr-wake-3d], [data-focus-node]")) {
         ensure3dLoaded(true);
       }
     }, true);

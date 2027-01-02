@@ -679,6 +679,8 @@ def main() -> int:
                 failures.append("Public mode must NOT activate G/S/P presenter shortcuts.")
 
             # 17. uPlot canvas + Sparkplug B NDEATH + SBO Escape cancel
+            page.locator("#simulators").scroll_into_view_if_needed()
+            page.wait_for_selector("#motor-uplot canvas", timeout=5000)
             if page.locator("#motor-uplot canvas").count() < 1:
                 failures.append("uPlot canvas missing in #motor-uplot.")
             page.click("#motor-btn-ndeath")
@@ -704,7 +706,7 @@ def main() -> int:
             if page.evaluate("() => document.documentElement.lang") != "id":
                 failures.append("EN/ID language switch failed.")
             mm_total = json.loads((ROOT / "data" / "models_manifest.json").read_text(encoding="utf-8")).get("total_kb", 669.6)
-            expected_kb_id = f"{mm_total:.1f}".replace(".", ",") + " KB"
+            expected_kb_id = f"{mm_total:,.1f}".replace(",", "_").replace(".", ",").replace("_", ".") + " KB"
             studio_sub_id = page.text_content("[data-i18n='studio.sub']") or ""
             if "{kb}" in studio_sub_id or "{models_total_kb}" in studio_sub_id or expected_kb_id not in studio_sub_id:
                 failures.append(f"ID studio.sub missing dynamic {expected_kb_id} or leaked placeholder: {studio_sub_id[:120]!r}")
@@ -1091,6 +1093,8 @@ def main() -> int:
 
             # (6) Live Static /id/ Mode Sweep (navigate to /id/)
             _switch_lang_and_wait(p_r, True)
+            p_r.locator("#simulators").scroll_into_view_if_needed()
+            p_r.wait_for_selector("#motor-uplot canvas", timeout=5000)
             p_r.wait_for_timeout(160)
             id_sweep = p_r.evaluate("""() => {
                 const bodyTxt = document.body.innerText || '';
@@ -1433,6 +1437,45 @@ def main() -> int:
                         failures.append(f"Blender CAD {cid} missing Trace targets: {chk['missTrace']}")
                     if chk["xrayVisible"] != expect_xray:
                         failures.append(f"Blender CAD {cid} X-Ray button visibility mismatch: got {chk['xrayVisible']} expected {expect_xray}")
+
+                lighting_btn = p_f4.locator("[data-pbr-lighting]")
+                if lighting_btn.count() < 1:
+                    failures.append("Gate 30 /3d-showcase/ missing [data-pbr-lighting] control.")
+                else:
+                    lighting_errs: list[str] = []
+
+                    def _on_lighting_console(m):
+                        if m.type == "error":
+                            lighting_errs.append(m.text)
+
+                    def _on_lighting_pageerr(exc):
+                        lighting_errs.append(str(exc))
+
+                    p_f4.on("console", _on_lighting_console)
+                    p_f4.on("pageerror", _on_lighting_pageerr)
+                    try:
+                        seen_modes: list[str] = []
+                        for _step in range(3):
+                            lighting_btn.first.click()
+                            p_f4.wait_for_timeout(40)
+                            l_chk = p_f4.evaluate("""() => {
+                                const btn = document.querySelector('[data-pbr-lighting]');
+                                const snap = window.OBP3D_PBR && window.OBP3D_PBR.getSlotSnapshot ? window.OBP3D_PBR.getSlotSnapshot('showcase-3d-motor') : null;
+                                return {
+                                    mode: btn ? (btn.getAttribute('data-lighting-mode') || (btn.textContent || '').trim()) : '',
+                                    dc: snap ? Number(snap.drawCalls || 0) : Number(document.getElementById('showcase-3d-motor')?.getAttribute('data-draw-calls') || 0),
+                                };
+                            }""")
+                            seen_modes.append(l_chk["mode"])
+                            if l_chk["dc"] <= 0 or l_chk["dc"] > 42:
+                                failures.append(f"Gate 30 [data-pbr-lighting] mode={l_chk['mode']} steady-state dc={l_chk['dc']} > 42.")
+                        if len(set(seen_modes)) < 3:
+                            failures.append(f"Gate 30 [data-pbr-lighting] did not cycle 3 distinct modes: {seen_modes}")
+                        if lighting_errs:
+                            failures.append(f"Gate 30 [data-pbr-lighting] console/page errors: {lighting_errs}")
+                    finally:
+                        p_f4.remove_listener("console", _on_lighting_console)
+                        p_f4.remove_listener("pageerror", _on_lighting_pageerr)
 
                 # Verify 10th GLB (peta-jawa-3d.glb) on dedicated /about/ page + [data-sc-photo] fix on project page
                 p_f4.goto(f"{base_url}/about/", wait_until="domcontentloaded")

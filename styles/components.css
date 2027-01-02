@@ -855,7 +855,7 @@ h3[id] {
 }
 
 [data-theme="dark"] #drawflow-canvas.drawflow-stage .df-card small {
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 .drawflow-inspector {
@@ -1428,11 +1428,15 @@ h3[id] {
   color: #ffffff;
   font-family: var(--font-mono);
   font-size: 1rem;
-  outline: none;
+}
+
+.scada-trace-cmd input:focus:not(:focus-visible) {
+  outline-color: transparent;
 }
 
 .scada-trace-cmd input:focus-visible {
-  outline: none;
+  outline: 2px solid #5eead4;
+  outline-offset: -2px;
 }
 
 /* Driver.js Swiss Theme Override */
@@ -3979,7 +3983,7 @@ dialog[open] {
 }
 
 [data-theme="dark"] .ask-mode-tab {
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 [data-theme="dark"] .ask-mode-tab:hover {
@@ -4082,7 +4086,7 @@ dialog[open] {
 }
 
 [data-theme="dark"] .ask-msg-user .ask-msg-badge {
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 [data-theme="dark"] .ask-msg-agent {
@@ -5232,6 +5236,82 @@ html[data-visitor-mode="hr"] #studio-3d-showcase {
 @media (max-width: 767px) {
   .labs-cad-strip-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .status-telemetry-inner {
+    flex-wrap: nowrap;
+    min-height: 44px;
+    padding-block: 0;
+    gap: 6px;
+  }
+  .status-telemetry-left {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 0.7rem;
+  }
+  .status-telemetry-left > [aria-hidden="true"],
+  #status-wib-clock {
+    display: none;
+  }
+  .status-pill-inline {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .status-mini-btn,
+  .hero-contact-link,
+  .plate-caption-bar a,
+  .spec-action-btn,
+  .spec-action-link,
+  .spec-pillar-card h3 a,
+  .ask-chip-btn,
+  .ask-mode-tab,
+  .scada-select,
+  .bench-btn,
+  .bench-btn-sm,
+  .drill-opt-btn,
+  .skill-chip,
+  .direct-contact-bar a,
+  .table-search-input,
+  #compare-range,
+  .card-body h3 a,
+  .card-body h4 a,
+  h3 > a,
+  h4 > a {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .skill-chip {
+    padding-block: 8px;
+  }
+  .status-mini-btn,
+  .spec-action-btn,
+  .ask-chip-btn,
+  .ask-mode-tab,
+  .bench-btn,
+  .bench-btn-sm {
+    justify-content: center;
+    padding-inline: 10px;
+  }
+  .diag-details summary {
+    min-height: 44px;
+    padding-block: 10px;
+  }
+  #simulators input[type="range"] {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 400px) {
+  .status-telemetry-left {
+    font-size: 0.65rem;
+  }
+  .status-telemetry-right .status-mini-btn {
+    padding-inline: 8px;
+    font-size: 0.66rem;
   }
 }
 

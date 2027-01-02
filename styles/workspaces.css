@@ -38,7 +38,7 @@
 }
 
 .ios-app-tile.is-dark-tile p {
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 .ios-app-tile h3 {
@@ -172,7 +172,7 @@ input[type="range"] {
   display: block;
   padding: 4px 6px;
   border-radius: 4px;
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 .audio-cue-line.is-active {
@@ -218,7 +218,7 @@ input[type="range"] {
 .app-hero-sub {
   margin: 3px 0 0;
   font-size: 0.8rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 .app-hero-tools {
@@ -248,7 +248,7 @@ input[type="range"] {
   min-height: 36px;
   padding: 6px 11px;
   border-radius: 6px;
-  border: 1px solid #334155;
+  border: 1px solid #6E7B88;
   background: #18212A;
   color: #F3F5F7;
   font-family: var(--font-mono);
@@ -334,7 +334,7 @@ input[type="range"] {
 .app-rail-title {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -570,7 +570,7 @@ html.motion-paused .rotor-spin {
   border: 1px solid transparent;
 }
 
-.alarm-normal { background: #18212A; color: #A6B1BC; border-color: #334155; }
+.alarm-normal { background: #18212A; color: #B8C4D0; border-color: #334155; }
 .alarm-unack-active {
   background: #331019;
   color: #FDA4AF;
@@ -587,7 +587,7 @@ html.motion-paused .rotor-spin {
 }
 .alarm-suppressed {
   background: #18212A;
-  color: #A6B1BC;
+  color: #B8C4D0;
   border: 1px dashed #64748B;
 }
 
@@ -695,7 +695,7 @@ html.motion-paused .rotor-spin {
 }
 
 .app-dark-table th {
-  color: #A6B1BC;
+  color: #B8C4D0;
   font-family: var(--font-mono);
   font-size: 0.74rem;
 }
@@ -804,7 +804,7 @@ html.motion-paused .rotor-spin {
 .role-demo-kicker {
   font-size: 0.68rem;
   font-weight: 700;
-  color: #A6B1BC;
+  color: #B8C4D0;
   letter-spacing: 0.04em;
 }
 
@@ -865,7 +865,7 @@ html.motion-paused .rotor-spin {
 
 .role-demo-kpi span {
   font-size: 0.67rem;
-  color: #A6B1BC;
+  color: #B8C4D0;
 }
 
 .role-demo-kpi strong {
@@ -1115,4 +1115,32 @@ html.motion-paused .rotor-spin {
 
 [data-theme="dark"] .app-quickstart-bar strong {
   color: #5EEAD4;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .app-btn-dark,
+  label.app-btn-dark,
+  .rail-nav-btn,
+  .role-lens-pill-btn,
+  .role-lens-pill-close,
+  .iec-calc-inputs input,
+  .iec-calc-field input,
+  .kv-box input,
+  .edge-aux-details summary,
+  .site-footer a,
+  .card-actions a,
+  .ios-secondary-docs a,
+  .ios-secondary-docs-links a.text-link,
+  .studio-3d-actions a,
+  .ask-cite-link,
+  input[type="range"],
+  input[type="color"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .studio-3d-actions a,
+  .ask-cite-link {
+    display: inline-flex;
+    align-items: center;
+  }
 }

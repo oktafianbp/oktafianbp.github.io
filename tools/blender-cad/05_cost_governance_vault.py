@@ -10,7 +10,8 @@ import bmesh
 from mathutils import Matrix
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common.materials import palette
+from common.materials import palette, make_decal_atlas_mat
+from common.textures import build_decal_atlas
 from common.utils import (
     reset_scene,
     set_cad_lod,
@@ -20,6 +21,7 @@ from common.utils import (
     add_torus,
     add_octa,
     add_hex_bolt,
+    add_decal_plate,
     add_screen_marker,
     set_hide_render_recursive,
     ground_to_z,
@@ -33,6 +35,88 @@ OUT = sys.argv[-1]
 reset_scene()
 set_cad_lod(bevel_min=0.32, bevel2_min=0.80, cyl_caps=(5, 6, 10, 10), bevel_cap_min=0.35, torus_u=10, torus_v=4, tube_thin=4, tube_thick=5)
 m = palette()
+
+# Single 512x256 brushed obsidian/titanium decal atlas for vault core, plinth, ETag, and RBAC tower legend
+img_decal_m05, uv_decal_m05 = build_decal_atlas(
+    "decal_m05",
+    [
+        {
+            "id": "vault_lintel",
+            "rect": (2, 2, 252, 124),
+            "bg": (20, 25, 32),
+            "border": (94, 234, 212),
+            "border_thick": 2,
+            "header_bg": (16, 68, 66),
+            "header_text": "VAULT \u00b7 SHA-256 SEAL",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("6-DIV SOD \u00b7 SHA-256 SEAL", (226, 236, 244), 1),
+                ("394 TESTS \u00b7 HTTP 409 OCC", (94, 234, 212), 1),
+                ("APPEND-ONLY LEDGER CHAIN", (168, 182, 198), 1),
+            ],
+            "rivets": True,
+            "rivet_fg": (184, 196, 210),
+        },
+        {
+            "id": "plinth_bus",
+            "rect": (258, 2, 252, 124),
+            "bg": (22, 27, 34),
+            "border": (218, 168, 72),
+            "border_thick": 2,
+            "header_bg": (44, 52, 64),
+            "header_text": "MYSQL 8.0 INNODB",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("MYSQL 8.0 INNODB ACID", (236, 242, 248), 1),
+                ("INTEGER MINOR-UNIT MATH", (234, 179, 88), 1),
+                ("LOCKFORUPDATE() ROW LOCK", (168, 182, 198), 1),
+            ],
+            "rivets": True,
+            "rivet_fg": (184, 196, 210),
+        },
+        {
+            "id": "etag_badge",
+            "rect": (2, 130, 252, 124),
+            "bg": (20, 26, 33),
+            "border": (94, 234, 212),
+            "border_thick": 2,
+            "header_bg": (16, 68, 66),
+            "header_text": "HTTP 304 STRONG ETAG",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("HTTP 304 STRONG ETAG", (236, 242, 248), 1),
+                ("-85% READ PAYLOAD", (94, 234, 212), 1),
+                ("IF-NONE-MATCH CACHE HIT", (168, 182, 198), 1),
+            ],
+            "rivets": True,
+            "rivet_fg": (184, 196, 210),
+        },
+        {
+            "id": "gov_legend",
+            "rect": (258, 130, 252, 124),
+            "bg": (22, 27, 34),
+            "border": (148, 163, 184),
+            "border_thick": 2,
+            "header_bg": (44, 52, 64),
+            "header_text": "RBAC 6-DIVISIONS",
+            "header_fg": (244, 248, 250),
+            "header_scale": 2,
+            "lines": [
+                ("RBAC 6-DIVISIONS", (236, 242, 248), 1),
+                ("HTTP 403 / 422 GUARD", (234, 179, 88), 1),
+                ("ENG PPC PROC FIN QA MGMT", (168, 182, 198), 1),
+            ],
+            "rivets": True,
+            "rivet_fg": (184, 196, 210),
+        },
+    ],
+    w=512,
+    h=256,
+)
+mat_decal_m05 = make_decal_atlas_mat("decal_m05", img_decal_m05, roughness=0.28, metallic=0.45)
 
 # Diorama seating and clearance invariants (m, Blender +Z-up; Three.js +Y = Blender +Z)
 GROUND_Z = -0.940
@@ -438,6 +522,28 @@ lcd_vault_ledger = add_screen_marker(
     rot=(math.pi * 0.5 - 0.32, 0.0, 0.0),
     parent=grp_base,
 )
+# Front dais plinth nameplate mount + solid data-bus header decal
+add_box(
+    "plinth_bus_mount",
+    (0.48, 0.044, 0.23),
+    (0.0, -1.80, DAIS_TOP_Z + 0.115),
+    mat=m["steel_dark"],
+    parent=grp_base,
+    bevel=0.006,
+    bevel_segments=1,
+)
+add_decal_plate(
+    "decal_plinth_bus",
+    0.44,
+    0.21,
+    loc=(0.0, -1.822, DAIS_TOP_Z + 0.115),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m05,
+    uv_rect=uv_decal_m05["plinth_bus"],
+    parent=grp_base,
+    offset=0.002,
+    housing=False,
+)
 
 merge_static_children(grp_base)
 ground_to_z(grp_base, GROUND_Z)
@@ -740,6 +846,44 @@ for gi in range(6):
 gimbal_mesh = _join_objects(gimbal_parts, "vault_gimbal_assembled", parent=grp_vault)
 gimbal_mesh.data.transform(Matrix.Rotation(0.42, 4, "X") @ Matrix.Rotation(0.28, 4, "Y"))
 gimbal_mesh.data.update()
+
+# Engraved titanium decal plates on vault armor drum flat faces (apothem = 0.4157 m, housing=True)
+add_decal_plate(
+    "decal_vault_lintel",
+    0.26,
+    0.13,
+    loc=(0.0, -0.416, 0.245),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m05,
+    uv_rect=uv_decal_m05["vault_lintel"],
+    parent=grp_vault,
+    offset=0.003,
+    housing=True,
+)
+add_decal_plate(
+    "decal_etag_badge",
+    0.26,
+    0.13,
+    loc=(0.416, 0.0, 0.245),
+    rot=(math.pi * 0.5, 0.0, math.pi * 0.5),
+    mat=mat_decal_m05,
+    uv_rect=uv_decal_m05["etag_badge"],
+    parent=grp_vault,
+    offset=0.003,
+    housing=True,
+)
+add_decal_plate(
+    "decal_gov_legend",
+    0.26,
+    0.13,
+    loc=(-0.416, 0.0, 0.245),
+    rot=(math.pi * 0.5, 0.0, -math.pi * 0.5),
+    mat=mat_decal_m05,
+    uv_rect=uv_decal_m05["gov_legend"],
+    parent=grp_vault,
+    offset=0.003,
+    housing=True,
+)
 
 merge_static_children(grp_vault, shell_name="grp_sha256_vault_shell")
 

@@ -2,10 +2,10 @@
 - Cross-platform Windows & Linux (zero hardcoded drive paths; uses pathlib + env overrides)
 - Builds into empty staging folder (_staging_build/), validates pre-compression GLB via Khronos
   glTF-Validator (`gltf-transform validate`, 0 errors/0 warnings), checks node_contract.json after
-  Three.js GLTFLoader.sanitizeNodeName rules, enforces <= 24 primitives, <= 28 draw calls,
-  images == 0, TEXCOORD_0 == 0, COLOR_0 present, EXT_meshopt_compression (never KHR_meshopt_compression),
-  preserved empty leaf lcd_* screenSpec markers (`prune --keep-leaves`), per-model ceilings,
-  and total ceiling <= 1,850.0 KB.
+  Three.js GLTFLoader.sanitizeNodeName rules, enforces <= 30 primitives, <= 36 draw calls,
+  1 <= images <= 12 (EXT_texture_webp), TEXCOORD_0 > 0, COLOR_0 present, EXT_meshopt_compression
+  (never KHR_meshopt_compression), preserved empty leaf lcd_* screenSpec markers (`prune --keep-leaves`),
+  per-model ceilings, and total ceiling <= 4,200.0 KB (v3.8.0 Rev 10 MAX).
 - Promotes atomically from staging to production assets/models/ only after all assertions pass.
 """
 import argparse
@@ -19,21 +19,24 @@ import subprocess
 import sys
 
 TOOLS_DIR = pathlib.Path(__file__).resolve().parent
-TOTAL_BUDGET_KB = 1850.0
-MAX_PRIMITIVES = 24
-MAX_DRAW_CALLS = 28
+TOTAL_BUDGET_KB = 4200.0
+MAX_PRIMITIVES = 30
+MAX_DRAW_CALLS = 36
+MIN_IMAGES = 1
+MAX_IMAGES = 12
+MAX_TEXTURE_DIM_PX = 512
 
 SPECS = [
-    ("01", "01_motor_15kw_scada.py", "motor-15kw-scada.glb", 265.0, "pbr-motor-inka", True),
-    ("02", "02_pln_20kv_pdkb.py", "pln-20kv-pdkb.glb", 245.0, "pbr-pln-pdkb", True),
-    ("03", "03_kkn_rth_cingkrang.py", "kkn-rth-cingkrang.glb", 175.0, "pbr-kkn-cingkrang", False),
-    ("04", "04_plc_s71200_line.py", "plc-s71200-line.glb", 245.0, "pbr-plc-s71200", True),
-    ("05", "05_cost_governance_vault.py", "cost-governance-vault.glb", 135.0, "pbr-enterprise-sha256", True),
-    ("06", "06_skripsi_sawah_4g.py", "skripsi-sawah-4g.glb", 215.0, "pbr-thesis-paddy", True),
-    ("07", "07_peta_jawa_3d.py", "peta-jawa-3d.glb", 110.0, "pbr-java-career-map", False),
-    ("08", "08_forest_fire_ews.py", "forest-fire-ews.glb", 170.0, "pbr-fire-ews", True),
-    ("09", "09_hydroponic_telemetry.py", "hydroponic-telemetry.glb", 165.0, "pbr-hydroponic", True),
-    ("10", "10_smart_parking_dual_mcu.py", "smart-parking-dual-mcu.glb", 150.0, "pbr-smart-parking", True),
+    ("01", "01_motor_15kw_scada.py", "motor-15kw-scada.glb", 520.0, "pbr-motor-inka", True),
+    ("02", "02_pln_20kv_pdkb.py", "pln-20kv-pdkb.glb", 500.0, "pbr-pln-pdkb", True),
+    ("03", "03_kkn_rth_cingkrang.py", "kkn-rth-cingkrang.glb", 380.0, "pbr-kkn-cingkrang", False),
+    ("04", "04_plc_s71200_line.py", "plc-s71200-line.glb", 500.0, "pbr-plc-s71200", True),
+    ("05", "05_cost_governance_vault.py", "cost-governance-vault.glb", 300.0, "pbr-enterprise-sha256", True),
+    ("06", "06_skripsi_sawah_4g.py", "skripsi-sawah-4g.glb", 460.0, "pbr-thesis-paddy", True),
+    ("07", "07_peta_jawa_3d.py", "peta-jawa-3d.glb", 280.0, "pbr-java-career-map", False),
+    ("08", "08_forest_fire_ews.py", "forest-fire-ews.glb", 380.0, "pbr-fire-ews", True),
+    ("09", "09_hydroponic_telemetry.py", "hydroponic-telemetry.glb", 380.0, "pbr-hydroponic", True),
+    ("10", "10_smart_parking_dual_mcu.py", "smart-parking-dual-mcu.glb", 380.0, "pbr-smart-parking", True),
 ]
 
 
@@ -74,6 +77,10 @@ def resolve_gltf_transform() -> list[str]:
     if env_gt and pathlib.Path(env_gt).exists():
         return [env_gt]
     bin_name = "gltf-transform.cmd" if os.name == "nt" else "gltf-transform"
+    if os.name == "nt":
+        temp_bin = pathlib.Path("D:/Temp/obp_gt_cli/node_modules/.bin") / bin_name
+        if temp_bin.exists():
+            return [str(temp_bin)]
     local_bin = TOOLS_DIR / "node_modules" / ".bin" / bin_name
     if local_bin.exists():
         return [str(local_bin)]
@@ -119,15 +126,58 @@ def _xform_pt(m, p):
     ]
 
 
+def _webp_dims(raw: bytes) -> tuple[int, int]:
+    """Parses width, height from WebP RIFF container (VP8 / VP8L / VP8X)."""
+    if len(raw) < 30 or raw[:4] != b"RIFF" or raw[8:12] != b"WEBP":
+        return (0, 0)
+    fourcc = raw[12:16]
+    if fourcc == b"VP8X":
+        w = 1 + int.from_bytes(raw[24:27], "little")
+        h = 1 + int.from_bytes(raw[27:30], "little")
+        return (w, h)
+    if fourcc == b"VP8 ":
+        w = struct.unpack("<H", raw[26:28])[0] & 0x3FFF
+        h = struct.unpack("<H", raw[28:30])[0] & 0x3FFF
+        return (w, h)
+    if fourcc == b"VP8L":
+        bits = struct.unpack("<I", raw[21:25])[0]
+        w = 1 + (bits & 0x3FFF)
+        h = 1 + ((bits >> 14) & 0x3FFF)
+        return (w, h)
+    return (0, 0)
+
+
 def inspect_glb(path: pathlib.Path) -> dict:
     data = path.read_bytes()
     magic, _ver, _length = struct.unpack("<III", data[:12])
     assert magic == 0x46546C67, f"Invalid GLB magic in {path}"
     clen, _ctype = struct.unpack("<II", data[12:20])
     g = json.loads(data[20:20 + clen].decode("utf-8"))
+    bin_chunk_off = 20 + clen
+    bin_data = b""
+    if bin_chunk_off + 8 <= len(data):
+        blen, btype = struct.unpack("<II", data[bin_chunk_off:bin_chunk_off + 8])
+        if btype == 0x004E4942:
+            bin_data = data[bin_chunk_off + 8:bin_chunk_off + 8 + blen]
     nodes = g.get("nodes", [])
     meshes = g.get("meshes", [])
     accs = g.get("accessors", [])
+    bvs = g.get("bufferViews", [])
+    image_mimes = []
+    image_dims = []
+    image_bytes = []
+    for im in g.get("images", []):
+        mime = im.get("mimeType", "")
+        image_mimes.append(mime)
+        w, h, ln = 0, 0, 0
+        if "bufferView" in im and bin_data:
+            bv = bvs[im["bufferView"]]
+            off = bv.get("byteOffset", 0)
+            ln = bv.get("byteLength", 0)
+            if mime == "image/webp":
+                w, h = _webp_dims(bin_data[off:off + ln])
+        image_dims.append([w, h])
+        image_bytes.append(ln)
 
     parents = {}
     for idx, n in enumerate(nodes):
@@ -228,6 +278,9 @@ def inspect_glb(path: pathlib.Path) -> dict:
         "draw_calls": prims,
         "materials": len(g.get("materials", [])),
         "images": len(g.get("images", [])),
+        "image_mimes": image_mimes,
+        "image_dims": image_dims,
+        "image_bytes": image_bytes,
         "texcoord_prims": texcoord_prims,
         "color0_prims": color0_prims,
         "normal_prims": normal_prims,
@@ -273,6 +326,8 @@ def optimize_glb(gt_cmd: list[str], raw_glb: pathlib.Path, out_glb: pathlib.Path
             "12",
             "--quantize-normal",
             "8",
+            "--quantize-texcoord",
+            "12",
             "--quantize-color",
             "8",
         ],
@@ -343,7 +398,7 @@ def main() -> int:
 
     staged_results = {}
     audit_rows = []
-    pipeline_tag = f"glTF 2.0 + EXT_meshopt ({blender_ver}, gltf-transform {gt_ver})"
+    pipeline_tag = f"glTF 2.0 + EXT_meshopt + EXT_texture_webp ({blender_ver}, gltf-transform {gt_ver})"
 
     for num, script_name, glb_name, budget_kb, scene_key, has_xray in SPECS:
         poster_rel = f"assets/models/posters/{glb_name.replace('.glb', '.webp')}"
@@ -394,13 +449,13 @@ def main() -> int:
             print(f"[FAIL] {script_name} exited {res.returncode}\nSTDOUT:\n{res.stdout[-1200:]}\nSTDERR:\n{res.stderr[-1200:]}")
             return 1
 
-        # Pre-compression Khronos glTF-Validator gate (0 errors required)
+        # Pre-compression Khronos glTF-Validator gate (0 errors / 0 warnings required)
         validate_raw_glb(gt_cmd, raw_glb)
         raw_info = inspect_glb(raw_glb)
-        if raw_info["images"] != 0:
-            raise AssertionError(f"{glb_name}: expected images==0, got {raw_info['images']}")
-        if raw_info["texcoord_prims"] != 0:
-            raise AssertionError(f"{glb_name}: expected TEXCOORD_0==0, got {raw_info['texcoord_prims']}")
+        if not (MIN_IMAGES <= raw_info["images"] <= MAX_IMAGES):
+            raise AssertionError(f"{glb_name}: expected {MIN_IMAGES}<=images<={MAX_IMAGES}, got {raw_info['images']}")
+        if raw_info["texcoord_prims"] == 0:
+            raise AssertionError(f"{glb_name}: TEXCOORD_0 missing in raw Blender 4.2 export!")
         if raw_info["color0_prims"] == 0:
             raise AssertionError(f"{glb_name}: COLOR_0 vertex colors missing in raw Blender 4.2 export!")
 
@@ -408,14 +463,28 @@ def main() -> int:
         fin_info = inspect_glb(fin_glb)
 
         # Deterministic post-compression assertions
-        assert fin_info["images"] == 0, f"{glb_name}: images != 0"
-        assert fin_info["texcoord_prims"] == 0, f"{glb_name}: TEXCOORD_0 != 0"
+        assert MIN_IMAGES <= fin_info["images"] <= MAX_IMAGES, (
+            f"{glb_name}: images={fin_info['images']} outside [{MIN_IMAGES}, {MAX_IMAGES}]"
+        )
+        assert all(m == "image/webp" for m in fin_info["image_mimes"]), (
+            f"{glb_name}: non-WebP image MIME found: {fin_info['image_mimes']}"
+        )
+        assert all(0 < d[0] <= MAX_TEXTURE_DIM_PX and 0 < d[1] <= MAX_TEXTURE_DIM_PX for d in fin_info["image_dims"]), (
+            f"{glb_name}: texture dimension exceeded {MAX_TEXTURE_DIM_PX} px: {fin_info['image_dims']}"
+        )
+        assert all(b >= 300 for b in fin_info["image_bytes"]), (
+            f"{glb_name}: blank/degenerate WebP image detected (< 300 B): {fin_info['image_bytes']}"
+        )
+        assert fin_info["texcoord_prims"] > 0, f"{glb_name}: TEXCOORD_0 lost after gltf-transform!"
         assert fin_info["color0_prims"] > 0, f"{glb_name}: COLOR_0 lost after gltf-transform!"
         assert fin_info["primitives"] <= MAX_PRIMITIVES, (
             f"{glb_name}: primitives={fin_info['primitives']} exceeded limit <= {MAX_PRIMITIVES}"
         )
         assert fin_info["draw_calls"] <= MAX_DRAW_CALLS, (
             f"{glb_name}: draw_calls={fin_info['draw_calls']} exceeded limit <= {MAX_DRAW_CALLS}"
+        )
+        assert "EXT_texture_webp" in fin_info["extensions_used"], (
+            f"{glb_name}: missing EXT_texture_webp ({fin_info['extensions_used']})"
         )
         assert "EXT_meshopt_compression" in fin_info["extensions_used"], (
             f"{glb_name}: missing EXT_meshopt_compression ({fin_info['extensions_used']})"
@@ -451,7 +520,8 @@ def main() -> int:
         print(
             f"  [PASS {num}] {glb_name:28s} raw={raw_info['kb']:6.1f}KB -> fin={fin_info['kb']:5.1f}KB "
             f"(<= {budget_kb:5.1f}KB) | tris={fin_info['tris']:5d} verts={fin_info['verts']:5d} "
-            f"prims={fin_info['primitives']:2d} dc={fin_info['draw_calls']:2d} COLOR_0={fin_info['color0_prims']:2d} "
+            f"prims={fin_info['primitives']:2d} dc={fin_info['draw_calls']:2d} imgs={fin_info['images']:2d} "
+            f"uv={fin_info['texcoord_prims']:2d} COLOR_0={fin_info['color0_prims']:2d} "
             f"parts={len(fin_info['part_info_nodes']):2d} explode={len(fin_info['explode_nodes']):2d} "
             f"housing={fin_info['housing_nodes']}"
         )
@@ -465,6 +535,8 @@ def main() -> int:
             "size_kb": fin_info["kb"],
             "budget_kb": budget_kb,
             "codec": codec,
+            "textures": "EXT_texture_webp",
+            "images": fin_info["images"],
             "tris": fin_info["tris"],
             "verts": fin_info["verts"],
             "primitives": fin_info["primitives"],

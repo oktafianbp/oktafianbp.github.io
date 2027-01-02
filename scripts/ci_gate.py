@@ -878,8 +878,8 @@ def main() -> int:
         if len(mm_models) < 10:
             errors.append(f"Expected 10 illustrative GLBs in models_manifest.json, found {len(mm_models)}.")
         total_glb_kb = sum((ROOT / m["file"]).stat().st_size / 1024.0 for m in mm_models.values() if (ROOT / m["file"]).exists())
-        if not (1300.0 <= total_glb_kb <= 1820.0) or total_glb_kb > 1850.0:
-            errors.append(f"Total 10 GLB size {total_glb_kb:.1f} KB outside Hard Pass Band [1300.0, 1820.0] KB (<= 1850.0 KB).")
+        if not (1600.0 <= total_glb_kb <= 4100.0) or total_glb_kb > 4200.0:
+            errors.append(f"Total 10 GLB size {total_glb_kb:.1f} KB outside Hard Pass Band [1600.0, 4100.0] KB (<= 4200.0 KB).")
         total_poster_kb = 0.0
         for mk, mv in mm_models.items():
             glb_p = ROOT / mv["file"]
@@ -887,33 +887,35 @@ def main() -> int:
                 errors.append(f"Missing GLB file for {mk}: {mv['file']}")
             else:
                 sz_kb = glb_p.stat().st_size / 1024.0
-                b_kb = float(mv.get("budget_kb", 265.0))
+                b_kb = float(mv.get("budget_kb", 520.0))
                 if sz_kb > b_kb:
                     errors.append(f"GLB {mv['file']} ({sz_kb:.1f} KB) exceeded per-model ceiling {b_kb:.1f} KB.")
-            if int(mv.get("primitives", 0)) > 24:
-                errors.append(f"GLB {mk} primitives={mv.get('primitives')} exceeded <= 24.")
+            if int(mv.get("primitives", 0)) > 30:
+                errors.append(f"GLB {mk} primitives={mv.get('primitives')} exceeded <= 30.")
+            if int(mv.get("draw_calls", 0)) > 36:
+                errors.append(f"GLB {mk} draw_calls={mv.get('draw_calls')} exceeded <= 36.")
             poster_rel = mv.get("poster")
             if not poster_rel or not (ROOT / poster_rel).exists():
                 errors.append(f"Missing Studio Poster WebP for {mk}: {poster_rel}")
             else:
                 p_kb = (ROOT / poster_rel).stat().st_size / 1024.0
                 total_poster_kb += p_kb
-                if p_kb >= 25.0:
-                    errors.append(f"Poster {poster_rel} ({p_kb:.1f} KB) exceeded < 25.0 KB cap.")
+                if p_kb > 55.0:
+                    errors.append(f"Poster {poster_rel} ({p_kb:.1f} KB) exceeded <= 55.0 KB cap.")
                 # Dual-format Cycles posters (600w WebP + 1200w/600w AVIF)
                 slug_base = pathlib.Path(poster_rel).stem
                 pdir = (ROOT / poster_rel).parent
                 for rel_extra, cap_kb in (
-                    (pdir / f"{slug_base}-600w.webp", 10.0),
-                    (pdir / f"{slug_base}.avif", 18.0),
-                    (pdir / f"{slug_base}-600w.avif", 8.0),
+                    (pdir / f"{slug_base}-600w.webp", 20.0),
+                    (pdir / f"{slug_base}.avif", 38.0),
+                    (pdir / f"{slug_base}-600w.avif", 14.0),
                 ):
                     if not rel_extra.exists():
                         errors.append(f"Missing poster variant: {rel_extra.relative_to(ROOT)}")
                     elif rel_extra.stat().st_size / 1024.0 > cap_kb:
                         errors.append(f"Poster variant {rel_extra.name} exceeded {cap_kb:.1f} KB cap.")
-        if total_poster_kb >= 250.0:
-            errors.append(f"Total 10 Studio Poster WebP size ({total_poster_kb:.1f} KB) exceeded < 250.0 KB cap.")
+        if total_poster_kb > 520.0:
+            errors.append(f"Total 10 Studio Poster WebP size ({total_poster_kb:.1f} KB) exceeded <= 520.0 KB cap.")
 
         # Verify frozen node_contract.json against promoted GLBs (after GLTFLoader sanitization)
         nc_path = ROOT / "data" / "node_contract.json"
@@ -930,8 +932,19 @@ def main() -> int:
                 exts = g.get("extensionsUsed", [])
                 if "EXT_meshopt_compression" not in exts or "KHR_meshopt_compression" in exts:
                     errors.append(f"GLB {spec['file']} invalid meshopt extension set: {exts}")
-                if len(g.get("images", [])) != 0:
-                    errors.append(f"GLB {spec['file']} must have images == 0.")
+                if "EXT_texture_webp" not in exts:
+                    errors.append(f"GLB {spec['file']} missing EXT_texture_webp extension.")
+                n_imgs = len(g.get("images", []))
+                if not (1 <= n_imgs <= 12):
+                    errors.append(f"GLB {spec['file']} images={n_imgs} must be in [1, 12].")
+                tc_prims = sum(
+                    1
+                    for mesh in g.get("meshes", [])
+                    for prim in mesh.get("primitives", [])
+                    if "TEXCOORD_0" in (prim.get("attributes") or {})
+                )
+                if tc_prims <= 0:
+                    errors.append(f"GLB {spec['file']} missing TEXCOORD_0 primitives.")
                 seen_n: dict[str, int] = {}
                 s_nodes: set[str] = set()
                 h_nodes: set[str] = set()
@@ -1039,7 +1052,7 @@ def main() -> int:
             errors.append(f"Missing vendor license file: {lic_rel}")
     if headers_path.is_file() and "interest-cohort" in headers_path.read_text(encoding="utf-8"):
         errors.append("_headers still contains deprecated interest-cohort=() permission policy.")
-    expected_ver = "20261230e"
+    expected_ver = "20261231a"
     ssot_mf_path = ROOT / "data" / "ssot_manifest.json"
     if ssot_mf_path.is_file():
         try:

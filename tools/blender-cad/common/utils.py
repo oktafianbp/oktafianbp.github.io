@@ -374,7 +374,7 @@ def _write_color_attribute(mesh, vcol_rgb):
             loop_col.color = rgba
 
 
-def _clean_bmesh(bm):
+def _clean_bmesh(bm, skip_recalc_normals=False):
     """Removes zero-area degenerate faces, loose verts, and enforces outward normals."""
     bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-6)
     zero_faces = [f for f in list(bm.faces) if f.calc_area() < 1e-8]
@@ -383,11 +383,57 @@ def _clean_bmesh(bm):
     loose_verts = [v for v in list(bm.verts) if not v.link_faces]
     if loose_verts:
         bmesh.ops.delete(bm, geom=loose_verts, context="VERTS")
-    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    if not skip_recalc_normals:
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
 
 
-def _finalize_mesh(name, bm, mat, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, smooth=True, explode=None, housing=False):
-    _clean_bmesh(bm)
+def _apply_cubic_uvs(bm, scale=0.65):
+    """Projects clean box/cubic UVs onto bm so every procedural mesh carries distortion-free TEXCOORD_0."""
+    uv_layer = bm.loops.layers.uv.verify()
+    bm.normal_update()
+    s = float(scale)
+    for f in bm.faces:
+        nx, ny, nz = abs(f.normal.x), abs(f.normal.y), abs(f.normal.z)
+        for loop in f.loops:
+            co = loop.vert.co
+            if nz >= nx and nz >= ny:
+                loop[uv_layer].uv = (co.x * s, co.y * s)
+            elif nx >= ny:
+                loop[uv_layer].uv = (co.y * s, co.z * s)
+            else:
+                loop[uv_layer].uv = (co.x * s, co.z * s)
+
+
+def _material_uses_textures(mat):
+    """Returns True if mat (or tuple (mat, rgb)) has any ShaderNodeTexImage in its node tree."""
+    if isinstance(mat, tuple) and len(mat) == 2:
+        mat = mat[0]
+    if not mat or not getattr(mat, "use_nodes", False) or not mat.node_tree:
+        return False
+    return any(n.type == "TEX_IMAGE" for n in mat.node_tree.nodes)
+
+
+def _mesh_uses_textures(mesh):
+    return any(_material_uses_textures(mt) for mt in (mesh.materials or ()))
+
+
+def _finalize_mesh(
+    name,
+    bm,
+    mat,
+    loc=(0, 0, 0),
+    rot=(0, 0, 0),
+    parent=None,
+    smooth=True,
+    explode=None,
+    housing=False,
+    preserve_uv=False,
+    skip_recalc_normals=False,
+    uv_scale=0.65,
+):
+    _clean_bmesh(bm, skip_recalc_normals=skip_recalc_normals)
+    if not preserve_uv and _material_uses_textures(mat):
+        _apply_cubic_uvs(bm, scale=uv_scale)
     mesh = bpy.data.meshes.new(name + "_mesh")
     bm.to_mesh(mesh)
     bm.free()
@@ -412,7 +458,140 @@ def _finalize_mesh(name, bm, mat, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, smo
         obj["explodeVec"] = [float(explode[0]), float(explode[1]), float(explode[2])]
     if housing:
         obj["housing"] = True
+    if skip_recalc_normals:
+        obj["preserveNormals"] = True
     return obj
+
+
+def add_decal_plate(
+    name,
+    w,
+    h,
+    loc=(0, 0, 0),
+    rot=(0, 0, 0),
+    mat=None,
+    uv_rect=(0.0, 0.0, 1.0, 1.0),
+    parent=None,
+    offset=0.002,
+    housing=False,
+):
+    """Outward-facing industrial nameplate / faceplate / floor marking quad with preserved UVs & normals."""
+    d_name = name if name.startswith("decal_") else f"decal_{name}"
+    bm = bmesh.new()
+    hw = float(w) * 0.5
+    hh = float(h) * 0.5
+    dz = float(offset)
+    v0 = bm.verts.new((-hw, -hh, dz))
+    v1 = bm.verts.new((hw, -hh, dz))
+    v2 = bm.verts.new((hw, hh, dz))
+    v3 = bm.verts.new((-hw, hh, dz))
+    face = bm.faces.new((v0, v1, v2, v3))
+    uv_layer = bm.loops.layers.uv.verify()
+    u0, v0_uv, u1, v1_uv = [float(x) for x in uv_rect]
+    uvs = ((u0, v0_uv), (u1, v0_uv), (u1, v1_uv), (u0, v1_uv))
+    for loop, uv in zip(face.loops, uvs):
+        loop[uv_layer].uv = uv
+    return _finalize_mesh(
+        d_name,
+        bm,
+        mat,
+        loc=loc,
+        rot=rot,
+        parent=parent,
+        smooth=False,
+        housing=housing,
+        preserve_uv=True,
+        skip_recalc_normals=True,
+    )
+
+
+def add_wiring_duct(
+    name,
+    length=1.0,
+    width=0.075,
+    height=0.075,
+    loc=(0, 0, 0),
+    rot=(0, 0, 0),
+    mat=None,
+    parent=None,
+    slots=6,
+):
+    """Slotted industrial PVC panel wiring duct along X with front cover and ventilation teeth."""
+    grp = make_group(f"{name}_duct_grp", loc=loc, rot=rot, parent=parent)
+    add_box(f"{name}_base", size=(length, width, height * 0.36), loc=(0, 0, -height * 0.32), mat=mat, parent=grp, bevel=0.004)
+    add_box(f"{name}_lid", size=(length, width * 0.96, height * 0.22), loc=(0, 0, height * 0.39), mat=mat, parent=grp, bevel=0.004)
+    n_teeth = max(3, int(slots))
+    pitch = length / float(n_teeth)
+    tooth_w = pitch * 0.56
+    for i in range(n_teeth):
+        tx = -length * 0.5 + (i + 0.5) * pitch
+        for sy in (-1.0, 1.0):
+            add_box(
+                f"{name}_t{i}_{'p' if sy > 0 else 'n'}",
+                size=(tooth_w, width * 0.14, height * 0.44),
+                loc=(tx, sy * width * 0.42, 0.06 * height),
+                mat=mat,
+                parent=grp,
+                bevel=0.0,
+            )
+    return merge_static_children(grp)
+
+
+def add_cable_gland(
+    name,
+    radius=0.022,
+    length=0.055,
+    loc=(0, 0, 0),
+    rot=(0, 0, 0),
+    mat_body=None,
+    mat_nut=None,
+    parent=None,
+    housing=False,
+):
+    """PG/M-series industrial cable gland (hex locknut + threaded barrel + strain-relief dome nut)."""
+    r = float(radius)
+    ln = float(length)
+    grp = make_group(f"{name}_gland", loc=loc, rot=rot, parent=parent, housing=housing)
+    m_b = mat_body
+    m_n = mat_nut or mat_body
+    add_cyl(f"{name}_lock", r1=r * 1.48, r2=r * 1.48, depth=ln * 0.24, segs=6, loc=(0, 0, -ln * 0.36), mat=m_n, parent=grp, smooth=False, housing=housing)
+    add_cyl(f"{name}_barrel", r1=r * 1.05, r2=r * 1.05, depth=ln * 0.46, segs=10, loc=(0, 0, 0.0), mat=m_b, parent=grp, smooth=True, housing=housing)
+    add_cyl(f"{name}_dome", r1=r * 1.32, r2=r * 0.92, depth=ln * 0.34, segs=6, loc=(0, 0, ln * 0.34), mat=m_n, parent=grp, smooth=False, housing=housing)
+    return merge_static_children(grp)
+
+
+def add_terminal_block_row(
+    name,
+    count=6,
+    pitch=0.024,
+    depth=0.075,
+    height=0.068,
+    loc=(0, 0, 0),
+    rot=(0, 0, 0),
+    mat_body=None,
+    mat_screw=None,
+    parent=None,
+):
+    """DIN-rail modular terminal block stack with recessed brass clamp screws."""
+    n = max(2, int(count))
+    total_w = n * float(pitch)
+    grp = make_group(f"{name}_tb_grp", loc=loc, rot=rot, parent=parent)
+    add_box(f"{name}_body", size=(total_w, depth, height), loc=(0, 0, 0), mat=mat_body, parent=grp, bevel=0.004)
+    for i in range(n):
+        tx = -total_w * 0.5 + (i + 0.5) * float(pitch)
+        for sy in (-0.28, 0.28):
+            add_cyl(
+                f"{name}_s{i}_{'p' if sy > 0 else 'n'}",
+                r1=min(0.008, float(pitch) * 0.28),
+                r2=min(0.008, float(pitch) * 0.28),
+                depth=0.012,
+                segs=6,
+                loc=(tx, sy * depth, height * 0.5 + 0.002),
+                mat=mat_screw or mat_body,
+                parent=grp,
+                smooth=False,
+            )
+    return merge_static_children(grp)
 
 
 def add_box(
@@ -685,11 +864,13 @@ def _join_mesh_list(mesh_objs, target_name, mark_as_housing=False):
     return merged
 
 
-def merge_static_children(group_empty, keep_prefixes=("led_", "fx_", "grp_", "inst_", "act_", "lcd_"), shell_name=None):
+def merge_static_children(group_empty, keep_prefixes=("led_", "fx_", "grp_", "inst_", "act_", "lcd_", "decal_"), shell_name=None):
     """Merges direct static mesh children of group_empty into minimal draw calls.
     Any child tagged with obj.get('housing') == True is merged separately into
     `<shell_name>` (default `<group>_shell`) with extras.housing = True so X-Ray Housing
     only fades outer enclosures while internal electronics stay 100% solid.
+    Sibling `decal_` plates stay isolated from solid/housing meshes and are batch-joined into
+    single `decal_<group>` / `decal_<group>_shell` meshes with `preserveNormals=True`.
     """
     bpy.context.view_layer.update()
     candidates = [
@@ -699,12 +880,44 @@ def merge_static_children(group_empty, keep_prefixes=("led_", "fx_", "grp_", "in
     housing_meshes = [ch for ch in candidates if bool(ch.get("housing"))]
     solid_meshes = [ch for ch in candidates if not bool(ch.get("housing"))]
 
+    solid_tex = [ch for ch in solid_meshes if _mesh_uses_textures(ch.data)]
+    solid_plain = [ch for ch in solid_meshes if not _mesh_uses_textures(ch.data)]
+    housing_tex = [ch for ch in housing_meshes if _mesh_uses_textures(ch.data)]
+    housing_plain = [ch for ch in housing_meshes if not _mesh_uses_textures(ch.data)]
+
     merged_solid = None
-    if solid_meshes:
-        merged_solid = _join_mesh_list(solid_meshes, group_empty.name + "_merged", mark_as_housing=False)
-    if housing_meshes:
+    if solid_tex:
+        merged_solid = _join_mesh_list(solid_tex, group_empty.name + "_merged", mark_as_housing=False)
+    if solid_plain:
+        sp = _join_mesh_list(
+            solid_plain,
+            (group_empty.name + "_plain") if solid_tex else (group_empty.name + "_merged"),
+            mark_as_housing=False,
+        )
+        if merged_solid is None:
+            merged_solid = sp
+    if housing_tex:
         h_name = shell_name or (group_empty.name + "_shell")
-        _join_mesh_list(housing_meshes, h_name, mark_as_housing=True)
+        _join_mesh_list(housing_tex, h_name, mark_as_housing=True)
+    if housing_plain:
+        hp_name = (shell_name or (group_empty.name + "_shell")) + ("_glass" if housing_tex else "")
+        _join_mesh_list(housing_plain, hp_name, mark_as_housing=True)
+
+    # Batch-merge sibling decal_ meshes (preserving preserveNormals=True, never mixing with solid/housing)
+    decal_children = [
+        ch for ch in list(group_empty.children)
+        if ch.type == "MESH" and ch.name.startswith("decal_") and not ch.children
+    ]
+    decal_solid = [ch for ch in decal_children if not bool(ch.get("housing"))]
+    decal_housing = [ch for ch in decal_children if bool(ch.get("housing"))]
+    if len(decal_solid) > 1:
+        dm = _join_mesh_list(decal_solid, "decal_" + group_empty.name + "_merged", mark_as_housing=False)
+        if dm is not None:
+            dm["preserveNormals"] = True
+    if len(decal_housing) > 1:
+        dh = _join_mesh_list(decal_housing, "decal_" + group_empty.name + "_shell", mark_as_housing=True)
+        if dh is not None:
+            dh["preserveNormals"] = True
     return merged_solid or group_empty
 
 
@@ -766,35 +979,58 @@ def audit_and_clean_scene():
             stats["zero_area_removed"] += len(zero_f)
             bmesh.ops.delete(bm, geom=zero_f, context="FACES")
 
-        # Remove exact coincident overlapping hidden faces (same quantized centroid & area, opposing normals)
-        buckets = {}
-        for f in bm.faces:
-            c = f.calc_center_median()
-            key = (round(c.x, 4), round(c.y, 4), round(c.z, 4), round(f.calc_area(), 4))
-            buckets.setdefault(key, []).append(f)
-        hidden_f = []
-        for group_f in buckets.values():
-            if len(group_f) == 2:
-                n0, n1 = group_f[0].normal, group_f[1].normal
-                if n0.dot(n1) < -0.995:
-                    hidden_f.extend(group_f)
-        if hidden_f:
-            stats["coplanar_hidden_removed"] += len(hidden_f)
-            bmesh.ops.delete(bm, geom=hidden_f, context="FACES")
+        # Skip hidden-face deletion & recalc_face_normals on outward-facing decal plates
+        preserve_n = bool(obj.get("preserveNormals")) or obj.name.startswith("decal_")
+        if not preserve_n:
+            # Remove exact coincident overlapping hidden faces (same quantized centroid & area, opposing normals)
+            buckets = {}
+            for f in bm.faces:
+                c = f.calc_center_median()
+                key = (round(c.x, 4), round(c.y, 4), round(c.z, 4), round(f.calc_area(), 4))
+                buckets.setdefault(key, []).append(f)
+            hidden_f = []
+            for group_f in buckets.values():
+                if len(group_f) == 2:
+                    n0, n1 = group_f[0].normal, group_f[1].normal
+                    if n0.dot(n1) < -0.995:
+                        hidden_f.extend(group_f)
+            if hidden_f:
+                stats["coplanar_hidden_removed"] += len(hidden_f)
+                bmesh.ops.delete(bm, geom=hidden_f, context="FACES")
 
-        # Check & enforce outward normals
-        old_normals = [f.normal.copy() for f in bm.faces]
-        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
-        bm.normal_update()
-        flipped = sum(1 for f, old_n in zip(bm.faces, old_normals) if f.normal.dot(old_n) < -0.5)
-        stats["inverted_normals_fixed"] += flipped
+            # Check & enforce outward normals
+            old_normals = [f.normal.copy() for f in bm.faces]
+            bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+            bm.normal_update()
+            flipped = sum(1 for f, old_n in zip(bm.faces, old_normals) if f.normal.dot(old_n) < -0.5)
+            stats["inverted_normals_fixed"] += flipped
 
-        # Count non-manifold edges (boundary edges on closed CAD solids should be 0)
-        nm_edges = sum(1 for e in bm.edges if not e.is_manifold)
-        stats["non_manifold_edges"] += nm_edges
+            # Count non-manifold edges (boundary edges on closed CAD solids should be 0)
+            nm_edges = sum(1 for e in bm.edges if not e.is_manifold)
+            stats["non_manifold_edges"] += nm_edges
+        else:
+            bm.normal_update()
+
+        # Triangulate >4-gon faces on textured meshes so Blender's MikkTSpace export_tangents=True emits 0 warnings
+        needs_uv = _mesh_uses_textures(me)
+        if needs_uv:
+            ngons = [f for f in bm.faces if len(f.verts) > 4]
+            if ngons:
+                bmesh.ops.triangulate(bm, faces=ngons)
 
         bm.to_mesh(me)
         bm.free()
+
+        # Sync UV layers strictly to material texture usage (0 Khronos UNUSED_OBJECT warnings!)
+        if not needs_uv:
+            while me.uv_layers:
+                me.uv_layers.remove(me.uv_layers[0])
+        elif not me.uv_layers:
+            bm_uv = bmesh.new()
+            bm_uv.from_mesh(me)
+            _apply_cubic_uvs(bm_uv, scale=0.65)
+            bm_uv.to_mesh(me)
+            bm_uv.free()
 
         # Re-apply sharp angle on smooth polygons after cleanup on Blender 4.1+
         if BLENDER_41 and hasattr(me, "set_sharp_from_angle"):

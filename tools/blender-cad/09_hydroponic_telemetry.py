@@ -20,7 +20,7 @@ Verified against pinout_08_hydroponic_telemetry.svg, hydroponic-iot-monitor.ino,
   < 20.0 cm CUKUP, led_water_low GPIO 14 >= 20.0 cm KURANG), and separately tagged
   [Rev B / Next Revision] daughterboard (grp_revb_divider) featuring 1 kOhm / 2 kOhm ECHO voltage
   divider (5.0 V * 2/3 = 3.33 V on GPIO 22) and optional dry-run pump cutoff relay (NOT As-Built).
-- Strict budget: primitives <= 14, draw calls <= 14, GLB <= 98.0 KB (hard cap 100.0 KB), 0 warn.
+- Strict budget: primitives <= 30, draw calls <= 36, GLB <= 380.0 KB, 0 warn.
 """
 import math
 import os
@@ -31,11 +31,14 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common.exporter import export_glb
-from common.materials import palette
+from common.materials import make_decal_atlas_mat, palette
+from common.textures import build_decal_atlas
 from common.utils import (
     _finalize_mesh,
     add_box,
+    add_cable_gland,
     add_cyl,
+    add_decal_plate,
     add_din_rail,
     add_hex_bolt,
     add_pe_striped_cable,
@@ -55,6 +58,74 @@ reset_scene()
 # HC-SR04 barrels & DHT22 shields (fewer split verts than 8-sided sharp while rounder).
 set_cad_lod(bevel_min=0.11, bevel2_min=0.40, cyl_caps=(6, 8, 12, 16), bevel_cap_min=0.16, torus_u=14, torus_v=5, tube_thin=6, tube_thick=8, pe_stripes=8)
 m = palette()
+
+# Single 512x256 industrial decal atlas for Model 09 (sight-gauge, IP65 nameplate, PCB silk, HC-SR04)
+_decal_img_m09, _decal_uv_m09 = build_decal_atlas(
+    "decal_m09",
+    [
+        {
+            "id": "m09_ruler",
+            "rect": (4, 4, 248, 120),
+            "bg": (22, 30, 40),
+            "border": (94, 234, 212),
+            "header_bg": (11, 93, 78),
+            "header_text": "NFT LEVEL",
+            "header_scale": 2,
+            "ticks": "ruler",
+            "tick_fg": (94, 234, 212),
+            "lines": [
+                ("    0-30 CM", (244, 248, 250), 2),
+                ("    ALERT <", (251, 191, 36), 2),
+                ("    20.0 CM", (248, 113, 113), 2),
+            ],
+        },
+        {
+            "id": "m09_nameplate",
+            "rect": (260, 4, 248, 120),
+            "bg": (20, 26, 34),
+            "border": (148, 163, 184),
+            "header_bg": (11, 93, 78),
+            "header_text": "ESP32 IIOT",
+            "header_scale": 2,
+            "rivets": True,
+            "lines": [
+                ("2.0 S HTTP POST", (94, 234, 212), 2),
+                ("HC-SR04 + DHT22", (244, 248, 250), 2),
+                ("SQLI-SAFE MYSQLI", (148, 163, 184), 2),
+            ],
+        },
+        {
+            "id": "m09_pcb_silk",
+            "rect": (4, 132, 248, 120),
+            "bg": (18, 66, 42),
+            "border": (226, 232, 240),
+            "header_bg": (12, 48, 30),
+            "header_text": "ESP32 + 2-CH RELAY",
+            "header_scale": 2,
+            "lines": [
+                ("GPIO 12/14/15/22/23", (94, 234, 212), 2),
+                ("WIFI STA TELEMETRY", (244, 248, 250), 2),
+                ("REV B DRY-RUN CUTOFF", (251, 191, 36), 1),
+            ],
+        },
+        {
+            "id": "m09_hcsr04",
+            "rect": (260, 132, 248, 120),
+            "bg": (22, 34, 56),
+            "border": (94, 234, 212),
+            "header_bg": (30, 64, 140),
+            "header_text": "HC-SR04 40 KHZ SONAR",
+            "header_scale": 1,
+            "rivets": True,
+            "lines": [
+                ("TRIG23 / ECHO22", (94, 234, 212), 2),
+                ("1K/2K ECHO DIVIDER", (244, 248, 250), 2),
+                ("5.0V TO 3.33V REV B", (251, 191, 36), 2),
+            ],
+        },
+    ],
+)
+mat_decal_m09 = make_decal_atlas_mat("decal_m09", _decal_img_m09)
 
 GROUND_Z = -0.90
 TANK_X, TANK_Y = -0.38, 0.0
@@ -379,6 +450,19 @@ for ti in range(7):
     add_box(f"depth_tick_{ti}", (0.036 if is_major else 0.022, 0.009, 0.009 if is_major else 0.007), (RULER_X - 0.010, RULER_Y - 0.015, tz), mat=m["ic_black"], parent=grp_res, bevel=0.001)
 add_box("depth_thresh_20cm", (0.098, 0.018, 0.026), (RULER_X + 0.004, RULER_Y - 0.016, TANK_BOT_Z + 0.36), mat=m["safety_red"], parent=grp_res, bevel=0.003)
 add_box("depth_thresh_ptr", (0.140, 0.010, 0.012), (RULER_X + 0.112, RULER_Y - 0.006, TANK_BOT_Z + 0.36), mat=m["safety_red"], parent=grp_res, bevel=0.002)
+# Sight-gauge calibration decal plate mounted flush next to ruler ticks
+add_box("depth_cal_backing", (0.25, 0.012, 0.28), (RULER_X + 0.20, RULER_Y + 0.002, TANK_BOT_Z + 0.39), mat=m["steel_dark"], parent=grp_res, bevel=0.002)
+add_decal_plate(
+    "m09_ruler",
+    0.23,
+    0.25,
+    loc=(RULER_X + 0.20, RULER_Y - 0.004, TANK_BOT_Z + 0.39),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=mat_decal_m09,
+    uv_rect=_decal_uv_m09["m09_ruler"],
+    parent=grp_res,
+    offset=0.002,
+)
 
 # IEC 60445 / PUIL 2020 PE Green-Yellow Earth Bonding Strap (Aluminum Frame -> Chassis Tray)
 add_pe_striped_cable(
@@ -507,6 +591,18 @@ for bx in (-0.215, 0.215):
     add_box(f"hcsr04_brk_arm_{bx:+.2f}", (0.028, 0.16, 0.092), (US_X + bx, US_Y, LID_Z + 0.068), mat=m["brushed_alu"], parent=grp_nft, bevel=0.004)
     add_hex_bolt(f"hcsr04_brk_bolt_{bx:+.2f}", 0.014, 0.014, (US_X + bx, US_Y - 0.055, LID_Z + 0.030), mat=m["brass"], parent=grp_nft)
 add_box("hcsr04_brk_bridge", (0.46, 0.13, 0.022), (US_X, US_Y, LID_Z + 0.112), mat=m["brushed_alu"], parent=grp_nft, bevel=0.004)
+add_box("hcsr04_face_backing", (0.37, 0.014, 0.092), (US_X, US_Y - 0.072, LID_Z + 0.105), mat=m["steel_dark"], parent=grp_nft, bevel=0.002)
+add_decal_plate(
+    "m09_hcsr04",
+    0.35,
+    0.082,
+    loc=(US_X, US_Y - 0.079, LID_Z + 0.105),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=mat_decal_m09,
+    uv_rect=_decal_uv_m09["m09_hcsr04"],
+    parent=grp_nft,
+    offset=0.002,
+)
 add_box("hcsr04_top_cap", (0.28, 0.15, 0.044), (US_X, US_Y + 0.015, LID_Z + 0.068), mat=m["din_grey"], parent=grp_nft, bevel=0.006)
 add_cyl("hcsr04_cable_gland", 0.024, 0.020, 0.042, 10, (US_X + 0.16, US_Y + 0.015, LID_Z + 0.068), (0.0, math.pi * 0.5, 0.0), mat=m["brass"], parent=grp_nft)
 add_box("hcsr04_lead_clip", (0.038, 0.036, 0.026), (0.64, US_Y + 0.015, LID_Z + 0.034), mat=m["din_grey"], parent=grp_nft, bevel=0.003)
@@ -563,6 +659,10 @@ for gy in GULLY_YS:
     for sx in (-0.98, 0.98):
         sz = GULLY_Z - sx * math.tan(SLOPE_ANG)
         add_box(f"nft_clamp_{sx:+.2f}_{gy:+.2f}", (0.042, 0.378, 0.036), (sx, gy, sz - GULLY_H * 0.5 + 0.012), rot=(0.0, SLOPE_ANG, 0.0), mat=m["steel_dark"], parent=grp_nft, bevel=0.004)
+    # Compact PVC pipe coupling ring fittings along twin NFT gullies
+    for cx in (-0.36, 0.36):
+        cz = GULLY_Z - cx * math.tan(SLOPE_ANG)
+        add_box(f"nft_coupling_{cx:+.2f}_{gy:+.2f}", (0.046, 0.358, GULLY_H + 0.018), (cx, gy, cz), rot=(0.0, SLOPE_ANG, 0.0), mat=m["din_grey"], parent=grp_nft, bevel=0.005)
 
 # Inlet Distribution Manifold at high (-X) end + Return Collector Manifold at low (+X) end
 IN_X = -GULLY_L * 0.5 - 0.08
@@ -623,6 +723,7 @@ add_tube_path(
 )
 add_cyl("nft_drain_tee", 0.038, 0.038, 0.064, 12, (OUT_X, 0.0, OUT_Z - 0.03), (math.pi * 0.5, 0.0, 0.0), mat=m["din_grey"], parent=grp_nft, bevel_caps=0.004)
 add_cyl("nft_drain_union", 0.044, 0.044, 0.040, 12, (0.74, 0.0, OUT_Z - 0.14), mat=m["anodized_teal"], parent=grp_nft)
+add_cyl("nft_drain_coupling_ring", 0.042, 0.042, 0.032, 12, (0.74, 0.0, LID_Z + 0.08), mat=m["din_grey"], parent=grp_nft)
 
 # 6 Flanged PVC Net-Cup Collars + Slotted Net-Pots + Hydroton Beds + Sculpted Botanical Leaf Rosettes
 POT_XS = (-0.70, 0.0, 0.70)
@@ -790,6 +891,19 @@ add_box("ip_bezel_left", (0.062, 0.036, BH - 0.08), (-BW * 0.5 + 0.031, -BD * 0.
 add_box("ip_bezel_right", (0.062, 0.036, BH - 0.08), (BW * 0.5 - 0.031, -BD * 0.5 + 0.018, 0.0), mat=m["din_grey"], parent=grp_box, bevel=0.008, housing=True)
 add_box("ip_front_apron", (BW - 0.04, 0.036, 0.25), (0.0, -BD * 0.5 + 0.018, -BH * 0.5 + 0.145), mat=m["din_grey"], parent=grp_box, bevel=0.008, housing=True)
 add_box("ip_apron_plate", (BW - 0.14, 0.014, 0.18), (0.0, -BD * 0.5 - 0.004, -BH * 0.5 + 0.145), mat=m["panel_dark"], parent=grp_box, bevel=0.004, housing=True)
+add_box("ip_nameplate_holder", (0.44, 0.014, 0.12), (0.0, -BD * 0.5 - 0.004, BH * 0.5 - 0.018), mat=m["steel_dark"], parent=grp_box, bevel=0.003, housing=True)
+add_decal_plate(
+    "m09_nameplate",
+    0.42,
+    0.105,
+    loc=(0.0, -BD * 0.5 - 0.011, BH * 0.5 - 0.018),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=mat_decal_m09,
+    uv_rect=_decal_uv_m09["m09_nameplate"],
+    parent=grp_box,
+    offset=0.002,
+    housing=True,
+)
 # Perimeter 3-side IP65 rubber seal + 2 right side clasps + 2 left hinges + 4 wall-mount ears
 add_box("ip_gasket_top", (BW - 0.06, 0.014, 0.016), (0.0, -BD * 0.5 + 0.042, BH * 0.5 - 0.056), mat=m["ic_black"], parent=grp_box, bevel=0.002, housing=True)
 for gx, gtag in ((-BW * 0.5 + 0.052, "l"), (BW * 0.5 - 0.052, "r")):
@@ -816,9 +930,20 @@ for ti in range(6):
     add_box(f"tb_body_{ti}", (0.058, 0.095, 0.095), (tx, BP_Y - 0.068, -0.175), mat=t_mat, parent=grp_box, bevel=0.005)
     add_cyl(f"tb_screw_{ti}", 0.013, 0.013, 0.018, 10, (tx, BP_Y - 0.118, -0.175), (math.pi * 0.5, 0.0, 0.0), mat=m["brass"], parent=grp_box)
 
-# ESP32 DevKitC (WROOM-32) Assembly on left side of backplate
+# ESP32 DevKitC (WROOM-32) Assembly on left side of backplate (green FR-4 PCB PBR)
 ESP_X, ESP_Y, ESP_Z = -0.15, BP_Y - 0.042, 0.15
-add_box("hydro_esp32_pcb", (0.31, 0.024, 0.50), (ESP_X, ESP_Y, ESP_Z), mat=m["panel_dark"], parent=grp_box, bevel=0.004)
+add_box("hydro_esp32_pcb", (0.31, 0.024, 0.50), (ESP_X, ESP_Y, ESP_Z), mat=m["pcb"], parent=grp_box, bevel=0.004)
+add_decal_plate(
+    "m09_pcb_silk",
+    0.19,
+    0.090,
+    loc=(ESP_X, ESP_Y - 0.012, ESP_Z - 0.025),
+    rot=(math.pi * 0.5, 0, 0),
+    mat=mat_decal_m09,
+    uv_rect=_decal_uv_m09["m09_pcb_silk"],
+    parent=grp_box,
+    offset=0.002,
+)
 add_box("hydro_esp32_rf", (0.165, 0.032, 0.175), (ESP_X, ESP_Y - 0.024, ESP_Z + 0.105), mat=m["brushed_alu"], parent=grp_box, bevel=0.004)
 add_box("hydro_esp32_ant", (0.145, 0.008, 0.052), (ESP_X, ESP_Y - 0.014, ESP_Z + 0.215), mat=m["copper"], parent=grp_box, bevel=0.001)
 add_box("hydro_esp32_usb", (0.088, 0.034, 0.062), (ESP_X, ESP_Y - 0.022, ESP_Z - 0.235), mat=m["steel"], parent=grp_box, bevel=0.004)
@@ -848,6 +973,18 @@ for gi, gx in enumerate((-0.22, 0.0, 0.22)):
     add_cyl(f"hydro_gland_b_{gi}", 0.036, 0.036, 0.044, 6, (gx, 0.0, -BH * 0.5 - 0.028), mat=m["brass"], parent=grp_box)
     add_cyl(f"hydro_gland_n_{gi}", 0.030, 0.022, 0.046, 12, (gx, 0.0, -BH * 0.5 - 0.068), mat=m["brass"], parent=grp_box, bevel_caps=0.004)
     add_cyl(f"hydro_gland_r_{gi}", 0.022, 0.018, 0.028, 10, (gx, 0.0, -BH * 0.5 - 0.100), mat=m["rubber"], parent=grp_box)
+# Side-entry PG cable glands at IP65 sensor lead entry
+for gi, gy in enumerate((-0.06, 0.08)):
+    add_cable_gland(
+        f"hydro_side_pg_{gi}",
+        radius=0.026,
+        length=0.072,
+        loc=(-BW * 0.5, gy, -0.04),
+        rot=(0.0, -math.pi * 0.5, 0.0),
+        mat_body=m["brass"],
+        mat_nut=m["steel_dark"],
+        parent=grp_box,
+    )
 
 # Panel-Mount Stainless Bezels + Rear Jam-Nuts + Color-Coded Escutcheons for GPIO 12 (CUKUP) & GPIO 14 (KURANG)
 LED_Y = -BD * 0.5 - 0.012

@@ -556,10 +556,10 @@
         signalChain: {
           tone: kknTone,
           steps: [
-            { lbl: "Solar PV + LDR", state: lampsOn ? "warn" : "ok" },
-            { lbl: "Analog Controller", state: "ok" },
-            { lbl: "6x IP65 LED Points", state: lampsOn ? "warn" : "muted" },
-            { lbl: "3D + Site Layout", state: kknTone }
+            { lbl: txt("Solar PV + LDR", "PV Surya + LDR"), state: lampsOn ? "warn" : "ok" },
+            { lbl: txt("Analog Controller", "Kontroler Analog"), state: "ok" },
+            { lbl: txt("6x IP65 LED Points", "6 Titik LED IP65"), state: lampsOn ? "warn" : "muted" },
+            { lbl: txt("3D + Site Layout", "3D + Peta Lokasi"), state: kknTone }
           ]
         },
         chips: [
@@ -812,7 +812,7 @@
             { lbl: "2018 Malang", state: pin === "malang" ? "warn" : "ok" },
             { lbl: "2021 UII -> 2024 PLN", state: (pin === "uii" || pin === "pln") ? "warn" : "ok" },
             { lbl: "2025 KKN -> 2026 INKA", state: (pin === "kkn" || pin === "inka") ? "warn" : "ok" },
-            { lbl: "3D Relief + Azimuth", state: "ok" }
+            { lbl: txt("3D Relief + Azimuth", "Relief 3D + Azimut"), state: "ok" }
           ]
         },
         chips: [
@@ -924,7 +924,7 @@
           steps: [
             { lbl: "HC-SR04 + DHT22", state: isLow ? "err" : "ok" },
             { lbl: revB ? "1k/2k + Median-5" : "ESP32 Prepared-SQL", state: "ok" },
-            { lbl: pumpRunning ? "NFT Pump ON" : "Rev B Cutoff OFF", state: pumpRunning ? "ok" : "warn" },
+            { lbl: pumpRunning ? txt("NFT Pump ON", "Pompa NFT NYALA") : txt("Rev B Cutoff OFF", "Cutoff Rev B MATI"), state: pumpRunning ? "ok" : "warn" },
             { lbl: "3D + MySQL + SVG", state: hTone }
           ]
         },
@@ -974,8 +974,8 @@
           steps: [
             { lbl: "TCRT/LDR/DHT/SW-420", state: spTone },
             { lbl: "UNO 4-Ch Offset", state: ldrCollision ? "warn" : "ok" },
-            { lbl: revBUart ? "1k/2k UART 9,600" : "UART 9,600 bps", state: ldrCollision ? "warn" : "ok" },
-            { lbl: "4 LEDs + D12 Buzzer", state: spTone }
+            { lbl: revBUart ? txt("1k/2k UART 9,600", "1k/2k UART 9.600") : txt("UART 9,600 bps", "UART 9.600 bps"), state: ldrCollision ? "warn" : "ok" },
+            { lbl: txt("4 LEDs + D12 Buzzer", "4 LED + Buzzer D12"), state: spTone }
           ]
         },
         chips: [

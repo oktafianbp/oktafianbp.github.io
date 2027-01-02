@@ -27,9 +27,11 @@ import os
 import sys
 import bpy
 import bmesh
+import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common.materials import palette
+from common.materials import palette, make_decal_atlas_mat
+from common.textures import build_decal_atlas
 from common.utils import (
     reset_scene,
     set_cad_lod,
@@ -42,6 +44,8 @@ from common.utils import (
     add_tube_path,
     add_pe_striped_cable,
     add_screen_marker,
+    add_decal_plate,
+    add_cable_gland,
     set_hide_render_recursive,
     ground_to_z,
     merge_static_children,
@@ -64,6 +68,83 @@ set_cad_lod(
     pe_stripes=6,
 )
 m = palette()
+
+# Single 512x256 decal atlas for EWS enclosure badge, ESP32 silkscreen, MQ-135 wire-mesh grille,
+# and DHT11 + Rev B 10k/18k ADC guard legend (0 extra textures outside atlas).
+_decal_img_08, _decal_uv_08 = build_decal_atlas(
+    "decal_m08",
+    [
+        {
+            "id": "ews_badge",
+            "rect": (4, 4, 332, 118),
+            "bg": (18, 26, 36),
+            "border": (94, 234, 212),
+            "header_bg": (11, 93, 78),
+            "header_text": "3-STAGE EWS \u00b7 ESP32",
+            "header_scale": 2,
+            "lines": [
+                ("IR + MQ135 + DHT11", (236, 242, 248), 2),
+                ("500 MS EDGE LOOP", (94, 234, 212), 2),
+            ],
+            "rivets": True,
+        },
+        {
+            "id": "esp32_silk",
+            "rect": (4, 130, 332, 120),
+            "bg": (18, 52, 36),
+            "border": (218, 184, 92),
+            "header_bg": (30, 96, 62),
+            "header_text": "ESP32-WROOM-32",
+            "header_scale": 2,
+            "lines": [
+                ("GPIO 34/32/13 \u00b7 I2C OLED", (236, 242, 248), 2),
+                ("MAJORITY VOTE >= 2/3", (250, 204, 21), 2),
+            ],
+        },
+        {
+            "id": "mq135_grille",
+            "rect": (342, 4, 166, 118),
+            "bg": (52, 58, 66),
+            "border": (182, 194, 206),
+            "header_bg": (28, 34, 42),
+            "header_text": "MQ-135 GAS \u00b7 WIRE MESH",
+            "header_scale": 1,
+            "lines": [],
+        },
+        {
+            "id": "dht11_revb",
+            "rect": (342, 130, 166, 120),
+            "bg": (20, 30, 44),
+            "border": (94, 234, 212),
+            "header_bg": (16, 86, 148),
+            "header_text": "DHT11 \u00b7 REV B 10K/18K",
+            "header_scale": 1,
+            "lines": [
+                ("GPIO 13 THERMAL >= 30C", (236, 242, 248), 1),
+                ("5V TO 3.21V ADC DIV", (94, 234, 212), 1),
+                ("3.3V SCHOTTKY CLAMP", (250, 204, 21), 1),
+            ],
+            "rivets": True,
+        },
+    ],
+)
+# Overlay subtle fine stainless steel wire-mesh grid & staggered micro-dots onto mq135_grille panel
+_px_08 = np.array(_decal_img_08.pixels[:], dtype=np.float32).reshape(256, 512, 4)
+_top_08 = _px_08[::-1, :, :].copy()
+_yy_g, _xx_g = np.mgrid[27:118, 346:504]
+_wire = ((_xx_g % 6) == 0) | ((_yy_g % 6) == 0)
+_cross = ((_xx_g % 6) == 0) & ((_yy_g % 6) == 0)
+_pore = (((_xx_g % 6) == 3) & ((_yy_g % 6) == 3))
+_sub_g = _top_08[27:118, 346:504]
+_sub_g[:, :, :3] = np.array([0.22, 0.25, 0.29], dtype=np.float32)
+_sub_g[_wire, :3] = np.array([0.56, 0.61, 0.66], dtype=np.float32)
+_sub_g[_cross, :3] = np.array([0.74, 0.78, 0.82], dtype=np.float32)
+_sub_g[_pore, :3] = np.array([0.11, 0.13, 0.16], dtype=np.float32)
+_px_08_out = np.ascontiguousarray(_top_08[::-1, :, :]).ravel()
+_decal_img_08.pixels.foreach_set(_px_08_out)
+_decal_img_08.update()
+_decal_img_08.pack()
+MAT_DECAL_08 = make_decal_atlas_mat("decal_m08", _decal_img_08, roughness=0.34, metallic=0.14)
 
 
 def add_revolved_solid(
@@ -302,7 +383,7 @@ grp_base = make_group("grp_base_enclosure", loc=(0.0, 0.0, 0.0), parent=root)
 
 # Industrial bench carrier deck, ESD mat, aluminum trims, and 4 vibration-damping feet
 add_box("bench_pad", (3.68, 2.44, 0.098), (0.0, 0.0, GROUND_Z + 0.049), mat=m["chassis"], parent=grp_base, bevel=0.020, bevel_segments=1)
-add_box("bench_mat", (3.44, 2.20, 0.022), (0.0, 0.0, GROUND_Z + 0.109), mat=m["asphalt"], parent=grp_base, bevel=0.0)
+add_box("bench_mat", (3.44, 2.20, 0.022), (0.0, 0.0, GROUND_Z + 0.109), mat=m["rubber"], parent=grp_base, bevel=0.0)
 add_box("bench_trim_f", (3.46, 0.030, 0.026), (0.0, -1.115, GROUND_Z + 0.111), mat=m["brushed_alu"], parent=grp_base, bevel=0.0)
 add_box("bench_trim_b", (3.46, 0.030, 0.026), (0.0, 1.115, GROUND_Z + 0.111), mat=m["brushed_alu"], parent=grp_base, bevel=0.0)
 for sx in (-1.58, 1.58):
@@ -348,12 +429,23 @@ for sx in (-BOX_W * 0.5 + 0.095, BOX_W * 0.5 - 0.095):
         add_cyl(f"enc_boss_{sx:.2f}_{sz:.2f}", 0.056, 0.056, 0.16, 10, (BOX_X + sx, BOX_Y - BOX_D * 0.5 + 0.09, BOX_Z + sz), (math.pi * 0.5, 0, 0), mat=m["galvanized_steel"], parent=grp_base, housing=True)
         add_cyl(f"enc_boss_ins_{sx:.2f}_{sz:.2f}", 0.024, 0.024, 0.04, 6, (BOX_X + sx, BOX_Y - BOX_D * 0.5 + 0.012, BOX_Z + sz), (math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_base, housing=True)
 
-# Top etched metallic rating nameplate + 4 corner rivets (housing=True so X-Ray fades together)
+# Top etched metallic rating nameplate + 4 corner rivets + field unit badge decal (housing=True)
 add_box("enc_top_plate", (0.78, 0.26, 0.018), (BOX_X, BOX_Y - 0.05, BOX_Z + BOX_H * 0.5 + 0.009), mat=m["brass"], parent=grp_base, bevel=0.0, housing=True)
 add_box("enc_top_frame", (0.72, 0.20, 0.008), (BOX_X, BOX_Y - 0.05, BOX_Z + BOX_H * 0.5 + 0.019), mat=m["anodized_teal"], parent=grp_base, bevel=0.0, housing=True)
 for rx in (-0.34, 0.34):
     for ry in (-0.09, 0.09):
         add_cyl(f"enc_rivet_{rx}_{ry}", 0.011, 0.011, 0.012, 6, (BOX_X + rx, BOX_Y - 0.05 + ry, BOX_Z + BOX_H * 0.5 + 0.022), mat=m["steel"], parent=grp_base, housing=True)
+add_decal_plate(
+    "decal_m08_ews_badge",
+    0.54,
+    0.188,
+    loc=(BOX_X, BOX_Y - 0.05, BOX_Z + BOX_H * 0.5 + 0.023),
+    rot=(0.0, 0.0, 0.0),
+    mat=MAT_DECAL_08,
+    uv_rect=_decal_uv_08["ews_badge"],
+    parent=grp_base,
+    housing=True,
+)
 
 # Solid interior galvanized subplate, brass standoffs, mounting lugs & PE earth bond
 add_box("enc_subplate", (BOX_W - 0.18, 0.028, BOX_H - 0.18), (BOX_X, BOX_Y + BOX_D * 0.5 - 0.095, BOX_Z), mat=m["galvanized_steel"], parent=grp_base, bevel=0.0)
@@ -380,19 +472,34 @@ add_pe_striped_cable(
     stripes=6,
 )
 
-# 3 Right-side PG9 IP68 cable glands (O-ring + hex body + barrel + dome nut + strain-relief boot)
+# 3 Right-side PG9 IP68 cable glands (O-ring + add_cable_gland hex locknut/barrel/dome + strain-relief boot)
 for gi, gz in enumerate((-0.26, 0.0, 0.26)):
     gx = BOX_X + BOX_W * 0.5
     add_cyl(f"gland_oring_{gi}", 0.044, 0.044, 0.012, 8, (gx + 0.004, BOX_Y, BOX_Z + gz), (0, math.pi * 0.5, 0), mat=m["rubber"], parent=grp_base)
-    add_cyl(f"gland_hex_{gi}", 0.042, 0.042, 0.028, 6, (gx + 0.024, BOX_Y, BOX_Z + gz), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_base)
-    add_cyl(f"gland_body_{gi}", 0.031, 0.027, 0.048, 8, (gx + 0.060, BOX_Y, BOX_Z + gz), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_base)
-    add_cyl(f"gland_dome_{gi}", 0.032, 0.024, 0.036, 8, (gx + 0.098, BOX_Y, BOX_Z + gz), (0, math.pi * 0.5, 0), mat=m["ic_black"], parent=grp_base)
+    add_cable_gland(
+        f"pg9_sensor_{gi}",
+        radius=0.028,
+        length=0.110,
+        loc=(gx + 0.055, BOX_Y, BOX_Z + gz),
+        rot=(0.0, math.pi * 0.5, 0.0),
+        mat_body=m["brass"],
+        mat_nut=m["steel_dark"],
+        parent=grp_base,
+    )
     add_cyl(f"gland_boot_{gi}", 0.022, 0.016, 0.046, 6, (gx + 0.136, BOX_Y, BOX_Z + gz), (0, math.pi * 0.5, 0), mat=m["rubber"], parent=grp_base)
 
 # Left-side 5 V DC power supply entry PG7 gland + bench power feed terminal block
 gx_l = BOX_X - BOX_W * 0.5
-add_cyl("pwr_gland_hex", 0.034, 0.034, 0.024, 6, (gx_l - 0.018, BOX_Y - 0.16, BOX_Z - 0.34), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_base)
-add_cyl("pwr_gland_boot", 0.022, 0.014, 0.052, 6, (gx_l - 0.054, BOX_Y - 0.16, BOX_Z - 0.34), (0, math.pi * 0.5, 0), mat=m["rubber"], parent=grp_base)
+add_cable_gland(
+    "pg7_pwr_entry",
+    radius=0.022,
+    length=0.076,
+    loc=(gx_l - 0.036, BOX_Y - 0.16, BOX_Z - 0.34),
+    rot=(0.0, -math.pi * 0.5, 0.0),
+    mat_body=m["brass"],
+    mat_nut=m["steel_dark"],
+    parent=grp_base,
+)
 add_box("pwr_term_block", (0.18, 0.26, 0.092), (-1.56, 0.12, GROUND_Z + 0.166), mat=m["din_grey"], parent=grp_base, bevel=0.0)
 for ti, ty in enumerate((0.06, 0.18)):
     add_hex_bolt(f"pwr_scr_{ti}", 0.020, 0.018, (-1.56, ty, GROUND_Z + 0.220), mat=m["brass"], parent=grp_base)
@@ -508,11 +615,14 @@ add_box("lid_vp_upper_div", (0.032, 0.014, 0.516), (0.015, MULL_Y, 0.220), mat=m
 add_box("lid_vp_low_div_l", (0.030, 0.014, 0.405), (-0.080, MULL_Y, -0.275), mat=m["steel_dark"], parent=grp_lid, bevel=0.0)
 add_box("lid_vp_low_div_r", (0.030, 0.014, 0.405), (0.335, MULL_Y, -0.275), mat=m["steel_dark"], parent=grp_lid, bevel=0.0)
 
-# Machined brushed-aluminum SSD1306 OLED viewport bezel frame (x=+0.35, z=+0.17)
+# Machined brushed-aluminum SSD1306 OLED viewport bezel frame (x=+0.35, z=+0.17) + 4 corner micro rivets
 add_box("lid_vp_oled_t", (0.58, 0.014, 0.022), (0.35, -0.029, 0.378), mat=m["brushed_alu"], parent=grp_lid, bevel=0.0)
 add_box("lid_vp_oled_b", (0.58, 0.014, 0.022), (0.35, -0.029, -0.022), mat=m["brushed_alu"], parent=grp_lid, bevel=0.0)
 add_box("lid_vp_oled_l", (0.022, 0.014, 0.378), (0.071, -0.029, 0.178), mat=m["brushed_alu"], parent=grp_lid, bevel=0.0)
 add_box("lid_vp_oled_r", (0.022, 0.014, 0.378), (0.629, -0.029, 0.178), mat=m["brushed_alu"], parent=grp_lid, bevel=0.0)
+for rx in (0.088, 0.612):
+    for rz in (-0.006, 0.362):
+        add_cyl(f"lid_vp_oled_riv_{rx:.3f}_{rz:.3f}", 0.008, 0.008, 0.008, 6, (rx, -0.036, rz), (math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_lid)
 
 # Machined 3-Stage LED status aperture window (Stage 0 Green / Stage 1 Yellow / Stage 2 Red)
 add_box("lid_vp_led_t", (0.38, 0.014, 0.020), (0.125, -0.029, -0.125), mat=m["brushed_alu"], parent=grp_lid, bevel=0.0)
@@ -622,11 +732,21 @@ add_box("esp32_ams_tab", (0.034, 0.012, 0.016), (ESP_X + 0.145, -0.070, ESP_Z - 
 for bi, bz in enumerate((-0.084, 0.084)):
     add_box(f"esp32_btn_case_{bi}", (0.042, 0.020, 0.032), (ESP_X + 0.228, -0.073, ESP_Z + bz), mat=m["steel"], parent=grp_pcb, bevel=0.0)
     add_cyl(f"esp32_btn_cap_{bi}", 0.012, 0.012, 0.018, 6, (ESP_X + 0.228, -0.088, ESP_Z + bz), (math.pi * 0.5, 0, 0), mat=m["ic_black"], parent=grp_pcb)
-# Dual female pin headers + brass pin array
+# Dual female pin headers + brass pin array + ESP32 FR-4 silkscreen legend below DevKit
 for hz in (-0.146, 0.146):
     add_box(f"esp32_hdr_{hz}", (0.60, 0.048, 0.032), (ESP_X + 0.01, -0.032, ESP_Z + hz), mat=m["ic_black"], parent=grp_pcb, bevel=0.0)
     for pi in range(10):
         add_box(f"esp32_pin_{hz}_{pi}", (0.011, 0.030, 0.011), (ESP_X - 0.245 + pi * 0.056, -0.068, ESP_Z + hz), mat=m["brass"], parent=grp_pcb, bevel=0.0)
+add_decal_plate(
+    "decal_m08_esp32_silk",
+    0.34,
+    0.116,
+    loc=(ESP_X, -0.019, -0.068),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=MAT_DECAL_08,
+    uv_rect=_decal_uv_08["esp32_silk"],
+    parent=grp_pcb,
+)
 
 # --- 3B. SSD1306 128x64 I2C OLED Display (GPIO 21 SDA / GPIO 22 SCL) with Stepped Bezel & FPC Ribbon Header ---
 OLED_X, OLED_Z = 0.35, 0.17
@@ -734,7 +854,7 @@ add_revolved_solid(
     smooth=True,
     hollow=False,
 )
-# Machined hollow resonant port collar seated concentrically around the acoustic throat
+# Machined hollow resonant port collar seated concentrically around the acoustic throat + perforated grille spokes
 port_collar_prof = [
     (0.054, 0.0),
     (0.054, 0.012),
@@ -753,6 +873,8 @@ add_revolved_solid(
     smooth=True,
     hollow=True,
 )
+add_box("piezo_grille_h", (0.072, 0.004, 0.008), (BUZ_X, -0.114, BUZ_Z), mat=m["steel_dark"], parent=grp_pcb, bevel=0.0)
+add_box("piezo_grille_v", (0.008, 0.004, 0.072), (BUZ_X, -0.114, BUZ_Z), mat=m["steel_dark"], parent=grp_pcb, bevel=0.0)
 # Recessed brass piezoelectric transducer disc visible inside the resonant throat + polarity mark
 add_cyl("piezo_buzzer_disc", 0.030, 0.030, 0.006, 8, (BUZ_X, -0.094, BUZ_Z), (math.pi * 0.5, 0, 0), mat=m["brass"], parent=grp_pcb)
 add_box("piezo_pol_mark", (0.024, 0.006, 0.006), (BUZ_X, -0.114, BUZ_Z + 0.074), mat=m["white_paint"], parent=grp_pcb, bevel=0.0)
@@ -938,6 +1060,16 @@ mq_crown_prof = [
 add_revolved_solid("mq135_top_crown", mq_crown_prof, segs=10, loc=(MQ_CX, MQ_Y, 0.358), mat=m["brushed_alu"], parent=grp_sns, smooth=True)
 add_box("mq135_top_cross1", (0.132, 0.012, 0.008), (MQ_CX, MQ_Y, 0.382), mat=m["steel"], parent=grp_sns, bevel=0.0)
 add_box("mq135_top_cross2", (0.012, 0.132, 0.008), (MQ_CX, MQ_Y, 0.382), mat=m["steel"], parent=grp_sns, bevel=0.0)
+add_decal_plate(
+    "decal_m08_mq135_grille",
+    0.094,
+    0.088,
+    loc=(MQ_CX, MQ_Y, 0.378),
+    rot=(0.0, 0.0, 0.0),
+    mat=MAT_DECAL_08,
+    uv_rect=_decal_uv_08["mq135_grille"],
+    parent=grp_sns,
+)
 
 # MQ-135 Rev B inline divider strip (10 kOhm / 18 kOhm + 3.3 V Schottky clamp) + 4-pin header
 add_box("mq135_revb_strip", (0.145, 0.265, 0.028), (MQ_X + 0.140, MQ_Y, 0.092), mat=m["safety_red"], parent=grp_sns, bevel=0.0)
@@ -1045,6 +1177,19 @@ for gi in range(4):
     add_box(f"dht11_hrib_{gi}", (0.220, 0.012, 0.014), (DHT_X, DHT_Y - 0.072, 0.166 + gi * 0.048), mat=m["wire_n_blue"], parent=grp_sns, bevel=0.0)
 for vi in range(3):
     add_box(f"dht11_vrib_{vi}", (0.014, 0.012, 0.214), (DHT_X - 0.056 + vi * 0.056, DHT_Y - 0.072, 0.238), mat=m["wire_n_blue"], parent=grp_sns, bevel=0.0)
+
+# Machined DHT11 & Rev B 10k/18k ADC clamp legend plate mounted on right sensor manifold rail (+X face)
+add_box("dht_revb_backing", (0.016, 0.28, 0.19), (0.308, 0.39, 0.135), mat=m["brushed_alu"], parent=grp_sns, bevel=0.0)
+add_decal_plate(
+    "decal_m08_dht11_revb",
+    0.26,
+    0.175,
+    loc=(0.316, 0.39, 0.135),
+    rot=(math.pi * 0.5, 0.0, math.pi * 0.5),
+    mat=MAT_DECAL_08,
+    uv_rect=_decal_uv_08["dht11_revb"],
+    parent=grp_sns,
+)
 
 merge_static_children(grp_sns)
 tag_part_meta(

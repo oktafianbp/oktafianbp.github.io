@@ -27,20 +27,31 @@
 <text x="64" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#334155">Hardware Pinout, 5 kV Opto-Isolation &amp; RS-485 Modbus RTU Topology</text>
 <rect x="713.4" y="14" width="228.6" height="28" rx="14" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.4"/>
 <text x="827.7" y="31.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#9F1239">STATUS: AS-BUILT + PROPOSED REV B</text>
+<g id="layer-iso-grid" aria-hidden="true">
+<text x="93.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">1</text>
+<text x="248.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">2</text>
+<text x="402.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">3</text>
+<text x="557.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">4</text>
+<text x="712.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">5</text>
+<text x="866.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">6</text>
+<text x="8.0" y="142.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">A</text>
+<text x="8.0" y="284.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">B</text>
+<text x="8.0" y="425.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">C</text>
+</g>
 <g id="layer-zones">
 <g data-layer="safety"><rect x="16.0" y="70.0" width="316.0" height="426.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="255.8" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">POWER / 380 VAC HV / 5 kV OPTO-ISOLATED</text></g>
 <g data-layer="signal"><rect x="628.0" y="70.0" width="316.0" height="426.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="638.0" y="62.0" width="206.2" height="15.0" rx="3" fill="#FAFBF9"/><text x="644.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">3.3 V LV BUS / SENSORS / RS-485</text></g>
 </g>
 <g id="layer-components">
-<g id="part-01-n1-motor_15kw_stator" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="motor_15kw_stator" data-iec-tag="-M1/-T1" data-sim-states="RUN,DEBOUNCE" data-spec="L1 / L2 / L3 -&gt; 300/5 A Class 0.5 CTs | Caveat: ~10% In steady (25.64 A / 300 A) | S1/S2 -&gt; Schneider PM2230 Meter | Power Feed -&gt; Fuji SC-N2 -&gt; 15 kW Motor | PM2230 RS-485: Term 22 (D1+) / 23 (D0-)" aria-label="-M1/-T1 3-Phase 380 VAC + 3x METSECT5MA030 CTs">
+<g id="part-01-n1-motor_15kw_stator" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="motor_15kw_stator" data-iec-tag="-M1/-T1" data-sim-states="RUN,DEBOUNCE" data-spec="L1/L2/L3 (P1-&gt;P2) -&gt; 300/5 A Cl. 0.5 CTs | Caveat: ~10% In steady (25.64 A / 300 A) | S1/S2 (S2-&gt;PE 1-pt) -&gt; PM2230 (49/50/51/27) | Power Feed -&gt; Fuji SC-N2 -&gt; 15 kW Motor | PM2230 RS-485: Term 22 (D1+) / 23 (D0-)" aria-label="-M1/-T1 3-Phase 380 VAC + 3x METSECT5MA030 CTs">
 <rect x="28.0" y="86.0" width="292.0" height="114.0" rx="6" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.5"/>
 <path d="M 28.0 110.0 L 28.0 92.0 Q 28.0 86.0 34.0 86.0 L 314.0 86.0 Q 320.0 86.0 320.0 92.0 L 320.0 110.0 Z" fill="#9F1239"/>
 <line x1="36.0" y1="98.0" x2="40.0" y2="98.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="40.0" y1="98.0" x2="45.0" y2="94.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="45.0" y1="98.0" x2="48.0" y2="98.0" stroke="#FFFFFF" stroke-width="1.3"/>
 <text x="52.0" y="101.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">3-Phase 380 VAC + 3x METSECT5MA030 CTs</text>
 <text x="312.0" y="101.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">380 VAC</text>
-<text x="38.0" y="126.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">L1 / L2 / L3 -&gt; 300/5 A Class 0.5 CTs</text>
+<text x="38.0" y="126.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">L1/L2/L3 (P1-&gt;P2) -&gt; 300/5 A Cl. 0.5 CTs</text>
 <text x="38.0" y="140.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Caveat: ~10% In steady (25.64 A / 300 A)</text>
-<text x="38.0" y="155.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">S1/S2 -&gt; Schneider PM2230 Meter</text>
+<text x="38.0" y="155.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">S1/S2 (S2-&gt;PE 1-pt) -&gt; PM2230 (49/50/51/27)</text>
 <text x="38.0" y="169.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Power Feed -&gt; Fuji SC-N2 -&gt; 15 kW Motor</text>
 <text x="38.0" y="184.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">PM2230 RS-485: Term 22 (D1+) / 23 (D0-)</text>
 </g>
@@ -171,9 +182,10 @@
 </g>
 </g>
 <rect x="16" y="508" width="928" height="42" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="772" y1="508" x2="772" y2="550" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="744" y1="508" x2="744" y2="550" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="744" y1="529" x2="944" y2="529" stroke="#CBD5E1" stroke-width="0.8"/>
 <text x="24" y="524.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" fill="#0F172A">Source: sistemproteksimotor_pm2230.ino &amp; terminal_block_wiring_schedule.csv | Units: BIPM SI (V, A, kW, ms, s)</text>
 <text x="24" y="540.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" fill="#334155">As-built firmware: 25.64 A / 29.49 A trip / 16.50 kW / 7.0 s custom debounce | Realistic IE3 ref: 29.14 A / 16.30 kW (PF 0.85, eta 0.92)</text>
-<text x="780" y="524.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="700" fill="#0B5D4E">DWG: OBP-SCH-01 | REV C</text>
-<text x="780" y="540.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.0" fill="#334155">ISO 7200 · IEC 60617/81346</text>
+<text x="752" y="522.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#0B5D4E">OBP-SCH-01 · &amp;EB | SH 1/1 REV C</text>
+<text x="752" y="542.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" fill="#334155">ISO 7200 · IEC 60617 · 61082-1 · 81346-2</text>
 </svg>

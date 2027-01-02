@@ -334,7 +334,9 @@
   function closeScorecardModal() {
     if (!scDialog) return;
     if (typeof scDialog.close === "function" && scDialog.open) scDialog.close();
-    if (scLastFocus && typeof scLastFocus.focus === "function") scLastFocus.focus();
+    var f = scLastFocus;
+    scLastFocus = null;
+    if (f && typeof f.focus === "function") f.focus();
   }
 
   Array.prototype.slice.call(document.querySelectorAll("[data-open-scorecard], #scorecard-open-btn")).forEach(function (b) {
@@ -344,6 +346,11 @@
   if (scDialog) {
     scDialog.addEventListener("click", function (e) { if (e.target === scDialog) closeScorecardModal(); });
     scDialog.addEventListener("cancel", function (e) { e.preventDefault(); closeScorecardModal(); });
+    scDialog.addEventListener("close", function () {
+      var f = scLastFocus;
+      scLastFocus = null;
+      if (f && typeof f.focus === "function") f.focus();
+    });
   }
   if (scResetBtn) {
     scResetBtn.addEventListener("click", function () {

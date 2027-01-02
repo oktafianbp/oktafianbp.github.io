@@ -15,10 +15,12 @@
   var scrollParallaxRaf = 0;
   var sharedRenderer = null;
   var sharedEnvMap = null;
-  var sharedShadowTex = null;
+  var sharedTurntableAlphaMap = null;
   var sharedWireframeMat = null;
   var sharedEdgeMat = null;
   var globalToneMode = "agx";
+  var globalLightingMode = "studio_pbr";
+  var toneOverride = null;
   var rafId = null;
   var lastIdleDrawMs = 0;
   var lastInteractMs = 0;
@@ -83,6 +85,20 @@
     "pbr-fire-ews": { en: "BENCH EWS IP65", id: "BENCH EWS IP65" },
     "pbr-hydroponic": { en: "BENCH NFT 20 cm", id: "BENCH NFT 20 cm" },
     "pbr-smart-parking": { en: "BENCH DUAL-MCU", id: "BENCH DUAL-MCU" },
+  };
+
+  var SCENE_SCALE_CALIBRATION = {
+    "pbr-hero-motor": { worldPerMeter: 2.2, refLabel: "100 mm", refMeters: 0.10 },
+    "pbr-motor-inka": { worldPerMeter: 2.2, refLabel: "100 mm", refMeters: 0.10 },
+    "pbr-pln-pdkb": { worldPerMeter: 0.38, refLabel: "1.0 m", refMeters: 1.0 },
+    "pbr-kkn-cingkrang": { worldPerMeter: 0.25, refLabel: "2.0 m", refMeters: 2.0 },
+    "pbr-plc-s71200": { worldPerMeter: 1.8, refLabel: "100 mm", refMeters: 0.10 },
+    "pbr-enterprise-sha256": { skipScaleBar: true },
+    "pbr-thesis-paddy": { worldPerMeter: 1.1, refLabel: "0.5 m", refMeters: 0.5 },
+    "pbr-java-career-map": { worldPerMeter: 0.000014, refLabel: "100 km", refMeters: 100000 },
+    "pbr-fire-ews": { worldPerMeter: 8.5, refLabel: "50 mm", refMeters: 0.05 },
+    "pbr-hydroponic": { worldPerMeter: 2.0, refLabel: "100 mm", refMeters: 0.10 },
+    "pbr-smart-parking": { worldPerMeter: 1.6, refLabel: "200 mm", refMeters: 0.20 },
   };
 
   var KKN_ZONE_CAMS = {
@@ -199,8 +215,11 @@
     "[data-pbr-ortho]",
     "[data-pbr-labels]",
     "[data-pbr-tone]",
+    "[data-pbr-lighting]",
+    "[data-pbr-export]",
     "[data-pbr-section]",
     "[data-pbr-section-axis]",
+    ".wb-tab",
     ".showcase-3d-canvas",
   ].join(", ");
 
@@ -217,6 +236,7 @@
     return {
       version: getAssetVer(),
       toneMapping: globalToneMode === "neutral" ? "NeutralToneMapping" : "AgXToneMapping",
+      lightingMode: globalLightingMode,
       slotCount: slots.length,
       loadedCount: loadedCount,
       activeCount: activeCount,
@@ -244,7 +264,7 @@
 
   function getAssetVer() {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261230e";
+    return (m && m.getAttribute("content")) || "20261231a";
   }
 
   function getSriHash(fileName) {
@@ -436,9 +456,33 @@
     return "";
   }
 
+  function notifyStudioToast(msg) {
+    if (!msg) return;
+    if (typeof window.OBPToast === "function") {
+      window.OBPToast(msg);
+      return;
+    }
+    var toastEl = document.getElementById("toast-announcer");
+    if (toastEl) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("toast-visible");
+      window.setTimeout(function () {
+        toastEl.classList.remove("toast-visible");
+      }, 3200);
+    }
+  }
+
+  function isSlotInPhotoMode(slot) {
+    if (!slot || !slot.canvas) return false;
+    var media = slot.canvas.closest(".studio-3d-media");
+    if (media && media.classList.contains("is-photo-mode")) return true;
+    return Boolean(document.querySelector('[data-sc-photo="' + slot.id + '"][aria-pressed="true"]'));
+  }
+
   // Single shared Photo Mode exit helper (BUG-4 / BUG-15)
   function exitPhotoMode(slot) {
     if (!slot || !slot.canvas) return;
+    slot.photoMode = false;
     var media = slot.canvas.closest(".studio-3d-media");
     if (media) media.classList.remove("is-photo-mode");
     var btns = document.querySelectorAll('[data-sc-photo="' + slot.id + '"]');
@@ -547,34 +591,25 @@
     return manifestPromise;
   }
 
-  function getContactShadowTexture() {
-    if (sharedShadowTex) return sharedShadowTex;
+  function getTurntableAlphaMap() {
+    if (sharedTurntableAlphaMap) return sharedTurntableAlphaMap;
     var THREE = window.OBP_THREE.THREE;
     var c = document.createElement("canvas");
     c.width = 256;
     c.height = 256;
     var ctx = c.getContext("2d");
-    ctx.strokeStyle = "rgba(42, 74, 102, 0.26)";
-    ctx.lineWidth = 1;
-    for (var i = 0; i <= 256; i += 32) {
-      ctx.beginPath(); ctx.moveTo(i + 0.5, 0); ctx.lineTo(i + 0.5, 256); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(0, i + 0.5); ctx.lineTo(256, i + 0.5); ctx.stroke();
-    }
-    var g = ctx.createRadialGradient(128, 128, 18, 128, 128, 118);
-    g.addColorStop(0.0, "rgba(2, 5, 10, 0.68)");
-    g.addColorStop(0.55, "rgba(2, 5, 10, 0.28)");
-    g.addColorStop(1.0, "rgba(2, 5, 10, 0.0)");
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, 256, 256);
+    var g = ctx.createRadialGradient(128, 128, 44, 128, 128, 124);
+    g.addColorStop(0.0, "#FFFFFF");
+    g.addColorStop(0.62, "#E8E8E8");
+    g.addColorStop(0.84, "#606060");
+    g.addColorStop(1.0, "#000000");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 256, 256);
-    ctx.globalCompositeOperation = "destination-in";
-    var mask = ctx.createRadialGradient(128, 128, 56, 128, 128, 126);
-    mask.addColorStop(0.0, "rgba(0,0,0,1)");
-    mask.addColorStop(1.0, "rgba(0,0,0,0)");
-    ctx.fillStyle = mask;
-    ctx.fillRect(0, 0, 256, 256);
-    sharedShadowTex = new THREE.CanvasTexture(c);
-    sharedShadowTex.needsUpdate = true;
-    return sharedShadowTex;
+    sharedTurntableAlphaMap = new THREE.CanvasTexture(c);
+    sharedTurntableAlphaMap.needsUpdate = true;
+    return sharedTurntableAlphaMap;
   }
 
   function getThemeBgHex(kind) {
@@ -583,7 +618,91 @@
     return isDark ? 0x0b1017 : 0x0f1722;
   }
 
+  function getLightingModeMeta(mode, isId) {
+    if (mode === "daylight_5600k") {
+      return {
+        btn: isId ? "Cahaya: Siang 5600 K" : "Light: Daylight 5600 K",
+        pill: isId ? "Siang 5600 K" : "Daylight 5600 K",
+      };
+    }
+    if (mode === "technical_cad") {
+      return {
+        btn: isId ? "Cahaya: CAD Teknis" : "Light: Technical CAD",
+        pill: isId ? "CAD Teknis" : "Technical CAD",
+      };
+    }
+    return {
+      btn: isId ? "Cahaya: Studio PBR" : "Light: Studio PBR",
+      pill: "Studio PBR",
+    };
+  }
+
+  function syncStudioStatusPill() {
+    var statusEl = document.getElementById("studio-status-pill");
+    if (!statusEl) return;
+    var isId = lang() === "id";
+    var toneLbl = globalToneMode === "neutral" ? (isId ? "PBR Netral" : "PBR Neutral") : "AgX";
+    var lightMeta = getLightingModeMeta(globalLightingMode, isId);
+    statusEl.textContent = isId
+      ? ("10/10 Model CAD · " + toneLbl + " · " + lightMeta.pill + " · Klik Komponen / Seret Orbit")
+      : ("10/10 CAD Models · " + toneLbl + " · " + lightMeta.pill + " · Click Part / Drag Orbit");
+  }
+
+  function syncToneButtons() {
+    var isIdT = lang() === "id";
+    var isNeutral = globalToneMode === "neutral";
+    document.querySelectorAll("#studio-tone-toggle, [data-pbr-tone]").forEach(function (tb) {
+      tb.classList.toggle("is-active", isNeutral);
+      tb.setAttribute("aria-pressed", isNeutral ? "true" : "false");
+      tb.textContent = isNeutral
+        ? (isIdT ? "Tone: PBR Netral" : "Tone: PBR Neutral")
+        : "Tone: AgX";
+    });
+    syncStudioStatusPill();
+  }
+
+  function syncLightingButtons() {
+    var isIdL = lang() === "id";
+    var lightMeta = getLightingModeMeta(globalLightingMode, isIdL);
+    var isCustom = globalLightingMode !== "studio_pbr";
+    document.querySelectorAll("[data-pbr-lighting]").forEach(function (lb) {
+      lb.setAttribute("data-lighting-mode", globalLightingMode);
+      lb.setAttribute("aria-pressed", isCustom ? "true" : "false");
+      lb.classList.toggle("is-active", isCustom);
+      lb.textContent = lightMeta.btn;
+    });
+    syncStudioStatusPill();
+  }
+
+  function applyLightingModeToBase(base) {
+    if (!base) return;
+    if (globalLightingMode === "daylight_5600k") {
+      if (base.key) { base.key.color.setHex(0xffffff); base.key.intensity = 2.8; }
+      if (base.fill) { base.fill.color.setHex(0xf8fafc); base.fill.intensity = 1.35; }
+      if (base.rim) { base.rim.color.setHex(0xe2e8f0); base.rim.intensity = 1.1; }
+      if (base.amb) { base.amb.color.setHex(0xffffff); base.amb.groundColor.setHex(0x1e293b); base.amb.intensity = 0.85; }
+      if (base.grid) base.grid.visible = false;
+    } else if (globalLightingMode === "technical_cad") {
+      if (base.key) { base.key.color.setHex(0xf8fafc); base.key.intensity = 2.35; }
+      if (base.fill) { base.fill.color.setHex(0xe2e8f0); base.fill.intensity = 1.15; }
+      if (base.rim) { base.rim.color.setHex(0x5eead4); base.rim.intensity = 1.55; }
+      if (base.amb) { base.amb.color.setHex(0xe2e8f0); base.amb.groundColor.setHex(0x111827); base.amb.intensity = 0.65; }
+      if (base.grid) base.grid.visible = true;
+    } else {
+      if (base.key) { base.key.color.setHex(0xfff6e9); base.key.intensity = 2.25; }
+      if (base.rim) { base.rim.color.setHex(0x5eead4); base.rim.intensity = 1.25; }
+      if (base.fill) { base.fill.color.setHex(0x93c5fd); base.fill.intensity = 0.72; }
+      if (base.amb) { base.amb.color.setHex(0xdbeafe); base.amb.groundColor.setHex(0x0b1119); base.amb.intensity = 0.48; }
+      if (base.grid) base.grid.visible = false;
+    }
+    if (sharedEdgeMat) {
+      sharedEdgeMat.opacity = globalLightingMode === "technical_cad" ? 0.40 : 0.21;
+      sharedEdgeMat.color.setHex(globalLightingMode === "technical_cad" ? 0xcbd5e1 : 0x94a3b8);
+    }
+  }
+
   function applyGlobalToneMapping() {
+    globalToneMode = toneOverride || (globalLightingMode === "technical_cad" ? "neutral" : "agx");
     if (!sharedRenderer || !window.OBP_THREE || !window.OBP_THREE.THREE) return;
     var THREE = window.OBP_THREE.THREE;
     if (globalToneMode === "neutral" && THREE.NeutralToneMapping !== undefined) {
@@ -600,8 +719,128 @@
   function syncThemeLighting() {
     applyGlobalToneMapping();
     slots.forEach(function (s) {
-      if (s.loaded && s.base && s.base.scene && s.kind !== "pbr-kkn-cingkrang") {
-        s.base.scene.background.setHex(getThemeBgHex(s.kind));
+      if (s.loaded && s.base && s.base.scene) {
+        applyLightingModeToBase(s.base);
+        if (s.kind !== "pbr-kkn-cingkrang") {
+          s.base.scene.background.setHex(getThemeBgHex(s.kind));
+        }
+        s.shadowDirty = true;
+      }
+    });
+  }
+
+  function buildStudioSoftboxEnv(THREE) {
+    var envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x0d141d);
+    var disposables = [];
+
+    var roomGeo = new THREE.BoxGeometry(12, 8, 12);
+    var roomMat = new THREE.MeshBasicMaterial({
+      color: 0x0d141d,
+      side: THREE.BackSide,
+      toneMapped: false,
+    });
+    var roomMesh = new THREE.Mesh(roomGeo, roomMat);
+    roomMesh.position.set(0, 1.5, 0);
+    envScene.add(roomMesh);
+    disposables.push(roomGeo, roomMat);
+
+    function addSoftboxPanel(w, h, pos, lookTarget, hexCol, gain) {
+      var geo = new THREE.PlaneGeometry(w, h);
+      var col = new THREE.Color(hexCol).multiplyScalar(gain);
+      var mat = new THREE.MeshBasicMaterial({
+        color: col,
+        side: THREE.DoubleSide,
+        toneMapped: false,
+      });
+      var mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(pos[0], pos[1], pos[2]);
+      mesh.lookAt(lookTarget[0], lookTarget[1], lookTarget[2]);
+      envScene.add(mesh);
+      disposables.push(geo, mat);
+    }
+
+    // Warm overhead key softbox (#FFF5E6), cool teal rim strip (#5EEAD4), industrial sky fill (#7DD3FC)
+    addSoftboxPanel(5.2, 3.2, [1.6, 5.2, 1.2], [0, 0, 0], 0xfff5e6, 2.8);
+    addSoftboxPanel(4.4, 1.1, [-4.8, 2.1, -3.4], [0, 0.4, 0], 0x5eead4, 2.1);
+    addSoftboxPanel(4.2, 2.0, [-3.8, 3.0, 2.8], [0, 0.4, 0], 0x7dd3fc, 1.5);
+    addSoftboxPanel(2.6, 1.2, [4.8, 1.8, -2.2], [0, 0.4, 0], 0xe2e8f0, 1.05);
+
+    envScene.dispose = function () {
+      for (var i = 0; i < disposables.length; i += 1) {
+        if (disposables[i] && typeof disposables[i].dispose === "function") {
+          disposables[i].dispose();
+        }
+      }
+      disposables.length = 0;
+    };
+    return envScene;
+  }
+
+  var PBR_TEXTURE_MAP_KEYS = [
+    "map",
+    "normalMap",
+    "roughnessMap",
+    "metalnessMap",
+    "aoMap",
+    "emissiveMap",
+    "alphaMap",
+    "bumpMap",
+    "clearcoatMap",
+    "clearcoatNormalMap",
+    "clearcoatRoughnessMap",
+  ];
+
+  function forEachSlotMaterial(slot, cb) {
+    if (!slot) return;
+    var visited = new Set();
+    var inspectMat = function (matOrArr) {
+      if (!matOrArr) return;
+      var list = Array.isArray(matOrArr) ? matOrArr : [matOrArr];
+      for (var i = 0; i < list.length; i += 1) {
+        var m = list[i];
+        if (!m || visited.has(m)) continue;
+        visited.add(m);
+        cb(m);
+      }
+    };
+    if (slot.origMaterials) {
+      slot.origMaterials.forEach(function (origMat) { inspectMat(origMat); });
+    }
+    if (slot.modelRoot) {
+      slot.modelRoot.traverse(function (o) {
+        if (o.isMesh && o.material) inspectMat(o.material);
+      });
+    }
+  }
+
+  function slotHasBrokenTextures(slot) {
+    var broken = false;
+    forEachSlotMaterial(slot, function (m) {
+      if (broken) return;
+      for (var k = 0; k < PBR_TEXTURE_MAP_KEYS.length; k += 1) {
+        var t = m[PBR_TEXTURE_MAP_KEYS[k]];
+        if (t && t.isTexture && t !== sharedEnvMap && t !== sharedTurntableAlphaMap) {
+          var img = t.image;
+          if (!img || !(img.width > 0 || img.naturalWidth > 0)) {
+            broken = true;
+            return;
+          }
+        }
+      }
+    });
+    return broken;
+  }
+
+  function markSlotTexturesNeedsUpdate(slot) {
+    var touched = new Set();
+    forEachSlotMaterial(slot, function (m) {
+      for (var k = 0; k < PBR_TEXTURE_MAP_KEYS.length; k += 1) {
+        var t = m[PBR_TEXTURE_MAP_KEYS[k]];
+        if (t && t.isTexture && !touched.has(t) && t !== sharedEnvMap && t !== sharedTurntableAlphaMap) {
+          touched.add(t);
+          t.needsUpdate = true;
+        }
       }
     });
   }
@@ -641,6 +880,9 @@
       sharedRenderer.outputColorSpace = THREE.SRGBColorSpace;
       sharedRenderer.localClippingEnabled = false;
       sharedRenderer.setPixelRatio(1);
+      sharedRenderer.shadowMap.enabled = true;
+      sharedRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      sharedRenderer.shadowMap.autoUpdate = false;
 
       sharedRenderer.domElement.addEventListener("webglcontextlost", function (ev) {
         ev.preventDefault();
@@ -657,35 +899,76 @@
       });
 
       function rebuildSharedEnvMap() {
-        if (!RoomEnvironment || !sharedRenderer) return;
+        if (!sharedRenderer) return;
+        var pmrem = null;
+        var envScene = null;
         try {
           if (sharedEnvMap && typeof sharedEnvMap.dispose === "function") sharedEnvMap.dispose();
-          var pmrem = new THREE.PMREMGenerator(sharedRenderer);
-          var envScene = new RoomEnvironment();
-          sharedEnvMap = pmrem.fromScene(envScene, 0.04).texture;
-          if (typeof envScene.dispose === "function") envScene.dispose();
+          pmrem = new THREE.PMREMGenerator(sharedRenderer);
+          try {
+            envScene = buildStudioSoftboxEnv(THREE);
+          } catch (_sbErr) {
+            envScene = RoomEnvironment ? new RoomEnvironment() : null;
+          }
+          if (envScene) {
+            sharedEnvMap = pmrem.fromScene(envScene, 0.04).texture;
+            if (typeof envScene.dispose === "function") envScene.dispose();
+          }
           pmrem.dispose();
           // BUG-20 fix: assign to s.base.scene (NOT nonexistent s.scene)
           slots.forEach(function (s) {
             if (s.base && s.base.scene) s.base.scene.environment = sharedEnvMap;
           });
-        } catch (_envErr) {}
+        } catch (_envErr) {
+          if (envScene && typeof envScene.dispose === "function") {
+            try { envScene.dispose(); } catch (_d1) {}
+          }
+          if (pmrem && typeof pmrem.dispose === "function") {
+            try { pmrem.dispose(); } catch (_d2) {}
+          }
+          if (RoomEnvironment && sharedRenderer) {
+            try {
+              var pmremFb = new THREE.PMREMGenerator(sharedRenderer);
+              var envFb = new RoomEnvironment();
+              sharedEnvMap = pmremFb.fromScene(envFb, 0.04).texture;
+              if (typeof envFb.dispose === "function") envFb.dispose();
+              pmremFb.dispose();
+              slots.forEach(function (s) {
+                if (s.base && s.base.scene) s.base.scene.environment = sharedEnvMap;
+              });
+            } catch (_fbErr) {}
+          }
+        }
       }
 
       sharedRenderer.domElement.addEventListener("webglcontextrestored", function () {
         contextLost = false;
         applyGlobalToneMapping();
         rebuildSharedEnvMap();
-        if (sharedShadowTex) sharedShadowTex.needsUpdate = true;
+        if (sharedTurntableAlphaMap) sharedTurntableAlphaMap.needsUpdate = true;
         logPbrEvent("context_restored", "sharedRenderer", "WebGL context restored & envMap/textures rebuilt");
         slots.forEach(function (s) {
           setContextStatusPill(s, false, "");
+          if (!s.loaded) return;
           if (s.screenPlanes && s.screenPlanes.length) {
             s.screenPlanes.forEach(function (scr) {
               scr.lastHash = "";
               if (scr.tex) scr.tex.needsUpdate = true;
             });
           }
+          if (!s.isMini && s.glbUrl && slotHasBrokenTextures(s)) {
+            reparseSlotFromBuffer(s);
+            return;
+          }
+          if (s.base) {
+            if (s.base.key && s.base.key.shadow && s.base.key.shadow.map && typeof s.base.key.shadow.map.dispose === "function") {
+              s.base.key.shadow.map.dispose();
+              s.base.key.shadow.map = null;
+            }
+            applyLightingModeToBase(s.base);
+          }
+          markSlotTexturesNeedsUpdate(s);
+          s.shadowDirty = true;
           if (s.visible && s.loaded) {
             s.forceScreenSync = true;
             renderSlot(s, performance.now() / 1000);
@@ -716,28 +999,94 @@
     }
   }
 
-  function createBaseScene(bgHex, _showGrid) {
+  function createBaseScene(bgHex, showGrid) {
     var THREE = window.OBP_THREE.THREE;
     var scene = new THREE.Scene();
     if (sharedEnvMap) scene.environment = sharedEnvMap;
     scene.background = new THREE.Color(bgHex || 0x0b1017);
 
-    var key = new THREE.DirectionalLight(0xfff5e6, 2.25);
+    var key = new THREE.DirectionalLight(0xfff6e9, 2.25);
     key.position.set(4.8, 6.8, 4.4);
+    key.castShadow = true;
+    var sRes = isMobile() ? 512 : 1024;
+    key.shadow.mapSize.set(sRes, sRes);
+    key.shadow.bias = -0.0005;
+    key.shadow.normalBias = 0.02;
+    key.shadow.camera.near = 0.5;
+    key.shadow.camera.far = 26;
     scene.add(key);
+    scene.add(key.target);
 
-    var rim = new THREE.DirectionalLight(0x93c5fd, 1.25);
+    var rim = new THREE.DirectionalLight(0x5eead4, 1.25);
     rim.position.set(-4.8, 3.6, -4.0);
     scene.add(rim);
 
-    var fill = new THREE.DirectionalLight(0xcbd5e1, 0.65);
+    var fill = new THREE.DirectionalLight(0x93c5fd, 0.72);
     fill.position.set(-2.5, 2.2, 4.5);
     scene.add(fill);
 
-    var amb = new THREE.HemisphereLight(0xdbeafe, 0x0b1119, 0.45);
+    var amb = new THREE.HemisphereLight(0xdbeafe, 0x0b1119, 0.48);
     scene.add(amb);
 
-    return { scene: scene, key: key, rim: rim, fill: fill, grid: null };
+    var grid = null;
+    if (showGrid !== false && typeof THREE.GridHelper === "function") {
+      grid = new THREE.GridHelper(6, 12, 0x3b5978, 0x1e2c3b);
+      grid.name = "studio_floor_grid";
+      grid.visible = false;
+      scene.add(grid);
+    }
+
+    var base = { scene: scene, key: key, rim: rim, fill: fill, amb: amb, grid: grid, turntable: null };
+    applyLightingModeToBase(base);
+    return base;
+  }
+
+  function configureShadowCasters(modelRoot) {
+    if (!modelRoot || !window.OBP_THREE || !window.OBP_THREE.THREE) return;
+    var THREE = window.OBP_THREE.THREE;
+    var skipRe = /^(led_|fx_|lcd_|cad_edges_|decal_|runtime_screen_)/;
+    var candidates = [];
+    var tmpBox = new THREE.Box3();
+    var tmpSz = new THREE.Vector3();
+
+    function hasSkippedAncestor(node) {
+      var cur = node;
+      while (cur && cur !== modelRoot) {
+        if (cur.name && skipRe.test(cur.name)) return true;
+        cur = cur.parent;
+      }
+      return false;
+    }
+
+    modelRoot.updateMatrixWorld(true);
+    modelRoot.traverse(function (o) {
+      if (!o.isMesh || !o.geometry) return;
+      o.castShadow = false;
+      o.receiveShadow = false;
+      if (hasSkippedAncestor(o)) return;
+      var mats = Array.isArray(o.material) ? o.material : [o.material];
+      for (var i = 0; i < mats.length; i += 1) {
+        var m = mats[i];
+        if (!m || m.transparent || (m.opacity != null && m.opacity < 0.95) || ("transmission" in m && m.transmission > 0)) {
+          return;
+        }
+      }
+      tmpBox.setFromObject(o);
+      if (!Number.isFinite(tmpBox.min.x)) return;
+      tmpBox.getSize(tmpSz);
+      var vol = tmpSz.x * tmpSz.y * tmpSz.z;
+      var score = vol + tmpSz.length() * 0.15;
+      if (score > 0.0005) {
+        candidates.push({ mesh: o, score: score });
+      }
+    });
+
+    candidates.sort(function (a, b) { return b.score - a.score; });
+    var maxCasters = Math.min(6, candidates.length);
+    for (var ci = 0; ci < maxCasters; ci += 1) {
+      candidates[ci].mesh.castShadow = true;
+      candidates[ci].mesh.receiveShadow = true;
+    }
   }
 
   function attachContactShadow(baseScene, modelRoot, slot) {
@@ -750,21 +1099,47 @@
     var cen = new THREE.Vector3();
     box.getSize(sz);
     box.getCenter(cen);
-    var plane = new THREE.Mesh(
-      new THREE.PlaneGeometry(Math.max(4.4, sz.x * 1.48), Math.max(3.6, sz.z * 1.56)),
-      new THREE.MeshBasicMaterial({
-        map: getContactShadowTexture(),
+    var discRadius = Math.max(2.6, Math.hypot(sz.x, sz.z) * 0.72);
+    var disc = new THREE.Mesh(
+      new THREE.CircleGeometry(discRadius, 48),
+      new THREE.MeshStandardMaterial({
+        color: 0x151e29,
+        roughness: 0.85,
+        metalness: 0.08,
+        alphaMap: getTurntableAlphaMap(),
         transparent: true,
         depthWrite: false,
-        opacity: 0.92,
+        envMapIntensity: 0.65,
       })
     );
-    plane.rotation.x = -Math.PI * 0.5;
-    plane.position.set(cen.x, box.min.y + 0.004, cen.z);
-    plane.renderOrder = -1;
-    baseScene.scene.add(plane);
+    disc.name = "studio_turntable_disc";
+    disc.rotation.x = -Math.PI * 0.5;
+    disc.position.set(cen.x, box.min.y - 0.002, cen.z);
+    disc.receiveShadow = true;
+    disc.castShadow = false;
+    disc.renderOrder = -1;
+    baseScene.scene.add(disc);
+    baseScene.turntable = disc;
+
     if (baseScene.grid) {
-      baseScene.grid.position.y = box.min.y - 0.004;
+      var gridScale = Math.max(1.0, Math.min(2.2, discRadius / 3.0));
+      baseScene.grid.scale.set(gridScale, 1, gridScale);
+      baseScene.grid.position.set(cen.x, box.min.y - 0.005, cen.z);
+    }
+
+    if (baseScene.key && baseScene.key.shadow && baseScene.key.shadow.camera) {
+      var key = baseScene.key;
+      var halfExt = Math.max(1.8, Math.max(sz.x, sz.y, sz.z) * 0.85 + 0.85);
+      key.position.set(cen.x + 4.8, cen.y + Math.max(5.5, sz.y * 2.2 + 3.2), cen.z + 4.4);
+      key.target.position.set(cen.x, cen.y, cen.z);
+      key.target.updateMatrixWorld(true);
+      key.shadow.camera.left = -halfExt;
+      key.shadow.camera.right = halfExt;
+      key.shadow.camera.top = halfExt;
+      key.shadow.camera.bottom = -halfExt;
+      key.shadow.camera.near = 0.5;
+      key.shadow.camera.far = Math.max(24, halfExt * 6 + 12);
+      key.shadow.camera.updateProjectionMatrix();
     }
   }
 
@@ -936,9 +1311,20 @@
           (Array.isArray(cloned) ? cloned : [cloned]).forEach(function (cm) { clonedLedMats.push(cm); });
         }
         var mats = Array.isArray(o.material) ? o.material : [o.material];
+        var maxAniso = (sharedRenderer && sharedRenderer.capabilities && typeof sharedRenderer.capabilities.getMaxAnisotropy === "function")
+          ? sharedRenderer.capabilities.getMaxAnisotropy()
+          : 1;
+        var targetAniso = Math.min(8, Math.max(1, maxAniso));
         mats.forEach(function (mat) {
           if ("envMapIntensity" in mat) mat.envMapIntensity = 1.35;
           if (mat.transparent && "transmission" in mat) mat.transmission = 0;
+          ["map", "normalMap", "roughnessMap", "metalnessMap"].forEach(function (tk) {
+            var tex = mat[tk];
+            if (tex && tex.isTexture) {
+              tex.anisotropy = targetAniso;
+              tex.needsUpdate = true;
+            }
+          });
         });
         origMaterials.set(o, o.material);
       }
@@ -1287,6 +1673,16 @@
           } catch (_e) {}
         });
         actionsBox.appendChild(pinBtn);
+      } else if (info.partId) {
+        var scPinEl = slot.cardEl && slot.cardEl.querySelector("[data-sc-pinout]");
+        var baseHref = (scPinEl && scPinEl.getAttribute("href")) || slot.pinoutHref || "";
+        if (baseHref) {
+          var pinLink = document.createElement("a");
+          pinLink.className = "webgl-ctrl-btn pbr-part-pin-btn";
+          pinLink.href = baseHref + (baseHref.indexOf("?") === -1 ? "?" : "&") + "part=" + encodeURIComponent(info.partId);
+          pinLink.textContent = isId ? "Lihat Pinout IEC" : "Inspect IEC Pinout";
+          actionsBox.appendChild(pinLink);
+        }
       }
       var closeBtn = document.createElement("button");
       closeBtn.type = "button";
@@ -1686,6 +2082,51 @@
     }
   }
 
+  /* Safe VRAM texture + shadow-map disposal: called STRICTLY inside disposeSlot() (NEVER inside clone helpers) */
+  function disposeMaterialMaps(root, base, origMaterials) {
+    var disposedTextures = new Set();
+    var disposeTexFromMat = function (matOrArr) {
+      if (!matOrArr) return;
+      var list = Array.isArray(matOrArr) ? matOrArr : [matOrArr];
+      for (var i = 0; i < list.length; i += 1) {
+        var m = list[i];
+        if (!m) continue;
+        for (var k = 0; k < PBR_TEXTURE_MAP_KEYS.length; k += 1) {
+          var t = m[PBR_TEXTURE_MAP_KEYS[k]];
+          if (
+            t
+            && !disposedTextures.has(t)
+            && t !== sharedEnvMap
+            && t !== sharedTurntableAlphaMap
+            && typeof t.dispose === "function"
+          ) {
+            disposedTextures.add(t);
+            t.dispose();
+          }
+        }
+      }
+    };
+    if (origMaterials && typeof origMaterials.forEach === "function") {
+      origMaterials.forEach(function (origMat) {
+        disposeTexFromMat(origMat);
+      });
+    }
+    if (root) {
+      root.traverse(function (o) {
+        if (o.isMesh && o.material) disposeTexFromMat(o.material);
+      });
+    }
+    if (base && base.scene) {
+      base.scene.traverse(function (o) {
+        if (o.isMesh && o.material) disposeTexFromMat(o.material);
+      });
+    }
+    if (base && base.key && base.key.shadow && base.key.shadow.map && typeof base.key.shadow.map.dispose === "function") {
+      base.key.shadow.map.dispose();
+      base.key.shadow.map = null;
+    }
+  }
+
   function disposeSlot(slot) {
     if (!slot) return;
     slot.demoPlaying = false;
@@ -1694,6 +2135,7 @@
     slot.highlightUntilMs = 0;
     disposeXrayClones(slot);
     disposeHighlightClonesOnly(slot);
+    disposeMaterialMaps(slot.modelRoot, slot.base, slot.origMaterials);
     if (slot.screenPlanes && slot.screenPlanes.length) {
       slot.screenPlanes.forEach(function (scr) {
         if (scr.geo && typeof scr.geo.dispose === "function") scr.geo.dispose();
@@ -1726,8 +2168,26 @@
     }
     if (slot.base && slot.base.scene) {
       slot.base.scene.traverse(function (o) {
-        if (o.isLineSegments && o.geometry) o.geometry.dispose();
-        if (o.isMesh && o.geometry) o.geometry.dispose();
+        if (o.isLineSegments) {
+          if (o.geometry) o.geometry.dispose();
+          var lm = Array.isArray(o.material) ? o.material : [o.material];
+          lm.forEach(function (m) {
+            if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && typeof m.dispose === "function") {
+              disposedMats.add(m);
+              m.dispose();
+            }
+          });
+        }
+        if (o.isMesh) {
+          if (o.geometry) o.geometry.dispose();
+          var mm = Array.isArray(o.material) ? o.material : [o.material];
+          mm.forEach(function (m) {
+            if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && typeof m.dispose === "function") {
+              disposedMats.add(m);
+              m.dispose();
+            }
+          });
+        }
       });
     }
     slot.loaded = false;
@@ -1741,6 +2201,8 @@
     slot.triadHits = [];
     slot.lastAnimT = null;
     slot.renderedCount = 0;
+    slot.shadowDirty = true;
+    slot._shadowExplode = null;
     if (slot.canvas) {
       slot.canvas.classList.remove("is-pbr-ready");
       slot.canvas.removeAttribute("data-model-loaded");
@@ -1897,6 +2359,7 @@
     var app = slot.appState || null;
     var simSnap = (window.OBP_SIM && typeof window.OBP_SIM.getState === "function") ? window.OBP_SIM.getState(slot.id) : null;
     var tel = (simSnap && simSnap.telemetry) ? simSnap.telemetry : null;
+    slot.revB = Boolean(tel && tel.revB);
 
     // Deterministic dtAnim so repeated renderSlot(s, tFixed=1.0) in Gate 30 auditExplodeCycle has 0.0 drift
     var firstFrame = slot.lastAnimT == null;
@@ -1942,6 +2405,7 @@
       var buzzerActive = tel ? Boolean(tel.buzzerOn) : isTrip;
 
       var showRevB = revB || isShortCircuit;
+      slot.revB = showRevB;
       if (n.grp_revb_hardware) n.grp_revb_hardware.visible = showRevB;
       if (n.act_mcb_handle) {
         n.act_mcb_handle.visible = showRevB;
@@ -2699,6 +3163,89 @@
     ctx.textBaseline = "middle";
     ctx.fillText(pillTxt, px + 6, py + 8.5);
 
+    // Focal-Plane Calibrated Metric Scale Bar stacked ABOVE bottom-right pill (0 px collision with Axis Triad)
+    var cal = SCENE_SCALE_CALIBRATION[slot.kind];
+    if (cw >= 440 && cal && !cal.skipScaleBar && cal.worldPerMeter > 0) {
+      var worldPerPx = 0;
+      if (slot.ortho) {
+        worldPerPx = (camera.top - camera.bottom) / ((camera.zoom || 1) * Math.max(1, ch));
+      } else {
+        var targetVec = new THREE.Vector3(slot.cam.tx || 0, slot.cam.ty || 0, slot.cam.tz || 0);
+        var distFocal = Math.max(0.1, camera.position.distanceTo(targetVec));
+        worldPerPx = (2 * distFocal * Math.tan((camera.fov * Math.PI / 180) / 2)) / Math.max(1, ch);
+      }
+      if (worldPerPx > 1e-9 && Number.isFinite(worldPerPx)) {
+        var pxPerMeter = cal.worldPerMeter / worldPerPx;
+        var chosenM = cal.refMeters || 0.1;
+        var chosenPx = chosenM * pxPerMeter;
+        if (chosenPx < 36 || chosenPx > 110) {
+          var targetM = 68 / Math.max(1e-12, pxPerMeter);
+          var exp10 = Math.floor(Math.log(targetM) / Math.LN10);
+          var pow10 = Math.pow(10, exp10);
+          var steps = [0.2, 0.5, 1, 2, 5, 10, 20];
+          var bestErr = Infinity;
+          for (var si = 0; si < steps.length; si += 1) {
+            var candM = pow10 * steps[si];
+            var candPx = candM * pxPerMeter;
+            var err = (candPx >= 36 && candPx <= 110) ? Math.abs(candPx - 68) : (1000 + Math.abs(candPx - 68));
+            if (err < bestErr) {
+              bestErr = err;
+              chosenM = candM;
+              chosenPx = candPx;
+            }
+          }
+        }
+        var barPx = Math.max(36, Math.min(110, Math.round(chosenPx)));
+        var isIdSc = lang() === "id";
+        var fmtUnitVal = function (v) {
+          var rounded = Math.round(v * 100) / 100;
+          var s = (rounded % 1 === 0) ? String(Math.round(rounded)) : String(rounded);
+          return isIdSc ? s.replace(".", ",") : s;
+        };
+        var barLbl;
+        if (cal.refLabel && Math.abs(chosenM - cal.refMeters) < Math.max(1e-6, cal.refMeters * 0.01)) {
+          barLbl = isIdSc ? cal.refLabel.replace(".", ",") : cal.refLabel;
+        } else if (chosenM >= 1000) {
+          barLbl = fmtUnitVal(chosenM / 1000) + " km";
+        } else if (chosenM >= 1) {
+          barLbl = fmtUnitVal(chosenM) + " m";
+        } else {
+          barLbl = fmtUnitVal(chosenM * 1000) + " mm";
+        }
+        ctx.font = "600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+        var lblW = ctx.measureText(barLbl).width;
+        var sbW = Math.ceil(barPx + lblW + 18);
+        var sbX = cw - 8 - sbW;
+        var sbY = py - 20;
+        if (sbX > 62) {
+          ctx.fillStyle = "rgba(11, 15, 22, 0.78)";
+          ctx.fillRect(sbX, sbY, sbW, 16);
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.30)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(sbX + 0.5, sbY + 0.5, sbW - 1, 15);
+
+          ctx.fillStyle = "#E2E8F0";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(barLbl, sbX + 6, sbY + 8.5);
+
+          var ruleX1 = sbX + 12 + lblW;
+          var ruleX2 = ruleX1 + barPx;
+          var ruleY = sbY + 10.5;
+          ctx.beginPath();
+          ctx.strokeStyle = "#5EEAD4";
+          ctx.lineWidth = 1.4;
+          ctx.moveTo(ruleX1, ruleY - 4);
+          ctx.lineTo(ruleX1, ruleY);
+          ctx.lineTo(ruleX2, ruleY);
+          ctx.lineTo(ruleX2, ruleY - 4);
+          ctx.moveTo(Math.round((ruleX1 + ruleX2) * 0.5), ruleY - 2.5);
+          ctx.lineTo(Math.round((ruleX1 + ruleX2) * 0.5), ruleY);
+          ctx.stroke();
+        }
+      }
+    }
+
     // Top-left fading interaction micro-hint (vanishes after first user interaction)
     if (!slot.userInteractedOnce && !slot.isMini && slot.kind !== "pbr-hero-motor" && cw >= 320) {
       var hint = lang() === "id" ? "Seret Orbit · Klik Part · Ctrl+Gulir" : "Drag Orbit · Click Part · Ctrl+Scroll";
@@ -2725,6 +3272,120 @@
     grad.addColorStop(1, "rgba(94, 234, 212, 0.85)");
     ctx.fillStyle = grad;
     ctx.fillRect(0, Math.max(0, y - 28), cw, 34);
+  }
+
+  function mountParsedGltfToSlot(slot, gltf, meta, rel, isReparse) {
+    if (!isReparse) enforceMobileVramCap(slot);
+    slot.base = createBaseScene(getThemeBgHex(slot.kind), true);
+    slot.modelRoot = gltf.scene;
+    slot.nodes = indexGlbNodes(gltf.scene, slot);
+    // Clean boot: explicitly force fault-only fx_* and ALL Rev B hardware invisible before first renderSlot()
+    FAULT_ONLY_FX.forEach(function (fn) {
+      if (slot.nodes[fn]) slot.nodes[fn].visible = false;
+    });
+    REVB_HARDWARE_NODES.forEach(function (rn) {
+      if (slot.nodes[rn]) slot.nodes[rn].visible = false;
+    });
+
+    addMergedCadEdges(gltf.scene);
+    attachInstrumentScreens(slot);
+    slot.base.scene.add(slot.modelRoot);
+    attachContactShadow(slot.base, slot.modelRoot, slot);
+    configureShadowCasters(slot.modelRoot);
+    applyBufferedAppStateToSlot(slot);
+
+    slot.loaded = true;
+    slot.loading = false;
+    slot.lastUsedMs = performance.now();
+    slot.renderedCount = 0;
+    slot.forceScreenSync = true;
+    slot.shadowDirty = true;
+    slot._shadowExplode = null;
+    applyViewState(slot);
+    syncTechPanelFromManifest(slot, meta);
+    logPbrEvent(isReparse ? "reparse_ok" : "load_ok", slot.id, (meta && meta.size_kb ? meta.size_kb + " KB" : rel));
+    if (slot.canvas) {
+      slot.canvas.setAttribute("data-model-loaded", "true");
+      if (meta && meta.tris) slot.canvas.setAttribute("data-tris", String(meta.tris));
+      if (meta && meta.draw_calls) slot.canvas.setAttribute("data-draw-calls", String(meta.draw_calls));
+      if (meta && meta.primitives) slot.canvas.setAttribute("data-primitives", String(meta.primitives));
+      if (meta && meta.size_kb) slot.canvas.setAttribute("data-size-kb", String(meta.size_kb));
+      slot.canvas.setAttribute("data-has-xray", slot.housingMeshes && slot.housingMeshes.size > 0 ? "true" : "false");
+    }
+    bindScrollParallaxForSlot(slot);
+    if (slot.pendingFocusPart) {
+      var pf = slot.pendingFocusPart;
+      slot.pendingFocusPart = null;
+      var wasVisP = slot.visible;
+      slot.visible = true;
+      renderSlot(slot, performance.now() / 1000);
+      focusPartInSlot(slot, pf);
+      slot.visible = wasVisP && isCanvasNearViewport(slot.canvas);
+    } else {
+      var wasVis = slot.visible;
+      slot.visible = true;
+      renderSlot(slot, performance.now() / 1000);
+      slot.visible = wasVis && isCanvasNearViewport(slot.canvas);
+    }
+    kickLoop();
+  }
+
+  function reparseSlotFromBuffer(slot) {
+    if (!slot || !slot.glbUrl || slot.isMini || slot.loading || !window.OBP_THREE || !window.OBP_THREE.GLTFLoader) return;
+    var MeshoptDecoder = window.OBP_THREE.MeshoptDecoder;
+    var saved = {
+      visible: slot.visible,
+      cam: Object.assign({}, slot.cam),
+      targetCam: Object.assign({}, slot.targetCam),
+      explode: slot.explode,
+      targetExplode: slot.targetExplode,
+      wireframe: slot.wireframe,
+      xray: slot.xray,
+      ortho: slot.ortho,
+      clipPct: slot.clipPct,
+      clipAxis: slot.clipAxis,
+      state: Object.assign({}, slot.state),
+      appState: slot.appState,
+      selectedPart: slot.selectedPart,
+      manifestMeta: slot.manifestMeta,
+      glbUrl: slot.glbUrl,
+    };
+    disposeSlot(slot);
+    slot.glbUrl = saved.glbUrl;
+    slot.manifestMeta = saved.manifestMeta;
+    slot.visible = saved.visible;
+    slot.loading = true;
+    var decoderReady = (MeshoptDecoder && MeshoptDecoder.ready) ? MeshoptDecoder.ready : Promise.resolve();
+    Promise.all([decoderReady, fetchGlbBuffer(slot.glbUrl)]).then(function (res) {
+      var buf = res[1];
+      var loader = new window.OBP_THREE.GLTFLoader();
+      if (MeshoptDecoder && typeof loader.setMeshoptDecoder === "function") {
+        loader.setMeshoptDecoder(MeshoptDecoder);
+      }
+      loader.parse(buf.slice(0), "", function (gltf) {
+        slot.cam = saved.cam;
+        slot.targetCam = saved.targetCam;
+        slot.explode = saved.explode;
+        slot.targetExplode = saved.targetExplode;
+        slot.wireframe = saved.wireframe;
+        slot.xray = saved.xray;
+        slot.ortho = saved.ortho;
+        slot.clipPct = saved.clipPct;
+        slot.clipAxis = saved.clipAxis;
+        slot.state = saved.state;
+        slot.appState = saved.appState;
+        slot.selectedPart = saved.selectedPart;
+        mountParsedGltfToSlot(slot, gltf, saved.manifestMeta, saved.glbUrl, true);
+      }, function (err) {
+        slot.loading = false;
+        glErrorCount += 1;
+        showSlotFallbackError(slot, err);
+      });
+    }).catch(function (err) {
+      slot.loading = false;
+      glErrorCount += 1;
+      showSlotFallbackError(slot, err);
+    });
   }
 
   function loadSlotModel(slot, forceOptIn) {
@@ -2772,56 +3433,7 @@
           loader.setMeshoptDecoder(MeshoptDecoder);
         }
         var onParsed = function (gltf) {
-          enforceMobileVramCap(slot);
-          slot.base = createBaseScene(getThemeBgHex(slot.kind), true);
-          slot.modelRoot = gltf.scene;
-          slot.nodes = indexGlbNodes(gltf.scene, slot);
-          // Clean boot: explicitly force fault-only fx_* and ALL Rev B hardware invisible before first renderSlot()
-          FAULT_ONLY_FX.forEach(function (fn) {
-            if (slot.nodes[fn]) slot.nodes[fn].visible = false;
-          });
-          REVB_HARDWARE_NODES.forEach(function (rn) {
-            if (slot.nodes[rn]) slot.nodes[rn].visible = false;
-          });
-
-          addMergedCadEdges(gltf.scene);
-          attachInstrumentScreens(slot);
-          slot.base.scene.add(slot.modelRoot);
-          attachContactShadow(slot.base, slot.modelRoot, slot);
-          applyBufferedAppStateToSlot(slot);
-
-          slot.loaded = true;
-          slot.loading = false;
-          slot.lastUsedMs = performance.now();
-          slot.renderedCount = 0;
-          slot.forceScreenSync = true;
-          applyViewState(slot);
-          syncTechPanelFromManifest(slot, meta);
-          logPbrEvent("load_ok", slot.id, (meta && meta.size_kb ? meta.size_kb + " KB" : rel));
-          if (slot.canvas) {
-            slot.canvas.setAttribute("data-model-loaded", "true");
-            if (meta && meta.tris) slot.canvas.setAttribute("data-tris", String(meta.tris));
-            if (meta && meta.draw_calls) slot.canvas.setAttribute("data-draw-calls", String(meta.draw_calls));
-            if (meta && meta.primitives) slot.canvas.setAttribute("data-primitives", String(meta.primitives));
-            if (meta && meta.size_kb) slot.canvas.setAttribute("data-size-kb", String(meta.size_kb));
-            slot.canvas.setAttribute("data-has-xray", slot.housingMeshes && slot.housingMeshes.size > 0 ? "true" : "false");
-          }
-          bindScrollParallaxForSlot(slot);
-          if (slot.pendingFocusPart) {
-            var pf = slot.pendingFocusPart;
-            slot.pendingFocusPart = null;
-            var wasVisP = slot.visible;
-            slot.visible = true;
-            renderSlot(slot, performance.now() / 1000);
-            focusPartInSlot(slot, pf);
-            slot.visible = wasVisP && isCanvasNearViewport(slot.canvas);
-          } else {
-            var wasVis = slot.visible;
-            slot.visible = true;
-            renderSlot(slot, performance.now() / 1000);
-            slot.visible = wasVis && isCanvasNearViewport(slot.canvas);
-          }
-          kickLoop();
+          mountParsedGltfToSlot(slot, gltf, meta, rel, false);
         };
         var onErr = function (err) {
           slot.loading = false;
@@ -2829,6 +3441,7 @@
           showSlotFallbackError(slot, err);
         };
         var fullUrl = getRootPrefix() + rel;
+        slot.glbUrl = fullUrl;
         fetchGlbBuffer(fullUrl).then(function (buf) {
           var slotIdx = Math.max(0, slots.indexOf(slot));
           var delayMs = slotIdx === 0 ? 16 : (slotIdx % 5) * 85;
@@ -2852,9 +3465,12 @@
     slot.lastCssH = ch;
 
     // BUG-16 fix: uniform aspect-preserving pixel clamp (0% stretch on split / fullscreen viewports)
-    var dprCap = isMobile() ? 1.25 : 1.75;
+    var mob = isMobile();
+    var dprCap = mob ? 1.35 : 1.85;
     var dpr = Math.min(window.devicePixelRatio || 1, dprCap);
-    var scale = Math.min(1, 1280 / Math.max(1, cw * dpr), 720 / Math.max(1, ch * dpr));
+    var maxW = mob ? 960 : 1440;
+    var maxH = mob ? 540 : 810;
+    var scale = Math.min(1, maxW / Math.max(1, cw * dpr), maxH / Math.max(1, ch * dpr));
     var tw = Math.max(20, Math.round(cw * dpr * scale));
     var th = Math.max(20, Math.round(ch * dpr * scale));
     if (slot.canvas.width !== tw || slot.canvas.height !== th) {
@@ -2884,6 +3500,7 @@
         slot.cam.tz += ((slot.targetCam.tz || 0) - slot.cam.tz) * 0.08;
       }
     }
+    slot.explodeCurrent = slot.explode;
 
     var motionFrozen = isReduced() || slot.paused || document.documentElement.classList.contains("motion-paused");
     var tUse = motionFrozen ? (slot.frozenT || 0) : tSec;
@@ -2917,6 +3534,28 @@
     slot.activeCamera = activeCam;
 
     updateSlotAnimation(slot, tUse);
+
+    // 5-field cached shadow state delta: let Three.js r170 run updateMatrixWorld -> shadowMap.render -> info.reset -> main pass
+    var curExp = Number(slot.explodeCurrent || 0);
+    var curXray = Boolean(slot.xray);
+    var curRevB = Boolean(slot.revB);
+    var curClip = Number(slot.clipPct || 0);
+    var shadowDelta = Boolean(slot.shadowDirty)
+      || slot._shadowExplode == null
+      || Math.abs(curExp - (slot._shadowExplode || 0)) > 0.01
+      || curXray !== slot._shadowXray
+      || curRevB !== slot._shadowRevB
+      || curClip !== (slot._shadowClip || 0)
+      || globalLightingMode !== slot._shadowLight;
+    if (shadowDelta) {
+      slot._shadowExplode = curExp;
+      slot._shadowXray = curXray;
+      slot._shadowRevB = curRevB;
+      slot._shadowClip = curClip;
+      slot._shadowLight = globalLightingMode;
+      slot.shadowDirty = false;
+      sharedRenderer.shadowMap.needsUpdate = true;
+    }
 
     // Global section cutaway clipping plane + temporary DoubleSide interior visibility (zero persistent material mutation)
     var savedSides = null;
@@ -3188,10 +3827,17 @@
       canvas.dataset.pbrBound = "1";
       var kind = canvas.getAttribute("data-pbr-scene");
       var dc = DEFAULT_CAMS[kind] || DEFAULT_CAMS["pbr-motor-inka"];
+      // Cache parent card & locale-aware pinout href BEFORE fullscreen <dialog> reparenting
+      var cardEl = canvas.closest(".studio-3d-card");
+      var pinoutEl = cardEl && cardEl.querySelector("[data-sc-pinout]");
+      var pinoutHref = (pinoutEl && pinoutEl.getAttribute("href")) || "";
       var slot = {
         id: canvas.id || ("pbr-" + idx),
         canvas: canvas,
         ctx2d: canvas.getContext("2d"),
+        cardEl: cardEl || null,
+        pinoutHref: pinoutHref,
+        glbUrl: "",
         kind: kind,
         param: canvas.getAttribute("data-pbr-param") || "",
         base: null,
@@ -3216,9 +3862,18 @@
         state: { mode: canvas.getAttribute("data-pbr-mode") || "normal", activePin: "inka" },
         appState: null,
         explode: 0,
+        explodeCurrent: 0,
         targetExplode: 0,
         wireframe: false,
         xray: false,
+        revB: false,
+        photoMode: false,
+        shadowDirty: true,
+        _shadowExplode: null,
+        _shadowXray: false,
+        _shadowRevB: false,
+        _shadowClip: 0,
+        _shadowLight: "",
         origMaterials: null,
         housingNodes: [],
         housingMeshes: new Set(),
@@ -3618,24 +4273,105 @@
       });
     });
 
+    // Sync initial lighting/tone controls from DOM attributes if present
+    var initLightEl = document.querySelector("[data-pbr-lighting]");
+    if (initLightEl) {
+      var initLM = initLightEl.getAttribute("data-lighting-mode");
+      if (initLM === "daylight_5600k" || initLM === "technical_cad" || initLM === "studio_pbr") {
+        globalLightingMode = initLM;
+      }
+      syncLightingButtons();
+    }
+
     // Global Tone Mapping Toggle ([data-pbr-tone]: AgX <-> Khronos PBR Neutral)
     document.querySelectorAll("[data-pbr-tone]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         globalToneMode = globalToneMode === "agx" ? "neutral" : "agx";
+        toneOverride = globalToneMode;
         applyGlobalToneMapping();
-        var isIdT = lang() === "id";
-        document.querySelectorAll("[data-pbr-tone]").forEach(function (tb) {
-          tb.classList.toggle("is-active", globalToneMode === "neutral");
-          tb.setAttribute("aria-pressed", globalToneMode === "neutral" ? "true" : "false");
-          tb.textContent = globalToneMode === "neutral"
-            ? (isIdT ? "Nada: PBR Netral" : "Tone: PBR Neutral")
-            : (isIdT ? "Nada: AgX" : "Tone: AgX");
-        });
+        syncToneButtons();
         slots.forEach(function (s) {
           if (s.visible && s.loaded) renderSlot(s, performance.now() / 1000);
         });
         logPbrEvent("tone_mapping", "global", globalToneMode);
         kickLoop();
+      });
+    });
+
+    // Unified 3-Mode Studio Lighting Rig Cycle ([data-pbr-lighting]: studio_pbr -> daylight_5600k -> technical_cad)
+    var LIGHTING_ORDER = ["studio_pbr", "daylight_5600k", "technical_cad"];
+    document.querySelectorAll("[data-pbr-lighting]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idxL = LIGHTING_ORDER.indexOf(globalLightingMode);
+        globalLightingMode = LIGHTING_ORDER[(idxL + 1) % LIGHTING_ORDER.length];
+        toneOverride = null;
+        globalToneMode = globalLightingMode === "technical_cad" ? "neutral" : "agx";
+        applyGlobalToneMapping();
+        syncToneButtons();
+        syncLightingButtons();
+        slots.forEach(function (s) {
+          if (s.loaded && s.base) {
+            applyLightingModeToBase(s.base);
+            s.shadowDirty = true;
+            if (s.visible) renderSlot(s, performance.now() / 1000);
+          }
+        });
+        logPbrEvent("lighting_mode", "global", globalLightingMode);
+        kickLoop();
+      });
+    });
+
+    // 1-Click Client-Side Studio PNG Export ([data-pbr-export])
+    document.querySelectorAll("[data-pbr-export]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-pbr-export");
+        var slot = slots.find(function (s) { return s.id === tid; });
+        if (!slot || !slot.canvas) return;
+        var isIdE = lang() === "id";
+        if (isEco() || contextLost) {
+          notifyStudioToast(isIdE
+            ? "Ekspor PNG tidak tersedia saat Mode Hemat atau konteks WebGL terputus. Beralih ke 3D: Penuh atau muat ulang halaman lalu coba lagi."
+            : "PNG export unavailable in Eco Mode or while WebGL context is lost. Switch to 3D: Full or reload the page and retry.");
+          return;
+        }
+        if (slot.photoMode || isSlotInPhotoMode(slot)) {
+          exitPhotoMode(slot);
+        }
+        if (!slot.loaded) {
+          slot.visible = true;
+          if (!slot.loading) loadSlotModel(slot, true);
+          notifyStudioToast(isIdE
+            ? "Memuat model 3D; klik Ekspor PNG lagi setelah siap."
+            : "Loading 3D model; click Export PNG again when ready.");
+          return;
+        }
+        if (!sharedRenderer || (slot.canvas.parentElement && slot.canvas.parentElement.clientWidth < 20)) {
+          notifyStudioToast(isIdE
+            ? "Kanvas 3D belum terlihat atau renderer belum siap; buka kartu 3D lalu klik Ekspor PNG lagi."
+            : "3D canvas is hidden or renderer not ready; open the 3D card and click Export PNG again.");
+          return;
+        }
+        var prevVis = slot.visible;
+        slot.visible = true;
+        renderSlot(slot, performance.now() / 1000);
+        slot.visible = prevVis;
+        try {
+          var dataUrl = slot.canvas.toDataURL("image/png");
+          var dl = document.createElement("a");
+          dl.href = dataUrl;
+          dl.download = (slot.kind || slot.id) + "-studio.png";
+          document.body.appendChild(dl);
+          dl.click();
+          document.body.removeChild(dl);
+          notifyStudioToast(isIdE
+            ? ("PNG Studio diekspor: " + dl.download)
+            : ("Studio PNG exported: " + dl.download));
+          logPbrEvent("export_png", slot.id, dl.download);
+        } catch (_expErr) {
+          notifyStudioToast(isIdE
+            ? "Gagal mengekspor PNG Studio dari kanvas WebGL. Klik Reset Tampilan atau coba di browser desktop."
+            : "Failed to export Studio PNG from WebGL canvas. Click Reset View or retry in a desktop browser.");
+        }
       });
     });
 
@@ -3665,6 +4401,7 @@
           if (s.id !== tid) return;
           exitPhotoMode(s);
           s.clipAxis = axOrder[(axOrder.indexOf(s.clipAxis || "x") + 1) % axOrder.length];
+          s.shadowDirty = true;
           sel.textContent = (lang() === "id" ? "Sumbu " : "Axis ") + s.clipAxis.toUpperCase();
           if (!s.loaded && !s.loading) loadSlotModel(s, true);
           markInteraction();
@@ -3951,6 +4688,7 @@
         if (!media) return;
         var showPhoto = !media.classList.contains("is-photo-mode");
         media.classList.toggle("is-photo-mode", showPhoto);
+        if (slot) slot.photoMode = showPhoto;
         if (tid) {
           document.querySelectorAll('[data-sc-photo="' + tid + '"]').forEach(function (b) {
             b.classList.toggle("is-active", showPhoto);
@@ -4011,6 +4749,9 @@
         }
         if (!slot) return;
         if (det.userInitiated) exitPhotoMode(slot);
+        if (det.mode && det.mode !== slot.state.mode) {
+          slot.shadowDirty = true;
+        }
         if (det.mode) {
           slot.state.mode = det.mode;
           if (slot.canvas) slot.canvas.setAttribute("data-pbr-mode", det.mode);
@@ -4087,6 +4828,11 @@
           renderSlot(s, performance.now() / 1000);
         }
         if (!s.demoPlaying) stopSlotDemo(s, true);
+      });
+      syncToneButtons();
+      syncLightingButtons();
+      document.querySelectorAll("[data-pbr-export]").forEach(function (eb) {
+        eb.textContent = isIdLang ? "Ekspor PNG" : "Export PNG";
       });
       syncFullscreenDialogLabels();
       if (heroToggle && heroWrap) {
@@ -4229,6 +4975,7 @@
     } catch (_e) {
       return false;
     }
+    if ((params.get("view") || "").trim().toLowerCase() === "pinout") return false;
     var rawModel = (params.get("model") || "").trim().toLowerCase();
     var rawMode = (params.get("mode") || "").trim();
     var rawRev = (params.get("rev") || "").trim().toLowerCase();
@@ -4241,6 +4988,7 @@
     var slot = slots.find(function (s) { return s.id === slotId || s.kind === slotId; });
     if (!slot && !rawModel && slots.length === 1) slot = slots[0];
     if (!slot) return false;
+    if (slot.canvas && slot.canvas.closest("[hidden]")) return false;
 
     var card = slot.canvas && slot.canvas.closest(".studio-3d-card, .webgl-stage-shell");
     if (card && card.hidden) {
@@ -4320,7 +5068,9 @@
     try {
       var dlParams = new URLSearchParams(window.location.search || "");
       var dlMode = (dlParams.get("mode") || "").trim().toLowerCase();
-      if (dlParams.has("model") || dlParams.has("part") || dlParams.has("rev") || dlParams.has("explode") || (dlMode && dlMode !== "hr" && dlMode !== "full")) {
+      var isPinoutView = (dlParams.get("view") || "").trim().toLowerCase() === "pinout";
+      var hasExplicit3dParam = dlParams.has("model") || dlParams.has("rev") || dlParams.has("explode") || (dlMode && dlMode !== "hr" && dlMode !== "full");
+      if (hasExplicit3dParam || (dlParams.has("part") && !isPinoutView)) {
         bootOnce();
         return;
       }
@@ -4328,6 +5078,7 @@
     if (!isHrFastMode()) {
       var onFirstInteract = function () {
         window.removeEventListener("pointerdown", onFirstInteract, true);
+        window.removeEventListener("click", onFirstInteract, true);
         window.removeEventListener("keydown", onFirstInteract, true);
         window.removeEventListener("touchstart", onFirstInteract, true);
         window.removeEventListener("wheel", onFirstInteract, true);
@@ -4338,6 +5089,7 @@
         if ((window.scrollY || 0) > 60) onFirstInteract();
       };
       window.addEventListener("pointerdown", onFirstInteract, { capture: true, passive: true });
+      window.addEventListener("click", onFirstInteract, { capture: true });
       window.addEventListener("keydown", onFirstInteract, { capture: true, passive: true });
       window.addEventListener("touchstart", onFirstInteract, { capture: true, passive: true });
       window.addEventListener("wheel", onFirstInteract, { capture: true, passive: true });
@@ -4346,7 +5098,7 @@
     }
 
     // BUG-12 fix: in HR Fast Mode, capture-phase document listeners synchronously boot controls
-    // BEFORE click/input dispatches so EVERY PBR control (including v3.6 Ortho/Labels/Tone/Section/Trace) works on first tap!
+    // BEFORE click/input dispatches so EVERY PBR control (including Ortho/Labels/Tone/Lighting/Section/BOM) works on first tap!
     var onHrControlPre = function (ev) {
       var t = ev && ev.target;
       if (t && typeof t.closest === "function" && t.closest(HR_CONTROL_SELECTOR)) {
@@ -4354,6 +5106,7 @@
       }
     };
     document.addEventListener("pointerdown", onHrControlPre, { capture: true });
+    document.addEventListener("click", onHrControlPre, { capture: true });
     document.addEventListener("focusin", onHrControlPre, { capture: true });
     document.addEventListener("keydown", onHrControlPre, { capture: true });
 
@@ -4507,6 +5260,7 @@
         mode: s.state.mode,
         projection: s.ortho ? "ortho" : "persp",
         toneMapping: globalToneMode === "neutral" ? "NeutralToneMapping" : "AgXToneMapping",
+        lightingMode: globalLightingMode,
         clipPct: Number(s.clipPct || 0),
         drawCalls: Number(s.lastDrawCalls || 0),
         screenHashes: Object.assign({}, s.screenHashes || {}),
@@ -4611,6 +5365,7 @@
         gsapLoaded: false,
         rendererReady: Boolean(sharedRenderer),
         toneMapping: globalToneMode === "neutral" ? "NeutralToneMapping" : "AgXToneMapping",
+        lightingMode: globalLightingMode,
         slotCount: slots.length,
         loadedSlots: slots.filter(function (s) { return s.loaded; }).length,
         renderedFrames: renderedFrames,

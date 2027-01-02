@@ -37,14 +37,17 @@ import sys
 import bmesh
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common.materials import palette
+from common.materials import make_decal_atlas_mat, palette
+from common.textures import build_decal_atlas
 from common.utils import (
     reset_scene,
     set_cad_lod,
     make_group,
     tag_part_meta,
     add_box,
+    add_cable_gland,
     add_cyl,
+    add_decal_plate,
     add_hex_bolt,
     add_tube_path,
     add_pe_striped_cable,
@@ -59,7 +62,7 @@ from common.exporter import export_glb
 
 OUT = sys.argv[-1]
 reset_scene()
-# Calibrate parametric tessellation for high-detail OEM chamfers within <= 150.0 KB budget
+# Calibrate parametric tessellation for high-detail OEM chamfers within <= 380.0 KB budget
 set_cad_lod(
     bevel_min=0.095,
     bevel2_min=0.38,
@@ -73,6 +76,64 @@ set_cad_lod(
     pe_stripes=8,
 )
 m = palette()
+
+# Single 512x256 industrial decal atlas for Model 10 (Bay 1, Bay 2, Entrance chevron, Dual-MCU nameplate)
+_decal_img_m10, _decal_uv_m10 = build_decal_atlas(
+    "decal_m10",
+    [
+        {
+            "id": "m10_bay1",
+            "rect": (4, 4, 248, 120),
+            "bg": (32, 37, 45),
+            "border": (232, 238, 244),
+            "border_thick": 3,
+            "lines": [
+                ("BAY 1", (244, 248, 250), 4),
+                ("TCRT5000 A1", (94, 234, 212), 2),
+                ("OCCUPIED <= 850", (248, 113, 113), 2),
+            ],
+        },
+        {
+            "id": "m10_bay2",
+            "rect": (260, 4, 248, 120),
+            "bg": (32, 37, 45),
+            "border": (232, 238, 244),
+            "border_thick": 3,
+            "lines": [
+                ("BAY 2", (244, 248, 250), 4),
+                ("TCRT5000 CLEAR", (94, 234, 212), 2),
+                ("ADC > 850 FREE", (52, 211, 153), 2),
+            ],
+        },
+        {
+            "id": "m10_entrance",
+            "rect": (4, 132, 210, 120),
+            "bg": (30, 35, 42),
+            "border": (234, 179, 8),
+            "chevron": ("both", (234, 179, 8), (24, 26, 32), 14),
+            "lines": [
+                ("ENTRANCE", (250, 204, 21), 3),
+                ("TCRT5000 GATE", (244, 248, 250), 2),
+            ],
+        },
+        {
+            "id": "m10_nameplate",
+            "rect": (220, 132, 288, 120),
+            "bg": (20, 26, 34),
+            "border": (94, 234, 212),
+            "header_bg": (11, 93, 78),
+            "header_text": "ARDUINO UNO + ESP8266",
+            "header_scale": 2,
+            "rivets": True,
+            "lines": [
+                ("9,600 BPS UART \u00b7 25 MS", (94, 234, 212), 2),
+                ("4 SENSORS\u00b75 ACTUATORS", (244, 248, 250), 2),
+                ("D2/D3 TO GPIO 14/12", (148, 163, 184), 1),
+            ],
+        },
+    ],
+)
+mat_decal_m10 = make_decal_atlas_mat("decal_m10", _decal_img_m10)
 
 GROUND_Z = -0.840
 DECK_TOP_Z = GROUND_Z + 0.140
@@ -178,6 +239,40 @@ add_box("bay_num2_mid", (0.096, 0.024, 0.006), (0.09, -0.71, ASPHALT_Z + 0.003),
 add_box("bay_num2_bot", (0.096, 0.024, 0.006), (0.09, -0.78, ASPHALT_Z + 0.003), mat=m["white_paint"], parent=grp_deck, bevel=0.0)
 add_box("bay_num2_ur", (0.024, 0.070, 0.006), (0.126, -0.675, ASPHALT_Z + 0.003), mat=m["white_paint"], parent=grp_deck, bevel=0.0)
 add_box("bay_num2_ll", (0.024, 0.070, 0.006), (0.054, -0.745, ASPHALT_Z + 0.003), mat=m["white_paint"], parent=grp_deck, bevel=0.0)
+# Crisp asphalt floor markings & entrance safety chevron decals
+add_decal_plate(
+    "m10_bay1",
+    0.42,
+    0.20,
+    loc=(-1.05, -0.69, ASPHALT_Z + 0.007),
+    rot=(0.0, 0.0, 0.0),
+    mat=mat_decal_m10,
+    uv_rect=_decal_uv_m10["m10_bay1"],
+    parent=grp_deck,
+    offset=0.002,
+)
+add_decal_plate(
+    "m10_bay2",
+    0.42,
+    0.20,
+    loc=(0.09, -0.69, ASPHALT_Z + 0.007),
+    rot=(0.0, 0.0, 0.0),
+    mat=mat_decal_m10,
+    uv_rect=_decal_uv_m10["m10_bay2"],
+    parent=grp_deck,
+    offset=0.002,
+)
+add_decal_plate(
+    "m10_entrance",
+    0.36,
+    0.13,
+    loc=(-1.10, -0.895, ASPHALT_Z + 0.004),
+    rot=(0.0, 0.0, 0.0),
+    mat=mat_decal_m10,
+    uv_rect=_decal_uv_m10["m10_entrance"],
+    parent=grp_deck,
+    offset=0.002,
+)
 
 # Heavy-duty trapezoidal rubber-and-amber wheel-stopper blocks with recessed hex anchor bolts
 for bi, bx in enumerate((-1.05, 0.09)):
@@ -214,8 +309,8 @@ add_cyl("gate_pivot", 0.050, 0.050, 0.115, 10, (GX, GY, ASPHALT_Z + 0.49), (math
 add_box("gate_boom_clamp", (0.16, 0.072, 0.088), (GX + 0.04, GY, ASPHALT_Z + 0.49), mat=m["panel_dark"], parent=grp_barrier, bevel=0.0)
 add_box("gate_counterweight", (0.24, 0.086, 0.105), (GX - 0.17, GY, ASPHALT_Z + 0.49), mat=m["panel_dark"], parent=grp_barrier, bevel=0.010, bevel_segments=1)
 add_box("gate_boom_w", (1.30, 0.044, 0.056), (GX + 0.64, GY, ASPHALT_Z + 0.49), mat=m["white_paint"], parent=grp_barrier, bevel=0.0)
-for si in range(4):
-    add_box(f"gate_stripe_{si}", (0.125, 0.048, 0.060), (GX + 0.25 + si * 0.28, GY, ASPHALT_Z + 0.49), mat=m["safety_red"], parent=grp_barrier, bevel=0.0)
+for si in range(6):
+    add_box(f"gate_stripe_{si}", (0.098, 0.048, 0.060), (GX + 0.16 + si * 0.195, GY, ASPHALT_Z + 0.49), mat=m["safety_red"], parent=grp_barrier, bevel=0.0)
 add_box("gate_boom_tip", (0.034, 0.048, 0.060), (GX + 1.30, GY, ASPHALT_Z + 0.49), mat=m["rubber"], parent=grp_barrier, bevel=0.0)
 # Static Y-cradle rest post supporting the stationary boom
 add_box("gate_rest_base", (0.14, 0.14, 0.018), (GX + 1.24, GY, ASPHALT_Z + 0.009), mat=m["panel_dark"], parent=grp_barrier, bevel=0.0)
@@ -580,9 +675,19 @@ for ti, t_mat in enumerate(tb_mats):
     add_cyl(f"din_tb_scr_{ti}", 0.010, 0.010, 0.016, 6, (EW * 0.5 - 0.190, ty, -0.45), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_mcu)
 
 # 3 Bottom M16 Cable Glands protruding cleanly into pedestal clearance gap
-for gi, gy in enumerate((-0.34, -0.06, 0.22)):
-    add_cyl(f"mcu_gland_nut_{gi}", 0.038, 0.038, 0.028, 6, (0.06, gy, -EH * 0.5 - 0.014), mat=m["steel_dark"], parent=grp_mcu, smooth=False)
-    add_cyl(f"mcu_gland_boot_{gi}", 0.026, 0.020, 0.036, 8, (0.06, gy, -EH * 0.5 - 0.044), mat=m["rubber"], parent=grp_mcu)
+add_cyl("mcu_gland_nut_1", 0.038, 0.038, 0.028, 6, (0.06, -0.06, -EH * 0.5 - 0.014), mat=m["steel_dark"], parent=grp_mcu, smooth=False)
+add_cyl("mcu_gland_boot_1", 0.026, 0.020, 0.036, 8, (0.06, -0.06, -EH * 0.5 - 0.044), mat=m["rubber"], parent=grp_mcu)
+for gi, gy in enumerate((-0.34, 0.22)):
+    add_cable_gland(
+        f"mcu_pg_{gi}",
+        radius=0.026,
+        length=0.056,
+        loc=(0.06, gy, -EH * 0.5 - 0.016),
+        rot=(math.pi, 0.0, 0.0),
+        mat_body=m["brass"],
+        mat_nut=m["steel_dark"],
+        parent=grp_mcu,
+    )
 
 # IEC 60445 / PUIL 2020 Alternating Green-Yellow PE Earth Bond (DIN PE terminal -> subplate)
 add_pe_striped_cable(
@@ -634,7 +739,7 @@ add_box("uno_icsp_hdr", (0.042, 0.044, 0.064), (UNO_X - 0.036, UNO_Y + 0.26, UNO
 
 # --- 3B. ESP8266 NodeMCU (3.3 V Gateway: GPIO 14/12 UART, ESP-12E RF Shield, PCB Wi-Fi Antenna) ---
 ESP_X, ESP_Y, ESP_Z = 0.28, -0.16, 0.30
-add_box("esp8266_pcb", (0.028, 0.56, 0.295), (ESP_X, ESP_Y, ESP_Z), mat=m["panel_dark"], parent=grp_mcu, bevel=0.0)
+add_box("esp8266_pcb", (0.028, 0.56, 0.295), (ESP_X, ESP_Y, ESP_Z), mat=m["pcb"], parent=grp_mcu, bevel=0.0)
 for sy in (-0.24, 0.24):
     for sz in (-0.115, 0.115):
         add_cyl(f"esp_st_{sy:.2f}_{sz:.3f}", 0.011, 0.011, 0.048, 6, (ESP_X + 0.032, ESP_Y + sy, ESP_Z + sz), (0, math.pi * 0.5, 0), mat=m["brass"], parent=grp_mcu)
@@ -753,8 +858,21 @@ add_tube_path(
     parent=grp_mcu,
 )
 
-# Front Status LED Indicator Bar (D10 Occupied, D11 Shock, D8 Thermal Warn)
+# Front Status LED Indicator Bar (D10 Occupied, D11 Shock, D8 Thermal Warn) & Dual-MCU Cabinet Nameplate
 add_box("mcu_led_bar", (0.60, 0.048, 0.22), (-0.06, -ED * 0.5 + 0.042, 0.32), mat=m["panel_dark"], parent=grp_mcu, bevel=0.0)
+add_box("mcu_nameplate_plate", (0.56, 0.014, 0.135), (-0.06, -ED * 0.5 + 0.012, 0.495), mat=m["steel_dark"], parent=grp_mcu, bevel=0.0, housing=True)
+add_decal_plate(
+    "m10_nameplate",
+    0.52,
+    0.120,
+    loc=(-0.06, -ED * 0.5 + 0.005, 0.495),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m10,
+    uv_rect=_decal_uv_m10["m10_nameplate"],
+    parent=grp_mcu,
+    offset=0.002,
+    housing=True,
+)
 LED_XS = (-0.22, -0.06, 0.10)
 for li, lx in enumerate(LED_XS):
     add_cyl(f"mcu_led_bez_{li}", 0.040, 0.044, 0.032, 10, (lx, -ED * 0.5 + 0.014, 0.32), (math.pi * 0.5, 0, 0), mat=m["brushed_alu"], parent=grp_mcu)

@@ -28,10 +28,12 @@ KKN UII Angkatan 70 - RTH Cingkrang, Desa Wisata Tepus, Gunung Kidul:
 import math
 import os
 import sys
+import bpy
 import bmesh
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common.materials import palette
+from common.textures import build_decal_atlas
+from common.materials import palette, make_decal_atlas_mat
 from common.utils import (
     reset_scene,
     set_cad_lod,
@@ -42,6 +44,8 @@ from common.utils import (
     add_hex_bolt,
     add_tube_path,
     add_iec60417_pe_symbol,
+    add_decal_plate,
+    add_cable_gland,
     ground_to_z,
     merge_static_children,
     _finalize_mesh,
@@ -61,6 +65,81 @@ set_cad_lod(
     tube_thick=6,
 )
 pal = palette()
+
+# Single 512x256 procedural sRGB decal atlas (decal_m03) for all 4 RTH Cingkrang site plaques
+_img_decal_m03, uv_m03 = build_decal_atlas(
+    "decal_m03",
+    [
+        {
+            "id": "monument",
+            "rect": (2, 2, 252, 124),
+            "bg": (22, 30, 40),
+            "border": (94, 234, 212),
+            "header_bg": (11, 93, 78),
+            "header_text": "RTH CINGKRANG",
+            "lines": [
+                ("6 SOLAR LED \u00b7 JUPAMU", (236, 244, 248), 2),
+                ("DOI 10.66031", (94, 234, 212), 2),
+                ("KKN UII 70 \u00b7 TEPUS", (180, 198, 214), 1),
+            ],
+            "rivets": True,
+        },
+        {
+            "id": "pole_spec",
+            "rect": (258, 2, 252, 124),
+            "bg": (24, 32, 42),
+            "border": (245, 200, 72),
+            "header_bg": (44, 58, 76),
+            "header_text": "OFF-GRID SOLAR LED",
+            "lines": [
+                ("11-12 H/NIGHT \u00b7 LDR", (245, 200, 72), 2),
+                ("IP65 BATTERY/CTRL", (215, 228, 238), 2),
+                ("0 WIRELESS / AUTO DUSK", (168, 186, 204), 1),
+            ],
+            "rivets": True,
+        },
+        {
+            "id": "parkir_bay",
+            "rect": (2, 130, 236, 124),
+            "bg": (28, 34, 42),
+            "border": (240, 246, 250),
+            "header_bg": (18, 74, 118),
+            "header_text": "PARKIR \u00b7 P5-P6",
+            "lines": [
+                ("4 VISITOR BAYS", (244, 248, 250), 2),
+                ("WHEEL STOP + GUARD", (245, 200, 72), 2),
+            ],
+        },
+        {
+            "id": "stage_zone",
+            "rect": (242, 130, 268, 124),
+            "bg": (22, 30, 40),
+            "border": (94, 234, 212),
+            "header_bg": (11, 93, 78),
+            "header_text": "PANGGUNG \u00b7 RTH",
+            "lines": [
+                ("AREA PANGGUNG \u00b7 P1-P2", (236, 244, 248), 2),
+                ("CANOPY + 2 SOLAR LED", (180, 198, 214), 1),
+            ],
+            "rivets": True,
+        },
+    ],
+)
+mat_decal_m03 = make_decal_atlas_mat("decal_m03", _img_decal_m03, roughness=0.34, metallic=0.14)
+
+
+def _unwrap_into(obj, target_parent):
+    """Reparents helper-merged mesh directly under target_parent so it batches into 0 extra primitives."""
+    if obj is None or obj.parent == target_parent:
+        return obj
+    emp = obj.parent
+    bpy.context.view_layer.update()
+    rel = target_parent.matrix_world.inverted() @ obj.matrix_world
+    obj.parent = target_parent
+    obj.matrix_local = rel
+    if emp is not None and emp.type == "EMPTY" and len(emp.children) == 0:
+        bpy.data.objects.remove(emp, do_unlink=True)
+    return obj
 
 # Reuse existing mat_cad_gloss shader (0 extra primitives/draw calls) for crystal-clear LDR dome
 MAT_LDR_DOME = (pal["enamel_cream"][0], (0.83, 0.93, 0.97))
@@ -327,6 +406,36 @@ for gi, (gx, gy) in enumerate(((-0.56, -0.45), (0.28, -0.45))):
             bevel=0.0,
         )
 
+# Park monument plaque pedestal at front walkway junction (facing -Y camera)
+MON_X, MON_Y = -0.88, -0.08
+add_box(
+    "site_monument_pad",
+    (0.58, 0.16, 0.050),
+    (MON_X, MON_Y, GROUND_Z + 0.025),
+    mat=pal["concrete"],
+    parent=grp_base,
+    bevel=0.0,
+)
+add_box(
+    "site_monument_board",
+    (0.52, 0.060, 0.30),
+    (MON_X, MON_Y, GROUND_Z + 0.200),
+    mat=pal["steel_dark"],
+    parent=grp_base,
+    bevel=0.0,
+)
+add_decal_plate(
+    "decal_monument",
+    0.46,
+    0.24,
+    loc=(MON_X, MON_Y - 0.030, GROUND_Z + 0.205),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m03,
+    uv_rect=uv_m03["monument"],
+    parent=grp_base,
+    offset=0.002,
+)
+
 merge_static_children(grp_base)
 tag_part_meta(
     grp_base,
@@ -352,6 +461,7 @@ def add_solar_pole_parts(
     parent_pv_fx=None,
     parent_ldr_led=None,
     parent_soc_led=None,
+    emit_decal=False,
 ):
     """Builds 1 v26.2 OEM standalone Solar LED street-light pole:
     - Stepped concrete anchor pedestal + bolted galvanized baseplate + 4 triangular weld gussets
@@ -551,7 +661,7 @@ def add_solar_pole_parts(
             parent=parent_soc_led,
             bevel=0.0,
         )
-    # Brass IP68 cable gland + rigid weatherproof conduit stub entering mast above enclosure
+    # Brass IP68 cable gland + PG lower gland + aluminum bracket gussets + compact junction box
     gland_p = _rot_z(px, py, base_z, -0.072, 0.032, enc_cz + 0.122, cz, sz)
     add_cyl(
         f"{prefix}_enc_gland",
@@ -564,6 +674,50 @@ def add_solar_pole_parts(
         parent=parent_static,
         smooth=False,
     )
+    _unwrap_into(
+        add_cable_gland(
+            f"{prefix}_pg_gland",
+            radius=0.011,
+            length=0.036,
+            loc=_rot_z(px, py, base_z, -0.072, -0.036, enc_cz - 0.116, cz, sz),
+            rot=(math.pi, 0.0, facing_rot_z),
+            mat_body=pal["brass"],
+            mat_nut=pal["steel_dark"],
+            parent=parent_static,
+        ),
+        parent_static,
+    )
+    for g_tag, g_lz in (("hi", enc_cz + 0.075), ("lo", enc_cz - 0.075)):
+        add_box(
+            f"{prefix}_alu_gus_{g_tag}",
+            (0.038, 0.016, 0.032),
+            _rot_z(px, py, base_z, -0.036, 0.0, g_lz, cz, sz),
+            rot=(0.0, 0.0, facing_rot_z),
+            mat=pal["brushed_alu"],
+            parent=parent_static,
+            bevel=0.0,
+        )
+    add_box(
+        f"{prefix}_mast_jbox",
+        (0.044, 0.064, 0.072),
+        _rot_z(px, py, base_z, -0.056, 0.0, 1.185, cz, sz),
+        rot=(0.0, 0.0, facing_rot_z),
+        mat=pal["ic_black"],
+        parent=parent_static,
+        bevel=0.0,
+    )
+    if emit_decal:
+        add_decal_plate(
+            f"decal_{prefix}_spec",
+            0.112,
+            0.054,
+            loc=_rot_z(px, py, base_z, -0.159, 0.004, enc_cz - 0.052, cz, sz),
+            rot=(math.pi * 0.5, 0.0, facing_rot_z - math.pi * 0.5),
+            mat=mat_decal_m03,
+            uv_rect=uv_m03["pole_spec"],
+            parent=parent_static,
+            offset=0.002,
+        )
     stub_pts = [
         _rot_z(px, py, base_z, -0.072, 0.032, enc_cz + 0.128, cz, sz),
         _rot_z(px, py, base_z, -0.066, 0.028, enc_cz + 0.174, cz, sz),
@@ -1080,9 +1234,20 @@ add_box(
     bevel=0.0,
 )
 
-# Poles P1 & P2 flanking Panggung plaza (zero roof/deck collision)
-add_solar_pole_parts("p1", -2.38, 0.16, GROUND_Z, 0.45, grp_stage, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
-add_solar_pole_parts("p2", -0.46, 0.20, GROUND_Z, 2.45, grp_stage, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
+# Stage zone plaque on front plinth face left of stairs + Poles P1 & P2
+add_decal_plate(
+    "decal_stage_zone",
+    0.32,
+    0.14,
+    loc=(STG_X - 0.64, STG_Y - 0.560, GROUND_Z + 0.095),
+    rot=(math.pi * 0.5, 0.0, 0.0),
+    mat=mat_decal_m03,
+    uv_rect=uv_m03["stage_zone"],
+    parent=grp_stage,
+    offset=0.002,
+)
+add_solar_pole_parts("p1", -2.38, 0.16, GROUND_Z, 0.45, grp_stage, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp, emit_decal=True)
+add_solar_pole_parts("p2", -0.46, 0.20, GROUND_Z, 2.45, grp_stage, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp, emit_decal=True)
 merge_static_children(grp_stage)
 ground_to_z(grp_stage, GROUND_Z)
 tag_part_meta(
@@ -1399,9 +1564,20 @@ for bi, (bx, by) in enumerate(((-1.76, -1.36), (-1.94, -1.36), (1.76, -1.36), (1
         parent=grp_park,
     )
 
-# Poles P5 & P6 flanking the 4 parking bays
-add_solar_pole_parts("p5", -1.92, -1.66, GROUND_Z + 0.06, 0.55, grp_park, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
-add_solar_pole_parts("p6", 1.92, -1.66, GROUND_Z + 0.06, 2.59, grp_park, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp)
+# Parking bay decal + Poles P5 & P6 flanking the 4 parking bays
+add_decal_plate(
+    "decal_parkir_bay",
+    0.58,
+    0.28,
+    loc=(-0.42, -1.26, GROUND_Z + 0.060),
+    rot=(0.0, 0.0, 0.0),
+    mat=mat_decal_m03,
+    uv_rect=uv_m03["parkir_bay"],
+    parent=grp_park,
+    offset=0.002,
+)
+add_solar_pole_parts("p5", -1.92, -1.66, GROUND_Z + 0.06, 0.55, grp_park, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp, emit_decal=True)
+add_solar_pole_parts("p6", 1.92, -1.66, GROUND_Z + 0.06, 2.59, grp_park, grp_lamps, grp_cones, grp_pv_fx_tmp, grp_ldr_tmp, grp_soc_tmp, emit_decal=True)
 merge_static_children(grp_park)
 ground_to_z(grp_park, GROUND_Z)
 tag_part_meta(
