@@ -11,7 +11,7 @@
         "http://localhost/plc-studio/index.html",
         "http://localhost/twin/index.html"
       ],
-      "numberOfRuns": 1
+      "numberOfRuns": 3
     },
     "assert": {
       "assertions": {

@@ -45,6 +45,6 @@
 - [JUPAMU Publication DOI 10.66031/jupamu.v1i3.297](https://doi.org/10.66031/jupamu.v1i3.297): Co-authored community-service study on six solar-powered LED lighting points at RTH Cingkrang (~11 to 12 hours per night over ~1 week test).
 - [UII DSpace Thesis Archive](https://dspace.uii.ac.id/handle/123456789/58423): Solar 4G LTE paddy field telemetry (FC-28 93.34% moisture accuracy, n = 50, Table 5.1; 12 V 7 Ah SLA + PWM SCC + XL4015).
 - [ETS TOEFL ITP 590 Certificate (PDF)](https://oktafianbp.github.io/assets/docs/TOEFL_ITP_590_Silver_Certificate_Public.pdf): Silver Cert. No. 1507638 (07 Oct 2025, Overall CEFR B2, Listening 63/68 C1).
-- [GitHub](https://github.com/oktafianbp): Canonical repositories | [GitLab](https://gitlab.com/oktafianbp) | [LinkedIn](https://www.linkedin.com/in/oktafianbp) | Email: ooktafian77@gmail.com.
+- [GitHub](https://github.com/oktafianbp): Canonical repositories | [LinkedIn](https://www.linkedin.com/in/oktafianbp) | Email: ooktafian77@gmail.com.
 
-Manifest Digest (SHA-256): 494dcbee25df | Pages: 52 HTML (+2 WASM) | Version: 2.1.0
+Manifest Digest (SHA-256): 8262eccea895 | Pages: 52 HTML (+2 WASM) | Version: 2.1.0

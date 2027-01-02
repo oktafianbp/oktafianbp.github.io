@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="group" aria-labelledby="svg-title-04 svg-desc-04" class="obp-reactive-svg" data-schematic-id="04" data-scene="pbr-enterprise-sha256">
-<title id="svg-title-04">04 Enterprise Cost Governance &amp; Tamper-Evident Audit Architecture - STATUS: AS-BUILT + PROPOSED REV B</title>
-<desc id="svg-desc-04">SoD RBAC, HTTP 409 OCC, Integer Arithmetic &amp; Append-Only SHA-256 Chain. Source: Anonymized Reference Architecture (Laravel 11 / MySQL 8.0 / OWASP Top 10) | Units: BIPM SI (%). Controls: Separation of Duties (SoD), Strong SHA-256 ETag (-85% payload), HTTP 409 OCC &amp; HTTP 422 immutable status lock</desc>
+<title id="svg-title-04">04 Enterprise Cost Governance &amp; Audit Architecture - STATUS: AS-BUILT + REV B</title>
+<desc id="svg-desc-04">SoD RBAC, HTTP 409 OCC, Int Math &amp; Append-Only SHA-256 Chain. Src: Anonymized Ref Architecture (Laravel 11 / MySQL 8.0 / OWASP) | BIPM SI (%). Controls: SoD RBAC, Strong SHA-256 ETag (-85%), HTTP 409 OCC &amp; HTTP 422 lock</desc>
 <defs>
 <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECE8" stroke-width="0.65"/>
@@ -17,143 +17,203 @@
 <marker id="arrs-red" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#9F1239"/></marker>
 </defs>
 <rect x="0" y="0" width="960" height="560" fill="#FAFBF9"/>
-<rect x="0" y="56" width="960" height="452" fill="url(#bp-grid)"/>
-<rect x="1" y="1" width="958" height="558" rx="6" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="1" y="1" width="958" height="55" rx="6" fill="#FFFFFF"/>
-<line x1="1" y1="56" x2="959" y2="56" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="16" y="12" width="38" height="32" rx="5" fill="#0B5D4E"/>
-<text x="35" y="33" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">04</text>
-<text x="64" y="26" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="700" fill="#0F172A">Enterprise Cost Governance &amp; Tamper-Evident Audit Architecture</text>
-<text x="64" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#334155">SoD RBAC, HTTP 409 OCC, Integer Arithmetic &amp; Append-Only SHA-256 Chain</text>
-<rect x="713.4" y="14" width="228.6" height="28" rx="14" fill="#FFFBEB" stroke="#78350F" stroke-width="1.4"/>
-<text x="827.7" y="31.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#78350F">STATUS: AS-BUILT + PROPOSED REV B</text>
+<rect x="15" y="61" width="930" height="435" fill="url(#bp-grid)"/>
+<rect x="1" y="1" width="958" height="558" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="1" y="1" width="958" height="47" rx="4" fill="#FFFFFF"/>
+<line x1="1" y1="48" x2="959" y2="48" stroke="#CBD5E1" stroke-width="1.1"/>
+<rect x="15" y="9" width="36" height="30" rx="5" fill="#0B5D4E"/>
+<text x="33" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">04</text>
+<text x="60" y="21.5" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A">Enterprise Cost Governance &amp; Audit Architecture</text>
+<text x="60" y="38.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">SoD RBAC, HTTP 409 OCC, Int Math &amp; Append-Only SHA-256 Chain</text>
+<rect x="735.0" y="11" width="210.0" height="26" rx="13" fill="#FFFBEB" stroke="#78350F" stroke-width="1.4"/>
+<text x="840.0" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#78350F">STATUS: AS-BUILT + REV B</text>
 <g id="layer-iso-grid" aria-hidden="true">
-<text x="93.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">1</text>
-<text x="248.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">2</text>
-<text x="402.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">3</text>
-<text x="557.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">4</text>
-<text x="712.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">5</text>
-<text x="866.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">6</text>
-<text x="8.0" y="142.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">A</text>
-<text x="8.0" y="284.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">B</text>
-<text x="8.0" y="425.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">C</text>
+<line x1="15" y1="61" x2="945" y2="61" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="496" x2="945" y2="496" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="509" x2="945" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="48" x2="15" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="945" y1="48" x2="945" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="73.1" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">1</text>
+<text x="73.1" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">1</text>
+<line x1="131.2" y1="48" x2="131.2" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="131.2" y1="496" x2="131.2" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="189.4" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">2</text>
+<text x="189.4" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">2</text>
+<line x1="247.5" y1="48" x2="247.5" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="247.5" y1="496" x2="247.5" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="305.6" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">3</text>
+<text x="305.6" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">3</text>
+<line x1="363.8" y1="48" x2="363.8" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="363.8" y1="496" x2="363.8" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="421.9" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">4</text>
+<text x="421.9" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">4</text>
+<line x1="480.0" y1="48" x2="480.0" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="480.0" y1="496" x2="480.0" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="538.1" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">5</text>
+<text x="538.1" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">5</text>
+<line x1="596.2" y1="48" x2="596.2" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="596.2" y1="496" x2="596.2" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="654.4" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">6</text>
+<text x="654.4" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">6</text>
+<line x1="712.5" y1="48" x2="712.5" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="712.5" y1="496" x2="712.5" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="770.6" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">7</text>
+<text x="770.6" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">7</text>
+<line x1="828.8" y1="48" x2="828.8" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="828.8" y1="496" x2="828.8" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="886.9" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">8</text>
+<text x="886.9" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">8</text>
+<text x="8.0" y="100.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">A</text>
+<text x="952.0" y="100.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">A</text>
+<line x1="1" y1="133.5" x2="15" y2="133.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="133.5" x2="959" y2="133.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="172.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">B</text>
+<text x="952.0" y="172.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">B</text>
+<line x1="1" y1="206.0" x2="15" y2="206.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="206.0" x2="959" y2="206.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="245.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">C</text>
+<text x="952.0" y="245.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">C</text>
+<line x1="1" y1="278.5" x2="15" y2="278.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="278.5" x2="959" y2="278.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="317.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">D</text>
+<text x="952.0" y="317.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">D</text>
+<line x1="1" y1="351.0" x2="15" y2="351.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="351.0" x2="959" y2="351.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="390.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">E</text>
+<text x="952.0" y="390.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">E</text>
+<line x1="1" y1="423.5" x2="15" y2="423.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="423.5" x2="959" y2="423.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="462.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">F</text>
+<text x="952.0" y="462.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">F</text>
 </g>
 <g id="layer-zones">
-<g data-layer="safety"><rect x="16.0" y="70.0" width="928.0" height="304.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="348.8" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">END-TO-END REQUEST, LOCKING &amp; CRYPTOGRAPHIC AUDIT FLOW</text></g>
+<g data-layer="safety"><rect x="16.0" y="70.0" width="928.0" height="286.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="340.7" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="73.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#334155">END-TO-END REQUEST, LOCKING &amp; CRYPTOGRAPHIC AUDIT FLOW</text></g>
+<g class="svg-legend-card" aria-label="Wire color legend">
+<rect x="16.0" y="364.0" width="928.0" height="28.0" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="24.0" y="381.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F172A">LEGEND (ISO 42010):</text>
+<rect x="156.0" y="373.5" width="10" height="8" rx="1.5" fill="#0B5D4E"/>
+<text x="170.0" y="381.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">SoD / ACID DB</text>
+<rect x="274.0" y="373.5" width="10" height="8" rx="1.5" fill="#1E40AF"/>
+<text x="288.0" y="381.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">API / HTTP 409/422</text>
+<rect x="428.0" y="373.5" width="10" height="8" rx="1.5" fill="#0F172A"/>
+<text x="442.0" y="381.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">SHA-256 / Int Math</text>
+<rect x="582.0" y="373.5" width="10" height="8" rx="1.5" fill="#78350F"/>
+<text x="596.0" y="381.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">Rev B KMS / WORM</text>
+<rect x="724.0" y="373.5" width="10" height="8" rx="1.5" fill="#9F1239"/>
+<text x="738.0" y="381.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">Immutable Boundary</text>
+</g>
 </g>
 <g id="layer-components">
-<g id="part-04-n1-sod_div_engineering" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="sod_div_engineering" data-iec-tag="-K1" data-sim-states="SOD_FLOW,ETAG_304,SOD_403" data-spec="1. Engineering (BOM/Spec) | 2. PPC (Routing/Schedule) | 3. Procurement (Vendor) | 4. Finance (Margin/FX) | 5. QA/Audit (Compliance) | 6. Management (Sign-Off) | 4 SoD Lifecycle States: | - DRAFT | - REVISION_REQUESTED | " aria-label="-K1 6-Division SoD Actors">
-<rect x="28.0" y="96.0" width="204.0" height="260.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
-<path d="M 28.0 120.0 L 28.0 102.0 Q 28.0 96.0 34.0 96.0 L 226.0 96.0 Q 232.0 96.0 232.0 102.0 L 232.0 120.0 Z" fill="#0B5D4E"/>
-<rect x="37.0" y="103.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="39.5" y1="108.0" x2="44.5" y2="108.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="52.0" y="111.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">6-Division SoD Actors</text>
-<text x="224.0" y="111.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">6 DIV SoD</text>
-<text x="38.0" y="136.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">1. Engineering (BOM/Spec)</text>
-<text x="38.0" y="151.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">2. PPC (Routing/Schedule)</text>
-<text x="38.0" y="167.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">3. Procurement (Vendor)</text>
-<text x="38.0" y="182.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">4. Finance (Margin/FX)</text>
-<text x="38.0" y="198.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">5. QA/Audit (Compliance)</text>
-<text x="38.0" y="213.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">6. Management (Sign-Off)</text>
-<text x="38.0" y="229.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">-----------------------</text>
-<text x="38.0" y="244.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">4 SoD Lifecycle States:</text>
-<text x="38.0" y="260.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - DRAFT</text>
-<text x="38.0" y="275.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - REVISION_REQUESTED</text>
-<text x="38.0" y="291.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - UNDER_REVIEW</text>
-<text x="38.0" y="306.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - APPROVED (422 Lock)</text>
-<text x="38.0" y="322.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">HTTP 403 Zero Self-Appr.</text>
+<g id="part-04-n1-sod_div_engineering" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="sod_div_engineering" data-iec-tag="-K1" data-sim-states="SOD_FLOW,ETAG_304,SOD_403" data-spec="1. Engineering (BOM) | 2. PPC (Routing) | 3. Procurement (Vnd) | 4. Finance (Margin) | 5. QA/Audit (Compl.) | 6. Management (Sign) | 4 Lifecycle States: | - DRAFT | - REVISION_REQ | - UNDER_REVIEW | - APPROVED (422) | HT" aria-label="-K1 6-Div SoD Actors">
+<rect x="28.0" y="92.0" width="204.0" height="252.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
+<path d="M 28.0 116.0 L 28.0 98.0 Q 28.0 92.0 34.0 92.0 L 226.0 92.0 Q 232.0 92.0 232.0 98.0 L 232.0 116.0 Z" fill="#0B5D4E"/>
+<rect x="37.0" y="99.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="39.5" y1="104.0" x2="44.5" y2="104.0" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="52.0" y="107.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">6-Div SoD Actors</text>
+<text x="225.0" y="108.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">SoD</text>
+<text x="38.0" y="131.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">1. Engineering (BOM)</text>
+<text x="38.0" y="146.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">2. PPC (Routing)</text>
+<text x="38.0" y="161.9" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">3. Procurement (Vnd)</text>
+<text x="38.0" y="177.1" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">4. Finance (Margin)</text>
+<text x="38.0" y="192.3" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">5. QA/Audit (Compl.)</text>
+<text x="38.0" y="207.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">6. Management (Sign)</text>
+<text x="38.0" y="222.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">--------------------</text>
+<text x="38.0" y="237.9" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">4 Lifecycle States:</text>
+<text x="38.0" y="253.1" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - DRAFT</text>
+<text x="38.0" y="268.3" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - REVISION_REQ</text>
+<text x="38.0" y="283.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - UNDER_REVIEW</text>
+<text x="38.0" y="298.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - APPROVED (422)</text>
+<text x="38.0" y="313.9" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">HTTP 403 No Self-Apr</text>
 </g>
 <g id="part-04-n2-http_304_etag_ring" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="http_304_etag_ring" data-iec-tag="-A2" data-sim-states="SOD_FLOW,ETAG_304,SOD_403" data-spec="OWASP Top 10 Guard | HTTP 409 OCC Conflict Check | HTTP 422 Approved Lock Gate | HTTP 403 SoD Self-Approve | Strong SHA-256 ETag (-85%) | Strict FormRequest Validation" aria-label="-A2 Laravel 11 API Gateway">
-<rect x="262.0" y="96.0" width="224.0" height="152.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
-<path d="M 262.0 120.0 L 262.0 102.0 Q 262.0 96.0 268.0 96.0 L 480.0 96.0 Q 486.0 96.0 486.0 102.0 L 486.0 120.0 Z" fill="#1E40AF"/>
-<rect x="271.0" y="103.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="273.5" y1="108.0" x2="278.5" y2="108.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="286.0" y="111.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">Laravel 11 API Gateway</text>
-<text x="478.0" y="111.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">API GATE</text>
-<text x="272.0" y="136.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">OWASP Top 10 Guard</text>
-<text x="272.0" y="153.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">HTTP 409 OCC Conflict Check</text>
-<text x="272.0" y="170.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">HTTP 422 Approved Lock Gate</text>
-<text x="272.0" y="187.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">HTTP 403 SoD Self-Approve</text>
-<text x="272.0" y="204.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Strong SHA-256 ETag (-85%)</text>
-<text x="272.0" y="221.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Strict FormRequest Validation</text>
+<rect x="262.0" y="92.0" width="224.0" height="150.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
+<path d="M 262.0 116.0 L 262.0 98.0 Q 262.0 92.0 268.0 92.0 L 480.0 92.0 Q 486.0 92.0 486.0 98.0 L 486.0 116.0 Z" fill="#1E40AF"/>
+<rect x="271.0" y="99.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="273.5" y1="104.0" x2="278.5" y2="104.0" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="286.0" y="107.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">Laravel 11 API Gateway</text>
+<text x="479.0" y="108.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">API</text>
+<text x="272.0" y="131.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">OWASP Top 10 Guard</text>
+<text x="272.0" y="148.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">HTTP 409 OCC Conflict Check</text>
+<text x="272.0" y="164.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">HTTP 422 Approved Lock Gate</text>
+<text x="272.0" y="181.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">HTTP 403 SoD Self-Approve</text>
+<text x="272.0" y="197.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Strong SHA-256 ETag (-85%)</text>
+<text x="272.0" y="214.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Strict FormRequest Validation</text>
 </g>
-<g id="part-04-n3-acid_base_dais" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="acid_base_dais" data-iec-tag="-K3" data-sim-states="SOD_FLOW,ETAG_304,SOD_403" data-spec="Zero IEEE-754 float drift | Exact minor-unit integer math | Deterministic BoQ rollups" aria-label="-K3 Fixed-Precision Integer Engine">
-<rect x="262.0" y="268.0" width="224.0" height="88.0" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-<path d="M 262.0 292.0 L 262.0 274.0 Q 262.0 268.0 268.0 268.0 L 480.0 268.0 Q 486.0 268.0 486.0 274.0 L 486.0 292.0 Z" fill="#0F172A"/>
-<rect x="271.0" y="275.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="273.5" y1="280.0" x2="278.5" y2="280.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="286.0" y="283.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">Fixed-Precision Integer Engine</text>
-<text x="478.0" y="283.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">INT MATH</text>
-<text x="272.0" y="308.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Zero IEEE-754 float drift</text>
-<text x="272.0" y="324.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Exact minor-unit integer math</text>
-<text x="272.0" y="340.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Deterministic BoQ rollups</text>
+<g id="part-04-n3-sod_div_engineering" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="sod_div_engineering" data-iec-tag="-K3" data-sim-states="SOD_FLOW,ETAG_304,SOD_403" data-spec="Zero IEEE-754 float drift | Exact minor-unit int math | Deterministic BoQ rollups" aria-label="-K3 Fixed-Precision Engine">
+<rect x="262.0" y="260.0" width="224.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+<path d="M 262.0 284.0 L 262.0 266.0 Q 262.0 260.0 268.0 260.0 L 480.0 260.0 Q 486.0 260.0 486.0 266.0 L 486.0 284.0 Z" fill="#0F172A"/>
+<rect x="271.0" y="267.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="273.5" y1="272.0" x2="278.5" y2="272.0" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="286.0" y="275.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">Fixed-Precision Engine</text>
+<text x="479.0" y="276.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">INT</text>
+<text x="272.0" y="299.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Zero IEEE-754 float drift</text>
+<text x="272.0" y="315.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Exact minor-unit int math</text>
+<text x="272.0" y="330.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Deterministic BoQ rollups</text>
 </g>
-<g id="part-04-n4-acid_base_dais" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="acid_base_dais" data-iec-tag="-K4" data-sim-states="SOD_FLOW,ETAG_304,SOD_403" data-spec="ACID Transactions | Row-Level Version | Columns (OCC Lock) | Tables: | - quotations | - line_items_int | - state_locks | - audit_hash_log | Normalized FK | Constraints Active" aria-label="-K4 MySQL 8.0 InnoDB">
-<rect x="524.0" y="96.0" width="192.0" height="260.0" rx="6" fill="#FFFFFF" stroke="#0B5D4E" stroke-width="1.5"/>
-<path d="M 524.0 120.0 L 524.0 102.0 Q 524.0 96.0 530.0 96.0 L 710.0 96.0 Q 716.0 96.0 716.0 102.0 L 716.0 120.0 Z" fill="#0B5D4E"/>
-<rect x="533.0" y="103.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="535.5" y1="108.0" x2="540.5" y2="108.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="548.0" y="111.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">MySQL 8.0 InnoDB</text>
-<text x="708.0" y="111.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">ACID DB</text>
-<text x="534.0" y="136.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">ACID Transactions</text>
-<text x="534.0" y="152.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Row-Level Version</text>
-<text x="534.0" y="169.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Columns (OCC Lock)</text>
-<text x="534.0" y="185.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">-------------------</text>
-<text x="534.0" y="202.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Tables:</text>
-<text x="534.0" y="218.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - quotations</text>
-<text x="534.0" y="235.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - line_items_int</text>
-<text x="534.0" y="251.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - state_locks</text>
-<text x="534.0" y="268.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - audit_hash_log</text>
-<text x="534.0" y="284.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">-------------------</text>
-<text x="534.0" y="301.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Normalized FK</text>
-<text x="534.0" y="317.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Constraints Active</text>
+<g id="part-04-n4-acid_base_dais" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="acid_base_dais" data-iec-tag="-K4" data-sim-states="SOD_FLOW,ETAG_304,SOD_403" data-spec="ACID Transactions | Row-Level Version | Cols (OCC Lock) | Tables: | - quotations | - line_items_int | - state_locks | - audit_hash_log | Normalized FK | Constraints Active" aria-label="-K4 MySQL 8.0 DB">
+<rect x="524.0" y="92.0" width="192.0" height="252.0" rx="6" fill="#FFFFFF" stroke="#0B5D4E" stroke-width="1.5"/>
+<path d="M 524.0 116.0 L 524.0 98.0 Q 524.0 92.0 530.0 92.0 L 710.0 92.0 Q 716.0 92.0 716.0 98.0 L 716.0 116.0 Z" fill="#0B5D4E"/>
+<rect x="533.0" y="99.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="535.5" y1="104.0" x2="540.5" y2="104.0" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="548.0" y="107.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">MySQL 8.0 DB</text>
+<text x="709.0" y="108.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">ACID</text>
+<text x="534.0" y="131.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">ACID Transactions</text>
+<text x="534.0" y="147.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Row-Level Version</text>
+<text x="534.0" y="163.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Cols (OCC Lock)</text>
+<text x="534.0" y="179.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">------------------</text>
+<text x="534.0" y="195.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Tables:</text>
+<text x="534.0" y="211.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - quotations</text>
+<text x="534.0" y="227.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - line_items_int</text>
+<text x="534.0" y="243.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - state_locks</text>
+<text x="534.0" y="259.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - audit_hash_log</text>
+<text x="534.0" y="275.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">------------------</text>
+<text x="534.0" y="291.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Normalized FK</text>
+<text x="534.0" y="307.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Constraints Active</text>
 </g>
-<g id="part-04-n5-sha256_audit_vault" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="sha256_audit_vault" data-iec-tag="-K5" data-sim-states="LOCK_422,OCC_409,SOD_403" data-spec="SHA-256 Link Formula: | H(n) = SHA256( | prev_hash || | canonical_payload | || actor || ts | ) | Detects application- | level silent edits | on locked pricing | records &amp; approvals." aria-label="-K5 Append-Only Hash Chain">
-<rect x="744.0" y="96.0" width="188.0" height="260.0" rx="6" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.5"/>
-<path d="M 744.0 120.0 L 744.0 102.0 Q 744.0 96.0 750.0 96.0 L 926.0 96.0 Q 932.0 96.0 932.0 102.0 L 932.0 120.0 Z" fill="#0F172A"/>
-<polygon points="758.0,103.0 764.0,113.0 752.0,113.0" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="758.0" y1="106.5" x2="758.0" y2="110.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="768.0" y="111.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#FFFFFF">Append-Only Hash Chain</text>
-<text x="924.0" y="111.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">SHA-256</text>
-<text x="754.0" y="136.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">SHA-256 Link Formula:</text>
-<text x="754.0" y="153.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">H(n) = SHA256(</text>
-<text x="754.0" y="170.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  prev_hash ||</text>
-<text x="754.0" y="187.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  canonical_payload</text>
-<text x="754.0" y="204.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  || actor || ts</text>
-<text x="754.0" y="221.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">)</text>
-<text x="754.0" y="238.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">-------------------</text>
-<text x="754.0" y="255.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Detects application-</text>
-<text x="754.0" y="272.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">level silent edits</text>
-<text x="754.0" y="289.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">on locked pricing</text>
-<text x="754.0" y="306.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">records &amp; approvals.</text>
+<g id="part-04-n5-sha256_audit_vault" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="sha256_audit_vault" data-iec-tag="-K5" data-sim-states="LOCK_422,OCC_409,SOD_403" data-spec="SHA-256 Link: | H(n) = SHA256( | prev_hash || | canon_payload | || actor || ts | ) | Detects app-layer | silent edits on | locked pricing | records/approvals." aria-label="-K5 Hash Chain">
+<rect x="744.0" y="92.0" width="188.0" height="252.0" rx="6" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.5"/>
+<path d="M 744.0 116.0 L 744.0 98.0 Q 744.0 92.0 750.0 92.0 L 926.0 92.0 Q 932.0 92.0 932.0 98.0 L 932.0 116.0 Z" fill="#0F172A"/>
+<polygon points="758.0,99.0 764.0,109.0 752.0,109.0" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="758.0" y1="102.5" x2="758.0" y2="106.0" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="768.0" y="107.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#FFFFFF">Hash Chain</text>
+<text x="925.0" y="108.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">SHA256</text>
+<text x="754.0" y="131.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">SHA-256 Link:</text>
+<text x="754.0" y="148.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">H(n) = SHA256(</text>
+<text x="754.0" y="164.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  prev_hash ||</text>
+<text x="754.0" y="181.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  canon_payload</text>
+<text x="754.0" y="197.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  || actor || ts</text>
+<text x="754.0" y="214.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">)</text>
+<text x="754.0" y="230.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">------------------</text>
+<text x="754.0" y="247.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Detects app-layer</text>
+<text x="754.0" y="263.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">silent edits on</text>
+<text x="754.0" y="280.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">locked pricing</text>
+<text x="754.0" y="296.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">records/approvals.</text>
 </g>
-<g id="part-04-n6-sha256_hash_core_revb" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="sha256_hash_core_revb" data-iec-tag="NOTE" data-sim-states="LOCK_422,OCC_409,SOD_403" data-spec="Current As-Built Limitation : Unkeyed SHA-256 hash chain detects app-layer tampering, but a privileged DBA with direct DB write access could recompute the chain. Proposed Rev B Hardening    : Add KMS-backed HMAC signing " aria-label="HONEST LIMITATION &amp; REV B ROADMAP (CRYPTOGRAPHIC INTEGRITY BOUNDARY)">
-<rect x="16.0" y="390.0" width="928.0" height="104.0" rx="5" fill="#FFFBEB" stroke="#78350F" stroke-width="1.8" stroke-dasharray="5,3"/>
-<rect x="24.0" y="396.0" width="444.4" height="16.0" rx="3" fill="#78350F"/>
-<text x="30.0" y="407.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">HONEST LIMITATION &amp; REV B ROADMAP (CRYPTOGRAPHIC INTEGRITY BOUNDARY)</text>
-<text x="26.0" y="425.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#78350F">Current As-Built Limitation : Unkeyed SHA-256 hash chain detects app-layer tampering, but a</text>
-<text x="26.0" y="442.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#78350F">                              privileged DBA with direct DB write access could recompute the chain.</text>
-<text x="26.0" y="458.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#78350F">Proposed Rev B Hardening    : Add KMS-backed HMAC signing + WORM immutable audit storage +</text>
-<text x="26.0" y="475.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#78350F">                              periodic external cryptographic anchor (append-only witness).</text>
+<g id="part-04-n6-sha256_hash_core_revb" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="sha256_hash_core_revb" data-iec-tag="NOTE" data-sim-states="LOCK_422,OCC_409,SOD_403" data-spec="As-Built Limitation: Unkeyed SHA-256 chain detects app-layer edits; privileged DBA could recompute chain. Rev B Hardening    : Add KMS-backed HMAC signing + WORM immutable audit store + external witness anchor." aria-label="HONEST LIMITATION &amp; REV B ROADMAP (CRYPTOGRAPHIC INTEGRITY BOUNDARY)">
+<rect x="16.0" y="400.0" width="928.0" height="90.0" rx="5" fill="#FFFBEB" stroke="#78350F" stroke-width="1.8" stroke-dasharray="5,3"/>
+<rect x="24.0" y="406.0" width="428.8" height="17.0" rx="3" fill="#78350F"/>
+<text x="30.0" y="417.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">HONEST LIMITATION &amp; REV B ROADMAP (CRYPTOGRAPHIC INTEGRITY BOUNDARY)</text>
+<text x="26.0" y="437.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#78350F">As-Built Limitation: Unkeyed SHA-256 chain detects app-layer edits; privileged DBA could recompute chain.</text>
+<text x="26.0" y="453.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#78350F">Rev B Hardening    : Add KMS-backed HMAC signing + WORM immutable audit store + external witness anchor.</text>
 </g>
 </g>
 <g id="layer-wires">
 <g class="svg-wire-group" data-layer="control" data-sim-states="SOD_FLOW,ETAG_304,SOD_403">
-<path d="M 228.0 172.0 L 262.0 172.0" fill="none" stroke="#0B5D4E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<path d="M 232.0 168.0 L 262.0 168.0" fill="none" stroke="#0B5D4E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
 </g>
 <g class="svg-wire-group" data-layer="signal" data-sim-states="SOD_FLOW,ETAG_304,SOD_403">
-<path d="M 374.0 248.0 L 374.0 268.0" fill="none" stroke="#1E40AF" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrs-blue)" marker-end="url(#arr-blue)"/>
+<path d="M 374.0 242.0 L 374.0 260.0" fill="none" stroke="#1E40AF" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrs-blue)" marker-end="url(#arr-blue)"/>
 </g>
 <g class="svg-wire-group" data-layer="signal" data-sim-states="SOD_FLOW,ETAG_304,SOD_403">
-<path d="M 486.0 172.0 L 524.0 172.0" fill="none" stroke="#1E40AF" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrs-blue)" marker-end="url(#arr-blue)"/>
+<path d="M 486.0 168.0 L 524.0 168.0" fill="none" stroke="#1E40AF" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#arrs-blue)" marker-end="url(#arr-blue)"/>
 </g>
 <g class="svg-wire-group" data-layer="power" data-sim-states="SOD_FLOW,ETAG_304,SOD_403">
-<path d="M 486.0 312.0 L 524.0 312.0" fill="none" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<path d="M 486.0 302.0 L 524.0 302.0" fill="none" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-ink)"/>
 </g>
 <g class="svg-wire-group" data-layer="power" data-sim-states="SOD_FLOW,ETAG_304,SOD_403">
-<path d="M 716.0 226.0 L 744.0 226.0" fill="none" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-ink)"/>
+<path d="M 716.0 218.0 L 744.0 218.0" fill="none" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-ink)"/>
 </g>
 </g>
-<rect x="16" y="508" width="928" height="42" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="744" y1="508" x2="744" y2="550" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="744" y1="529" x2="944" y2="529" stroke="#CBD5E1" stroke-width="0.8"/>
-<text x="24" y="524.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" fill="#0F172A">Source: Anonymized Reference Architecture (Laravel 11 / MySQL 8.0 / OWASP Top 10) | Units: BIPM SI (%)</text>
-<text x="24" y="540.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" fill="#334155">Controls: Separation of Duties (SoD), Strong SHA-256 ETag (-85% payload), HTTP 409 OCC &amp; HTTP 422 immutable status lock</text>
-<text x="752" y="522.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#0B5D4E">OBP-ARC-04 · &amp;MA | SH 1/1 REV C</text>
-<text x="752" y="542.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" fill="#334155">ISO 7200 · ISO 42010 · C4 · OWASP ASVS</text>
+<rect x="15" y="511" width="930" height="46" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="704" y1="511" x2="704" y2="557" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="704" y1="534" x2="945" y2="534" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="23" y="527.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0F172A">Src: Anonymized Ref Architecture (Laravel 11 / MySQL 8.0 / OWASP) | BIPM SI (%)</text>
+<text x="23" y="546.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">Controls: SoD RBAC, Strong SHA-256 ETag (-85%), HTTP 409 OCC &amp; HTTP 422 lock</text>
+<text x="712" y="526.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0B5D4E">DWG-04 &amp;MA | REV D | 2027-01-02</text>
+<text x="712" y="546.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">ISO 7200 · ISO 42010 · C4 · OWASP ASVS</text>
 </svg>

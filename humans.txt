@@ -4,7 +4,6 @@ Education: Universitas Islam Indonesia (BAN-PT Unggul & IABEE, Washington Accord
 Location: Madiun, East Java, Indonesia
 Contact: ooktafian77@gmail.com
 GitHub: https://github.com/oktafianbp
-GitLab: https://gitlab.com/oktafianbp
 
 /* SITE */
 Architecture: Zero-framework static HTML5, CSS3 (oklch, @container, @starting-style, scroll()), vanilla ES5/ES6 JS

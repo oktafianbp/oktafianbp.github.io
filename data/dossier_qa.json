@@ -567,7 +567,6 @@
         "wawancara",
         "linkedin",
         "github",
-        "gitlab",
         "notion"
       ],
       "q_en": "Which CV PDF should HR download and how to schedule an interview?",
@@ -607,8 +606,8 @@
       ],
       "q_en": "What are the 5 standalone engineering web apps in Oktafian Engineering Portfolio?",
       "q_id": "Apa saja 5 aplikasi web teknik mandiri di dalam Oktafian Engineering Portfolio?",
-      "a_en": "Instead of burying tools inside one long landing page, v13.0 ships 5 dedicated interactive routes: (1) /scada/ (ISA-101 L1-L4 Control Room with Select-Before-Operate, ISA-18.2 7-state alarm matrix, Sparkplug B quality & SOE CSV export); (2) /plc-studio/ (synchronized IEC 61131-3 Ladder + SCL stepper, RS-485 timing & 10 commissioning missions); (3) /twin/ (3 interactive 3D PBR Blender CAD twins for PDKB, Solar LED & UII Paddy Telemetry); (4) /design-system/ (W3C DTCG tokens, APCA Lc checker, IEC symbols, 32-pkg SBOM); (5) /api-docs/ (live OpenAPI 3.1 + MCP console).",
-      "a_id": "Alih-alih memadati satu halaman panjang, v13.0 menghadirkan 5 aplikasi khusus: (1) /scada/ (Control Room ISA-101 L1-L4, SBO, matriks alarm 7-state ISA-18.2 & SOE CSV); (2) /plc-studio/ (eksekusi sinkron Ladder + SCL step-by-step, decoder Modbus RS-485 & 10 misi commissioning); (3) /twin/ (3 simulasi digital 3D PBR Blender CAD untuk PDKB, LED Surya & Sawah UII); (4) /design-system/ (token DTCG, pengukur APCA, simbol IEC & SBOM 32 paket); (5) /api-docs/ (konsol OpenAPI 3.1 + MCP).",
+      "a_en": "Instead of burying tools inside one long landing page, v13.0 ships 5 dedicated interactive routes: (1) /scada/ (ISA-101 L1-L4 Control Room with Select-Before-Operate, ISA-18.2 7-state alarm matrix, Sparkplug B quality & SOE CSV export); (2) /plc-studio/ (synchronized IEC 61131-3 Ladder + SCL stepper, RS-485 timing & 10 commissioning missions); (3) /twin/ (3 interactive 3D PBR Blender CAD twins for PDKB, Solar LED & UII Paddy Telemetry); (4) /design-system/ (W3C DTCG tokens, APCA Lc checker, IEC symbols, live CycloneDX 1.6 SBOM); (5) /api-docs/ (live OpenAPI 3.1 + MCP console).",
+      "a_id": "Alih-alih memadati satu halaman panjang, v13.0 menghadirkan 5 aplikasi khusus: (1) /scada/ (Control Room ISA-101 L1-L4, SBO, matriks alarm 7-state ISA-18.2 & SOE CSV); (2) /plc-studio/ (eksekusi sinkron Ladder + SCL step-by-step, decoder Modbus RS-485 & 10 misi commissioning); (3) /twin/ (3 simulasi digital 3D PBR Blender CAD untuk PDKB, LED Surya & Sawah UII); (4) /design-system/ (token DTCG, pengukur APCA, simbol IEC & SBOM CycloneDX 1.6); (5) /api-docs/ (konsol OpenAPI 3.1 + MCP).",
       "citations": [
         {
           "label": "Open /scada/",

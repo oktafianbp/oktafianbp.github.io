@@ -1859,6 +1859,88 @@ def main() -> int:
                     dead_cnt = p_f4.evaluate("() => document.querySelectorAll('canvas[data-3d-scene]').length")
                     if dead_cnt != 0:
                         failures.append(f"Gate 33.10 dead legacy canvas[data-3d-scene] found ({dead_cnt}) on {dead_route}")
+
+                # 34-37 (DCV-020): Pre-init lighting wake, mobile 375x812 showcase header, /design-system/ OG, R-10 backdropFilter
+                p_f4.set_viewport_size({"width": 1280, "height": 800})
+                p_f4.goto(f"{base_url}/3d-showcase/index.html", wait_until="networkidle")
+                p_f4.evaluate("() => window.scrollTo(0, 0)")
+                p_f4.wait_for_timeout(120)
+                pre_mode = p_f4.evaluate("() => ({ scrollY: window.scrollY, mode: document.querySelector('[data-pbr-lighting]')?.getAttribute('data-lighting-mode') || '' })")
+                p_f4.click("[data-pbr-lighting]")
+                try:
+                    p_f4.wait_for_function(
+                        "(prev) => { const el = document.querySelector('[data-pbr-lighting]'); return Boolean(el && el.getAttribute('data-lighting-mode') !== prev); }",
+                        arg=pre_mode["mode"],
+                        timeout=8000,
+                    )
+                    light_cycled = True
+                except Exception:
+                    light_cycled = False
+                post_mode = p_f4.evaluate("() => document.querySelector('[data-pbr-lighting]')?.getAttribute('data-lighting-mode') || ''")
+                if not (pre_mode["scrollY"] == 0 and pre_mode["mode"] == "studio_pbr" and light_cycled and post_mode == "daylight_5600k"):
+                    failures.append(f"Gate 34 pre-init [data-pbr-lighting] wake/cycle failed: pre={pre_mode}, post={post_mode!r}, cycled={light_cycled}")
+
+                rail_bf = p_f4.evaluate("() => { const r = document.querySelector('.studio-jump-rail'); if (!r) return 'MISSING'; const cs = getComputedStyle(r); return cs.backdropFilter || cs.webkitBackdropFilter || 'none'; }")
+                if rail_bf != "none":
+                    failures.append(f"Gate 37 R-10 .studio-jump-rail backdropFilter expected 'none', got: {rail_bf!r}")
+
+                p_f4.set_viewport_size({"width": 375, "height": 812})
+                p_f4.wait_for_timeout(120)
+                mob_hdr = p_f4.evaluate("""() => {
+                    const hdr = document.querySelector('header.site-header');
+                    const hr = hdr ? hdr.getBoundingClientRect() : null;
+                    const ov = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+                    return { hdrH: hr ? Math.round(hr.height) : 999, overflowX: ov };
+                }""")
+                if not (mob_hdr["hdrH"] <= 56 and mob_hdr["overflowX"] <= 0):
+                    failures.append(f"Gate 35 mobile 375x812 /3d-showcase/ header/overflow failed: {mob_hdr}")
+
+                p_f4.set_viewport_size({"width": 1280, "height": 800})
+                p_f4.goto(f"{base_url}/design-system/index.html", wait_until="networkidle")
+                ds_og = p_f4.evaluate("() => document.querySelector('meta[property=\"og:image\"]')?.getAttribute('content') || ''")
+                if "assets/og/og-design-system.png" not in ds_og:
+                    failures.append(f"Gate 36 /design-system/ og:image expected assets/og/og-design-system.png, got: {ds_og!r}")
+
+                # 38-40 (H4 v3.9.0): CAD Edges toggle (+0 dc), Home scrollHeight reduction, Showcase ATF 1280x800 + BOM filter
+                p_f4.set_viewport_size({"width": 1280, "height": 800})
+                p_f4.goto(f"{base_url}/index.html", wait_until="networkidle")
+                p_f4.wait_for_timeout(120)
+                home_scroll_h = p_f4.evaluate("() => document.documentElement.scrollHeight")
+                if home_scroll_h > 14500:
+                    failures.append(f"Gate 39 Home desktop scrollHeight expected <= 14500 px (down from 17066 px), got: {home_scroll_h} px")
+
+                p_f4.goto(f"{base_url}/3d-showcase/index.html", wait_until="networkidle")
+                p_f4.evaluate("() => window.scrollTo(0, 0)")
+                p_f4.wait_for_timeout(150)
+                stage1_top = p_f4.evaluate("() => Math.round(document.getElementById('showcase-3d-motor')?.getBoundingClientRect().top || 9999)")
+                if stage1_top >= 560:
+                    failures.append(f"Gate 40 /3d-showcase/ 1280x800 Model 01 stage1Top expected < 560 px (ATF), got: {stage1_top} px")
+
+                # Wake Model 01, switch to CAD View tab, verify [data-pbr-cad-edges] cycle & dc <= 42
+                p_f4.click("#showcase-3d-motor")
+                p_f4.wait_for_function("() => Boolean(window.OBP3D_PBR && window.OBP3D_PBR.getStats().perSlot && window.OBP3D_PBR.getStats().perSlot['showcase-3d-motor'] && window.OBP3D_PBR.getStats().perSlot['showcase-3d-motor'].loaded)", timeout=15000)
+                p_f4.click("#showcase-3d-motor-tab-cad")
+                p_f4.wait_for_timeout(80)
+                edge_sel = '[data-pbr-cad-edges="showcase-3d-motor"]'
+                p_f4.click(edge_sel)
+                p_f4.wait_for_timeout(80)
+                st_contrast = p_f4.evaluate("() => window.OBP3D_PBR.getStats().perSlot['showcase-3d-motor']")
+                p_f4.click(edge_sel)
+                p_f4.wait_for_timeout(80)
+                st_off = p_f4.evaluate("() => window.OBP3D_PBR.getStats().perSlot['showcase-3d-motor']")
+                if not (st_contrast and st_contrast.get("cadEdgesMode") == "contrast" and st_off and st_off.get("cadEdgesMode") == "off" and (st_contrast.get("drawCalls") or 0) <= 42):
+                    failures.append(f"Gate 38 CAD Edges toggle / dc<=42 failed: contrast={st_contrast}, off={st_off}")
+
+                # Verify BOM category filter pills on Parts & BOM tab
+                p_f4.click("#showcase-3d-motor-tab-bom")
+                p_f4.wait_for_timeout(150)
+                bom_chk = p_f4.evaluate("""() => {
+                    const bar = document.querySelector('#showcase-3d-motor-panel-bom .pbr-bom-filter-bar');
+                    const btns = bar ? Array.from(bar.querySelectorAll('button:not(:disabled)')) : [];
+                    return { hasBar: Boolean(bar), activeBtns: btns.length };
+                }""")
+                if not (bom_chk["hasBar"] and bom_chk["activeBtns"] >= 2):
+                    failures.append(f"Gate 40 BOM category filter bar missing or inactive: {bom_chk}")
             finally:
                 ctx_f4.close()
 
@@ -1876,13 +1958,16 @@ def main() -> int:
             print("  -", f)
         return 1
     print(
-        "PLAYWRIGHT_BREAK_UI_V36_1: 33/33 GATES 100% PASS "
-        "(11 viewports x 2 themes 0px overflow, 1366x768 ATF, >=44px mobile drawer, "
+        f"PLAYWRIGHT_BREAK_UI_V39_0: 40/40 GATES 100% PASS "
+        f"(home_scrollHeight={home_scroll_h}px, showcase_stage1Top={stage1_top}px, "
+        "11 viewports x 2 themes 0px overflow, 1366x768 ATF, >=44px mobile drawer, "
         "Hero OT-IT bus SIM TRIP, Drawflow Purdue, All-Skills HR Scan Table + Purdue L0-L4 Strip, "
         "Contact/.ics modal, G/S keys, Lab 02 sweep + Labs 08/09, Fuse.js, uPlot/Panzoom, axe-core 0 critical/serious, "
         "Tri-Modal ?view=pinout|photo + A4 @media print + 10/10 GLB Decode/Explode/Wireframe/X-Ray/Reset/Trace + "
         "Mobile 320/375px + Fase 4C Lock Gate + CAD 10-Gate Runtime Lock + Gate 33 Option W1 Workbench, "
-        "10-Model Sim Visual Delta, 6 ISA-101 HMI Screens, Fullscreen Split, Reduced-Motion, HR Opt-In & GLB 404 Recovery, 0 runtime errors)"
+        "10-Model Sim Visual Delta, 6 ISA-101 HMI Screens, Fullscreen Split, Reduced-Motion, HR Opt-In & GLB 404 Recovery, "
+        "Pre-init Lighting Wake, Mobile Showcase Header, Design-System OG Card, R-10 Rail Filter, CAD Edges +0dc, "
+        "Home Compact Scroll, Showcase 1280x800 ATF & BOM Filter, 0 runtime errors)"
     )
     return 0
 

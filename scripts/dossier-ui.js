@@ -240,6 +240,7 @@
   });
 
   // Interactive Before vs After Fault & Impact Split-Slider (#compare-lab).
+  var SVG_NS = "http://www.w3.org/2000/svg";
   var COMPARE_SCENARIOS = {
     motor: {
       delta: "Core 1 Modbus 500 ms deterministic / Core 0 Web HMI 10 ms tick",
@@ -247,13 +248,25 @@
         tag: "BEFORE · NAIVE SINGLE-LOOP + 50/5 A CT",
         title: "Blocking Network Stalls & CT Burden/ALF Saturation Risk at 180 A DOL (Sim)",
         stats: ["Blocking Wi-Fi/TCP stalls on single loop", "50/5 A CT burden/ALF saturation risk (Sim)", "220 VAC EMI garbles RS-485"],
-        svg: '<rect x="14" y="20" width="236" height="44" rx="6" fill="#450A0A" stroke="#F87171"/><text x="132" y="46" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="12">BLOCKING HTTP + MODBUS LOOP</text><polyline fill="none" stroke="#FCA5A5" stroke-width="2" points="16,96 72,96 86,74 102,112 120,76 142,108 184,96 246,96"/><text x="16" y="128" fill="#FECACA" font-family="monospace" font-size="11">180 A INRUSH -> SATURATION RISK (SIM)</text>'
+        svgNodes: [
+          ["rect", { x: 14, y: 20, width: 236, height: 44, rx: 6, fill: "#450A0A", stroke: "#F87171" }],
+          ["text", { x: 132, y: 46, "text-anchor": "middle", fill: "#FECACA", "font-family": "monospace", "font-size": 12 }, "BLOCKING HTTP + MODBUS LOOP"],
+          ["polyline", { fill: "none", stroke: "#FCA5A5", "stroke-width": 2, points: "16,96 72,96 86,74 102,112 120,76 142,108 184,96 246,96" }],
+          ["text", { x: 16, y: 128, fill: "#FECACA", "font-family": "monospace", "font-size": 11 }, "180 A INRUSH -> SATURATION RISK (SIM)"]
+        ]
       },
       after: {
         tag: "AFTER · DUAL-CORE ESP32 + 300/5 A CLASS 0.5 + 5 kV EL817",
         title: "Core 1 Modbus 500 ms Deterministic & Core 0 Web HMI 10 ms Tick",
         stats: ["10 ms Core 0 Web HMI / 500 ms Core 1", "300/5 A (1.67x vs 180 A; < 10% In caveat)", "7.0 s Bench Debounce + NVS Latch"],
-        svg: '<rect x="14" y="20" width="112" height="44" rx="6" fill="#064E3B" stroke="#34D399"/><text x="70" y="46" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="11">CORE 1: 500 ms</text><rect x="138" y="20" width="112" height="44" rx="6" fill="#0B5D4E" stroke="#5EEAD4"/><text x="194" y="46" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11">CORE 0: 10 ms</text><polyline fill="none" stroke="#34D399" stroke-width="2.2" points="16,104 54,104 68,78 96,94 148,96 246,96"/><text x="16" y="128" fill="#5EEAD4" font-family="monospace" font-size="11">AS-BUILT 25.64 A · TRIP @ 29.49 A</text>'
+        svgNodes: [
+          ["rect", { x: 14, y: 20, width: 112, height: 44, rx: 6, fill: "#064E3B", stroke: "#34D399" }],
+          ["text", { x: 70, y: 46, "text-anchor": "middle", fill: "#D1FAE5", "font-family": "monospace", "font-size": 11 }, "CORE 1: 500 ms"],
+          ["rect", { x: 138, y: 20, width: 112, height: 44, rx: 6, fill: "#0B5D4E", stroke: "#5EEAD4" }],
+          ["text", { x: 194, y: 46, "text-anchor": "middle", fill: "#FFFFFF", "font-family": "monospace", "font-size": 11 }, "CORE 0: 10 ms"],
+          ["polyline", { fill: "none", stroke: "#34D399", "stroke-width": 2.2, points: "16,104 54,104 68,78 96,94 148,96 246,96" }],
+          ["text", { x: 16, y: 128, fill: "#5EEAD4", "font-family": "monospace", "font-size": 11 }, "AS-BUILT 25.64 A · TRIP @ 29.49 A"]
+        ]
       }
     },
     pln: {
@@ -262,13 +275,25 @@
         tag: "BEFORE · SCHEDULED 20 kV FEEDER SHUTDOWN",
         title: "Planned Blackouts Across Regional 20 kV Distribution Feeders",
         stats: ["SAIDI: 14.00-25.00 min/cust", "SAIFI: 1.38-1.47x interruptions", "Zero continuity on disconnected load"],
-        svg: '<rect x="18" y="34" width="210" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="123" y="50" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIDI NO-PDKB: 98.75 min (5-mo)</text><rect x="18" y="72" width="196" height="24" rx="4" fill="#7F1D1D" stroke="#F87171"/><text x="116" y="88" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">SAIFI NO-PDKB: 7.15 (5-mo)</text><text x="18" y="124" fill="#FECACA" font-family="monospace" font-size="11">PLANNED DE-ENERGIZED BLACKOUT</text>'
+        svgNodes: [
+          ["rect", { x: 18, y: 34, width: 210, height: 24, rx: 4, fill: "#7F1D1D", stroke: "#F87171" }],
+          ["text", { x: 123, y: 50, "text-anchor": "middle", fill: "#FECACA", "font-family": "monospace", "font-size": 11 }, "SAIDI NO-PDKB: 98.75 min (5-mo)"],
+          ["rect", { x: 18, y: 72, width: 196, height: 24, rx: 4, fill: "#7F1D1D", stroke: "#F87171" }],
+          ["text", { x: 116, y: 88, "text-anchor": "middle", fill: "#FECACA", "font-family": "monospace", "font-size": 11 }, "SAIFI NO-PDKB: 7.15 (5-mo)"],
+          ["text", { x: 18, y: 124, fill: "#FECACA", "font-family": "monospace", "font-size": 11 }, "PLANNED DE-ENERGIZED BLACKOUT"]
+        ]
       },
       after: {
         tag: "AFTER · 20 kV PDKB LIVE-LINE (WINDOW A · 0 HSE/K3 INCIDENTS)",
         title: "Energized Maintenance Preserving 20 kV Feeder Continuity",
         stats: ["-53.4% SAIDI (Window A)", "-68.4% SAIFI (Window A)", "0 outages (utility & vendor standby)"],
-        svg: '<rect x="18" y="34" width="98" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="124" y="50" fill="#5EEAD4" font-family="monospace" font-size="11">PDKB: 45.97 min (-53.4%)</text><rect x="18" y="72" width="62" height="24" rx="4" fill="#0B5D4E" stroke="#34D399"/><text x="88" y="88" fill="#5EEAD4" font-family="monospace" font-size="11">SAIFI: 2.26 (-68.4%)</text><text x="18" y="124" fill="#5EEAD4" font-family="monospace" font-size="11">WINDOW A (5 MO) · 0 HSE/K3</text>'
+        svgNodes: [
+          ["rect", { x: 18, y: 34, width: 98, height: 24, rx: 4, fill: "#0B5D4E", stroke: "#34D399" }],
+          ["text", { x: 124, y: 50, fill: "#5EEAD4", "font-family": "monospace", "font-size": 11 }, "PDKB: 45.97 min (-53.4%)"],
+          ["rect", { x: 18, y: 72, width: 62, height: 24, rx: 4, fill: "#0B5D4E", stroke: "#34D399" }],
+          ["text", { x: 88, y: 88, fill: "#5EEAD4", "font-family": "monospace", "font-size": 11 }, "SAIFI: 2.26 (-68.4%)"],
+          ["text", { x: 18, y: 124, fill: "#5EEAD4", "font-family": "monospace", "font-size": 11 }, "WINDOW A (5 MO) · 0 HSE/K3"]
+        ]
       }
     },
     audit: {
@@ -277,13 +302,28 @@
         tag: "BEFORE · MANUAL SPREADSHEETS + IEEE-754 FLOAT",
         title: "Silent Overwrites, Rounding Drift & Unverified Approval State",
         stats: ["IEEE-754 multi-car rounding drift", "Mutable updated_at overwrites", "Full payload re-downloads"],
-        svg: '<rect x="16" y="32" width="224" height="32" rx="5" fill="#450A0A" stroke="#F87171"/><text x="128" y="52" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">UNHASHED ROW -> SILENT MUTATION</text><text x="16" y="92" fill="#FECACA" font-family="monospace" font-size="11">NO RBAC SEGREGATION LOCK</text><text x="16" y="120" fill="#FECACA" font-family="monospace" font-size="11">0.0001 FLOAT DRIFT X 2,000 UNITS</text>'
+        svgNodes: [
+          ["rect", { x: 16, y: 32, width: 224, height: 32, rx: 5, fill: "#450A0A", stroke: "#F87171" }],
+          ["text", { x: 128, y: 52, "text-anchor": "middle", fill: "#FECACA", "font-family": "monospace", "font-size": 11 }, "UNHASHED ROW -> SILENT MUTATION"],
+          ["text", { x: 16, y: 92, fill: "#FECACA", "font-family": "monospace", "font-size": 11 }, "NO RBAC SEGREGATION LOCK"],
+          ["text", { x: 16, y: 120, fill: "#FECACA", "font-family": "monospace", "font-size": 11 }, "0.0001 FLOAT DRIFT X 2,000 UNITS"]
+        ]
       },
       after: {
         tag: "AFTER · LARAVEL 11 ACID + SHA-256 CHAIN + HTTP 409/422",
         title: "Immutable Cryptographic Audit Trail & 394 Passing Tests",
         stats: ["O(1) SHA-256 tamper proof", "HTTP 409 OCC + HTTP 422 Lock", "-85% HTTP 304 ETag bandwidth"],
-        svg: '<rect x="16" y="32" width="66" height="32" rx="5" fill="#0B5D4E" stroke="#34D399"/><text x="49" y="52" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="10">GENESIS</text><line x1="82" y1="48" x2="100" y2="48" stroke="#34D399" stroke-width="2"/><rect x="100" y="32" width="66" height="32" rx="5" fill="#0B5D4E" stroke="#34D399"/><text x="133" y="52" text-anchor="middle" fill="#D1FAE5" font-family="monospace" font-size="10">SHA-256</text><line x1="166" y1="48" x2="184" y2="48" stroke="#34D399" stroke-width="2"/><rect x="184" y="32" width="66" height="32" rx="5" fill="#064E3B" stroke="#5EEAD4"/><text x="217" y="52" text-anchor="middle" fill="#5EEAD4" font-family="monospace" font-size="10">SEALED</text><text x="16" y="120" fill="#5EEAD4" font-family="monospace" font-size="11">394 PHPUNIT TESTS (&gt;6,255 ASSERTS)</text>'
+        svgNodes: [
+          ["rect", { x: 16, y: 32, width: 66, height: 32, rx: 5, fill: "#0B5D4E", stroke: "#34D399" }],
+          ["text", { x: 49, y: 52, "text-anchor": "middle", fill: "#D1FAE5", "font-family": "monospace", "font-size": 10 }, "GENESIS"],
+          ["line", { x1: 82, y1: 48, x2: 100, y2: 48, stroke: "#34D399", "stroke-width": 2 }],
+          ["rect", { x: 100, y: 32, width: 66, height: 32, rx: 5, fill: "#0B5D4E", stroke: "#34D399" }],
+          ["text", { x: 133, y: 52, "text-anchor": "middle", fill: "#D1FAE5", "font-family": "monospace", "font-size": 10 }, "SHA-256"],
+          ["line", { x1: 166, y1: 48, x2: 184, y2: 48, stroke: "#34D399", "stroke-width": 2 }],
+          ["rect", { x: 184, y: 32, width: 66, height: 32, rx: 5, fill: "#064E3B", stroke: "#5EEAD4" }],
+          ["text", { x: 217, y: 52, "text-anchor": "middle", fill: "#5EEAD4", "font-family": "monospace", "font-size": 10 }, "SEALED"],
+          ["text", { x: 16, y: 120, fill: "#5EEAD4", "font-family": "monospace", "font-size": 11 }, "394 PHPUNIT TESTS (>6,255 ASSERTS)"]
+        ]
       }
     }
   };
@@ -295,13 +335,13 @@
         tag: "SEBELUM · LOOP TUNGGAL + CT 50/5 A",
         title: "Hambatan Jaringan Memblokir & Risiko Saturasi Burden/ALF CT pada Start DOL 180 A (Sim)",
         stats: ["Hambatan blokir Wi-Fi/TCP loop tunggal", "Risiko saturasi burden/ALF CT 50/5 A (Sim)", "EMI 220 VAC mengganggu RS-485"],
-        svg: COMPARE_SCENARIOS.motor.before.svg
+        svgNodes: COMPARE_SCENARIOS.motor.before.svgNodes
       },
       after: {
         tag: "SESUDAH · ESP32 DUAL-CORE + CT 300/5 A KELAS 0,5 + EL817 5 kV",
         title: "Modbus Core 1 Deterministik 500 ms & Web HMI Core 0 Tick 10 ms",
         stats: ["HMI Web Core 0 10 ms / Core 1 500 ms", "CT 300/5 A (1,67x vs 180 A; catatan < 10% In)", "Debounce Bangku 7,0 s + Latch NVS"],
-        svg: COMPARE_SCENARIOS.motor.after.svg
+        svgNodes: COMPARE_SCENARIOS.motor.after.svgNodes
       }
     },
     pln: {
@@ -310,13 +350,13 @@
         tag: "SEBELUM · PEMADAMAN PENYULANG 20 kV TERJADWAL",
         title: "Pemadaman Terencana pada Penyulang Distribusi 20 kV Regional",
         stats: ["SAIDI: 14,00-25,00 mnt/plg", "SAIFI: 1,38-1,47x gangguan", "Nol kontinuitas saat penyulang padam"],
-        svg: COMPARE_SCENARIOS.pln.before.svg
+        svgNodes: COMPARE_SCENARIOS.pln.before.svgNodes
       },
       after: {
         tag: "SESUDAH · PDKB 20 kV BERTEGANGAN (JENDELA A · 0 INSIDEN HSE/K3)",
         title: "Pemeliharaan Bertegangan Menjaga Kontinuitas Penyulang 20 kV",
         stats: ["-53,4% SAIDI (Jendela A)", "-68,4% SAIFI (Jendela A)", "0 padam (siaga utilitas & vendor)"],
-        svg: COMPARE_SCENARIOS.pln.after.svg
+        svgNodes: COMPARE_SCENARIOS.pln.after.svgNodes
       }
     },
     audit: {
@@ -325,13 +365,13 @@
         tag: "SEBELUM · SPREADSHEET MANUAL + FLOAT IEEE-754",
         title: "Timpa Senyap, Drift Pembulatan & Status Persetujuan Tanpa Bukti",
         stats: ["Drift pembulatan float multi-gerbong", "Timpa kolom updated_at tanpa jejak", "Unduh ulang payload penuh"],
-        svg: COMPARE_SCENARIOS.audit.before.svg
+        svgNodes: COMPARE_SCENARIOS.audit.before.svgNodes
       },
       after: {
         tag: "SESUDAH · LARAVEL 11 ACID + RANTAI SHA-256 + HTTP 409/422",
         title: "Jejak Audit Kriptografi & 394 Tes Otomatis Lulus",
         stats: ["Verifikasi rantai SHA-256 O(1)", "HTTP 409 OCC + Kunci HTTP 422", "Hemat bandwidth HTTP 304 ETag -85%"],
-        svg: COMPARE_SCENARIOS.audit.after.svg
+        svgNodes: COMPARE_SCENARIOS.audit.after.svgNodes
       }
     }
   };
@@ -361,18 +401,42 @@
       .replace("UNHASHED ROW -> SILENT MUTATION", "BARIS TANPA HASH -> MUTASI SENYAP")
       .replace("NO RBAC SEGREGATION LOCK", "TANPA KUNCI PEMISAHAN RBAC")
       .replace("0.0001 FLOAT DRIFT X 2,000 UNITS", "DRIFT FLOAT 0,0001 X 2.000 UNIT")
-      .replace("394 PHPUNIT TESTS (&gt;6,255 ASSERTS)", "394 TES PHPUNIT (&gt;6.255 ASERSI)");
+      .replace("394 PHPUNIT TESTS (>6,255 ASSERTS)", "394 TES PHPUNIT (>6.255 ASERSI)");
   }
 
   function renderCompareCard(layerEl, data, sideClass) {
     if (!layerEl) return;
-    layerEl.innerHTML =
-      '<div class="cmp-card ' + sideClass + '">' +
-        '<span class="cmp-tag mono">' + data.tag + '</span>' +
-        '<h4>' + data.title + '</h4>' +
-        '<div class="cmp-stats mono">' + data.stats.map(function (s) { return "<span>" + s + "</span>"; }).join("") + '</div>' +
-        '<svg class="cmp-svg" viewBox="0 0 264 140" role="img" aria-label="' + data.title + '">' + localizeCmpSvg(data.svg) + '</svg>' +
-      '</div>';
+    var card = document.createElement("div");
+    card.className = "cmp-card " + sideClass;
+    var tag = document.createElement("span");
+    tag.className = "cmp-tag mono";
+    tag.textContent = data.tag;
+    var h4 = document.createElement("h4");
+    h4.textContent = data.title;
+    var stats = document.createElement("div");
+    stats.className = "cmp-stats mono";
+    data.stats.forEach(function (s) {
+      var sp = document.createElement("span");
+      sp.textContent = s;
+      stats.appendChild(sp);
+    });
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "cmp-svg");
+    svg.setAttribute("viewBox", "0 0 264 140");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", data.title);
+    (data.svgNodes || []).forEach(function (spec) {
+      var node = document.createElementNS(SVG_NS, spec[0]);
+      var attrs = spec[1] || {};
+      Object.keys(attrs).forEach(function (ak) { node.setAttribute(ak, String(attrs[ak])); });
+      if (spec[2] !== undefined) node.textContent = localizeCmpSvg(spec[2]);
+      svg.appendChild(node);
+    });
+    card.appendChild(tag);
+    card.appendChild(h4);
+    card.appendChild(stats);
+    card.appendChild(svg);
+    layerEl.replaceChildren(card);
   }
 
   function loadCompareCase(key) {

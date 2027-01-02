@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="group" aria-labelledby="svg-title-05 svg-desc-05" class="obp-reactive-svg" data-schematic-id="05" data-scene="pbr-plc-s71200">
-<title id="svg-title-05">05 Siemens S7-1200 Automated Milk-Filling &amp; Thermal Interlock PLC - STATUS: DERIVED FROM FIRMWARE</title>
-<desc id="svg-desc-05">CPU 1214C DC/DC/DC I/O Tag Allocation, Fail-Safe E-Stop &amp; Mutual Exclusion. Source: FB_MilkFillingLine.scl, FC_AnalogScaling.scl, s7_1200_io_tag_table.csv | Units: BIPM SI (V, s, °C, L). Verification: 10 IEC 61131-3 modules + 10,000-scan Python invariant fuzzer (Simulation: 0 conveyor/solenoid overlap states)</desc>
+<title id="svg-title-05">05 Siemens S7-1200 Milk-Filling &amp; Thermal Interlock PLC - STATUS: DERIVED FROM FIRMWARE</title>
+<desc id="svg-desc-05">CPU 1214C DC/DC/DC I/O Allocation, E-Stop &amp; Mutual Exclusion. Src: FB_MilkFillingLine.scl, FC_AnalogScaling.scl, io_tag_table.csv | BIPM SI (V, s, °C, L). Verif: 10 IEC 61131-3 modules + 10k-scan Python fuzzer (Sim: 0 conveyor/solenoid overlaps)</desc>
 <defs>
 <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECE8" stroke-width="0.65"/>
@@ -17,155 +17,220 @@
 <marker id="arrs-red" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#9F1239"/></marker>
 </defs>
 <rect x="0" y="0" width="960" height="560" fill="#FAFBF9"/>
-<rect x="0" y="56" width="960" height="452" fill="url(#bp-grid)"/>
-<rect x="1" y="1" width="958" height="558" rx="6" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="1" y="1" width="958" height="55" rx="6" fill="#FFFFFF"/>
-<line x1="1" y1="56" x2="959" y2="56" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="16" y="12" width="38" height="32" rx="5" fill="#0B5D4E"/>
-<text x="35" y="33" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">05</text>
-<text x="64" y="26" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="700" fill="#0F172A">Siemens S7-1200 Automated Milk-Filling &amp; Thermal Interlock PLC</text>
-<text x="64" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#334155">CPU 1214C DC/DC/DC I/O Tag Allocation, Fail-Safe E-Stop &amp; Mutual Exclusion</text>
-<rect x="722.0" y="14" width="220.0" height="28" rx="14" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.4"/>
-<text x="832.0" y="31.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#1E40AF">STATUS: DERIVED FROM FIRMWARE</text>
+<rect x="15" y="61" width="930" height="435" fill="url(#bp-grid)"/>
+<rect x="1" y="1" width="958" height="558" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="1" y="1" width="958" height="47" rx="4" fill="#FFFFFF"/>
+<line x1="1" y1="48" x2="959" y2="48" stroke="#CBD5E1" stroke-width="1.1"/>
+<rect x="15" y="9" width="36" height="30" rx="5" fill="#0B5D4E"/>
+<text x="33" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">05</text>
+<text x="60" y="21.5" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A">Siemens S7-1200 Milk-Filling &amp; Thermal Interlock PLC</text>
+<text x="60" y="38.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">CPU 1214C DC/DC/DC I/O Allocation, E-Stop &amp; Mutual Exclusion</text>
+<rect x="735.0" y="11" width="210.0" height="26" rx="13" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.4"/>
+<text x="840.0" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1E40AF">STATUS: DERIVED FROM FIRMWARE</text>
 <g id="layer-iso-grid" aria-hidden="true">
-<text x="93.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">1</text>
-<text x="248.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">2</text>
-<text x="402.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">3</text>
-<text x="557.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">4</text>
-<text x="712.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">5</text>
-<text x="866.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">6</text>
-<text x="8.0" y="142.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">A</text>
-<text x="8.0" y="284.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">B</text>
-<text x="8.0" y="425.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">C</text>
+<line x1="15" y1="61" x2="945" y2="61" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="496" x2="945" y2="496" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="509" x2="945" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="48" x2="15" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="945" y1="48" x2="945" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="73.1" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">1</text>
+<text x="73.1" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">1</text>
+<line x1="131.2" y1="48" x2="131.2" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="131.2" y1="496" x2="131.2" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="189.4" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">2</text>
+<text x="189.4" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">2</text>
+<line x1="247.5" y1="48" x2="247.5" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="247.5" y1="496" x2="247.5" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="305.6" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">3</text>
+<text x="305.6" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">3</text>
+<line x1="363.8" y1="48" x2="363.8" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="363.8" y1="496" x2="363.8" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="421.9" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">4</text>
+<text x="421.9" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">4</text>
+<line x1="480.0" y1="48" x2="480.0" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="480.0" y1="496" x2="480.0" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="538.1" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">5</text>
+<text x="538.1" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">5</text>
+<line x1="596.2" y1="48" x2="596.2" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="596.2" y1="496" x2="596.2" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="654.4" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">6</text>
+<text x="654.4" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">6</text>
+<line x1="712.5" y1="48" x2="712.5" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="712.5" y1="496" x2="712.5" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="770.6" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">7</text>
+<text x="770.6" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">7</text>
+<line x1="828.8" y1="48" x2="828.8" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="828.8" y1="496" x2="828.8" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="886.9" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">8</text>
+<text x="886.9" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">8</text>
+<text x="8.0" y="100.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">A</text>
+<text x="952.0" y="100.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">A</text>
+<line x1="1" y1="133.5" x2="15" y2="133.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="133.5" x2="959" y2="133.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="172.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">B</text>
+<text x="952.0" y="172.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">B</text>
+<line x1="1" y1="206.0" x2="15" y2="206.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="206.0" x2="959" y2="206.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="245.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">C</text>
+<text x="952.0" y="245.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">C</text>
+<line x1="1" y1="278.5" x2="15" y2="278.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="278.5" x2="959" y2="278.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="317.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">D</text>
+<text x="952.0" y="317.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">D</text>
+<line x1="1" y1="351.0" x2="15" y2="351.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="351.0" x2="959" y2="351.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="390.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">E</text>
+<text x="952.0" y="390.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">E</text>
+<line x1="1" y1="423.5" x2="15" y2="423.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="423.5" x2="959" y2="423.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="462.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">F</text>
+<text x="952.0" y="462.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">F</text>
 </g>
 <g id="layer-zones">
-<g data-layer="signal"><rect x="16.0" y="70.0" width="312.0" height="424.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="224.8" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">DIGITAL &amp; ANALOG INPUTS (%I / %IW)</text></g>
-<g data-layer="safety"><rect x="632.0" y="70.0" width="312.0" height="424.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="642.0" y="62.0" width="162.8" height="15.0" rx="3" fill="#FAFBF9"/><text x="648.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">INTERLOCKED OUTPUTS (%Q)</text></g>
+<g data-layer="signal"><rect x="16.0" y="70.0" width="312.0" height="420.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="219.7" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="73.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#334155">DIGITAL &amp; ANALOG INPUTS (%I / %IW)</text></g>
+<g data-layer="safety"><rect x="632.0" y="70.0" width="312.0" height="420.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="642.0" y="62.0" width="159.2" height="15.0" rx="3" fill="#FAFBF9"/><text x="648.0" y="73.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#334155">INTERLOCKED OUTPUTS (%Q)</text></g>
+<g class="svg-legend-card" aria-label="Wire color legend">
+<rect x="342.0" y="68.0" width="276.0" height="52.0" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
+<rect x="348.0" y="74.5" width="8" height="8" rx="1" fill="#0F172A"/>
+<text x="359.0" y="82.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F172A">BK:AC</text>
+<rect x="404.0" y="74.5" width="8" height="8" rx="1" fill="#B91C1C"/>
+<text x="415.0" y="82.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F172A">RD:Ctrl</text>
+<rect x="468.0" y="74.5" width="8" height="8" rx="1" fill="#EA580C"/>
+<text x="479.0" y="82.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F172A">OG:Intlk</text>
+<rect x="537.0" y="74.5" width="4" height="8" fill="#16A34A"/>
+<rect x="541.0" y="74.5" width="4" height="8" fill="#FACC15"/>
+<text x="548.0" y="82.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F172A">GNYE:PE</text>
+<rect x="348.0" y="89.5" width="9" height="8" rx="1" fill="#38BDF8" stroke="#0284C7" stroke-width="0.7"/>
+<text x="360.0" y="97.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1E40AF">LIGHT BLUE (N)</text>
+<rect x="456.0" y="89.5" width="9" height="8" rx="1" fill="#1E3A8A"/>
+<text x="468.0" y="97.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F172A">BU(Dark):24VDC</text>
+<text x="348.0" y="112.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">IEC 60204-1 Cl.13.2 &amp; IEC 60757:2021</text>
+</g>
 </g>
 <g id="layer-components">
-<g id="part-05-n1-plc_s71200_rack" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="plc_s71200_rack" data-iec-tag="-S1" data-sim-states="CONVEYING,FILLING" data-spec="24 VDC Momentary Start Command | Latches AUTO run sequence if E-Stop OK" aria-label="-S1 %I0.0  Start_PB (NO Pushbutton)">
+<g id="part-05-n1-plc_s71200_rack" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="plc_s71200_rack" data-iec-tag="-S1" data-sim-states="CONVEYING,FILLING" data-spec="24 VDC Momentary Start (BU) | Latches AUTO if E-Stop OK" aria-label="-S1 %I0.0  Start_PB (13-14 NO)">
 <rect x="28.0" y="90.0" width="288.0" height="66.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
 <path d="M 28.0 114.0 L 28.0 96.0 Q 28.0 90.0 34.0 90.0 L 310.0 90.0 Q 316.0 90.0 316.0 96.0 L 316.0 114.0 Z" fill="#0B5D4E"/>
 <rect x="37.0" y="97.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="39.5" y1="102.0" x2="44.5" y2="102.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="52.0" y="105.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%I0.0  Start_PB (NO Pushbutton)</text>
-<text x="308.0" y="105.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">DI</text>
-<text x="38.0" y="130.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">24 VDC Momentary Start Command</text>
-<text x="38.0" y="144.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Latches AUTO run sequence if E-Stop OK</text>
+<text x="52.0" y="105.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%I0.0  Start_PB (13-14 NO)</text>
+<text x="309.0" y="106.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">DI</text>
+<text x="38.0" y="129.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">24 VDC Momentary Start (BU)</text>
+<text x="38.0" y="144.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Latches AUTO if E-Stop OK</text>
 </g>
-<g id="part-05-n2-estop_i01_iso13850" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="estop_i01_iso13850" data-iec-tag="-K2" data-sim-states="ESTOP" data-spec="Hardwired Normally-Closed (NC) Contact | Logic 0 (wire break / press) drops ALL Q" aria-label="-K2 %I0.1  Stop_EStop_NC (Fail-Safe)">
+<g id="part-05-n2-estop_i01_iso13850" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="estop_i01_iso13850" data-iec-tag="-S2" data-sim-states="ESTOP" data-spec="NC Contact | TOR 95-96 NC | Logic 0 drops ALL %Q outs" aria-label="-S2 %I0.1  E-Stop NC (Fail-Safe)">
 <rect x="28.0" y="168.0" width="288.0" height="72.0" rx="6" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.5"/>
 <path d="M 28.0 192.0 L 28.0 174.0 Q 28.0 168.0 34.0 168.0 L 310.0 168.0 Q 316.0 168.0 316.0 174.0 L 316.0 192.0 Z" fill="#9F1239"/>
 <polygon points="42.0,175.0 48.0,185.0 36.0,185.0" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="42.0" y1="178.5" x2="42.0" y2="182.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="52.0" y="183.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%I0.1  Stop_EStop_NC (Fail-Safe)</text>
-<text x="308.0" y="183.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">NC SAFE</text>
-<text x="38.0" y="208.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Hardwired Normally-Closed (NC) Contact</text>
-<text x="38.0" y="222.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Logic 0 (wire break / press) drops ALL Q</text>
+<text x="52.0" y="183.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%I0.1  E-Stop NC (Fail-Safe)</text>
+<text x="309.0" y="184.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">NC SAFE</text>
+<text x="38.0" y="207.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">NC Contact | TOR 95-96 NC</text>
+<text x="38.0" y="222.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Logic 0 drops ALL %Q outs</text>
 </g>
-<g id="part-05-n3-sensor_i02_photoelectric" class="svg-interactive-part" tabindex="0" role="button" data-layer="signal" data-part="sensor_i02_photoelectric" data-iec-tag="-B3" data-sim-states="FILLING" data-spec="Detects bottle alignment at filling nozzle | Stops conveyor -&gt; starts 5 s fill dwell" aria-label="-B3 %I0.2  Bottle_Sensor (Photoelectric)">
+<g id="part-05-n3-sensor_i02_photoelectric" class="svg-interactive-part" tabindex="0" role="button" data-layer="signal" data-part="sensor_i02_photoelectric" data-iec-tag="-B3" data-sim-states="FILLING" data-spec="Detects bottle at fill nozzle | Stops belt -&gt; 5 s fill dwell" aria-label="-B3 %I0.2  Bottle_Sensor (Photo)">
 <rect x="28.0" y="252.0" width="288.0" height="66.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
 <path d="M 28.0 276.0 L 28.0 258.0 Q 28.0 252.0 34.0 252.0 L 310.0 252.0 Q 316.0 252.0 316.0 258.0 L 316.0 276.0 Z" fill="#1E40AF"/>
 <circle cx="42.0" cy="264.0" r="4.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="42.0" cy="264.0" r="1.4" fill="#FFFFFF"/>
-<text x="52.0" y="267.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%I0.2  Bottle_Sensor (Photoelectric)</text>
-<text x="308.0" y="267.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">DI</text>
-<text x="38.0" y="292.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Detects bottle alignment at filling nozzle</text>
-<text x="38.0" y="306.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Stops conveyor -&gt; starts 5 s fill dwell</text>
+<text x="52.0" y="267.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%I0.2  Bottle_Sensor (Photo)</text>
+<text x="309.0" y="268.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">DI</text>
+<text x="38.0" y="291.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Detects bottle at fill nozzle</text>
+<text x="38.0" y="306.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Stops belt -&gt; 5 s fill dwell</text>
 </g>
-<g id="part-05-n4-tank_thermal_level_loop" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="tank_thermal_level_loop" data-iec-tag="-B4" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="Raw 16-bit integer: 0-27648 counts | FC_AnalogScaling -&gt; Pasteurization °C" aria-label="-B4 %IW64  Tank_Temp_Raw (Analog AI0)">
+<g id="part-05-n4-tank_thermal_level_loop" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="tank_thermal_level_loop" data-iec-tag="-B4" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="16-bit raw: 0-27648 counts | FC_AnalogScaling -&gt; Temp °C" aria-label="-B4 %IW64  Tank_Temp_Raw (AI0)">
 <rect x="28.0" y="330.0" width="288.0" height="72.0" rx="6" fill="#FFFBEB" stroke="#78350F" stroke-width="1.5"/>
 <path d="M 28.0 354.0 L 28.0 336.0 Q 28.0 330.0 34.0 330.0 L 310.0 330.0 Q 316.0 330.0 316.0 336.0 L 316.0 354.0 Z" fill="#78350F"/>
 <line x1="36.0" y1="342.0" x2="40.0" y2="342.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="40.0" y1="342.0" x2="45.0" y2="338.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="45.0" y1="342.0" x2="48.0" y2="342.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="52.0" y="345.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%IW64  Tank_Temp_Raw (Analog AI0)</text>
-<text x="308.0" y="345.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">AI</text>
-<text x="38.0" y="370.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Raw 16-bit integer: 0-27648 counts</text>
-<text x="38.0" y="384.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">FC_AnalogScaling -&gt; Pasteurization °C</text>
+<text x="52.0" y="345.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%IW64  Tank_Temp_Raw (AI0)</text>
+<text x="309.0" y="346.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">AI</text>
+<text x="38.0" y="369.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">16-bit raw: 0-27648 counts</text>
+<text x="38.0" y="384.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">FC_AnalogScaling -&gt; Temp °C</text>
 </g>
-<g id="part-05-n5-tank_thermal_level_loop" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="tank_thermal_level_loop" data-iec-tag="-B5" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="Raw 16-bit integer: 0-27648 counts | FC_AnalogScaling -&gt; Tank Volume (L)" aria-label="-B5 %IW66  Tank_Level_Raw (Analog AI1)">
-<rect x="28.0" y="414.0" width="288.0" height="70.0" rx="6" fill="#FFFFFF" stroke="#78350F" stroke-width="1.5"/>
+<g id="part-05-n5-tank_thermal_level_loop" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="tank_thermal_level_loop" data-iec-tag="-B5" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="16-bit raw: 0-27648 counts | FC_AnalogScaling -&gt; Volume (L)" aria-label="-B5 %IW66  Tank_Level_Raw (AI1)">
+<rect x="28.0" y="414.0" width="288.0" height="68.0" rx="6" fill="#FFFFFF" stroke="#78350F" stroke-width="1.5"/>
 <path d="M 28.0 438.0 L 28.0 420.0 Q 28.0 414.0 34.0 414.0 L 310.0 414.0 Q 316.0 414.0 316.0 420.0 L 316.0 438.0 Z" fill="#78350F"/>
 <line x1="36.0" y1="426.0" x2="40.0" y2="426.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="40.0" y1="426.0" x2="45.0" y2="422.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="45.0" y1="426.0" x2="48.0" y2="426.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="52.0" y="429.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%IW66  Tank_Level_Raw (Analog AI1)</text>
-<text x="308.0" y="429.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">AI</text>
-<text x="38.0" y="454.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Raw 16-bit integer: 0-27648 counts</text>
-<text x="38.0" y="468.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">FC_AnalogScaling -&gt; Tank Volume (L)</text>
+<text x="52.0" y="429.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%IW66  Tank_Level_Raw (AI1)</text>
+<text x="309.0" y="430.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">AI</text>
+<text x="38.0" y="453.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">16-bit raw: 0-27648 counts</text>
+<text x="38.0" y="468.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">FC_AnalogScaling -&gt; Volume (L)</text>
 </g>
-<g id="part-05-n6-plc_s71200_rack" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="plc_s71200_rack" data-iec-tag="-A6" data-sim-states="CONVEYING,FILLING" data-spec="CPU 1214C DC/DC/DC | Supply: 24 VDC Regulated | IEC 61131-3 SCL Blocks: | - OB1 Main Cyclic Scan | - FB_MilkFillingLine | - FC_AnalogScaling | Safety Invariants: | 1. Q0.0 AND Q0.1 = 0 | (Strict Mutex) | 2. I0.1=0 -&gt; All" aria-label="-A6 Siemens S7-1200">
-<rect x="372.0" y="108.0" width="216.0" height="280.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
-<path d="M 372.0 132.0 L 372.0 114.0 Q 372.0 108.0 378.0 108.0 L 582.0 108.0 Q 588.0 108.0 588.0 114.0 L 588.0 132.0 Z" fill="#0B5D4E"/>
-<rect x="381.0" y="115.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="383.5" y1="120.0" x2="388.5" y2="120.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="396.0" y="123.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">Siemens S7-1200</text>
-<text x="580.0" y="123.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">24 VDC</text>
-<text x="382.0" y="148.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">CPU 1214C DC/DC/DC</text>
-<text x="382.0" y="163.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Supply: 24 VDC Regulated</text>
-<text x="382.0" y="179.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">-----------------------</text>
-<text x="382.0" y="194.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">IEC 61131-3 SCL Blocks:</text>
-<text x="382.0" y="210.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - OB1 Main Cyclic Scan</text>
-<text x="382.0" y="225.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - FB_MilkFillingLine</text>
-<text x="382.0" y="241.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> - FC_AnalogScaling</text>
-<text x="382.0" y="256.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">-----------------------</text>
-<text x="382.0" y="272.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Safety Invariants:</text>
-<text x="382.0" y="287.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> 1. Q0.0 AND Q0.1 = 0</text>
-<text x="382.0" y="303.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">    (Strict Mutex)</text>
-<text x="382.0" y="318.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> 2. I0.1=0 -&gt; All Q=0</text>
-<text x="382.0" y="334.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> 3. Q0.4 ON if T &lt; 63 °C</text>
-<text x="382.0" y="349.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A"> 4. Q0.6 ON if V &lt; 50 L</text>
+<g id="part-05-n6-plc_s71200_rack" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="plc_s71200_rack" data-iec-tag="-A6" data-sim-states="CONVEYING,FILLING" data-spec="1214C DC/DC/DC (24 VDC BU) | Term: L+ / M / PE (GNYE) | IEC 61131-3 SCL Blocks: | - OB1 Main Cyclic Scan | - FB_MilkFillingLine | - FC_AnalogScaling | Safety Invariants: | 1. Q0.0 AND Q0.1 = 0 | (Strict Mutex) | 2. I0.1=" aria-label="-A6 S7-1200 CPU">
+<rect x="372.0" y="128.0" width="216.0" height="266.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
+<path d="M 372.0 152.0 L 372.0 134.0 Q 372.0 128.0 378.0 128.0 L 582.0 128.0 Q 588.0 128.0 588.0 134.0 L 588.0 152.0 Z" fill="#0B5D4E"/>
+<rect x="381.0" y="135.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="383.5" y1="140.0" x2="388.5" y2="140.0" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="396.0" y="143.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">S7-1200 CPU</text>
+<text x="581.0" y="144.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">24VDC</text>
+<text x="382.0" y="167.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">1214C DC/DC/DC (24 VDC BU)</text>
+<text x="382.0" y="182.3" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Term: L+ / M / PE (GNYE)</text>
+<text x="382.0" y="197.1" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">-----------------------</text>
+<text x="382.0" y="211.9" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">IEC 61131-3 SCL Blocks:</text>
+<text x="382.0" y="226.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - OB1 Main Cyclic Scan</text>
+<text x="382.0" y="241.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - FB_MilkFillingLine</text>
+<text x="382.0" y="256.3" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> - FC_AnalogScaling</text>
+<text x="382.0" y="271.1" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">-----------------------</text>
+<text x="382.0" y="285.9" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Safety Invariants:</text>
+<text x="382.0" y="300.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> 1. Q0.0 AND Q0.1 = 0</text>
+<text x="382.0" y="315.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">    (Strict Mutex)</text>
+<text x="382.0" y="330.3" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> 2. I0.1=0 -&gt; All Q=0</text>
+<text x="382.0" y="345.1" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> 3. Q0.4 ON if T &lt; 63 °C</text>
+<text x="382.0" y="359.9" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A"> 4. Q0.6 ON if V &lt; 50 L</text>
 </g>
 <g id="part-05-n7-plc_s71200_rack" class="svg-interactive-part" tabindex="0" role="button" data-layer="signal" data-part="plc_s71200_rack" data-iec-tag="NOTE" data-sim-states="CONVEYING,FILLING" data-spec="10 SCL modules verified 10,000-scan Python fuzzer 0 Q0.0/Q0.1 overlap states" aria-label="SIMULATION VERIFIED">
 <rect x="372.0" y="404.0" width="216.0" height="80.0" rx="5" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.8" stroke-dasharray="5,3"/>
-<rect x="380.0" y="410.0" width="135.7" height="16.0" rx="3" fill="#1E40AF"/>
-<text x="386.0" y="421.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">SIMULATION VERIFIED</text>
-<text x="382.0" y="439.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#1E40AF">10 SCL modules verified</text>
-<text x="382.0" y="453.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#1E40AF">10,000-scan Python fuzzer</text>
-<text x="382.0" y="467.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#1E40AF">0 Q0.0/Q0.1 overlap states</text>
+<rect x="380.0" y="410.0" width="129.9" height="17.0" rx="3" fill="#1E40AF"/>
+<text x="386.0" y="421.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">SIMULATION VERIFIED</text>
+<text x="382.0" y="441.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1E40AF">10 SCL modules verified</text>
+<text x="382.0" y="455.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1E40AF">10,000-scan Python fuzzer</text>
+<text x="382.0" y="469.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#1E40AF">0 Q0.0/Q0.1 overlap states</text>
 </g>
-<g id="part-05-n8-conveyor_drive_q00" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="conveyor_drive_q00" data-iec-tag="-M1/-T1" data-sim-states="CONVEYING" data-spec="24 VDC Relay -&gt; Conveyor Motor Drive | Mutual Exclusion interlock with %Q0.1" aria-label="-M1/-T1 %Q0.0  Conveyor_Drive">
+<g id="part-05-n8-conveyor_drive_q00" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="conveyor_drive_q00" data-iec-tag="-M1/-T1" data-sim-states="CONVEYING" data-spec="KM1 1-2/3-4/5-6 · A1-A2 · 13-14 | Mutual exclusion w/ %Q0.1" aria-label="-M1/-T1 %Q0.0  Conveyor_Drive">
 <rect x="644.0" y="90.0" width="288.0" height="68.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
 <path d="M 644.0 114.0 L 644.0 96.0 Q 644.0 90.0 650.0 90.0 L 926.0 90.0 Q 932.0 90.0 932.0 96.0 L 932.0 114.0 Z" fill="#0B5D4E"/>
 <line x1="652.0" y1="102.0" x2="656.0" y2="102.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="656.0" y1="102.0" x2="661.0" y2="98.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="661.0" y1="102.0" x2="664.0" y2="102.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="668.0" y="105.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%Q0.0  Conveyor_Drive</text>
-<text x="924.0" y="105.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">MUTEX</text>
-<text x="654.0" y="130.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">24 VDC Relay -&gt; Conveyor Motor Drive</text>
-<text x="654.0" y="144.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Mutual Exclusion interlock with %Q0.1</text>
+<text x="668.0" y="105.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%Q0.0  Conveyor_Drive</text>
+<text x="925.0" y="106.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">MUTEX</text>
+<text x="654.0" y="129.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">KM1 1-2/3-4/5-6 · A1-A2 · 13-14</text>
+<text x="654.0" y="144.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Mutual exclusion w/ %Q0.1</text>
 </g>
-<g id="part-05-n9-nozzle_q01_filling_solenoid" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="nozzle_q01_filling_solenoid" data-iec-tag="-YV9" data-sim-states="FILLING" data-spec="Energizes only when Conveyor_Drive = 0 | TON 5 s volumetric filling dwell timer" aria-label="-YV9 %Q0.1  Filling_Solenoid (5 s Dwell)">
+<g id="part-05-n9-nozzle_q01_filling_solenoid" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="nozzle_q01_filling_solenoid" data-iec-tag="-YV9" data-sim-states="FILLING" data-spec="ON only when Conveyor_Drive = 0 | TON 5 s volumetric fill dwell" aria-label="-YV9 %Q0.1  Fill_Solenoid (5 s)">
 <rect x="644.0" y="170.0" width="288.0" height="68.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
 <path d="M 644.0 194.0 L 644.0 176.0 Q 644.0 170.0 650.0 170.0 L 926.0 170.0 Q 932.0 170.0 932.0 176.0 L 932.0 194.0 Z" fill="#1E40AF"/>
 <rect x="653.0" y="177.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="655.5" y1="182.0" x2="660.5" y2="182.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="668.0" y="185.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%Q0.1  Filling_Solenoid (5 s Dwell)</text>
-<text x="924.0" y="185.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">5 s TON</text>
-<text x="654.0" y="210.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Energizes only when Conveyor_Drive = 0</text>
-<text x="654.0" y="224.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">TON 5 s volumetric filling dwell timer</text>
+<text x="668.0" y="185.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%Q0.1  Fill_Solenoid (5 s)</text>
+<text x="925.0" y="186.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">5 s TON</text>
+<text x="654.0" y="209.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">ON only when Conveyor_Drive = 0</text>
+<text x="654.0" y="224.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">TON 5 s volumetric fill dwell</text>
 </g>
-<g id="part-05-n10-tank_thermal_level_loop" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="tank_thermal_level_loop" data-iec-tag="-E1" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="Thermal hysteresis control loop | Maintains milk tank pasteurization band" aria-label="-E1 %Q0.4  Tank_Heater (&lt; 63.0 °C)">
+<g id="part-05-n10-tank_thermal_level_loop" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="tank_thermal_level_loop" data-iec-tag="-E1" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="Thermal hysteresis control loop | Pasteurization temp band" aria-label="-E1 %Q0.4  Tank_Heater (&lt;63 °C)">
 <rect x="644.0" y="250.0" width="288.0" height="68.0" rx="6" fill="#FFFBEB" stroke="#78350F" stroke-width="1.5"/>
 <path d="M 644.0 274.0 L 644.0 256.0 Q 644.0 250.0 650.0 250.0 L 926.0 250.0 Q 932.0 250.0 932.0 256.0 L 932.0 274.0 Z" fill="#78350F"/>
 <line x1="652.0" y1="262.0" x2="656.0" y2="262.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="656.0" y1="262.0" x2="661.0" y2="258.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="661.0" y1="262.0" x2="664.0" y2="262.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="668.0" y="265.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%Q0.4  Tank_Heater (&lt; 63.0 °C)</text>
-<text x="924.0" y="265.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">TEMP</text>
-<text x="654.0" y="290.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Thermal hysteresis control loop</text>
-<text x="654.0" y="304.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Maintains milk tank pasteurization band</text>
+<text x="668.0" y="265.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%Q0.4  Tank_Heater (&lt;63 °C)</text>
+<text x="925.0" y="266.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">TEMP</text>
+<text x="654.0" y="289.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Thermal hysteresis control loop</text>
+<text x="654.0" y="304.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Pasteurization temp band</text>
 </g>
-<g id="part-05-n11-plc_s71200_rack" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="plc_s71200_rack" data-iec-tag="-H11" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="Beacon + Horn on E-Stop or sensor fault | Clears on acknowledged reset cycle" aria-label="-H11 %Q0.5  System_Alarm">
+<g id="part-05-n11-plc_s71200_rack" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="plc_s71200_rack" data-iec-tag="-H11" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="TOR 97-98 NO · Beacon + Horn | Clears on acknowledged reset" aria-label="-H11 %Q0.5  System_Alarm">
 <rect x="644.0" y="330.0" width="288.0" height="68.0" rx="6" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.5"/>
 <path d="M 644.0 354.0 L 644.0 336.0 Q 644.0 330.0 650.0 330.0 L 926.0 330.0 Q 932.0 330.0 932.0 336.0 L 932.0 354.0 Z" fill="#9F1239"/>
 <polygon points="658.0,337.0 664.0,347.0 652.0,347.0" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="658.0" y1="340.5" x2="658.0" y2="344.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="668.0" y="345.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%Q0.5  System_Alarm</text>
-<text x="924.0" y="345.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">ALARM</text>
-<text x="654.0" y="370.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Beacon + Horn on E-Stop or sensor fault</text>
-<text x="654.0" y="384.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Clears on acknowledged reset cycle</text>
+<text x="668.0" y="345.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%Q0.5  System_Alarm</text>
+<text x="925.0" y="346.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">ALARM</text>
+<text x="654.0" y="369.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">TOR 97-98 NO · Beacon + Horn</text>
+<text x="654.0" y="384.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Clears on acknowledged reset</text>
 </g>
-<g id="part-05-n12-tank_thermal_level_loop" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="tank_thermal_level_loop" data-iec-tag="-YV12" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="Opens inlet valve when tank &lt; 50.0 L | Closes at upper level hysteresis limit" aria-label="-YV12 %Q0.6  Refill_Valve (&lt; 50.0 L)">
-<rect x="644.0" y="410.0" width="288.0" height="72.0" rx="6" fill="#FFFFFF" stroke="#0B5D4E" stroke-width="1.5"/>
+<g id="part-05-n12-tank_thermal_level_loop" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="tank_thermal_level_loop" data-iec-tag="-YV12" data-sim-states="LOW_LEVEL,PASTEURIZE_HOLD,WIRE_BREAK" data-spec="Opens inlet when tank &lt; 50.0 L | Closes at upper level limit" aria-label="-YV12 %Q0.6  Refill_Valve (&lt;50 L)">
+<rect x="644.0" y="410.0" width="288.0" height="70.0" rx="6" fill="#FFFFFF" stroke="#0B5D4E" stroke-width="1.5"/>
 <path d="M 644.0 434.0 L 644.0 416.0 Q 644.0 410.0 650.0 410.0 L 926.0 410.0 Q 932.0 410.0 932.0 416.0 L 932.0 434.0 Z" fill="#0B5D4E"/>
 <rect x="653.0" y="417.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="655.5" y1="422.0" x2="660.5" y2="422.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="668.0" y="425.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">%Q0.6  Refill_Valve (&lt; 50.0 L)</text>
-<text x="924.0" y="425.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">LEVEL</text>
-<text x="654.0" y="450.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Opens inlet valve when tank &lt; 50.0 L</text>
-<text x="654.0" y="464.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Closes at upper level hysteresis limit</text>
+<text x="668.0" y="425.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">%Q0.6  Refill_Valve (&lt;50 L)</text>
+<text x="925.0" y="426.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">LEVEL</text>
+<text x="654.0" y="449.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Opens inlet when tank &lt; 50.0 L</text>
+<text x="654.0" y="464.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Closes at upper level limit</text>
 </g>
 </g>
 <g id="layer-wires">
 <g class="svg-wire-group" data-layer="control" data-sim-states="CONVEYING,FILLING">
-<path d="M 316.0 123.0 L 372.0 123.0" fill="none" stroke="#0B5D4E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<path d="M 316.0 123.0 L 344.0 123.0 L 344.0 150.0 L 372.0 150.0" fill="none" stroke="#0B5D4E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
 </g>
 <g class="svg-wire-group" data-layer="safety" data-sim-states="CONVEYING,FILLING">
 <path d="M 316.0 204.0 L 372.0 204.0" fill="none" stroke="#9F1239" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
@@ -180,7 +245,7 @@
 <path d="M 316.0 448.0 L 344.0 448.0 L 344.0 382.0 L 372.0 382.0" fill="none" stroke="#78350F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-amber)"/>
 </g>
 <g class="svg-wire-group" data-layer="control" data-sim-states="CONVEYING,FILLING">
-<path d="M 588.0 124.0 L 644.0 124.0" fill="none" stroke="#0B5D4E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
+<path d="M 588.0 150.0 L 616.0 150.0 L 616.0 124.0 L 644.0 124.0" fill="none" stroke="#0B5D4E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
 </g>
 <g class="svg-wire-group" data-layer="signal" data-sim-states="CONVEYING,FILLING">
 <path d="M 588.0 204.0 L 644.0 204.0" fill="none" stroke="#1E40AF" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-blue)"/>
@@ -195,11 +260,11 @@
 <path d="M 588.0 382.0 L 616.0 382.0 L 616.0 446.0 L 644.0 446.0" fill="none" stroke="#0B5D4E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
 </g>
 </g>
-<rect x="16" y="508" width="928" height="42" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="744" y1="508" x2="744" y2="550" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="744" y1="529" x2="944" y2="529" stroke="#CBD5E1" stroke-width="0.8"/>
-<text x="24" y="524.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" fill="#0F172A">Source: FB_MilkFillingLine.scl, FC_AnalogScaling.scl, s7_1200_io_tag_table.csv | Units: BIPM SI (V, s, °C, L)</text>
-<text x="24" y="540.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" fill="#334155">Verification: 10 IEC 61131-3 modules + 10,000-scan Python invariant fuzzer (Simulation: 0 conveyor/solenoid overlap states)</text>
-<text x="752" y="522.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#0B5D4E">OBP-SCH-05 · &amp;EB | SH 1/1 REV C</text>
-<text x="752" y="542.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" fill="#334155">ISO 7200 · IEC 60617 · 61082-1 · 81346-2</text>
+<rect x="15" y="511" width="930" height="46" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="704" y1="511" x2="704" y2="557" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="704" y1="534" x2="945" y2="534" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="23" y="527.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0F172A">Src: FB_MilkFillingLine.scl, FC_AnalogScaling.scl, io_tag_table.csv | BIPM SI (V, s, °C, L)</text>
+<text x="23" y="546.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">Verif: 10 IEC 61131-3 modules + 10k-scan Python fuzzer (Sim: 0 conveyor/solenoid overlaps)</text>
+<text x="712" y="526.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0B5D4E">DWG-05 &amp;EB | REV D | 2027-01-02</text>
+<text x="712" y="546.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">ISO 7200 · IEC 60617 · 60204-1 · 81346</text>
 </svg>

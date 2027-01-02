@@ -263,12 +263,20 @@
     var m = DF_META[numId] || DF_META[2];
     var isId = document.documentElement.lang === "id";
     if (!dfInspector) return;
-    dfInspector.innerHTML = "";
+    dfInspector.replaceChildren();
     var k = document.createElement("span"); k.className = "item-kicker"; k.textContent = m.code;
     var h = document.createElement("h3"); h.textContent = m.title;
-    var p1 = document.createElement("p"); p1.innerHTML = "<strong>" + (isId ? "Protokol / Sinyal:" : "Protocol / Signal:") + "</strong> "; p1.appendChild(document.createTextNode(m.proto));
-    var p2 = document.createElement("p"); p2.innerHTML = "<strong>" + (isId ? "Standar:" : "Standards:") + "</strong> "; p2.appendChild(document.createTextNode(m.std));
-    var p3 = document.createElement("p"); p3.innerHTML = "<strong>" + (isId ? "Bukti Terverifikasi:" : "Verified Proof:") + "</strong> "; p3.appendChild(document.createTextNode(m.proof));
+    var makeMetaP = function (label, val) {
+      var p = document.createElement("p");
+      var st = document.createElement("strong");
+      st.textContent = label;
+      p.appendChild(st);
+      p.appendChild(document.createTextNode(" " + val));
+      return p;
+    };
+    var p1 = makeMetaP(isId ? "Protokol / Sinyal:" : "Protocol / Signal:", m.proto);
+    var p2 = makeMetaP(isId ? "Standar:" : "Standards:", m.std);
+    var p3 = makeMetaP(isId ? "Bukti Terverifikasi:" : "Verified Proof:", m.proof);
     var links = document.createElement("div"); links.className = "df-inspect-links";
     var a = document.createElement("a"); a.className = "text-link"; a.href = ROOT + m.href; a.textContent = isId ? "Lihat Bukti Lengkap ->" : "Inspect Full Evidence ->";
     links.appendChild(a);
@@ -299,7 +307,7 @@
       loadScript("scripts/vendor/drawflow.min.js"),
     ]).then(function () {
       if (typeof window.Drawflow !== "function") return;
-      dfMount.innerHTML = "";
+      dfMount.replaceChildren();
       var ed = new window.Drawflow(dfMount);
       ed.reroute = true;
       ed.zoom_min = 0.55;

@@ -84,12 +84,6 @@ def make_group(name, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, explode=(0.0, 0.
     return obj
 
 
-def mark_housing(obj):
-    """Marks a mesh or empty node as an X-Ray Housing target (exported as glTF extras.housing=true)."""
-    obj["housing"] = True
-    return obj
-
-
 def tag_part_meta(
     obj,
     part_id,
@@ -557,40 +551,6 @@ def add_cable_gland(
     add_cyl(f"{name}_lock", r1=r * 1.48, r2=r * 1.48, depth=ln * 0.24, segs=6, loc=(0, 0, -ln * 0.36), mat=m_n, parent=grp, smooth=False, housing=housing)
     add_cyl(f"{name}_barrel", r1=r * 1.05, r2=r * 1.05, depth=ln * 0.46, segs=10, loc=(0, 0, 0.0), mat=m_b, parent=grp, smooth=True, housing=housing)
     add_cyl(f"{name}_dome", r1=r * 1.32, r2=r * 0.92, depth=ln * 0.34, segs=6, loc=(0, 0, ln * 0.34), mat=m_n, parent=grp, smooth=False, housing=housing)
-    return merge_static_children(grp)
-
-
-def add_terminal_block_row(
-    name,
-    count=6,
-    pitch=0.024,
-    depth=0.075,
-    height=0.068,
-    loc=(0, 0, 0),
-    rot=(0, 0, 0),
-    mat_body=None,
-    mat_screw=None,
-    parent=None,
-):
-    """DIN-rail modular terminal block stack with recessed brass clamp screws."""
-    n = max(2, int(count))
-    total_w = n * float(pitch)
-    grp = make_group(f"{name}_tb_grp", loc=loc, rot=rot, parent=parent)
-    add_box(f"{name}_body", size=(total_w, depth, height), loc=(0, 0, 0), mat=mat_body, parent=grp, bevel=0.004)
-    for i in range(n):
-        tx = -total_w * 0.5 + (i + 0.5) * float(pitch)
-        for sy in (-0.28, 0.28):
-            add_cyl(
-                f"{name}_s{i}_{'p' if sy > 0 else 'n'}",
-                r1=min(0.008, float(pitch) * 0.28),
-                r2=min(0.008, float(pitch) * 0.28),
-                depth=0.012,
-                segs=6,
-                loc=(tx, sy * depth, height * 0.5 + 0.002),
-                mat=mat_screw or mat_body,
-                parent=grp,
-                smooth=False,
-            )
     return merge_static_children(grp)
 
 

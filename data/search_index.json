@@ -348,9 +348,9 @@
       "keys": "GitHub Actions CI/CD (SHA-Pinned) L4 / Edge Cloud, Data & AI Automation L4 core"
     },
     {
-      "label": "GitLab CI/CD & Dual-Forge (L4 core)",
+      "label": "GitLab CI/CD (L4 core)",
       "href": "#telemetry",
-      "keys": "GitLab CI/CD & Dual-Forge L4 / Edge Cloud, Data & AI Automation L4 core"
+      "keys": "GitLab CI/CD L4 / Edge Cloud, Data & AI Automation L4 core"
     },
     {
       "label": "Google Colab Pro Notebooks (L4 core)",

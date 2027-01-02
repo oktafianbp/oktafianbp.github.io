@@ -1911,13 +1911,13 @@ dialog[open] {
 
 /* Instant AI-Era Recruiter & JD Role-Fit Matcher */
 .matcher-band {
-  margin-block: clamp(24px, 4vw, 44px);
+  margin-block: clamp(14px, 2vw, 22px);
 }
 
 .matcher-shell {
   background: var(--bg-white);
   border-radius: 14px;
-  padding: clamp(18px, 2.8vw, 28px);
+  padding: clamp(14px, 2vw, 20px);
   box-shadow:
     0 0 0 1px rgba(15, 23, 42, 0.08),
     0 2px 4px -1px rgba(15, 23, 42, 0.05),
@@ -2082,8 +2082,8 @@ dialog[open] {
 .all-proj-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 @media (max-width: 1024px) {
@@ -2101,8 +2101,8 @@ dialog[open] {
 .all-proj-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 18px;
+  gap: 6px;
+  padding: 12px 14px;
   border-radius: 12px;
   background: var(--bg-white);
   border: 1px solid var(--border-subtle);
@@ -2382,7 +2382,7 @@ dialog[open] {
 }
 
 [data-theme="dark"] .matcher-count {
-  color: #AEB9C4;
+  color: #B8C4D0;
 }
 
 .matcher-chip-row {
@@ -2452,7 +2452,7 @@ dialog[open] {
 }
 
 [data-theme="dark"] .matcher-proof-item span {
-  color: #AEB9C4;
+  color: #B8C4D0;
 }
 
 .matcher-proof-links {
@@ -2578,7 +2578,7 @@ dialog[open] {
 .spec-bento-v10 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 12px;
 }
 
 @media (min-width: 48rem) {
@@ -2591,7 +2591,7 @@ dialog[open] {
   background: #FFFFFF;
   color: #111315;
   border-radius: 14px;
-  padding: 20px 22px;
+  padding: 14px 16px;
   border: 0;
   border-top: 2px solid #0B5D4E;
   box-shadow:
@@ -2695,7 +2695,7 @@ dialog[open] {
 }
 
 [data-theme="dark"] .purdue-strip-sub {
-  color: #AEB9C4;
+  color: #B8C4D0;
 }
 
 .purdue-flow-rail {
@@ -2793,7 +2793,7 @@ dialog[open] {
 }
 
 [data-theme="dark"] .purdue-flow-node > span:last-child {
-  color: #AEB9C4;
+  color: #B8C4D0;
 }
 
 [data-theme="dark"] .purdue-flow-arrow {
@@ -2852,7 +2852,7 @@ dialog[open] {
 
 [data-theme="dark"] .depth-pill-exposure {
   background: #1E252C;
-  color: #AEB9C4;
+  color: #B8C4D0;
   border-color: #28313A;
 }
 
@@ -2922,7 +2922,7 @@ dialog[open] {
 }
 
 [data-theme="dark"] .spec-bento-v10 .spec-pillar-card p {
-  color: #AEB9C4;
+  color: #B8C4D0;
 }
 
 [data-theme="dark"] .spec-bento-v10 .spec-proof {
@@ -3001,7 +3001,7 @@ dialog[open] {
 }
 
 [data-theme="dark"] .panel-dissection-sub {
-  color: #AEB9C4;
+  color: #B8C4D0;
 }
 
 .panel-dissection-grid {
@@ -3146,7 +3146,7 @@ dialog[open] {
 }
 
 [data-theme="dark"] .panel-detail-copy p {
-  color: #AEB9C4;
+  color: #B8C4D0;
 }
 
 .panel-detail-thumb {
@@ -3251,8 +3251,8 @@ dialog[open] {
 .diag-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  margin-top: 18px;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 @media (min-width: 56rem) {
@@ -3264,10 +3264,10 @@ dialog[open] {
 .diag-card {
   background: var(--bg-white);
   border-radius: 14px;
-  padding: 18px 20px;
+  padding: 13px 15px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
   box-shadow:
     0 0 0 1px rgba(15, 23, 42, 0.08),
     0 2px 6px -2px rgba(15, 23, 42, 0.05),
@@ -3347,14 +3347,14 @@ dialog[open] {
 }
 
 .ai-discipline-strip {
-  margin-top: 18px;
+  margin-top: 12px;
   background: #11161C;
   color: #F3F5F7;
   border-radius: 12px;
-  padding: 16px 18px;
+  padding: 12px 14px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 10px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -5186,14 +5186,14 @@ html[data-visitor-mode="hr"] #studio-3d-showcase {
 
 /* Zero-WebGL1 Responsive Cycles Architecture Strip for Home Labs Section */
 .labs-cad-strip {
-  margin-bottom: 18px;
-  padding: 14px 16px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
   border-radius: 12px;
   background: #0B0F14;
   border: 1px solid #24303D;
   color: #F3F5F7;
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 
 .labs-cad-strip-head {
@@ -5317,8 +5317,10 @@ html[data-visitor-mode="hr"] #studio-3d-showcase {
 
 .labs-cad-tile {
   display: grid;
-  gap: 6px;
-  padding: 8px;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
   border-radius: 8px;
   background: #121A24;
   border: 1px solid #24303D;
@@ -5336,11 +5338,12 @@ html[data-visitor-mode="hr"] #studio-3d-showcase {
 
 .labs-cad-tile picture {
   display: block;
-  width: 100%;
+  width: 112px;
   aspect-ratio: 16 / 9;
   border-radius: 6px;
   overflow: hidden;
   background: #090D12;
+  grid-row: span 2;
 }
 
 .labs-cad-tile img {
@@ -5368,4 +5371,84 @@ html[data-visitor-mode="hr"] #studio-3d-showcase {
   display: block;
   border-radius: 6px;
   background: #0B1017;
+}
+
+/* Inline SVG link chevron (DCV-048: replaces ASCII -> navigation cues) */
+.link-chev {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 3px;
+  vertical-align: -1.5px;
+  flex-shrink: 0;
+}
+
+/* Compact progressive disclosure folds on Home (DCV-046) */
+.monograph-subfold {
+  margin-block: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-white);
+  overflow: clip;
+}
+
+[data-theme="dark"] .monograph-subfold {
+  background: #141A21;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.monograph-subfold > summary {
+  min-height: 44px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  cursor: pointer;
+  list-style: none;
+}
+
+[data-theme="dark"] .monograph-subfold > summary {
+  color: #5EEAD4;
+}
+
+.monograph-subfold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.monograph-subfold > summary::after {
+  content: "+";
+  font-size: 1rem;
+  line-height: 1;
+  color: currentColor;
+  flex-shrink: 0;
+}
+
+.monograph-subfold[open] > summary {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.monograph-subfold[open] > summary::after {
+  content: "-";
+}
+
+.monograph-subfold > .compare-lab,
+.monograph-subfold > .troubleshoot-drill {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Keep Home 2x2 Flagship cards & compact Labs tiles crisp across mobile */
+@media (max-width: 767px) {
+  .labs-cad-tile {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .labs-cad-tile picture {
+    width: 96px;
+  }
 }

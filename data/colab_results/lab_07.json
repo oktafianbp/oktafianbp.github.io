@@ -150,10 +150,10 @@
       },
       {
         "Pair": "Dark Muted Ink on Slate (APCA Verified)",
-        "FG": "#AEB9C4",
+        "FG": "#B8C4D0",
         "BG": "#161B20",
-        "WCAG": 8.7,
-        "Abs_APCA_Lc": 62.4,
+        "WCAG": 9.78,
+        "Abs_APCA_Lc": 68.6,
         "PASS": true
       },
       {

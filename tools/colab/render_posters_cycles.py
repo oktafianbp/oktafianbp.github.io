@@ -846,7 +846,7 @@ def _resolve_local_blender() -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Cycles AgX + OIDN studio poster & transparent hero plate renderer.")
     parser.add_argument("--local", action="store_true", help="Run locally using installed Blender 4.2.23 LTS")
-    parser.add_argument("--samples", type=int, default=128, help="Cycles samples for site posters (hero=0.75x, default 128)")
+    parser.add_argument("--samples", type=int, default=int(os.environ.get("CYCLES_SAMPLES", "128")), help="Cycles samples for site posters (hero=0.75x, default 128 or CYCLES_SAMPLES)")
     args, _ = parser.parse_known_args()
 
     if args.local:

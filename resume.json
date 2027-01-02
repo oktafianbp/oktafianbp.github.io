@@ -18,11 +18,6 @@
         "url": "https://github.com/oktafianbp"
       },
       {
-        "network": "GitLab",
-        "username": "oktafianbp",
-        "url": "https://gitlab.com/oktafianbp"
-      },
-      {
         "network": "LinkedIn",
         "username": "oktafianbp",
         "url": "https://www.linkedin.com/in/oktafianbp"
@@ -34,10 +29,10 @@
       "name": "PT Industri Kereta Api (Persero)",
       "position": "Engineering Intern",
       "startDate": "2026-08",
-      "summary": "Individually engineered and bench-tested a 15 kW 3-phase motor protection and Dual-Core ESP32 Web SCADA panel, and collaborated with the team on a multi-division Laravel 11 / PHP 8.3 manufacturing cost-governance platform.",
+      "summary": "Individually engineered and bench-tested a 15 kW 3-phase motor protection and Dual-Core ESP32 Web SCADA panel, and collaborated with the team on a 6-division Laravel 11 / PHP 8.3 manufacturing cost-governance platform.",
       "highlights": [
         "15 kW 380 VAC motor protection controller: Schneider PM2230 RS-485 (500 ms Core 1 polling, 9,600 bps 8N1 runtime default + manual Serial SCAN probe), 300/5 A CT, PT100, 10 ms Core 0 Web HMI, bench-verified 7.0 s debounce, and NVS power-cycle latch.",
-        "Multi-division Laravel 11 / PHP 8.3 manufacturing cost platform (team build): 394 automated tests (> 6,255 assertions, 100% pass), 85% HTTP 304 ETag payload cut, SoD RBAC, and SHA-256 audit chains."
+        "6-division Laravel 11 / PHP 8.3 manufacturing cost platform (team build): 394 automated tests (> 6,255 assertions, 100% pass), 85% HTTP 304 ETag payload cut, SoD RBAC, and SHA-256 audit chains."
       ]
     },
     {
@@ -178,7 +173,7 @@
       "keywords": [
         "Python (NumPy / SciPy / Matplotlib)",
         "GitHub Actions CI/CD (SHA-Pinned)",
-        "GitLab CI/CD & Dual-Forge",
+        "GitLab CI/CD",
         "Google Colab Pro Notebooks",
         "Gaussian Naive Bayes / TinyML",
         "pandapower & pvlib",
@@ -388,8 +383,8 @@
     "version": "2.1.0",
     "track": "master",
     "cvPolicy": "Unified Master CV (EN & ID) + 8-Page Technical Monograph",
-    "lastModified": "2026-12-31T00:00:00Z",
-    "manifestDigest": "494dcbee25df",
+    "lastModified": "2027-01-02T00:00:00Z",
+    "manifestDigest": "8262eccea895",
     "canonical": "https://oktafianbp.github.io/resume.json",
     "publicColabLabs": 9,
     "engineeringApps": 5,
@@ -398,7 +393,7 @@
     "edgeApis": 13,
     "blenderCadGlbs": 10,
     "cyclesPostersTotal": 40,
-    "ogCardsTotal": 16,
+    "ogCardsTotal": 17,
     "mcpTools": 5,
     "mcpResources": 5,
     "mcpEndpoint": "https://oktafianbp-portfolio.pages.dev/api/mcp",

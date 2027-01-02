@@ -211,9 +211,15 @@
       wrap.className = "ios-app-3d-emblem";
       wrap.setAttribute("data-emblem", kind);
       wrap.setAttribute("aria-hidden", "true");
-      wrap.innerHTML = '<span class="ios-cube-spin" style="animation-delay:' + (-idx * 1.3) + 's">' +
-        '<span class="ios-cube-face f1"></span><span class="ios-cube-face f2"></span><span class="ios-cube-face f3"></span>' +
-        "</span>";
+      var spin = document.createElement("span");
+      spin.className = "ios-cube-spin";
+      spin.style.animationDelay = (-idx * 1.3) + "s";
+      ["f1", "f2", "f3"].forEach(function (cls) {
+        var face = document.createElement("span");
+        face.className = "ios-cube-face " + cls;
+        spin.appendChild(face);
+      });
+      wrap.appendChild(spin);
       tile.appendChild(wrap);
       appEmblemCount += 1;
     });

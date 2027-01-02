@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="group" aria-labelledby="svg-title-02 svg-desc-02" class="obp-reactive-svg" data-schematic-id="02" data-scene="pbr-pln-pdkb">
-<title id="svg-title-02">02 PT PLN (Persero) 20 kV Distribution Feeder &amp; PDKB Live-Line Topology - STATUS: AS-BUILT (ANONYMIZED FIELD TOPOLOGY)</title>
-<desc id="svg-desc-02">Single-Line Diagram (SLD) Showing Zero-Outage Bypass Path &amp; IEEE 1366 Window A Impact. Source: PT PLN (Persero) 20 kV Distribution KP (Oct-Nov 2024), IEEE 1366 Window A | Units: BIPM SI (kV, V, %). Window A (Jan + Mar-Jun, 5 complete months): SAIDI -53.4% (98.75 -&gt; 45.97), SAIFI -68.4% (7.15 -&gt; 2.26), 0 HSE/K3 incidents</desc>
+<title id="svg-title-02">02 PLN 20 kV Distribution Feeder &amp; PDKB Live-Line Topology - STATUS: AS-BUILT (ANONYMIZED)</title>
+<desc id="svg-desc-02">SLD Showing Zero-Outage Bypass &amp; IEEE 1366 Window A Impact. Src: PT PLN (Persero) 20 kV KP (Oct-Nov 2024), IEEE 1366 Win A | BIPM SI (kV, V, %). Win A (5 mo): SAIDI -53.4% (98.75 -&gt; 45.97), SAIFI -68.4% (7.15 -&gt; 2.26), 0 HSE/K3</desc>
 <defs>
 <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECE8" stroke-width="0.65"/>
@@ -17,155 +17,225 @@
 <marker id="arrs-red" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#9F1239"/></marker>
 </defs>
 <rect x="0" y="0" width="960" height="560" fill="#FAFBF9"/>
-<rect x="0" y="56" width="960" height="452" fill="url(#bp-grid)"/>
-<rect x="1" y="1" width="958" height="558" rx="6" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="1" y="1" width="958" height="55" rx="6" fill="#FFFFFF"/>
-<line x1="1" y1="56" x2="959" y2="56" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="16" y="12" width="38" height="32" rx="5" fill="#0B5D4E"/>
-<text x="35" y="33" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">02</text>
-<text x="64" y="26" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="700" fill="#0F172A">PT PLN (Persero) 20 kV Distribution Feeder &amp; PDKB Live-Line Topology</text>
-<text x="64" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#334155">Single-Line Diagram (SLD) Showing Zero-Outage Bypass Path &amp; IEEE 1366 Window A Impact</text>
-<rect x="645.2" y="14" width="296.8" height="28" rx="14" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.4"/>
-<text x="793.6" y="31.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#0B5D4E">STATUS: AS-BUILT (ANONYMIZED FIELD TOPOLOGY)</text>
+<rect x="15" y="61" width="930" height="435" fill="url(#bp-grid)"/>
+<rect x="1" y="1" width="958" height="558" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="1" y="1" width="958" height="47" rx="4" fill="#FFFFFF"/>
+<line x1="1" y1="48" x2="959" y2="48" stroke="#CBD5E1" stroke-width="1.1"/>
+<rect x="15" y="9" width="36" height="30" rx="5" fill="#0B5D4E"/>
+<text x="33" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">02</text>
+<text x="60" y="21.5" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A">PLN 20 kV Distribution Feeder &amp; PDKB Live-Line Topology</text>
+<text x="60" y="38.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">SLD Showing Zero-Outage Bypass &amp; IEEE 1366 Window A Impact</text>
+<rect x="735.0" y="11" width="210.0" height="26" rx="13" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.4"/>
+<text x="840.0" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0B5D4E">STATUS: AS-BUILT (ANONYMIZED)</text>
 <g id="layer-iso-grid" aria-hidden="true">
-<text x="93.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">1</text>
-<text x="248.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">2</text>
-<text x="402.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">3</text>
-<text x="557.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">4</text>
-<text x="712.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">5</text>
-<text x="866.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">6</text>
-<text x="8.0" y="142.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">A</text>
-<text x="8.0" y="284.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">B</text>
-<text x="8.0" y="425.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">C</text>
+<line x1="15" y1="61" x2="945" y2="61" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="496" x2="945" y2="496" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="509" x2="945" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="48" x2="15" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="945" y1="48" x2="945" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="73.1" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">1</text>
+<text x="73.1" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">1</text>
+<line x1="131.2" y1="48" x2="131.2" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="131.2" y1="496" x2="131.2" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="189.4" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">2</text>
+<text x="189.4" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">2</text>
+<line x1="247.5" y1="48" x2="247.5" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="247.5" y1="496" x2="247.5" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="305.6" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">3</text>
+<text x="305.6" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">3</text>
+<line x1="363.8" y1="48" x2="363.8" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="363.8" y1="496" x2="363.8" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="421.9" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">4</text>
+<text x="421.9" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">4</text>
+<line x1="480.0" y1="48" x2="480.0" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="480.0" y1="496" x2="480.0" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="538.1" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">5</text>
+<text x="538.1" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">5</text>
+<line x1="596.2" y1="48" x2="596.2" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="596.2" y1="496" x2="596.2" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="654.4" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">6</text>
+<text x="654.4" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">6</text>
+<line x1="712.5" y1="48" x2="712.5" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="712.5" y1="496" x2="712.5" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="770.6" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">7</text>
+<text x="770.6" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">7</text>
+<line x1="828.8" y1="48" x2="828.8" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="828.8" y1="496" x2="828.8" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="886.9" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">8</text>
+<text x="886.9" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">8</text>
+<text x="8.0" y="100.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">A</text>
+<text x="952.0" y="100.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">A</text>
+<line x1="1" y1="133.5" x2="15" y2="133.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="133.5" x2="959" y2="133.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="172.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">B</text>
+<text x="952.0" y="172.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">B</text>
+<line x1="1" y1="206.0" x2="15" y2="206.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="206.0" x2="959" y2="206.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="245.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">C</text>
+<text x="952.0" y="245.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">C</text>
+<line x1="1" y1="278.5" x2="15" y2="278.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="278.5" x2="959" y2="278.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="317.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">D</text>
+<text x="952.0" y="317.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">D</text>
+<line x1="1" y1="351.0" x2="15" y2="351.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="351.0" x2="959" y2="351.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="390.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">E</text>
+<text x="952.0" y="390.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">E</text>
+<line x1="1" y1="423.5" x2="15" y2="423.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="423.5" x2="959" y2="423.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="462.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">F</text>
+<text x="952.0" y="462.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">F</text>
 </g>
 <g id="layer-zones">
-<g data-layer="power"><rect x="16.0" y="70.0" width="928.0" height="276.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="348.8" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">20 kV 3-PHASE PRIMARY FEEDER SINGLE-LINE DIAGRAM (SLD)</text></g>
+<g data-layer="power"><rect x="16.0" y="70.0" width="928.0" height="276.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="340.7" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="73.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#334155">20 kV 3-PHASE PRIMARY FEEDER SINGLE-LINE DIAGRAM (SLD)</text></g>
+<g class="svg-legend-card" aria-label="Wire color legend">
+<rect x="28.0" y="248.0" width="444.0" height="88.0" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="38.0" y="264.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F172A">IEC 60204-1:2016 Cl.13.2 &amp; IEC 60757:2021 COLORS</text>
+<line x1="36.0" y1="269.5" x2="464.0" y2="269.5" stroke="#CBD5E1" stroke-width="0.8"/>
+<rect x="38.0" y="276.0" width="9" height="8" rx="1" fill="#0F172A"/>
+<text x="50.0" y="283.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">BK: AC Power</text>
+<rect x="142.0" y="276.0" width="9" height="8" rx="1" fill="#B91C1C"/>
+<text x="154.0" y="283.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">RD: AC Control</text>
+<rect x="256.0" y="276.0" width="9" height="8" rx="1" fill="#EA580C"/>
+<text x="268.0" y="283.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">OG: Interlock</text>
+<rect x="362.0" y="276.0" width="4.5" height="8" fill="#16A34A"/>
+<rect x="366.5" y="276.0" width="4.5" height="8" fill="#FACC15"/>
+<text x="374.0" y="283.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">GNYE: PE</text>
+<rect x="38.0" y="292.0" width="10" height="8" rx="1" fill="#38BDF8" stroke="#0284C7" stroke-width="0.7"/>
+<text x="52.0" y="299.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1E40AF">LIGHT BLUE (N) [no 2-ltr 60757 code]</text>
+<rect x="38.0" y="308.0" width="10" height="8" rx="1" fill="#1E3A8A"/>
+<text x="52.0" y="315.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0F172A">Dark Blue (BU, 24 VDC) · Cl.13.2.4</text>
+<text x="38.0" y="329.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">Panel Ref: 1-2/3-4/5-6 · A1-A2 · 13-14 NO · 95-96/97-98</text>
+</g>
 </g>
 <g id="layer-components">
-<g id="part-02-n1-wires_20kv_sutm" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="wires_20kv_sutm" data-iec-tag="-T1" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Substation Bus | Step-Down YNd11 | 20 kV Outgoing" aria-label="-T1 GI 150/20 kV">
-<rect x="28.0" y="124.0" width="134.0" height="92.0" rx="6" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.5"/>
-<path d="M 28.0 148.0 L 28.0 130.0 Q 28.0 124.0 34.0 124.0 L 156.0 124.0 Q 162.0 124.0 162.0 130.0 L 162.0 148.0 Z" fill="#9F1239"/>
-<line x1="36.0" y1="136.0" x2="40.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="40.0" y1="136.0" x2="45.0" y2="132.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="45.0" y1="136.0" x2="48.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="52.0" y="139.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">GI 150/20 kV</text>
-<text x="154.0" y="139.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">20 kV</text>
-<text x="38.0" y="164.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Substation Bus</text>
-<text x="38.0" y="178.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Step-Down YNd11</text>
-<text x="38.0" y="193.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">20 kV Outgoing</text>
+<g id="part-02-n1-wires_20kv_sutm" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="wires_20kv_sutm" data-iec-tag="-T1" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Substation Bus | Step-Dn YNd11 | 20 kV Outgoing | L1/L2/L3 + PE" aria-label="-T1 GI 150/20">
+<rect x="28.0" y="118.0" width="134.0" height="98.0" rx="6" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.5"/>
+<path d="M 28.0 142.0 L 28.0 124.0 Q 28.0 118.0 34.0 118.0 L 156.0 118.0 Q 162.0 118.0 162.0 124.0 L 162.0 142.0 Z" fill="#9F1239"/>
+<line x1="36.0" y1="130.0" x2="40.0" y2="130.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="40.0" y1="130.0" x2="45.0" y2="126.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="45.0" y1="130.0" x2="48.0" y2="130.0" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="52.0" y="133.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">GI 150/20</text>
+<text x="155.0" y="134.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">20kV</text>
+<text x="38.0" y="157.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Substation Bus</text>
+<text x="38.0" y="172.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Step-Dn YNd11</text>
+<text x="38.0" y="186.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">20 kV Outgoing</text>
+<text x="38.0" y="201.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">L1/L2/L3 + PE</text>
 </g>
-<g id="part-02-n2-pmt_lbs_ds_switchgear" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="pmt_lbs_ds_switchgear" data-iec-tag="-Q2" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Vacuum Breaker | 50/51 · 50N/51N | OCR / GFR Trip" aria-label="-Q2 PMT 20 kV">
-<rect x="192.0" y="128.0" width="108.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-<path d="M 192.0 152.0 L 192.0 134.0 Q 192.0 128.0 198.0 128.0 L 294.0 128.0 Q 300.0 128.0 300.0 134.0 L 300.0 152.0 Z" fill="#0F172A"/>
-<line x1="200.0" y1="140.0" x2="204.0" y2="140.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="204.0" y1="140.0" x2="209.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="209.0" y1="140.0" x2="212.0" y2="140.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="216.0" y="143.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">PMT 20 kV</text>
-<text x="202.0" y="168.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Vacuum Breaker</text>
-<text x="202.0" y="182.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">50/51 · 50N/51N</text>
-<text x="202.0" y="197.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">OCR / GFR Trip</text>
+<g id="part-02-n2-pmt_lbs_ds_switchgear" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="pmt_lbs_ds_switchgear" data-iec-tag="-Q2" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Vacuum CB | 50/51 50N/51N | CT P1/P2 | S1/S2-&gt;PE" aria-label="-Q2 PMT 20 kV">
+<rect x="190.0" y="118.0" width="114.0" height="98.0" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+<path d="M 190.0 142.0 L 190.0 124.0 Q 190.0 118.0 196.0 118.0 L 298.0 118.0 Q 304.0 118.0 304.0 124.0 L 304.0 142.0 Z" fill="#0F172A"/>
+<line x1="198.0" y1="130.0" x2="202.0" y2="130.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="202.0" y1="130.0" x2="207.0" y2="126.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="207.0" y1="130.0" x2="210.0" y2="130.0" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="214.0" y="133.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">PMT 20 kV</text>
+<text x="200.0" y="157.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Vacuum CB</text>
+<text x="200.0" y="172.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">50/51 50N/51N</text>
+<text x="200.0" y="186.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">CT P1/P2</text>
+<text x="200.0" y="201.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">S1/S2-&gt;PE</text>
 </g>
-<g id="part-02-n3-pmt_lbs_ds_switchgear" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="pmt_lbs_ds_switchgear" data-iec-tag="-Q3" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Load Break | Switch 20 kV | Sectionalizer" aria-label="-Q3 LBS">
-<rect x="330.0" y="128.0" width="96.0" height="84.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
-<path d="M 330.0 152.0 L 330.0 134.0 Q 330.0 128.0 336.0 128.0 L 420.0 128.0 Q 426.0 128.0 426.0 134.0 L 426.0 152.0 Z" fill="#1E40AF"/>
-<line x1="338.0" y1="140.0" x2="342.0" y2="140.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="342.0" y1="140.0" x2="347.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="347.0" y1="140.0" x2="350.0" y2="140.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="354.0" y="143.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">LBS</text>
-<text x="340.0" y="168.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Load Break</text>
-<text x="340.0" y="182.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Switch 20 kV</text>
-<text x="340.0" y="197.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Sectionalizer</text>
+<g id="part-02-n3-pmt_lbs_ds_switchgear" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="pmt_lbs_ds_switchgear" data-iec-tag="-Q3" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Load Break | Switch 20kV | 1-2/3-4/5-6" aria-label="-Q3 LBS">
+<rect x="332.0" y="124.0" width="96.0" height="86.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
+<path d="M 332.0 148.0 L 332.0 130.0 Q 332.0 124.0 338.0 124.0 L 422.0 124.0 Q 428.0 124.0 428.0 130.0 L 428.0 148.0 Z" fill="#1E40AF"/>
+<line x1="340.0" y1="136.0" x2="344.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="344.0" y1="136.0" x2="349.0" y2="132.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="349.0" y1="136.0" x2="352.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="356.0" y="139.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">LBS</text>
+<text x="342.0" y="163.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Load Break</text>
+<text x="342.0" y="178.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Switch 20kV</text>
+<text x="342.0" y="192.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">1-2/3-4/5-6</text>
 </g>
-<g id="part-02-n4-pmt_lbs_ds_switchgear" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="pmt_lbs_ds_switchgear" data-iec-tag="-Q4" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Disconnecting | Switch (Air | Break)" aria-label="-Q4 DS">
-<rect x="456.0" y="128.0" width="96.0" height="84.0" rx="6" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.5"/>
-<path d="M 456.0 152.0 L 456.0 134.0 Q 456.0 128.0 462.0 128.0 L 546.0 128.0 Q 552.0 128.0 552.0 134.0 L 552.0 152.0 Z" fill="#1E40AF"/>
-<line x1="464.0" y1="140.0" x2="468.0" y2="140.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="468.0" y1="140.0" x2="473.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="473.0" y1="140.0" x2="476.0" y2="140.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="480.0" y="143.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">DS</text>
-<text x="466.0" y="168.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Disconnecting</text>
-<text x="466.0" y="182.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Switch (Air</text>
-<text x="466.0" y="197.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Break)</text>
+<g id="part-02-n4-pmt_lbs_ds_switchgear" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="pmt_lbs_ds_switchgear" data-iec-tag="-Q4" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Disconnect | Switch (Air | Break)" aria-label="-Q4 DS">
+<rect x="456.0" y="124.0" width="96.0" height="86.0" rx="6" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.5"/>
+<path d="M 456.0 148.0 L 456.0 130.0 Q 456.0 124.0 462.0 124.0 L 546.0 124.0 Q 552.0 124.0 552.0 130.0 L 552.0 148.0 Z" fill="#1E40AF"/>
+<line x1="464.0" y1="136.0" x2="468.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="468.0" y1="136.0" x2="473.0" y2="132.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="473.0" y1="136.0" x2="476.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="480.0" y="139.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">DS</text>
+<text x="466.0" y="163.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Disconnect</text>
+<text x="466.0" y="178.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Switch (Air</text>
+<text x="466.0" y="192.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Break)</text>
 </g>
-<g id="part-02-n5-pole_20kv" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="pole_20kv" data-iec-tag="-K5" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Crossarm + Pin Insulators | LA + FCO (Std SUTM Prot.) | L1 / L2 / L3 Bare Conductors | Live Maintenance Work Zone" aria-label="-K5 20 kV Concrete Pole">
-<rect x="584.0" y="114.0" width="178.0" height="112.0" rx="6" fill="#FFFBEB" stroke="#78350F" stroke-width="1.5"/>
-<path d="M 584.0 138.0 L 584.0 120.0 Q 584.0 114.0 590.0 114.0 L 756.0 114.0 Q 762.0 114.0 762.0 120.0 L 762.0 138.0 Z" fill="#78350F"/>
-<line x1="592.0" y1="126.0" x2="596.0" y2="126.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="596.0" y1="126.0" x2="601.0" y2="122.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="601.0" y1="126.0" x2="604.0" y2="126.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="608.0" y="129.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">20 kV Concrete Pole</text>
-<text x="754.0" y="129.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">WORK ZONE</text>
-<text x="594.0" y="154.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Crossarm + Pin Insulators</text>
-<text x="594.0" y="168.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">LA + FCO (Std SUTM Prot.)</text>
-<text x="594.0" y="183.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">L1 / L2 / L3 Bare Conductors</text>
-<text x="594.0" y="197.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Live Maintenance Work Zone</text>
+<g id="part-02-n5-pole_20kv" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="pole_20kv" data-iec-tag="-K5" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Crossarm + Insulators | LA + FCO (SUTM Prot.) | L1/L2/L3 Conductors | Live Maint. Work Zone" aria-label="-K5 20 kV Pole">
+<rect x="584.0" y="112.0" width="178.0" height="114.0" rx="6" fill="#FFFBEB" stroke="#78350F" stroke-width="1.5"/>
+<path d="M 584.0 136.0 L 584.0 118.0 Q 584.0 112.0 590.0 112.0 L 756.0 112.0 Q 762.0 112.0 762.0 118.0 L 762.0 136.0 Z" fill="#78350F"/>
+<line x1="592.0" y1="124.0" x2="596.0" y2="124.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="596.0" y1="124.0" x2="601.0" y2="120.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="601.0" y1="124.0" x2="604.0" y2="124.0" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="608.0" y="127.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">20 kV Pole</text>
+<text x="755.0" y="128.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">WORK</text>
+<text x="594.0" y="151.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Crossarm + Insulators</text>
+<text x="594.0" y="166.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">LA + FCO (SUTM Prot.)</text>
+<text x="594.0" y="180.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">L1/L2/L3 Conductors</text>
+<text x="594.0" y="195.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Live Maint. Work Zone</text>
 </g>
-<g id="part-02-n6-trafo_20kv_400v" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="trafo_20kv_400v" data-iec-tag="-T6" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="20 kV / 400 V Dyn11 | Oil + Conservator | Continuous Supply" aria-label="-T6 Dist. Trafo">
-<rect x="794.0" y="124.0" width="138.0" height="92.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
-<path d="M 794.0 148.0 L 794.0 130.0 Q 794.0 124.0 800.0 124.0 L 926.0 124.0 Q 932.0 124.0 932.0 130.0 L 932.0 148.0 Z" fill="#0B5D4E"/>
-<line x1="802.0" y1="136.0" x2="806.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="806.0" y1="136.0" x2="811.0" y2="132.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="811.0" y1="136.0" x2="814.0" y2="136.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="818.0" y="139.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">Dist. Trafo</text>
-<text x="924.0" y="139.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">400 V</text>
-<text x="804.0" y="164.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">20 kV / 400 V Dyn11</text>
-<text x="804.0" y="178.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Oil + Conservator</text>
-<text x="804.0" y="193.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Continuous Supply</text>
+<g id="part-02-n6-trafo_20kv_400v" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="trafo_20kv_400v" data-iec-tag="-T6" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="20kV/400V Dyn11 | Oil Conservator | 400V L1/L2/L3 | N: LIGHT BLUE" aria-label="-T6 Trafo">
+<rect x="794.0" y="118.0" width="138.0" height="98.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
+<path d="M 794.0 142.0 L 794.0 124.0 Q 794.0 118.0 800.0 118.0 L 926.0 118.0 Q 932.0 118.0 932.0 124.0 L 932.0 142.0 Z" fill="#0B5D4E"/>
+<line x1="802.0" y1="130.0" x2="806.0" y2="130.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="806.0" y1="130.0" x2="811.0" y2="126.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="811.0" y1="130.0" x2="814.0" y2="130.0" stroke="#FFFFFF" stroke-width="1.3"/>
+<text x="818.0" y="133.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">Trafo</text>
+<text x="925.0" y="134.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">400V</text>
+<text x="804.0" y="157.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">20kV/400V Dyn11</text>
+<text x="804.0" y="172.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Oil Conservator</text>
+<text x="804.0" y="186.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">400V L1/L2/L3</text>
+<text x="804.0" y="201.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">N: LIGHT BLUE</text>
 </g>
-<g id="part-02-n7-pdkb_bypass_jumper" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="pdkb_bypass_jumper" data-iec-tag="-X7" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Parallel 20 kV Insulated Bypass Cable (0 Outage Path) | Hot-Stick / Insulated Aerial Bucket Live Work Procedure" aria-label="-X7 PDKB Live-Line Boom &amp; Bypass Jumper">
+<g id="part-02-n7-pdkb_bypass_jumper" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="pdkb_bypass_jumper" data-iec-tag="-X7" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Parallel 20 kV Bypass Cable (0 Outage Path) | Hot-Stick / Insulated Aerial Bucket Method" aria-label="-X7 PDKB Live-Line Boom &amp; Bypass Jumper">
 <rect x="498.0" y="258.0" width="348.0" height="76.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
 <path d="M 498.0 282.0 L 498.0 264.0 Q 498.0 258.0 504.0 258.0 L 840.0 258.0 Q 846.0 258.0 846.0 264.0 L 846.0 282.0 Z" fill="#0B5D4E"/>
 <rect x="507.0" y="265.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="509.5" y1="270.0" x2="514.5" y2="270.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="522.0" y="273.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">PDKB Live-Line Boom &amp; Bypass Jumper</text>
-<text x="838.0" y="273.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">0 OUTAGE</text>
-<text x="508.0" y="298.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Parallel 20 kV Insulated Bypass Cable (0 Outage Path)</text>
-<text x="508.0" y="312.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Hot-Stick / Insulated Aerial Bucket Live Work Procedure</text>
+<text x="522.0" y="273.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">PDKB Live-Line Boom &amp; Bypass Jumper</text>
+<text x="839.0" y="274.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">0 OUT</text>
+<text x="508.0" y="297.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Parallel 20 kV Bypass Cable (0 Outage Path)</text>
+<text x="508.0" y="312.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Hot-Stick / Insulated Aerial Bucket Method</text>
 </g>
-<g id="part-02-n8-pdkb_boom_truck" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="pdkb_boom_truck" data-iec-tag="-K8" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Window A (5 mo) : Jan + Mar-Jun complete monthly records | SAIDI Reduction : -53.4%  (98.75 -&gt; 45.97 min/customer) | SAIFI Reduction : -68.4%  (7.15  -&gt; 2.26  interruptions/cust.) | Field HSE / K3  : 0 safety incidents d" aria-label="-K8 IEEE 1366 Reliability Metrics (Window A: Jan + Mar-Jun)">
-<rect x="16.0" y="362.0" width="464.0" height="132.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
+<g id="part-02-n8-pdkb_boom_truck" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="pdkb_boom_truck" data-iec-tag="-K8" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Window A (5 mo): Jan + Mar-Jun complete monthly records | SAIDI Reduction: -53.4% (98.75 -&gt; 45.97 min/customer) | SAIFI Reduction: -68.4% (7.15 -&gt; 2.26 int./customer) | Field HSE / K3 : 0 safety incidents in live-line wo" aria-label="-K8 IEEE 1366 Reliability (Win A: Jan + Mar-Jun)">
+<rect x="16.0" y="362.0" width="464.0" height="128.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
 <path d="M 16.0 386.0 L 16.0 368.0 Q 16.0 362.0 22.0 362.0 L 474.0 362.0 Q 480.0 362.0 480.0 368.0 L 480.0 386.0 Z" fill="#0B5D4E"/>
 <rect x="25.0" y="369.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="27.5" y1="374.0" x2="32.5" y2="374.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="40.0" y="377.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">IEEE 1366 Reliability Metrics (Window A: Jan + Mar-Jun)</text>
-<text x="472.0" y="377.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">VERIFIED</text>
-<text x="26.0" y="402.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Window A (5 mo) : Jan + Mar-Jun complete monthly records</text>
-<text x="26.0" y="418.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">SAIDI Reduction : -53.4%  (98.75 -&gt; 45.97 min/customer)</text>
-<text x="26.0" y="434.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">SAIFI Reduction : -68.4%  (7.15  -&gt; 2.26  interruptions/cust.)</text>
-<text x="26.0" y="450.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Field HSE / K3  : 0 safety incidents during live-line work</text>
-<text x="26.0" y="466.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Audit Scope     : Verified Window A metrics only</text>
+<text x="40.0" y="377.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">IEEE 1366 Reliability (Win A: Jan + Mar-Jun)</text>
+<text x="473.0" y="378.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">VERIFIED</text>
+<text x="26.0" y="401.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Window A (5 mo): Jan + Mar-Jun complete monthly records</text>
+<text x="26.0" y="417.3" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">SAIDI Reduction: -53.4% (98.75 -&gt; 45.97 min/customer)</text>
+<text x="26.0" y="433.1" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">SAIFI Reduction: -68.4% (7.15 -&gt; 2.26 int./customer)</text>
+<text x="26.0" y="448.9" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Field HSE / K3 : 0 safety incidents in live-line work</text>
+<text x="26.0" y="464.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Audit Scope    : Verified Window A metrics only</text>
 </g>
-<g id="part-02-n9-pdkb_boom_truck" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="pdkb_boom_truck" data-iec-tag="-K9" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Voltage Class   : 20 kV Medium Voltage (SUTM Overhead Network) | Method          : Insulated Boom Truck + Hot-Stick + Bypass Cable | Outage Impact   : Downstream 20 kV/400 V customers stay energized | Clearance Check : P" aria-label="-K9 PDKB Live-Line Execution &amp; Safety Envelopes">
-<rect x="498.0" y="362.0" width="446.0" height="132.0" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+<g id="part-02-n9-pdkb_boom_truck" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="pdkb_boom_truck" data-iec-tag="-K9" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT" data-spec="Voltage Class  : 20 kV Medium Voltage (SUTM Overhead) | Method         : Insulated Boom + Hot-Stick + Bypass | Outage Impact  : 20 kV/400 V customers stay energized | Clearance Check: Phase-phase &amp; phase-GND air gap | LV" aria-label="-K9 PDKB Live-Line Execution &amp; Safety">
+<rect x="498.0" y="362.0" width="446.0" height="128.0" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
 <path d="M 498.0 386.0 L 498.0 368.0 Q 498.0 362.0 504.0 362.0 L 938.0 362.0 Q 944.0 362.0 944.0 368.0 L 944.0 386.0 Z" fill="#0F172A"/>
 <polygon points="512.0,369.0 518.0,379.0 506.0,379.0" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="512.0" y1="372.5" x2="512.0" y2="376.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="522.0" y="377.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">PDKB Live-Line Execution &amp; Safety Envelopes</text>
-<text x="936.0" y="377.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">SUTM 20 kV</text>
-<text x="508.0" y="402.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Voltage Class   : 20 kV Medium Voltage (SUTM Overhead Network)</text>
-<text x="508.0" y="418.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Method          : Insulated Boom Truck + Hot-Stick + Bypass Cable</text>
-<text x="508.0" y="434.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Outage Impact   : Downstream 20 kV/400 V customers stay energized</text>
-<text x="508.0" y="450.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Clearance Check : Phase-to-phase &amp; phase-to-ground minimum air gap</text>
-<text x="508.0" y="466.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Scope           : Anonymized field topology (no proprietary grid IDs)</text>
+<text x="522.0" y="377.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">PDKB Live-Line Execution &amp; Safety</text>
+<text x="937.0" y="378.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">SUTM 20kV</text>
+<text x="508.0" y="401.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Voltage Class  : 20 kV Medium Voltage (SUTM Overhead)</text>
+<text x="508.0" y="417.3" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Method         : Insulated Boom + Hot-Stick + Bypass</text>
+<text x="508.0" y="433.1" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Outage Impact  : 20 kV/400 V customers stay energized</text>
+<text x="508.0" y="448.9" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Clearance Check: Phase-phase &amp; phase-GND air gap</text>
+<text x="508.0" y="464.7" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">LV Aux Panel   : A1-A2, 13-14 NO, 95-96 NC/97-98 NO</text>
 </g>
 </g>
 <g id="layer-wires">
 <g class="svg-wire-group" data-layer="safety" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT">
-<path d="M 162.0 170.0 L 192.0 170.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
+<path d="M 162.0 168.0 L 190.0 168.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
 </g>
 <g class="svg-wire-group" data-layer="safety" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT">
-<path d="M 300.0 170.0 L 330.0 170.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
+<path d="M 304.0 168.0 L 332.0 168.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
 </g>
 <g class="svg-wire-group" data-layer="safety" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT">
-<path d="M 426.0 170.0 L 456.0 170.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
+<path d="M 428.0 168.0 L 456.0 168.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
 </g>
 <g class="svg-wire-group" data-layer="safety" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT">
-<path d="M 552.0 170.0 L 584.0 170.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
+<path d="M 552.0 168.0 L 584.0 168.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
 </g>
 <g class="svg-wire-group" data-layer="safety" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT">
-<path d="M 762.0 170.0 L 794.0 170.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
+<path d="M 762.0 168.0 L 794.0 168.0" fill="none" stroke="#9F1239" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
 </g>
-<circle cx="568.0" cy="170.0" r="4.0" fill="#0B5D4E"/>
-<circle cx="778.0" cy="170.0" r="4.0" fill="#0B5D4E"/>
+<circle cx="568.0" cy="168.0" r="4.0" fill="#0B5D4E"/>
+<circle cx="778.0" cy="168.0" r="4.0" fill="#0B5D4E"/>
 <g class="svg-wire-group" data-layer="control" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT">
-<path d="M 568.0 170.0 L 568.0 258.0" fill="none" stroke="#0B5D4E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr-teal)"/>
+<path d="M 568.0 168.0 L 568.0 258.0" fill="none" stroke="#0B5D4E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr-teal)"/>
 </g>
 <g class="svg-wire-group" data-layer="control" data-sim-states="PDKB_LIVE,TRANSFER,K3_INSPECT">
-<path d="M 778.0 258.0 L 778.0 170.0" fill="none" stroke="#0B5D4E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr-teal)"/>
+<path d="M 778.0 258.0 L 778.0 168.0" fill="none" stroke="#0B5D4E" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr-teal)"/>
 </g>
-<g data-layer="control"><rect x="464.2" y="227.8" width="71.6" height="13.5" rx="3" fill="#FAFBF9" stroke="#0B5D4E" stroke-width="0.7" opacity="0.96"/><text x="500.0" y="237.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0B5D4E">Live Tap In</text></g>
-<g data-layer="control"><rect x="807.4" y="227.8" width="77.2" height="13.5" rx="3" fill="#FAFBF9" stroke="#0B5D4E" stroke-width="0.7" opacity="0.96"/><text x="846.0" y="237.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0B5D4E">Live Tap Out</text></g>
+<g data-layer="control"><rect x="466.0" y="227.5" width="76.0" height="14.2" rx="3" fill="#FAFBF9" stroke="#0B5D4E" stroke-width="0.7" opacity="0.96"/><text x="504.0" y="238.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0B5D4E">Live Tap In</text></g>
+<g data-layer="control"><rect x="805.0" y="227.5" width="82.0" height="14.2" rx="3" fill="#FAFBF9" stroke="#0B5D4E" stroke-width="0.7" opacity="0.96"/><text x="846.0" y="238.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0B5D4E">Live Tap Out</text></g>
 </g>
-<rect x="16" y="508" width="928" height="42" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="744" y1="508" x2="744" y2="550" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="744" y1="529" x2="944" y2="529" stroke="#CBD5E1" stroke-width="0.8"/>
-<text x="24" y="524.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" fill="#0F172A">Source: PT PLN (Persero) 20 kV Distribution KP (Oct-Nov 2024), IEEE 1366 Window A | Units: BIPM SI (kV, V, %)</text>
-<text x="24" y="540.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" fill="#334155">Window A (Jan + Mar-Jun, 5 complete months): SAIDI -53.4% (98.75 -&gt; 45.97), SAIFI -68.4% (7.15 -&gt; 2.26), 0 HSE/K3 incidents</text>
-<text x="752" y="522.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#0B5D4E">OBP-SCH-02 · &amp;FS | SH 1/1 REV C</text>
-<text x="752" y="542.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" fill="#334155">ISO 7200 · IEC 60617 · 61082-1 · 81346-2</text>
+<rect x="15" y="511" width="930" height="46" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="704" y1="511" x2="704" y2="557" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="704" y1="534" x2="945" y2="534" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="23" y="527.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0F172A">Src: PT PLN (Persero) 20 kV KP (Oct-Nov 2024), IEEE 1366 Win A | BIPM SI (kV, V, %)</text>
+<text x="23" y="546.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">Win A (5 mo): SAIDI -53.4% (98.75 -&gt; 45.97), SAIFI -68.4% (7.15 -&gt; 2.26), 0 HSE/K3</text>
+<text x="712" y="526.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0B5D4E">DWG-02 &amp;FS | REV D | 2027-01-02</text>
+<text x="712" y="546.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">ISO 7200 · IEC 60617 · 60204-1 · 81346</text>
 </svg>

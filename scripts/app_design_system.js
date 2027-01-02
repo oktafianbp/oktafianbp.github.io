@@ -76,7 +76,7 @@
     currentDsMode = mode || "light";
     var grid = byId("ds-swatch-grid");
     if (!grid || !tokenData || !tokenData.color || !tokenData.color[currentDsMode]) return;
-    grid.innerHTML = "";
+    grid.replaceChildren();
     var entries = Object.entries(tokenData.color[currentDsMode]);
     entries.forEach(function (pair) {
       var name = pair[0];
@@ -140,30 +140,75 @@
   }
 
   /* IEC 60617 & ISA-5.1 Vector Foundry */
+  var SVG_NS = "http://www.w3.org/2000/svg";
   var SYMBOLS = [
-    { name: "3-Phase AC Motor (M 3~)", inner: '<circle cx="40" cy="40" r="24" fill="none" stroke="CURRENT" stroke-width="2.5"/><text x="40" y="44" text-anchor="middle" fill="CURRENT" font-family="monospace" font-size="12" font-weight="700">M 3~</text>' },
-    { name: "20 kV Circuit Breaker (PMT)", inner: '<line x1="40" y1="6" x2="40" y2="24" stroke="CURRENT" stroke-width="2.5"/><rect x="24" y="24" width="32" height="32" fill="none" stroke="CURRENT" stroke-width="2.2"/><path d="M32 32l16 16M48 32l-16 16" stroke="CURRENT" stroke-width="2.2"/><line x1="40" y1="56" x2="40" y2="74" stroke="CURRENT" stroke-width="2.5"/>' },
-    { name: "Load Break Switch (LBS)", inner: '<line x1="40" y1="8" x2="40" y2="28" stroke="CURRENT" stroke-width="2.5"/><circle cx="40" cy="28" r="4" fill="CURRENT"/><line x1="40" y1="28" x2="54" y2="50" stroke="CURRENT" stroke-width="2.5"/><circle cx="40" cy="54" r="4" fill="none" stroke="CURRENT" stroke-width="2"/><line x1="40" y1="58" x2="40" y2="74" stroke="CURRENT" stroke-width="2.5"/>' },
-    { name: "20 kV / 400 V Transformer", inner: '<circle cx="40" cy="30" r="16" fill="none" stroke="CURRENT" stroke-width="2.2"/><circle cx="40" cy="50" r="16" fill="none" stroke="CURRENT" stroke-width="2.2"/>' },
-    { name: "Solar PV + Battery Cell", inner: '<rect x="14" y="16" width="52" height="32" fill="none" stroke="CURRENT" stroke-width="2"/><path d="M14 32h52M31 16v32M49 16v32M24 62h32M30 68h20" stroke="CURRENT" stroke-width="2"/>' },
-    { name: "ISA-5.1 Control Valve XV-101", inner: '<polygon points="18,32 40,46 18,60" fill="none" stroke="CURRENT" stroke-width="2"/><polygon points="62,32 40,46 62,60" fill="none" stroke="CURRENT" stroke-width="2"/><line x1="40" y1="46" x2="40" y2="24" stroke="CURRENT" stroke-width="2"/><rect x="26" y="10" width="28" height="14" fill="none" stroke="CURRENT" stroke-width="2"/>' },
+    { name: "3-Phase AC Motor (M 3~)", nodes: [
+      { tag: "circle", attrs: { cx: "40", cy: "40", r: "24", fill: "none", stroke: "CURRENT", "stroke-width": "2.5" } },
+      { tag: "text", attrs: { x: "40", y: "44", "text-anchor": "middle", fill: "CURRENT", "font-family": "monospace", "font-size": "12", "font-weight": "700" }, text: "M 3~" }
+    ] },
+    { name: "20 kV Circuit Breaker (PMT)", nodes: [
+      { tag: "line", attrs: { x1: "40", y1: "6", x2: "40", y2: "24", stroke: "CURRENT", "stroke-width": "2.5" } },
+      { tag: "rect", attrs: { x: "24", y: "24", width: "32", height: "32", fill: "none", stroke: "CURRENT", "stroke-width": "2.2" } },
+      { tag: "path", attrs: { d: "M32 32l16 16M48 32l-16 16", stroke: "CURRENT", "stroke-width": "2.2" } },
+      { tag: "line", attrs: { x1: "40", y1: "56", x2: "40", y2: "74", stroke: "CURRENT", "stroke-width": "2.5" } }
+    ] },
+    { name: "Load Break Switch (LBS)", nodes: [
+      { tag: "line", attrs: { x1: "40", y1: "8", x2: "40", y2: "28", stroke: "CURRENT", "stroke-width": "2.5" } },
+      { tag: "circle", attrs: { cx: "40", cy: "28", r: "4", fill: "CURRENT" } },
+      { tag: "line", attrs: { x1: "40", y1: "28", x2: "54", y2: "50", stroke: "CURRENT", "stroke-width": "2.5" } },
+      { tag: "circle", attrs: { cx: "40", cy: "54", r: "4", fill: "none", stroke: "CURRENT", "stroke-width": "2" } },
+      { tag: "line", attrs: { x1: "40", y1: "58", x2: "40", y2: "74", stroke: "CURRENT", "stroke-width": "2.5" } }
+    ] },
+    { name: "20 kV / 400 V Transformer", nodes: [
+      { tag: "circle", attrs: { cx: "40", cy: "30", r: "16", fill: "none", stroke: "CURRENT", "stroke-width": "2.2" } },
+      { tag: "circle", attrs: { cx: "40", cy: "50", r: "16", fill: "none", stroke: "CURRENT", "stroke-width": "2.2" } }
+    ] },
+    { name: "Solar PV + Battery Cell", nodes: [
+      { tag: "rect", attrs: { x: "14", y: "16", width: "52", height: "32", fill: "none", stroke: "CURRENT", "stroke-width": "2" } },
+      { tag: "path", attrs: { d: "M14 32h52M31 16v32M49 16v32M24 62h32M30 68h20", stroke: "CURRENT", "stroke-width": "2" } }
+    ] },
+    { name: "ISA-5.1 Control Valve XV-101", nodes: [
+      { tag: "polygon", attrs: { points: "18,32 40,46 18,60", fill: "none", stroke: "CURRENT", "stroke-width": "2" } },
+      { tag: "polygon", attrs: { points: "62,32 40,46 62,60", fill: "none", stroke: "CURRENT", "stroke-width": "2" } },
+      { tag: "line", attrs: { x1: "40", y1: "46", x2: "40", y2: "24", stroke: "CURRENT", "stroke-width": "2" } },
+      { tag: "rect", attrs: { x: "26", y: "10", width: "28", height: "14", fill: "none", stroke: "CURRENT", "stroke-width": "2" } }
+    ] },
   ];
   var STATE_COLOR = { run: "#34D399", warn: "#FDE68A", trip: "#FDA4AF" };
+  function buildSymbolSvg(sym, st, col) {
+    var svgEl = document.createElementNS(SVG_NS, "svg");
+    svgEl.setAttribute("xmlns", SVG_NS);
+    svgEl.setAttribute("viewBox", "0 0 80 80");
+    svgEl.setAttribute("width", "64");
+    svgEl.setAttribute("height", "64");
+    svgEl.setAttribute("role", "img");
+    svgEl.setAttribute("aria-label", sym.name + " (" + st + ")");
+    sym.nodes.forEach(function (spec) {
+      var node = document.createElementNS(SVG_NS, spec.tag);
+      Object.keys(spec.attrs).forEach(function (ak) {
+        node.setAttribute(ak, String(spec.attrs[ak]).replace(/CURRENT/g, col));
+      });
+      if (spec.text) node.textContent = spec.text;
+      svgEl.appendChild(node);
+    });
+    return svgEl;
+  }
   function renderSymbols(st) {
     var grid = byId("ds-symbol-grid");
     if (!grid) return;
-    grid.innerHTML = "";
+    grid.replaceChildren();
     var col = STATE_COLOR[st] || "#34D399";
+    var serializer = typeof XMLSerializer === "function" ? new XMLSerializer() : null;
     SYMBOLS.forEach(function (sym) {
-      var safeName = sym.name.replace(/"/g, "&quot;");
-      var svgMarkup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="64" height="64" role="img" aria-label="' + safeName + ' (' + st + ')">' + sym.inner.replace(/CURRENT/g, col) + "</svg>";
+      var svgEl = buildSymbolSvg(sym, st, col);
+      var svgMarkup = serializer ? serializer.serializeToString(svgEl) : "";
       var box = document.createElement("div");
       box.className = "kv-box";
       box.style.display = "grid";
       box.style.gap = "8px";
       box.style.justifyItems = "center";
       var holder = document.createElement("div");
-      holder.innerHTML = svgMarkup;
+      holder.appendChild(svgEl);
       var lbl = document.createElement("div");
       lbl.className = "mono";
       lbl.style.fontSize = "0.78rem";
@@ -214,20 +259,28 @@
 
   /* CycloneDX 1.6 SBOM Explorer */
   var sbomItems = [];
+  var sbomMeta = {};
   function renderSbom(filterText) {
     var q = String(filterText || "").toLowerCase().trim();
     var tb = byId("sbom-tbody");
     if (!tb) return;
-    tb.innerHTML = "";
+    tb.replaceChildren();
     var shown = sbomItems.filter(function (c) {
       return !q || c.name.toLowerCase().includes(q) || (c.purl || "").toLowerCase().includes(q);
     });
     if (byId("sbom-meta-count")) {
       var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
       var visN = Math.min(40, shown.length);
+      var totalN = (sbomMeta && typeof sbomMeta.total_components === "number")
+        ? sbomMeta.total_components
+        : ((sbomMeta && typeof sbomMeta.components_count === "number") ? sbomMeta.components_count : sbomItems.length);
+      var fixableN = (sbomMeta && typeof sbomMeta.vulnerabilities === "number") ? sbomMeta.vulnerabilities : 0;
+      var watchArr = (sbomMeta && Array.isArray(sbomMeta.accepted_risk_vulns)) ? sbomMeta.accepted_risk_vulns : [];
+      var watchEn = watchArr.length > 0 ? ("; " + watchArr.length + " upstream-unfixed watch: " + watchArr.join(", ")) : "";
+      var watchId = watchArr.length > 0 ? ("; " + watchArr.length + " pantauan upstream tanpa perbaikan: " + watchArr.join(", ")) : "";
       byId("sbom-meta-count").textContent = isId
-        ? ("Menampilkan " + visN + " dari " + shown.length + " paket cocok (Total CycloneDX 1.6: " + sbomItems.length + ", 0 CVE via OSV + pip-audit)")
-        : ("Showing " + visN + " of " + shown.length + " matching packages (Total CycloneDX 1.6: " + sbomItems.length + ", 0 CVEs via OSV + pip-audit)");
+        ? ("Menampilkan " + visN + " dari " + shown.length + " paket cocok (Total CycloneDX 1.6: " + totalN + ", " + fixableN + " CVE dapat diperbaiki via OSV + pip-audit" + watchId + ")")
+        : ("Showing " + visN + " of " + shown.length + " matching packages (Total CycloneDX 1.6: " + totalN + ", " + fixableN + " fixable CVEs via OSV + pip-audit" + watchEn + ")");
     }
     shown.slice(0, 40).forEach(function (c) {
       var tr = document.createElement("tr");
@@ -241,6 +294,7 @@
     });
   }
   fetch(ROOT + "data/sbom_summary.json").then(function (r) { return r.json(); }).then(function (d) {
+    sbomMeta = d || {};
     sbomItems = Array.isArray(d.components) ? d.components : [];
     renderSbom("");
   }).catch(function () {

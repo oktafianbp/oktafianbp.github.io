@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-25T14:30:02Z",
+  "generated_at": "2027-01-02T00:00:00Z",
   "owner": "oktafianbp",
   "source": "github_actions_snapshot",
   "summary": {
@@ -13,7 +13,7 @@
   "repos": [
     {
       "name": "oktafianbp.github.io",
-      "description": "Bilingual OT-IT Electrical & Automation Engineering Portfolio (52 MPA HTML + 2 WASM, 10 Blender 4.2 CAD GLBs, 5 Workspaces, 13 Cloudflare Edge APIs & Remote MCP v2.1.0)",
+      "description": "Bilingual OT-IT Electrical & Automation Engineering Portfolio (48 canonical MPA HTML + 5 redirects + 2 WASM = 57 HTML, 10 Blender 4.2 WebP PBR GLBs 3,475.4 KiB, 19 IEC 60617 SVGs, 17 OG cards, 5 Workspaces, 13 Cloudflare Edge APIs & Remote MCP v2.1.0 / v3.8.1)",
       "language": "HTML",
       "stars": 0,
       "forks": 0,
@@ -55,7 +55,7 @@
         "ultrasonic"
       ],
       "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
+        "name": "Hydroponic PHP Security & Firmware CI",
         "status": "completed",
         "conclusion": "success",
         "updated_at": "2026-12-25T14:10:15Z",
@@ -64,7 +64,7 @@
     },
     {
       "name": "enterprise-manufacturing-cost-governance",
-      "description": "Multi-Division Manufacturing Cost Governance & Pricing Automation (Laravel 11, PHP 8.3, MySQL 8.0, OWASP Top 10, SHA-256 Audit Chain, 394 PHPUnit Tests)",
+      "description": "6-Division Manufacturing Cost Governance & Pricing Automation (Laravel 11, PHP 8.3, MySQL 8.0, OWASP Top 10, SHA-256 Audit Chain, 394 PHPUnit Tests)",
       "language": "PHP",
       "stars": 0,
       "forks": 0,
@@ -107,7 +107,7 @@
         "solar-pv"
       ],
       "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
+        "name": "Power Grid & Solar PV Verification CI",
         "status": "completed",
         "conclusion": "success",
         "updated_at": "2026-12-25T14:09:25Z",
@@ -158,7 +158,7 @@
         "uart"
       ],
       "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
+        "name": "Smart Parking Telemetry CI",
         "status": "completed",
         "conclusion": "success",
         "updated_at": "2026-12-24T08:12:13Z",
@@ -183,7 +183,7 @@
         "sensor-fusion"
       ],
       "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
+        "name": "Multi-Sensor Fusion Alarm CI",
         "status": "completed",
         "conclusion": "success",
         "updated_at": "2026-12-24T08:11:59Z",
@@ -234,7 +234,7 @@
         "twincat3"
       ],
       "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
+        "name": "PLC Safety Interlock Verification CI",
         "status": "completed",
         "conclusion": "success",
         "updated_at": "2026-12-24T08:11:56Z",
@@ -260,7 +260,7 @@
         "scada"
       ],
       "ci": {
-        "name": "Mirror to GitLab Dual-Forge",
+        "name": "Protection & Modbus Verification CI",
         "status": "completed",
         "conclusion": "success",
         "updated_at": "2026-12-24T08:11:29Z",

@@ -9,7 +9,7 @@
   };
   var getAssetVer = function () {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261231a";
+    return (m && m.getAttribute("content")) || "20270102b";
   };
   var withVer = function (relPath) {
     if (!relPath || relPath.indexOf("?") !== -1) return relPath;
@@ -208,8 +208,8 @@
       sub: "13 Edge APIs · 5 MCP Tools · 9 Labs",
       proto_en: "Stateless JSON-RPC 2.0 Remote MCP Server + 2 in-browser Pyodide WASM labs",
       proto_id: "Server Remote MCP JSON-RPC 2.0 stateless + 2 laboratorium Pyodide WASM di browser",
-      proof_en: "32-package CycloneDX 1.6 SBOM (0 CVEs) & dual-origin GitHub Pages + CF mirror",
-      proof_id: "SBOM CycloneDX 1.6 32 paket (0 CVE) + mirror dual-origin GitHub Pages & CF",
+      proof_en: "CycloneDX 1.6 SBOM (0 fixable CVEs) & dual-origin GitHub Pages + CF mirror",
+      proof_id: "SBOM CycloneDX 1.6 (0 CVE dapat diperbaiki) + mirror dual-origin GitHub Pages & CF",
       dials: [
         { lbl_en: "Edge Endpoints", lbl_id: "API Edge", val: "13 Live", angle: 36 },
         { lbl_en: "MCP Tools", lbl_id: "Alat MCP", val: "5 Tools", angle: 18 },
@@ -494,7 +494,7 @@
 
   function stopIsoSurvey() {
     if (isoSurveyTimer) {
-      window.clearInterval(isoSurveyTimer);
+      window.clearTimeout(isoSurveyTimer);
       isoSurveyTimer = null;
     }
     document.querySelectorAll(".iso3d-layer.is-survey-active").forEach(function (el) {
@@ -560,15 +560,19 @@
         activeIsoIdx = 0;
         var stepIdx = 0;
         var intervalMs = prefersReduced() ? 220 : 620;
-        isoSurveyTimer = window.setInterval(function () {
-          stepIdx += 1;
-          if (stepIdx >= ISO3D_LAYERS.length) {
-            stopIsoSurvey();
-            return;
-          }
-          activeIsoIdx = stepIdx;
-          renderIso3DInspector();
-        }, intervalMs);
+        var scheduleSurveyStep = function () {
+          isoSurveyTimer = window.setTimeout(function () {
+            stepIdx += 1;
+            if (stepIdx >= ISO3D_LAYERS.length) {
+              stopIsoSurvey();
+              return;
+            }
+            activeIsoIdx = stepIdx;
+            renderIso3DInspector();
+            scheduleSurveyStep();
+          }, intervalMs);
+        };
+        scheduleSurveyStep();
         renderIso3DInspector();
       });
     }
@@ -938,9 +942,104 @@
     });
   }
 
+  /* 8. BOM Part Category Filter Pills on .pbr-part-chips (DCV-045, zero innerHTML) */
+  var BOM_CATS = [
+    { id: "all", en: "All", idLbl: "Semua" },
+    { id: "power", en: "Power", idLbl: "Daya" },
+    { id: "control", en: "Control", idLbl: "Kontrol" },
+    { id: "sensor", en: "Sensor", idLbl: "Sensor" },
+    { id: "enclosure", en: "Enclosure", idLbl: "Enklosur" }
+  ];
+  var bomFilterEntries = [];
+
+  function classifyBomPart(btn) {
+    if (!btn) return "control";
+    var partId = String(btn.getAttribute("data-part-id") || "").toLowerCase();
+    var text = String(btn.textContent || "").toLowerCase();
+    var hay = partId + " " + text;
+
+    var iec = /\[-([a-z]{1,2})\d*/i.exec(text);
+    var code = iec ? iec[1].toLowerCase() : "";
+    if (code === "b" || code === "bt") return "sensor";
+    if (code === "m" || code === "t" || code === "g" || code === "q" || code === "f" || code === "w" || code === "r" || code === "e") return "power";
+    if (code === "u" || code === "x") return "enclosure";
+    if (code === "k" || code === "a" || code === "s" || code === "p" || code === "h") return "control";
+
+    if (/enclos|housing|cabinet|shell|ip65|frame|base|mast|pole|dais|rack|box|door|deck|panel_door|polycarb|cover|gantry|tank|tray|pipe|site_base|zone_|vault/.test(hay)) return "enclosure";
+    if (/sensor|probe|pt100|rtd|dht|mq135|flame|ldr|fc28|tcs3200|hcsr04|hc_sr04|sonar|ultrasonic|tcrt|sw420|ct_|photoelectric|i02|pm2230|meter/.test(hay)) return "sensor";
+    if (/motor|stator|rotor|trafo|solar|pv|battery|sla|scc|xl4015|psu|power|mcb|fco|arrester|la_|wire|busbar|jumper|feeder|sutm|heater|pump|nozzle|solenoid|conveyor|q00|q01|q04|q06|led_|lamp|cone|buzzer|piezo|stack_light|24v|220v|380v|20kv|breaker|pmt|lbs|contactor|scn2|sc-n2/.test(hay)) return "power";
+    return "control";
+  }
+
+  function renderBomFilterEntry(entry) {
+    if (!entry || !entry.wrap || !entry.bar) return;
+    var chips = Array.prototype.slice.call(entry.wrap.querySelectorAll(".pbr-part-chip"));
+    if (chips.length < 4) {
+      entry.bar.hidden = true;
+      chips.forEach(function (ch) { ch.hidden = false; });
+      return;
+    }
+    var counts = { all: chips.length, power: 0, control: 0, sensor: 0, enclosure: 0 };
+    chips.forEach(function (ch) {
+      var cat = classifyBomPart(ch);
+      ch.setAttribute("data-bom-cat", cat);
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+    if (entry.active !== "all" && !counts[entry.active]) {
+      entry.active = "all";
+    }
+    chips.forEach(function (ch) {
+      var match = entry.active === "all" || ch.getAttribute("data-bom-cat") === entry.active;
+      ch.hidden = !match;
+    });
+
+    var isId = lang() === "id";
+    entry.bar.setAttribute("aria-label", isId ? "Filter kategori komponen BOM" : "Filter BOM part categories");
+    while (entry.bar.firstChild) entry.bar.removeChild(entry.bar.firstChild);
+    BOM_CATS.forEach(function (catDef) {
+      var n = counts[catDef.id] || 0;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "webgl-ctrl-btn pbr-bom-filter-btn" + (entry.active === catDef.id ? " is-active" : "");
+      btn.setAttribute("data-bom-filter", catDef.id);
+      btn.setAttribute("aria-pressed", entry.active === catDef.id ? "true" : "false");
+      if (catDef.id !== "all" && n === 0) btn.disabled = true;
+      btn.textContent = (isId ? catDef.idLbl : catDef.en) + " (" + n + ")";
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        entry.active = catDef.id;
+        renderBomFilterEntry(entry);
+      });
+      entry.bar.appendChild(btn);
+    });
+    entry.bar.hidden = false;
+  }
+
+  function initBomPartFilters() {
+    var wraps = Array.prototype.slice.call(document.querySelectorAll(".pbr-part-chips"));
+    wraps.forEach(function (wrap) {
+      if (!wrap || wrap.dataset.bomFilterBound === "1") return;
+      wrap.dataset.bomFilterBound = "1";
+      var bar = document.createElement("div");
+      bar.className = "pbr-bom-filter-bar";
+      bar.setAttribute("role", "group");
+      bar.hidden = true;
+      if (wrap.parentNode) wrap.parentNode.insertBefore(bar, wrap);
+      var entry = { wrap: wrap, bar: bar, active: "all" };
+      bomFilterEntries.push(entry);
+      renderBomFilterEntry(entry);
+      if (typeof MutationObserver === "function") {
+        new MutationObserver(function () {
+          renderBomFilterEntry(entry);
+        }).observe(wrap, { childList: true });
+      }
+    });
+  }
+
   function sync3DStudioLanguage() {
     var isId = lang() === "id";
     renderIso3DInspector();
+    bomFilterEntries.forEach(renderBomFilterEntry);
     var dlg = byId("mockup-lightbox");
     if (dlg && dlg.open) renderLightbox();
     var lightBtn = document.querySelector("[data-pbr-lighting]");
@@ -1017,10 +1116,12 @@
   }
 
   window.addEventListener("obp:langchange", sync3DStudioLanguage);
+  window.addEventListener("pagehide", stopIsoSurvey);
 
   initCanvasScanSweep();
   initWorkbenchLayoutAndJumpRail();
   initWorkbenchInspectorTabs();
+  initBomPartFilters();
   initExploded3D();
   initLightbox();
   initTwin3DControls();

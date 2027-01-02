@@ -1,7 +1,7 @@
 {
   "name": "Oktafian Bayu Prakosa, S.T. - Engineering Portfolio & Dossier",
   "short_name": "OBP Portfolio",
-  "description": "Oktafian Engineering Portfolio: 5 standalone interactive engineering apps (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/), 9 Colab + 2 WASM labs, and 13 Cloudflare Edge APIs + Remote MCP.",
+  "description": "Oktafian Engineering Portfolio (v3.8.1): 48 canonical MPA pages (57 HTML), 5 standalone interactive engineering apps (/scada/, /plc-studio/, /twin/, /design-system/, /api-docs/), 10 WebP PBR GLBs (3,475.4 KiB), 9 Colab + 2 WASM labs, and 13 Cloudflare Edge APIs + Remote MCP.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

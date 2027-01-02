@@ -158,7 +158,7 @@
   function renderSoe() {
     var tb = byId("scada-soe-tbody");
     if (!tb) return;
-    tb.innerHTML = "";
+    tb.replaceChildren();
     soeRows.forEach(function (r) {
       var tr = document.createElement("tr");
       [r.ts, r.tag, r.evt, r.sev].forEach(function (v) {
@@ -186,7 +186,7 @@
   function renderAlarms() {
     var tb = byId("scada-alarm-tbody");
     if (!tb) return;
-    tb.innerHTML = "";
+    tb.replaceChildren();
     alarms.forEach(function (a) {
       var tr = document.createElement("tr");
       var tdP = document.createElement("td");
@@ -229,7 +229,7 @@
     }
     var w = Math.max(280, Math.min(720, (mount.clientWidth || 560) - 24));
     if (!state.plot) {
-      mount.innerHTML = "";
+      mount.replaceChildren();
       state.plot = new window.uPlot({
         width: w,
         height: 220,

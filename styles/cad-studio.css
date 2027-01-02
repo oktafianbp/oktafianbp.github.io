@@ -103,44 +103,44 @@
 
 /* Collective Minds Architectural Workbench Card (Option W1 Split Workbench + Optional 2-Col Grid) */
 .showcase-3d-page .breadcrumb-nav {
-  margin-bottom: 6px;
+  margin-bottom: 2px;
 }
 
 .showcase-3d-hero {
-  padding-block: 10px 12px;
-  margin-bottom: 10px;
-}
-
-.showcase-3d-hero .eyebrow {
+  padding-block: 4px 6px;
   margin-bottom: 4px;
 }
 
+.showcase-3d-hero .eyebrow {
+  margin-bottom: 2px;
+}
+
 .showcase-3d-hero h1 {
-  margin: 0 0 6px;
-  font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.85rem);
-  line-height: 1.18;
+  margin: 0 0 3px;
+  font-size: clamp(1.22rem, 1rem + 0.9vw, 1.56rem);
+  line-height: 1.15;
 }
 
 .showcase-3d-hero .hero-lead {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.45;
+  font-size: 0.84rem;
+  line-height: 1.38;
   max-width: 96ch;
 }
 
 .showcase-3d-hero .item-actions {
-  margin-top: 8px;
+  margin-top: 5px;
   gap: 6px;
 }
 
 .showcase-3d-page .studio-3d-band {
-  margin-block: 0 1.5rem;
-  padding: 12px clamp(12px, 2vw, 22px) 22px;
-  gap: 10px;
+  margin-block: 0 1.25rem;
+  padding: 8px clamp(12px, 2vw, 20px) 18px;
+  gap: 7px;
 }
 
 .showcase-3d-page .studio-3d-head {
-  gap: 8px 12px;
+  gap: 6px 10px;
 }
 
 .studio-jump-rail {
@@ -153,7 +153,7 @@
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 4px 8px;
   min-height: 44px;
   max-width: 100%;
   min-width: 0;
@@ -410,6 +410,72 @@
   overscroll-behavior: contain;
   padding: 2px 4px 2px 0;
   align-content: start;
+}
+
+/* DCV-045: BOM Filter Pills Bar & DCV-043 CAD Edges Control */
+.pbr-bom-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  margin-bottom: 6px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #0B1118;
+  border: 1px solid #24303D;
+}
+
+.pbr-bom-filter-btn {
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #111822;
+  color: #CBD5E1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.pbr-bom-filter-btn:hover,
+.pbr-bom-filter-btn:focus-visible {
+  border-color: #5EEAD4;
+  background: #14202C;
+  color: #F3F5F7;
+  outline: 2px solid #5EEAD4;
+  outline-offset: -1px;
+}
+
+.pbr-bom-filter-btn.is-active,
+.pbr-bom-filter-btn[aria-pressed="true"] {
+  border-color: #5EEAD4;
+  background: #12332D;
+  color: #5EEAD4;
+}
+
+[data-pbr-cad-edges].is-active,
+[data-pbr-cad-edges][data-cad-edges-mode="subtle"] {
+  border-color: #5EEAD4;
+  background: #12332D;
+  color: #5EEAD4;
+}
+
+[data-pbr-cad-edges][data-cad-edges-mode="contrast"] {
+  border-color: #7DD3FC;
+  background: #102A3A;
+  color: #E0F2FE;
+}
+
+[data-pbr-cad-edges][data-cad-edges-mode="off"] {
+  border-color: #475569;
+  background: #111822;
+  color: #B8C4D0;
 }
 
 .chamfer-frame {
@@ -864,14 +930,6 @@
   gap: 10px;
 }
 
-/* /twin/ Interactive 3D Isometric Camera Viewport Tilt */
-.twin-3d-viewport {
-  transform-style: preserve-3d;
-  transform: perspective(1100px) rotateX(var(--twin-tilt, 12deg));
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  border-radius: 10px;
-}
-
 /* WebGL2 Studio Lighting Rig, Export PNG & Cross-Page Part HUD Pinout Link */
 [data-pbr-lighting] {
   max-width: 100%;
@@ -939,6 +997,7 @@
   .studio-3d-band .app-btn-dark,
   .studio-3d-band .wb-tab,
   .studio-jump-pill,
+  .pbr-bom-filter-btn,
   .studio-3d-actions a,
   .studio-3d-actions .ask-cite-link {
     min-height: 44px;
@@ -974,7 +1033,6 @@
 
   .studio-3d-card,
   .instrument-dial,
-  .twin-3d-viewport,
   .mockup-lightbox-stage img {
     transform: none;
     transition: none;

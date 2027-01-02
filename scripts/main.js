@@ -568,9 +568,6 @@
       var k = el.getAttribute("data-i18n");
       if (map && map[k]) {
         var str = String(map[k]).replace(/\{\{\s*models_total_kb\s*\}\}|\{models_total_kb\}|\{kb\}/g, kbFormatted);
-        if (k === "studio.sub") {
-          str = str.replace(/515[.,]4(?=\s*KB)/g, kbFormatted);
-        }
         el.textContent = str;
       }
     });
@@ -688,7 +685,7 @@
       })
       .then(function (payload) {
         adrLoaded = true;
-        adrListEl.innerHTML = "";
+        adrListEl.replaceChildren();
         (payload.adrs || []).forEach(function (item) {
           var card = document.createElement("article");
           card.className = "adr-item";
@@ -704,11 +701,15 @@
           var titleEl = document.createElement("h3");
           titleEl.textContent = item.title;
           var decEl = document.createElement("p");
-          decEl.innerHTML = "<strong>Decision:</strong> ";
-          decEl.appendChild(document.createTextNode(item.decision));
+          var decStrong = document.createElement("strong");
+          decStrong.textContent = "Decision:";
+          decEl.appendChild(decStrong);
+          decEl.appendChild(document.createTextNode(" " + item.decision));
           var rejEl = document.createElement("p");
-          rejEl.innerHTML = "<strong>Rejected Alternative:</strong> ";
-          rejEl.appendChild(document.createTextNode(item.alternatives_rejected));
+          var rejStrong = document.createElement("strong");
+          rejStrong.textContent = "Rejected Alternative:";
+          rejEl.appendChild(rejStrong);
+          rejEl.appendChild(document.createTextNode(" " + item.alternatives_rejected));
           card.appendChild(head);
           card.appendChild(titleEl);
           card.appendChild(decEl);
@@ -949,7 +950,7 @@
       });
     }
     cmdIdx = Math.min(cmdIdx, Math.max(0, filteredCmds.length - 1));
-    cmdList.innerHTML = "";
+    cmdList.replaceChildren();
     if (cmdEmpty) cmdEmpty.hidden = filteredCmds.length > 0;
     filteredCmds.forEach(function (c, i) {
       var li = document.createElement("li");
@@ -1174,7 +1175,7 @@
       telPill.setAttribute("data-state", state);
       telPill.textContent = label;
     }
-    telBody.innerHTML = "";
+    telBody.replaceChildren();
     (data.repos || []).filter(function (repo) { return repo && !repo.private; }).slice(0, 10).forEach(function (repo) {
       var tr = document.createElement("tr");
       var tdName = document.createElement("td");
@@ -1509,7 +1510,7 @@
     var queuedSlots = [];
     var pendingHeroReplay = false;
     var verMeta = document.querySelector('meta[name="obp-asset-ver"]');
-    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20261231a";
+    var assetVer = (verMeta && verMeta.getAttribute("content")) || "20270102b";
     var sriMap = {};
     try {
       var sriMeta = document.querySelector('meta[name="obp-sri-map"]');
@@ -1602,7 +1603,7 @@
       if (new URLSearchParams(window.location.search || "").get("mode") === "full") ensure3dLoaded();
     } catch (_e) {}
     document.addEventListener("pointerdown", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest("#hero-3d-wrap, [data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-lighting], [data-pbr-tone], [data-pbr-export], [data-pbr-ortho], [data-pbr-labels], [data-pbr-section], .wb-tab, [data-pbr-wake-3d], [data-focus-node]")) {
+      if (ev.target && ev.target.closest && ev.target.closest("#hero-3d-wrap, [data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-lighting], [data-pbr-tone], [data-pbr-export], [data-pbr-ortho], [data-pbr-labels], [data-pbr-section], [data-pbr-cad-edges], .wb-tab, [data-pbr-wake-3d], [data-focus-node]")) {
         if (ev.target.closest("#engine3d-mode-btn")) return;
         ensure3dLoaded(false);
       }
@@ -1621,7 +1622,7 @@
         });
         return;
       }
-      if (ev.target && ev.target.closest && ev.target.closest("[data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-lighting], [data-pbr-tone], [data-pbr-export], [data-pbr-ortho], [data-pbr-labels], [data-pbr-section], .wb-tab, [data-pbr-wake-3d], [data-focus-node]")) {
+      if (ev.target && ev.target.closest && ev.target.closest("[data-pbr-demo], [data-pbr-wireframe], [data-pbr-xray], [data-pbr-reset], [data-java-pin], [data-pbr-explode], [data-pbr-cam], [data-pbr-lighting], [data-pbr-tone], [data-pbr-export], [data-pbr-ortho], [data-pbr-labels], [data-pbr-section], [data-pbr-cad-edges], .wb-tab, [data-pbr-wake-3d], [data-focus-node]")) {
         ensure3dLoaded(true);
       }
     }, true);

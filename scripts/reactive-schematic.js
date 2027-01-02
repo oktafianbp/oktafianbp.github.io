@@ -151,12 +151,12 @@
 
   function getAssetVer() {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261231a";
+    return (m && m.getAttribute("content")) || "20270102b";
   }
 
   function sameOriginUrl(rawUrl) {
     try {
-      var u = new URL(rawUrl, window.location.origin);
+      var u = new URL(rawUrl, window.location.href);
       if (u.origin !== window.location.origin) return "";
       if (u.protocol !== "http:" && u.protocol !== "https:") return "";
       if (!u.searchParams.has("v")) u.searchParams.set("v", getAssetVer());

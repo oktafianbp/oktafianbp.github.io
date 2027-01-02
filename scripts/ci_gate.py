@@ -22,7 +22,7 @@ IMAGE_BUDGET_BYTES = 300 * 1024
 
 FORBIDDEN_SUBSTRINGS = [
     "\u2014", "\u2013", "\u2192",
-    "glints", "2027", "+62 822",
+    "glints", "2028", "+62 822",
 ]
 FORBIDDEN_UNVERIFIED_PATTERNS = [
     ("unverified kWh 18,143", r"18[.,]143"),
@@ -1052,7 +1052,7 @@ def main() -> int:
             errors.append(f"Missing vendor license file: {lic_rel}")
     if headers_path.is_file() and "interest-cohort" in headers_path.read_text(encoding="utf-8"):
         errors.append("_headers still contains deprecated interest-cohort=() permission policy.")
-    expected_ver = "20261231a"
+    expected_ver = "20270102b"
     ssot_mf_path = ROOT / "data" / "ssot_manifest.json"
     if ssot_mf_path.is_file():
         try:
@@ -1196,24 +1196,35 @@ def main() -> int:
     scenes_p = ROOT / "scripts" / "webgl-scenes.js"
     if scenes_p.is_file() and "setInterval" in scenes_p.read_text(encoding="utf-8"):
         errors.append("webgl-scenes.js still contains setInterval polling (must use CustomEvents).")
-    _zero_unsafe_re = re.compile(r"\b(?:innerHTML|outerHTML|insertAdjacentHTML)\b|\beval\s*\(|\bnew\s+Function\s*\(|\bsetInterval\s*\(")
+    _zero_dom_sink_re = re.compile(r"\.(?:innerHTML|outerHTML)\s*\+?=|insertAdjacentHTML\s*\(|\beval\s*\(|new\s+Function\s*\(")
+    for _js_p in sorted((ROOT / "scripts").glob("*.js")):
+        if _js_p.name.endswith(".min.js"):
+            continue
+        _js_rel = f"scripts/{_js_p.name}"
+        _js_src = _js_p.read_text(encoding="utf-8", errors="ignore")
+        _js_nocomment = re.sub(r"/\*[\s\S]*?\*/|//[^\n]*", "", _js_src)
+        _dom_hit = _zero_dom_sink_re.search(_js_nocomment)
+        if _dom_hit:
+            errors.append(f"[{_js_rel}] Forbidden unsafe DOM/eval sink detected: {_dom_hit.group(0)!r}.")
+    _zero_setinterval_re = re.compile(r"\bsetInterval\s*\(")
     for _mod_rel in ("scripts/digital-twin-sim.js", "scripts/reactive-schematic.js", "scripts/pbr-viewer.js"):
         _mod_p = ROOT / _mod_rel
         if _mod_p.is_file():
             _mod_src = _mod_p.read_text(encoding="utf-8")
             _mod_nocomment = re.sub(r"/\*[\s\S]*?\*/|//[^\n]*", "", _mod_src)
-            _u_hit = _zero_unsafe_re.search(_mod_nocomment)
-            if _u_hit:
-                errors.append(f"[{_mod_rel}] Forbidden unsafe DOM/timer API detected: {_u_hit.group(0)!r}.")
-    og_16 = [
+            _t_hit = _zero_setinterval_re.search(_mod_nocomment)
+            if _t_hit:
+                errors.append(f"[{_mod_rel}] Forbidden setInterval timer detected: {_t_hit.group(0)!r}.")
+    og_17 = [
         "assets/og-card.png",
         "assets/og/og-motor.png", "assets/og/og-pln.png", "assets/og/og-solar.png",
         "assets/og/og-governance.png", "assets/og/og-plc.png", "assets/og/og-paddy.png",
         "assets/og/og-fire.png", "assets/og/og-hydroponic.png", "assets/og/og-parking.png",
         "assets/og/og-3d-showcase.png", "assets/og/og-scada.png", "assets/og/og-plc-studio.png",
         "assets/og/og-twin.png", "assets/og/og-labs.png", "assets/og/og-projects.png",
+        "assets/og/og-design-system.png",
     ]
-    for og_rel in og_16:
+    for og_rel in og_17:
         if not (ROOT / og_rel).is_file():
             errors.append(f"Missing OG card: {og_rel}")
     p2_webp = ROOT / "assets" / "media" / "p2_portal_concept.webp"

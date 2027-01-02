@@ -78,8 +78,8 @@
         { id: "outage", en: "No PDKB (Outage)", idLbl: "Gangguan Padam" }
       ],
       sliders: [
-        { key: "load_current", min: 40, max: 240, step: 5, def: 120, dec: 0, unit: "A", en: "Feeder Load Current", idLbl: "Arus Beban Penyulang" },
-        { key: "power_factor", min: 0.75, max: 0.98, step: 0.01, def: 0.90, dec: 2, unit: "PF", en: "Power Factor cos(phi)", idLbl: "Faktor Daya cos(phi)" }
+        { key: "load_current", min: 50, max: 400, step: 5, def: 120, dec: 0, unit: "A", en: "Feeder Load Current", idLbl: "Arus Beban Penyulang" },
+        { key: "power_factor", min: 0.70, max: 1.00, step: 0.01, def: 0.90, dec: 2, unit: "PF", en: "Power Factor cos(phi)", idLbl: "Faktor Daya cos(phi)" }
       ],
       toggles: [{ key: "lbs_closed", def: true, en: "LBS / Vacuum PMT Closed", idLbl: "Sakelar LBS / PMT Tertutup" }],
       actions: []
@@ -416,7 +416,7 @@
         : (isOc ? "DEBOUNCE" : (isOverload ? "WARN_OVERLOAD" : (standby ? "STANDBY" : "RUN")));
       var sigTone = sim.nvsLatched ? "err" : ((isOc || isOverload) ? "warn" : "ok");
       var nvsLatchedHint = sim.nvsLatched
-        ? txt("NVS LATCHED -> Click Reset NVS Latch", "NVS TERKUNCI -> Klik Reset NVS Latch")
+        ? txt("NVS LATCHED - Click Reset", "NVS TERKUNCI - Klik Reset")
         : "";
       var activePartsM = sim.nvsLatched
         ? ["contactor_fuji_scn2", "el817_5kv_barrier", "esp32_core1_ot_led", "active_buzzer_5v", "pilot_lamps_220v"]
@@ -478,11 +478,17 @@
       var energized = m2 !== "outage";
       var isK3 = m2 === "k3_trafo";
       var statusPln = !energized ? "OUTAGE" : (isLbsTransfer ? "TRANSFER" : (isK3 ? "K3_INSPECT" : "PDKB_LIVE"));
-      var loadA = clamp(p.load_current != null ? p.load_current : 120, 40, 240);
-      var pf2 = clamp(p.power_factor != null ? p.power_factor : 0.90, 0.75, 0.98);
-      var rawMw = (1.73205 * 20.0 * loadA * pf2) / 1000.0;
-      var loadMw = energized ? Number((isLbsTransfer ? rawMw * 0.92 : rawMw).toFixed(2)) : 0.0;
-      var plnTone = !energized ? "err" : (isLbsTransfer ? "warn" : "ok");
+      var loadA = clamp(p.load_current != null ? p.load_current : 120, 50, 400);
+      var pf2 = clamp(p.power_factor != null ? p.power_factor : 0.90, 0.70, 1.00);
+      var transferScale = isLbsTransfer ? 0.92 : 1.0;
+      var rawKva = 1.73205 * 20.0 * loadA;
+      var loadKva = energized ? Number((rawKva * transferScale).toFixed(0)) : 0;
+      var loadKw = energized ? Number((rawKva * pf2 * transferScale).toFixed(0)) : 0;
+      var loadMw = energized ? Number((loadKw / 1000.0).toFixed(2)) : 0.0;
+      var sinPhi = Math.sqrt(Math.max(0, 1.0 - pf2 * pf2));
+      var vDropPct = energized ? Number((((1.73205 * loadA * 3.0 * (0.32 * pf2 + 0.35 * sinPhi)) / 20000.0) * 100.0).toFixed(2)) : 0.0;
+      var vDropTone = !energized ? "err" : (vDropPct >= 5.0 ? "err" : (vDropPct >= 3.0 ? "warn" : "ok"));
+      var plnTone = !energized ? "err" : ((isLbsTransfer || vDropPct >= 3.0) ? "warn" : "ok");
       inst.telemetry = {
         statusCode: statusPln,
         revLayer: "field_topology",
@@ -492,7 +498,10 @@
         voltageKv: energized ? 20.0 : 0.0,
         loadCurrentA: loadA,
         powerFactor: pf2,
+        loadKva: loadKva,
+        loadKw: loadKw,
         loadMw: loadMw,
+        vDropPct: vDropPct,
         splnBand: "18.0-21.0 kV",
         activeLayers: !energized ? ["safety"] : (isLbsTransfer ? ["power", "control"] : ["power", "safety"]),
         activeParts: !energized
@@ -510,6 +519,7 @@
         },
         chips: [
           { lbl: txt("Feeder", "Penyulang"), val: fmtNum(energized ? 20.0 : 0.0, 1) + " kV · " + fmtNum(loadA, 0) + " A (" + fmtNum(loadMw, 2) + " MW Sim)", tone: energized ? "ok" : "err" },
+          { lbl: txt("kVA / kW / dV", "kVA / kW / dV"), val: fmtNum(loadKva, 0) + " kVA · " + fmtNum(loadKw, 0) + " kW · -" + fmtNum(vDropPct, 2) + "% (Est.)", tone: vDropTone },
           { lbl: "LBS / PMT", val: !energized ? txt("OUTAGE IMPACT", "DAMPAK PADAM") : (isLbsTransfer ? txt("LBS/PMT TRANSFER", "TRANSFER LBS/PMT") : txt("CLOSED (PDKB)", "TERTUTUP (PDKB)")), tone: plnTone },
           { lbl: "PF / SAIDI", val: "PF " + fmtNum(pf2, 2) + " · " + txt("-53.4% SAIDI", "SAIDI -53,4%"), tone: "ok" },
           { lbl: txt("SAIFI (Win A)", "SAIFI (Jendela A)"), val: txt("-68.4% (7.15 -> 2.26)", "-68,4% (7,15 -> 2,26)"), tone: "ok" },

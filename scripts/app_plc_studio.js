@@ -374,7 +374,7 @@
     if (!grid) return;
     var isId = (typeof window.OBP_GET_LANG === "function" ? window.OBP_GET_LANG() : document.documentElement.lang) === "id";
     var missions = isId ? missionsId : missionsEn;
-    grid.innerHTML = "";
+    grid.replaceChildren();
     var rightCnt = 0;
     missions.forEach(function (m, idx) {
       var card = document.createElement("div");

@@ -2,6 +2,24 @@
 (function () {
   "use strict";
 
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs, text) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
+    }
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function dispatchCaseSimState(scene, mode, params) {
+    try {
+      window.dispatchEvent(new CustomEvent("obp:case-sim-state", {
+        detail: { scene: scene, mode: mode, params: params || {} },
+      }));
+    } catch (_eCase) {}
+  }
+
   function byId(id) {
     return document.getElementById(id);
   }
@@ -383,7 +401,7 @@
       ? "Grafik Arus As-Built vs Trip Khusus 7,0 s (29,49 A)"
       : "As-Built Current Trace vs Custom 7.0 s Trip (29.49 A)";
     if (!motorPlot) {
-      mount.innerHTML = "";
+      mount.replaceChildren();
       motorPlot = new window.uPlot({
         width: width,
         height: 150,
@@ -417,17 +435,25 @@
     var wf = byId("motor-waveform-svg");
     if (!wf) return;
     var rxColor = commLost ? "#FBBF24" : (stateMode === "fault" ? "#F87171" : "#34D399");
-    var rxTrace = commLost
-      ? '<line x1="94" y1="68" x2="520" y2="68" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 4"/><text x="307" y="59" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="12">TIMEOUT (NDEATH STALE)</text>'
-      : '<polyline fill="none" stroke="' + rxColor + '" stroke-width="2" points="94,68 270,68 274,52 292,52 296,68 308,52 328,52 332,68 352,52 380,52 384,68 520,68"/><text x="415" y="58" text-anchor="middle" fill="' + rxColor + '" font-family="monospace" font-size="12">SLAVE 01 (' + (cdab ? "CDAB" : "ABCD") + ")</text>";
-
-    wf.innerHTML =
-      '<text x="10" y="16" fill="#A6B1BC" font-family="monospace" font-size="12">RS-485 HALF-DUPLEX TIMING (9600 8N1 DEFAULT / 8E1)</text>' +
-      '<text x="10" y="38" fill="#60A5FA" font-family="monospace" font-size="12">TX / DE</text>' +
-      '<polyline fill="none" stroke="#60A5FA" stroke-width="2" points="94,40 118,40 122,24 248,24 252,40 520,40"/>' +
-      '<text x="185" y="37" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">FC03 + CRC16</text>' +
-      '<text x="10" y="68" fill="' + rxColor + '" font-family="monospace" font-size="12">RX BUS</text>' +
-      rxTrace;
+    var nodes = [
+      svgEl("text", { x: 10, y: 16, fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "RS-485 HALF-DUPLEX TIMING (9600 8N1 DEFAULT / 8E1)"),
+      svgEl("text", { x: 10, y: 38, fill: "#60A5FA", "font-family": "monospace", "font-size": 12 }, "TX / DE"),
+      svgEl("polyline", { fill: "none", stroke: "#60A5FA", "stroke-width": 2, points: "94,40 118,40 122,24 248,24 252,40 520,40" }),
+      svgEl("text", { x: 185, y: 37, "text-anchor": "middle", fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, "FC03 + CRC16"),
+      svgEl("text", { x: 10, y: 68, fill: rxColor, "font-family": "monospace", "font-size": 12 }, "RX BUS")
+    ];
+    if (commLost) {
+      nodes.push(
+        svgEl("line", { x1: 94, y1: 68, x2: 520, y2: 68, stroke: "#FBBF24", "stroke-width": 2, "stroke-dasharray": "5 4" }),
+        svgEl("text", { x: 307, y: 59, "text-anchor": "middle", fill: "#FBBF24", "font-family": "monospace", "font-size": 12 }, "TIMEOUT (NDEATH STALE)")
+      );
+    } else {
+      nodes.push(
+        svgEl("polyline", { fill: "none", stroke: rxColor, "stroke-width": 2, points: "94,68 270,68 274,52 292,52 296,68 308,52 328,52 332,68 352,52 380,52 384,68 520,68" }),
+        svgEl("text", { x: 415, y: 58, "text-anchor": "middle", fill: rxColor, "font-family": "monospace", "font-size": 12 }, "SLAVE 01 (" + (cdab ? "CDAB" : "ABCD") + ")")
+      );
+    }
+    wf.replaceChildren.apply(wf, nodes);
   }
 
   function renderMotorMimicSvg(stateMode, v, dispCur, temp) {
@@ -442,31 +468,32 @@
     var bladeEndY = stateMode === "fault" ? 30 : 48;
     var barWidth = Math.min(260, Math.max(10, (dispCur / 45.0) * 220));
     var tripX = 20 + (29.49 / 45.0) * 220;
-    var hdr = idMode ? "DIAGRAM GARIS TUNGGAL 380 VAC K1 &amp; PROTEKSI TRIP" : "380 VAC K1 SINGLE-LINE MIMIC &amp; TRIP GUARD";
+    var hdr = idMode ? "DIAGRAM GARIS TUNGGAL 380 VAC K1 & PROTEKSI TRIP" : "380 VAC K1 SINGLE-LINE MIMIC & TRIP GUARD";
     var tripTxt = idMode ? "29,49 A" : "29.49 A";
     var nomTxt = idMode ? "Nom 25,6 A" : "Nom 25.6 A";
 
-    svg.innerHTML =
-      '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">' + hdr + '</text>' +
-      '<rect x="14" y="34" width="74" height="28" rx="4" fill="#1C232B" stroke="#60A5FA" stroke-width="1.5"/>' +
-      '<text x="51" y="52" text-anchor="middle" fill="#60A5FA" font-family="monospace" font-size="12">' + v.toFixed(0) + ' V</text>' +
-      '<line x1="88" y1="48" x2="118" y2="48" stroke="' + color + '" stroke-width="2.5"/>' +
-      '<rect x="118" y="34" width="66" height="28" rx="14" fill="#1C232B" stroke="#A6B1BC" stroke-width="1.5"/>' +
-      '<text x="151" y="52" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">300/5</text>' +
-      '<line x1="184" y1="48" x2="206" y2="48" stroke="' + color + '" stroke-width="2.5"/>' +
-      '<circle cx="208" cy="48" r="4" fill="' + color + '"/>' +
-      '<line x1="210" y1="48" x2="' + bladeEndX + '" y2="' + bladeEndY + '" stroke="' + color + '" stroke-width="3.5"/>' +
-      '<circle cx="256" cy="48" r="4" fill="' + color + '"/>' +
-      '<line x1="260" y1="48" x2="296" y2="48" stroke="' + color + '" stroke-width="2.5"/>' +
-      '<circle cx="324" cy="48" r="24" fill="#1C232B" stroke="' + color + '" stroke-width="2"/>' +
-      '<text x="324" y="52" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">M 3~</text>' +
-      '<text x="364" y="44" fill="' + color + '" font-family="monospace" font-size="12" font-weight="bold">' + label + '</text>' +
-      '<text x="364" y="62" fill="#A6B1BC" font-family="monospace" font-size="12">PT100: ' + fmtNum(temp, 1) + ' \u00b0C</text>' +
-      '<rect x="20" y="88" width="260" height="16" rx="3" fill="#1C232B" stroke="#334155"/>' +
-      '<rect x="20" y="88" width="' + barWidth.toFixed(1) + '" height="16" rx="3" fill="' + color + '"/>' +
-      '<line x1="' + tripX.toFixed(1) + '" y1="82" x2="' + tripX.toFixed(1) + '" y2="108" stroke="#F87171" stroke-width="2" stroke-dasharray="3 2"/>' +
-      '<text x="' + tripX.toFixed(1) + '" y="123" text-anchor="middle" fill="#F87171" font-family="monospace" font-size="12">' + tripTxt + '</text>' +
-      '<text x="294" y="101" fill="#F3F5F7" font-family="monospace" font-size="12">I = ' + fmtNum(dispCur, 1) + ' A (' + nomTxt + ')</text>';
+    svg.replaceChildren(
+      svgEl("text", { x: 14, y: 18, fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, hdr),
+      svgEl("rect", { x: 14, y: 34, width: 74, height: 28, rx: 4, fill: "#1C232B", stroke: "#60A5FA", "stroke-width": 1.5 }),
+      svgEl("text", { x: 51, y: 52, "text-anchor": "middle", fill: "#60A5FA", "font-family": "monospace", "font-size": 12 }, v.toFixed(0) + " V"),
+      svgEl("line", { x1: 88, y1: 48, x2: 118, y2: 48, stroke: color, "stroke-width": 2.5 }),
+      svgEl("rect", { x: 118, y: 34, width: 66, height: 28, rx: 14, fill: "#1C232B", stroke: "#A6B1BC", "stroke-width": 1.5 }),
+      svgEl("text", { x: 151, y: 52, "text-anchor": "middle", fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, "300/5"),
+      svgEl("line", { x1: 184, y1: 48, x2: 206, y2: 48, stroke: color, "stroke-width": 2.5 }),
+      svgEl("circle", { cx: 208, cy: 48, r: 4, fill: color }),
+      svgEl("line", { x1: 210, y1: 48, x2: bladeEndX, y2: bladeEndY, stroke: color, "stroke-width": 3.5 }),
+      svgEl("circle", { cx: 256, cy: 48, r: 4, fill: color }),
+      svgEl("line", { x1: 260, y1: 48, x2: 296, y2: 48, stroke: color, "stroke-width": 2.5 }),
+      svgEl("circle", { cx: 324, cy: 48, r: 24, fill: "#1C232B", stroke: color, "stroke-width": 2 }),
+      svgEl("text", { x: 324, y: 52, "text-anchor": "middle", fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, "M 3~"),
+      svgEl("text", { x: 364, y: 44, fill: color, "font-family": "monospace", "font-size": 12, "font-weight": "bold" }, label),
+      svgEl("text", { x: 364, y: 62, fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "PT100: " + fmtNum(temp, 1) + " \u00b0C"),
+      svgEl("rect", { x: 20, y: 88, width: 260, height: 16, rx: 3, fill: "#1C232B", stroke: "#334155" }),
+      svgEl("rect", { x: 20, y: 88, width: barWidth.toFixed(1), height: 16, rx: 3, fill: color }),
+      svgEl("line", { x1: tripX.toFixed(1), y1: 82, x2: tripX.toFixed(1), y2: 108, stroke: "#F87171", "stroke-width": 2, "stroke-dasharray": "3 2" }),
+      svgEl("text", { x: tripX.toFixed(1), y: 123, "text-anchor": "middle", fill: "#F87171", "font-family": "monospace", "font-size": 12 }, tripTxt),
+      svgEl("text", { x: 294, y: 101, fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, "I = " + fmtNum(dispCur, 1) + " A (" + nomTxt + ")")
+    );
   }
 
   function syncSboButton() {
@@ -781,21 +808,28 @@
     if (byId("solar-saved-out")) byId("solar-saved-out").textContent = Math.round(battWh) + " Wh (Simulation @ 85% eff.)";
     var svg = byId("pdkb-svg-chart");
     if (svg) {
-      var out = '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">WINDOW A SAIDI (min/cust): NO PDKB vs WITH PDKB (-53.4%)</text>';
+      var pdkbNodes = [
+        svgEl("text", { x: 14, y: 18, fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "WINDOW A SAIDI (min/cust): NO PDKB vs WITH PDKB (-53.4%)")
+      ];
       for (var i = 0; i < SAIDI_SERIES.length; i += 1) {
         var d = SAIDI_SERIES[i];
         var gx = 30 + i * 100;
         var hWo = (d.wo / 25.0) * 66;
         var hW = (d.w / 25.0) * 66;
         var col = (pdkbSel.value === d.key || pdkbSel.value === "total") ? "#60A5FA" : "#34D399";
-        out += '<rect x="' + gx + '" y="' + (104 - hWo).toFixed(1) + '" width="26" height="' + hWo.toFixed(1) + '" fill="#475569" rx="2"/>';
-        out += '<rect x="' + (gx + 30) + '" y="' + (104 - hW).toFixed(1) + '" width="26" height="' + hW.toFixed(1) + '" fill="' + col + '" rx="2"/>';
-        out += '<text x="' + (gx + 28) + '" y="122" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">' + d.lbl + "</text>";
+        pdkbNodes.push(
+          svgEl("rect", { x: gx, y: (104 - hWo).toFixed(1), width: 26, height: hWo.toFixed(1), fill: "#475569", rx: 2 }),
+          svgEl("rect", { x: gx + 30, y: (104 - hW).toFixed(1), width: 26, height: hW.toFixed(1), fill: col, rx: 2 }),
+          svgEl("text", { x: gx + 28, y: 122, "text-anchor": "middle", fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, d.lbl)
+        );
       }
       var pct = Math.max(12, Math.min(490, Math.round(490 * (nightH / 14.0))));
-      out += '<text x="14" y="144" fill="#A6B1BC" font-family="monospace" font-size="12">EXPLORATORY NIGHT LED DUTY (SIMULATION): ' + nightH.toFixed(1) + ' h (' + Math.round(nightWh) + ' Wh)</text>';
-      out += '<rect x="14" y="152" width="490" height="12" rx="3" fill="#334155"/><rect x="14" y="152" width="' + pct + '" height="12" rx="3" fill="#34D399"/>';
-      svg.innerHTML = out;
+      pdkbNodes.push(
+        svgEl("text", { x: 14, y: 144, fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "EXPLORATORY NIGHT LED DUTY (SIMULATION): " + nightH.toFixed(1) + " h (" + Math.round(nightWh) + " Wh)"),
+        svgEl("rect", { x: 14, y: 152, width: 490, height: 12, rx: 3, fill: "#334155" }),
+        svgEl("rect", { x: 14, y: 152, width: pct, height: 12, rx: 3, fill: "#34D399" })
+      );
+      svg.replaceChildren.apply(svg, pdkbNodes);
     }
   }
   if (pdkbSel) {
@@ -843,36 +877,44 @@
       var lh = Math.max(10, Math.min(72, (lvl / 120) * 72));
       var cc = q00 ? "#34D399" : (plcEstop ? "#F87171" : "#475569");
       var vc = q01 ? "#60A5FA" : "#475569";
-      svg.innerHTML =
-        '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">S7-1200 CPU 1214 MIMIC (Q0.0 vs Q0.1 LOCK)</text>' +
-        '<rect x="24" y="34" width="102" height="84" rx="4" fill="#1C232B" stroke="#A6B1BC" stroke-width="1.5"/>' +
-        '<rect x="28" y="' + (114 - lh).toFixed(1) + '" width="94" height="' + lh.toFixed(1) + '" fill="' + (lvl < 50 ? "#FBBF24" : "#60A5FA") + '" opacity="0.65"/>' +
-        '<text x="75" y="76" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">' + lvl.toFixed(0) + ' L</text>' +
-        '<rect x="34" y="124" width="82" height="10" rx="2" fill="' + (q04 ? "#FBBF24" : "#475569") + '"/>' +
-        '<text x="75" y="152" text-anchor="middle" fill="#A6B1BC" font-family="monospace" font-size="12">' + temp.toFixed(0) + ' \u00b0C</text>' +
-        '<line x1="126" y1="68" x2="290" y2="68" stroke="' + vc + '" stroke-width="3"/>' +
-        '<rect x="280" y="62" width="22" height="20" rx="2" fill="' + vc + '"/>' +
-        '<rect x="176" y="124" width="250" height="14" rx="4" fill="#1C232B" stroke="' + cc + '" stroke-width="2"/>' +
-        '<text x="300" y="154" text-anchor="middle" fill="' + cc + '" font-family="monospace" font-size="12">Q0.0 CONV · Q0.1 VALVE</text>' +
-        '<circle cx="480" cy="52" r="16" fill="' + (q05 ? "#F87171" : "#334155") + '" stroke="#A6B1BC"/>' +
-        '<text x="480" y="84" text-anchor="middle" fill="#A6B1BC" font-family="monospace" font-size="12">ALM</text>';
+      svg.replaceChildren(
+        svgEl("text", { x: 14, y: 18, fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "S7-1200 CPU 1214 MIMIC (Q0.0 vs Q0.1 LOCK)"),
+        svgEl("rect", { x: 24, y: 34, width: 102, height: 84, rx: 4, fill: "#1C232B", stroke: "#A6B1BC", "stroke-width": 1.5 }),
+        svgEl("rect", { x: 28, y: (114 - lh).toFixed(1), width: 94, height: lh.toFixed(1), fill: lvl < 50 ? "#FBBF24" : "#60A5FA", opacity: "0.65" }),
+        svgEl("text", { x: 75, y: 76, "text-anchor": "middle", fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, lvl.toFixed(0) + " L"),
+        svgEl("rect", { x: 34, y: 124, width: 82, height: 10, rx: 2, fill: q04 ? "#FBBF24" : "#475569" }),
+        svgEl("text", { x: 75, y: 152, "text-anchor": "middle", fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, temp.toFixed(0) + " \u00b0C"),
+        svgEl("line", { x1: 126, y1: 68, x2: 290, y2: 68, stroke: vc, "stroke-width": 3 }),
+        svgEl("rect", { x: 280, y: 62, width: 22, height: 20, rx: 2, fill: vc }),
+        svgEl("rect", { x: 176, y: 124, width: 250, height: 14, rx: 4, fill: "#1C232B", stroke: cc, "stroke-width": 2 }),
+        svgEl("text", { x: 300, y: 154, "text-anchor": "middle", fill: cc, "font-family": "monospace", "font-size": 12 }, "Q0.0 CONV \u00b7 Q0.1 VALVE"),
+        svgEl("circle", { cx: 480, cy: 52, r: 16, fill: q05 ? "#F87171" : "#334155", stroke: "#A6B1BC" }),
+        svgEl("text", { x: 480, y: 84, "text-anchor": "middle", fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "ALM")
+      );
     }
     var wf = byId("plc-waveform-svg");
     if (wf) {
       var eY = plcEstop ? 32 : 20, q0Y = q00 ? 44 : 56, q1Y = q01 ? 66 : 78;
-      wf.innerHTML =
-        '<text x="10" y="28" fill="#F3F5F7" font-family="monospace" font-size="12">%I0.1 NC</text>' +
-        '<polyline fill="none" stroke="' + (plcEstop ? "#F87171" : "#34D399") + '" stroke-width="2" points="104,20 220,20 224,' + eY + ' 520,' + eY + '"/>' +
-        '<text x="10" y="54" fill="#34D399" font-family="monospace" font-size="12">%Q0.0</text>' +
-        '<polyline fill="none" stroke="#34D399" stroke-width="2" points="104,56 220,56 224,' + q0Y + ' 520,' + q0Y + '"/>' +
-        '<text x="10" y="76" fill="#60A5FA" font-family="monospace" font-size="12">%Q0.1</text>' +
-        '<polyline fill="none" stroke="#60A5FA" stroke-width="2" points="104,78 220,78 224,' + q1Y + ' 520,' + q1Y + '"/>';
+      wf.replaceChildren(
+        svgEl("text", { x: 10, y: 28, fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, "%I0.1 NC"),
+        svgEl("polyline", { fill: "none", stroke: plcEstop ? "#F87171" : "#34D399", "stroke-width": 2, points: "104,20 220,20 224," + eY + " 520," + eY }),
+        svgEl("text", { x: 10, y: 54, fill: "#34D399", "font-family": "monospace", "font-size": 12 }, "%Q0.0"),
+        svgEl("polyline", { fill: "none", stroke: "#34D399", "stroke-width": 2, points: "104,56 220,56 224," + q0Y + " 520," + q0Y }),
+        svgEl("text", { x: 10, y: 76, fill: "#60A5FA", "font-family": "monospace", "font-size": 12 }, "%Q0.1"),
+        svgEl("polyline", { fill: "none", stroke: "#60A5FA", "stroke-width": 2, points: "104,78 220,78 224," + q1Y + " 520," + q1Y })
+      );
     }
     var banner = byId("plc-status-banner");
     if (plcEstop) { banner.className = "status-banner status-fault"; banner.textContent = "E-STOP %I0.1 TRIPPED -> ALL ACTUATORS DROPPED"; }
     else if (!plcRun) { banner.className = "status-banner status-warn"; banner.textContent = "STANDBY: Pulse Start (%I0.0)"; }
     else if (q01) { banner.className = "status-banner status-warn"; banner.textContent = "FILLING (%Q0.1=1) | CONVEYOR %Q0.0 LOCKED OFF"; }
     else { banner.className = "status-banner status-ok"; banner.textContent = "RUNNING: Q0.0 Conveyor Active | Interlock Ready"; }
+    var plcMode = plcEstop ? "estop" : (lvl < 50.0 ? "low_level" : (temp < 63.0 ? "thermal_hold" : "auto_cycle"));
+    dispatchCaseSimState("pbr-plc-s71200", plcMode, {
+      tank_temp: temp,
+      tank_level: lvl,
+      i00_start: Boolean(plcRun),
+    });
   }
   if (plcTemp) {
     plcTemp.addEventListener("input", renderPlc);
@@ -951,25 +993,28 @@
     var svg = byId("cost-svg-chain");
     if (svg) {
       var col = ok ? "#34D399" : "#F87171";
-      svg.innerHTML =
-        '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">SHA-256 HASH CHAIN (SYNTHETIC REFERENCE)</text>' +
-        '<rect x="14" y="34" width="142" height="50" rx="4" fill="#1C232B" stroke="#60A5FA" stroke-width="1.5"/>' +
-        '<text x="85" y="56" text-anchor="middle" fill="#60A5FA" font-family="monospace" font-size="12">GENESIS</text>' +
-        '<text x="85" y="74" text-anchor="middle" fill="#A6B1BC" font-family="monospace" font-size="12">00000000</text>' +
-        '<line x1="156" y1="59" x2="196" y2="59" stroke="#34D399" stroke-width="2"/>' +
-        '<rect x="196" y="34" width="148" height="50" rx="4" fill="#1C232B" stroke="#34D399" stroke-width="1.5"/>' +
-        '<text x="270" y="56" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="12">EVENT #1</text>' +
-        '<text x="270" y="74" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">' + h1.slice(0, 10) + "</text>" +
-        '<line x1="344" y1="59" x2="380" y2="59" stroke="' + col + '" stroke-width="2"/>' +
-        '<rect x="380" y="34" width="148" height="50" rx="4" fill="#1C232B" stroke="' + col + '" stroke-width="2"/>' +
-        '<text x="454" y="56" text-anchor="middle" fill="' + col + '" font-family="monospace" font-size="12">' + (ok ? "SEALED" : "MISMATCH!") + "</text>" +
-        '<text x="454" y="74" text-anchor="middle" fill="#F3F5F7" font-family="monospace" font-size="12">' + h2Cur.slice(0, 10) + "</text>" +
-        '<text x="14" y="122" fill="#A6B1BC" font-family="monospace" font-size="12">DDP TOTAL: ' + ddp.toLocaleString("en-US") + " minor units (anonymized sample)</text>" +
-        '<rect x="14" y="134" width="510" height="14" rx="3" fill="#34D399"/>';
+      svg.replaceChildren(
+        svgEl("text", { x: 14, y: 18, fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "SHA-256 HASH CHAIN (SYNTHETIC REFERENCE)"),
+        svgEl("rect", { x: 14, y: 34, width: 142, height: 50, rx: 4, fill: "#1C232B", stroke: "#60A5FA", "stroke-width": 1.5 }),
+        svgEl("text", { x: 85, y: 56, "text-anchor": "middle", fill: "#60A5FA", "font-family": "monospace", "font-size": 12 }, "GENESIS"),
+        svgEl("text", { x: 85, y: 74, "text-anchor": "middle", fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "00000000"),
+        svgEl("line", { x1: 156, y1: 59, x2: 196, y2: 59, stroke: "#34D399", "stroke-width": 2 }),
+        svgEl("rect", { x: 196, y: 34, width: 148, height: 50, rx: 4, fill: "#1C232B", stroke: "#34D399", "stroke-width": 1.5 }),
+        svgEl("text", { x: 270, y: 56, "text-anchor": "middle", fill: "#34D399", "font-family": "monospace", "font-size": 12 }, "EVENT #1"),
+        svgEl("text", { x: 270, y: 74, "text-anchor": "middle", fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, h1.slice(0, 10)),
+        svgEl("line", { x1: 344, y1: 59, x2: 380, y2: 59, stroke: col, "stroke-width": 2 }),
+        svgEl("rect", { x: 380, y: 34, width: 148, height: 50, rx: 4, fill: "#1C232B", stroke: col, "stroke-width": 2 }),
+        svgEl("text", { x: 454, y: 56, "text-anchor": "middle", fill: col, "font-family": "monospace", "font-size": 12 }, ok ? "SEALED" : "MISMATCH!"),
+        svgEl("text", { x: 454, y: 74, "text-anchor": "middle", fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, h2Cur.slice(0, 10)),
+        svgEl("text", { x: 14, y: 122, fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "DDP TOTAL: " + ddp.toLocaleString("en-US") + " minor units (anonymized sample)"),
+        svgEl("rect", { x: 14, y: 134, width: 510, height: 14, rx: 3, fill: ok ? "#34D399" : "#F87171" })
+      );
     }
     var banner = byId("cost-audit-banner");
     banner.className = "status-banner " + (ok ? "status-ok" : "status-fault");
     banner.textContent = ok ? "SHA-256 VERIFIED | " + h2Cur.slice(0, 16) + "..." : "TAMPER DETECTED | " + h2Cur.slice(0, 12) + " != " + h2Exp.slice(0, 12);
+    var costMode = (!ok || state !== "DRAFT") ? "lock_422" : (role !== "engineering" ? "sod_403" : "sod_flow");
+    dispatchCaseSimState("pbr-enterprise-sha256", costMode, {});
   }
   if (costRole) {
     [costRole, costState, costUnits].forEach(function (el) { el.addEventListener("input", updateCostLab); });
@@ -1038,20 +1083,25 @@
     if (svg) {
       var wS = Math.max(20, Math.min(260, 260 + pS / 6.5));
       var wK = Math.max(20, Math.min(260, 260 + pK / 6.5));
-      svg.innerHTML =
-        '<text x="14" y="18" fill="#A6B1BC" font-family="monospace" font-size="12">GAUSSIAN LOG-LIKELIHOOD COMPARISON</text>' +
-        '<text x="14" y="44" fill="#34D399" font-family="monospace" font-size="12">Subur (Fertile)</text>' +
-        '<rect x="14" y="52" width="' + wS.toFixed(1) + '" height="16" rx="3" fill="#34D399"/>' +
-        '<text x="290" y="65" fill="#F3F5F7" font-family="monospace" font-size="12">' + pS.toFixed(2) + "</text>" +
-        '<text x="14" y="92" fill="#FBBF24" font-family="monospace" font-size="12">Kurang (Low)</text>' +
-        '<rect x="14" y="100" width="' + wK.toFixed(1) + '" height="16" rx="3" fill="#FBBF24"/>' +
-        '<text x="290" y="113" fill="#F3F5F7" font-family="monospace" font-size="12">' + pK.toFixed(2) + "</text>";
+      svg.replaceChildren(
+        svgEl("text", { x: 14, y: 18, fill: "#A6B1BC", "font-family": "monospace", "font-size": 12 }, "GAUSSIAN LOG-LIKELIHOOD COMPARISON"),
+        svgEl("text", { x: 14, y: 44, fill: "#34D399", "font-family": "monospace", "font-size": 12 }, "Subur (Fertile)"),
+        svgEl("rect", { x: 14, y: 52, width: wS.toFixed(1), height: 16, rx: 3, fill: "#34D399" }),
+        svgEl("text", { x: 290, y: 65, fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, pS.toFixed(2)),
+        svgEl("text", { x: 14, y: 92, fill: "#FBBF24", "font-family": "monospace", "font-size": 12 }, "Kurang (Low)"),
+        svgEl("rect", { x: 14, y: 100, width: wK.toFixed(1), height: 16, rx: 3, fill: "#FBBF24" }),
+        svgEl("text", { x: 290, y: 113, fill: "#F3F5F7", "font-family": "monospace", "font-size": 12 }, pK.toFixed(2))
+      );
     }
     var banner = byId("nb-status-banner");
     banner.className = "status-banner " + (fert ? "status-ok" : "status-warn");
     banner.textContent = "PREDICTED SOIL CLASS: " + (fert ? "Fertile (Subur)" : "Low Fertility (Kurang)");
     byId("nb-log-subur").textContent = pS.toFixed(2);
     byId("nb-log-kurang").textContent = pK.toFixed(2);
+    dispatchCaseSimState("pbr-thesis-paddy", "soil_nb_field", {
+      moisture: fert ? 68 : 34,
+      lte_online: true,
+    });
   }
   if (nbR) {
     [nbR, nbG, nbB].forEach(function (el) { el.addEventListener("input", updateNbLab); });

@@ -18,6 +18,7 @@
   var sharedTurntableAlphaMap = null;
   var sharedWireframeMat = null;
   var sharedEdgeMat = null;
+  var sharedEdgeMatContrast = null;
   var globalToneMode = "agx";
   var globalLightingMode = "studio_pbr";
   var toneOverride = null;
@@ -216,6 +217,7 @@
     "[data-pbr-labels]",
     "[data-pbr-tone]",
     "[data-pbr-lighting]",
+    "[data-pbr-cad-edges]",
     "[data-pbr-export]",
     "[data-pbr-section]",
     "[data-pbr-section-axis]",
@@ -264,7 +266,7 @@
 
   function getAssetVer() {
     var m = document.querySelector('meta[name="obp-asset-ver"]');
-    return (m && m.getAttribute("content")) || "20261231a";
+    return (m && m.getAttribute("content")) || "20270102b";
   }
 
   function getSriHash(fileName) {
@@ -695,9 +697,39 @@
       if (base.amb) { base.amb.color.setHex(0xdbeafe); base.amb.groundColor.setHex(0x0b1119); base.amb.intensity = 0.48; }
       if (base.grid) base.grid.visible = false;
     }
-    if (sharedEdgeMat) {
-      sharedEdgeMat.opacity = globalLightingMode === "technical_cad" ? 0.40 : 0.21;
-      sharedEdgeMat.color.setHex(globalLightingMode === "technical_cad" ? 0xcbd5e1 : 0x94a3b8);
+  }
+
+  function syncSlotCadEdges(slot) {
+    if (!slot) return;
+    var mode = slot.cadEdgesMode || "subtle";
+    if (mode !== "subtle" && mode !== "contrast" && mode !== "off") mode = "subtle";
+    var useContrast = mode === "contrast" || (globalLightingMode === "technical_cad" && mode !== "off");
+    var effMat = useContrast ? (sharedEdgeMatContrast || sharedEdgeMat) : sharedEdgeMat;
+    var wfOn = Boolean(slot.wireframe);
+    var showEdges = !wfOn && mode !== "off";
+    if (slot.modelRoot) {
+      slot.modelRoot.traverse(function (o) {
+        if (o.isLineSegments && ((o.userData && o.userData.isCadEdge) || (o.name && o.name.indexOf("cad_edges_") === 0))) {
+          if (effMat && o.material !== effMat) o.material = effMat;
+          o.visible = showEdges;
+        }
+      });
+    }
+    var isId = lang() === "id";
+    var btnText = mode === "off"
+      ? (isId ? "Garis CAD: Mati" : "CAD Edges: Off")
+      : (useContrast
+        ? (isId ? "Garis CAD: Kontras" : "CAD Edges: Contrast")
+        : (isId ? "Garis CAD: Halus" : "CAD Edges: Subtle"));
+    var isPressed = mode !== "subtle" || useContrast;
+    document.querySelectorAll('[data-pbr-cad-edges="' + slot.id + '"]').forEach(function (eb) {
+      eb.setAttribute("data-cad-edges-mode", mode);
+      eb.setAttribute("aria-pressed", isPressed ? "true" : "false");
+      eb.classList.toggle("is-active", isPressed);
+      eb.textContent = btnText;
+    });
+    if (slot.canvas) {
+      slot.canvas.setAttribute("data-cad-edges", mode);
     }
   }
 
@@ -726,6 +758,7 @@
         }
         s.shadowDirty = true;
       }
+      syncSlotCadEdges(s);
     });
   }
 
@@ -967,6 +1000,7 @@
             }
             applyLightingModeToBase(s.base);
           }
+          syncSlotCadEdges(s);
           markSlotTexturesNeedsUpdate(s);
           s.shadowDirty = true;
           if (s.visible && s.loaded) {
@@ -987,6 +1021,12 @@
         color: 0x94a3b8,
         transparent: true,
         opacity: 0.21,
+        depthWrite: false,
+      });
+      sharedEdgeMatContrast = new THREE.LineBasicMaterial({
+        color: 0xe2e8f0,
+        transparent: true,
+        opacity: 0.62,
         depthWrite: false,
       });
 
@@ -1193,6 +1233,7 @@
       if (merged) {
         var lines = new THREE.LineSegments(merged, edgeMat);
         lines.name = "cad_edges_" + (groupNode.name || "grp");
+        lines.userData.isCadEdge = true;
         lines.frustumCulled = false;
         groupNode.add(lines);
       }
@@ -1229,6 +1270,7 @@
       if (mergedRoot) {
         var linesRoot = new THREE.LineSegments(mergedRoot, edgeMat);
         linesRoot.name = "cad_edges_root";
+        linesRoot.userData.isCadEdge = true;
         gltfScene.add(linesRoot);
       }
     }
@@ -2016,13 +2058,7 @@
       }
     });
 
-    if (slot.modelRoot) {
-      slot.modelRoot.traverse(function (o) {
-        if (o.isLineSegments && o.name && o.name.indexOf("cad_edges_") === 0) {
-          o.visible = !wfOn;
-        }
-      });
-    }
+    syncSlotCadEdges(slot);
 
     document.querySelectorAll('[data-pbr-wireframe="' + slot.id + '"]').forEach(function (wb) {
       wb.setAttribute("aria-pressed", wfOn ? "true" : "false");
@@ -2052,6 +2088,7 @@
     slot.userOverride = false;
     slot.wireframe = false;
     slot.xray = false;
+    slot.cadEdgesMode = "subtle";
     slot.ortho = false;
     slot.clipPct = 0;
     slot.highlightNode = null;
@@ -2076,6 +2113,7 @@
       markInteraction();
       renderSlot(slot, performance.now() / 1000);
     }
+    syncSlotCadEdges(slot);
     var badge = document.getElementById(slot.id + "-demo-badge");
     if (badge) {
       badge.textContent = lang() === "id" ? "Tampilan direset (0%)" : "View reset (0%)";
@@ -2147,7 +2185,7 @@
     var disposedMats = new Set();
     if (slot.clonedLedMats) {
       slot.clonedLedMats.forEach(function (m) {
-        if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && typeof m.dispose === "function") {
+        if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && m !== sharedEdgeMatContrast && typeof m.dispose === "function") {
           disposedMats.add(m);
           m.dispose();
         }
@@ -2158,7 +2196,7 @@
       slot.origMaterials.forEach(function (origMat) {
         var list = Array.isArray(origMat) ? origMat : [origMat];
         list.forEach(function (m) {
-          if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && typeof m.dispose === "function") {
+          if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && m !== sharedEdgeMatContrast && typeof m.dispose === "function") {
             disposedMats.add(m);
             m.dispose();
           }
@@ -2172,7 +2210,7 @@
           if (o.geometry) o.geometry.dispose();
           var lm = Array.isArray(o.material) ? o.material : [o.material];
           lm.forEach(function (m) {
-            if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && typeof m.dispose === "function") {
+            if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && m !== sharedEdgeMatContrast && typeof m.dispose === "function") {
               disposedMats.add(m);
               m.dispose();
             }
@@ -2182,7 +2220,7 @@
           if (o.geometry) o.geometry.dispose();
           var mm = Array.isArray(o.material) ? o.material : [o.material];
           mm.forEach(function (m) {
-            if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && typeof m.dispose === "function") {
+            if (m && !disposedMats.has(m) && m !== sharedWireframeMat && m !== sharedEdgeMat && m !== sharedEdgeMatContrast && typeof m.dispose === "function") {
               disposedMats.add(m);
               m.dispose();
             }
@@ -2472,19 +2510,23 @@
         n.act_fco_tube.rotation.x += (tgtFco - n.act_fco_tube.rotation.x) * lerpK;
       }
       var pdkbLoadA = (app && app.pdkb) ? Number(app.pdkb.cur || 50) : (tel && tel.loadCurrentA != null ? Number(tel.loadCurrentA) : 120);
-      var pulseSpeed = 2.4 + Math.max(0.1, Math.min(2.4, pdkbLoadA / 80.0)) * 2.0;
+      var pdkbVDrop = (tel && tel.vDropPct != null) ? Number(tel.vDropPct) : 0;
+      var pdkbHighLoad = pdkbLoadA >= 240 || pdkbVDrop >= 3.0;
+      var pdkbCritLoad = pdkbLoadA >= 320 || pdkbVDrop >= 5.0;
+      var pulseSpeed = 2.4 + Math.max(0.1, Math.min(3.0, pdkbLoadA / 95.0)) * 2.0;
+      var loadGlow = 0.9 + Math.max(0, Math.min(0.85, (pdkbLoadA - 50) / 350));
       if (n.fx_live_pulse_main) {
         n.fx_live_pulse_main.visible = !out && !isLbs;
-        setMatTint(n.fx_live_pulse_main, pdkbLoadA >= 180 ? 0xfda4af : 0xfde68a, pdkbLoadA >= 180 ? 0xe11d48 : 0xd97706, 1.0 + Math.sin(tSec * pulseSpeed) * 0.45);
+        setMatTint(n.fx_live_pulse_main, pdkbHighLoad ? 0xfda4af : 0xfde68a, pdkbCritLoad ? 0xe11d48 : (pdkbHighLoad ? 0xf97316 : 0xd97706), loadGlow + Math.sin(tSec * pulseSpeed) * 0.45);
       }
       if (n.fx_live_pulse_bypass) {
         n.fx_live_pulse_bypass.visible = !out && (pmPln === "pdkb_live" || isLbs);
-        setMatTint(n.fx_live_pulse_bypass, 0x5eead4, 0x14b8a6, 1.15 + Math.cos(tSec * (pulseSpeed + 0.5)) * 0.45);
+        setMatTint(n.fx_live_pulse_bypass, 0x5eead4, 0x14b8a6, 1.0 + (loadGlow * 0.3) + Math.cos(tSec * (pulseSpeed + 0.5)) * 0.45);
       }
-      setMatTint(n.led_ocr_trip, out ? 0xfda4af : (isLbs ? 0xfde68a : 0x5eead4), out ? 0xe11d48 : (isLbs ? 0xd97706 : 0x14b8a6), out ? 1.8 : (isLbs ? 1.4 : 0.45));
+      setMatTint(n.led_ocr_trip, out ? 0xfda4af : (isLbs || pdkbHighLoad ? 0xfde68a : 0x5eead4), out ? 0xe11d48 : (pdkbCritLoad ? 0xe11d48 : (isLbs || pdkbHighLoad ? 0xd97706 : 0x14b8a6)), out ? 1.8 : (isLbs || pdkbHighLoad ? 1.45 : 0.45));
       setMatTint(n.led_pmt_status, out ? 0xfda4af : (isLbs ? 0xfde68a : 0x5eead4), out ? 0xe11d48 : (isLbs ? 0xd97706 : 0x14b8a6), 1.5);
       if (n.fx_jumper_bypass) n.fx_jumper_bypass.visible = !out;
-      if (n.fx_wires_20kv) setMatTint(n.fx_wires_20kv, out ? 0x64748b : (isK3 ? 0x5eead4 : 0xfde68a), out ? 0x4c0519 : (isK3 ? 0x0f766e : 0xd97706), out ? 0.18 : 1.4);
+      if (n.fx_wires_20kv) setMatTint(n.fx_wires_20kv, out ? 0x64748b : (pdkbCritLoad ? 0xfda4af : (isK3 ? 0x5eead4 : 0xfde68a)), out ? 0x4c0519 : (pdkbCritLoad ? 0xe11d48 : (isK3 ? 0x0f766e : 0xd97706)), out ? 0.18 : (1.1 + loadGlow * 0.35));
     } else if (kind === "pbr-kkn-cingkrang") {
       var kMode = (simSnap && simSnap.mode) || st.mode || "night_ldr";
       var appSolar = app && app.solar ? app.solar : null;
@@ -2498,21 +2540,41 @@
         ? Number(appSolar.soc)
         : (tel && tel.socPct != null ? Number(tel.socPct) : (night ? Math.round(92 - nightFrac * 34) : 88));
       var moonBoost = night ? (0.46 + Math.sin(nightFrac * Math.PI) * 0.28) : 0;
-      slot.base.key.intensity = night ? moonBoost : (isOvercast ? 1.25 : 2.35);
-      slot.base.scene.background.setHex(night ? (nightFrac > 0.35 && nightFrac < 0.72 ? 0x050911 : 0x080f1a) : (isOvercast ? 0x16202c : 0x102234));
-      if (n.fx_cones_all) n.fx_cones_all.visible = night;
-      if (n.led_lamps_all) setMatTint(n.led_lamps_all, night ? 0xfef08a : 0x94a3b8, night ? 0xf59e0b : 0x1e293b, night ? (1.45 + (socPct / 100) * 0.35) : 0.05);
+      var dischargeDim = night ? (hr >= 21 ? Math.max(0.46, 1.0 - (hr - 20) * 0.17) : Math.max(0.62, socPct / 100)) : 1.0;
+      var coneDim = night ? Math.max(0.36, dischargeDim * (isOvercast ? 0.82 : 1.0) * (0.55 + (socPct / 100) * 0.45)) : 1.0;
+      slot.base.key.intensity = night ? (moonBoost * (isOvercast ? 0.78 : 1.0)) : (isOvercast ? 0.88 : 2.35);
+      slot.base.scene.background.setHex(night ? (nightFrac > 0.35 && nightFrac < 0.72 ? 0x050911 : 0x080f1a) : (isOvercast ? 0x1a2634 : 0x102234));
+      if (n.fx_cones_all) {
+        n.fx_cones_all.visible = night;
+        if (night) {
+          n.fx_cones_all.traverse(function (o) {
+            if (o.isMesh && o.material) {
+              var cmList = Array.isArray(o.material) ? o.material : [o.material];
+              cmList.forEach(function (cm) {
+                if (cm.transparent) {
+                  if (cm.userData && cm.userData.baseOpacity == null) cm.userData.baseOpacity = cm.opacity;
+                  var bOp = (cm.userData && cm.userData.baseOpacity != null) ? cm.userData.baseOpacity : 0.32;
+                  cm.opacity = bOp * coneDim;
+                }
+                if ("emissiveIntensity" in cm) cm.emissiveIntensity = 0.35 + coneDim * 0.75;
+              });
+            }
+          });
+        }
+      }
+      if (n.led_lamps_all) setMatTint(n.led_lamps_all, night ? (dischargeDim < 0.72 ? 0xfcd34d : 0xfef08a) : 0x94a3b8, night ? 0xf59e0b : 0x1e293b, night ? (0.85 + dischargeDim * (0.65 + (socPct / 100) * 0.35)) : 0.05);
       if (n.fx_pv_charge_bar) {
         n.fx_pv_charge_bar.visible = !night && pvPct > 2;
         if (n.fx_pv_charge_bar.userData.baseScale) {
           n.fx_pv_charge_bar.scale.x = n.fx_pv_charge_bar.userData.baseScale.x * Math.max(0.12, Math.min(1.0, pvPct / 100));
         }
+        setMatTint(n.fx_pv_charge_bar, isOvercast ? 0x94a3b8 : 0x5eead4, isOvercast ? 0x475569 : 0x14b8a6, isOvercast ? 0.45 : 1.15);
       }
       if (n.fx_sun_arc_indicator) {
         n.fx_sun_arc_indicator.visible = true;
         var arcFrac = night ? nightFrac : Math.max(0, Math.min(1, (hr - 6) / 12));
         n.fx_sun_arc_indicator.rotation.z = (arcFrac - 0.5) * 1.1;
-        setMatTint(n.fx_sun_arc_indicator, night ? 0x93c5fd : (isOvercast ? 0x94a3b8 : 0xfde68a), night ? 0x1d4ed8 : (isOvercast ? 0x475569 : 0xd97706), night ? 0.65 : (isOvercast ? 0.75 : 1.55));
+        setMatTint(n.fx_sun_arc_indicator, night ? 0x93c5fd : (isOvercast ? 0x64748b : 0xfde68a), night ? 0x1d4ed8 : (isOvercast ? 0x334155 : 0xd97706), night ? 0.65 : (isOvercast ? 0.38 : 1.55));
       }
       setMatTint(n.led_ldr_sensor_all, night ? 0xfde68a : 0x475569, night ? 0xd97706 : 0x000000, night ? 1.55 : 0.1);
       if (n.led_soc_pack_all) {
@@ -3866,6 +3928,7 @@
         targetExplode: 0,
         wireframe: false,
         xray: false,
+        cadEdgesMode: "subtle",
         revB: false,
         photoMode: false,
         shadowDirty: true,
@@ -4315,6 +4378,7 @@
             s.shadowDirty = true;
             if (s.visible) renderSlot(s, performance.now() / 1000);
           }
+          syncSlotCadEdges(s);
         });
         logPbrEvent("lighting_mode", "global", globalLightingMode);
         kickLoop();
@@ -4666,6 +4730,30 @@
       });
     });
 
+    document.querySelectorAll("[data-pbr-cad-edges]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tid = btn.getAttribute("data-pbr-cad-edges");
+        slots.forEach(function (s) {
+          if (s.id === tid) {
+            exitPhotoMode(s);
+            s.userOverride = true;
+            var cur = s.cadEdgesMode || "subtle";
+            var next = cur === "subtle"
+              ? (globalLightingMode === "technical_cad" ? "off" : "contrast")
+              : (cur === "contrast" ? "off" : "subtle");
+            s.cadEdgesMode = next;
+            syncSlotCadEdges(s);
+            if (!s.loaded && !s.loading) loadSlotModel(s, true);
+            else {
+              markInteraction();
+              renderSlot(s, performance.now() / 1000);
+            }
+          }
+        });
+        kickLoop();
+      });
+    });
+
     document.querySelectorAll("[data-pbr-reset]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var tid = btn.getAttribute("data-pbr-reset");
@@ -4823,6 +4911,7 @@
         });
         var secVal = document.getElementById(s.id + "-sec-val");
         if (secVal && !s.clipPct) secVal.textContent = isIdLang ? "Mati" : "Off";
+        syncSlotCadEdges(s);
         if (s.loaded) {
           s.forceScreenSync = true;
           renderSlot(s, performance.now() / 1000);
@@ -5354,6 +5443,7 @@
           triangles: s.lastTriangles,
           wireframe: Boolean(s.wireframe),
           xray: Boolean(s.xray),
+          cadEdgesMode: s.cadEdgesMode || "subtle",
           ortho: Boolean(s.ortho),
           clipPct: Number(s.clipPct || 0),
           hasHousing: Boolean(s.housingMeshes && s.housingMeshes.size > 0),

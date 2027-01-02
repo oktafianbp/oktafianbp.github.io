@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "candidate": "Oktafian Bayu Prakosa, S.T.",
-  "updated_on": "2026-12-25",
+  "updated_on": "2027-01-02",
   "scope": "Public third-party and primary-source verification anchors for portfolio credentials and engineering projects.",
   "credentials": [
     {
@@ -54,7 +54,7 @@
       "id": "inka-cost-governance",
       "organization": "PT Industri Kereta Api (Persero)",
       "scope": "Team build, anonymized public reference parameters for NDA compliance (Aug 2026 - Present)",
-      "summary": "Laravel 11 / PHP 8.3 / MySQL 8.0 multi-division cost governance platform with RBAC Segregation of Duties, HTTP 409/422 concurrency locks, SHA-256 audit chain, -85% HTTP 304 ETag payload reduction, and 394 automated tests (> 6,255 assertions).",
+      "summary": "Laravel 11 / PHP 8.3 / MySQL 8.0 6-division cost governance platform with RBAC Segregation of Duties, HTTP 409/422 concurrency locks, SHA-256 audit chain, -85% HTTP 304 ETag payload reduction, and 394 automated tests (> 6,255 assertions).",
       "case_study": "https://oktafianbp.github.io/projects/enterprise-cost-governance/",
       "repository": "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance"
     },

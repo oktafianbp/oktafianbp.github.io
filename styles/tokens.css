@@ -23,7 +23,7 @@
   --tint-amber: #FDF5EB;
   --tint-rose: #FDF0F0;
   --ink-light: #F3F5F7;
-  --ink-light-muted: #AEB9C4;
+  --ink-light-muted: #B8C4D0;
   --scada-emerald: #34D399;
   --scada-sky: #7EB8FF;
   --scada-amber: #FBBF24;
@@ -53,7 +53,7 @@
   --bg-console: #11161C;
   --bg-bezel: #1C232B;
   --ink-primary: #F3F5F7;
-  --ink-muted: #AEB9C4;
+  --ink-muted: #B8C4D0;
   --border-subtle: #28313A;
   --border-strong: #6E7B88;
   --accent-emerald: #34D399;
@@ -96,7 +96,7 @@
     --tint-amber: oklch(0.974 0.016 73.68);
     --tint-rose: oklch(0.965 0.014 17.40);
     --ink-light: oklch(0.969 0.003 247.86);
-    --ink-light-muted: oklch(0.781 0.020 248.08);
+    --ink-light-muted: oklch(0.815 0.021 248.09);
     --scada-emerald: oklch(0.773 0.153 163.22);
     --scada-sky: oklch(0.771 0.119 254.10);
     --scada-amber: oklch(0.837 0.164 84.43);
@@ -111,7 +111,7 @@
     --bg-console: oklch(0.198 0.014 253.17);
     --bg-bezel: oklch(0.253 0.018 251.96);
     --ink-primary: oklch(0.969 0.003 247.86);
-    --ink-muted: oklch(0.781 0.020 248.08);
+    --ink-muted: oklch(0.815 0.021 248.09);
     --border-subtle: oklch(0.309 0.020 248.49);
     --border-strong: oklch(0.577 0.025 248.27);
     --accent-emerald: oklch(0.773 0.153 163.22);

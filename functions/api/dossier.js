@@ -39,7 +39,6 @@ export async function onRequestGet(context) {
       json_resume: "https://oktafianbp.github.io/resume.json",
       llms_txt: "https://oktafianbp.github.io/llms.txt",
       github: "https://github.com/oktafianbp",
-      gitlab: "https://gitlab.com/oktafianbp",
       linkedin: "https://www.linkedin.com/in/oktafianbp/",
     },
     case_studies: {

@@ -150,7 +150,7 @@
     if (!drillGrid) return;
     var isId = isIdLangDrill();
     var pool = isId ? DRILL_CASES_ID : DRILL_CASES;
-    drillGrid.innerHTML = "";
+    drillGrid.replaceChildren();
     pool.forEach(function (dc) {
       var card = document.createElement("article");
       card.className = "drill-card";
@@ -174,7 +174,7 @@
           btn.classList.add(opt.ok ? "is-correct" : "is-wrong");
           verdict.hidden = false;
           verdict.className = "drill-verdict " + (opt.ok ? "is-pass" : "is-hint");
-          verdict.innerHTML = "";
+          verdict.replaceChildren();
           var b = document.createElement("strong");
           b.textContent = opt.ok
             ? (isId ? "AKAR MASALAH TERVERIFIKASI: " : "VERIFIED ROOT CAUSE: ")

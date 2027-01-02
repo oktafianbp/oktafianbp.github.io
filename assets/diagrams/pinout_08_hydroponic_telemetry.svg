@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="group" aria-labelledby="svg-title-08 svg-desc-08" class="obp-reactive-svg" data-schematic-id="08" data-scene="pbr-hydroponic">
-<title id="svg-title-08">08 ESP32 Hydroponic Reservoir &amp; NFT Telemetry Stack - STATUS: AS-BUILT MONITORING + REV B HARDENING</title>
-<desc id="svg-desc-08">AS-BUILT Monitoring (DHT22 + HC-SR04 + 2 LEDs + HTTP/MySQL) vs REV B Hardening. Source: hydroponic-iot-monitor.ino &amp; post_data.php | Units: BIPM SI (V, kOhm, cm, °C, %, s). AS-BUILT: &lt; 20.0 cm LED1 CUKUP (GPIO 12) | &gt;= 20.0 cm LED2 KURANG (GPIO 14) | HTTP POST 2 s | REV B: 1k/2k ECHO + Opt. Pump Cutoff</desc>
+<title id="svg-title-08">08 ESP32 Hydroponic Reservoir &amp; NFT Telemetry Stack - STATUS: AS-BUILT + REV B</title>
+<desc id="svg-desc-08">AS-BUILT (DHT22 + HC-SR04 + 2 LEDs + PHP/MySQL) vs REV B. Src: hydroponic-iot-monitor.ino &amp; post_data.php | SI (V, kOhm, cm, °C, %, s). AS-BUILT: &lt;20 cm LED1 (G12) | &gt;=20 cm LED2 (G14) | 2 s POST | REV B: 1k/2k + Pump Relay</desc>
 <defs>
 <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
 <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECE8" stroke-width="0.65"/>
@@ -17,117 +17,165 @@
 <marker id="arrs-red" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M 9 1.5 L 1.5 5 L 9 8.5 Z" fill="#9F1239"/></marker>
 </defs>
 <rect x="0" y="0" width="960" height="560" fill="#FAFBF9"/>
-<rect x="0" y="56" width="960" height="452" fill="url(#bp-grid)"/>
-<rect x="1" y="1" width="958" height="558" rx="6" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="1" y="1" width="958" height="55" rx="6" fill="#FFFFFF"/>
-<line x1="1" y1="56" x2="959" y2="56" stroke="#CBD5E1" stroke-width="1.2"/>
-<rect x="16" y="12" width="38" height="32" rx="5" fill="#0B5D4E"/>
-<text x="35" y="33" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">08</text>
-<text x="64" y="26" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="700" fill="#0F172A">ESP32 Hydroponic Reservoir &amp; NFT Telemetry Stack</text>
-<text x="64" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#334155">AS-BUILT Monitoring (DHT22 + HC-SR04 + 2 LEDs + HTTP/MySQL) vs REV B Hardening</text>
-<rect x="639.0" y="14" width="303.0" height="28" rx="14" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.4"/>
-<text x="790.5" y="31.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#9F1239">STATUS: AS-BUILT MONITORING + REV B HARDENING</text>
+<rect x="15" y="61" width="930" height="435" fill="url(#bp-grid)"/>
+<rect x="1" y="1" width="958" height="558" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="1" y="1" width="958" height="47" rx="4" fill="#FFFFFF"/>
+<line x1="1" y1="48" x2="959" y2="48" stroke="#CBD5E1" stroke-width="1.1"/>
+<rect x="15" y="9" width="36" height="30" rx="5" fill="#0B5D4E"/>
+<text x="33" y="29" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#FFFFFF">08</text>
+<text x="60" y="21.5" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.4" font-weight="700" fill="#0F172A">ESP32 Hydroponic Reservoir &amp; NFT Telemetry Stack</text>
+<text x="60" y="38.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">AS-BUILT (DHT22 + HC-SR04 + 2 LEDs + PHP/MySQL) vs REV B</text>
+<rect x="735.0" y="11" width="210.0" height="26" rx="13" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.4"/>
+<text x="840.0" y="27.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9F1239">STATUS: AS-BUILT + REV B</text>
 <g id="layer-iso-grid" aria-hidden="true">
-<text x="93.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">1</text>
-<text x="248.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">2</text>
-<text x="402.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">3</text>
-<text x="557.3" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">4</text>
-<text x="712.0" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">5</text>
-<text x="866.7" y="504.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">6</text>
-<text x="8.0" y="142.7" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">A</text>
-<text x="8.0" y="284.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">B</text>
-<text x="8.0" y="425.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.4" font-weight="700" fill="#475569">C</text>
+<line x1="15" y1="61" x2="945" y2="61" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="496" x2="945" y2="496" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="509" x2="945" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="15" y1="48" x2="15" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="945" y1="48" x2="945" y2="509" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="73.1" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">1</text>
+<text x="73.1" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">1</text>
+<line x1="131.2" y1="48" x2="131.2" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="131.2" y1="496" x2="131.2" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="189.4" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">2</text>
+<text x="189.4" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">2</text>
+<line x1="247.5" y1="48" x2="247.5" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="247.5" y1="496" x2="247.5" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="305.6" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">3</text>
+<text x="305.6" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">3</text>
+<line x1="363.8" y1="48" x2="363.8" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="363.8" y1="496" x2="363.8" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="421.9" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">4</text>
+<text x="421.9" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">4</text>
+<line x1="480.0" y1="48" x2="480.0" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="480.0" y1="496" x2="480.0" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="538.1" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">5</text>
+<text x="538.1" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">5</text>
+<line x1="596.2" y1="48" x2="596.2" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="596.2" y1="496" x2="596.2" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="654.4" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">6</text>
+<text x="654.4" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">6</text>
+<line x1="712.5" y1="48" x2="712.5" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="712.5" y1="496" x2="712.5" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="770.6" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">7</text>
+<text x="770.6" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">7</text>
+<line x1="828.8" y1="48" x2="828.8" y2="61" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="828.8" y1="496" x2="828.8" y2="509" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="886.9" y="58.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">8</text>
+<text x="886.9" y="506.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">8</text>
+<text x="8.0" y="100.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">A</text>
+<text x="952.0" y="100.5" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">A</text>
+<line x1="1" y1="133.5" x2="15" y2="133.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="133.5" x2="959" y2="133.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="172.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">B</text>
+<text x="952.0" y="172.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">B</text>
+<line x1="1" y1="206.0" x2="15" y2="206.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="206.0" x2="959" y2="206.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="245.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">C</text>
+<text x="952.0" y="245.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">C</text>
+<line x1="1" y1="278.5" x2="15" y2="278.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="278.5" x2="959" y2="278.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="317.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">D</text>
+<text x="952.0" y="317.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">D</text>
+<line x1="1" y1="351.0" x2="15" y2="351.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="351.0" x2="959" y2="351.0" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="390.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">E</text>
+<text x="952.0" y="390.4" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">E</text>
+<line x1="1" y1="423.5" x2="15" y2="423.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<line x1="945" y1="423.5" x2="959" y2="423.5" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="8.0" y="462.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">F</text>
+<text x="952.0" y="462.9" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">F</text>
 </g>
 <g id="layer-zones">
-<g data-layer="safety"><rect x="16.0" y="70.0" width="324.0" height="424.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="237.2" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">SENSORS [AS-BUILT] &amp; REV B HARDENING</text></g>
-<g data-layer="power"><rect x="634.0" y="70.0" width="310.0" height="424.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="644.0" y="62.0" width="237.2" height="15.0" rx="3" fill="#FAFBF9"/><text x="650.0" y="72.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.0" font-weight="700" fill="#334155">AS-BUILT MONITORING LEDS &amp; PHP/MYSQL</text></g>
+<g data-layer="safety"><rect x="16.0" y="70.0" width="324.0" height="424.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="26.0" y="62.0" width="231.8" height="15.0" rx="3" fill="#FAFBF9"/><text x="32.0" y="73.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#334155">SENSORS [AS-BUILT] &amp; REV B HARDENING</text></g>
+<g data-layer="power"><rect x="634.0" y="70.0" width="310.0" height="424.0" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4,4"/><rect x="644.0" y="62.0" width="231.8" height="15.0" rx="3" fill="#FAFBF9"/><text x="650.0" y="73.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#334155">AS-BUILT MONITORING LEDS &amp; PHP/MYSQL</text></g>
 </g>
 <g id="layer-components">
 <g id="part-08-n1-nft_rack_sensors" class="svg-interactive-part" tabindex="0" role="button" data-layer="signal" data-part="nft_rack_sensors" data-iec-tag="-B1" data-sim-states="WATER_OK,WATER_LOW" data-spec="Signal : Single-Wire DATA -&gt; GPIO 15 | Metrics: Air Temperature (°C) &amp; RH (%) | Supply : 3.3 V native logic interface" aria-label="-B1 DHT22 Ambient Climate Sensor">
 <rect x="28.0" y="88.0" width="300.0" height="88.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
 <path d="M 28.0 112.0 L 28.0 94.0 Q 28.0 88.0 34.0 88.0 L 322.0 88.0 Q 328.0 88.0 328.0 94.0 L 328.0 112.0 Z" fill="#1E40AF"/>
 <circle cx="42.0" cy="100.0" r="4.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="42.0" cy="100.0" r="1.4" fill="#FFFFFF"/>
-<text x="52.0" y="103.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">DHT22 Ambient Climate Sensor</text>
-<text x="320.0" y="103.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">GPIO 15</text>
-<text x="38.0" y="128.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Signal : Single-Wire DATA -&gt; GPIO 15</text>
-<text x="38.0" y="142.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Metrics: Air Temperature (°C) &amp; RH (%)</text>
-<text x="38.0" y="157.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Supply : 3.3 V native logic interface</text>
+<text x="52.0" y="103.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">DHT22 Ambient Climate Sensor</text>
+<text x="321.0" y="104.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">GPIO 15</text>
+<text x="38.0" y="127.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Signal : Single-Wire DATA -&gt; GPIO 15</text>
+<text x="38.0" y="142.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Metrics: Air Temperature (°C) &amp; RH (%)</text>
+<text x="38.0" y="156.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Supply : 3.3 V native logic interface</text>
 </g>
 <g id="part-08-n2-hcsr04_sonar_cone" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="hcsr04_sonar_cone" data-iec-tag="-B2" data-sim-states="WATER_OK,WATER_LOW" data-spec="TRIG Input : ESP32 GPIO 23 (Output) | ECHO Output: 5 V pulse -&gt; Divider -&gt; | ESP32 GPIO 22 (Input) | Measures lid-to-water surface gap (cm) | Cutoff: &gt;= 20.0 cm triggers low-water" aria-label="-B2 HC-SR04 Ultrasonic Level Transducer">
 <rect x="28.0" y="194.0" width="300.0" height="126.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
 <path d="M 28.0 218.0 L 28.0 200.0 Q 28.0 194.0 34.0 194.0 L 322.0 194.0 Q 328.0 194.0 328.0 200.0 L 328.0 218.0 Z" fill="#0B5D4E"/>
 <rect x="37.0" y="201.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="39.5" y1="206.0" x2="44.5" y2="206.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="52.0" y="209.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">HC-SR04 Ultrasonic Level Transducer</text>
-<text x="320.0" y="209.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">5 V ECHO</text>
-<text x="38.0" y="234.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">TRIG Input : ESP32 GPIO 23 (Output)</text>
-<text x="38.0" y="249.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">ECHO Output: 5 V pulse -&gt; Divider -&gt;</text>
-<text x="38.0" y="265.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">             ESP32 GPIO 22 (Input)</text>
-<text x="38.0" y="280.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Measures lid-to-water surface gap (cm)</text>
-<text x="38.0" y="296.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Cutoff: &gt;= 20.0 cm triggers low-water</text>
+<text x="52.0" y="209.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">HC-SR04 Ultrasonic Level Transducer</text>
+<text x="321.0" y="210.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">5 V ECHO</text>
+<text x="38.0" y="233.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">TRIG Input : ESP32 GPIO 23 (Output)</text>
+<text x="38.0" y="249.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">ECHO Output: 5 V pulse -&gt; Divider -&gt;</text>
+<text x="38.0" y="264.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">             ESP32 GPIO 22 (Input)</text>
+<text x="38.0" y="280.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Measures lid-to-water surface gap (cm)</text>
+<text x="38.0" y="295.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Cutoff: &gt;= 20.0 cm triggers low-water</text>
 </g>
 <g id="part-08-n3-revb_echo_divider_relay" class="svg-interactive-part" tabindex="0" role="button" data-layer="safety" data-part="revb_echo_divider_relay" data-iec-tag="NOTE" data-sim-states="WATER_LOW" data-spec="1. 1 kOhm / 2 kOhm ECHO Divider: 5 V * (2/3) = 3.33 V on GPIO 22. 2. Optional Pump Cutoff Relay: NOT in As-Built firmware; proposed dry-run protection for Rev B." aria-label="REV B HARDENING (NEXT REVISION)">
 <rect x="28.0" y="340.0" width="300.0" height="134.0" rx="5" fill="#FFF1F2" stroke="#9F1239" stroke-width="1.8" stroke-dasharray="5,3"/>
-<rect x="36.0" y="346.0" width="211.3" height="16.0" rx="3" fill="#9F1239"/>
-<text x="42.0" y="357.2" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#FFFFFF">REV B HARDENING (NEXT REVISION)</text>
-<text x="38.0" y="375.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#9F1239">1. 1 kOhm / 2 kOhm ECHO Divider:</text>
-<text x="38.0" y="390.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#9F1239">   5 V * (2/3) = 3.33 V on GPIO 22.</text>
-<text x="38.0" y="405.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#9F1239">2. Optional Pump Cutoff Relay:</text>
-<text x="38.0" y="420.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#9F1239">   NOT in As-Built firmware; proposed</text>
-<text x="38.0" y="435.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" font-weight="600" fill="#9F1239">   dry-run protection for Rev B.</text>
+<rect x="36.0" y="346.0" width="203.1" height="17.0" rx="3" fill="#9F1239"/>
+<text x="42.0" y="357.8" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">REV B HARDENING (NEXT REVISION)</text>
+<text x="38.0" y="377.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#9F1239">1. 1 kOhm / 2 kOhm ECHO Divider:</text>
+<text x="38.0" y="392.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#9F1239">   5 V * (2/3) = 3.33 V on GPIO 22.</text>
+<text x="38.0" y="407.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#9F1239">2. Optional Pump Cutoff Relay:</text>
+<text x="38.0" y="422.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#9F1239">   NOT in As-Built firmware; proposed</text>
+<text x="38.0" y="437.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#9F1239">   dry-run protection for Rev B.</text>
 </g>
 <g id="part-08-n4-esp32_telemetry_controller" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="esp32_telemetry_controller" data-iec-tag="-A4" data-sim-states="WATER_OK,WATER_LOW" data-spec="Acquisition + HTTP POST: | LEFT PINS (Sensors): | GPIO 15 &lt;- DHT22 DATA | GPIO 23 -&gt; HC-SR04 TRIG | GPIO 22 &lt;- ECHO (Div) | RIGHT PINS (LEDs): | GPIO 12 -&gt; LED1 CUKUP | GPIO 14 -&gt; LED2 KURANG | NETWORK UPLINK: | Wi-Fi ST" aria-label="-A4 ESP32 DevKit (Wi-Fi STA)">
 <rect x="378.0" y="120.0" width="220.0" height="290.0" rx="6" fill="#ECF6F2" stroke="#0B5D4E" stroke-width="1.5"/>
 <path d="M 378.0 144.0 L 378.0 126.0 Q 378.0 120.0 384.0 120.0 L 592.0 120.0 Q 598.0 120.0 598.0 126.0 L 598.0 144.0 Z" fill="#0B5D4E"/>
 <rect x="387.0" y="127.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="389.5" y1="132.0" x2="394.5" y2="132.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="402.0" y="135.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">ESP32 DevKit (Wi-Fi STA)</text>
-<text x="590.0" y="135.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">Wi-Fi STA</text>
-<text x="388.0" y="160.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Acquisition + HTTP POST:</text>
-<text x="388.0" y="175.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">-----------------------</text>
-<text x="388.0" y="191.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">LEFT PINS (Sensors):</text>
-<text x="388.0" y="206.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  GPIO 15 &lt;- DHT22 DATA</text>
-<text x="388.0" y="222.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  GPIO 23 -&gt; HC-SR04 TRIG</text>
-<text x="388.0" y="237.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  GPIO 22 &lt;- ECHO (Div)</text>
-<text x="388.0" y="253.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">-----------------------</text>
-<text x="388.0" y="268.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">RIGHT PINS (LEDs):</text>
-<text x="388.0" y="284.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  GPIO 12 -&gt; LED1 CUKUP</text>
-<text x="388.0" y="299.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  GPIO 14 -&gt; LED2 KURANG</text>
-<text x="388.0" y="315.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">-----------------------</text>
-<text x="388.0" y="330.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">NETWORK UPLINK:</text>
-<text x="388.0" y="346.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  Wi-Fi STA -&gt; HTTP POST</text>
-<text x="388.0" y="361.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  (temp, hum, distance)</text>
+<text x="402.0" y="135.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">ESP32 DevKit (Wi-Fi STA)</text>
+<text x="591.0" y="136.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">Wi-Fi STA</text>
+<text x="388.0" y="159.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Acquisition + HTTP POST:</text>
+<text x="388.0" y="175.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">-----------------------</text>
+<text x="388.0" y="190.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">LEFT PINS (Sensors):</text>
+<text x="388.0" y="206.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  GPIO 15 &lt;- DHT22 DATA</text>
+<text x="388.0" y="221.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  GPIO 23 -&gt; HC-SR04 TRIG</text>
+<text x="388.0" y="237.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  GPIO 22 &lt;- ECHO (Div)</text>
+<text x="388.0" y="252.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">-----------------------</text>
+<text x="388.0" y="268.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">RIGHT PINS (LEDs):</text>
+<text x="388.0" y="283.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  GPIO 12 -&gt; LED1 CUKUP</text>
+<text x="388.0" y="299.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  GPIO 14 -&gt; LED2 KURANG</text>
+<text x="388.0" y="314.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">-----------------------</text>
+<text x="388.0" y="330.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">NETWORK UPLINK:</text>
+<text x="388.0" y="345.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  Wi-Fi STA -&gt; HTTP POST</text>
+<text x="388.0" y="361.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  (temp, hum, distance)</text>
 </g>
 <g id="part-08-n5-led1_water_ok" class="svg-interactive-part" tabindex="0" role="button" data-layer="power" data-part="led1_water_ok" data-iec-tag="-H5" data-sim-states="WATER_OK,WATER_LOW" data-spec="GPIO 12 -&gt; LED1 CUKUP (Green / Teal) | Active when surface gap &lt; 20.0 cm | GPIO 14 -&gt; LED2 KURANG (Red Alert) | Monitoring alert only (&gt;= 20.0 cm)" aria-label="-H5 Local Reservoir Alert LEDs">
 <rect x="646.0" y="88.0" width="286.0" height="118.0" rx="6" fill="#FFFFFF" stroke="#0B5D4E" stroke-width="1.5"/>
 <path d="M 646.0 112.0 L 646.0 94.0 Q 646.0 88.0 652.0 88.0 L 926.0 88.0 Q 932.0 88.0 932.0 94.0 L 932.0 112.0 Z" fill="#0B5D4E"/>
 <line x1="654.0" y1="100.0" x2="658.0" y2="100.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="658.0" y1="100.0" x2="663.0" y2="96.0" stroke="#FFFFFF" stroke-width="1.3"/><line x1="663.0" y1="100.0" x2="666.0" y2="100.0" stroke="#FFFFFF" stroke-width="1.3"/>
-<text x="670.0" y="103.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">Local Reservoir Alert LEDs</text>
-<text x="924.0" y="103.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">AS-BUILT</text>
-<text x="656.0" y="128.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">GPIO 12 -&gt; LED1 CUKUP (Green / Teal)</text>
-<text x="656.0" y="144.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  Active when surface gap &lt; 20.0 cm</text>
-<text x="656.0" y="161.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">GPIO 14 -&gt; LED2 KURANG (Red Alert)</text>
-<text x="656.0" y="177.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">  Monitoring alert only (&gt;= 20.0 cm)</text>
+<text x="670.0" y="103.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">Local Reservoir Alert LEDs</text>
+<text x="925.0" y="104.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">AS-BUILT</text>
+<text x="656.0" y="127.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">GPIO 12 -&gt; LED1 CUKUP (Green / Teal)</text>
+<text x="656.0" y="144.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  Active when surface gap &lt; 20.0 cm</text>
+<text x="656.0" y="160.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">GPIO 14 -&gt; LED2 KURANG (Red Alert)</text>
+<text x="656.0" y="177.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">  Monitoring alert only (&gt;= 20.0 cm)</text>
 </g>
 <g id="part-08-n6-esp32_telemetry_controller" class="svg-interactive-part" tabindex="0" role="button" data-layer="control" data-part="esp32_telemetry_controller" data-iec-tag="-K6" data-sim-states="HTTP_MYSQL,WATER_OK" data-spec="Protocol: HTTP POST form/JSON payload | Security: mysqli_prepare parameterized | statements (SQLi-safe) | Validates numeric sensor fields" aria-label="-K6 PHP Ingestion API (post_data.php)">
 <rect x="646.0" y="228.0" width="286.0" height="114.0" rx="6" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.5"/>
 <path d="M 646.0 252.0 L 646.0 234.0 Q 646.0 228.0 652.0 228.0 L 926.0 228.0 Q 932.0 228.0 932.0 234.0 L 932.0 252.0 Z" fill="#1E40AF"/>
 <rect x="655.0" y="235.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><line x1="657.5" y1="240.0" x2="662.5" y2="240.0" stroke="#FFFFFF" stroke-width="1.2"/>
-<text x="670.0" y="243.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">PHP Ingestion API (post_data.php)</text>
-<text x="924.0" y="243.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">SQLi-SAFE</text>
-<text x="656.0" y="268.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Protocol: HTTP POST form/JSON payload</text>
-<text x="656.0" y="284.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Security: mysqli_prepare parameterized</text>
-<text x="656.0" y="301.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">          statements (SQLi-safe)</text>
-<text x="656.0" y="317.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Validates numeric sensor fields</text>
+<text x="670.0" y="243.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">PHP Ingestion API (post_data.php)</text>
+<text x="925.0" y="244.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">SQLi-SAFE</text>
+<text x="656.0" y="267.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Protocol: HTTP POST form/JSON payload</text>
+<text x="656.0" y="284.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Security: mysqli_prepare parameterized</text>
+<text x="656.0" y="300.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">          statements (SQLi-safe)</text>
+<text x="656.0" y="317.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Validates numeric sensor fields</text>
 </g>
 <g id="part-08-n7-esp32_telemetry_controller" class="svg-interactive-part" tabindex="0" role="button" data-layer="signal" data-part="esp32_telemetry_controller" data-iec-tag="-K7" data-sim-states="HTTP_MYSQL,WATER_OK" data-spec="Target Table : sensor_data.data | Columns      : temp, hum, water_cm, ts | Stores time-series NFT nutrient logs | for dashboard trend monitoring" aria-label="-K7 MySQL Telemetry Database">
 <rect x="646.0" y="366.0" width="286.0" height="110.0" rx="6" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.5"/>
 <path d="M 646.0 390.0 L 646.0 372.0 Q 646.0 366.0 652.0 366.0 L 926.0 366.0 Q 932.0 366.0 932.0 372.0 L 932.0 390.0 Z" fill="#0F172A"/>
 <circle cx="660.0" cy="378.0" r="4.5" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><circle cx="660.0" cy="378.0" r="1.4" fill="#FFFFFF"/>
-<text x="670.0" y="381.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF">MySQL Telemetry Database</text>
-<text x="924.0" y="381.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#FFFFFF" opacity="0.94">MySQL</text>
-<text x="656.0" y="406.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Target Table : sensor_data.data</text>
-<text x="656.0" y="422.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Columns      : temp, hum, water_cm, ts</text>
-<text x="656.0" y="439.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">Stores time-series NFT nutrient logs</text>
-<text x="656.0" y="455.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" fill="#0F172A">for dashboard trend monitoring</text>
+<text x="670.0" y="381.8" font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">MySQL Telemetry Database</text>
+<text x="925.0" y="382.0" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF" opacity="0.96">MySQL</text>
+<text x="656.0" y="405.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Target Table : sensor_data.data</text>
+<text x="656.0" y="422.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Columns      : temp, hum, water_cm, ts</text>
+<text x="656.0" y="438.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">Stores time-series NFT nutrient logs</text>
+<text x="656.0" y="455.0" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#0F172A">for dashboard trend monitoring</text>
 </g>
 </g>
 <g id="layer-wires">
@@ -137,30 +185,30 @@
 <g class="svg-wire-group" data-layer="control" data-sim-states="WATER_OK,WATER_LOW">
 <path d="M 378.0 232.0 L 328.0 232.0" fill="none" stroke="#0B5D4E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
 </g>
-<g data-layer="control"><rect x="336.8" y="210.8" width="32.4" height="13.5" rx="3" fill="#FAFBF9" stroke="#0B5D4E" stroke-width="0.7" opacity="0.96"/><text x="353.0" y="220.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#0B5D4E">TRIG</text></g>
+<g data-layer="control"><rect x="336.0" y="210.5" width="34.0" height="14.2" rx="3" fill="#FAFBF9" stroke="#0B5D4E" stroke-width="0.7" opacity="0.96"/><text x="353.0" y="221.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0B5D4E">TRIG</text></g>
 <g class="svg-wire-group" data-layer="safety" data-sim-states="WATER_OK,WATER_LOW">
 <path d="M 178.0 320.0 L 178.0 340.0" fill="none" stroke="#9F1239" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
 </g>
 <g class="svg-wire-group" data-layer="safety" data-sim-states="WATER_OK,WATER_LOW">
 <path d="M 328.0 392.0 L 354.0 392.0 L 354.0 276.0 L 378.0 276.0" fill="none" stroke="#9F1239" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-red)"/>
 </g>
-<g data-layer="safety"><rect x="335.0" y="325.8" width="38.0" height="13.5" rx="3" fill="#FAFBF9" stroke="#9F1239" stroke-width="0.7" opacity="0.96"/><text x="354.0" y="335.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#9F1239">3.3 V</text></g>
+<g data-layer="safety"><rect x="334.0" y="325.5" width="40.0" height="14.2" rx="3" fill="#FAFBF9" stroke="#9F1239" stroke-width="0.7" opacity="0.96"/><text x="354.0" y="336.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#9F1239">3.3 V</text></g>
 <g class="svg-wire-group" data-layer="control" data-sim-states="WATER_OK,WATER_LOW">
 <path d="M 598.0 188.0 L 620.0 188.0 L 620.0 146.0 L 646.0 146.0" fill="none" stroke="#0B5D4E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-teal)"/>
 </g>
 <g class="svg-wire-group" data-layer="signal" data-sim-states="WATER_OK,WATER_LOW">
 <path d="M 598.0 286.0 L 646.0 286.0" fill="none" stroke="#1E40AF" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
 </g>
-<g data-layer="signal"><rect x="605.8" y="263.8" width="32.4" height="13.5" rx="3" fill="#FAFBF9" stroke="#1E40AF" stroke-width="0.7" opacity="0.96"/><text x="622.0" y="273.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.6" font-weight="700" fill="#1E40AF">HTTP</text></g>
+<g data-layer="signal"><rect x="605.0" y="263.5" width="34.0" height="14.2" rx="3" fill="#FAFBF9" stroke="#1E40AF" stroke-width="0.7" opacity="0.96"/><text x="622.0" y="274.0" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1E40AF">HTTP</text></g>
 <g class="svg-wire-group" data-layer="power" data-sim-states="WATER_OK,WATER_LOW">
 <path d="M 789.0 342.0 L 789.0 366.0" fill="none" stroke="#0F172A" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr-ink)"/>
 </g>
 </g>
-<rect x="16" y="508" width="928" height="42" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="744" y1="508" x2="744" y2="550" stroke="#CBD5E1" stroke-width="1.0"/>
-<line x1="744" y1="529" x2="944" y2="529" stroke="#CBD5E1" stroke-width="0.8"/>
-<text x="24" y="524.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.4" font-weight="600" fill="#0F172A">Source: hydroponic-iot-monitor.ino &amp; post_data.php | Units: BIPM SI (V, kOhm, cm, °C, %, s)</text>
-<text x="24" y="540.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" fill="#334155">AS-BUILT: &lt; 20.0 cm LED1 CUKUP (GPIO 12) | &gt;= 20.0 cm LED2 KURANG (GPIO 14) | HTTP POST 2 s | REV B: 1k/2k ECHO + Opt. Pump Cutoff</text>
-<text x="752" y="522.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="8.2" font-weight="700" fill="#0B5D4E">OBP-SCH-08 · &amp;EB | SH 1/1 REV C</text>
-<text x="752" y="542.0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="7.9" fill="#334155">ISO 7200 · IEC 60617 · 61082-1 · 81346-2</text>
+<rect x="15" y="511" width="930" height="46" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="704" y1="511" x2="704" y2="557" stroke="#CBD5E1" stroke-width="1.0"/>
+<line x1="704" y1="534" x2="945" y2="534" stroke="#CBD5E1" stroke-width="0.8"/>
+<text x="23" y="527.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#0F172A">Src: hydroponic-iot-monitor.ino &amp; post_data.php | SI (V, kOhm, cm, °C, %, s)</text>
+<text x="23" y="546.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">AS-BUILT: &lt;20 cm LED1 (G12) | &gt;=20 cm LED2 (G14) | 2 s POST | REV B: 1k/2k + Pump Relay</text>
+<text x="712" y="526.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0B5D4E">DWG-08 &amp;EB | REV D | 2027-01-02</text>
+<text x="712" y="546.5" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#334155">ISO 7200 · IEC 60617 · 60204-1 · 81346</text>
 </svg>
